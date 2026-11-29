@@ -69,9 +69,11 @@ body.pixel #game{image-rendering:pixelated}
 .mbtns button{background:none;border:0;color:#d9a8bd;font-size:16px;padding:4px 6px;border-radius:4px}
 .mbtns button:hover{background:#ffffff12}
 .eq{display:flex;gap:2px;align-items:flex-end;height:16px;margin-left:auto}
-.eq i{width:4px;height:4px;background:var(--pink)}
+.eq i{width:4px;height:16px;background:var(--pink);transform:scaleY(.25);transform-origin:bottom;will-change:transform}
 .eq.on i{animation:eq .8s infinite alternate}.eq.on i:nth-child(2){animation-delay:.2s}.eq.on i:nth-child(3){animation-delay:.4s}.eq.on i:nth-child(4){animation-delay:.1s}
-@keyframes eq{to{height:16px}}
+@keyframes eq{to{transform:scaleY(1)}}
+body.low-fx .eq.on i,body.low-fx .dnext{animation:none}
+body.low-fx .panel{box-shadow:none}
 .hud-bar{left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:6px;padding:8px}
 .hud-bar:before,.hud-bar:after{display:none}
 .slot{position:relative;width:56px;height:56px;border:2px solid #3a2735;border-radius:7px;background:#160f1b;display:grid;place-items:center;padding:0}

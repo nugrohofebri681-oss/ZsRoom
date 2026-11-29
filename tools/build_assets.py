@@ -142,6 +142,8 @@ def main():
             im.thumbnail((160, 160), Image.LANCZOS)
             save(im, f'img/items/mixue_{k}.png', optimize=True)
     json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
+    # script copy so the game also runs from file:// (fetch() of local files is blocked there)
+    open(os.path.join(OUT, 'manifest.js'), 'w').write('window.ZR_MANIFEST = ' + json.dumps(manifest) + ';\n')
     print(json.dumps(manifest)[:400])
 
 if __name__ == '__main__':

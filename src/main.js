@@ -10,6 +10,7 @@
     const q = ZR.state.settings.quality;
     const eff = q === 'auto' ? (perf.slow > 3 || navigator.hardwareConcurrency <= 2 ? 'low' : 'high') : q;
     ZR.fx.quality = eff;
+    document.body.classList.toggle('low-fx', eff === 'low');
     const devDpr = window.devicePixelRatio || 1;
     dpr = eff === 'low' ? 1 : Math.min(devDpr, q === 'high' ? 2 : 1.5);
     resize();

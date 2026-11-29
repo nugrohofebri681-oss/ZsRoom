@@ -12,7 +12,7 @@
   const SCALE = 104 / 95;            // original drew 95px frames at 104px
 
   P.init = async function () {
-    meta = await ZR.assets.json('assets/manifest.json');
+    meta = window.ZR_MANIFEST || (await ZR.assets.json('assets/manifest.json'));
     atlas = await ZR.assets.load(meta.zila.atlas);
     await ZR.assets.loadAll(Object.keys(meta.zila.poses).map((k) => `assets/img/chars/zila_pose_${k}.png`));
     P.meta = meta;

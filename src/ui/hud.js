@@ -130,7 +130,7 @@
     ZR.on('daily:all', () => H.toast('♥ Semua tugas harian selesai! +Rp5.000', 3000));
     ZR.on('level:up', (lv) => { H.toast(`✦ Level up! Zila sekarang Lv. ${lv}`, 3000); ZR.audio.sfx('sparkle'); });
     ZR.on('state:saved', (r) => r === 'manual' && H.toast('Tersimpan ♡'));
-    setInterval(() => { if (!document.hidden && ZR.world.current) H.location(); }, 250);
+    setInterval(() => { if (!document.hidden && ZR.world.current) H.location(); }, ZR.fx.quality === 'low' ? 600 : 300);
     addEventListener('resize', H.layout);
     H.layout();
   };

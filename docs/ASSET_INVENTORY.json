@@ -1,0 +1,1254 @@
+{
+ "generated_by": "tools/asset_inventory.py",
+ "original_commit": "1d9399f99c7b54c8fa4941ecf0b7e51179ec8d86",
+ "scoring": "Technical 25 + Craft 25 + Consistency 25 + Game-readiness 25",
+ "classes": [
+  "KEEP",
+  "POLISH",
+  "REMASTER",
+  "REPLACE",
+  "CREATE"
+ ],
+ "count": 49,
+ "assets": [
+  {
+   "name": "Bedroom painting (room area)",
+   "category": "Bedroom artwork / house interior",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Single static background for Kamar Zila: floor, walls, all furniture, window, decor.",
+   "resolution_format": {
+    "source": "1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Strong: warm cohesive pixel-painted cozy room, rich props, readable 3/4 top-down perspective.",
+   "issues": [
+    "Was a full UI mockup: fake HUD panels baked into the image (fixed: cropped to room, real HUD built)",
+    "Ghost of an erased character + shadow on the big rug (fixed: inpaint + texture transfer)",
+    "Single flat layer: no foreground/occlusion layers, no separate interactive objects",
+    "Lighting baked for evening only; no day/night variants",
+    "AI-generation tells in micro-detail (smeared books, inconsistent pixel grid ~1.5px)"
+   ],
+   "art_direction_consistency": "High — this image defines the art direction.",
+   "recommendation": "KEEP as hero art. Later: split into layers (floor, back-wall props, furniture with alpha, foreground) for depth sorting; paint day + night variants.",
+   "priority": "P1",
+   "classification": "POLISH",
+   "score_0_100": 80,
+   "replacement_spec": {
+    "dimensions": "2300x1756 (2x of 1150x878 room crop)",
+    "note": "see ASSET_PRODUCTION_ROADMAP R-BED-01"
+   }
+  },
+  {
+   "name": "Fake HUD panels (profile, status, time, task, location, controls, notes, music, hotbar)",
+   "category": "UI",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (outside room)",
+    "game_file": null
+   },
+   "function": "Painted mockup of a game UI; never functional in v8.1.",
+   "resolution_format": {
+    "source": "1536x1024 regions PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Nice visual language (plum panels, pink hearts) but static pixels that lied about features.",
+   "issues": [
+    "Not interactive; values never changed",
+    "Covered ~35% of the screen",
+    "English labels mixed with Indonesian dialogue"
+   ],
+   "art_direction_consistency": "Matches room palette.",
+   "recommendation": "REPLACED in code by a real DOM HUD that copies the same visual language and values (100/80/75, 06:30, Lv.1 0/50).",
+   "priority": "P0",
+   "classification": "REPLACE",
+   "score_0_100": 55,
+   "replacement_spec": {
+    "status": "done in remaster (css/game.css, src/ui/hud.js)"
+   }
+  },
+  {
+   "name": "Mixue shop interior",
+   "category": "Exterior/commercial interiors",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) MIXUE_BG",
+    "game_file": "assets/img/rooms/mixue.webp"
+   },
+   "function": "Second playable map (owner v9).",
+   "resolution_format": {
+    "source": "1536x1024 PNG (base64)",
+    "game": "1536x1024 WEBP (159 KB)"
+   },
+   "visual_quality_now": "Good, same style as bedroom; clean tiles; clear counter.",
+   "issues": [
+    "NPCs baked into the painting (cannot move/animate)",
+    "Real brand logo painted in",
+    "Slightly flatter lighting than bedroom"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "KEEP; extract baked NPCs to sprites; consider generic signage if ever published publicly.",
+   "priority": "P3",
+   "classification": "POLISH",
+   "score_0_100": 72,
+   "replacement_spec": {
+    "see": "R-MIX-01"
+   }
+  },
+  {
+   "name": "Toko Dimsum interior",
+   "category": "Exterior/commercial interiors",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) dsBG",
+    "game_file": "assets/img/rooms/dimsum.webp"
+   },
+   "function": "Third playable map (owner v9): cashier mini-game.",
+   "resolution_format": {
+    "source": "1536x1024 PNG (base64)",
+    "game": "1536x1024 WEBP (168 KB)"
+   },
+   "visual_quality_now": "Good; warm red palette; readable counter/kitchen.",
+   "issues": [
+    "No NPC art at all (v9 drew a rectangle person)",
+    "Counter front must be an occlusion layer (done at runtime by re-blitting a rect)"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "KEEP; CREATE customer NPC sprites; export counter-front as alpha layer.",
+   "priority": "P3",
+   "classification": "POLISH",
+   "score_0_100": 75,
+   "replacement_spec": {
+    "see": "R-DIM-01"
+   }
+  },
+  {
+   "name": "Bed + bedding",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"bed\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Nightstand + lamp",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"nightstand\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Vanity + mirror bulbs + stool",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"vanity\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Wardrobe",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"wardrobe\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Standing mirror",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"mirror\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Desk + laptop + chair",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"desk\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Bookshelf",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"bookshelf\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Coffee table + candles",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"table\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Cat bed (sleeping cat)",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"catbed\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Potted plants",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"plants\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Door + door mat",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"door\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion",
+    "Door has no opening animation"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Window + night city",
+   "category": "Furniture / interactive objects",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Interactable \"window\" (rect in src/game/scenes/bedroom.js).",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Detailed, consistent with room.",
+   "issues": [
+    "Painted into background: no hover/highlight state, no open/closed states, no occlusion",
+    "Night-only; needs day sky"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP pixels; extract as separate alpha layer with anchor at floor contact for depth sorting & highlight.",
+   "priority": "P2",
+   "classification": "POLISH",
+   "score_0_100": 78,
+   "replacement_spec": {
+    "see": "R-FURN-*"
+   }
+  },
+  {
+   "name": "Floor & wall textures",
+   "category": "Floor / wall textures",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "Wood floor, plaster walls, rugs.",
+   "resolution_format": {
+    "source": "in 1536x1024 PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Good warm wood; rugs nicely textured.",
+   "issues": [
+    "Not tileable/separable for new rooms (living room, kitchen need matching tiles)"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "CREATE tileable 64px floor/wall set matching this palette for expansion rooms.",
+   "priority": "P4",
+   "classification": "KEEP",
+   "score_0_100": 80,
+   "replacement_spec": {
+    "see": "R-TILE-01"
+   }
+  },
+  {
+   "name": "Zila walk cycle (16 frames: down/left/right/up x4)",
+   "category": "Main character sprites / animation frames",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const CHAR",
+    "game_file": "assets/img/chars/zila_walk.png"
+   },
+   "function": "Player movement animation.",
+   "resolution_format": {
+    "source": "48-87 x 91-95 px each PNG (base64)",
+    "game": "1008x95 PNG (186 KB)"
+   },
+   "visual_quality_now": "Charming chibi design that matches the portrait, but technically rough.",
+   "issues": [
+    "Chroma-key holes: eyes and gaps between hair strands were transparent (fixed: enclosed-hole fill)",
+    "Slicing slivers of neighbour frames on frame 3 of every direction (fixed: component filter)",
+    "\"down\" frame 3 is actually a side-walk frame (fixed: cycle 0-1-0-2)",
+    "Inconsistent frame sizes 48-87 px wide, 91-95 tall drawn at one fixed height → size pumping (fixed: uniform scale, bottom-centre anchor)",
+    "Only ~95 px tall: soft/blurry at HD zoom; 1-bit alpha with dark fringe",
+    "No idle, run, sit, carry or emote animations"
+   ],
+   "art_direction_consistency": "Medium: matches portrait identity; lower fidelity than environment.",
+   "recommendation": "REMASTER: redraw same design at 2x (192 px tall) with clean alpha, 6-8 frame walk, idle breathing, run.",
+   "priority": "P1",
+   "classification": "REMASTER",
+   "score_0_100": 52,
+   "replacement_spec": {
+    "see": "R-ZILA-01"
+   }
+  },
+  {
+   "name": "Zila interaction poses (8)",
+   "category": "Character animation frames",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) INTERACTION_ASSET_SRC",
+    "game_file": "assets/img/chars/"
+   },
+   "function": "Shown in place of the walk sprite while using desk, vanity, bed, bookshelf, mirror, wardrobe, table, cat.",
+   "resolution_format": {
+    "source": "90-144 x 104-114 px PNG (base64)",
+    "game": "- - (4 KB)"
+   },
+   "visual_quality_now": "Expressive, sells the \"living room\" idea.",
+   "issues": [
+    "Speech bubble \"...\" baked into 5 poses",
+    "Different scale/rendering vs walk frames",
+    "Frame border line + neighbour panel in cat pose (fixed)",
+    "Single frame each (no in/out animation)"
+   ],
+   "art_direction_consistency": "Medium.",
+   "recommendation": "REMASTER with the new walk sprite: 2-4 frame loops, bubbles as separate UI.",
+   "priority": "P2",
+   "classification": "REMASTER",
+   "score_0_100": 60,
+   "replacement_spec": {
+    "see": "R-ZILA-02"
+   }
+  },
+  {
+   "name": "Zila + orange cat pose",
+   "category": "Character animation frames",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) INTERACTION_ASSET_SRC['cat']",
+    "game_file": "assets/img/chars/zila_pose_cat.png"
+   },
+   "function": "Pose when talking to Oyen.",
+   "resolution_format": {
+    "source": "90x105 PNG (base64)",
+    "game": "90x105 PNG (19 KB)"
+   },
+   "visual_quality_now": "Cute, but the cat is ORANGE while Oyen in the room painting is grey/white tuxedo.",
+   "issues": [
+    "Cat colour mismatch with the painted Oyen (mitigated: painted Oyen hidden during pose)",
+    "Frame artefacts (fixed)"
+   ],
+   "art_direction_consistency": "Low (continuity break).",
+   "recommendation": "REPLACE with pose using the tuxedo Oyen, or repaint Oyen orange everywhere (owner decision — name \"Oyen\" suggests orange).",
+   "priority": "P1",
+   "classification": "REPLACE",
+   "score_0_100": 45,
+   "replacement_spec": {
+    "see": "R-ZILA-03"
+   }
+  },
+  {
+   "name": "Zila portrait",
+   "category": "Character portraits",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (profile panel)",
+    "game_file": "assets/img/ui/portrait_zila.png"
+   },
+   "function": "HUD portrait + dialogue portrait.",
+   "resolution_format": {
+    "source": "128x134 crop PNG (base64)",
+    "game": "128x134 PNG (30 KB)"
+   },
+   "visual_quality_now": "Best character art in the project: clean, expressive.",
+   "issues": [
+    "Only one expression",
+    "Low-res 128x134"
+   ],
+   "art_direction_consistency": "High — reference for character consistency.",
+   "recommendation": "KEEP; CREATE expression set (happy, laugh, sad/😭, sleepy, surprised, blush, pout) at 512 px.",
+   "priority": "P1",
+   "classification": "KEEP",
+   "score_0_100": 85,
+   "replacement_spec": {
+    "see": "R-ZILA-04"
+   }
+  },
+  {
+   "name": "Character expressions",
+   "category": "Character expressions",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "Dialogue emotions.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing (remaster shows an emote badge).",
+   "issues": [
+    "No expression art exists"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE 7 expressions from the portrait.",
+   "priority": "P1",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "R-ZILA-04"
+   }
+  },
+  {
+   "name": "Outfits & accessories",
+   "category": "Clothing and accessories",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "Wardrobe outfit choice (stored as flag, not yet visible).",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Only pink pyjama exists"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE campus shirt + outing dress variants of walk/portrait.",
+   "priority": "P3",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "R-ZILA-05"
+   }
+  },
+  {
+   "name": "Oyen (awake, on rug)",
+   "category": "NPC sprites",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (painted)",
+    "game_file": "assets/img/rooms/bedroom.webp"
+   },
+   "function": "NPC cat with routine/dialogue.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "1150x878 WEBP (291 KB)"
+   },
+   "visual_quality_now": "Cute, consistent.",
+   "issues": [
+    "Painted into background: cannot walk, animate or react",
+    "Heart bubble baked"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "CREATE animated Oyen sprite sheet (idle, walk 4-dir, sleep, eat, play) so routines can move him.",
+   "priority": "P3",
+   "classification": "CREATE",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-OYEN-01"
+   }
+  },
+  {
+   "name": "Oyen portrait (crop)",
+   "category": "Character portraits",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG",
+    "game_file": "assets/img/ui/portrait_oyen.png"
+   },
+   "function": "Dialogue portrait for Oyen.",
+   "resolution_format": {
+    "source": "80x88 crop PNG (base64)",
+    "game": "80x88 PNG (14 KB)"
+   },
+   "visual_quality_now": "Usable but tiny (80x88 upscaled).",
+   "issues": [
+    "Low resolution"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: paint 256 px portrait.",
+   "priority": "P3",
+   "classification": "POLISH",
+   "score_0_100": 62,
+   "replacement_spec": {
+    "see": "R-OYEN-02"
+   }
+  },
+  {
+   "name": "Mixue staff (painted) + portrait crop",
+   "category": "Secondary / NPC sprites",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) MIXUE_BG",
+    "game_file": "assets/img/ui/portrait_mixue_staff.png"
+   },
+   "function": "Counter NPC.",
+   "resolution_format": {
+    "source": "96x116 crop PNG (base64)",
+    "game": "96x116 PNG (9 KB)"
+   },
+   "visual_quality_now": "OK.",
+   "issues": [
+    "Static, baked; portrait is an upscaled crop"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "CREATE sprite + portrait.",
+   "priority": "P3",
+   "classification": "POLISH",
+   "score_0_100": 58,
+   "replacement_spec": {
+    "see": "R-NPC-01"
+   }
+  },
+  {
+   "name": "Dimsum customers (Kak Naya, Bang Rafi, Febri, Bu Rini, Dek Salsa)",
+   "category": "NPC sprites",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) dsCustomer() rectangles",
+    "game_file": null
+   },
+   "function": "Customers at the cashier.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "v9 used a primitive rectangle person; remaster shows a name card instead.",
+   "issues": [
+    "No art"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE 5 customer sprites (idle + walk) + portraits. Febri especially (main secondary character).",
+   "priority": "P3",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "R-NPC-02"
+   }
+  },
+  {
+   "name": "Febri (secondary main character)",
+   "category": "Secondary character sprites",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "Partner; currently only phone calls and a dimsum customer.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing in v8.1.",
+   "issues": [
+    "No sprite/portrait in the original commit (later commits on main have Febri art — reuse after owner review)"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE/IMPORT from owner's later Jogja/Sabang builds after review.",
+   "priority": "P1",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "R-FEB-01"
+   }
+  },
+  {
+   "name": "Twin Topping Milk Tea",
+   "category": "Food and drinks",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) MIXUE_ITEM_IMAGES",
+    "game_file": "assets/img/items/mixue_twin.png"
+   },
+   "function": "Menu/inventory item icon.",
+   "resolution_format": {
+    "source": "var PNG (base64)",
+    "game": "113x160 PNG (30 KB)"
+   },
+   "visual_quality_now": "Good, readable.",
+   "issues": [
+    "Different render style (smoother) than room pixels"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "KEEP.",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": 80,
+   "replacement_spec": {}
+  },
+  {
+   "name": "O-Choco Lucky Sundae",
+   "category": "Food and drinks",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) MIXUE_ITEM_IMAGES",
+    "game_file": "assets/img/items/mixue_ochoco.png"
+   },
+   "function": "Menu/inventory item icon.",
+   "resolution_format": {
+    "source": "var PNG (base64)",
+    "game": "92x160 PNG (26 KB)"
+   },
+   "visual_quality_now": "Good, readable.",
+   "issues": [
+    "Different render style (smoother) than room pixels"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "KEEP.",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": 80,
+   "replacement_spec": {}
+  },
+  {
+   "name": "Es Krim Original",
+   "category": "Food and drinks",
+   "location": {
+    "original_source": "git show fec5924:index.html (inline base64, owner v9 build) MIXUE_ITEM_IMAGES",
+    "game_file": "assets/img/items/mixue_original.png"
+   },
+   "function": "Menu/inventory item icon.",
+   "resolution_format": {
+    "source": "var PNG (base64)",
+    "game": "85x160 PNG (21 KB)"
+   },
+   "visual_quality_now": "Good, readable.",
+   "issues": [
+    "Different render style (smoother) than room pixels"
+   ],
+   "art_direction_consistency": "Medium-high.",
+   "recommendation": "KEEP.",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": 80,
+   "replacement_spec": {}
+  },
+  {
+   "name": "Dimsum food icons (siomay, hakau, bakpao)",
+   "category": "Food and drinks",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "Inventory/POS icons.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing (emoji used).",
+   "issues": [
+    "Emoji placeholder"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE 3 icons 96 px.",
+   "priority": "P3",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "R-ITEM-01"
+   }
+  },
+  {
+   "name": "Hotbar icon: phone",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (hotbar)",
+    "game_file": "assets/img/ui/icon_phone.png"
+   },
+   "function": "Hotbar slot icon.",
+   "resolution_format": {
+    "source": "~40x55 crop PNG (base64)",
+    "game": "22x43 PNG (2 KB)"
+   },
+   "visual_quality_now": "Cute, readable.",
+   "issues": [
+    "Cut from mockup at ~40-55 px; soft edges when scaled"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: redraw at 96 px with transparent bg.",
+   "priority": "P5",
+   "classification": "POLISH",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-UI-02"
+   }
+  },
+  {
+   "name": "Hotbar icon: book",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (hotbar)",
+    "game_file": "assets/img/ui/icon_book.png"
+   },
+   "function": "Hotbar slot icon.",
+   "resolution_format": {
+    "source": "~40x55 crop PNG (base64)",
+    "game": "41x46 PNG (3 KB)"
+   },
+   "visual_quality_now": "Cute, readable.",
+   "issues": [
+    "Cut from mockup at ~40-55 px; soft edges when scaled"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: redraw at 96 px with transparent bg.",
+   "priority": "P5",
+   "classification": "POLISH",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-UI-02"
+   }
+  },
+  {
+   "name": "Hotbar icon: boba",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (hotbar)",
+    "game_file": "assets/img/ui/icon_boba.png"
+   },
+   "function": "Hotbar slot icon.",
+   "resolution_format": {
+    "source": "~40x55 crop PNG (base64)",
+    "game": "29x50 PNG (2 KB)"
+   },
+   "visual_quality_now": "Cute, readable.",
+   "issues": [
+    "Cut from mockup at ~40-55 px; soft edges when scaled"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: redraw at 96 px with transparent bg.",
+   "priority": "P5",
+   "classification": "POLISH",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-UI-02"
+   }
+  },
+  {
+   "name": "Hotbar icon: camera",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (hotbar)",
+    "game_file": "assets/img/ui/icon_camera.png"
+   },
+   "function": "Hotbar slot icon.",
+   "resolution_format": {
+    "source": "~40x55 crop PNG (base64)",
+    "game": "35x29 PNG (2 KB)"
+   },
+   "visual_quality_now": "Cute, readable.",
+   "issues": [
+    "Cut from mockup at ~40-55 px; soft edges when scaled"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: redraw at 96 px with transparent bg.",
+   "priority": "P5",
+   "classification": "POLISH",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-UI-02"
+   }
+  },
+  {
+   "name": "Hotbar icon: headphones",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (hotbar)",
+    "game_file": "assets/img/ui/icon_headphones.png"
+   },
+   "function": "Hotbar slot icon.",
+   "resolution_format": {
+    "source": "~40x55 crop PNG (base64)",
+    "game": "36x31 PNG (1 KB)"
+   },
+   "visual_quality_now": "Cute, readable.",
+   "issues": [
+    "Cut from mockup at ~40-55 px; soft edges when scaled"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "POLISH: redraw at 96 px with transparent bg.",
+   "priority": "P5",
+   "classification": "POLISH",
+   "score_0_100": 70,
+   "replacement_spec": {
+    "see": "R-UI-02"
+   }
+  },
+  {
+   "name": "Album art (morning lo-fi)",
+   "category": "UI icons",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) const BG (music panel)",
+    "game_file": "assets/img/ui/album_lofi.png"
+   },
+   "function": "Music player cover.",
+   "resolution_format": {
+    "source": "64x90 crop PNG (base64)",
+    "game": "64x90 PNG (11 KB)"
+   },
+   "visual_quality_now": "Nice.",
+   "issues": [
+    "Small"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": 74,
+   "replacement_spec": {}
+  },
+  {
+   "name": "Dialogue box",
+   "category": "Dialogue boxes",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) drawDialog() canvas rects",
+    "game_file": "css/game.css #dialog"
+   },
+   "function": "Dialogue UI.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "v8.1 drew flat rectangles on canvas; long lines overflowed the box.",
+   "issues": [
+    "Text overflow",
+    "No portrait / name",
+    "Fixed 24px canvas font scaled with canvas"
+   ],
+   "art_direction_consistency": "Medium.",
+   "recommendation": "REPLACED by DOM dialogue box in the same colours with portrait, name, wrap, typewriter, choices.",
+   "priority": "P0",
+   "classification": "REPLACE",
+   "score_0_100": 40,
+   "replacement_spec": {
+    "status": "done"
+   }
+  },
+  {
+   "name": "ZILA-PC desktop, sleep menu, makeup overlay, otw transition",
+   "category": "UI",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) / git show fec5924:index.html (inline base64, owner v9 build) CSS",
+    "game_file": "css/game.css"
+   },
+   "function": "Overlay UIs.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- CSS (23 KB)"
+   },
+   "visual_quality_now": "Charming chunky pixel UI.",
+   "issues": [
+    "Emoji icons; 9-11 px text on phones"
+   ],
+   "art_direction_consistency": "High.",
+   "recommendation": "KEEP; raise min text size; optional painted icons.",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": 72,
+   "replacement_spec": {}
+  },
+  {
+   "name": "Laptop apps (Sayang OS, Letters, Special Delivery)",
+   "category": "Interactive content",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) ZILA_APPS (base64 HTML)",
+    "game_file": "assets/apps/"
+   },
+   "function": "Personal mini-sites opened from ZILA-PC.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- - (4 KB)"
+   },
+   "visual_quality_now": "Personal content — not audited for art changes.",
+   "issues": [
+    "Were 4 MB of base64 loaded at startup (fixed: lazy files)"
+   ],
+   "art_direction_consistency": "n/a",
+   "recommendation": "KEEP untouched.",
+   "priority": "P5",
+   "classification": "KEEP",
+   "score_0_100": null,
+   "replacement_spec": {}
+  },
+  {
+   "name": "Lighting & shadows",
+   "category": "Lighting and shadows",
+   "location": {
+    "original_source": "original/index.html (inline base64, commit 1d9399f) (baked)",
+    "game_file": "src/game/fx.js"
+   },
+   "function": "Mood lighting.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- JS (5 KB)"
+   },
+   "visual_quality_now": "Baked warm evening light; v8.1 had a flat 22% rect shadow.",
+   "issues": [
+    "No time-of-day",
+    "Character shadow was a rectangle"
+   ],
+   "art_direction_consistency": "Medium.",
+   "recommendation": "Runtime grading + glows added; CREATE painted light/shadow maps per room.",
+   "priority": "P5",
+   "classification": "CREATE",
+   "score_0_100": 50,
+   "replacement_spec": {
+    "see": "R-FX-01"
+   }
+  },
+  {
+   "name": "Visual effects (hearts, sparkles, Zzz, steam, dust)",
+   "category": "Visual effects",
+   "location": {
+    "original_source": null,
+    "game_file": "src/game/fx.js"
+   },
+   "function": "Ambient & feedback particles.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- JS (5 KB)"
+   },
+   "visual_quality_now": "Procedural glyph particles (temporary).",
+   "issues": [
+    "Not painted art"
+   ],
+   "art_direction_consistency": "Medium.",
+   "recommendation": "CREATE small sprite VFX sheet.",
+   "priority": "P5",
+   "classification": "CREATE",
+   "score_0_100": 40,
+   "replacement_spec": {
+    "see": "R-FX-02"
+   }
+  },
+  {
+   "name": "House exterior (Rumah Zila)",
+   "category": "Exterior / world",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "World expansion.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Not in original"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE per ASSET_PRODUCTION_ROADMAP P4.",
+   "priority": "P4",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "P4 section"
+   }
+  },
+  {
+   "name": "Roads & sidewalks",
+   "category": "Exterior / world",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "World expansion.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Not in original"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE per ASSET_PRODUCTION_ROADMAP P4.",
+   "priority": "P4",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "P4 section"
+   }
+  },
+  {
+   "name": "Vegetation & trees",
+   "category": "Exterior / world",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "World expansion.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Not in original"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE per ASSET_PRODUCTION_ROADMAP P4.",
+   "priority": "P4",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "P4 section"
+   }
+  },
+  {
+   "name": "Exterior buildings (Indomaret, warung, warkop, kampus, mall)",
+   "category": "Exterior / world",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "World expansion.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Not in original"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE per ASSET_PRODUCTION_ROADMAP P4.",
+   "priority": "P4",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "P4 section"
+   }
+  },
+  {
+   "name": "Environmental decorations (outdoor)",
+   "category": "Exterior / world",
+   "location": {
+    "original_source": null,
+    "game_file": null
+   },
+   "function": "World expansion.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Missing.",
+   "issues": [
+    "Not in original"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE per ASSET_PRODUCTION_ROADMAP P4.",
+   "priority": "P4",
+   "classification": "CREATE",
+   "score_0_100": 0,
+   "replacement_spec": {
+    "see": "P4 section"
+   }
+  },
+  {
+   "name": "App icon / favicon",
+   "category": "UI icons",
+   "location": {
+    "original_source": null,
+    "game_file": "assets/img/ui/portrait_zila.png (temporary)"
+   },
+   "function": "Browser tab / home-screen icon.",
+   "resolution_format": {
+    "source": "- PNG (base64)",
+    "game": "- -"
+   },
+   "visual_quality_now": "Uses portrait crop.",
+   "issues": [
+    "No square icon set"
+   ],
+   "art_direction_consistency": "-",
+   "recommendation": "CREATE 512/192/32 px icon from portrait.",
+   "priority": "P5",
+   "classification": "CREATE",
+   "score_0_100": 30,
+   "replacement_spec": {
+    "see": "R-UI-03"
+   }
+  }
+ ]
+}

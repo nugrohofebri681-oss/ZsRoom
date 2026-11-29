@@ -148,13 +148,17 @@
     ZR.audio.sfx('shutter');
     const f = ZR.$('fade'); f.style.background = '#fff'; f.classList.add('on');
     await ZR.sleep(120); f.classList.remove('on'); setTimeout(() => (f.style.background = ''), 400);
-    try {
-      const url = ZR.$('game').toDataURL('image/png');
-      const a = document.createElement('a'); a.href = url; a.download = `zila-room-hari${S().day}-${ZR.time.fmt(S().minutes % 1440).replace(':', '')}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      ZR.hud.toast('📸 Foto tersimpan ke perangkat');
-    } catch (e) { ZR.hud.toast('📸 Foto tidak bisa disimpan di mode file:// — buka lewat server/web.'); }
+    let url = null;
+    try { url = ZR.$('game').toDataURL('image/png'); } catch (e) {}
     ZR.emit('act:photo');
+    if (!url) return ZR.hud.toast('📸 Foto tidak bisa dibuat di mode file:// — buka lewat server/web.');
+    const name = `zila-room-hari${S().day}-${ZR.time.fmt(S().minutes % 1440).replace(':', '')}.png`;
+    // preview instead of a silent download: downloads are blocked in some embedded viewers
+    return M.open(`<h2>📸 Cekrek!</h2><img src="${url}" alt="Foto kamar Zila" style="width:100%;border:3px solid #0c0810">
+      <p style="text-align:center;font-size:.85em">Tekan lama (HP) atau klik kanan gambar → Simpan gambar.</p>
+      <div class="mbtnrow two"><a class="btn center" href="${url}" download="${name}">Unduh PNG</a><button class="btn center" data-a="close">Tutup</button></div>`, (box) => {
+      box.querySelector('[data-a=close]').onclick = () => M.close();
+    });
   };
   ZR.menus = M;
 })();

@@ -66,18 +66,20 @@
       }
     });
   };
+  A.CALL_URLS = { hellotalk: 'https://www.hellotalk.com/', whatsapp: 'https://wa.me/' };
+  /* called from real <a target=_blank> links (window.open is blocked in many embedded viewers) */
   A.openCallApp = function (app) {
-    const url = app === 'hellotalk' ? 'https://www.hellotalk.com/' : 'https://wa.me/';
-    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
     if (S().flags.calledDay !== S().day) { S().flags.calledDay = S().day; ZR.state.add('love', 8); ZR.state.add('mood', 6); }
     ZR.emit('act:callFebri');
     ZR.hud.toast('📞 nyambung ke sayang... ♡');
   };
   /* phone hotbar: call screen without the bed */
-  A.callFebri = async function () {
-    await ZR.lock(async () => {
-      const v = await ZR.dlg.choose('Telpon Febri lewat mana yaa?', [{ label: 'HelloTalk', value: 'hellotalk' }, { label: 'WhatsApp', value: 'whatsapp' }, { label: 'nanti dulu deh...', value: null }]);
-      if (v) A.openCallApp(v);
+  A.callFebri = function () {
+    return ZR.menus.open(`<div class="callTitle" style="text-align:center">📞 TELPON FEBRI</div><p style="text-align:center">Telpon lewat mana yaa?</p>
+      <div class="callBtns">${Object.entries(A.CALL_URLS).map(([k, u]) => `<a class="callBtn" data-call="${k}" href="${u}" target="_blank" rel="noopener">${k === 'hellotalk' ? 'HelloTalk' : 'WhatsApp'}</a>`).join('')}</div>
+      <button class="linkbtn" data-a="close">nanti dulu deh...</button>`, (box) => {
+      box.querySelectorAll('[data-call]').forEach((a) => a.addEventListener('click', () => { A.openCallApp(a.dataset.call); ZR.menus.close(); }));
+      box.querySelector('[data-a=close]').onclick = () => ZR.menus.close();
     });
   };
 

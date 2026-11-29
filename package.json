@@ -1,0 +1,13 @@
+{
+  "name": "zila-room-remaster",
+  "version": "9.0.0",
+  "private": true,
+  "description": "Zila's Room (ZsRoom) — premium remaster of the original v8.1 cozy room game. Static, dependency-free runtime.",
+  "scripts": {
+    "start": "node tests/server.mjs 8080",
+    "test": "node tests/e2e.mjs",
+    "screenshots": "node tests/screenshots.mjs",
+    "assets": "git show fec5924:index.html > .v9.html && python3 tools/build_assets.py --v9 .v9.html && rm .v9.html"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

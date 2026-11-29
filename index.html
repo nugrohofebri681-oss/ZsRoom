@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b080e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Zila's Room — remaster HD dari game cozy ZsRoom.">
+<title>Zila's Room — Remaster</title>
+<link rel="icon" href="assets/img/ui/portrait_zila.png">
+<link rel="preload" href="assets/img/rooms/bedroom.webp" as="image">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Kamar Zila" role="img"></canvas>
+
+  <!-- ================= HUD (real versions of the panels painted in the original mockup) -->
+  <div id="hud" class="hidden" aria-label="HUD">
+    <section class="panel hud-profile" id="hudProfile">
+      <h2 class="ptitle">ZILA</h2>
+      <div class="portrait"><img src="assets/img/ui/portrait_zila.png" alt="Potret Zila"><span id="hudFace" class="face" aria-hidden="true"></span></div>
+      <div class="lv">Lv. <b id="hudLevel">1</b></div>
+      <div class="xpbar"><i id="hudXpFill"></i><span id="hudXp">0 / 50</span></div>
+      <div class="hearts" id="hudHearts" aria-label="Hati"></div>
+    </section>
+    <section class="panel hud-status" id="hudStatus">
+      <h2 class="ptitle sm">STATUS</h2>
+      <div class="stat" data-stat="love"><span class="ic">♥</span><div class="bar"><i></i></div><span class="v">100 / 100</span></div>
+      <div class="stat" data-stat="energy"><span class="ic">⚡</span><div class="bar"><i></i></div><span class="v">80 / 100</span></div>
+      <div class="stat" data-stat="mood"><span class="ic">☺</span><div class="bar"><i></i></div><span class="v">75 / 100</span></div>
+      <div class="money" id="hudMoney">Rp50.000</div>
+    </section>
+    <section class="panel hud-time" id="hudTime">
+      <h2 class="ptitle sm">TIME</h2>
+      <div class="clock"><span id="hudPhaseIcon" aria-hidden="true">☾</span><b id="hudClock">06:30</b></div>
+      <div class="day" id="hudDay">Sen, Hari 1</div>
+    </section>
+    <section class="panel hud-task" id="hudTask">
+      <h2 class="ptitle sm">TASK</h2>
+      <div id="hudQuest" class="quest"></div>
+      <ul id="hudDaily" class="daily"></ul>
+    </section>
+    <section class="panel hud-loc" id="hudLoc">
+      <h2 class="ptitle sm">LOCATION</h2>
+      <canvas id="minimap" width="160" height="122" aria-hidden="true"></canvas>
+      <div class="locname" id="hudLocName">Kamar Zila</div>
+    </section>
+    <section class="panel hud-music" id="hudMusic">
+      <img src="assets/img/ui/album_lofi.png" alt="" class="album">
+      <div class="mtxt"><div id="musicTitle">morning lo-fi ♪</div>
+        <div class="mbtns"><button id="musicPrev" aria-label="Lagu sebelumnya">⏮</button><button id="musicPlay" aria-label="Putar / jeda musik">▶</button><button id="musicNext" aria-label="Lagu berikutnya">⏭</button><span class="eq" id="musicEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
+    </section>
+    <nav class="panel hud-bar" id="hotbar" aria-label="Hotbar"></nav>
+    <div class="hud-tools">
+      <button id="btnZoomOut" aria-label="Perkecil">−</button>
+      <button id="btnZoomIn" aria-label="Perbesar">+</button>
+      <button id="btnMenu" aria-label="Menu">☰</button>
+    </div>
+    <div id="mobileTop" class="mobile-top">
+      <div class="mt-left"><img src="assets/img/ui/portrait_zila.png" alt=""><div class="mt-bars"><i data-m="love"></i><i data-m="energy"></i><i data-m="mood"></i></div></div>
+      <div class="mt-time"><span id="mtIcon">☾</span> <b id="mtClock">06:30</b> <small id="mtDay">H1</small></div>
+      <div class="mt-quest" id="mtQuest"></div>
+    </div>
+  </div>
+
+  <!-- ================= touch controls -->
+  <div id="touch" class="hidden">
+    <div id="joystickZone" aria-label="Joystick"><div id="joystickBase"></div><div id="joystickStick"></div></div>
+    <div id="mobileActions">
+      <button class="mbtn" id="runBtn" aria-label="Lari">RUN</button>
+      <button class="mbtn" id="interactBtn" aria-label="Interaksi">A</button>
+    </div>
+  </div>
+
+  <!-- ================= dialogue -->
+  <div id="dialog" class="hidden" role="dialog" aria-live="polite">
+    <div class="dportrait"><img id="dPortrait" alt=""></div>
+    <div class="dbody">
+      <div class="dname" id="dName">Zila</div>
+      <div class="dtext" id="dText"></div>
+      <div class="dchoices" id="dChoices"></div>
+    </div>
+    <div class="dnext" id="dNext">A / E ▸</div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="fade"></div>
+
+  <!-- ================= overlays (original v8.1 UI, kept) -->
+  <div id="sleepMenu" class="overlay"><div class="sleepBox"><div id="sleepChoicesPanel"><div class="sleepQ">Hmm... enaknya ngapain ya?</div><div class="sleepChoices"><button class="sleepChoice" data-sleep="call">1. 📞 Telpon sayangg</button><button class="sleepChoice" data-sleep="scroll">2. 📱 Scroll dulu...</button><button class="sleepChoice" data-sleep="force">3. 💤 Paksa tidur</button></div></div><div id="sleepLoading"><div class="sleepQ" id="sleepLoadingTitle">loading...</div><div class="sleepLoadBar"><div class="sleepLoadFill" id="sleepLoadFill"></div></div><div class="sleepLoadText" id="sleepLoadPct">0%</div></div><div id="callFebri"><div class="callTitle">📞 TELPON FEBRI</div><div class="callSub">sebelum tidur... ada satu command terakhir hehe</div><div class="callBtns"><button class="callBtn" data-call="hellotalk">HelloTalk</button><button class="callBtn" data-call="whatsapp">WhatsApp</button></div><button class="callBtn sleepNow" id="sleepNowBtn">💤 Udah telponan... tidur yuk</button><button class="callBack" id="callBack">nanti dulu deh...</button></div></div></div>
+  <div id="makeupScene" class="overlay"><div class="makeupBox"><div class="makeupTitle">DEMPUL MODE ACTIVE... 💄</div><div class="makeupBar"><div class="makeupFill" id="makeupFill"></div></div><div class="makeupPct" id="makeupPct">0%</div></div></div>
+
+  <div id="zilaLaptop" class="overlay">
+    <div class="zdesk">
+      <div class="zwall"></div>
+      <div class="zbar"><div class="zbrand">♡ ZILA-PC</div><button class="zclose" id="zClose">CLOSE ✕</button></div>
+      <div class="zicons">
+        <button class="zapp" data-app="sayang-os"><span class="zico">💗</span>SAYANG OS<span class="zsub">games · buka kalau · memories</span></button>
+        <button class="zapp" data-app="heavy-days"><span class="zico">💌</span>LETTERS<span class="zsub">for the heavy days</span></button>
+        <button class="zapp" data-app="special-delivery"><span class="zico">📦</span>SPECIAL DELIVERY<span class="zsub">a tiny surprise</span></button>
+        <button class="zapp" data-app="sayang-os"><span class="zico">🎮</span>GAME CENTER<span class="zsub">inside SAYANG OS</span></button>
+        <button class="zapp" data-toast="archive masih punya banyak ruang buat kejutan berikutnya 👀"><span class="zico">🗂️</span>ARCHIVE<span class="zsub">more memories soon</span></button>
+        <button class="zapp" data-toast="nice try 😭 file ini pura-pura rahasia."><span class="zico">📄</span>DO_NOT_OPEN.txt<span class="zsub">definitely suspicious</span></button>
+      </div>
+      <div class="zstatus"><span>♡ little archive</span><span>6 items · ZILA-PC</span></div>
+    </div>
+    <div id="zviewer"><button id="zback">← DESKTOP</button><div id="zloading">membuka...</div><iframe id="zframe" title="Aplikasi ZILA-PC"></iframe></div>
+    <div id="ztoast"></div>
+  </div>
+
+  <div id="otw" class="overlay"><div class="otwCard"><div class="otwRoad"><span class="otwPuff p1">·</span><span class="otwPuff p2">·</span><span class="otwPuff p3">·</span><div class="otwMotor">🛵</div></div><div class="otwText" id="otwText">sayangg, lagi otw nii hehe</div><div class="otwBar"><div class="otwFill" id="otwFill"></div></div><div class="otwTiny" id="otwTiny">menuju Mixue... ♡</div></div></div>
+
+  <!-- generic modal (menus, journal, settings, POS, travel, phone...) -->
+  <div id="modal" class="overlay" role="dialog" aria-modal="true"><div class="mbox" id="modalBox"></div></div>
+
+  <!-- ================= title / loading -->
+  <div id="title">
+    <div class="tbg"></div>
+    <div class="tcard">
+      <div class="tlogo">Zila's Room</div>
+      <div class="tsub">♡ remaster ♡</div>
+      <div id="tload"><div class="tbar"><i id="tloadFill"></i></div><div id="tloadTxt">memuat kamar...</div></div>
+      <div id="tbtns" class="hidden">
+        <button id="tContinue">Lanjutkan</button>
+        <button id="tNew">Mulai Baru</button>
+        <button id="tSettings">Pengaturan</button>
+        <a href="original/index.html" class="tlink">Main versi original (v8.1)</a>
+      </div>
+      <div class="thint">WASD / panah · E interaksi · Shift lari · klik/tap untuk jalan · Esc menu</div>
+    </div>
+  </div>
+  <noscript><p style="color:#fff;text-align:center">Game ini membutuhkan JavaScript.</p></noscript>
+</div>
+
+<script src="src/core/util.js"></script>
+<script src="src/core/assets.js"></script>
+<script src="src/core/audio.js"></script>
+<script src="src/core/input.js"></script>
+<script src="src/core/camera.js"></script>
+<script src="src/core/path.js"></script>
+<script src="src/game/data.js"></script>
+<script src="src/game/state.js"></script>
+<script src="src/game/time.js"></script>
+<script src="src/game/quests.js"></script>
+<script src="src/game/player.js"></script>
+<script src="src/game/fx.js"></script>
+<script src="src/ui/dialogue.js"></script>
+<script src="src/ui/hud.js"></script>
+<script src="src/ui/menus.js"></script>
+<script src="src/ui/activities.js"></script>
+<script src="src/game/scenes/bedroom.js"></script>
+<script src="src/game/scenes/mixue.js"></script>
+<script src="src/game/scenes/dimsum.js"></script>
+<script src="src/game/world.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

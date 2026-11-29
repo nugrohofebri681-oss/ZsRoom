@@ -1,0 +1,167 @@
+{
+ "date": "2026-11-29T08:31:08.944Z",
+ "results": [
+  {
+   "name": "startup: title + assets load without errors",
+   "ok": true,
+   "ms": 93,
+   "info": "ready"
+  },
+  {
+   "name": "new game: intro dialogue, HUD visible",
+   "ok": true,
+   "ms": 1691,
+   "info": ""
+  },
+  {
+   "name": "keyboard movement + 4-direction facing",
+   "ok": true,
+   "ms": 837,
+   "info": "Δx=76"
+  },
+  {
+   "name": "run (Shift) is faster than walk",
+   "ok": true,
+   "ms": 848,
+   "info": "walk 59 / run 93"
+  },
+  {
+   "name": "collision: cannot enter furniture or leave the room",
+   "ok": true,
+   "ms": 5384,
+   "info": ""
+  },
+  {
+   "name": "doorway is bounded (v8.1 bug: could walk off the map)",
+   "ok": true,
+   "ms": 1411,
+   "info": "door prompt opened"
+  },
+  {
+   "name": "interaction: mirror (original line + pose + return)",
+   "ok": true,
+   "ms": 422,
+   "info": ""
+  },
+  {
+   "name": "NPC Oyen: talk + pet advances quest & daily routine",
+   "ok": true,
+   "ms": 1297,
+   "info": ""
+  },
+  {
+   "name": "Oyen play mini-game resolves",
+   "ok": true,
+   "ms": 4717,
+   "info": ""
+  },
+  {
+   "name": "vanity makeup overlay (v8.1) + mood",
+   "ok": true,
+   "ms": 2234,
+   "info": ""
+  },
+  {
+   "name": "ZILA-PC laptop: app loads lazily in iframe",
+   "ok": true,
+   "ms": 1220,
+   "info": "quest \"Selamat pagi\" completed"
+  },
+  {
+   "name": "click-to-move pathfinding around furniture",
+   "ok": true,
+   "ms": 3531,
+   "info": ""
+  },
+  {
+   "name": "click an object → walk there → interact (catbed)",
+   "ok": true,
+   "ms": 4362,
+   "info": ""
+  },
+  {
+   "name": "all original v8.1 interactables still respond (regression)",
+   "ok": true,
+   "ms": 6389,
+   "info": "12 objects"
+  },
+  {
+   "name": "door → Mixue: travel, order, pap, eat (v9 flow) → home",
+   "ok": true,
+   "ms": 11546,
+   "info": ""
+  },
+  {
+   "name": "Dimsum cashier mini-game: 1 correct order",
+   "ok": true,
+   "ms": 5352,
+   "info": "served → 1, money 44000"
+  },
+  {
+   "name": "time system + night lighting + sleep ends the day",
+   "ok": true,
+   "ms": 1916,
+   "info": ""
+  },
+  {
+   "name": "save → reload → continue restores progress",
+   "ok": true,
+   "ms": 466,
+   "info": "day 2, Lv 3, 204 XP"
+  },
+  {
+   "name": "menus: pause / journal tabs / settings persist",
+   "ok": true,
+   "ms": 1130,
+   "info": ""
+  },
+  {
+   "name": "hotbar: number keys / item use",
+   "ok": true,
+   "ms": 455,
+   "info": "energy 50 → 60"
+  },
+  {
+   "name": "zoom: wheel / keys stay inside limits",
+   "ok": true,
+   "ms": 119,
+   "info": ""
+  },
+  {
+   "name": "performance: frame rate over 3 s (headless desktop)",
+   "ok": true,
+   "ms": 4534,
+   "info": "61 fps"
+  },
+  {
+   "name": "no console errors / no 404 on desktop run",
+   "ok": true,
+   "ms": 0,
+   "info": ""
+  },
+  {
+   "name": "android-landscape: layout + controls",
+   "ok": true,
+   "ms": 2986,
+   "info": "compact=true, Zila ≈ 54px tall"
+  },
+  {
+   "name": "android-portrait: layout + controls",
+   "ok": true,
+   "ms": 3072,
+   "info": "compact=true, Zila ≈ 54px tall"
+  },
+  {
+   "name": "celeron-laptop-1366: layout + controls",
+   "ok": true,
+   "ms": 1638,
+   "info": "compact=false, Zila ≈ 77px tall"
+  },
+  {
+   "name": "original v8.1 build still loads (backup preserved)",
+   "ok": true,
+   "ms": 2932,
+   "info": ""
+  }
+ ]
+}

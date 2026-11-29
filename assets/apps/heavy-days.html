@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111426">
+<title>For You, On The Heavy Days</title>
+<style>
+:root{
+  --night:#101326;--night2:#1b1d38;--lav:#cfc9f5;--pink:#efcad9;
+  --cream:#fffaf3;--ink:#403b47;--muted:#837b88;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101326;color:white;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-4;background:
+ radial-gradient(circle at 18% 10%,#7770b94a,transparent 30%),
+ radial-gradient(circle at 88% 35%,#d18fa52b,transparent 28%),
+ linear-gradient(155deg,#0e1122,#181a33 50%,#24233d)}
+.stars{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:
+ radial-gradient(circle,#ffffff9c 0 1px,transparent 1.4px),
+ radial-gradient(circle,#ffffff59 0 1px,transparent 1.4px);
+ background-size:83px 83px,137px 137px;background-position:12px 20px,43px 61px;opacity:.35}
+.glow{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(80px);background:#b9a9ff20;left:50%;top:40%;transform:translate(-50%,-50%);z-index:-2;animation:float 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:translate(-45%,-56%) scale(1.12)}}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:#ffffff0a;z-index:99}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--pink));box-shadow:0 0 12px #d9cdfb}
+.hero{min-height:100svh;display:grid;place-items:center;padding:30px 18px;text-align:center}
+.hero-inner{max-width:650px;animation:rise 1s ease both}
+.eyebrow{font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;color:#ffffff8f;margin-bottom:20px}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.02;margin:0;text-wrap:balance}
+.hero p{max-width:510px;margin:22px auto;color:#ffffffa8;line-height:1.8}
+.envelope{width:min(290px,75vw);height:185px;margin:38px auto 27px;position:relative;filter:drop-shadow(0 24px 25px #0005);cursor:pointer;transition:.35s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;border-radius:12px;background:#e7d9d2}
+.env-letter{position:absolute;width:86%;height:84%;left:7%;bottom:9%;border-radius:9px;background:#fffaf3;transition:.7s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;color:#675f6c;font-family:Georgia,serif;font-size:1rem}
+.envelope.open .env-letter{transform:translateY(-80px)}
+.env-front{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#e9d9d3,#d8c4c7)}
+.env-front:before{content:"";position:absolute;width:210px;height:210px;background:#f0e2dc;transform:rotate(45deg);left:40px;top:68px}
+.flap{position:absolute;left:0;right:0;top:0;height:100%;clip-path:polygon(0 0,100% 0,50% 58%);background:#f2e4de;transform-origin:top;transition:.65s;z-index:4}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;z-index:5;left:50%;top:46%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#b69abb;color:white;display:grid;place-items:center;font-family:Georgia,serif;box-shadow:0 5px 14px #0002;transition:.3s}
+.envelope.open .seal{opacity:0}
+.hint{font-size:.82rem;color:#ffffff70}
+.story{width:min(760px,100%);margin:auto;padding:0 15px 100px;display:none}
+.story.show{display:block}
+.paper{position:relative;background:linear-gradient(#ffffff42,#ffffff10),var(--cream);color:var(--ink);border-radius:30px;padding:clamp(28px,7vw,64px);box-shadow:0 30px 80px #05061166;border:1px solid #ffffffa8;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#51495c0a 32px)}
+.paper>*{position:relative}
+.chapter{padding:34px 0 18px;border-bottom:1px solid #544b5a13}
+.chapter:first-child{padding-top:0}.chapter:last-child{border:0}
+.chapter-tag{text-transform:uppercase;letter-spacing:.17em;font-size:.67rem;color:#9a8e9e;margin-bottom:24px}
+p{font-size:clamp(1rem,2.7vw,1.08rem);line-height:1.95;margin:0 0 1.45em}
+.center{text-align:center}
+.big{font-family:Georgia,serif;font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.55;color:#393340;margin:1.8em 0}
+.mark{background:linear-gradient(transparent 62%,#d4cef069 62%);padding:0 .08em}
+.whisper{color:var(--muted);font-style:italic}
+.dots{text-align:center;color:#b0a5b2;letter-spacing:.4em;margin:34px 0}
+.comfort{padding:20px;border-radius:18px;background:linear-gradient(135deg,#d5cff22e,#efcad929);border:1px solid #a79ab21a;margin:28px 0}
+.proud{margin:38px -12px;padding:34px 20px;text-align:center;border-radius:24px;background:linear-gradient(145deg,#d2cdf13d,#f1d1dd33)}
+.proud .heart{font-size:1.8rem;animation:beat 2.2s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.reveal{opacity:0;transform:translateY(18px);transition:.8s ease}.reveal.in{opacity:1;transform:none}
+.cat-note{margin:35px auto;width:min(330px,100%);background:#fff;border:1px solid #5a506018;border-radius:20px;padding:17px 19px;box-shadow:0 12px 28px #43384a12;transform:rotate(-1deg)}
+.cat{font-size:2.1rem;margin-bottom:5px}.cat-note small{color:#928795;line-height:1.6}
+.end{text-align:center;padding-top:36px}
+.smile{border:0;background:#3e3848;color:white;padding:14px 20px;border-radius:999px;cursor:pointer;box-shadow:0 10px 25px #4036472c;font-size:.94rem;transition:.25s}.smile:hover{transform:translateY(-2px)}
+.reply{display:none;margin-top:24px;font-family:Georgia,serif;font-size:1.18rem;line-height:1.7}.reply.show{display:block;animation:rise .7s ease both}
+.footer{text-align:center;color:#ffffff63;font-size:.75rem;padding:26px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.paper{border-radius:22px;padding:30px 20px}.proud{margin:34px -4px}.hero p{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* v3 cinematic transitions */
+.ambient{position:fixed;inset:-18%;z-index:-2;pointer-events:none;opacity:.45;background:radial-gradient(circle at 50% 45%,rgba(196,187,244,.15),transparent 28%);filter:blur(28px);transition:1.6s ease}
+body[data-mood="proud"] .ambient{opacity:.78;transform:scale(1.08);background:radial-gradient(circle at 50% 45%,rgba(244,210,190,.25),transparent 34%),radial-gradient(circle at 42% 62%,rgba(232,191,213,.19),transparent 30%)}
+body[data-mood="gentle"] .ambient{background:radial-gradient(circle at 50% 48%,rgba(197,190,244,.20),transparent 32%)}
+body[data-mood="quiet"] .ambient{opacity:.34;background:radial-gradient(circle at 50% 55%,rgba(177,184,235,.15),transparent 35%)}
+body[data-mood="warm"] .ambient{opacity:.65;background:radial-gradient(circle at 50% 47%,rgba(244,218,196,.22),transparent 35%)}
+.reveal{filter:blur(5px);transform:translateY(25px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}.reveal.in{filter:blur(0);transform:none}
+.chapter .big{opacity:.68;transform:translateY(8px) scale(.985);transition:1s ease}.chapter.in .big{opacity:1;transform:none}
+.proud{position:relative;overflow:hidden;transition:1.1s ease}.proud:before{content:"";position:absolute;inset:-60%;background:radial-gradient(circle,rgba(255,255,255,.52),transparent 33%);opacity:0;transform:scale(.55);transition:1.5s ease;pointer-events:none}.chapter.in .proud:before{opacity:.4;transform:scale(1)}
+.breathe{display:block;width:7px;height:7px;border-radius:50%;margin:22px auto;background:rgba(139,125,151,.38);animation:breathe 3.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.5);box-shadow:0 0 0 12px rgba(172,156,187,0)}}
+@media(prefers-reduced-motion:reduce){.ambient,.reveal,.chapter .big,.proud:before{transition:none!important;animation:none!important}.reveal{filter:none}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow"></div><div class="ambient"></div><div class="progress"><i id="bar"></i></div>
+
+<section class="hero" id="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">a little safe place for you</div>
+  <h1>For You,<br>On The Heavy Days 🤍</h1>
+  <p>ga harus dibaca buru-buru. buka pelan-pelan aja.<br>surat kecil ini ga minta apa-apa dari kamu.</p>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Buka surat">
+   <div class="env-back"></div><div class="env-letter">for you, sayangg 🤍</div><div class="flap"></div><div class="env-front"></div><div class="seal">♡</div>
+  </div>
+  <div class="hint">tap the envelope</div>
+ </div>
+</section>
+
+<main class="story" id="story"><article class="paper">
+<section class="chapter reveal" data-mood="quiet">
+ <div class="chapter-tag">01 · when your mind feels loud</div>
+ <p>sayangg...</p>
+ <p>aku sebenernya ga tau harus mulai ini dari mana hehe.</p>
+ <p>aku juga ga tau persis apa yang lagi berjalan di dalam kepala kamu sekarang.</p>
+ <p>mungkin ada banyak hal di sana.<br>mungkin ada yang bisa kamu jelasin,<br>ada yang lebih nyaman kamu simpan sendiri,<br>atau mungkin ada beberapa perasaan yang bahkan kamu sendiri bingung datangnya dari mana.</p>
+ <p class="big center"><span class="mark">and that's okay.</span></p>
+ <p>aku ga perlu tau semuanya untuk tetap peduli sama kamu.</p>
+ <p>aku juga ga mau bilang,<br><i>"jangan dipikirin."</i><br><i>"jangan sedih."</i><br>atau <i>"semangat dong."</i></p>
+ <p>karena aku tau kadang perasaan ga bekerja sesederhana itu.</p>
+ <p>kadang kita bisa capee tanpa tau kenapa.<br>kadang kepala bisa tiba-tiba ramai.<br>kadang kita ngerasa udah berusaha, tapi masih merasa kurang.<br>dan kadang kita cuma pengen nangis...</p>
+ <p class="whisper">tanpa benar-benar tau apa yang sedang kita tangisin.</p>
+</section>
+
+<section class="chapter reveal" data-mood="gentle">
+ <div class="chapter-tag">02 · you don't have to rush</div>
+ <span class="breathe"></span><div class="dots">• • •</div>
+ <p>jadi kalau kamu sedang berada di hari seperti itu...</p>
+ <p class="big center"><strong>it's okay, sayang.</strong></p>
+ <p>kamu ga harus buru-buru menjadi baik-baik aja.</p>
+ <p>kalau hari ini kamu cuma bisa berjalan sedikit lebih pelan,<br>ya pelan aja.</p>
+ <p>kalau kamu butuh berhenti sebentar,<br>berhenti dulu.</p>
+ <p>kalau kamu pengen diem,<br>diem dulu.</p>
+ <p>kalau kamu pengen nangis,<br>nangis aja.</p>
+ <p>ga semuanya harus langsung kamu mengerti.<br>ga semuanya harus langsung kamu selesaikan.</p>
+ <div class="comfort">dan please...<br><br><strong>jangan terlalu keras sama diri kamu sendiri yaa.</strong></div>
+ <p>aku tau mungkin terkadang lebih gampang buat kamu melihat apa yang masih kurang dari diri kamu.</p>
+ <p>hal-hal yang belum selesai.<br>hal-hal yang belum berjalan seperti yang kamu mau.<br>atau hal kecil yang kemudian berubah menjadi banyak pikiran di kepala kamu.</p>
+ <p>tapi aku berharap...</p>
+ <p>sesekali kamu bisa melihat diri kamu dari tempatku berdiri.</p>
+</section>
+
+<section class="chapter reveal" data-mood="proud">
+ <div class="chapter-tag">03 · from where i stand</div>
+ <p>karena aku melihat sesuatu yang mungkin kadang kamu sendiri lupa lihat.</p>
+ <p class="big center"><strong>you've been trying.</strong></p>
+ <p>dan aku lihat itu.</p>
+ <p>aku lihat kamu yang tetap menjalani hari meskipun ada saatnya pikiran kamu lagi penuh.</p>
+ <p>aku lihat kamu yang tetap mencoba meskipun mungkin di dalam kepala kamu sendiri sedang ada banyak hal yang berisik.</p>
+ <p>aku lihat kamu yang mungkin beberapa kali merasa capee...</p>
+ <p class="whisper">tapi somehow,</p>
+ <p>kamu selalu berhasil sampai ke hari berikutnya.</p>
+ <p>mungkin buat kamu itu bukan sesuatu yang istimewa.</p>
+ <p class="big center"><strong>but for me...<br>it is.</strong></p>
+ <div class="proud">
+   <div class="heart">🤍</div>
+   <p>dan karena itu aku pengen kamu tau satu hal.</p>
+   <p class="big"><span class="mark"><strong>aku bangga sama kamu.</strong></span></p>
+ </div>
+ <p>bukan cuma ketika kamu berhasil melakukan sesuatu.</p>
+ <p>bukan cuma ketika kamu produktif.</p>
+ <p>bukan cuma ketika kamu sedang happy, banyak cerita, ketawa, atau menjadi versi kamu yang paling kuat.</p>
+ <p>aku juga bangga sama kamu yang capee.</p>
+ <p>sama kamu yang bingung.</p>
+ <p>sama kamu yang kadang kehilangan energi.</p>
+ <p>sama kamu yang pikirannya tiba-tiba terlalu ramai.</p>
+ <p>bahkan sama kamu yang mungkin cuma berhasil melewati satu hari tanpa melakukan sebanyak yang kamu harapkan.</p>
+ <p class="big center"><strong>I'm still proud of you.</strong></p>
+ <p>karena menurutku...</p>
+ <p>kamu ga harus mencapai sesuatu dulu untuk pantas dibanggakan.</p>
+ <p>dan kalau suatu hari kamu lagi susah banget buat melihat hal baik dari diri kamu sendiri...</p>
+ <p>gapapa.</p>
+ <p class="big center"><strong>biar aku yang lihat dulu.</strong></p>
+ <p>kalau kamu lagi susah bilang,<br><i>"aku udah melakukan yang terbaik."</i></p>
+ <p>biar aku yang bilang:</p>
+ <div class="comfort"><strong>kamu udah berusaha, sayang.</strong><br><br>aku lihat itu.</div>
+</section>
+
+<section class="chapter reveal" data-mood="quiet">
+ <div class="chapter-tag">04 · be gentle with yourself</div>
+ <p>jadi please...</p>
+ <p class="big center"><strong>be a little gentler with yourself.</strong></p>
+ <p>kamu ga perlu menyelesaikan seluruh hidup kamu dalam satu malam.</p>
+ <p>satu hal kecil dulu.</p>
+ <p>lalu satu lagi kalau kamu masih punya tenaga.</p>
+ <p>dan kalau ternyata hari itu kamu udah ga punya tenaga?</p>
+ <p class="big center"><strong>yaudah.<br>istirahat.</strong></p>
+ <p>besok masih ada.</p>
+</section>
+
+<section class="chapter reveal" data-mood="gentle">
+ <div class="chapter-tag">05 · you don't owe me your energy</div>
+ <span class="breathe"></span><div class="dots">• • •</div>
+ <p>dan ada satu hal lagi yang pengen aku bilang...</p>
+ <p>kamu juga ga harus selalu punya energi buat aku.</p>
+ <p>kamu ga harus selalu punya cerita.</p>
+ <p>ga harus selalu membalas dengan panjang.</p>
+ <p>ga harus selalu terdengar ceria.</p>
+ <p>ga harus selalu menjadi orang yang menyenangkan.</p>
+ <p>bahkan kalau suatu hari kamu cuma bisa bilang,<br><i>"aku capee."</i></p>
+ <p class="big center"><strong>itu juga cukup.</strong></p>
+ <p>aku ga cuma seneng sama kamu ketika kamu lagi seru, cerewet, ketawa, atau punya banyak cerita.</p>
+ <p>aku juga mau menghargai versi kamu yang cuma pengen diam.</p>
+ <p>jadi kalau kamu mau cerita...</p><p><strong>aku dengerin.</strong></p>
+ <p>kalau kamu mau ditemenin...</p><p><strong>aku temenin.</strong></p>
+ <p>kalau kamu cuma pengen ngobrol random supaya kepala kamu sedikit lebih sepi...</p><p><strong>boleh.</strong></p>
+ <p>dan kalau kamu butuh waktu untuk diri kamu sendiri...</p>
+ <p class="big center"><strong>that's okay too.</strong></p>
+ <p>aku akan belajar mengerti.</p>
+ <p>aku mungkin ga selalu punya kata-kata yang paling tepat.</p>
+ <p>kadang aku mungkin terlalu khawatir.</p>
+ <p>kadang aku mungkin bingung harus melakukan apa.</p>
+ <p>dan mungkin ada saatnya aku salah memahami kamu.</p>
+ <p class="whisper">but I'm learning.</p>
+ <p>pelan-pelan.</p>
+</section>
+
+<section class="chapter reveal" data-mood="warm">
+ <div class="chapter-tag">06 · what i actually wish for you</div>
+ <p>karena yang paling aku pengenin sebenarnya sederhana...</p>
+ <p class="big center"><strong>aku pengen kamu baik-baik aja.</strong></p>
+ <p>bukan <i>baik-baik aja</i> yang harus selalu senyum.</p>
+ <p>bukan <i>baik-baik aja</i> yang berarti kamu ga boleh sedih.</p>
+ <p>tapi baik-baik aja dalam arti...</p>
+ <p>kamu tetap menjaga diri kamu.</p>
+ <p>tetap makan.</p>
+ <p>tetap istirahat.</p>
+ <p>tetap kasih sedikit ruang buat diri kamu bernapas.</p>
+ <p>dan tetap inget kalau kamu juga pantas diperlakukan dengan lembut...</p>
+ <p class="big center"><strong>terutama oleh diri kamu sendiri.</strong></p>
+ <div class="cat-note center">
+   <div class="cat">🐈‍⬛</div>
+   <small>tiny cat checkpoint:<br>minum dulu kalau belum. iya, ini bagian dari surat 😭</small>
+ </div>
+</section>
+
+<section class="chapter reveal" data-mood="proud">
+ <div class="chapter-tag">07 · if another heavy day comes</div>
+ <span class="breathe"></span><div class="dots">• • •</div>
+ <p>aku ga tau besok akan seperti apa.</p>
+ <p>tapi kalau suatu saat datang lagi hari ketika semuanya terasa terlalu ramai...</p>
+ <p>aku harap kamu inget surat kecil ini.</p>
+ <p>dan inget kalau somewhere...</p>
+ <p>ada satu manusia yang mungkin kadang ngeselin 😭</p>
+ <p>kadang terlalu khawatir,</p>
+ <p>kadang juga ga tau harus ngomong apa...</p>
+ <p>tapi dia selalu berharap hal-hal baik datang ke kamu.</p>
+ <p>dia seneng ketika kamu seneng.</p>
+ <p>dia seneng denger kamu ketawa.</p>
+ <p>dia seneng denger cerita-cerita kecil kamu.</p>
+ <p>dan yang paling penting...</p>
+ <p class="big center"><strong>dia bangga sama kamu.</strong></p>
+ <p class="center whisper">on your good days.<br>on your messy days.<br>on the days when you feel like you can handle everything...<br>and on the days when you don't.</p>
+ <p class="big center"><strong>you don't have to earn that.</strong></p>
+ <div class="proud">
+   <div class="heart">🤍</div>
+   <p class="big"><strong>I'm already proud of you.<br>right here.<br>right now.</strong></p>
+ </div>
+ <p>jadi hari ini...</p>
+ <p>pelan-pelan aja ya, sayangg.</p>
+ <p>ga perlu buru-buru.</p>
+ <p>ga perlu memenangkan semuanya hari ini.</p>
+ <p class="big center"><strong>one thing at a time.</strong></p>
+ <p>dan kalau hari ini ternyata satu-satunya hal yang berhasil kamu lakukan adalah bertahan sampai malam...</p>
+ <p class="big center"><strong>then I'm still proud of you. 🤍</strong></p>
+ <p style="margin-top:42px">always rooting for you,<br>in my own silly little way.</p>
+ <p class="whisper">hehe.</p>
+</section>
+
+<section class="end reveal">
+ <p><strong>and hey...</strong></p>
+ <p>before you close this—</p>
+ <p>senyum dikit dong.</p>
+ <p>dikit aja.</p>
+ <p>...</p>
+ <p>jangan banyak-banyak.</p>
+ <p>nanti geer aku merasa suratku berhasil 😭</p>
+ <button class="smile" id="smile">udah senyum dikit kok 🤏🏻</button>
+ <div class="reply" id="reply">nah... segitu aja cukup 😭🤍<br><br><strong>take care of my favorite human, okay?</strong></div>
+</section>
+</article><div class="footer">made quietly, with a lot of care 🤍</div></main>
+
+<script>
+const env=document.getElementById("env"),story=document.getElementById("story");
+function openLetter(){
+ if(env.classList.contains("open"))return;
+ env.classList.add("open");
+ setTimeout(()=>{story.classList.add("show");setTimeout(()=>story.scrollIntoView({behavior:"smooth"}),80)},720);
+}
+env.onclick=openLetter;env.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}};
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.mood)document.body.dataset.mood=e.target.dataset.mood}}),{threshold:.20,rootMargin:"-10% 0px -35% 0px"});
+document.querySelectorAll(".reveal").forEach(x=>obs.observe(x));
+document.getElementById("smile").onclick=function(){document.getElementById("reply").classList.add("show");this.textContent="ketahuan 😭";this.disabled=true};
+addEventListener("scroll",()=>{let d=document.documentElement,m=d.scrollHeight-d.clientHeight;document.getElementById("bar").style.width=(m?d.scrollTop/m*100:0)+"%"},{passive:true});
+</script>
+</body></html>

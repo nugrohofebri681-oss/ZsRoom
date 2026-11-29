@@ -142,15 +142,17 @@ async function shot(page, name) { if (shotsDir) await page.screenshot({ path: `$
     await drain(page);
     return opened ? 'door prompt opened' : 'bounded';
   });
-  await test('interaction: mirror (original line + pose + return)', async () => {
+  await test('interaction: mirror (original line + vignette pop-up + close)', async () => {
     await page.evaluate(() => ZR.player.place(1145, 465, 'right'));
     await page.keyboard.press('KeyE'); await page.waitForTimeout(150);
     const txt = await page.evaluate(() => (ZR.dlg.advance(), document.getElementById('dText').textContent));
     assert(txt.includes('cantik bangeeet'), 'mirror line: ' + txt);
-    assert((await S(page)).pose === 'mirror', 'pose');
-    await shot(page, '03_mirror_pose');
+    const vg = await page.evaluate(() => ({ id: ZR.vignette.current, on: document.getElementById('vignette').classList.contains('on'), pose: ZR.player.pose, dir: ZR.player.dir }));
+    assert(vg.id === 'mirror' && vg.on && vg.pose === null, 'vignette pop-up instead of stacked pose ' + JSON.stringify(vg));
+    assert(vg.dir === 'right', 'Zila faces the mirror');
+    await shot(page, '03_mirror_vignette');
     await drain(page);
-    assert((await S(page)).pose === null, 'stood up');
+    assert(!(await page.evaluate(() => document.getElementById('vignette').classList.contains('on'))), 'pop-up closed');
   });
   await test('NPC Oyen: talk + pet advances quest & daily routine', async () => {
     await interactAt(page, 'cat');

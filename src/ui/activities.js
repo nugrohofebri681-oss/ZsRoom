@@ -39,7 +39,7 @@
       openOverlay('sleepMenu');
       const panel = ZR.$('sleepChoicesPanel'), load = ZR.$('sleepLoading'), call = ZR.$('callFebri');
       const showPanel = () => { panel.style.display = 'block'; load.style.display = 'none'; call.style.display = 'none'; };
-      const showCall = () => { panel.style.display = 'none'; load.style.display = 'none'; call.style.display = 'block'; ZR.$('sleepNowBtn').focus(); };
+      const showCall = () => { if (ZR.vignette.current) ZR.vignette.show('bed_call'); panel.style.display = 'none'; load.style.display = 'none'; call.style.display = 'block'; ZR.$('sleepNowBtn').focus(); };
       showPanel();
       const done = (v) => { cleanup(); closeOverlay('sleepMenu'); resolve(v); };
       const onPick = async (e) => {
@@ -75,7 +75,8 @@
   };
   /* phone hotbar: call screen without the bed */
   A.callFebri = function () {
-    return ZR.menus.open(`<div class="callTitle" style="text-align:center">📞 TELPON FEBRI</div><p style="text-align:center">Telpon lewat mana yaa?</p>
+    const vg = ZR.vignette.art('phone_call');
+    return ZR.menus.open(`${vg && !vg.interim ? `<img src="${vg.src}" alt="Telpon Febri" style="width:100%;border:3px solid #0c0810;margin-bottom:8px">` : ''}<div class="callTitle" style="text-align:center">📞 TELPON FEBRI</div><p style="text-align:center">Telpon lewat mana yaa?</p>
       <div class="callBtns">${Object.entries(A.CALL_URLS).map(([k, u]) => `<a class="callBtn" data-call="${k}" href="${u}" target="_blank" rel="noopener">${k === 'hellotalk' ? 'HelloTalk' : 'WhatsApp'}</a>`).join('')}</div>
       <button class="linkbtn" data-a="close">nanti dulu deh...</button>`, (box) => {
       box.querySelectorAll('[data-call]').forEach((a) => a.addEventListener('click', () => { A.openCallApp(a.dataset.call); ZR.menus.close(); }));
@@ -229,7 +230,7 @@
   A.selfie = function (itemId) {
     return new Promise((resolve) => {
       ZR.menus.open(`<h2>📱 PAP DULU DONGG</h2><p style="text-align:center" id="sfSub">siap-siap selfie hehe...</p>
-        <div class="selfie"><img class="z" src="assets/img/ui/portrait_zila.png" alt="Zila"><img class="it" src="${ZR.data.ITEMS[itemId].icon}" alt=""><div class="cd" id="sfCd">1... 2... 3...</div><div class="flash" id="sfFlash"></div></div>`);
+        <div class="selfie">${ZR.data.VIGNETTES_DELIVERED.includes('mixue_selfie') ? '<img src="assets/img/vignettes/mixue_selfie.webp" alt="Zila selfie" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">' : '<img class="z" src="assets/img/ui/portrait_zila.png" alt="Zila">'}<img class="it" src="${ZR.data.ITEMS[itemId].icon}" alt=""><div class="cd" id="sfCd">1... 2... 3...</div><div class="flash" id="sfFlash"></div></div>`);
       setTimeout(() => { const c = ZR.$('sfCd'); if (c) c.textContent = 'senyum sayangg ♡'; }, 850);
       setTimeout(() => {
         const f = ZR.$('sfFlash'); if (f) { f.classList.add('go'); ZR.$('sfCd').textContent = 'cekrek! 📸'; ZR.$('sfSub').textContent = 'pap terkirim hehe 🤍'; }

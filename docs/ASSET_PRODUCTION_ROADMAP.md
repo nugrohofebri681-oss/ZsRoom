@@ -20,7 +20,7 @@ Konvensi umum (berlaku untuk semua baris kecuali dinyatakan lain):
 | ID | Aset | Dimensi (@1× / @2×) | Perspektif | Anchor | Collision | Animasi | Layer | Kriteria penerimaan |
 |---|---|---|---|---|---|---|---|---|
 | R-ZILA-01 | Zila walk/idle/run sheet | sel 96×112 / 192×224; 4 arah | 3/4 (depan/samping/belakang) | bawah-tengah (kaki) | 34×22 di kaki | walk 8, idle 4, run 6 per arah | 1 sheet + JSON | identitas = potret; tinggi tubuh 104/208 px; frame seragam; tidak ada lubang alpha |
-| R-ZILA-02 | 8 pose interaksi (desk, vanity, bed, bookshelf, mirror, wardrobe, table, cat) | sesuai rect original × 2 (mis. vanity 286×233 → 572×466) | 3/4 | kiri-atas rect | n/a | 2–4 frame loop | tanpa bubble (bubble = UI) | menempel tepat di furnitur lukisan; skala = R-ZILA-01 |
+| R-ZILA-02 | **Digantikan:** 28 vignette pop-up interaksi (desk, vanity, bed, Oyen, Mixue, Dimsum…) | 1600×1000 master / 960×600 WebP | close-up eye-level ±20° | n/a | n/a | statis | opaque | lihat `CODEX_ART_BRIEF_VIGNETTES.md` |
 | R-ZILA-03 | Pose Zila + Oyen (warna sesuai keputusan) | 150×175 / 300×350 | 3/4 | kiri-atas rect | n/a | 3 frame (elus) | alpha | warna Oyen identik di semua aset |
 | R-ZILA-04 | Ekspresi potret ×7 | 256×256 / 512×512 | bust ¾ depan | n/a | n/a | — | alpha | netral, senang, ketawa, 😭 sedih, ngantuk, kaget, malu; identik dengan potret original |
 | R-FEB-01 | Febri sprite + potret | sama R-ZILA-01/04 | | | | walk/idle | | gaya sama; **impor dari build Jogja/Sabang milik pemilik setelah review** |

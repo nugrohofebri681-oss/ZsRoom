@@ -66,7 +66,7 @@
     if (ZR.busy || !W.current) return;
     ZR.player.cancelPath(); ZR.input.clear();
     const sc = W.current;
-    return ZR.lock(async () => { ZR.audio.sfx('select'); await sc.interact(id); }).catch((e) => console.error('[ZR] interaction', id, e));
+    return ZR.lock(async () => { ZR.audio.sfx('select'); try { await sc.interact(id); } finally { ZR.vignette.hide(); } }).catch((e) => console.error('[ZR] interaction', id, e));
   };
   W.tryInteract = function () { const o = W.nearest(); if (o) W.runInteraction(o.id); };
 

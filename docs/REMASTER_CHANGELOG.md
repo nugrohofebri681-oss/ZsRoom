@@ -1,5 +1,10 @@
 # REMASTER CHANGELOG
 
+## v9.1.0 — interaction vignettes
+* Pose interaksi tidak lagi ditumpuk di atas lukisan: Zila tetap di dunia menghadap objek, close-up tampil di jendela pop-up 16:10 di atas dialog (`src/ui/vignette.js`).
+* 28 slot vignette (kamar, Oyen, Mixue, Dimsum, telpon); pose v8.1 jadi art sementara; brief Codex di `docs/CODEX_ART_BRIEF_VIGNETTES.md`.
+* Foto mode menampilkan pratinjau; tombol telpon jadi tautan nyata (kompatibel artifact/web view).
+
 ## v9.0.0-remaster — 2026-11-29  (branch `remaster/zila-room-hd`, base `1d9399f`)
 
 ### Preservasi

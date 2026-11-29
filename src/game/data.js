@@ -150,6 +150,42 @@
       { id: 'jogja', name: 'Yogyakarta', status: 'planned', icon: '🏯' }
     ] }
   ];
+  /* ---------- interaction vignettes (pop-up illustrations). Commissioned art: see
+     docs/CODEX_ART_BRIEF_VIGNETTES.md. 'interim' = original v8.1 pose shown until delivery. */
+  const pose = (k) => `assets/img/chars/zila_pose_${k}.png`;
+  D.VIGNETTES = {
+    desk_laptop: { caption: 'Meja belajar · ZILA-PC', interim: pose('desk') },
+    vanity_makeup: { caption: 'Meja rias · dempul mode', interim: pose('vanity') },
+    vanity_done: { caption: 'Cantiknyaaa 💗', interim: pose('vanity') },
+    bed_cant_sleep: { caption: 'Kasur · ga bisa tidur', interim: pose('bed') },
+    bed_call: { caption: 'Telpon sayang 📞', interim: pose('bed') },
+    bed_sleep: { caption: 'Zzz...', interim: pose('bed') },
+    bookshelf: { caption: 'Rak buku', interim: pose('bookshelf') },
+    mirror: { caption: 'Cermin', interim: pose('mirror') },
+    wardrobe: { caption: 'Lemari · pilih outfit', interim: pose('wardrobe') },
+    table_candles: { caption: 'Meja kecil · lilin', interim: pose('table') },
+    oyen_talk: { caption: 'Oyen', interim: pose('cat') },
+    oyen_pet: { caption: 'Elus-elus Oyen', interim: pose('cat') },
+    oyen_feed: { caption: 'Makan dulu, Oyen', interim: null },
+    oyen_play: { caption: 'Main bola benang', interim: null },
+    catbed_sleep: { caption: 'Kasur kucing', interim: null },
+    window_day: { caption: 'Jendela · siang', interim: null },
+    window_night: { caption: 'Jendela · malam', interim: null },
+    nightstand: { caption: 'Meja lampu', interim: null },
+    plants_water: { caption: 'Siram tanaman', interim: null },
+    mixue_order: { caption: 'Kasir Mixue', interim: null },
+    mixue_selfie: { caption: 'Pap dulu dongg', interim: null },
+    mixue_eat_twin: { caption: 'Twin Topping Milk Tea', interim: null },
+    mixue_eat_ochoco: { caption: 'O-Choco Lucky Sundae', interim: null },
+    mixue_eat_original: { caption: 'Es Krim Original', interim: null },
+    mixue_mascot: { caption: 'Foto bareng Snow King', interim: null },
+    dimsum_cashier: { caption: 'Kasir dimsum', interim: null },
+    dimsum_steam: { caption: 'Kukusan dimsum', interim: null },
+    phone_call: { caption: 'Telpon Febri', interim: null }
+  };
+  /* add an id here after its art is reviewed & placed at assets/img/vignettes/<id>.webp */
+  D.VIGNETTES_DELIVERED = [];
+
   D.XP_LEVELS = [0, 50, 130, 240, 380, 560, 780, 1050, 1400, 1800];
   D.WEEKDAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 })();

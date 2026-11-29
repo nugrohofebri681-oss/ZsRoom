@@ -80,9 +80,12 @@
     return 'cuddle';
   };
 
-  async function posed(id, fn) {
-    P().setPose(id);
-    try { await fn(); } finally { P().stand(scene.poseExits[id]); }
+  /* Zila stays in the room facing the object; the close-up appears as a pop-up vignette
+     (the v8.1 pose sprites are no longer stacked on top of the painting). */
+  async function posed(objId, vid, fn) {
+    const o = scene.interactables.find((x) => x.id === objId);
+    if (o) P().faceToward(o);
+    return ZR.vignette.during(vid, fn);
   }
   const once = (key) => { const d = S(); if (d.flags[key] === d.day) return false; d.flags[key] = d.day; return true; };
 
@@ -90,60 +93,61 @@
     const lines = L(), d = S();
     switch (id) {
       case 'bed':
-        return posed('bed', async () => {
+        return posed('bed', 'bed_cant_sleep', async () => {
           await ZR.dlg.say(lines.bed);
           const r = await ZR.activities.sleepMenu();
-          if (r === 'sleep') await ZR.activities.sleep('bed');
+          if (r === 'sleep') { ZR.vignette.show('bed_sleep'); await ZR.activities.sleep('bed'); }
         });
       case 'nightstand': {
         const extra = ZR.time.phase() === 'night' ? ZR.data.TIME_LINES.nightstand.night : [];
-        return ZR.dlg.say(lines.nightstand.concat(extra.slice(1)));
+        return posed('nightstand', 'nightstand', () => ZR.dlg.say(lines.nightstand.concat(extra.slice(1))));
       }
       case 'window': {
         const ph = ZR.time.phase(), key = ph === 'dusk' || ph === 'night' ? 'night' : ph;
         ZR.emit('act:window');
-        return ZR.dlg.say(ZR.data.TIME_LINES.window[key] || lines.window);
+        return posed('window', key === 'night' || key === 'dawn' ? 'window_night' : 'window_day', () => ZR.dlg.say(ZR.data.TIME_LINES.window[key] || lines.window));
       }
       case 'vanity':
-        return posed('vanity', async () => {
+        return posed('vanity', 'vanity_makeup', async () => {
           await ZR.dlg.say(lines.vanity);
           await ZR.activities.makeup();
+          ZR.vignette.show('vanity_done');
           ZR.fx.spawn('sparkle', 800, 300, 10); ZR.audio.sfx('sparkle');
           await ZR.dlg.say(lines.vanityDone);
           if (once('makeupDay')) { ZR.state.add('mood', 10); ZR.state.addXp(5); }
           ZR.emit('act:makeup');
         });
       case 'wardrobe':
-        return posed('wardrobe', async () => {
+        return posed('wardrobe', 'wardrobe', async () => {
           if (d.flags.outfitDay === d.day) await ZR.dlg.say(['Outfit hari ini udah dipilih hehe.', 'Mau ganti lagi?']);
           else await ZR.dlg.say(lines.wardrobe);
           await ZR.activities.outfit();
         });
       case 'mirror':
-        return posed('mirror', async () => {
+        return posed('mirror', 'mirror', async () => {
           await ZR.dlg.say(lines.mirror);
           ZR.fx.spawn('heart', 1240, 300, 4);
           if (once('mirrorDay')) ZR.state.add('mood', 4);
           ZR.emit('act:mirror');
         });
       case 'desk':
-        return posed('desk', async () => {
+        return posed('desk', 'desk_laptop', async () => {
           if (!d.flags.deskIntro) { d.flags.deskIntro = 1; await ZR.dlg.say(lines.desk); }   // v8.1 desk lines were unreachable
           await ZR.dlg.say(lines.deskLaptop);
           await ZR.activities.laptop();
         });
       case 'bookshelf':
-        return posed('bookshelf', () => ZR.dlg.say(lines.bookshelf));
+        return posed('bookshelf', 'bookshelf', () => ZR.dlg.say(lines.bookshelf));
       case 'cat':
-        return posed('cat', oyen);
+        return posed('cat', 'oyen_talk', oyen);
       case 'catbed':
         ZR.fx.spawn('z', 1125, 612, 2); ZR.audio.sfx('purr');
-        return ZR.dlg.say(lines.catbed);
+        return posed('catbed', 'catbed_sleep', () => ZR.dlg.say(lines.catbed));
       case 'table':
-        return posed('table', () => ZR.dlg.say(lines.table));
+        return posed('table', 'table_candles', () => ZR.dlg.say(lines.table));
       case 'plants':
         if (once('plantsDay')) {
-          await ZR.dlg.say(['Siram tanaman dulu...', 'Tumbuh yang subur yaa, kalian 🌿']);
+          await posed('plants', 'plants_water', () => ZR.dlg.say(['Siram tanaman dulu...', 'Tumbuh yang subur yaa, kalian 🌿']));
           ZR.state.add('mood', 4); ZR.state.addXp(4); ZR.fx.spawn('sparkle', 760, 760, 6);
           ZR.emit('act:plants');
         } else await ZR.dlg.say(['Tanamannya udah disiram hari ini.', 'Daunnya seger banget hehe.']);
@@ -165,6 +169,7 @@
       { label: 'Udahan dulu', value: null }
     ]);
     if (choice === 'pet') {
+      ZR.vignette.show('oyen_pet');
       ZR.audio.sfx('purr'); ZR.fx.spawn('heart', 935, 500, 5);
       await ZR.dlg.say(D.petted.map((t, i) => (i === 0 ? { who: 'Oyen', text: t } : t)));
       if (o.pettedDay !== day) { o.pettedDay = day; o.affection = Math.min(100, o.affection + 5); ZR.state.add('mood', 6); }
@@ -172,10 +177,12 @@
     } else if (choice === 'feed') {
       if (o.fedDay === day) return ZR.dlg.say(D.alreadyFed);
       o.fedDay = day; o.affection = Math.min(100, o.affection + 8);
+      ZR.vignette.show('oyen_feed');
       ZR.audio.sfx('eat'); ZR.fx.spawn('heart', 935, 500, 3);
       await ZR.dlg.say(D.fed.map((t, i) => (i === 0 ? { who: 'Oyen', text: t } : t)));
       ZR.state.add('mood', 5); ZR.state.addXp(5); ZR.emit('oyen:feed');
     } else if (choice === 'play') {
+      ZR.vignette.show('oyen_play');
       const wins = await ZR.activities.oyenPlay();
       await ZR.dlg.say((wins >= 2 ? D.playedWin : D.playedLose).map((t, i) => (i === 0 ? { who: 'Oyen', text: t } : t)));
       if (o.playedDay !== day) { o.playedDay = day; ZR.state.add('mood', 4 + wins * 3); ZR.state.add('energy', -5); ZR.state.addXp(4 + wins * 2); }
@@ -203,14 +210,6 @@
     if (p.y > 852 && !ZR.busy && !ZR.dlg.open()) ZR.world.runInteraction('door');
   };
 
-  /* While the v8.1 'cat' pose is shown (it contains its own Oyen), cover the painted Oyen with clean
-     rug texture from the same rows so the scene doesn't show two cats. Runtime only; art untouched. */
-  scene.drawUnder = function (X) {
-    if (P().pose !== 'cat') return;
-    const im = ZR.assets.get(scene.image); if (!im) return;
-    const ox = scene.origin[0], oy = scene.origin[1];
-    X.drawImage(im, 760 - ox, 496 - oy, 86, 122, 902, 496, 86, 122);
-  };
   let zAcc = 0, meowAcc = 0, dustAcc = 0;
   scene.update = function (dt) {
     zAcc += dt; meowAcc += dt; dustAcc += dt;

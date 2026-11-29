@@ -26,6 +26,7 @@
     const m = S().mixue;
     if (id === 'counter') {
       if (m.carry) return ZR.dlg.say(['Habisin dulu yang ini hehe.', 'Mejanya di sebelah kanan.']);
+      ZR.vignette.show('mixue_order');
       await ZR.dlg.say(V().counter);
       const r = await ZR.activities.mixueMenu();
       if (!r) return;
@@ -45,6 +46,7 @@
       await ZR.dlg.say(V().pap);
       await ZR.activities.selfie(item);
       await ZR.dlg.say(V().papSent);
+      ZR.vignette.show('mixue_eat_' + item);
       await ZR.activities.eat(item);
       m.carry = null;
       if (!m.consumed.includes(item)) m.consumed.push(item);
@@ -54,6 +56,7 @@
       return ZR.dlg.say(V().eatDone.concat(full ? V().full : []));
     }
     if (id === 'mascot') {
+      ZR.vignette.show('mixue_mascot');
       await ZR.dlg.say(V().mascot);
       const ok = await ZR.dlg.choose('Foto bareng Snow King?', [{ label: '📸 Foto!', value: true }, { label: 'Nanti aja', value: false }]);
       if (ok) {

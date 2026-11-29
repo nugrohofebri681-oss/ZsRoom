@@ -27,6 +27,7 @@
   scene.interact = async function (id) {
     if (id === 'pos') {
       if (!behind()) return ZR.dlg.say(['Mesin kasirnya di balik meja.', 'Jalur staf ada di sebelah kanan meja.']);
+      ZR.vignette.show('dimsum_cashier');
       const name = await ZR.activities.dimsumPOS();
       if (name) {
         ZR.fx.spawn('heart', 750, 520, 3);
@@ -37,7 +38,7 @@
       return;
     }
     if (id === 'customer') return ZR.dlg.say([{ who: order().name, text: order().line }, behind() ? 'Siap, aku catat di kasir yaa.' : 'Aku ke belakang kasir dulu ya, lewat jalur staf di kanan.']);
-    if (id === 'steam') { ZR.fx.spawn('steam', 680, 290, 6); return ZR.dlg.say(ZR.data.V9_LINES.steam); }
+    if (id === 'steam') { ZR.fx.spawn('steam', 680, 290, 6); ZR.vignette.show('dimsum_steam'); return ZR.dlg.say(ZR.data.V9_LINES.steam); }
     if (id === 'table') return ZR.dlg.say(ZR.data.V9_LINES.dsTable);
     if (id === 'exit') {
       await ZR.dlg.say(['Shift hari ini cukup dulu.', 'Pulang ke kamar yuk hehe.']);

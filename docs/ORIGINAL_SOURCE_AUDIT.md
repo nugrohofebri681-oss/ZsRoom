@@ -8,7 +8,7 @@
 | Commit original yang dipakai | **`1d9399f99c7b54c8fa4941ecf0b7e51179ec8d86`** (2026-09-09, "Add files via upload") |
 | File | `zilas-room-v8.1-approved-interaction-assets.html` (7.909.308 byte, 397 baris) |
 | Judul internal | *Zila's Room — Approved Interaction Assets v8.1* |
-| Backup | Tag git **`original-v8.1`** → `1d9399f`; salinan identik byte-per-byte dapat dimainkan di `original/index.html` pada branch remaster |
+| Backup | Branch remote **`backup/original-v8.1`** → `1d9399f` (push tag diblokir proxy git sesi ini; tag `original-v8.1` dibuat lokal, bisa dibuat pemilik dengan `git tag original-v8.1 1d9399f && git push origin original-v8.1`); salinan identik byte-per-byte dapat dimainkan di `original/index.html` pada branch remaster |
 | Branch remaster | **`remaster/zila-room-hd`** (bercabang langsung dari `1d9399f`, sehingga riwayat original tetap utuh) |
 | Branch `main` | Tidak disentuh |
 
@@ -53,7 +53,7 @@ Keputusan: `1d9399f` dipakai sebagai fondasi karena (a) paling awal, (b) dapat d
 ## 5. Preservasi
 
 ```
-git tag original-v8.1 1d9399f          # pointer permanen ke versi original
-original/index.html                     # byte-identik, tetap bisa dimainkan
+backup/original-v8.1  (branch remote)   # pointer permanen ke versi original 1d9399f
+original/index.html                      # byte-identik, tetap bisa dimainkan
 ```
 Tes otomatis `original v8.1 build still loads` memastikan backup tetap berjalan tanpa error.

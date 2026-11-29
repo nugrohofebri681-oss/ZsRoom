@@ -1,6 +1,6 @@
 # Zila's Room — Remaster (ZsRoom v9)
 
-Remaster premium dari **Zila's Room v8.1** (commit original `1d9399f`, tag `original-v8.1`). Kamar, karakter, dialog, dan suasana original dipertahankan; sistem game dibangun ulang supaya benar-benar hidup: kamera, tap-to-move, waktu & cahaya, Oyen yang punya rutinitas, quest, save, audio, kontrol mobile, plus Mixue & Toko Dimsum dari build pemilik.
+Remaster premium dari **Zila's Room v8.1** (commit original `1d9399f`, branch `backup/original-v8.1`). Kamar, karakter, dialog, dan suasana original dipertahankan; sistem game dibangun ulang supaya benar-benar hidup: kamera, tap-to-move, waktu & cahaya, Oyen yang punya rutinitas, quest, save, audio, kontrol mobile, plus Mixue & Toko Dimsum dari build pemilik.
 
 ![after](docs/screenshots/after_desktop_morning.jpg)
 

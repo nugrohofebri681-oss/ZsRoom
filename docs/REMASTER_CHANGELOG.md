@@ -3,7 +3,7 @@
 ## v9.0.0-remaster — 2026-11-29  (branch `remaster/zila-room-hd`, base `1d9399f`)
 
 ### Preservasi
-* Tag `original-v8.1` → `1d9399f`; original byte-identik di `original/index.html`, dapat dimainkan dari layar judul.
+* Branch `backup/original-v8.1` → `1d9399f`; original byte-identik di `original/index.html`, dapat dimainkan dari layar judul.
 
 ### Aset (perbaikan teknis, identitas tidak berubah)
 * Ekstraksi 25 gambar + 3 aplikasi dari base64 inline → file terpisah; WebP untuk latar.

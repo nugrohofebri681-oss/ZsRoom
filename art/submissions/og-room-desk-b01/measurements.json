@@ -1,0 +1,58 @@
+{
+  "legacyDrawRectWorldXYWH": [
+    350,
+    566,
+    185,
+    164
+  ],
+  "legacyInteractionAnchorWorld": [
+    442,
+    735
+  ],
+  "legacyInteractionAnchorMasterXY": [
+    131.2864864864865,
+    241.1341463414634
+  ],
+  "chairSeatRegistrationWorldApproxXY": [
+    418,
+    655
+  ],
+  "chairSeatRegistrationMasterApproxXY": [
+    97,
+    127
+  ],
+  "artwork": {
+    "maroon": {
+      "rawSize": [
+        1100,
+        1430
+      ],
+      "canvas": [
+        264,
+        234
+      ],
+      "visibleBounds": [
+        56,
+        2,
+        139,
+        111
+      ]
+    },
+    "cream": {
+      "rawSize": [
+        1100,
+        1430
+      ],
+      "canvas": [
+        264,
+        234
+      ],
+      "visibleBounds": [
+        56,
+        2,
+        139,
+        111
+      ]
+    }
+  }
+}

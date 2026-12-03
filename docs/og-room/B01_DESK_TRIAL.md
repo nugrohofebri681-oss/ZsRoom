@@ -3,7 +3,7 @@
 This branch **does not approve or integrate** Codex artwork into production. It is an isolated, reversible game-camera visual test atop **Draft PR #56** / `codex/art/og-desk-batch-01`, which itself sits on **Claude room layer 2 PR #54**.
 
 ## How to try
-1. Open: https://raw.githack.com/nugrohofebri681-oss/ZsRoom/chatgpt/og-room-desk-b01-trial/index.html?fresh
+1. Open: https://raw.githack.com/nugrohofebri681-oss/ZsRoom/preview-og-desk-b01-trial/index.html?fresh
 2. Go to **Lemari** in the room, select **Dress maroon** or **Atasan maroon + rok cream** and press **Pakai yang ini**. Leave wardrobe dialog.
 3. Approach **meja belajar** and use the normal interaction button (**A** on mobile / **E** on desktop) to sit. This uses the real gameplay `setPose('desk')` path.
 4. While seated, the small `B01: sprite baru` toggle appears in the upper right. Tap it to switch to the original pink desk composite (`B01: pink lama`), and tap again to compare.

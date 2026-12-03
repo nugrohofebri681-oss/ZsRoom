@@ -43,6 +43,7 @@
   const EFFECT = {
     cat: [6, 0], vanity: [8, -3], wardrobe: [5, 0], mirror: [4, 0], window: [3, 0], desk: [3, -2],
     book: [6, -2], lamp: [2, 0], tea: [2, 10], bed: [2, 22], journal: [4, 0],
+    study: [5, -4], photos: [5, 0], rest: [1, 12],
   };
 
   const T = () => ZILA_LINES.room;          // all lines live in kamar/dialog.js
@@ -82,7 +83,7 @@
   <div class="zrWing" id="zrHudL">
     <section class="zrPanelBox">
       <div class="zrProfile">
-        <div class="zrAvatar"><img alt="" src="${(window.CHAR && CHAR.down && CHAR.down[0]) || 'assets/bersama/zila-klasik-down-1.png'}"></div>
+        <div class="zrAvatar" id="zrAvatar"></div>
         <div><div class="zrName">ZILA</div><div class="zrMoodWord" id="zrMoodWord"></div></div>
       </div>
       <div class="zrStat"><span class="ic">♥</span><div class="zrBar mood" id="zrMoodBar"><i></i></div><span id="zrMoodVal"></span></div>
@@ -123,14 +124,7 @@
   <div class="zrDeckCtx" id="zrDeckCtx"></div>
 </div>
 <div id="zrToast" class="zrPanelBox" role="status" aria-live="polite"></div>
-<section id="zrPanel" role="dialog" aria-modal="true" aria-labelledby="zrPTitle">
-  <div class="zrPanelBox">
-    <div class="zrPTop"><span id="zrPTitle"></span><button class="zrIconBtn" id="zrPClose">Tutup ×</button></div>
-    <div class="zrPBody"><div class="zrPIcon" id="zrPIcon"></div><div class="zrPText" id="zrPText"></div></div>
-    <div class="zrPChoices" id="zrPChoices"></div>
-  </div>
-</section>
-<section id="zrMoment" role="dialog" aria-modal="true" aria-label="Momen spesial"><div class="card" id="zrMomentCard"></div></section>`);
+`);
 
   // ------------------------------------------------------------- the view
   // Maps logical 1536x1024 coordinates to CSS pixels inside #shell.
@@ -226,13 +220,21 @@
     }
   }
 
-  let hudShown = '', avatarOutfit = '';
-  const avatar = document.querySelector('#zrHudL .zrAvatar img');
+  let hudShown = '';
+  // Profile picture: a portrait crest (kamar/ui.js), not a shrunken walk sprite.
+  // Its expression follows mood and energy; activities can override it briefly.
+  const avatar = ZUI.portrait({ who: 'zila', expr: 'netral', size: '', label: false });
+  $('zrAvatar').replaceWith(avatar); avatar.id = 'zrAvatar'; avatar.classList.add('zrAvatar');
+  let exprHold = null;                                   // {expr, until}
+  function moodExpr() {
+    if (exprHold && performance.now() < exprHold.until) return exprHold.expr;
+    if (S.energy < 22) return 'capek';
+    if (S.mood >= 82) return 'senang';
+    if (S.mood < 30) return 'sedih';
+    return 'netral';
+  }
   function renderHud() {
-    // the profile picture follows the outfit chosen in the wardrobe
-    if (typeof L === 'object' && typeof lURL === 'function' && L.outfit !== avatarOutfit) {
-      avatarOutfit = L.outfit; avatar.style.imageRendering = 'auto'; avatar.src = lURL(L.outfit, 'down');
-    }
+    ZUI.setPortrait(avatar, { expr: moodExpr(), label: false });
     const d = new Date(), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
     const part = partOfDay(d.getHours());
     const doneCount = S.goals.filter(g => S.done[g]).length;
@@ -301,7 +303,10 @@
   const bubble = $('zrBubble'), deckInfo = $('zrDeckInfo'), deckCtx = $('zrDeckCtx');
   let say = null;             // {text, until}
   let dialogShown = null;
-  function sayLine(text, ms = 2700) { say = { text, until: performance.now() + ms }; dialogShown = null; }
+  function sayLine(text, ms = 2700, expr) {
+    say = { text, until: performance.now() + ms, expr: expr || null }; dialogShown = null;
+    if (expr) exprHold = { expr, until: performance.now() + ms + 1500 };
+  }
   function hideBubble(all) { bubble.classList.remove('on', 'dialog'); if (all) say = null; }
   function syncBubble(now) {
     if (!mode.room) return;
@@ -314,14 +319,16 @@
       if (line && portrait) {
         hideBubble(false);
         deckInfo.className = 'zrDeckInfo dialog';
-        deckInfo.innerHTML = '<div class="who">ZILA</div><div class="txt"></div><span class="next">ketuk ▸</span>';
+        deckInfo.innerHTML = '<div class="who"></div><div class="txt"></div><span class="next">ketuk ▸</span>';
+        deckInfo.firstChild.append(ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }), ' ZILA');
         deckInfo.querySelector('.txt').textContent = line;
       } else if (line) {
         bubble.className = 'on dialog';
-        bubble.innerHTML = '<span class="who">ZILA</span><span class="t"></span><span class="next">' + (mode.touch ? 'ketuk / A ▸' : 'E / klik ▸') + '</span>';
+        bubble.innerHTML = '<span class="who"></span><span class="t"></span><span class="next">' + (mode.touch ? 'ketuk / A ▸' : 'E / klik ▸') + '</span>';
+        bubble.firstChild.append(ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }), ' ZILA');
         bubble.querySelector('.t').textContent = line;
       } else if (want) {
-        bubble.className = 'on'; bubble.textContent = say.text;
+        bubble.className = 'on micro'; bubble.replaceChildren(ZUI.portrait({ expr: say.expr || moodExpr(), size: 'sm', label: false }), Object.assign(document.createElement('span'), { className: 't', textContent: say.text }));
       } else {
         hideBubble(false);
       }
@@ -448,62 +455,35 @@
   const prevDrawDialog = drawDialog;
   drawDialog = function () { if (currentMap !== 'room') return prevDrawDialog(); /* drawn as DOM bubble */ };
 
-  // ---------------------------------------------------- action panel
-  const panel = $('zrPanel');
-  const panelOpen = () => panel.classList.contains('on') || $('zrMoment').classList.contains('on');
-  function openPanel({ title, icon, text, choices }) {
-    if (vBusy()) return;
-    vBegin('zr-panel');
-    $('zrPTitle').textContent = title; $('zrPIcon').textContent = icon; $('zrPText').textContent = text;
-    setChoices(choices);
-    panel.classList.add('on');
-    $('zrPChoices').firstChild?.focus({ preventScroll: true });
-  }
-  function setChoices(choices) {
-    $('zrPChoices').replaceChildren(...choices.map(([label, fn, primary]) => {
-      const b = document.createElement('button'); b.className = 'zrBtn' + (primary ? ' primary' : '');
-      b.textContent = label; b.onclick = fn; return b;
-    }));
-  }
+  // ------------------------------------------- panels + moments (ZUI)
+  // Every panel and card now goes through kamar/ui.js, so desk, bookshelf, bed,
+  // journal and celebrations share one look with wardrobe, makeup and cat.
+  const panelOpen = () => document.getElementById('zuSheet').classList.contains('on') || document.getElementById('zuMoment').classList.contains('on');
   const closeAll = () => vEnd();
-  $('zrPClose').onclick = closeAll;
-  const prevEnd = vEnd;
-  vEnd = function () { prevEnd.apply(this, arguments); panel.classList.remove('on'); $('zrMoment').classList.remove('on'); };
-  addEventListener('keydown', e => {
-    if (!panelOpen()) return;
-    if (e.code === 'Escape' || ($('zrMoment').classList.contains('on') && ['KeyE', 'Space', 'Enter'].includes(e.code))) {
-      e.preventDefault(); e.stopImmediatePropagation(); closeAll();
-    } else if (['KeyE', 'Space'].includes(e.code) && e.target.tagName !== 'BUTTON') { e.preventDefault(); e.stopImmediatePropagation(); }
-  }, true);
-
-  // ------------------------------------------------- special moments
-  function moment(html) {
-    if (vBusy()) return false;
-    vBegin('zr-moment');
-    $('zrMomentCard').innerHTML = '<span class="sp a">✦</span><span class="sp b">✧</span><span class="sp c">✦</span><span class="sp d">✧</span>' + html;
-    $('zrMoment').classList.add('on');
-    return true;
-  }
-  $('zrMoment').addEventListener('click', closeAll);
-  function journalHtml() {
+  function journalMoment() {
     const d = new Date();
-    const list = S.goals.map(g => (S.done[g] ? '✓ ' : '○ ') + GOALS[g][0]).join('</li><li>');
     const n = S.goals.filter(g => S.done[g]).length;
     const J = T().journal, note = n === 3 ? J.all : n ? J.some(n) : J.none;
-    return '<div class="big">📔</div><h3>JURNAL ZILA</h3><p>' + DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' · mood ' + moodWord(Math.round(S.mood)) +
-      ' · energi ' + Math.round(S.energy) + '</p><ul><li>' + list + '</li></ul><p style="margin-top:10px">“' + note + '”</p><small>ketuk di mana saja untuk tutup</small>';
+    const entry = (S.journal || {})[S.day];
+    return ZUI.moment({
+      kicker: DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' · mood ' + moodWord(Math.round(S.mood)), title: 'Jurnal Zila', stamp: n + '/3',
+      expr: n === 3 ? 'senang' : 'netral',
+      text: entry ? '“' + entry.text + '”' : '“' + note + '”',
+      list: S.goals.map(g => [GOALS[g][0], !!S.done[g]]),
+      foot: 'ketuk di mana saja untuk tutup',
+    });
   }
   function celebrate() {
-    if (currentMap !== 'room' || !moment('<div class="big">💗</div><h3>HARI YANG MANIS ♡</h3><p>' + T().celebrate + '</p><small>mood +10 · ketuk untuk lanjut</small>')) {
-      setTimeout(celebrate, 1500);                       // try again once Zila is free
-    }
+    const ok = currentMap === 'room' && ZUI.moment({ kicker: 'Momen kecil', title: 'Hari yang manis ♡', expr: 'senang', stamp: '3/3',
+      text: T().celebrate.replace(/<br>/g, ' '), foot: 'mood +10 · ketuk untuk lanjut' });
+    if (!ok) setTimeout(celebrate, 1500);                // try again once Zila is free
   }
-  $('zrTimeBtn').addEventListener('click', () => { if (!vBusy()) moment(journalHtml()); });
+  $('zrTimeBtn').addEventListener('click', () => { if (!vBusy()) journalMoment(); });
 
   // ------------------------------------------------- room interactions
-  // id -> handler. Small = bubble, important = panel, special = moment.
+  // id -> handler. Small = bubble, important = activity sheet, special = moment.
   const MINE = {
-    window() { sayLine(pick(T().window[partOfDay()])); event('window'); },
+    window() { sayLine(pick(T().window[partOfDay()]), 2700, 'senang'); event('window'); },
     nightstand() {
       S.lamp = !S.lamp; dirty = true; cueShown = '';
       sayLine(S.lamp ? T().lampOn : T().lampOff, 2300);
@@ -512,28 +492,31 @@
     table() {
       if (cooldown.teaReady > performance.now()) { sayLine(T().teaEmpty); return; }
       cooldown.teaReady = performance.now() + 90000;
-      sayLine(T().tea); event('tea');
+      sayLine(T().tea, 2700, 'senang'); event('tea');
     },
     bookshelf() {
-      openPanel({
-        title: 'RAK BUKU ♡', icon: '📚',
-        text: T().bookPrompt,
-        choices: [
-          ['Baca komik', () => { closeAll(); sayLine(pick(T().book)); event('book'); }, true],
-          ['Tulis jurnal', () => { closeAll(); event('journal'); setTimeout(() => moment(journalHtml()), 60); }],
-          ['Rapihin rak', () => { closeAll(); sayLine(T().tidy); }],
-          ['Nanti aja', closeAll],
+      const B = T().shelf;
+      ZUI.sheet({
+        kicker: 'Rak buku', title: 'Mau baca apa?', expr: 'netral', line: T().bookPrompt,
+        art: ZUI.crop(cleanBg, 205, 430, 150, 270, 300), tag: 'RAK · KOMIK & NOVEL',
+        actions: [
+          { label: 'Baca komik', sub: B.comicSub, icon: 'journal', primary: true, fn: () => { closeAll(); sayLine(pick(T().book), 2700, 'senang'); event('book'); } },
+          { label: 'Tulis jurnal', sub: B.journalSub, icon: 'pen', fn: () => { closeAll(); setTimeout(() => ZDesk.journal(), 30); } },
+          { label: 'Rapihin rak', sub: B.tidySub, icon: 'sparkle', fn: () => { closeAll(); sayLine(T().tidy); } },
+          { label: 'Nanti aja', icon: 'close', ghost: true, fn: closeAll },
         ],
       });
     },
   };
 
-  // existing room features, dispatched by the same target the cue shows
+  // existing room features, dispatched by the same target the cue shows.
+  // Desk and bed no longer swap in a seated / lying sprite (always pink); they open
+  // activity sheets from kamar/aktivitas.js while Zila keeps standing.
   const ROUTE = {
     wardrobe: () => lOpen('wardrobe'), mirror: () => lOpen('mirror'), cat: () => lOpen('cat'), catbed: () => lOpen('cat'),
     vanity: () => startMakeup(),
-    bed: () => { dialog = [...lines.bed]; di = 0; window._sleepDialogue = true; setPose('bed'); },
-    desk: () => { setPose('desk'); dialog = [...ZILA_LINES.desk]; di = 0; },
+    bed: () => ZBed.open(),
+    desk: () => ZDesk.open(),
   };
   const prevInteract = interact;
   interact = function () {
@@ -566,8 +549,10 @@
   let lowWarned = false;
   const prevUpdate = update;
   update = function (dt) {
+    const f0 = P.frame;
     prevUpdate(dt);
     if (currentMap !== 'room') return;
+    if (P.moving && P.frame === f0) P.frame += dt * 8;      // same 8 fps cadence for key and tap walking
     if (S.day !== today()) { S = freshDay(S); dirty = true; hudShown = ''; }
     if (P.moving) {
       const run = keys.ShiftLeft || keys.ShiftRight;
@@ -593,5 +578,10 @@
   };
 
   // test / debug handle (read-only use)
-  window.ZR = { state: () => S, view, mode, event, sayLine, moment: () => moment(journalHtml()) };
+  window.ZR = {
+    state: () => S, view, mode, event, sayLine, moment: () => journalMoment(), journalMoment,
+    goals: () => S.goals.map(g => ({ id: g, label: GOALS[g][0], done: !!S.done[g] })),
+    moodWord, partOfDay, holdExpr: (expr, ms = 4000) => { exprHold = { expr, until: performance.now() + ms }; },
+    save: () => { dirty = true; save(); }, cleanBg: () => cleanBg,
+  };
 })();

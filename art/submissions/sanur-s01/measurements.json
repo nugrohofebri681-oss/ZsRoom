@@ -1,0 +1,93 @@
+{
+  "world": [
+    1536,
+    1024
+  ],
+  "cropXYWH": [
+    0,
+    340,
+    768,
+    600
+  ],
+  "props": {
+    "warung": {
+      "worldRectXYWH": [
+        0,
+        366,
+        244,
+        234
+      ],
+      "footY": 600,
+      "localAnchorXY": [
+        122,
+        234
+      ],
+      "paintBoundsXYXY": [
+        9,
+        1,
+        234,
+        233
+      ],
+      "sourceBoundsInHalfXYXY": [
+        336,
+        50,
+        955,
+        689
+      ],
+      "uniformScale": 0.36306729264475746
+    },
+    "lampu-kiri": {
+      "worldRectXYWH": [
+        392,
+        402,
+        52,
+        122
+      ],
+      "footY": 524,
+      "localAnchorXY": [
+        26,
+        122
+      ],
+      "paintBoundsXYXY": [
+        4,
+        1,
+        48,
+        121
+      ],
+      "sourceBoundsInHalfXYXY": [
+        426,
+        183,
+        604,
+        668
+      ],
+      "uniformScale": 0.24742268041237114
+    }
+  },
+  "ruler": {
+    "zila": 95,
+    "febri": 99,
+    "footY": 670,
+    "source": "existing OG Bali sprites"
+  },
+  "transparentPatchBBoxXYXY": [
+    0,
+    342,
+    765,
+    938
+  ],
+  "sourceTerrainCanvas": [
+    1419,
+    1108
+  ],
+  "sourcePropsCanvas": [
+    2061,
+    763
+  ],
+  "terrainCropXYWH": [
+    5,
+    4,
+    1408,
+    1100
+  ],
+  "madeWith": "built-in ImageGen"
+}

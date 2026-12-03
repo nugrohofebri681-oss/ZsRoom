@@ -45,12 +45,7 @@
     book: [6, -2], lamp: [2, 0], tea: [2, 10], bed: [2, 22], journal: [4, 0],
   };
 
-  const WINDOW_LINES = {
-    pagi: ['Langitnya mulai terang.. semangat hari ini yaa😌', 'Pagi pagi liat kota.. adem kali'],
-    siang: ['Panas kali di luar😭 mending di kamar aja', 'Siang gini enaknya rebahan.. eh jangan dulu hehe'],
-    sore: ['Langitnya oren pink.. cantik kalii', 'Udah sore aja.. cepet kali harinya'],
-    malam: ['Lampu kotanya cantik kali malam ini..', 'Bintangnya ada satu.. dua.. eh itu pesawat😭'],
-  };
+  const T = () => ZILA_LINES.room;          // all lines live in kamar/dialog.js
 
   // --------------------------------------------------------------- state
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -231,8 +226,13 @@
     }
   }
 
-  let hudShown = '';
+  let hudShown = '', avatarOutfit = '';
+  const avatar = document.querySelector('#zrHudL .zrAvatar img');
   function renderHud() {
+    // the profile picture follows the outfit chosen in the wardrobe
+    if (typeof L === 'object' && typeof lURL === 'function' && L.outfit !== avatarOutfit) {
+      avatarOutfit = L.outfit; avatar.style.imageRendering = 'auto'; avatar.src = lURL(L.outfit, 'down');
+    }
     const d = new Date(), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
     const part = partOfDay(d.getHours());
     const doneCount = S.goals.filter(g => S.done[g]).length;
@@ -489,12 +489,12 @@
     const d = new Date();
     const list = S.goals.map(g => (S.done[g] ? '✓ ' : '○ ') + GOALS[g][0]).join('</li><li>');
     const n = S.goals.filter(g => S.done[g]).length;
-    const note = n === 3 ? 'Semua beres.. aku hebat kan hari ini? hehe😌' : n ? 'Pelan pelan yaa.. udah ' + n + ' dari 3 hehe' : 'Belum ngapa-ngapain.. tapi gapapa, masih ada waktu😭';
+    const J = T().journal, note = n === 3 ? J.all : n ? J.some(n) : J.none;
     return '<div class="big">📔</div><h3>JURNAL ZILA</h3><p>' + DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' · mood ' + moodWord(Math.round(S.mood)) +
       ' · energi ' + Math.round(S.energy) + '</p><ul><li>' + list + '</li></ul><p style="margin-top:10px">“' + note + '”</p><small>ketuk di mana saja untuk tutup</small>';
   }
   function celebrate() {
-    if (currentMap !== 'room' || !moment('<div class="big">💗</div><h3>HARI YANG MANIS ♡</h3><p>Tiga rencana kecil hari ini beres semua.<br>Zila senyum-senyum sendiri.. hehe😌</p><small>mood +10 · ketuk untuk lanjut</small>')) {
+    if (currentMap !== 'room' || !moment('<div class="big">💗</div><h3>HARI YANG MANIS ♡</h3><p>' + T().celebrate + '</p><small>mood +10 · ketuk untuk lanjut</small>')) {
       setTimeout(celebrate, 1500);                       // try again once Zila is free
     }
   }
@@ -503,25 +503,25 @@
   // ------------------------------------------------- room interactions
   // id -> handler. Small = bubble, important = panel, special = moment.
   const MINE = {
-    window() { sayLine(pick(WINDOW_LINES[partOfDay()])); event('window'); },
+    window() { sayLine(pick(T().window[partOfDay()])); event('window'); },
     nightstand() {
       S.lamp = !S.lamp; dirty = true; cueShown = '';
-      sayLine(S.lamp ? 'Nyalain lampu dulu.. hangat kali jadinya😌' : 'Matiin dulu ahh.. biar adem matanya', 2300);
+      sayLine(S.lamp ? T().lampOn : T().lampOff, 2300);
       event('lamp');
     },
     table() {
-      if (cooldown.teaReady > performance.now()) { sayLine('Tehnya udah habis.. nanti bikin lagi yaa hehe'); return; }
+      if (cooldown.teaReady > performance.now()) { sayLine(T().teaEmpty); return; }
       cooldown.teaReady = performance.now() + 90000;
-      sayLine('Sruput.. teh hangat. Seger lagi badanku😌'); event('tea');
+      sayLine(T().tea); event('tea');
     },
     bookshelf() {
       openPanel({
         title: 'RAK BUKU ♡', icon: '📚',
-        text: 'Komik, novel, sama buku catatan kecil.. mau ngapain yaa?',
+        text: T().bookPrompt,
         choices: [
-          ['Baca komik', () => { closeAll(); sayLine(pick(['Hahaha.. lucu kali bagian ini😭', 'Satu chapter lagi.. satu aja yaa', 'Ihh tokohnya ganteng.. eh hehe'])); event('book'); }, true],
+          ['Baca komik', () => { closeAll(); sayLine(pick(T().book)); event('book'); }, true],
           ['Tulis jurnal', () => { closeAll(); event('journal'); setTimeout(() => moment(journalHtml()), 60); }],
-          ['Rapihin rak', () => { closeAll(); sayLine('Rapih dikit.. nanti kuisi lagi yaa hehe'); }],
+          ['Rapihin rak', () => { closeAll(); sayLine(T().tidy); }],
           ['Nanti aja', closeAll],
         ],
       });
@@ -533,7 +533,7 @@
     wardrobe: () => lOpen('wardrobe'), mirror: () => lOpen('mirror'), cat: () => lOpen('cat'), catbed: () => lOpen('cat'),
     vanity: () => startMakeup(),
     bed: () => { dialog = [...lines.bed]; di = 0; window._sleepDialogue = true; setPose('bed'); },
-    desk: () => { setPose('desk'); dialog = ['Mmm... mmm... bosan kali, enaknya ngapain ya...?', 'Ada apa di sini?']; di = 0; },
+    desk: () => { setPose('desk'); dialog = [...ZILA_LINES.desk]; di = 0; },
   };
   const prevInteract = interact;
   interact = function () {
@@ -572,7 +572,7 @@
     if (P.moving) {
       const run = keys.ShiftLeft || keys.ShiftRight;
       S.energy = clamp(S.energy - dt * (run ? 0.12 : 0.03), 0, 100); dirty = true;
-      if (S.energy < 20 && !lowWarned && !dialog) { lowWarned = true; sayLine('Capek kali.. rebahan bentar di kasur yuk😭', 3200); }
+      if (S.energy < 20 && !lowWarned && !dialog) { lowWarned = true; sayLine(T().tired, 3200); }
     }
     if (S.energy > 30) lowWarned = false;
   };

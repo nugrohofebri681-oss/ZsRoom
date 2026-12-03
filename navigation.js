@@ -6,7 +6,7 @@
  function objects(){if(currentMap==='bromo')return bStops.map(o=>({...o,cx:o.x,cy:o.y}));let a=currentMap==='jogja'?jObjects:currentMap==='sabang'?sObjects:currentMap==='dimsum'?dsObjects:currentMap==='mixue'?mixueInteractables:interactables;return a.map(o=>({...o,cx:o.x+o.w/2,cy:o.y+o.h/2}))}
  function cancel(){nav.route=[];nav.pending=null}
  C.addEventListener('pointerdown',e=>{
- if(e.button&&e.button!==0||busy())return;let r=C.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H),x=(e.clientX-r.left-(r.width-W*scale)/2)/scale,y=(e.clientY-r.top-(r.height-H*scale)/2)/scale;if(x<0||y<0||x>W||y>H)return;
+ if(e.button&&e.button!==0||busy())return;let r=C.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H),x=(e.clientX-r.left-(r.width-W*scale)/2)/scale,y=(e.clientY-r.top-(r.height-H*scale)/2)/scale;const zp=window.zrToWorld&&window.zrToWorld(e.clientX,e.clientY);if(zp){x=zp.x;y=zp.y}if(x<0||y<0||x>W||y>H)return;
  e.preventDefault();const o=objects().find(o=>o.w?x>=o.x-10&&x<=o.x+o.w+10&&y>=o.y-15&&y<=o.y+o.h+15:Math.abs(x-o.cx)<65&&Math.abs(y-(o.cy-90))<45);
  nav.map=currentMap;nav.pending=o||null;
  if(o){let candidates=[];for(let ang=0;ang<Math.PI*2;ang+=Math.PI/8)for(let rad of [60,85,110,Math.max(o.w||0,o.h||0)/2+50]){let xx=o.cx+Math.cos(ang)*rad,yy=o.cy+Math.sin(ang)*rad;if(!blocked(xx,yy))candidates.push({x:xx,y:yy})}candidates.sort((a,b)=>Math.hypot(P.x-a.x,P.y-a.y)-Math.hypot(P.x-b.x,P.y-b.y));nav.route=[];for(let p of candidates){let route=Motion.path(P.x,P.y,p.x,p.y,blocked);if(route.length){nav.route=route;break}}}else nav.route=Motion.path(P.x,P.y,x,y,blocked);

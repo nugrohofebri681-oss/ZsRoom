@@ -1,0 +1,164 @@
+/* ZsRoom — room-first rework, layer 1 (room.js).
+   Everything here is scoped to body.zr-room (the bedroom is the active map),
+   so Mixue, D'mentai, Jogja, Sabang, Bromo and Bali keep their old layout.
+   Palette follows the bedroom art: plum night, rose pink, warm lamp gold. */
+
+:root{
+  --zr-ink:#fbeaf1; --zr-soft:#e3c3d2; --zr-dim:#b996a9;
+  --zr-panel:#1b1220f0; --zr-panel2:#2a1828; --zr-line:#8c526f; --zr-edge:#09060c;
+  --zr-rose:#e58bb0; --zr-rose2:#ffc2d9; --zr-gold:#f4c56f; --zr-mint:#9fd8b8; --zr-sky:#8db4f0;
+  --zr-deck-h:max(200px,28%);
+  --u:1;
+}
+
+/* ---------- shared pieces ---------- */
+.zrPanelBox{background:var(--zr-panel);border:3px solid var(--zr-edge);box-shadow:0 0 0 2px var(--zr-line),4px 4px 0 #07050a;color:var(--zr-ink);font-family:monospace}
+.zrBtn{appearance:none;border:3px solid #0d0911;background:#4a2945;color:#fff;box-shadow:inset 0 0 0 1px #a46b89,3px 3px 0 #09060d;padding:9px 12px;font:700 12px monospace;cursor:pointer;touch-action:manipulation}
+.zrBtn:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px #a46b89,1px 1px 0 #09060d}
+.zrBtn.primary{background:#c76a93;color:#2a1222;box-shadow:inset 0 0 0 1px #ffd0e2,3px 3px 0 #09060d}
+.zrBtn:focus-visible,.zrIconBtn:focus-visible{outline:2px solid var(--zr-gold);outline-offset:2px}
+.zrIconBtn{appearance:none;border:0;background:transparent;color:var(--zr-soft);font:700 12px monospace;cursor:pointer;padding:6px}
+.zrBar{height:calc(var(--u)*7px);min-height:5px;background:#0b080e;border:1px solid #70435e;overflow:hidden}
+.zrBar i{display:block;height:100%;width:50%;transition:width .5s ease}
+.zrBar.mood i{background:linear-gradient(90deg,#c9628d,var(--zr-rose2))}
+.zrBar.energy i{background:linear-gradient(90deg,#d79a3c,var(--zr-gold))}
+.zrBar.low i{animation:zrLow 1.2s ease-in-out infinite}
+@keyframes zrLow{50%{filter:brightness(1.5)}}
+
+/* hide the old room-only chrome that this layer replaces */
+body.zr-room #mobileHint{display:none!important}
+body.zr-room #vActivityBtn{background:#2a1828f2;border:2px solid var(--zr-line);border-radius:0;box-shadow:3px 3px 0 #07050a;color:var(--zr-rose2);font:700 11px monospace;padding:8px 11px}
+
+/* ---------- live HUD (desktop + landscape) ---------- */
+#zrHud{display:none}
+body.zr-portrait #zrHud{display:none!important}
+body.zr-room #zrHud{display:block}
+.zrWing{position:absolute;z-index:6800;display:flex;flex-direction:column;gap:calc(var(--u)*12px);pointer-events:none;font-size:calc(var(--u)*13px)}
+.zrWing .zrPanelBox{padding:calc(var(--u)*10px)}
+.zrTitle{display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.06em;color:var(--zr-rose2);font-size:calc(var(--u)*12px);border-bottom:2px solid var(--zr-line);padding-bottom:calc(var(--u)*5px);margin-bottom:calc(var(--u)*7px)}
+.zrTitle b{color:var(--zr-rose);font-weight:900}
+.zrProfile{display:flex;gap:calc(var(--u)*8px);align-items:center}
+.zrAvatar{flex:0 0 auto;width:calc(var(--u)*46px);height:calc(var(--u)*56px);background:#2a1828;border:2px solid #a76282;display:grid;place-items:end center;overflow:hidden}
+.zrAvatar img{height:120%;image-rendering:pixelated;transform:translateY(12%)}
+.zrName{font-weight:900;font-size:calc(var(--u)*15px);color:#fff}
+.zrMoodWord{font-size:calc(var(--u)*11px);color:var(--zr-soft);margin-top:2px}
+.zrStat{display:grid;grid-template-columns:1.2em 1fr auto;gap:calc(var(--u)*5px);align-items:center;font-size:calc(var(--u)*11px);margin-top:calc(var(--u)*7px);color:var(--zr-soft)}
+.zrStat .ic{text-align:center}
+.zrKeys{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*5px) calc(var(--u)*7px);font-size:calc(var(--u)*10.5px);color:var(--zr-soft);align-items:center}
+.zrKeys kbd{font:700 calc(var(--u)*10px) monospace;color:#fff;border:1px solid #a46b89;background:#2a1828;padding:1px 4px;text-align:center}
+.zrClock{font-weight:900;font-size:calc(var(--u)*25px);color:#fff;letter-spacing:.02em;display:flex;align-items:center;gap:calc(var(--u)*7px)}
+.zrClock .ic{font-size:.8em}
+.zrDay{font-size:calc(var(--u)*11px);color:var(--zr-soft);margin-top:calc(var(--u)*3px)}
+.zrGoals{display:grid;gap:calc(var(--u)*6px);font-size:calc(var(--u)*11px);line-height:1.35}
+.zrGoal{display:flex;gap:calc(var(--u)*6px);align-items:flex-start;color:var(--zr-ink)}
+.zrGoal i{flex:0 0 auto;width:calc(var(--u)*11px);height:calc(var(--u)*11px);margin-top:1px;border:1px solid #c47b9b}
+.zrGoal.done{color:var(--zr-dim);text-decoration:line-through}
+.zrGoal.done i{background:var(--zr-rose);box-shadow:inset 0 0 0 2px #2a1727}
+.zrMini{display:block;width:100%;height:auto;border:2px solid #684056;image-rendering:auto;background:#0d0910}
+.zrLoc{font-size:calc(var(--u)*11px);color:var(--zr-soft);margin-top:calc(var(--u)*5px);text-align:center}
+.zrCompact .zrHideCompact{display:none}
+body.zr-touch .zrDeskOnly{display:none}
+
+/* ---------- proximity cue + bubble (stage-anchored, positioned by JS) ---------- */
+#zrCue,#zrBubble{position:absolute;z-index:6850;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;font-family:monospace}
+#zrCue{display:none;padding:4px 8px;background:#1b1220e8;border:2px solid var(--zr-edge);box-shadow:0 0 0 1px var(--zr-line),2px 2px 0 #07050a;color:var(--zr-ink);font-size:12px;white-space:nowrap}
+#zrCue b{color:var(--zr-rose2)}
+#zrCue kbd{margin-left:6px;font:700 10px monospace;color:#2a1222;background:var(--zr-rose2);padding:1px 5px}
+body.zr-touch #zrCue kbd{display:none}
+#zrCue.on{display:block;animation:zrPop .18s ease-out}
+#zrBubble{display:none;max-width:min(330px,70vw);padding:9px 12px 10px;background:#fff4f8;color:#3a1f2f;border:3px solid #3a1f2f;box-shadow:3px 3px 0 #07050a99;font-size:14px;line-height:1.45;text-align:left}
+#zrBubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#3a1f2f;border-bottom:0}
+#zrBubble.on{display:block;animation:zrPop .18s ease-out}
+#zrBubble.dialog{pointer-events:auto;cursor:pointer}
+#zrBubble .who{display:block;font-weight:900;font-size:11px;color:#b44f7f;letter-spacing:.06em;margin-bottom:2px}
+#zrBubble .next{display:block;text-align:right;font-size:10px;color:#9b6f86;margin-top:3px;animation:zrBlink 1s steps(2) infinite}
+@keyframes zrPop{from{transform:translate(-50%,-92%) scale(.92);opacity:0}}
+@keyframes zrBlink{50%{opacity:.35}}
+
+/* ---------- toast ---------- */
+#zrToast{position:absolute;z-index:16000;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-140%);transition:transform .3s ease;padding:8px 14px;font-size:12px;pointer-events:none;white-space:nowrap}
+#zrToast.on{transform:translate(-50%,0)}
+#zrToast b{color:var(--zr-gold)}
+
+/* ---------- action panel (important interactions) ---------- */
+#zrPanel{position:absolute;inset:0;z-index:16400;display:none;align-items:center;justify-content:center;background:#0d0910a8;padding:16px}
+#zrPanel.on{display:flex}
+#zrPanel .zrPanelBox{width:min(94%,470px);max-height:92%;overflow:auto;padding:14px;animation:zrRise .2s ease-out}
+@keyframes zrRise{from{transform:translateY(14px);opacity:0}}
+.zrPTop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--zr-rose2);font-weight:900;font-size:14px;letter-spacing:.05em;border-bottom:2px solid var(--zr-line);padding-bottom:8px}
+.zrPBody{display:flex;gap:12px;align-items:center;margin:12px 0}
+.zrPIcon{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:34px;background:var(--zr-panel2);border:2px solid #684056}
+.zrPText{flex:1;background:#211624;border:2px solid #6b465f;padding:10px;font-size:13px;line-height:1.6;color:#ffe4ee;min-height:3.2em}
+.zrPChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zrPChoices .zrBtn:only-child{grid-column:1/-1}
+.zrPFoot{margin-top:8px;font-size:10px;color:var(--zr-dim);text-align:center}
+
+/* ---------- special moment ---------- */
+#zrMoment{position:absolute;inset:0;z-index:16600;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#5a2a4a88,#0d0910e6 70%);cursor:pointer}
+#zrMoment.on{display:flex}
+#zrMoment .card{position:relative;width:min(88%,400px);padding:22px 20px 18px;text-align:center;background:#fff4f8;color:#3a1f2f;border:4px solid #3a1f2f;box-shadow:0 0 0 3px var(--zr-rose),8px 8px 0 #07050a;font-family:monospace;animation:zrMomentIn .5s cubic-bezier(.2,1.4,.4,1)}
+#zrMoment .big{font-size:42px;line-height:1}
+#zrMoment h3{margin:10px 0 6px;font-size:17px;color:#9c3d6c;letter-spacing:.05em}
+#zrMoment p{margin:0;font-size:13px;line-height:1.6}
+#zrMoment ul{list-style:none;padding:0;margin:12px 0 0;text-align:left;font-size:12px;line-height:1.7;border-top:2px dashed #e3b3c8;padding-top:10px}
+#zrMoment small{display:block;margin-top:12px;font-size:10px;color:#9b6f86}
+#zrMoment .sp{position:absolute;color:var(--zr-gold);font-size:18px;animation:zrSpark 1.6s ease-in-out infinite}
+#zrMoment .sp.a{left:-14px;top:12%}#zrMoment .sp.b{right:-12px;top:30%;animation-delay:.4s}#zrMoment .sp.c{left:20%;bottom:-16px;animation-delay:.8s}#zrMoment .sp.d{right:16%;top:-16px;animation-delay:1.2s}
+@keyframes zrMomentIn{from{transform:scale(.7) rotate(-3deg);opacity:0}}
+@keyframes zrSpark{50%{transform:scale(1.4) rotate(20deg);opacity:.4}}
+
+/* ---------- landscape touch: tidier controls in the side gutters ---------- */
+body.zr-room.zr-touch:not(.zr-portrait) #joystickZone{width:118px;height:118px;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
+body.zr-room.zr-touch:not(.zr-portrait) #joystickBase{left:12px;top:12px;width:94px;height:94px}
+body.zr-room.zr-touch:not(.zr-portrait) #joystickStick{left:36px;top:36px;width:46px;height:46px}
+body.zr-room.zr-touch:not(.zr-portrait) #mobileActions{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));gap:10px}
+body.zr-room.zr-touch:not(.zr-portrait) #interactBtn{width:66px;height:66px;font-size:12px}
+body.zr-room.zr-touch:not(.zr-portrait) #runBtn{width:50px;height:50px;min-width:50px;font-size:10px}
+body.zr-room.zr-touch:not(.zr-portrait) #vActivityBtn{right:max(12px,env(safe-area-inset-right));bottom:auto;top:auto;bottom:96px}
+body.zr-room.zr-touch #interactBtn{line-height:1.05;padding:0 4px;white-space:normal}
+
+/* ---------- portrait shell: game 72% top, control deck 28% bottom ---------- */
+#zrDeck,#zrTopbar{display:none}
+body.zr-portrait #rotateHint{display:none!important}
+body.zr-portrait #game{position:absolute;left:0;top:0;width:100%!important;height:calc(100% - var(--zr-deck-h))!important;object-fit:fill!important}
+body.zr-portrait #zrDeck{display:block;position:absolute;z-index:6700;left:0;right:0;bottom:0;height:var(--zr-deck-h);background:linear-gradient(#1a1120,#120b16);border-top:3px solid var(--zr-edge);box-shadow:0 -2px 0 var(--zr-line) inset,0 -6px 18px #0009 ;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+.zrDeckInfo{position:relative;height:66px;padding:8px 10px;background:#211624;border:2px solid #6b465f;color:var(--zr-ink);font:13px/1.45 monospace;overflow:hidden}
+.zrDeckInfo .who{color:var(--zr-rose2);font-weight:900;font-size:11px;letter-spacing:.06em}
+.zrDeckInfo .txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zrDeckInfo.dialog{border-color:var(--zr-rose);background:#fff4f8;color:#3a1f2f;cursor:pointer;pointer-events:auto}
+.zrDeckInfo.dialog .who{color:#b44f7f}
+.zrDeckInfo .next{position:absolute;right:8px;bottom:5px;font-size:10px;color:#9b6f86;animation:zrBlink 1s steps(2) infinite}
+.zrDeckCtx{position:absolute;left:132px;right:150px;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;font:11px/1.35 monospace;color:var(--zr-dim)}
+.zrDeckCtx b{display:block;color:var(--zr-rose2);font-size:13px}
+body.zr-portrait #touch{z-index:6750}
+body.zr-portrait #joystickZone{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:116px;height:116px}
+body.zr-portrait #joystickBase{left:12px;top:12px;width:92px;height:92px;border-color:#8c526f88;background:#2a182899}
+body.zr-portrait #joystickStick{left:35px;top:35px;width:46px;height:46px}
+body.zr-portrait #mobileActions{right:max(12px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 6px));gap:10px;align-items:center}
+body.zr-portrait #interactBtn{width:70px;height:70px;font-size:12px}
+body.zr-portrait #runBtn{width:48px;height:48px;min-width:48px;font-size:10px}
+body.zr-portrait #vActivityBtn{right:max(12px,env(safe-area-inset-right));bottom:auto;top:calc(100% - var(--zr-deck-h) + 88px);font-size:10px;padding:6px 9px}
+body.zr-portrait #zrTopbar{display:flex;position:absolute;z-index:6800;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));gap:8px;align-items:stretch;pointer-events:none}
+#zrTopbar .zrPanelBox{padding:6px 8px;font-size:11px}
+#zrTopbar .stats{flex:1;display:grid;gap:5px;max-width:170px}
+#zrTopbar .stats .row{display:grid;grid-template-columns:1.1em 1fr;gap:5px;align-items:center}
+#zrTopbar .zrBar{height:7px}
+#zrTopbar .time{margin-left:auto;text-align:right;line-height:1.3;pointer-events:auto;cursor:pointer}
+#zrTopbar .time b{font-size:15px;color:#fff}
+#zrTopbar .time span{color:var(--zr-soft);font-size:10px}
+body.zr-portrait #zrPanel{align-items:flex-end;padding:0}
+body.zr-portrait #zrPanel .zrPanelBox{width:100%;max-height:70%;padding:14px 14px max(14px,env(safe-area-inset-bottom))}
+body.zr-portrait #zrBubble{font-size:13px;max-width:72vw}
+body.zr-portrait.vBusy #zrDeck .zrDeckCtx{visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  #zrCue.on,#zrBubble.on,#zrMoment .card,#zrPanel .zrPanelBox{animation:none}
+  #zrMoment .sp,.zrBar.low i,#zrBubble .next,.zrDeckInfo .next{animation:none}
+}
+
+/* Desktop: the old #shell was 100vw wide at 3:2, so on a 16:9 window the top
+   and bottom of every map were cut off. Fit it to the viewport instead. */
+@media (min-width:761px) and (pointer:fine){
+  #shell{width:min(100vw,150vh,1536px)}
+}
+body.zr-portrait #zrToast{top:calc(max(8px,env(safe-area-inset-top)) + 54px)}

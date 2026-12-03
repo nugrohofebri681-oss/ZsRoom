@@ -116,7 +116,9 @@ button{-webkit-tap-highlight-color:transparent}
 .spotVNArt{pointer-events:none;position:absolute;top:8%;left:4%;width:92%;height:55%;object-fit:contain;filter:drop-shadow(0 4px 13px #150d24a0);z-index:-1}.spotVNArt[hidden]{display:none}.hasSpotArt [id$="Portrait"]{visibility:hidden}.hasSpotArt [id$="VNBg"]{filter:brightness(.52) blur(3px)}
 #sitSpotArt{pointer-events:none;display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#211925;z-index:7500}body.tSitting #sitSpotArt{display:block}
 @media(max-height:520px){.spotVNArt{top:4%;height:50%}}
-</style><style>#vActionStage.hasSnackArt{background-repeat:no-repeat;background-position:center;background-size:contain;background-color:#291e2f}#vActionStage.hasSnackArt #vActionZila{visibility:hidden}</style></head>
+</style><style>#vActionStage.hasSnackArt{background-repeat:no-repeat;background-position:center;background-size:contain;background-color:#291e2f}#vActionStage.hasSnackArt #vActionZila{visibility:hidden}</style>
+<link rel="stylesheet" href="room.css">
+</head>
 <body>
 <div id="shell">
 <canvas id="game" width="1536" height="1024"></canvas>
@@ -2012,5 +2014,6 @@ const mInteract=interact;interact=function(){if(currentMap==='room'&&!dialog&&!v
 (()=>{const prev=chooseTravel;travelDestinations.bali={name:'Bali · tiga cap perjalanan',icon:'🌺',desc:'Sanur, Ubud, dan Uluwatu dalam satu perjalanan',message:'Terbang ke Bali'};let frame=null;chooseTravel=function(dest){if(dest!=='bali')return prev(dest);if(!travelMenuOpen||travelBusy||frame)return;closeTravelMenu();travelClearKeys();frame=document.createElement('iframe');frame.title='Bali · tiga map';frame.src='bali.html';frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483600;background:#241a2d';document.body.append(frame);frame.focus()};addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data==='bali:room'&&e.origin===location.origin){frame.remove();frame=null;travelClearKeys();dsSwitch('room')}})})();
 </script><script src="motion.js"></script>
 <script src="navigation.js"></script>
+<script src="room.js"></script>
 </body>
 </html>

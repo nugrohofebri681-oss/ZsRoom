@@ -2,7 +2,13 @@
 
 Status: **rekomendasi untuk didiskusikan**, bukan otorisasi produksi. Tidak ada batch Codex
 yang dibuka. Kandidat duduk #56 tidak dipakai, sesuai keputusan pemilik.
-Pasangan dokumen: `docs/CHARACTER_ART_BIBLE.md` (DRAF).
+Pasangan dokumen: `docs/CHARACTER_ART_BIBLE.md` (v2, DRAF) dan
+`docs/CODEX_CHARACTER_PRODUCTION_CONTRACT.md`.
+
+> **Pembaruan 2026-12-03 (keputusan pemilik di PR #59 / Issue #58):** head-locked diterima
+> untuk prototipe, dengan sheet penuh per outfit sebagai cadangan. Zila 95 unit, Febri
+> 99 unit (+4,2%). Target awal 2,4 kepala. Kanvas baru 224×272 dengan pivot (112,264).
+> Angka di §9 di bawah sudah dijawab; Art Bible v2 adalah acuan yang berlaku.
 
 ## 1. Ringkasan keputusan
 
@@ -176,17 +182,20 @@ Tidak ada produksi massal sebelum Gerbang 1 disetujui.
 | Portrait crest sebagai placeholder yang sengaja seragam | Kepala kanonik & ekspresi |
 | Uji otomatis alur lemari → jalan → meja → tutup → jalan | Febri lebih tinggi (butuh frame baru agar tidak sekadar di-stretch) |
 
-## 9. Keputusan kreatif yang perlu dijawab pemilik
+## 9. Keputusan kreatif
 
-1. Gaya gambar ulang: tampilan piksel HD yang dilukis seperti kamar (rekomendasiku), atau
-   pixel art grid ketat?
-2. Pakaian: kepala terkunci + badan per outfit (rekomendasi), atau spritesheet penuh per
-   outfit?
-3. Proporsi: tetap chibi ±2,2 kepala seperti sekarang, atau sedikit lebih tinggi (±2,6
-   kepala) agar pose dan baju lebih terbaca?
-4. Tinggi Febri dibanding Zila: usulanku +9% (104 vs 95 unit). Angka pastinya menunggu
-   pemilik.
-5. Desain portrait: bust 3/4 lukisan yang sama gayanya dengan sprite, atau tetap crest
-   monogram sampai Gerbang 2?
-6. Peran Febri di kamar: hanya lewat telepon/chat, atau muncul sebagai tamu?
-7. Prioritas: Zila dulu sampai semua outfit beres, atau Zila + Febri dasar bersamaan?
+Sudah dijawab pemilik (2026-12-03):
+
+1. Gaya: piksel HD yang dilukis seperti kamar.
+2. Pakaian: kepala terkunci + badan per outfit; sheet penuh per outfit sebagai cadangan.
+3. Proporsi: target awal **2,4 kepala** (Zila). Belum final sampai lineup duo dan
+   turnaround direview.
+4. Tinggi: **Zila 95, Febri 99 unit (+4,2%)**. Kepala sama besar, bukan skala seragam.
+
+Masih terbuka:
+
+5. Kepala Febri: sama dengan Zila (2,5 kepala) atau tepat 2,4 kepala (kepala +4,2%)?
+   Diputuskan dari dua lineup di Gerbang 1 (Art Bible §4).
+6. Desain portrait: bust 3/4 piksel HD (Art Bible §13), atau crest sampai Gerbang 2?
+7. Peran Febri di kamar: hanya lewat telepon/chat, atau muncul sebagai tamu?
+8. Outfit kanonik Febri (jaket krem + kaus biru di atlas sekarang?).

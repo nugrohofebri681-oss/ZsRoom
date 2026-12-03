@@ -120,9 +120,10 @@ function serve() {
     // photos + focus
     await p.evaluate(() => interact()); await p.waitForTimeout(250);
     await p.evaluate(() => document.querySelector('[data-act=photos]').click());
-    check(await p.evaluate(() => !!document.querySelector('#zuArt .zuPolaroid img')), 'photo strip shows a polaroid');
-    await p.evaluate(() => document.querySelector('[data-act=next]').click());
-    await p.evaluate(() => document.querySelector('[data-act=back]').click());
+    await p.waitForTimeout(150);
+    check(await p.evaluate(() => ZAlbum.isOpen && !!document.querySelector('.zaEmpty')), 'desk "Lihat foto" opens the shared album (empty state)');
+    await p.evaluate(() => ZAlbum.close());
+    await p.waitForTimeout(100);
     await p.evaluate(() => document.querySelector('[data-act=focus]').click());
     for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelector('[data-act=step]').click()); await p.waitForTimeout(1050); }
     check(await p.evaluate(() => ZR.state().study.n === 3), 'focus steps counted (3/3)');

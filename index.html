@@ -567,7 +567,7 @@ linear-gradient(155deg,#38203f,#5b3155 55%,#26182f)}
 <button class="zapp" onclick="openZApp('DEAR ZILA')"><span class="zico">🌌</span>Dear Zila<span class="zsub">you are allowed to just be 🤍</span></button>
 <button class="zapp" onclick="openZApp('GOOD MORNING SAYANG')"><span class="zico">🌅</span>Good Morning<span class="zsub">surat pagi · sunrise</span></button>
    <button class="zapp" onclick="openZApp('SAYANG OS')"><span class="zico">🎮</span>GAME CENTER<span class="zsub">inside SAYANG OS</span></button>
-   <button class="zapp" onclick="zLaptopToast('archive masih punya banyak ruang buat kejutan berikutnya 👀')"><span class="zico">🗂️</span>ARCHIVE<span class="zsub">more memories soon</span></button>
+   <button class="zapp" id="zAlbumApp" onclick="ZAlbum.open('pc')"><span class="zico">📷</span>FOTO KITA<span class="zsub">galeri perjalanan kita</span></button>
    <button class="zapp" onclick="zLaptopToast('nice try 😭 file ini pura-pura rahasia.')"><span class="zico">📄</span>DO_NOT_OPEN.txt<span class="zsub">definitely suspicious</span></button>
   </div>
   <div class="zstatus"><span>♡ little archive</span><span>13 items · ZILA-PC</span></div>
@@ -1968,5 +1968,7 @@ tQuizQuestions.splice(0,tQuizQuestions.length,
 <script src="navigation.js"></script>
 <script src="room.js"></script>
 <script src="kamar/aktivitas.js"></script>
+<link rel="stylesheet" href="kamar/album.css">
+<script src="kamar/album.js"></script>
 </body>
 </html>

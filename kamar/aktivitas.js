@@ -65,7 +65,7 @@ const ZDesk = (() => {
     return [
       { id: 'laptop', label: 'Buka laptop', sub: D().laptopSub, icon: 'laptop', primary: true, fn: laptop },
       { id: 'journal', label: 'Tulis jurnal', sub: st.wrote ? D().journalSub.done : D().journalSub.todo, icon: 'pen', done: st.wrote, fn: journal },
-      { id: 'photos', label: 'Lihat foto', sub: D().photosSub(D().photos.length), icon: 'photo', fn: () => photos(0) },
+      { id: 'photos', label: 'Lihat foto', sub: D().photosSub(ZAlbum.count, ZAlbum.unseen), icon: 'photo', fn: album },
       { id: 'focus', label: 'Fokus bentar', sub: D().focusSub(st.study, FOCUS_MAX), icon: 'focus', done: st.study >= FOCUS_MAX, fn: focus },
     ];
   }
@@ -118,26 +118,12 @@ const ZDesk = (() => {
   }
 
   // --------------------------------------------------------- photos
-  let seenPhotos = false;
-  function photos(i) {
-    const list = D().photos, n = list.length;
-    i = (i + n) % n;
-    const [src, place, cap] = list[i];
-    const fig = document.createElement('figure'); fig.className = 'zuPolaroid';
-    fig.innerHTML = '<img alt=""><figcaption></figcaption>';
-    fig.querySelector('img').src = src; fig.querySelector('img').alt = 'Foto ' + place;
-    fig.querySelector('figcaption').textContent = place;
-    const dots = document.createElement('div'); dots.className = 'zuPager';
-    dots.setAttribute('aria-label', 'Foto ' + (i + 1) + ' dari ' + n);
-    dots.innerHTML = list.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('');
-    const api = ZUI.sheetApi;
-    api.title('Meja belajar', 'Foto kenangan').expr(i % 2 ? 'senang' : 'malu').line(i === 0 && !seenPhotos ? D().photosAsk : cap)
-      .art(fig).body(dots).actions([
-        { id: 'prev', label: 'Sebelumnya', icon: 'back', fn: () => photos(i - 1) },
-        { id: 'next', label: 'Berikutnya', icon: 'next', primary: true, fn: () => photos(i + 1) },
-        { ...backAction(), wide: true },
-      ]);
-    if (!seenPhotos) { seenPhotos = true; ZR.event('photos'); setTimeout(() => api.open && api.line(cap), 1600); }
+  // The same album as ZILA-PC "Foto Kita" (kamar/album.js), filled by trip photos.
+  // Closing it returns to the desk sheet.
+  function album() {
+    vEnd();
+    ZAlbum.open('desk', () => { if (currentMap === 'room' && !vBusy()) { open(); ZUI.sheetApi.line(ZAlbum.count ? D().photosBack : D().photosNone); } });
+    ZR.event('photos');
   }
 
   // ---------------------------------------------------------- focus
@@ -183,7 +169,7 @@ const ZDesk = (() => {
     paint(); acts(); api.focus();
   }
 
-  return { open, journal, photos, focus };
+  return { open, journal, album, focus };
 })();
 
 const ZBed = (() => {

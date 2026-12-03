@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sanur S02 · playable</title>
+<link rel="stylesheet" href="kamar/ui.css">
+<style>
+/* Sanur S02: Codex artwork (PR #68) wired into the world-camera prototype. Isolated page: it does
+   not touch bali.html, the published map or the player's saves (see docs/maps/SANUR_S02.md). */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#140c15;color:#ffeede;font-family:var(--zu-sans,system-ui)}
+#shell{position:fixed;inset:0}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:5;pointer-events:none}
+.card{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;
+  background:linear-gradient(180deg,#3a1f36ee,#24132aee);border:2px solid #a46b89;box-shadow:0 6px 18px #0008}
+.card b{display:block;font:800 14px var(--zu-sans,system-ui);color:#fff}
+.card small{display:block;font:700 11px var(--zu-mono,monospace);color:#ffb3cf;letter-spacing:.04em}
+.tag{pointer-events:auto;font:800 11px var(--zu-mono,monospace);color:#2a1222;background:#ffd38a;border-radius:10px;padding:4px 8px}
+.btns{position:absolute;right:12px;top:12px;display:flex;gap:8px;z-index:5}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid #a46b89;background:#2b1630e8;color:#ffeede;
+  font:800 13px var(--zu-sans,system-ui);cursor:pointer;box-shadow:0 4px 12px #0007}
+.btn:focus-visible{outline:3px solid #ffd38a}
+#act{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;min-width:120px;min-height:56px;border-radius:28px;
+  background:linear-gradient(180deg,#ff9cc4,#e0659b);color:#2a1222;border:3px solid #fff1f6;font:900 15px var(--zu-sans,system-ui)}
+#act[disabled]{opacity:.45;filter:grayscale(.6)}
+#hint{position:absolute;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;font:700 12px var(--zu-sans,system-ui);
+  color:#ffeede;background:#24132acc;padding:8px 12px;border-radius:12px;max-width:60%}
+#shoot{position:fixed;inset:0;z-index:2147483100;background:#19111ef5;display:grid;place-items:center}
+#shoot[hidden]{display:none}
+#shoot img{max-width:min(88vw,900px);max-height:70vh;border:10px solid #fbf3ea;border-bottom-width:34px;box-shadow:0 18px 40px #000a}
+#shoot strong{position:absolute;font:900 72px var(--zu-sans,system-ui);color:#fff;text-shadow:0 4px 18px #000}
+.polaroid{display:block;width:100%;background:#fbf3ea;padding:8px 8px 10px;border-radius:3px}
+.polaroid img{display:block;width:100%}
+/* portrait deck: the world keeps the room scale, the space under it becomes a control deck */
+#deck{position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;flex-direction:column;gap:10px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#2a1530,#1a0f1e 60%);
+  border-top:2px solid #a46b89;box-shadow:0 -8px 24px #0009}
+body.portrait #deck{display:flex}
+#deck .lbl{font:800 11px var(--zu-mono,monospace);letter-spacing:.08em;color:#ffb3cf;display:flex;justify-content:space-between}
+#mini{display:block;width:100%;border-radius:10px;border:2px solid #6e4566;touch-action:none;background:#3a2238}
+#deck .row{display:flex;gap:10px;align-items:center}
+.chip{font:800 12px var(--zu-sans,system-ui);padding:6px 10px;border-radius:999px;background:#3a1f36;border:1.5px solid #6e4566;color:#ffeede;white-space:nowrap}
+.chip.on{background:#ffd38a;color:#2a1222;border-color:#ffd38a}
+#near{font:700 13px var(--zu-sans,system-ui);color:#ffeede;opacity:.9;flex:1;min-width:0}
+body.portrait #act{position:static;flex:0 0 auto;min-width:150px}
+body.portrait #hint{display:none}
+body.portrait .hud{top:calc(10px + env(safe-area-inset-top))}
+body.portrait .btns{top:calc(10px + env(safe-area-inset-top))}
+#probe{position:absolute;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden}
+@media (max-width:600px) and (orientation:portrait){.card small{display:none}.btns .btn{padding:0 10px}#hint{max-width:52%}}
+@media (max-height:500px){.hud{top:6px;left:6px}.btns{top:6px;right:6px}.card{padding:4px 8px 4px 4px}.card .zuPortrait{--s:30px}
+  #act{min-height:48px;right:10px;bottom:10px}#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <canvas id="game" aria-label="Pantai Sanur, area berjalan Zila dan Febri"></canvas>
+  <div class="hud"><div class="card" id="place"><div><b>Sanur · Pagi di tepi air</b><small>BALI · ART S02 · SPRITE OG SEMENTARA</small></div></div><span class="tag">PREVIEW</span></div>
+  <div class="btns"><button class="btn" id="info">Info</button><button class="btn" id="route">Rute</button></div>
+  <div id="hint">Ketuk pasir untuk jalan · WASD / panah · E untuk aksi</div>
+  <button id="act" disabled>Aksi</button>
+  <div id="deck">
+    <div class="lbl"><span>PETA SANUR · KETUK UNTUK JALAN</span><span id="where"></span></div>
+    <canvas id="mini" aria-label="Peta kecil Sanur"></canvas>
+    <div class="row"><span class="chip" id="cStamp">Cap Sanur</span><span class="chip" id="cFoto">Foto 0/2</span></div>
+    <div class="row" id="deckAct"><div id="near">Jalan ke titik kuning untuk berinteraksi.</div></div>
+  </div>
+  <div id="probe"></div>
+</div>
+<div id="shoot" hidden><img alt=""><strong></strong></div>
+<script>
+/* lifecycle helpers ZUI expects from the base game */
+let busy = null;
+function vBegin(mode) { busy = mode; }
+function vEnd() { busy = null; }
+function vBusy() { return !!busy || !document.getElementById('shoot').hidden; }
+</script>
+<script src="kamar/ui.js"></script>
+<script src="motion.js"></script>
+<script>
+const POC = (() => {
+  'use strict';
+  const KEY = 'zsroom-sanur-s02-v1';           // sandbox only; production keys are read, never written
+  const PROD = { bali: 'zilas-world-bali-v1', foto: 'bali-foto-v2', album: 'zila-album-v1' };
+  const BASE = 'assets/bali-sanur-s02/';
+  const UNITS = { z: 95, f: 99 };               // World Camera contract: same scale as the bedroom
+  const SPEED = 230;                            // world units / s (bedroom walk ≈ same)
+  const $ = id => document.getElementById(id);
+  const cv = $('game'), ctx = cv.getContext('2d');
+  let M = null, imgs = {}, state = { stamp: false, photos: {}, visits: 0 };
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') state = Object.assign(state, v); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const P = { x: 700, y: 900, dir: 'up', moving: false }, F = { x: 770, y: 905, dir: 'up', moving: false };
+  const keys = {}; let route = [], arrive = null, trail = [], last = 0, clock = 0;
+  const cam = { s: 1, x: 0, y: 0, ox: 0, oy: 0, mode: 'contain', zoom: 1, top: 0 };
+  const perf = { ms: [], frame: [] };            // render cost + what the last frame drew (double-draw check)
+  const mini = { cv: $('mini'), base: null, y0: 380, y1: 1024 };
+  let kite = null;                               // flying kite after the activity
+
+  const load = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+
+  // ---------------------------------------------------------------- camera (one policy, see Global Art Direction §2.3)
+  function layout() {
+    const dpr = Math.min(3, devicePixelRatio || 1), vw = innerWidth, vh = innerHeight;
+    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+    const portrait = vw < vh && vw <= 600;
+    cam.mode = portrait ? 'follow' : 'contain';
+    cam.zoom = portrait ? 1.8 : 1;
+    cam.s = portrait ? vw / 1536 * 1.8 : Math.min(vw / 1536, vh / 1024);
+    cam.dpr = dpr; cam.vw = vw; cam.vh = vh;
+    document.body.classList.toggle('portrait', portrait);
+    (portrait ? $('deckAct') : $('shell')).append($('act'));
+    if (portrait) {
+      const safe = $('probe').getBoundingClientRect().height || 0;
+      cam.top = Math.round(safe + 66);
+      const deckTop = cam.top + 1024 * cam.s;
+      $('deck').style.top = deckTop + 'px';
+      layoutMini(vw - 32, vh - deckTop);
+    } else { cam.top = 0; $('deck').style.top = ''; }
+    follow(1);
+  }
+  function layoutMini(w, room) {
+    // the strip shows the walkable beach (y 380..1024); it shrinks when the deck is short
+    const h = Math.max(0, Math.min(Math.round(w * (mini.y1 - mini.y0) / 1536), room - 150));
+    mini.cv.style.display = h < 60 ? 'none' : 'block';
+    mini.cv.style.height = h + 'px';
+    const dpr = cam.dpr; mini.cv.width = Math.round(w * dpr); mini.cv.height = Math.round(h * dpr);
+    mini.w = w; mini.h = h; mini.base = null;
+  }
+  function drawMini() {
+    if (cam.mode !== 'follow' || !mini.h || !imgs.ground) return;
+    const c = mini.cv.getContext('2d'), k = mini.cv.width / 1536, dy = mini.y0;
+    if (!mini.base) {
+      mini.base = document.createElement('canvas'); mini.base.width = mini.cv.width; mini.base.height = mini.cv.height;
+      const b = mini.base.getContext('2d'); b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high';
+      b.drawImage(imgs.ground, 0, dy, 1536, mini.y1 - dy, 0, 0, mini.base.width, mini.base.height);
+      for (const [id, p] of Object.entries(M.layers)) b.drawImage(imgs['obj-' + id], p.x * k, (p.y - dy) * k, p.w * k, p.h * k);
+      b.drawImage(imgs.fg, 0, dy, 1536, mini.y1 - dy, 0, 0, mini.base.width, mini.base.height);
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(mini.base, 0, 0);
+    c.setTransform(k, 0, 0, k, 0, -dy * k);
+    // what the main camera shows
+    c.strokeStyle = '#fff'; c.lineWidth = 3 / k * cam.dpr; c.setLineDash([10 / k, 6 / k]);
+    const v0 = toWorld(0, cam.top), v1 = toWorld(cam.vw, cam.top + 1024 * cam.s);
+    c.strokeRect(v0.x, Math.max(v0.y, dy), v1.x - v0.x, v1.y - Math.max(v0.y, dy)); c.setLineDash([]);
+    for (const h of M.hotspots) { c.fillStyle = '#ffd38a'; c.strokeStyle = '#3a1d24'; c.lineWidth = 6; c.beginPath(); c.arc(h.x, h.y, 22, 0, 7); c.fill(); c.stroke(); }
+    for (const [a, col] of [[F, '#7fb8ff'], [P, '#ff7fb0']]) { c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.arc(a.x, a.y - 10, 26, 0, 7); c.fill(); c.stroke(); }
+  }
+  function follow(k) {
+    const ww = 1536 * cam.s, wh = 1024 * cam.s;
+    let tx = cam.vw / 2 - P.x * cam.s, ty = cam.vh / 2 - (P.y - 50) * cam.s;
+    tx = ww <= cam.vw ? (cam.vw - ww) / 2 : Math.min(0, Math.max(cam.vw - ww, tx));
+    ty = cam.mode === 'follow' ? cam.top : wh <= cam.vh ? (cam.vh - wh) / 2 : Math.min(0, Math.max(cam.vh - wh, ty));
+    cam.ox += (tx - cam.ox) * k; cam.oy += (ty - cam.oy) * k;
+  }
+  const toWorld = (cx, cy) => ({ x: (cx - cam.ox) / cam.s, y: (cy - cam.oy) / cam.s });
+  const toScreen = (x, y) => ({ x: x * cam.s + cam.ox, y: y * cam.s + cam.oy });
+
+  // ---------------------------------------------------------------- collision (feet box, world units)
+  function inPoly(x, y, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  function blocked(x, y) {
+    if (!M) return true;
+    const [fw, fh] = M.foot;
+    for (const [dx, dy] of [[-fw / 2, 0], [fw / 2, 0], [-fw / 2, -fh], [fw / 2, -fh]]) if (!inPoly(x + dx, y + dy, M.walk)) return true;
+    return M.solids.some(s => x + fw / 2 > s.x && x - fw / 2 < s.x + s.w && y > s.y && y - fh < s.y + s.h);
+  }
+
+  // ---------------------------------------------------------------- drawing
+  function standSprite(person, dir) { return imgs[person + dir]; }
+  function drawActor(a, person) {
+    const h = UNITS[person];
+    ctx.save();
+    ctx.fillStyle = '#3a1f4a40'; ctx.beginPath(); ctx.ellipse(a.x, a.y, 19, 5, 0, 0, 7); ctx.fill();
+    ctx.translate(0, -7);
+    const drawn = Motion.draw(ctx, a, 'sanur', person, h + 0);
+    ctx.restore();
+    if (drawn) return;
+    const im = standSprite(person, a.dir); if (!im) return;
+    const w = h * im.naturalWidth / im.naturalHeight;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, a.x - w / 2, a.y - h, w, h);
+  }
+  function drawOrder() {
+    const list = Object.entries(M.layers).filter(([, p]) => p.mode === 'y-sort')
+      .map(([id, p]) => ({ id, foot: p.foot, draw: () => ctx.drawImage(imgs['obj-' + id], p.x, p.y) }));
+    list.push({ id: 'zila', foot: P.y, draw: () => drawActor(P, 'z') });
+    list.push({ id: 'febri', foot: F.y + .1, draw: () => drawActor(F, 'f') });
+    return list.sort((a, b) => a.foot - b.foot);
+  }
+  function drawKite() {
+    if (!kite) return;
+    const t = clock - kite.t0, kx = M.kiteFly.x + Math.sin(t * .7) * 70, ky = M.kiteFly.y + Math.sin(t * 1.3) * 18;
+    ctx.save();
+    ctx.strokeStyle = '#fff6e8cc'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(P.x + 10, P.y - 60);
+    ctx.quadraticCurveTo((P.x + kx) / 2, ky + 160, kx, ky + 26); ctx.stroke();
+    ctx.translate(kx, ky); ctx.rotate(Math.sin(t * 2) * .15);
+    const c = [['#f2a33a', 0, -26, 20, 0], ['#e2506a', 0, -26, 0, 0], ['#3a8fd0', 0, 26, -20, 0]];
+    ctx.fillStyle = '#f2a33a'; ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(20, 0); ctx.lineTo(0, 26); ctx.lineTo(-20, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e2506a'; ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(20, 0); ctx.lineTo(0, 0); ctx.fill();
+    ctx.fillStyle = '#3a8fd0'; ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-20, 0); ctx.lineTo(0, 0); ctx.fill();
+    ctx.strokeStyle = '#3a1d24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(20, 0); ctx.lineTo(0, 26); ctx.lineTo(-20, 0); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = '#e2506a'; ctx.beginPath(); ctx.moveTo(0, 26);
+    for (let i = 1; i < 7; i++) ctx.lineTo(Math.sin(t * 3 + i) * 6, 26 + i * 9); ctx.stroke();
+    ctx.restore();
+  }
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#140c15'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(cam.s * cam.dpr, 0, 0, cam.s * cam.dpr, cam.ox * cam.dpr, cam.oy * cam.dpr);
+    ctx.imageSmoothingEnabled = false;
+    const drew = [];
+    ctx.drawImage(imgs.ground, 0, 0); drew.push('ground');
+    for (const [id, p] of Object.entries(M.layers)) if (p.mode === 'ground-decal') { ctx.drawImage(imgs['obj-' + id], p.x, p.y); drew.push(id); }
+    drawKite();
+    for (const o of drawOrder()) { ctx.imageSmoothingEnabled = false; o.draw(); drew.push(o.id); }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(imgs.fg, 0, 0); drew.push('foreground');
+    perf.frame = drew;
+    // hotspot marker for the nearest reachable spot
+    const h = nearest();
+    if (h && h.d < 110 && !vBusy()) {
+      ctx.save(); ctx.fillStyle = '#ffd38a'; ctx.strokeStyle = '#3a1d24'; ctx.lineWidth = 3;
+      const bob = Math.sin(clock * 4) * 4;
+      ctx.beginPath(); ctx.moveTo(h.x, h.y - 120 + bob); ctx.lineTo(h.x - 10, h.y - 136 + bob); ctx.lineTo(h.x + 10, h.y - 136 + bob); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // ---------------------------------------------------------------- movement
+  function stepActor(a, dx, dy, dt) {
+    const len = Math.hypot(dx, dy); if (!len) return false;
+    const vx = dx / len * SPEED * dt, vy = dy / len * SPEED * dt;
+    let moved = false;
+    if (!blocked(a.x + vx, a.y)) { a.x += vx; moved = true; }
+    if (!blocked(a.x, a.y + vy)) { a.y += vy; moved = true; }
+    a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    return moved;
+  }
+  function update(dt) {
+    const old = { x: P.x, y: P.y }, oldF = { x: F.x, y: F.y };
+    if (!vBusy()) {
+      const kx = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+      const ky = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0);
+      if (kx || ky) { route = []; arrive = null; stepActor(P, kx, ky, dt); }
+      else if (route.length) {
+        const n = route[0], dx = n.x - P.x, dy = n.y - P.y;
+        if (Math.hypot(dx, dy) < 8) route.shift(); else stepActor(P, dx, dy, dt);
+        if (!route.length && arrive) { const f = arrive; arrive = null; f(); }
+      }
+    }
+    if (!hintGone && Math.hypot(P.x - old.x, P.y - old.y) > .5) { hintGone = true; $('hint').style.display = 'none'; }
+    Motion.advance(P, old);
+    // Febri follows Zila's trail, about 70 units behind
+    if (Math.hypot(P.x - old.x, P.y - old.y) > .5) trail.push({ x: P.x, y: P.y });
+    if (trail.length > 400) trail.shift();
+    const goal = trail.length > 18 ? trail[trail.length - 18] : null;
+    if (goal && Math.hypot(goal.x - F.x, goal.y - F.y) > 30) {
+      const dx = goal.x - F.x, dy = goal.y - F.y, len = Math.hypot(dx, dy), v = Math.min(len, SPEED * 1.05 * dt);
+      F.x += dx / len * v; F.y += dy / len * v; F.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    }
+    Motion.advance(F, oldF);
+    follow(cam.mode === 'follow' ? 1 - Math.exp(-dt * 8) : 1);
+    const h = nearest(), act = $('act');
+    act.disabled = !(h && h.d < 110) || vBusy();
+    act.textContent = h && h.d < 110 ? h.label : 'Aksi';
+  }
+  function loop(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; clock += dt;
+    if (M) {
+      const t0 = performance.now(); update(dt); render(); drawMini();
+      perf.ms.push(performance.now() - t0); if (perf.ms.length > 240) perf.ms.shift();
+      refreshDeck();
+    }
+    requestAnimationFrame(loop);
+  }
+  let deckKey = '', hintGone = false;
+  function refreshDeck() {
+    if (cam.mode !== 'follow') return;
+    const h = nearest(), n = Object.keys(state.photos).length;
+    const k = [state.stamp, n, h && h.d < 110 ? h.id : ''].join('|'); if (k === deckKey) return; deckKey = k;
+    $('cStamp').textContent = 'Cap Sanur ' + (state.stamp ? '✓' : '—'); $('cStamp').classList.toggle('on', state.stamp);
+    $('cFoto').textContent = 'Foto ' + n + '/2'; $('cFoto').classList.toggle('on', n === 2);
+    $('near').textContent = h && h.d < 110 ? 'Di dekat: ' + h.label : 'Jalan ke titik kuning untuk berinteraksi.';
+  }
+  function nearest() {
+    if (!M) return null;
+    let best = null;
+    for (const h of M.hotspots) { const d = Math.hypot(P.x - h.x, P.y - h.y); if (!best || d < best.d) best = Object.assign({ d }, h); }
+    return best;
+  }
+  function walkTo(x, y, then) {
+    route = Motion.path(P.x, P.y, x, y, blocked, 18); arrive = then || null;
+    if (!route.length && then) { arrive = null; then(); }
+  }
+
+  // ---------------------------------------------------------------- interactions
+  const sheet = (o) => ZUI.sheet(Object.assign({ kicker: 'SANUR · PAGI DI TEPI AIR', who: 'zila' }, o));
+  const prodRead = () => {
+    let bali = {}, foto = {};
+    try { bali = JSON.parse(localStorage.getItem(PROD.bali)) || {}; } catch (e) {}
+    try { foto = JSON.parse(localStorage.getItem(PROD.foto)) || {}; } catch (e) {}
+    return { stamp: !!(bali.marks && bali.marks.sanur), photos: ['0', '1'].filter(i => foto['sanur-' + i]).length };
+  };
+  const ACT = {
+    kite() {
+      let i = 0; const moves = ['Ulur benang', 'Tarik sedikit', 'Ulur benang'];
+      const text = ['Angin menguat. Biar layangan naik, beri benangnya ruang.', 'Anginnya reda. Jaga benang supaya tetap tegang.', 'Hembusan terakhir datang. Biarkan layangan naik lagi.'];
+      const step = (msg = '') => {
+        if (i === 3) {
+          ZUI.sheetApi.close();
+          kite = { t0: clock }; state.stamp = true; save();
+          ZUI.moment({ kicker: 'CAP SANUR', title: 'Layangan kita terbang!', who: 'zila', expr: 'senang', stamp: 'SANUR',
+            text: 'Liattt, yang tadi nyangkut sekarang malah paling tinggi wkwk.' });
+          return;
+        }
+        const s = sheet({ title: 'Angin pagi Sanur', expr: i ? 'fokus' : 'senang', line: text[i] + (msg ? ' ' + msg : ''),
+          actions: [
+            { id: 'ulur', label: 'Ulur benang', icon: 'next', fn: () => { if (moves[i] === 'Ulur benang') { i++; step('Nahh, dapet anginnya!'); } else step('Belum pas.. coba gerakan satunya yaa.'); } },
+            { id: 'tarik', label: 'Tarik sedikit', icon: 'back', fn: () => { if (moves[i] === 'Tarik sedikit') { i++; step('Nahh, dapet anginnya!'); } else step('Belum pas.. coba gerakan satunya yaa.'); } },
+          ] });
+        if (s) s.title('SANUR · LANGKAH ' + (i + 1) + ' / 3', 'Angin pagi Sanur');
+      };
+      step();
+    },
+    warung() {
+      sheet({ title: 'Warung layangan', expr: 'senang', line: 'Ihh layangannya warna-warni. Yang oranye mirip punya kita tadi.',
+        actions: [{ id: 'ok', label: 'Lihat-lihat dulu', icon: 'sparkle', fn: () => ZUI.sheetApi.line('Nanti kita beli satu buat dibawa pulang yaa.') },
+                  { id: 'x', label: 'Lanjut jalan', icon: 'close', fn: () => ZUI.sheetApi.close() }] });
+    },
+    aside() {
+      const lines = [['zila', 'Aku mau nyari kerang yang kecil kali.. yang kalau dipegang hampir ga keliatan.'],
+        ['febri', 'Boleh. Kita liat di sini aja yaa. Biar nanti kalau ombak datang, kerangnya pulang lagi.'],
+        ['zila', 'Hehe.. terus aku bawa pulang apaa?'],
+        ['febri', 'Foto kamu lagi sibuk milih kerang. Ekspresinya serius kali tadi wkwk.']];
+      let i = 0;
+      const next = () => {
+        if (i === lines.length) {
+          sheet({ title: 'Masih mau di sini?', line: 'Anginnya enak. Kita bisa ambil satu foto dulu atau lanjut jalan.',
+            actions: [{ id: 'foto', label: 'Foto berdua', icon: 'photo', fn: photoPick }, { id: 'x', label: 'Lanjut jalan', icon: 'close', fn: () => ZUI.sheetApi.close() }] });
+          return;
+        }
+        const [who, t] = lines[i++];
+        sheet({ title: 'Sebentar berdua', who, expr: who === 'zila' ? 'senang' : 'netral', line: t,
+          actions: [{ id: 'next', label: i === lines.length ? 'Yuk' : 'Lanjut', icon: 'next', fn: next }] });
+      };
+      next();
+    },
+    boat() {
+      sheet({ title: 'Jukung di pasir', who: 'febri', line: 'Matanya dicat biar perahunya bisa "lihat" jalan pulang, katanya.',
+        actions: [{ id: 'x', label: 'Lucu', icon: 'heart', fn: () => ZUI.sheetApi.close() }] });
+    },
+    ubud() { routeSheet('Ubud'); }, uluwatu() { routeSheet('Uluwatu'); },
+  };
+  function routeSheet(name) {
+    sheet({ title: 'Rute Bali', line: name ? name + ' belum dipindah ke kamera baru. Kita review Sanur dulu yaa.' : 'Sanur → Ubud → Uluwatu. Di preview ini baru Sanur yang memakai kamera dan art baru.',
+      actions: [{ id: 'x', label: 'Tetap di Sanur', icon: 'close', fn: () => ZUI.sheetApi.close() }] });
+  }
+  const PHOTOS = [['Kejar anginnya', 'Benangnya di kamu, gulungannya di aku.'], ['Kerang kecil', 'Kamu nyender dulu.. sini aku lihat kerangnya.']];
+  function photoPick() {
+    const body = document.createElement('div');
+    body.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px';
+    PHOTOS.forEach(([n], i) => {
+      const b = document.createElement('button'); b.className = 'zuAct'; b.dataset.pose = i; b.style.cssText = 'flex-direction:column;padding:6px';
+      b.innerHTML = '<img src="assets/bali/sanur-' + (i + 1) + '.webp" alt="" style="width:100%;border-radius:4px"><span></span>';
+      b.querySelector('span').textContent = n; b.onclick = () => capture(i); body.append(b);
+    });
+    sheet({ title: 'Foto di Sanur', line: 'Pilih momen yang mau kita simpan, sayangg.', body, actions: [{ id: 'x', label: 'Kembali', icon: 'back', fn: () => ZUI.sheetApi.close() }] });
+  }
+  async function capture(i) {
+    ZUI.sheetApi.close();
+    const layer = $('shoot'), img = layer.querySelector('img'), n = layer.querySelector('strong');
+    img.src = 'assets/bali/sanur-' + (i + 1) + '.webp'; layer.hidden = false;
+    for (let k = 3; k; k--) { n.textContent = k; await new Promise(r => setTimeout(r, POC.fast ? 10 : 700)); }
+    n.textContent = ''; layer.hidden = true;
+    const id = 'bali-sanur-' + i;                       // the album id the real game uses
+    state.photos[id] = (state.photos[id] || 0) + 1; save();
+    const art = document.createElement('div'); art.className = 'polaroid';
+    art.innerHTML = '<img alt="" src="' + img.src + '">';
+    ZUI.moment({ kicker: 'FOTO · ' + id, title: PHOTOS[i][0], who: 'zila', expr: 'malu', art, text: PHOTOS[i][1],
+      foot: 'prototipe: tersimpan di sandbox, bukan di album asli' });
+  }
+  function info() {
+    const p = prodRead();
+    sheet({ title: 'Tentang prototipe ini', expr: 'netral',
+      line: 'Sanur S02 (art Codex) dengan kamera dan skala yang sama dengan kamar. Zila dan Febri masih sprite OG sementara. Save game kamu hanya dibaca: cap Sanur ' + (p.stamp ? '✓' : '—') + ', foto Sanur ' + p.photos + '/2. Prototipe: cap ' + (state.stamp ? '✓' : '—') + ', foto ' + Object.keys(state.photos).length + '/2.',
+      actions: [{ id: 'x', label: 'Tutup', icon: 'close', fn: () => ZUI.sheetApi.close() }] });
+  }
+  function interact() { const h = nearest(); if (h && h.d < 110 && !vBusy() && ACT[h.id]) ACT[h.id](); }
+
+  // ---------------------------------------------------------------- input
+  addEventListener('keydown', e => {
+    if (vBusy()) return;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(e.code)) { keys[e.code] = true; e.preventDefault(); }
+    if ((e.code === 'KeyE' || e.code === 'Space') && !e.repeat) { e.preventDefault(); interact(); }
+  });
+  addEventListener('keyup', e => { delete keys[e.code]; });
+  addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
+  cv.addEventListener('pointerdown', e => {
+    if (vBusy() || !M) return;
+    const w = toWorld(e.clientX, e.clientY);
+    const h = M.hotspots.find(h => Math.hypot(w.x - h.x, w.y - h.y) < 70);
+    if (h) walkTo(h.x, h.y, () => ACT[h.id] && ACT[h.id]());
+    else walkTo(w.x, w.y);
+  });
+  mini.cv.addEventListener('pointerdown', e => {
+    if (vBusy() || !M || !mini.h) return;
+    const r = mini.cv.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 1536, y = mini.y0 + (e.clientY - r.top) / r.height * (mini.y1 - mini.y0);
+    const h = M.hotspots.find(h => Math.hypot(x - h.x, y - h.y) < 90);
+    if (h) walkTo(h.x, h.y, () => ACT[h.id] && ACT[h.id]()); else walkTo(x, y);
+  });
+  $('act').onclick = interact; $('info').onclick = () => !vBusy() && info(); $('route').onclick = () => !vBusy() && routeSheet('');
+  addEventListener('resize', layout);
+
+  // ---------------------------------------------------------------- boot
+  const ready = (async () => {
+    M = await (await fetch(BASE + 'manifest.json')).json();
+    const list = { ground: BASE + M.ground, fg: BASE + M.foreground };
+    for (const id of Object.keys(M.layers)) list['obj-' + id] = BASE + M.layers[id].src;
+    for (const p of ['z', 'f']) for (const d of ['down', 'left', 'right', 'up']) list[p + d] = 'assets/bali/sanur-' + p + '-' + d + '.webp';
+    const loaded = await Promise.all(Object.entries(list).map(async ([k, v]) => [k, await load(v)]));
+    loaded.forEach(([k, v]) => imgs[k] = v);
+    const missing = loaded.filter(([, v]) => !v).map(([k]) => k);
+    if (missing.length) console.error('Sanur S02: missing art', missing.join(', '));
+    // decode up front so the first walk does not stutter on budget phones
+    await Promise.all(loaded.map(([, v]) => v && v.decode ? v.decode().catch(() => {}) : 0));
+    Object.assign(P, { x: M.spawn.zila[0], y: M.spawn.zila[1] }); Object.assign(F, { x: M.spawn.febri[0], y: M.spawn.febri[1] });
+    state.visits++; save();
+    await Motion.ready;
+    layout();
+    requestAnimationFrame(loop);
+    return true;
+  })();
+  return { ready, P, F, cam, get M() { return M; }, state, blocked, walkTo, interact, nearest, drawOrder: () => M ? drawOrder().map(o => o.id) : [],
+    toScreen, toWorld, KEY, PROD, ACT, perf, fast: false,
+    imgBytes: () => Object.values(imgs).reduce((n, im) => n + (im ? im.naturalWidth * im.naturalHeight * 4 : 0), 0) };
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 
 - **Visual quality anchor:** `assets/kamar/latar-kamar-bersih.webp` (Original bedroom; rich coherent illustration, polished furnishings, lighting, readable perspective).
 - **What makes original Sanur special:** `assets/bali/sanur.webp` (tropical jukung boats, warm pink-orange morning sun, shore surf, traditional Balinese warung, stone lamps, lush frangipani and palms). **Preserve or improve visual richness**, do not just mechanically repixelate it.
-- **Claude's map geometry:** `assets/bali-sanur-poc/manifest.json`, `docs/maps/SANUR_POC.md`, `docs/art-direction/sanur-poc/{bersih,l ama-vs-baru,penggaris,kamar-vs-sanur}.webp` (the actual second filename has no space: `lama-vs-baru.webp`). They are **positional guidance only**, not the required fidelity.
+- **Claude's map geometry:** `assets/bali-sanur-poc/manifest.json`, `docs/maps/SANUR_POC.md`, `docs/art-direction/sanur-poc/bersih.webp`, `docs/art-direction/sanur-poc/lama-vs-baru.webp`, `docs/art-direction/sanur-poc/penggaris.webp`, and `docs/art-direction/sanur-poc/kamar-vs-sanur.webp`. They are **positional guidance only**, not the required fidelity.
 - **Global rules:** `docs/WORLD_MAP_ART_BIBLE.md`, `docs/maps/BALI_SANUR_SPEC.md`, `docs/CHARACTER_ART_BIBLE.md` v2 and `docs/ZSROOM_GLOBAL_ART_DIRECTION.md` §2.
 - **Reference screenshot with full proportions:** `docs/art-direction/sanur-poc/penggaris.webp`. Zila **95 world units**, Febri **99 world units** (equal-size heads as candidate A). Do not generate new Zila/Febri assets in this batch.
 

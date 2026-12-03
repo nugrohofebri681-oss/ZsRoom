@@ -80,7 +80,81 @@ function serve() {
     await p.evaluate(() => document.querySelector('#lChoices button').click());
     await p.waitForTimeout(150);
     check(await p.evaluate(() => L.outfit === 'maroon' && localStorage.getItem('zila-lemari-v1') === 'maroon'), 'outfit worn and saved under zila-lemari-v1');
-    check(await p.evaluate(() => document.querySelector('#zrHudL .zrAvatar img').src.includes('maroon') || document.body.classList.contains('zr-portrait')), 'HUD avatar follows the outfit');
+    await p.evaluate(() => vEnd());
+    check(await p.evaluate(() => { const a = document.getElementById('zrAvatar'); return a.classList.contains('zuPortrait') && !a.querySelector('img'); }),
+      'HUD profile is a portrait crest, not a shrunken walk sprite');
+
+    // --- walk after changing outfit: same 8 fps cadence as the pink walk
+    const walk = await p.evaluate(async () => {
+      P.x = 760; P.y = 640; P.dir = 'down';
+      const f0 = P.frame; keys.KeyA = true;
+      await new Promise(r => setTimeout(r, 600)); keys.KeyA = false;
+      await new Promise(r => setTimeout(r, 100));
+      return { moved: P.x < 740, frames: P.frame - f0 };
+    });
+    check(walk.moved, 'Zila walks in the new outfit');
+    check(walk.frames > 2.5 && walk.frames < 7, `walk frames advance at ~8 fps (got ${walk.frames.toFixed(1)} in 0.6 s)`);
+
+    // --- desk: activity sheet, Zila keeps standing where she is
+    await p.evaluate(() => { P.x = 470; P.y = 760; P.dir = 'up'; P.pose = 'stand'; });
+    await p.waitForTimeout(150);
+    const before = await p.evaluate(() => [P.x, P.y]);
+    await p.evaluate(() => interact());
+    await p.waitForTimeout(400);
+    check(await p.evaluate(() => document.getElementById('zuSheet').classList.contains('on') && document.querySelectorAll('#zuActs .zuAct').length === 4),
+      'desk opens the activity sheet with 4 verbs');
+    check(await p.evaluate(b => P.pose === 'stand' && P.x === b[0] && P.y === b[1], before), 'no seated sprite and no teleport at the desk');
+    check(await visible(p, '#zuActs .zuAct'), 'desk actions are inside the screen');
+    check(await p.evaluate(() => { const r = document.querySelector('#zuActs .zuAct').getBoundingClientRect(); return r.height >= 44; }), 'desk actions ≥ 44 px tall');
+    await shot(p, `${name}-desk`);
+    // journal: feeling + sentence, saved for today
+    await p.evaluate(() => document.querySelector('[data-act=journal]').click());
+    await p.evaluate(() => document.querySelector('#zuBody [data-k=feel] .zuChip').click());
+    check(await p.evaluate(() => document.querySelector('[data-act=save]').disabled), 'journal waits for a sentence');
+    await p.evaluate(() => document.querySelector('#zuBody [data-k=text] .zuChip').click());
+    await p.evaluate(() => document.querySelector('[data-act=save]').click());
+    await p.waitForTimeout(300);
+    check(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('zsroom-kamar-v1')); return !!s.journal[s.day].text; }), 'journal entry saved for today');
+    check(await p.evaluate(() => document.getElementById('zuMoment').classList.contains('on')), 'journal card shown after saving');
+    await p.evaluate(() => vEnd());
+    // photos + focus
+    await p.evaluate(() => interact()); await p.waitForTimeout(250);
+    await p.evaluate(() => document.querySelector('[data-act=photos]').click());
+    check(await p.evaluate(() => !!document.querySelector('#zuArt .zuPolaroid img')), 'photo strip shows a polaroid');
+    await p.evaluate(() => document.querySelector('[data-act=next]').click());
+    await p.evaluate(() => document.querySelector('[data-act=back]').click());
+    await p.evaluate(() => document.querySelector('[data-act=focus]').click());
+    for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelector('[data-act=step]').click()); await p.waitForTimeout(1050); }
+    check(await p.evaluate(() => ZR.state().study.n === 3), 'focus steps counted (3/3)');
+    await p.waitForTimeout(1000);
+    check(await p.evaluate(() => document.getElementById('zuMoment').classList.contains('on')), 'focus reward card shown');
+    await p.evaluate(() => vEnd());
+    check(await p.evaluate(() => !vBusy() && P.pose === 'stand'), 'desk closes cleanly');
+    const after = await p.evaluate(async () => { const x = P.x; keys.KeyD = true; await new Promise(r => setTimeout(r, 300)); keys.KeyD = false; return P.x - x; });
+    check(after > 20, 'Zila walks again after the desk');
+    // laptop path still opens ZILA-PC and returns without teleporting
+    await p.evaluate(() => { P.x = 470; P.y = 760; P.dir = 'up'; interact(); });
+    await p.waitForTimeout(250);
+    await p.evaluate(() => document.querySelector('[data-act=laptop]').click());
+    check(await p.evaluate(() => document.getElementById('zilaLaptop').classList.contains('on')), 'laptop opens ZILA-PC');
+    await p.evaluate(() => closeLaptop());
+    check(await p.evaluate(() => P.x === 470 && P.y === 760 && !vBusy()), 'closing ZILA-PC keeps Zila in place');
+
+    // --- bed: sheet, rest, old sleep flow still reachable
+    await p.evaluate(() => { P.x = 480; P.y = 520; P.dir = 'left'; ZBed.open(); });
+    await p.waitForTimeout(250);
+    check(await p.evaluate(() => document.querySelectorAll('#zuActs .zuAct').length === 4 && P.pose === 'stand'), 'bed opens an activity sheet (no lying sprite)');
+    await p.evaluate(() => document.querySelector('[data-act=rest]').click());
+    check(await p.evaluate(() => document.querySelector('[data-act=rest]').classList.contains('done')), 'resting gives feedback');
+    await p.evaluate(() => document.querySelector('[data-act=scroll]').click());
+    await p.waitForTimeout(200);
+    check(await p.evaluate(() => document.getElementById('sleepMenu').classList.contains('on')), 'scroll still runs the sleep flow');
+    await p.evaluate(() => { clearInterval(L.timer); clearTimeout(L.delay); closeSleepMenu(); dialog = null; vEnd(); });
+    check(await p.evaluate(() => !vBusy()), 'sleep flow closes');
+
+    // --- cat panel uses the same header
+    await p.evaluate(() => lOpen('cat')); await p.waitForTimeout(200);
+    check(await p.evaluate(() => !!document.querySelector('#lBubble .lTop .zuPortrait')), 'cat / wardrobe / makeup panel has the portrait header');
     await p.evaluate(() => vEnd());
 
     // --- makeup: targets, apply, persist, finish, mirror

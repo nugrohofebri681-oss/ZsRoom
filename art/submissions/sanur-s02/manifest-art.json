@@ -1,0 +1,399 @@
+{
+  "sourceIssue": 67,
+  "world": [
+    1536,
+    1024
+  ],
+  "artUnitsPerPixel": 1,
+  "ground": "sanur-ground.webp",
+  "groundPng": "sanur-ground.png",
+  "groundDecals": [
+    "alas-layangan"
+  ],
+  "foreground": "sanur-foreground.png",
+  "foregroundComponents": [
+    "semak-kiri",
+    "semak-kanan"
+  ],
+  "props": {
+    "warung": {
+      "src": "props/obj-warung.png",
+      "x": 0,
+      "y": 366,
+      "w": 244,
+      "h": 234,
+      "foot": 600,
+      "mode": "y-sort",
+      "localPivotXY": [
+        122,
+        234
+      ],
+      "paintBoundsXYXY": [
+        9,
+        1,
+        234,
+        233
+      ],
+      "artwork": "S01 warung master reused byte for byte as RGBA",
+      "pocId": "warung"
+    },
+    "lampu-kiri": {
+      "src": "props/obj-lampu-kiri.png",
+      "x": 392,
+      "y": 402,
+      "w": 52,
+      "h": 122,
+      "foot": 524,
+      "mode": "y-sort",
+      "localPivotXY": [
+        26,
+        122
+      ],
+      "paintBoundsXYXY": [
+        4,
+        1,
+        48,
+        121
+      ],
+      "artwork": "S01 carved lamp master reused at matching world scale",
+      "pocId": "lampu-kiri"
+    },
+    "lampu-tengah": {
+      "src": "props/obj-lampu-tengah.png",
+      "x": 940,
+      "y": 438,
+      "w": 52,
+      "h": 122,
+      "foot": 560,
+      "mode": "y-sort",
+      "localPivotXY": [
+        26,
+        122
+      ],
+      "paintBoundsXYXY": [
+        4,
+        1,
+        48,
+        121
+      ],
+      "artwork": "S01 carved lamp master reused at matching world scale",
+      "pocId": "lampu-tengah"
+    },
+    "lampu-kanan": {
+      "src": "props/obj-lampu-kanan.png",
+      "x": 1184,
+      "y": 423,
+      "w": 52,
+      "h": 122,
+      "foot": 545,
+      "mode": "y-sort",
+      "localPivotXY": [
+        26,
+        122
+      ],
+      "paintBoundsXYXY": [
+        4,
+        1,
+        48,
+        121
+      ],
+      "artwork": "S01 carved lamp master reused at matching world scale",
+      "pocId": null
+    },
+    "taman": {
+      "src": "props/obj-taman.png",
+      "x": 1248,
+      "y": 428,
+      "w": 288,
+      "h": 132,
+      "foot": 560,
+      "mode": "y-sort",
+      "localPivotXY": [
+        144,
+        132
+      ],
+      "paintBoundsXYXY": [
+        4,
+        1,
+        284,
+        131
+      ],
+      "artwork": {
+        "sheet": "source/props-original.png",
+        "regionXYXY": [
+          0,
+          140,
+          740,
+          550
+        ],
+        "uniformScale": 0.44368600682593856
+      },
+      "pocId": "taman"
+    },
+    "payung": {
+      "src": "props/obj-payung.png",
+      "x": 1220,
+      "y": 556,
+      "w": 140,
+      "h": 148,
+      "foot": 704,
+      "mode": "y-sort",
+      "localPivotXY": [
+        70,
+        148
+      ],
+      "paintBoundsXYXY": [
+        7,
+        1,
+        132,
+        147
+      ],
+      "artwork": {
+        "sheet": "source/props-original.png",
+        "regionXYXY": [
+          870,
+          0,
+          1536,
+          560
+        ],
+        "uniformScale": 0.29494949494949496
+      },
+      "pocId": "payung"
+    },
+    "bangku": {
+      "src": "props/obj-bangku.png",
+      "x": 1096,
+      "y": 692,
+      "w": 104,
+      "h": 52,
+      "foot": 744,
+      "mode": "y-sort",
+      "localPivotXY": [
+        52,
+        52
+      ],
+      "paintBoundsXYXY": [
+        2,
+        4,
+        102,
+        51
+      ],
+      "artwork": {
+        "sheet": "source/props-original.png",
+        "regionXYXY": [
+          0,
+          610,
+          650,
+          1024
+        ],
+        "uniformScale": 0.20408163265306123
+      },
+      "pocId": "bangku"
+    },
+    "jukung": {
+      "src": "props/obj-jukung.png",
+      "x": 1040,
+      "y": 808,
+      "w": 312,
+      "h": 132,
+      "foot": 940,
+      "mode": "y-sort",
+      "localPivotXY": [
+        156,
+        132
+      ],
+      "paintBoundsXYXY": [
+        2,
+        34,
+        310,
+        131
+      ],
+      "artwork": {
+        "sheet": "source/props-original.png",
+        "regionXYXY": [
+          662,
+          610,
+          1536,
+          1024
+        ],
+        "uniformScale": 0.4041994750656168
+      },
+      "pocId": "jukung"
+    },
+    "pagar-kiri": {
+      "src": "props/obj-pagar-kiri.png",
+      "x": 238,
+      "y": 477,
+      "w": 146,
+      "h": 45,
+      "foot": 522,
+      "mode": "y-sort",
+      "localPivotXY": [
+        73,
+        45
+      ],
+      "paintBoundsXYXY": [
+        2,
+        15,
+        144,
+        44
+      ],
+      "artwork": {
+        "sheet": "source/rail-and-kite-original.png",
+        "regionXYXY": [
+          0,
+          0,
+          1370,
+          724
+        ],
+        "uniformScale": 0.11658456486042693
+      },
+      "pocId": null
+    },
+    "alas-layangan": {
+      "src": "props/obj-alas-layangan.png",
+      "x": 722,
+      "y": 634,
+      "w": 92,
+      "h": 55,
+      "foot": 689,
+      "mode": "ground-decal",
+      "localPivotXY": [
+        46,
+        55
+      ],
+      "paintBoundsXYXY": [
+        2,
+        16,
+        90,
+        54
+      ],
+      "artwork": {
+        "sheet": "source/rail-and-kite-original.png",
+        "regionXYXY": [
+          1380,
+          0,
+          2172,
+          724
+        ],
+        "uniformScale": 0.14593698175787728
+      },
+      "pocId": null
+    },
+    "semak-kiri": {
+      "src": "props/obj-semak-kiri.png",
+      "x": 0,
+      "y": 884,
+      "w": 330,
+      "h": 140,
+      "foot": 1024,
+      "mode": "foreground",
+      "localPivotXY": [
+        165,
+        140
+      ],
+      "paintBoundsXYXY": [
+        2,
+        3,
+        328,
+        139
+      ],
+      "artwork": {
+        "sheet": "source/foreground-original.png",
+        "regionXYXY": [
+          0,
+          0,
+          1086,
+          724
+        ],
+        "uniformScale": 0.3388773388773389
+      },
+      "pocId": null
+    },
+    "semak-kanan": {
+      "src": "props/obj-semak-kanan.png",
+      "x": 1206,
+      "y": 884,
+      "w": 330,
+      "h": 140,
+      "foot": 1024,
+      "mode": "foreground",
+      "localPivotXY": [
+        165,
+        140
+      ],
+      "paintBoundsXYXY": [
+        3,
+        1,
+        327,
+        139
+      ],
+      "artwork": {
+        "sheet": "source/foreground-original.png",
+        "regionXYXY": [
+          1086,
+          0,
+          2172,
+          724
+        ],
+        "uniformScale": 0.3357664233576642
+      },
+      "pocId": null
+    }
+  },
+  "charactersBaked": false,
+  "reviewAnchors": {
+    "originalHotspots": [
+      {
+        "id": "kite",
+        "x": 768,
+        "y": 700,
+        "label": "Terbangkan layangan"
+      },
+      {
+        "id": "warung",
+        "x": 190,
+        "y": 640,
+        "label": "Warung layangan"
+      },
+      {
+        "id": "aside",
+        "x": 1150,
+        "y": 790,
+        "label": "Sebentar berdua"
+      },
+      {
+        "id": "boat",
+        "x": 1190,
+        "y": 960,
+        "label": "Lihat jukung"
+      },
+      {
+        "id": "ubud",
+        "x": 1460,
+        "y": 600,
+        "label": "Ubud \u2192"
+      },
+      {
+        "id": "uluwatu",
+        "x": 70,
+        "y": 700,
+        "label": "\u2190 Uluwatu"
+      }
+    ],
+    "equalDepthRulers": [
+      [
+        662,
+        586
+      ],
+      [
+        562,
+        755
+      ],
+      [
+        845,
+        916
+      ]
+    ]
+  }
+}

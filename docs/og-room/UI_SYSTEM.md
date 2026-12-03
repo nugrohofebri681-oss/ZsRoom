@@ -32,8 +32,9 @@ berisi:
 - **Tulis jurnal:** pilih rasa (5 pilihan), lalu satu kalimat (3 per rasa, semuanya fiksi
   baru). Disimpan per hari di `zsroom-kamar-v1` (14 hari terakhir), lalu kartu jurnal
   muncul.
-- **Lihat foto:** polaroid dari latar map yang sudah ada di game (Jogja, Sabang, Bromo,
-  Mixue, Bali), dengan keterangan pendek.
+- **Lihat foto:** membuka album "Foto Kita" (`kamar/album.js`). Ini album yang sama dengan
+  aplikasi FOTO KITA di ZILA-PC; isinya hanya foto yang benar-benar diambil di map. Lihat
+  `docs/og-room/ALBUM.md`.
 - **Fokus bentar:** 3 bagian dengan progress bar dan ekspresi "fokus". Selesai 3/3 →
   mood +5, energi −4, kartu hadiah dengan laptop menyala.
 
@@ -58,7 +59,7 @@ layar saat fokus). Tidak ada gambar baru.
 Ekspresi: `netral, senang, malu, fokus, capek, sedih, kaget`. HUD memilih ekspresi dari
 mood/energi; aktivitas bisa menimpanya sebentar (`ZR.holdExpr`).
 
-Permintaan aset portrait (setelah Art Bible disetujui; lihat `CHARACTER_ART_BIBLE.md` §11):
+Permintaan aset portrait (setelah Art Bible disetujui; lihat `CHARACTER_ART_BIBLE.md` v2 §13):
 
 | File | Ukuran | Catatan |
 |---|---|---|

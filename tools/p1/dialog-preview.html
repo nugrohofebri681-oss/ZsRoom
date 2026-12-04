@@ -55,11 +55,16 @@
   document.documentElement.style.setProperty('--barH', $('bar').offsetHeight + 'px');
   addEventListener('resize', () => document.documentElement.style.setProperty('--barH', $('bar').offsetHeight + 'px'));
 
+  // Default: the approved art registered in kamar/ui.js (Zila netral R2; other expressions
+  // fall back to netral until Codex delivers them).
+  // ?crest   drops all art: every speaker shows the monogram crest, the temporary placeholder.
   // ?potret=<folder>/ loads Codex submissions named {expr}-192.webp for review (not approved art).
-  // Without it every speaker shows the monogram crest, the temporary placeholder.
   const src = q.get('potret');
   const note = $('note');
-  note.textContent = src ? 'potret: ' + src + ' (kiriman, belum disetujui)' : 'potret: crest sementara (art P1 belum ada)';
+  if (q.has('crest')) for (const w in ZUI.PORTRAITS) for (const e in ZUI.PORTRAITS[w]) delete ZUI.PORTRAITS[w][e];
+  const have = Object.keys(ZUI.PORTRAITS.zila || {});
+  note.textContent = src ? 'potret: ' + src + ' (kiriman, belum disetujui)' :
+    have.length ? 'potret: art disetujui (' + have.join(', ') + '); ekspresi lain memakai netral' : 'potret: crest sementara';
   if (src) ZDialog.EXPRS.forEach(e => {
     const url = src.replace(/\/?$/, '/') + e + '-192.webp', i = new Image();
     i.onload = () => { ZUI.PORTRAITS.zila[e] = url; };

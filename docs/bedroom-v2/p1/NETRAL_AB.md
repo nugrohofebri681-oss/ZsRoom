@@ -47,6 +47,8 @@ Catatan: potret menghadap 3/4, sedangkan F1 tampak depan, jadi iris memang tampa
 mata yang jauh. B memperbaiki gaya highlight dan jepit, tetapi **ukuran iris justru sedikit lebih
 kecil** dari A. Kalau yang dimaksud pemilik adalah iris sebesar F1, A maupun B belum memenuhinya.
 
+**Keputusan pemilik 2026-12-04: B (R2).** Terpasang sebagai `ZUI.PORTRAITS.zila.netral`; lihat `README.md`.
+
 ## Langkah berikutnya (pemilik memilih)
 
 1. **Setujui A** atau **setujui B**. Claude lalu memasang `netral-192.webp` sebagai

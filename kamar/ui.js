@@ -5,13 +5,19 @@
  *   activity ZUI.sheet({...})  — 2-4 verbs, one illustrated preview, live state
  *   moment   ZUI.moment({...}) — a high-value card, closes on any tap
  *
- * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL. It is empty on
- * purpose: no canonical portrait art exists yet, so ZUI.portrait() draws a
- * monogram crest with the expression as a label. When Codex delivers approved
- * P1 portraits (docs/bedroom-v2/CODEX_BRIEF_P1_PORTRAIT.md), add their URLs
- * here (assets/karakter/zila/portrait/{expr}-192.webp); the sheet crest, HUD
- * avatar and the ZDialog portrait slot all pick them up, nothing else changes. Cropping the
- * full-body walk sprite is no longer used for the profile picture.
+ * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL. It is built from
+ * PORTRAIT_SET below: one folder per person and the list of approved expressions,
+ * each a file {expr}-192.webp. The owner chose Zila netral R2 (version B, PR #81)
+ * as the canonical neutral portrait on 2026-12-04; the other six expressions are
+ * still being produced by Codex. To add one, copy the approved runtime file into
+ * the folder and add its name to `exprs`; the sheet crest, HUD avatar and the
+ * ZDialog portrait slot all pick it up, nothing else changes.
+ *   - an expression without art shows the netral art (data-fallback="netral");
+ *   - a person without art, or art that fails to load, shows the monogram crest,
+ *     the temporary placeholder (data-temp), and a failed URL is not retried;
+ *   - every URL is fetched once and kept decoded (ZUI.preload), so switching
+ *     expressions mid-conversation never flashes or refetches.
+ * Cropping the full-body walk sprite is not used for the profile picture.
  *
  * Loaded after kamar/dialog.js and before room.js. Uses vBegin / vEnd from the
  * base game so movement, the A button and other overlays stay locked while a
@@ -22,9 +28,35 @@ const ZUI = (() => {
   const shell = document.getElementById('shell') || document.body;
   const EXPR = { netral: 'netral', senang: 'senang', malu: 'malu', fokus: 'fokus', capek: 'capek', sedih: 'sedih', kaget: 'kaget' };
   const PEOPLE = { zila: { name: 'ZILA', mono: 'Z' }, febri: { name: 'FEBRI', mono: 'F' } };
-  // who -> expression -> url (approved art only). Example once delivered:
-  //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }
-  const PORTRAITS = { zila: {}, febri: {} };
+  // approved portrait art only (owner-approved). Paths are relative to the repo root.
+  const PORTRAIT_SET = {
+    zila: { dir: 'assets/karakter/zila/portrait/', exprs: ['netral'] },   // netral = R2 (B), approved 2026-12-04
+    febri: { dir: '', exprs: [] },
+  };
+  // resolve against this script (kamar/ui.js -> repo root), so tool pages in subfolders work too
+  const ROOT = (() => { try { return new URL('../', document.currentScript.src).href; } catch (e) { return ''; } })();
+  // who -> expression -> url
+  const PORTRAITS = {};
+  for (const who in PORTRAIT_SET) {
+    PORTRAITS[who] = {};
+    for (const e of PORTRAIT_SET[who].exprs) PORTRAITS[who][e] = ROOT + PORTRAIT_SET[who].dir + e + '-192.webp';
+  }
+  const broken = new Set();        // URLs that failed: never retried, crest instead
+  const cache = new Map();         // url -> HTMLImageElement kept decoded
+  function preload(url) {
+    if (!url || broken.has(url)) return null;
+    if (cache.has(url)) return cache.get(url);
+    const i = new Image(); i.decoding = 'async';
+    i.onerror = () => broken.add(url);
+    i.src = url; cache.set(url, i); return i;
+  }
+  // the art URL for who/expr: own art, else netral art, else none (crest)
+  function artFor(who, expr) {
+    const set = PORTRAITS[who] || {};
+    const own = set[expr] && !broken.has(set[expr]) ? set[expr] : '';
+    const neu = set.netral && !broken.has(set.netral) ? set.netral : '';
+    return { url: own || neu, fallback: own ? '' : (neu ? 'netral' : '') };
+  }
 
   // ------------------------------------------------------------ icons
   // Simple line icons in one stroke weight, so every action reads the same.
@@ -61,12 +93,24 @@ const ZUI = (() => {
     if (size !== undefined) el.className = 'zuPortrait' + (size ? ' ' + size : '');
     if (el.dataset.key === key) return el;
     el.dataset.key = key; el.dataset.who = who; el.dataset.expr = expr;
-    const url = (PORTRAITS[who] || {})[expr] || (PORTRAITS[who] || {}).netral;
+    const { url, fallback } = artFor(who, expr);
     const p = PEOPLE[who] || PEOPLE.zila;
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', p.name[0] + p.name.slice(1).toLowerCase() + ', ' + expr);
-    el.innerHTML = (url ? '<img alt="" src="' + url + '">' : '<span class="mono">' + p.mono + '</span>') +
-      (who === 'zila' ? CLIP : '') + (label ? '<span class="expr">' + expr + '</span>' : '');
+    const crest = () => '<span class="mono">' + p.mono + '</span>' + (who === 'zila' ? CLIP : '') +
+      (label ? '<span class="expr">' + expr + '</span>' : '');
+    if (url) {
+      preload(url);
+      el.innerHTML = '<img alt="" src="' + url + '">' + (label ? '<span class="expr">' + expr + '</span>' : '');
+      el.dataset.fallback = fallback; delete el.dataset.temp;
+      // art failed to load: monogram crest (temporary placeholder) and tell the owner of this element
+      el.querySelector('img').onerror = () => {
+        broken.add(url);
+        if (el.dataset.key !== key) return;
+        el.innerHTML = crest(); el.dataset.temp = '1'; delete el.dataset.fallback;
+        el.dispatchEvent(new CustomEvent('zu-portrait-fallback', { bubbles: true }));
+      };
+    } else { el.innerHTML = crest(); el.dataset.temp = '1'; delete el.dataset.fallback; }
     return el;
   }
 
@@ -201,5 +245,5 @@ const ZUI = (() => {
     return c;
   }
 
-  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, EXPR, get sheetApi() { return api; } };
+  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, PORTRAIT_SET, EXPR, preload, artFor, get sheetApi() { return api; } };
 })();

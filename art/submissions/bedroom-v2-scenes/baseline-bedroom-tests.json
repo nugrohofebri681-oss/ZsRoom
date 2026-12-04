@@ -1,0 +1,704 @@
+{
+ "date": "2026-12-04T04:16:09.412Z",
+ "note": "Chromium headless, emulated viewports, not a physical phone",
+ "pass": 68,
+ "fail": 0,
+ "results": [
+  {
+   "view": "desktop",
+   "name": "semua atlas outfit termuat",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "telapak semua outfit×arah×frame di baris yang sama (±1 px dunia)",
+   "pass": true,
+   "info": {
+    "min": 99.75,
+    "max": 99.75
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "tinggi kepala semua outfit sama (±3 px dunia)",
+   "pass": true,
+   "info": {
+    "min": 10,
+    "max": 10.75
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "jalan 8 outfit × 4 arah: bergerak, menghadap benar, frame berganti",
+   "pass": true,
+   "info": {
+    "moved": 66,
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "ganti outfit saat jalan: tanpa lompat posisi/frame",
+   "pass": true,
+   "info": [
+    {
+     "o": "original",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    },
+    {
+     "o": "maroon",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    }
+   ]
+  },
+  {
+   "view": "desktop",
+   "name": "dialog di bawah, mesin tik, ketuk=selesaikan lalu lanjut, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "dl": {
+     "typing": true,
+     "bottomHalf": true,
+     "overJoy": false,
+     "overA": false
+    },
+    "afterTap": {
+     "typing": false,
+     "di": 0
+    },
+    "afterNext": 1
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "Zila tidak bergerak saat dialog",
+   "pass": true,
+   "info": 720
+  },
+  {
+   "view": "desktop",
+   "name": "bark tampil di kotak bawah lalu hilang sendiri",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "lemari terbuka: Zila tidak bergerak",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "lemari: tombol tutup menutup panel",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "pakai outfit → tersimpan → tetap setelah reload",
+   "pass": true,
+   "info": {
+    "worn": [
+     "blue",
+     "blue"
+    ],
+    "after": [
+     "blue",
+     "blue"
+    ]
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "meja: duduk → tutup panel → berdiri di depan meja",
+   "pass": true,
+   "info": {
+    "sat": [
+     "sit",
+     "desk"
+    ],
+    "stoodD": [
+     "stand",
+     null,
+     432,
+     752
+    ]
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "kasur: rebahan → tutup panel → berdiri di samping kasur (tidak di dalam collider)",
+   "pass": true,
+   "info": {
+    "lay": [
+     "lie",
+     "bed"
+    ],
+    "stoodB": [
+     "stand",
+     null,
+     492,
+     470,
+     false
+    ]
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "lampu tidur: toggle",
+   "pass": true,
+   "info": {
+    "lamp0": true,
+    "lamp1": false
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 72
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 94
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 47
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 105
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 69
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "frame time saat jalan (headless, CPU container) median < 25 ms",
+   "pass": true,
+   "info": {
+    "median": 16.7,
+    "p95": 16.9
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "tanpa error JavaScript",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "landscape",
+   "name": "semua atlas outfit termuat",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "jalan 8 outfit × 4 arah: bergerak, menghadap benar, frame berganti",
+   "pass": true,
+   "info": {
+    "moved": 66,
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "ganti outfit saat jalan: tanpa lompat posisi/frame",
+   "pass": true,
+   "info": [
+    {
+     "o": "original",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    },
+    {
+     "o": "maroon",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    }
+   ]
+  },
+  {
+   "view": "landscape",
+   "name": "dialog di bawah, mesin tik, ketuk=selesaikan lalu lanjut, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "dl": {
+     "typing": true,
+     "bottomHalf": true,
+     "overJoy": false,
+     "overA": false
+    },
+    "afterTap": {
+     "typing": false,
+     "di": 0
+    },
+    "afterNext": 1
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "Zila tidak bergerak saat dialog",
+   "pass": true,
+   "info": 720
+  },
+  {
+   "view": "landscape",
+   "name": "bark tampil di kotak bawah lalu hilang sendiri",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "lemari terbuka: Zila tidak bergerak",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "lemari: tombol tutup menutup panel",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "pakai outfit → tersimpan → tetap setelah reload",
+   "pass": true,
+   "info": {
+    "worn": [
+     "blue",
+     "blue"
+    ],
+    "after": [
+     "blue",
+     "blue"
+    ]
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "meja: duduk → tutup panel → berdiri di depan meja",
+   "pass": true,
+   "info": {
+    "sat": [
+     "sit",
+     "desk"
+    ],
+    "stoodD": [
+     "stand",
+     null,
+     432,
+     752
+    ]
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "kasur: rebahan → tutup panel → berdiri di samping kasur (tidak di dalam collider)",
+   "pass": true,
+   "info": {
+    "lay": [
+     "lie",
+     "bed"
+    ],
+    "stoodB": [
+     "stand",
+     null,
+     492,
+     470,
+     false
+    ]
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "lampu tidur: toggle",
+   "pass": true,
+   "info": {
+    "lamp0": true,
+    "lamp1": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 47
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 53
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 36
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 59
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 39
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "frame time saat jalan (headless, CPU container) median < 25 ms",
+   "pass": true,
+   "info": {
+    "median": 16.7,
+    "p95": 17
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "tanpa error JavaScript",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "semua atlas outfit termuat",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "jalan 8 outfit × 4 arah: bergerak, menghadap benar, frame berganti",
+   "pass": true,
+   "info": {
+    "moved": 66,
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ganti outfit saat jalan: tanpa lompat posisi/frame",
+   "pass": true,
+   "info": [
+    {
+     "o": "original",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    },
+    {
+     "o": "maroon",
+     "dx": 3,
+     "sameFrame": true,
+     "distOk": true
+    }
+   ]
+  },
+  {
+   "view": "portrait",
+   "name": "dialog di bawah, mesin tik, ketuk=selesaikan lalu lanjut, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "dl": {
+     "typing": true,
+     "bottomHalf": true,
+     "overJoy": false,
+     "overA": false
+    },
+    "afterTap": {
+     "typing": false,
+     "di": 0
+    },
+    "afterNext": 1
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "Zila tidak bergerak saat dialog",
+   "pass": true,
+   "info": 720
+  },
+  {
+   "view": "portrait",
+   "name": "bark tampil di kotak bawah lalu hilang sendiri",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "lemari terbuka: Zila tidak bergerak",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "lemari: tombol tutup menutup panel",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "pakai outfit → tersimpan → tetap setelah reload",
+   "pass": true,
+   "info": {
+    "worn": [
+     "blue",
+     "blue"
+    ],
+    "after": [
+     "blue",
+     "blue"
+    ]
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "meja: duduk → tutup panel → berdiri di depan meja",
+   "pass": true,
+   "info": {
+    "sat": [
+     "sit",
+     "desk"
+    ],
+    "stoodD": [
+     "stand",
+     null,
+     432,
+     752
+    ]
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "kasur: rebahan → tutup panel → berdiri di samping kasur (tidak di dalam collider)",
+   "pass": true,
+   "info": {
+    "lay": [
+     "lie",
+     "bed"
+    ],
+    "stoodB": [
+     "stand",
+     null,
+     492,
+     470,
+     false
+    ]
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "lampu tidur: toggle",
+   "pass": true,
+   "info": {
+    "lamp0": true,
+    "lamp1": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 37
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 103
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 37
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 66
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 76
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "frame time saat jalan (headless, CPU container) median < 25 ms",
+   "pass": true,
+   "info": {
+    "median": 16.7,
+    "p95": 17
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "tanpa error JavaScript",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

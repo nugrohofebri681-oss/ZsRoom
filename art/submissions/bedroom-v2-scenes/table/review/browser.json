@@ -1,0 +1,137 @@
+{
+  "desktop": {
+    "imageCount": 3,
+    "hits": [
+      {
+        "id": "candle",
+        "x": 722.25,
+        "y": 133.546875,
+        "w": 82.25,
+        "h": 117.5
+      },
+      {
+        "id": "book",
+        "x": 422.625,
+        "y": 274.546875,
+        "w": 123.375,
+        "h": 122.1875
+      },
+      {
+        "id": "plant",
+        "x": 475.5,
+        "y": 100.640625,
+        "w": 141,
+        "h": 155.09375
+      }
+    ],
+    "size": [
+      587.5,
+      470
+    ],
+    "overlaps": [],
+    "minSize": 82.25,
+    "min36Pass": true,
+    "expected": [
+      "plant",
+      "book",
+      "teapot",
+      "candle",
+      "cup"
+    ],
+    "missing": [
+      "teapot",
+      "cup"
+    ],
+    "testedState": "candleoff"
+  },
+  "portrait": {
+    "imageCount": 3,
+    "hits": [
+      {
+        "id": "candle",
+        "x": 244.828125,
+        "y": 400.328125,
+        "w": 49.828125,
+        "h": 71.1875
+      },
+      {
+        "id": "book",
+        "x": 63.265625,
+        "y": 485.765625,
+        "w": 74.75,
+        "h": 74.046875
+      },
+      {
+        "id": "plant",
+        "x": 95.3125,
+        "y": 380.390625,
+        "w": 85.4375,
+        "h": 93.96875
+      }
+    ],
+    "size": [
+      356,
+      284.796875
+    ],
+    "overlaps": [],
+    "minSize": 49.828125,
+    "min36Pass": true,
+    "expected": [
+      "plant",
+      "book",
+      "teapot",
+      "candle",
+      "cup"
+    ],
+    "missing": [
+      "teapot",
+      "cup"
+    ],
+    "testedState": "candleoff"
+  },
+  "landscape": {
+    "imageCount": 3,
+    "hits": [
+      {
+        "id": "candle",
+        "x": 236.1875,
+        "y": 94.75,
+        "w": 46.1875,
+        "h": 66
+      },
+      {
+        "id": "book",
+        "x": 67.890625,
+        "y": 173.953125,
+        "w": 69.296875,
+        "h": 68.625
+      },
+      {
+        "id": "plant",
+        "x": 97.59375,
+        "y": 76.265625,
+        "w": 79.1875,
+        "h": 87.109375
+      }
+    ],
+    "size": [
+      330,
+      264
+    ],
+    "overlaps": [],
+    "minSize": 46.1875,
+    "min36Pass": true,
+    "expected": [
+      "plant",
+      "book",
+      "teapot",
+      "candle",
+      "cup"
+    ],
+    "missing": [
+      "teapot",
+      "cup"
+    ],
+    "testedState": "candleoff"
+  }
+}

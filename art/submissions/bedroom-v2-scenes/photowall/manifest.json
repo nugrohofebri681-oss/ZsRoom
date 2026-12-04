@@ -1,0 +1,54 @@
+{
+  "scenes": {
+    "photowall": {
+      "base": "assets/kamar/scene/photowall/base.webp",
+      "aspect": 0.46,
+      "layers": [
+        {
+          "src": "assets/kamar/scene/photowall/neonoff.png",
+          "state": "neonoff"
+        }
+      ],
+      "hotspots": {
+        "p1": [
+          15,
+          14,
+          28,
+          16
+        ],
+        "p2": [
+          55,
+          14,
+          28,
+          16
+        ],
+        "p3": [
+          15,
+          33,
+          28,
+          16
+        ],
+        "p4": [
+          55,
+          33,
+          28,
+          16
+        ],
+        "p5": [
+          34,
+          51,
+          30,
+          16
+        ],
+        "neon": [
+          22,
+          72,
+          62,
+          16
+        ]
+      },
+      "source": "codex",
+      "approved": false
+    }
+  }
+}

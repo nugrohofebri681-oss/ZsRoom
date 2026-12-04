@@ -1,0 +1,19 @@
+# S3 · source record
+
+Built-in ImageGen using the corresponding OG bedroom crop and room art or the immediately preceding local master. PNG files preserve original output. No paid services.
+
+## bookshelfp
+
+Repaint just this exact OG ZsRoom narrow vertical warm dark walnut bedroom bookshelf, canvas tall 3:5. Match the illustrated pixel-cluster detail, peach indoor light and dark plum fine contours of the room. Front view from slightly above, keep the compact original wooden structure and positions: visible plant in dusty pink pot at top center-left; top shelf has blue comic spines LEFT and three small cute plushies RIGHT; middle shelf has muted purple novel spines LEFT and a closed rose little keepsake box RIGHT; bottom shelf has decorative book and folded bags, low plants beside shelf, room brown plank surround. Generous clear separations for interactive props, no UI, text, characters, labels or changes in lighting. One scene opaque, vertical 3:5, height at least 1600 if possible.
+
+## comicp
+
+Produce an illustrated silent comic storyboard for a ZsRoom bedroom bookshelf. One high resolution landscape contact sheet of EXACTLY 8 equally sized rectangles in an even 4-column x 2-row grid, totally straight hard cel borders. Each cell occupied fully by illustration, no numbers, no text, no speech balloons, same petite friendly orange tabby with striped tail and same little YELLOW umbrella, dusky cozy hand-painted pixel-detailed plum/brown lines, cream accents, blue rain. Sequence in reading order top row left to right then bottom row left to right: (1) orange cat waking and noticing the rain through window; (2) cat pads out onto wet porch; (3) cat gets wet and spots a closed yellow umbrella; (4) cat reaches and nudges the umbrella; (5) umbrella is opened above cat; (6) cat shelters beneath, watching drips; (7) cat walks home with umbrella; (8) cozy cat at home with umbrella drying beside it, warm lamplight. Distinct clear composition each cell yet consistent cat, high detail suited to tiny mobile panels. Layout uniform flat, no perspective page view, no white gutter if possible, no captions.
+
+## comicfix
+
+Make an original continuation of this exact ZsRoom orange tabby rain comic. Match the same cat, blue rain, yellow umbrella and precise painterly pixel detail. One 2x2 square grid of four genuinely distinct equal square panels, straight gutters. TOP LEFT: small orange tabby walks down narrow lit rain lane carrying open yellow umbrella while looking for owner. TOP RIGHT: tabby looks around a second warmly lit closed storefront, alone, no owner there. BOTTOM LEFT: tabby visibly shares open yellow umbrella with one tiny wet baby bird perched near its paws along still rainy street, bird clearly readable. BOTTOM RIGHT: closer warm hopeful little shot of same cat and bird happily sitting side by side under the yellow umbrella beside a glowing shop window, still visible rain outside shelter. No captions, speech bubbles, typography, sound effects, humans or UI. Single sheet; no borders around full image, no characters crossing between panels.
+
+## ornp
+
+A sheet of independent original illustrated game artwork cutouts on alpha, two isolated objects separated by abundant empty space. LEFT most of canvas: one wide, fully CLOSED pair of heavy dusty rose curtains, hanging side by side from a walnut rod, modest billows and folds, entirely opaque fabric all the way across inner frame. Silhouette broad 1.65:1. Warm lamplight reaches top-left edges, palette and thread detail exactly match pink tieback drapes in reference. No window, sill, rod OK if very thin and separable, no potted plants or scenery. RIGHT small object: little old-book chapter ornament of yellow umbrella and tiny paw among two leaves, earthy purple and warm brown, small hand-inked vintage flourish with transparent edges, no text. Match ZsRoom original illustrated warmth. No shadow outside silhouettes, no tinted background, alpha.

@@ -1,0 +1,20 @@
+{
+  "REPORT.md": "65c2ed450519deae0e3e183619df93042daa480ee6aaf7c928a211aa5d2466a1",
+  "base.webp": "48baff82ccf3ec90572f812d1331adb6a8c88ae3b63f5dc69bbf84a8cddacb67",
+  "manifest.json": "66b5f66017f0e2656ccacc9c3e4bd68c08abd6e3fdb4df81f7aa9131b587fd01",
+  "neonoff.png": "eb3f33bc805b1927dbcaf7cc4b5aafc49600bc890b4789b7bf1c366baf4f010a",
+  "review/browser.json": "8ab642cb0ee351a659351971a88d56ee6bcdcbf4426625d69c48a397fc6833eb",
+  "review/desktop-base.png": "ae57e59f8228dab5be2109cccff1e9a5a6c673f37c6a6f8c70d1dd92a2717e4c",
+  "review/desktop-neonoff.png": "e0413a303e6f4333311063cbbfc2aaf56568a911a8b6b6ccbfe475f7ab9a34aa",
+  "review/hotspots.png": "498292bb2ca17f76538d0a9b804f6b6e7d6bcb8c54675890f212c1c553655e7f",
+  "review/landscape-base.png": "eca84dcc4427ae2f5eab64b9c3669370f35461f0adc711688f30c4b813569940",
+  "review/landscape-neonoff.png": "db5d09dc02ce2e6bd423669c4191881e320081df5fad074830964f529c19a65b",
+  "review/neonoff.png": "9a58efcc7647a504cdb13bf6594aaf14dcfee5cd16e6df7258a6c2811c5788ed",
+  "review/og-vs-new.png": "4b02787180563ead5e945f9316d01e30eee1e2611d68a903847781d9c92f7091",
+  "review/portrait-base.png": "080d9490547d90364084f6227403cb3659879e6307626f4cea82851832bb4991",
+  "review/portrait-neonoff.png": "4ab9dc8c49d10782c5de538ab2b2672f688f1607a3fbf90c17d5d73d35a43a70",
+  "review/technical.json": "97f567f4cf6e400279c0c1d79d4969ef884e6c78c6f553f0a8601690a6fe67eb",
+  "source/base.png": "da40ecac46c7b50c1813ea0461abce4c01a3fff7c9fbf3ad96051d5e191b40c7",
+  "source/neonoff.png": "6d6db330a7c293f79d9e2b43e433008151e04e13de3e8311477c02044f8e0b7e",
+  "source/prompts.md": "c42397135e5b11804fe2865117b759f72d66100209107e0ee7d797ec0cd733e0"
+}

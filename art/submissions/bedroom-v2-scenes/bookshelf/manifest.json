@@ -1,0 +1,52 @@
+{
+  "scenes": {
+    "bookshelf": {
+      "base": "assets/kamar/scene/bookshelf/base.webp",
+      "aspect": 0.6,
+      "layers": [],
+      "hotspots": {
+        "plant": [
+          19,
+          4,
+          35,
+          21
+        ],
+        "comic": [
+          21,
+          31,
+          23,
+          15
+        ],
+        "plush": [
+          46,
+          31,
+          37,
+          15
+        ],
+        "novel": [
+          22,
+          50,
+          29,
+          16
+        ],
+        "box": [
+          55,
+          52,
+          27,
+          14
+        ]
+      },
+      "source": "codex",
+      "approved": false,
+      "pages": {
+        "comic": [
+          "assets/kamar/scene/bookshelf/pages/komik-1.webp",
+          "assets/kamar/scene/bookshelf/pages/komik-2.webp",
+          "assets/kamar/scene/bookshelf/pages/komik-3.webp",
+          "assets/kamar/scene/bookshelf/pages/komik-4.webp"
+        ],
+        "novelOrnament": "assets/kamar/scene/bookshelf/pages/novel-hiasan.png"
+      }
+    }
+  }
+}

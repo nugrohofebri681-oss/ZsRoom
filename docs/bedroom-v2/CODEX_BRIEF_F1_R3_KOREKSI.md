@@ -19,30 +19,40 @@ kiri, maju = x mengecil.
 - Jangan ubah sepatu depan (kontak kiri, x 73) atau badan. Cek hasilnya lewat **pendaratan 11 → 0
   ≤ 2 u** di gerbang.
 
-## K2. Cel berhenti dari kontak (perlu persetujuan pemilik dulu)
+## K2. Cel berhenti dari kontak (**disetujui pemilik 2026-12-04**, wajib di R3.1)
 
 Art sekarang hanya bisa settle dari cel 3 dan cel 9, yaitu saat sepatu tumpu ada di bawah badan.
 Kalau tombol dilepas sesudah titik itu, Zila harus berjalan sampai 27,5 u (0,5 s) sebelum berhenti.
 Kontrak meminta paling jauh ¼ siklus (15 u). Tambahkan dua pasang cel:
 
-| File | Masuk dari | Isi |
+| File | Menggantikan | Isi |
 |---|---|---|
-| `stop-left-L-0.png`, `stop-left-L-1.png` | `walk-left-0` (kontak kaki kiri) | Sepatu kiri tetap di dunia. Badan maju ke atasnya dan kaki kanan dibawa ke samping. Cel 1 berdiri seperti idle |
+| `stop-left-L-0.png`, `stop-left-L-1.png` | `walk-left-0` (kontak kaki kiri) | Cel 0 = pose mendarat (seperti `walk-left-0`, kedua kaki menapak). Sepatu kiri tetap di dunia. Badan maju ke atasnya dan kaki kanan dibawa ke samping. Cel 1 berdiri seperti idle |
 | `stop-left-R-0.png`, `stop-left-R-1.png` | `walk-left-6` (kontak kaki kanan) | Sama, dengan kaki kanan sebagai tumpu |
 
-Ketentuan terukur (root di kedua cel = root `walk-left-0/6` + jarak maju yang kamu pilih):
+Renderer **mengganti** cel kontak dengan `stop-X-0` tepat di awal cel kontak. Pemain melihat
+`walk-left-11 → stop-left-L-0`, dan cel `walk-left-0` tidak tampil. Karena itu ada ketentuan
+terukur. Root di setiap cel = root awal cel kontak + jarak maju; jarak maju **diukur dari art**,
+dari sepatu tumpu.
 
-- Sepatu tumpu tetap di posisi dunia yang sama dengan `walk-left-0/6`, **±2 u**. Catat jarak maju
-  root per cel di `manifest.json`, misalnya `"stop": {"left": {"L": [7.5, 15.0], "R": [7.5, 15.0]}}`
-  (u, dihitung dari root cel kontak).
-- Cel terakhir = idle (sepatu ±2 u, kepala IoU ≥ 0,93).
-- 75 ms per cel. Renderer menggerakkan root sesuai jarak di manifest.
+- **Kontinuitas masuk:** `stop-X-0` menapakkan kedua kaki seperti cel kontak. Kaki belakang ada
+  di tempat yang sama dengan sepatu yang menapak di cel jalan sebelumnya (`walk-left-11` / `-5`),
+  **±2 u**, dan sepatu depan ada di titik mendarat. Contoh yang benar adalah pose `walk-left-0`
+  sendiri (sesudah K1 diperbaiki).
+- **Sepatu tumpu tetap di tempat** di kedua cel, **±2 u** di dunia.
+- Jarak maju root naik dari cel 0 ke cel 1, paling jauh ½ siklus. Boleh dicatat di `manifest.json`
+  sebagai `"stop": {"left": {"L": [0, 13.3], "R": [0, 13.1]}}` (u, dari root awal cel kontak),
+  tetapi yang dipakai adalah ukuran dari art.
+- Cel terakhir = idle (sepatu ±2 u, kepala IoU ≥ 0,93). Tanpa sambungan rambut (K3).
+- 75 ms per cel.
 
-Dengan entri di cel 0, 3, 6, dan 9, jalan sesudah lepas paling jauh ≈ 13,75 u, dan lepas → idle
-≈ 0,32 s di 110 u/s.
+Dengan entri settle di cel 3 dan 9, plus stop di cel 0 dan 6:
 
-**Pilihan lain** (pemilik yang memutuskan): tanpa cel baru, menerima jalan sesudah lepas sampai
-½ siklus (27,5 u, 0,5 s).
+- jalan sesudah lepas paling jauh 12,5 u;
+- lepas → idle paling lama ≈ 0,31 s di 110 u/s, dan ≈ 0,25 s di 165 u/s.
+
+Angka ini diukur di fixture uji. Badan masih bergerak ≈ 13 u lagi selama cel stop. Gerak ini
+bagian dari animasi berhenti, bukan langkah tambahan.
 
 ## K3. Sambungan rambut (wajib)
 
@@ -59,12 +69,16 @@ Lukis ulang ujung rambut agar menyambung ke badan seperti di idle:
 ## Gerbang (semua wajib)
 
 ```bash
-python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-r3-1 --r3
+python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-r3-1 --r31
 ```
 
 ```bash
-python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-r3-1/base --cycle 60 --gate 110 --r3 --manifest art/submissions/bedroom-v2-f1-r3-1/manifest.json
+python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-r3-1/base --cycle 60 --gate 110 --r31 --manifest art/submissions/bedroom-v2-f1-r3-1/manifest.json
 ```
+
+Claude kemudian menjalankan `node tools/zila-v2/test-r31-fixture.cjs --delivery art/submissions/bedroom-v2-f1-r3-1`.
+Uji ini memutar renderer pratinjau yang asli di semua 12 fase × 3 posisi lepas, di 110 dan 165 u/s,
+termasuk mulai, tekan lagi, dan balik arah.
 
 Gerbang kedua sekarang juga memeriksa mulai dan berhenti yang **terlihat** (kontrak §4a):
 
@@ -75,7 +89,8 @@ Gerbang kedua sekarang juga memeriksa mulai dan berhenti yang **terlihat** (kont
 - mulai ≤ 2 u;
 - tekan lagi ≤ 2 u.
 
-Kalau K2 disetujui, Claude menambah dukungan `stop-*` di audit dan pratinjau sebelum kiriman masuk.
+Dukungan `stop-*` sudah ada di audit (`--r31`), validator (`--r31`), dan pratinjau. Dukungan ini
+diuji dengan fixture.
 Angka `stopPopByPhaseU` / `startPopCurrentWorstU` hanya diagnostik. Jangan dijadikan target.
 
 Terakhir, review visual pemilik di `tools/zila-v2/f1-preview.html?rev=r3` dan di bukti 1×

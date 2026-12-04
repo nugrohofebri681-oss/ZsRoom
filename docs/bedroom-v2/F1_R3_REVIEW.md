@@ -128,3 +128,35 @@ Pratinjau interaktif: `tools/zila-v2/f1-preview.html?rev=r3`, tombol Aturan "Usu
 "Game sekarang".
 
 Uji ponsel fisik: **belum dilakukan** (tidak memblokir).
+
+## 7. R3.1: persiapan stop dari kontak (K2 disetujui 2026-12-04)
+
+Pipeline siap sebelum kiriman Codex. Art belum ada, jadi semua angka di bawah berasal dari
+**fixture uji**: cel R3 dipakai ulang sebagai cel stop (`make_r31_fixture.py`). Fixture ini bukan
+art dan bukan bukti mutu art.
+
+| Bagian | Perubahan |
+|---|---|
+| `check_frames.py --r31` | Menuntut `stop-<dir>-L/R-0/1`. Dengan `--r3` cel stop boleh tidak ada, tetapi kalau satu sisi dikirim, keduanya wajib |
+| `motion_audit.py --r31` | Entri stop = cel kontak tiap kaki; jarak maju root diukur dari sepatu depan art. Mengecek sepatu tumpu diam ≤ 2 u dan jarak maju naik ≤ ½ siklus. Simulasi lepas di 12 fase × 3 posisi memakai entri settle dan stop. Melaporkan `overshootU` (jalan sesudah lepas, digerbang ≤ 15 u) dan `travelU` (gerak badan total termasuk cel stop, hanya dilaporkan). Semua cek lama tetap |
+| Pratinjau | Kind `stop-X`: dipicu waktu (75 ms per cel), root melompat ke jarak art tanpa pernah mundur. Tekan lagi saat stop-0 melanjutkan jalan; saat stop-1, start diputar. Balik arah membatalkan transisi. OG tetap jadi cadangan |
+| `f1_review_build.py --r31 <dir>` | `sheet-r31.webp` dan `motion-r31.json` untuk rev "F1 R3.1" di pratinjau |
+| `test-r31-fixture.cjs` | 23 cek dengan fixture; `--delivery <dir>` untuk kiriman asli, dan gerbangnya harus LOLOS |
+
+Hasil dengan fixture:
+
+- jalan sesudah lepas maks **12,5 u** (≤ 15);
+- lepas → idle maks **0,307 s** di 110 u/s dan **0,254 s** di 165 u/s (≤ 0,35);
+- mulai 1,7 u;
+- tekan lagi 1,7 u;
+- sepatu tumpu di cel stop 0,0 u;
+- bingkai renderer = simulasi di 72 kasus per kecepatan.
+
+Yang masih gagal hanya warisan K1 (pendaratan 11 → 0, 4,4 u). Gerak badan total sesudah lepas bisa
+sampai 25,8 u, termasuk ±13 u maju di cel stop.
+
+**Catatan definisi.** Batas 15 u dipakai untuk **jalan sesudah lepas**, sesuai kontrak §4a. Kalau
+pemilik ingin batas 15 u untuk gerak badan total, jarak maju di cel stop harus jauh lebih kecil
+daripada pose mendarat yang alami (± ½ langkah). Ini butuh keputusan pemilik.
+
+Atlas produksi tidak diubah. Renderer OG tetap jadi cadangan. R3 tidak dipasang ke game.

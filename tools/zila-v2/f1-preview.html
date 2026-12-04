@@ -61,7 +61,9 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
 <script>
 'use strict';
 const BASE = '../../docs/bedroom-v2/f1-review/';
-const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3' };   // r3 appears once Codex delivers (sheet-r3 / motion-r3)
+const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1' };   // r31 appears once Codex delivers R3.1
+// ?fixture: the R3.1 TEST FIXTURE built by tools/zila-v2/test-r31-fixture.cjs (reused R3 frames, not art)
+if (new URLSearchParams(location.search).has('fixture')) REVS.r31fx = 'R3.1 FIXTURE (uji, bukan art)';   // r3 appears once Codex delivers (sheet-r3 / motion-r3)
 const FW = 224, FH = 272, PX = 112, PY = 264, FIG = 246, U = 95, S = U / FIG;
 const AX = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] }, ROW = { down: 0, left: 1, right: 2, up: 3 };
 const FLOOR = { x0: 250, x1: 1270, y0: 330, y1: 800 };
@@ -115,17 +117,38 @@ const simOf = (c, d = c.dir) => { const R = data[c.r]; const t = R && R.m.transi
 const supportOf = (c, k) => { const cs = cels(c, c.dir), s0 = cs[0].stance; return cs[k].stance === s0 ? 'L' : 'R'; };
 const ease = (v, left, total) => v * (DECEL_FLOOR + (1 - DECEL_FLOOR) * Math.max(0, Math.min(1, left / total)));
 // v2: distance to the next settle entry cel onset (either foot) from the current walk position
+// entry points: settle-X (walk cels measured from the art, root fixed) and, once the R3.1 contact-to-stop
+// cels exist, stop-X at the contact cel of each foot (the root moves over the support shoe, by the
+// advance measured from the art). Same rules as motion_audit.py transition_sim.
+function entries(c) {
+  const t = simOf(c), E = [];
+  for (const x of ['L', 'R']) for (const e of t.entryCels[x]) E.push({ e, x, kind: 'settle' });
+  if (t.stopCels && t.stopCels.present) for (const x of ['L', 'R']) E.push({ e: t.stopCels.contactCels[x], x, kind: 'stop' });
+  return E;
+}
 function nextEntry(c) {
-  const t = simOf(c), n = rev(c.r, c.dir).n, p = per(c), k = celOf(c), off = c.dist % p;
-  for (const x of ['L', 'R']) if (t.entryCels[x].includes(k) && off <= ENTRY_TOL_U + 1e-9) return { to: 0, e: k, x };   // settle here
+  const n = rev(c.r, c.dir).n, p = per(c), k = celOf(c), off = c.dist % p, E = entries(c);
+  const here = E.filter(q => q.e === k).sort((a, b) => (a.kind !== 'settle') - (b.kind !== 'settle'));
+  if (here.length && off <= ENTRY_TOL_U + 1e-9) return { ...here[0], to: 0, off };   // transition here
   let best = null;
-  for (const x of ['L', 'R']) for (const e of t.entryCels[x]) {
-    let to = ((e - k + n) % n) * p - off; if (to < -1e-6) to += c.cyc;
-    if (!best || to < best.to) best = { to, e, x };
+  for (const q of E) {
+    let to = ((q.e - k + n) % n) * p - off; if (to < -1e-6) to += c.cyc;
+    if (!best || to < best.to - 1e-9 || (Math.abs(to - best.to) < 1e-9 && q.kind === 'settle')) best = { ...q, to, off: 0 };
   }
   return best;
 }
 function startSettle(c, x, e) { c.trans = { kind: 'settle-' + x, t: 0, e }; c.moving = false; c.stance = null; c.trail = []; }
+// stop-X: time-driven (75 ms per cel); at each cel the root jumps to contact onset + the art's advance,
+// never backwards, so the support shoe stays where it landed
+function startStop(c, x, e, off) {
+  const along = AX[c.dir];
+  c.trans = { kind: 'stop-' + x, t: 0, e, ox: c.x - along[0] * off, oy: c.y - along[1] * off, adv: simOf(c).stopCels.rootAdvanceU[x], at: off, cel: -1, dist0: c.dist - off };
+  c.moving = false; c.stance = null; c.trail = []; stopRoot(c);
+}
+function stopRoot(c) {
+  const T = c.trans, i = Math.min(1, Math.floor(T.t / TCEL)); if (i === T.cel) return; T.cel = i;
+  const want = T.adv[i]; if (want > T.at) { const d = want - T.at; move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); T.at = want; }
+}
 function step(c, inp, dt) {
   let { dx, dy, dir } = inp; if (dx && dy) { dx *= .707; dy *= .707; }
   const want = !!(dx || dy), v = speed * (inp.boost ? 1.5 : 1);
@@ -145,26 +168,33 @@ function step(c, inp, dt) {
       else if (c.trans.t >= 2 * TCEL) { c.trans = null; c.fromStart = true; }
       else return;
     } else if (want) {
-      // pressed again while settling: from settle-X-0 resume walking on its entry cel; later, play start
-      const resume = policy === 'new' && c.trans.t < TCEL && c.trans.e != null && (!dir || dir === c.dir);
-      const e = c.trans.e; c.trans = null;
-      if (resume) { c.moving = true; c.dist = e * per(c); c.stance = null; log(`${c.r.toUpperCase()} jalan lagi dari settle-0 → cel ${e}`); }
+      // pressed again: from settle-X-0 / stop-X-0 resume walking where the root is; later, play start
+      const T = c.trans, resume = policy === 'new' && T.t < TCEL && T.e != null && (!dir || dir === c.dir);
+      c.trans = null;
+      if (resume) { c.moving = true; c.dist = T.kind.startsWith('stop') ? T.dist0 + T.at : T.e * per(c); c.stance = null; log(`${c.r.toUpperCase()} jalan lagi dari ${T.kind}-0 → cel ${celOf(c)}`); }
     }
-    else { if (c.trans.t >= 2 * TCEL) { c.trans = null; log(`${c.r.toUpperCase()} settle selesai → idle`); } c.idleT += dt; return; }
+    else {
+      if (c.trans.kind.startsWith('stop')) stopRoot(c);
+      if (c.trans.t >= 2 * TCEL) { log(`${c.r.toUpperCase()} ${c.trans.kind} selesai → idle`); c.trans = null; }
+      c.idleT += dt; return;
+    }
   }
   const before = c.moving ? planted(c) : null, wasDir = c.dir, wasMoving = c.moving, kBefore = c.moving ? celOf(c) : -1;
   if (policy === 'new' && !want && c.moving && simOf(c)) {
     if (!c.fin) { const ne = nextEntry(c); c.fin = { ...ne, total: Math.max(ne.to, 1e-6), k0: celOf(c) };
       const row = simOf(c).v2.stop.find(r => r.cel === c.fin.k0 && r.frac === 0);
-      log(`${c.r.toUpperCase()} lepas di cel ${c.fin.k0}: jalan ${ne.to.toFixed(1)}u ke cel ${ne.e} lalu settle-${ne.x}` + (row ? ` (pop terlihat ${row.visiblePopU}u)` : ''));
+      log(`${c.r.toUpperCase()} lepas di cel ${c.fin.k0}: jalan ${ne.to.toFixed(1)}u ke cel ${ne.e} lalu ${ne.kind}-${ne.x}` + (row ? ` (pop terlihat ${row.visiblePopU}u)` : ''));
       c.pops.push({ type: 'stop', cel: c.fin.k0, u: row ? row.visiblePopU : null, overshootU: +ne.to.toFixed(2), kind: 'visible' }); }
     const f = c.fin;
     if (f.to > 1e-6) { const d = Math.min(f.to, ease(v, f.to, f.total) * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; f.to -= d; track(c, false); if (f.to > 1e-6) return; }
     if (f.total > 1e-6) c.dist = Math.round(c.dist / per(c)) * per(c);   // arrived exactly on the entry cel onset (float residue)
-    startSettle(c, f.x, f.e); c.fin = null; log(`${c.r.toUpperCase()} settle-${f.x} dari cel ${f.e} (akar tetap)`); return;
+    if (f.kind === 'stop') { startStop(c, f.x, f.e, f.total > 1e-6 ? 0 : f.off); log(`${c.r.toUpperCase()} stop-${f.x} dari kontak cel ${f.e} (akar maju ${f.x && simOf(c).stopCels.rootAdvanceU[f.x][1]}u)`); }
+    else { startSettle(c, f.x, f.e); log(`${c.r.toUpperCase()} settle-${f.x} dari cel ${f.e} (akar tetap)`); }
+    c.fin = null; return;
   }
   if (want) { c.fin = null; }
-  if (policy === 'pr75' && !want && c.moving) {
+  // revs without R3 transition data (OG, R1, R2) keep the PR #75 rule under 'new' too
+  if ((policy === 'pr75' || (policy === 'new' && !simOf(c))) && !want && c.moving) {
     // PR #75 preview: finish the step to one rest cel if <= cycle/4, else settle at once
     const k = celOf(c), n = rev(c.r, c.dir).n, rest = restCel(c, c.dir);
     const toNext = ((rest - k + n) % n || n) * per(c) - (c.dist % per(c));

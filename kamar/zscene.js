@@ -31,18 +31,19 @@ const ZScene = (() => {
   const $ = s => el.querySelector(s);
   const art = $('.zsArt'), layers = $('.zsLayers'), hots = $('.zsHots'), fx = $('.zsFx'), stage = $('.zsStage');
   let cur = null, api = null, manifest = null;
-  // Delivered Codex art: load the manifest once, then warm the browser cache so a scene never
-  // opens on a half-loaded picture (all time-of-day bases, state layers and reading pages).
-  const preload = [];
+  // Delivered Codex art: load the manifest once, then warm the HTTP cache (bytes only, nothing
+  // decoded or kept in memory) so a scene does not open on a half-loaded picture. Only the
+  // current time-of-day window base is fetched; the rest load when a scene needs them. Decoded,
+  // all S2-S5 images together would be ~100 MB of bitmaps, so none are held between scenes.
   const ready = fetch('assets/kamar/scene/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
     manifest = m;
     const urls = [];
     for (const d of Object.values((m && m.scenes) || {})) {
-      urls.push(...(typeof d.base === 'object' ? Object.values(d.base) : [d.base]));
+      urls.push(typeof d.base === 'object' ? (d.base[ZR.partOfDay()] || Object.values(d.base)[0]) : d.base);
       (d.layers || []).forEach(l => urls.push(l.src));
-      if (d.pages) { urls.push(...(d.pages.comic || [])); if (d.pages.novelOrnament) urls.push(d.pages.novelOrnament); }
     }
-    urls.filter(Boolean).forEach((u, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = u; preload.push(im); }, 300 + i * 120));
+    const warm = urls.filter(Boolean), go = () => { const u = warm.shift(); if (u) fetch(u, { priority: 'low' }).catch(() => {}).finally(() => setTimeout(go, 150)); };
+    setTimeout(go, 4000);   // after the room itself has loaded
     return true;
   }).catch(() => false);
 

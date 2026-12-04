@@ -122,3 +122,16 @@
 .zsPage .cap span+span:before{content:"▼ "}
 .zsPage .orn{display:block;width:58%;margin:0 auto 4px;height:auto}
 @media (max-height:460px),(max-width:420px){.zsPage .cap{font-size:10.5px}.zsPage.art{padding:3% 3% 6%}}
+/* phone portrait reads one page at a time; wide screens put the text beside a bigger book */
+.zsBook.single{grid-template-columns:1fr}.zsBook.single:before{display:none}
+@media (min-width:900px) and (min-height:461px){
+  #zsScene.reading .zsCard{width:min(100%,1060px)}
+  #zsScene.reading .zsBody{flex-direction:row;align-items:center}
+  #zsScene.reading .zsStageWrap{flex:1 1 auto}
+  #zsScene.reading .zsStage{width:min(100%,calc((100dvh - 130px) * var(--ratio)))}
+  #zsScene.reading .zsSide{flex:0 0 250px}
+  #zsScene.reading .zsActs{grid-template-columns:1fr}
+}
+.zsBook.side .zsPage.art{flex-direction:row;align-items:center;padding:4%}
+.zsBook.side .zsPage.art img{height:100%;width:auto;max-width:62%;flex:0 0 auto}
+.zsBook.side .cap{flex:1;font-size:12px;align-self:center}

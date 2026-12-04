@@ -48,8 +48,23 @@
     ]
    },
    "source": "codex",
-   "approved": false,
-   "status": "integration-test (PR #73, owner: approved for integration testing, not for main)"
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
   },
   "bookshelf": {
    "base": "assets/kamar/scene/bookshelf/base.webp",
@@ -88,7 +103,22 @@
     ]
    },
    "source": "codex",
-   "approved": false,
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
    "pages": {
     "comic": [
      "assets/kamar/scene/bookshelf/pages/komik-1.webp",
@@ -98,7 +128,7 @@
     ],
     "novelOrnament": "assets/kamar/scene/bookshelf/pages/novel-hiasan.png"
    },
-   "status": "integration-test (PR #73, owner: approved for integration testing, not for main)"
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
   },
   "table": {
    "base": "assets/kamar/scene/table/base.webp",
@@ -146,8 +176,23 @@
     ]
    },
    "source": "codex",
-   "approved": false,
-   "status": "integration-test (PR #73, owner: approved for integration testing, not for main)"
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
   },
   "photowall": {
    "base": "assets/kamar/scene/photowall/base.webp",
@@ -197,8 +242,23 @@
     ]
    },
    "source": "codex",
-   "approved": false,
-   "status": "integration-test (PR #73, owner: approved for integration testing, not for main)"
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction; keep the five clean polaroids in the popup, the dense collage stays in the room art"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
   }
  }
 }

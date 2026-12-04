@@ -141,6 +141,54 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
     ok(view, 'lampu tidur: toggle', lamp1 === !lamp0, { lamp0, lamp1 });
     await p.evaluate(() => { Object.assign(P, { x: 497, y: 378, dir: 'up' }); interact(); }); await p.waitForTimeout(200);
 
+    // Level C scenes: open from the room, hotspots, inside the screen, movement locked, close
+    const SC = [['window', [600, 270, 'up']], ['bookshelf', [360, 560, 'left']], ['bed', [350, 530, 'up']], ['table', [1030, 680, 'down']], ['photowall', [965, 360, 'up']]];
+    for (const [id, pos] of SC) {
+      await reset(); await p.evaluate(([x, y, d]) => { Object.assign(P, { x, y, dir: d }); interact(); }, pos); await p.waitForTimeout(450);
+      const s1 = await p.evaluate(() => {
+        const c = document.querySelector('#zsScene .zsCard').getBoundingClientRect(), hs = [...document.querySelectorAll('#zsScene .zsHot')].map(h => h.getBoundingClientRect());
+        return { id: ZScene.id, inside: c.left >= -1 && c.top >= -1 && c.right <= innerWidth + 1 && c.bottom <= innerHeight + 1, hots: hs.length, minHot: Math.round(Math.min(...hs.map(r => Math.min(r.width, r.height)))) };
+      });
+      const line0 = await p.evaluate(() => document.querySelector('#zsScene .zsLine').textContent);
+      const hot = await p.$('#zsScene .zsHot'); await hot.click(); await p.waitForTimeout(120);   // real click: must reach the hotspot
+      const lineSet = await p.evaluate(l => { const t = document.querySelector('#zsScene .zsLine').textContent; return t.length > 0 && t !== l; }, line0);
+      const x0 = await p.evaluate(() => P.x); await p.keyboard.down('ArrowLeft'); await p.waitForTimeout(250); await p.keyboard.up('ArrowLeft');
+      const still = await p.evaluate(x => P.x === x || P.pose !== 'stand', x0);
+      await shot('scene-' + id);
+      await p.click('#zsScene .zsClose'); await p.waitForTimeout(800);
+      const closed = await p.evaluate(() => !ZScene.isOpen && !vBusy() && P.pose === 'stand');
+      ok(view, `adegan ${id}: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih`, s1.id === id && s1.inside && s1.hots >= 3 && s1.minHot >= 36 && lineSet && still && closed, s1);
+    }
+    // reading view: comic pages turn, counts as reading once
+    await reset(); await p.evaluate(() => ZScenes.bookshelf()); await p.waitForTimeout(300);
+    await p.click('#zsScene [data-act=comic]'); await p.waitForTimeout(200);
+    const pg1 = await p.evaluate(() => document.querySelector('.zsBook .zsPanel em')?.textContent);
+    await p.click('#zsScene [data-act=next]'); await p.waitForTimeout(400);
+    const pg2 = await p.evaluate(() => document.querySelector('.zsBook .zsPanel em')?.textContent);
+    await shot('scene-baca');
+    await p.click('#zsScene [data-act=shut]'); await p.waitForTimeout(150);
+    const back = await p.evaluate(() => !document.querySelector('.zsBook') && !!document.querySelector('#zsScene [data-act=comic]'));
+    ok(view, 'rak buku: baca komik, halaman berganti, tutup buku kembali ke rak', pg1 && pg2 && pg1 !== pg2 && back, { pg1, pg2 });
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(500);
+    // bed: lamp hotspot drives the real lamp; sleep needs the lamp off, then hands over to the sleep flow
+    await reset(); await p.evaluate(() => { ZR.toggleLamp(true); Object.assign(P, { x: 350, y: 530, dir: 'up' }); interact(); }); await p.waitForTimeout(400);
+    await p.click('#zsScene [data-act=sleep]'); await p.waitForTimeout(200);
+    const refused = await p.evaluate(() => ZScene.isOpen && !document.getElementById('sleepMenu').classList.contains('on'));
+    await p.click('#zsScene [data-hot=lamp]'); await p.waitForTimeout(100);
+    const lampOff = await p.evaluate(() => ZR.state().lamp === false && document.getElementById('zsScene').classList.contains('s-dark'));
+    await shot('scene-kasur-gelap');
+    await p.click('#zsScene [data-act=sleep]'); await p.waitForTimeout(1800);
+    const slept = await p.evaluate(() => document.getElementById('sleepMenu').classList.contains('on') && !ZScene.isOpen);
+    ok(view, 'kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama', refused && lampOff && slept, { refused, lampOff, slept });
+    await p.evaluate(() => { closeSleepMenu(); dialog = null; vEnd(); ZR.toggleLamp(true); }); await p.waitForTimeout(700);
+    // tea: pour first, then sip (cooldown kept)
+    await reset(); await p.evaluate(() => ZScenes.table()); await p.waitForTimeout(250);
+    await p.click('#zsScene [data-act=sip]'); const needPour = await p.evaluate(() => /Tuang/.test(document.querySelector('#zsScene .zsLine').textContent));
+    await p.click('#zsScene [data-act=pour]'); await p.waitForTimeout(100); await p.click('#zsScene [data-act=sip]');
+    const sipped = await p.evaluate(() => /anget/.test(document.querySelector('#zsScene .zsLine').textContent));
+    ok(view, 'meja teh: harus tuang dulu, lalu minum', needPour && sipped);
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(300);
+
     // frame time over 2 s of walking
     await reset();
     const ft = await p.evaluate(async () => {

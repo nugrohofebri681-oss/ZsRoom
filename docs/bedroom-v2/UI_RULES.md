@@ -52,7 +52,24 @@ viewport kanvas map tersebut, lalu ganti panggilan bubble lama dengan `say` / `b
   lemari/meja terbuka dan posisi Zila tidak berubah.
 - **Laptop.** ZILA-PC sengaja tetap bergaya layar komputer, karena itu layar di dalam dunia.
 
-## C. Scene bergambar
+## C. Adegan bergambar — `ZScene`
 
-Interaksi yang butuh ilustrasi tidak diganti teks biasa. Daftar aset yang kurang ada di
-`AUDIT.md` §3. Brief Codex menyusul setelah karakter master (F1) disetujui.
+Acuan: popup elus kucing. Modulnya `kamar/zscene.js` + `zscene.css`; adegannya ada di
+`kamar/scenes.js`.
+
+```js
+ZScene.open({ id, kicker, title, expr, art: { crop: [sx, sy, sw, sh] },
+  hotspots: [{ id, label, room: [x, y, w, h], tap(api) {} }],
+  actions: [{ id, label, sub, icon, primary, fn(api, btn) {} }] });
+api.line(text, expr); api.pop(x%, y%, '♡'); api.state('dark', true); api.layer('glow');
+```
+
+- **Kartu.** Kartu krem di tengah layar. Di HP portrait kartu menjadi sheet bawah, dan di
+  landscape pendek gambar ada di kiri.
+- **Hotspot.** Titik berdenyut minimal 36 px, dengan label saat hover/fokus.
+- **Teks.** Teks adegan tampil di dalam kartu, tidak memakai dialog bawah.
+- **Keluar.** Tombol tutup, Esc, atau ketuk di luar kartu.
+- **Art Codex.** Art dibaca dari `assets/kamar/scene/manifest.json`. Kalau kosong, adegan
+  memakai crop kamar berlabel "ART SEMENTARA".
+
+Klasifikasi semua objek ada di `INTERAKSI.md`, dan brief art di `CODEX_BRIEF_AKTIVITAS.md`.

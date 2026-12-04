@@ -582,5 +582,9 @@
     goals: () => S.goals.map(g => ({ id: g, label: GOALS[g][0], done: !!S.done[g] })),
     moodWord, partOfDay, holdExpr: (expr, ms = 4000) => { exprHold = { expr, until: performance.now() + ms }; },
     save: () => { dirty = true; save(); }, cleanBg: () => cleanBg,
+    // used by the Level C scenes (kamar/scenes.js)
+    route(id, fn, label) { delete MINE[id]; ROUTE[id] = fn; if (label) LABEL[id] = label; },
+    toggleLamp(on) { S.lamp = on === undefined ? !S.lamp : !!on; dirty = true; cueShown = ''; event('lamp'); return S.lamp; },
+    drinkTea() { if (cooldown.teaReady > performance.now()) return false; cooldown.teaReady = performance.now() + 90000; event('tea'); return true; },
   };
 })();

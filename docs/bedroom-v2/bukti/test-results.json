@@ -1,7 +1,7 @@
 {
- "date": "2026-12-04T03:23:19.277Z",
+ "date": "2026-12-04T03:50:11.523Z",
  "note": "Chromium headless, emulated viewports, not a physical phone",
- "pass": 44,
+ "pass": 68,
  "fail": 0,
  "results": [
   {
@@ -156,6 +156,85 @@
   },
   {
    "view": "desktop",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 72
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 94
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 47
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 105
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 69
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
+  },
+  {
+   "view": "desktop",
    "name": "frame time saat jalan (headless, CPU container) median < 25 ms",
    "pass": true,
    "info": {
@@ -303,11 +382,90 @@
   },
   {
    "view": "landscape",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 47
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 53
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 36
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 59
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 39
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
+  },
+  {
+   "view": "landscape",
    "name": "frame time saat jalan (headless, CPU container) median < 25 ms",
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 16.9
+    "p95": 16.8
    }
   },
   {
@@ -447,6 +605,85 @@
     "lamp0": true,
     "lamp1": false
    }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan window: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "window",
+    "inside": true,
+    "hots": 5,
+    "minHot": 37
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan bookshelf: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bookshelf",
+    "inside": true,
+    "hots": 5,
+    "minHot": 103
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan bed: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "bed",
+    "inside": true,
+    "hots": 5,
+    "minHot": 37
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan table: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "table",
+    "inside": true,
+    "hots": 3,
+    "minHot": 66
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "adegan photowall: terbuka dari kamar, hotspot ≥ 36 px, kartu di dalam layar, gerak terkunci, tutup bersih",
+   "pass": true,
+   "info": {
+    "id": "photowall",
+    "inside": true,
+    "hots": 6,
+    "minHot": 76
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
+   "pass": true,
+   "info": {
+    "pg1": "Hujan sore.",
+    "pg2": "Dia bawa payungnya keliling."
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama",
+   "pass": true,
+   "info": {
+    "refused": true,
+    "lampOff": true,
+    "slept": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "meja teh: harus tuang dulu, lalu minum",
+   "pass": true
   },
   {
    "view": "portrait",

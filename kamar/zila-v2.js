@@ -76,7 +76,7 @@ const ZV2 = (() => {
   // occluders cut from the clean room art (no new art)
   const SEATS = {
     desk: {
-      at: { x: 418, y: 680 }, dir: 'up', from: { x: 430, y: 748 }, stand: { x: 432, y: 752, dir: 'down' },
+      at: { x: 418, y: 680 }, dir: 'up', from: { x: 430, y: 748 }, stand: { x: 432, y: 752, dir: 'up' },
       clip: 702,
       occ: [[372, 646], [384, 636], [460, 636], [472, 646], [474, 700], [466, 712], [380, 712], [370, 700]],
     },

@@ -65,6 +65,8 @@ tanpa art baru. Ini pekerjaan Codex. Lihat `CODEX_BRIEF_ZILA_V2_FOUNDATION.md`.
 
 ## 3. Inventaris interaksi kamar
 
+> Diperbarui: jendela, rak buku, kasur, meja teh, dan dinding foto (baru) sekarang menjadi adegan Level C. Lihat `INTERAKSI.md`. Tabel di bawah ini adalah kondisi **sebelum** pembaruan itu.
+
 | Objek | Sekarang | Mode tampilan (UI_RULES) | Status |
 |---|---|---|---|
 | Lemari | Popup lemari, pilih 8 outfit, tersimpan | B panel | Jalan. Preview outfit masih memakai art lama |

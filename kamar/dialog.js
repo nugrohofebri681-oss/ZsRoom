@@ -170,6 +170,59 @@ const ZILA_LINES = {
       none: 'Belum ngapa-ngapain. Gapapa, masih ada waktu.',
     },
   },
+  // Level C scenes (kamar/scenes.js). Short, reactive, one phrase each.
+  scene: {
+    window: {
+      title: 'Lihat ke luar', open: { pagi: 'Pagi.. langitnya masih pucat.', siang: 'Terang banget di luar.', sore: 'Langitnya oranye. Bagus.', malam: 'Kotanya masih nyala semua.' },
+      sky: ['Satu.. dua.. bintangnya dikit hari ini.', 'Lampu gedung itu belum mati dari tadi.', 'Adem liatnya.'],
+      curtainClose: 'Tutup tirai dulu ah.', curtainOpen: 'Buka lagi. Pengen liat langit.',
+      plant: ['Disiram dikit ya.', 'Daunnya baru satu, hehe.'], plantDone: 'Udah, jangan kebanyakan.',
+      figure: ['Pajangan kucing. Mirip Oyen.', 'Dia jaga jendela.'],
+    },
+    shelf: {
+      title: 'Rak buku', open: 'Komik, novel, boneka. Mau yang mana?',
+      plant: 'Tanamannya seger. Aman.', plush: ['Empuk.', 'Yang ini paling lucu.', 'Peluk bntr.'],
+      box: 'Buku catatan. Nulis jurnal di meja aja ya.',
+      pick: 'Okee, baca yang ini.', done: 'Udah ah, besok lanjut.',
+    },
+    comic: {
+      title: 'Kucing Oranye & Payung',
+      pages: [
+        ['Hujan sore.', 'Kucing oranye nunggu di depan toko.'],
+        ['Ada payung kuning jatuh.', '"Punya siapa ya?"'],
+        ['Dia bawa payungnya keliling.', 'Ga ketemu yang punya.'],
+        ['Akhirnya dipake berdua sama burung kecil.', 'Hujannya jadi ga serem.'],
+      ],
+      react: ['Haha, lucu.', 'Bntr, satu halaman lagi.', 'Aww.'],
+    },
+    novel: {
+      title: 'Surat di Laci Meja',
+      pages: [
+        ['Bab 1', 'Laci meja itu macet sejak hari pertama pindahan.'],
+        ['', 'Waktu akhirnya kebuka, isinya cuma satu amplop tanpa nama.'],
+        ['', 'Tulisan di dalamnya pendek: "Kalau kamu baca ini, rumah ini udah punya penghuni baru yang baik."'],
+        ['', 'Dia senyum sendiri, terus nyimpen amplopnya lagi.'],
+      ],
+      react: ['Hmm, penasaran.', 'Satu bab dulu.', 'Manis juga.'],
+    },
+    bed: {
+      title: 'Kasur', pillow: ['Ditepuk biar empuk.', 'Nah, gini.'], heart: 'Bantal hati. Peluk.',
+      teddy: ['Halo, beruang.', 'Jagain ya nanti malem.'], tuck: 'Selimutnya ditarik.. anget.', untuck: 'Kegerahan, buka dikit.',
+      lampOn: 'Lampu nyala.', lampOff: 'Lampu mati. Gelap, enak buat tidur.',
+      needDark: 'Lampunya matiin dulu ya.', sleeping: 'Merem.. merem..',
+    },
+    tea: {
+      title: 'Meja teh', open: 'Lilin, tanaman, sama teh anget.',
+      pour: 'Tuang dikit.. pelan-pelan.', poured: 'Udah ada tehnya.', needPour: 'Tuang dulu tehnya.',
+      sip: 'Hmm.. anget.', empty: 'Abis. Nanti bikin lagi.',
+      candleOff: 'Lilinnya ditiup.', candleOn: 'Nyalain lagi.', book: 'Buku kecil. Isinya resep teh.', plant: 'Tanaman mini. Gemes.',
+    },
+    photos: {
+      title: 'Dinding foto', open: 'Foto-foto kecil. Ada ceritanya semua.',
+      shots: ['Foto ini pas jalan sore.', 'Ini waktu nonton bareng.', 'Langitnya lagi bagus waktu itu.', 'Tiket kecil, disimpen aja.', 'Yang ini blur, tapi suka.'],
+      neonOff: 'Neonnya dimatiin.', neonOn: 'Good vibes nyala lagi.',
+    },
+  },
 };
 // Base object lines follow the same voice.
 if (typeof lines === 'object') Object.assign(lines, ZILA_LINES.base);

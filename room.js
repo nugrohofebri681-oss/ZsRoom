@@ -143,7 +143,7 @@
       document.body.classList.toggle('zr-portrait', room && portrait);
       if (leavingPortraitRoom) zilaRenderSizeDirty = true;
       mode.dirty = true;
-      if (!room) { hideCue(); hideBubble(true); }
+      if (!room) { hideCue(); hideBubble(true); if (typeof ZDialog === 'object') ZDialog.hide(); }
     }
   }
   function measure() {
@@ -308,40 +308,39 @@
     if (expr) exprHold = { expr, until: performance.now() + ms + 1500 };
   }
   function hideBubble(all) { bubble.classList.remove('on', 'dialog'); if (all) say = null; }
+  // Conversations and remarks go to the bottom dialogue box (kamar/zdialog.js), never over
+  // Zila or the middle of the screen. The old #zrBubble stays in the DOM, unused.
+  ZDialog.configure({
+    viewport: () => {
+      if (!view.sr) return { left: 0, top: 0, width: innerWidth, height: innerHeight };
+      if (mode.portrait) return { left: view.cr.left - view.sr.left, top: view.cr.top - view.sr.top, width: view.cr.width, height: view.cr.height };
+      const l = Math.max(view.ox, view.cr.left - view.sr.left), t = Math.max(view.oy, view.cr.top - view.sr.top);
+      return { left: l, top: t, width: Math.min(W * view.k, view.cr.width), height: Math.min(H * view.k, view.cr.height) };
+    },
+    avoid: () => mode.touch && !mode.portrait ? [$('joystickZone'), $('mobileActions')] : [],
+    onAdvance: () => { if (dialog) interact(); },
+    hint: () => mode.touch ? 'ketuk / A ▸' : 'E / klik ▸',
+  });
+  let zdPlaced = 0;
   function syncBubble(now) {
     if (!mode.room) return;
     const line = dialog ? dialog[di] : null;
-    const portrait = mode.portrait;
-    // dialogue: bubble near Zila (desktop/landscape) or the deck (portrait)
-    const want = line ? 'd:' + line + ':' + portrait : (say && now < say.until && !vBusy()) ? 's:' + say.text + ':' + portrait : '';
+    const want = line ? 'd:' + di + ':' + line : (say && now < say.until && !vBusy()) ? 's:' + say.text : '';
     if (want !== dialogShown) {
       dialogShown = want;
-      if (line && portrait) {
-        hideBubble(false);
-        deckInfo.className = 'zrDeckInfo dialog';
-        deckInfo.innerHTML = '<div class="who"></div><div class="txt"></div><span class="next">ketuk ▸</span>';
-        deckInfo.firstChild.append(ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }), ' ZILA');
-        deckInfo.querySelector('.txt').textContent = line;
-      } else if (line) {
-        bubble.className = 'on dialog';
-        bubble.innerHTML = '<span class="who"></span><span class="t"></span><span class="next">' + (mode.touch ? 'ketuk / A ▸' : 'E / klik ▸') + '</span>';
-        bubble.firstChild.append(ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }), ' ZILA');
-        bubble.querySelector('.t').textContent = line;
-      } else if (want) {
-        bubble.className = 'on micro'; bubble.replaceChildren(ZUI.portrait({ expr: say.expr || moodExpr(), size: 'sm', label: false }), Object.assign(document.createElement('span'), { className: 't', textContent: say.text }));
-      } else {
-        hideBubble(false);
-      }
-      if (!line || !portrait) deckIdle(true);
+      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }) });
+      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || moodExpr(), size: 'xs', label: false }) });
+      else if (ZDialog.open) ZDialog.hide();
+      deckIdle(true);
     }
-    if (bubble.classList.contains('on')) {
-      const p = toScreen(P.x, P.y - (P.pose === 'stand' ? 104 : 120));
-      const half = bubble.offsetWidth / 2, sw = view.sr.width;
-      bubble.style.left = clamp(p.x, half + 6, sw - half - 6) + 'px';
-      bubble.style.top = Math.max(bubble.offsetHeight + 8, p.y) + 'px';
-    }
+    if (ZDialog.open && now - zdPlaced > 300) { zdPlaced = now; ZDialog.place(); }
   }
-  bubble.addEventListener('click', () => { if (dialog) interact(); });
+  // E / A / click on the box: finish the typewriter line first, then continue
+  const prevInteractZD = interact;
+  interact = function () {
+    if (currentMap === 'room' && dialog && ZDialog.typing) { ZDialog.complete(); return; }
+    return prevInteractZD.apply(this, arguments);
+  };
   deckInfo.addEventListener('click', () => { if (dialog) interact(); });
 
   let deckShown = '';

@@ -1,0 +1,192 @@
+# CODEX ART PRODUCTION BRIEF — ZILA V2 CHARACTER FOUNDATION
+
+Untuk: **Codex** (produksi art). Dari: Claude (integrasi gameplay). Status: **draf
+spesifikasi. Belum ada pesanan produksi.** Batch F1 baru dimulai kalau pemilik
+menyerahkan brief ini ke Codex.
+
+Tujuannya satu sistem karakter Zila yang dipakai di kamar asli dan semua lokasi ZsRoom
+berikutnya. Brief ini memperbarui `docs/CHARACTER_ART_BIBLE.md` (v2) dan
+`docs/CODEX_CHARACTER_PRODUCTION_CONTRACT.md` di poin yang disebut di §10. Selain poin itu,
+kedua dokumen tetap berlaku (wajah, proporsi, palet, ekspresi).
+
+## 0. Urutan & gerbang
+
+| Batch | Isi | Siapa menyetujui | Mulai kapan |
+|---|---|---|---|
+| **F1 — master** | Zila **pink kesayangan** saja: turnaround master 4 arah, idle 4×2, jalan 4×8 | Pemilik | Sekarang, kalau pemilik setuju |
+| F2 — pose | Pink saja: interaksi 4×3, duduk di meja, rebahan di kasur (§7) | Pemilik | Setelah F1 lolos dan terpasang di kamar |
+| F3 — lemari | 7 outfit lain dengan frame F1+F2 yang sama (§8) | Pemilik | Setelah F2 lolos. **Jangan dikerjakan massal sebelum F1 disetujui** |
+| F4 — aktivitas | Ilustrasi scene: tidur, jendela, membaca, kucing, makeup, layar PC | Pemilik | Brief terpisah (`AKTIVITAS_ASET.md`, menyusul) |
+
+Claude memasang setiap batch di kamar dan menjalankan validator. Claude tidak menyetujui
+art. Kalau ada frame yang tidak sesuai, **Claude minta revisi art**. Claude tidak
+menyembunyikannya dengan skala atau offset per frame.
+
+## 1. Referensi wajib
+
+| Apa | File | Dipakai untuk |
+|---|---|---|
+| Gaya utama (kamar asli) | `assets/kamar/latar-kamar.webp` (1536×1024) | Warna, tebal garis, cara shading, tingkat detail |
+| Kamar tanpa objek bergerak | `assets/kamar/latar-kamar-bersih.webp` | Uji tempel |
+| Skala di kamar | `docs/bedroom-v2/ref/skala-di-kamar.png` | Kotak hijau 224×272 dan pivot merah di karpet, pada kepadatan piksel kanvas karakter |
+| Kursi meja | `docs/bedroom-v2/ref/kursi-meja.png` | F2 duduk |
+| Kasur | `docs/bedroom-v2/ref/kasur.png` | F2 rebahan |
+| Identitas Zila | `assets/bersama/zila-jalan-{down,left,right,up}-{1,2,3}.webp` | Wajah, rambut, pita, baju pink. Gambar ulang dengan kualitas lebih tinggi, **jangan diubah identitasnya** |
+| Overlay ukuran | `docs/character-spec/overlay-zila-224x272.png`, `…-896x1088.png` | Lapisan paling atas saat melukis |
+| Lineup proporsi | `docs/character-spec/proporsi-zila-febri.png` | Tinggi relatif ke Febri |
+| Placeholder sekarang | `assets/karakter/zila/v2-temp/*.webp`, `zila-v2-preview.html` | **Hanya ukuran dan posisi, bukan acuan gaya.** Ini art lama yang dinormalkan |
+
+Aturan gaya: Zila harus terlihat dilukis oleh tangan yang sama dengan kamar.
+
+- Saat tampil di kamar, karakter diperkecil 2,59× dari kanvas runtime (246 px → 95 px
+  kamar). Karena itu garis luar di kanvas runtime ±**3 px** (setara ±1,2 px di kamar,
+  sama dengan garis furnitur).
+- Warna garis luar coklat-plum gelap (bukan hitam murni), seperti garis di art kamar.
+- Shading 2–3 tingkat dengan cahaya hangat lampu dari kiri atas. Pantulan dingin jendela
+  hanya tipis di tepi kanan.
+- **Jangan menggambar bayangan jatuh di lantai.** Renderer menggambar satu bayangan elips
+  yang sama untuk semua outfit.
+- Lolos atau tidaknya dinilai **di dalam kamar**, bukan pada sprite terpisah yang cantik.
+
+## 2. Kanvas, skala, jangkar
+
+| Hal | Nilai |
+|---|---|
+| Kanvas runtime | **224 × 272 px**, RGBA, semua frame dan arah sama |
+| Kanvas master | **896 × 1088 px** (4×). Turunkan ke runtime dengan filter halus (Lanczos/area). Jangan nearest-neighbor: kamar bergaya lukisan HD, bukan pixel art 1:1 |
+| Pivot / jangkar lantai | **(112, 264)** runtime = titik tengah di antara kedua telapak, tepat di garis lantai |
+| Tinggi Zila | **246 px**. Puncak kepala y = 18 ±3. Ahoge/helai boleh +6 px |
+| Skala dunia | 246 px = 95 unit dunia = 2,5895 px per piksel kamar |
+| Margin | ≥ 4 px kosong di kiri, kanan, dan bawah. Baris y 265–271 kosong |
+| Transparansi | Latar 100% transparan. Tepi anti-alias boleh. Tanpa halo warna latar dan tanpa piksel sisa di sudut |
+
+## 3. Arah & perspektif
+
+Perspektif top-down 3/4 seperti furnitur di kamar: kamera sedikit dari atas, lantai
+terlihat.
+
+- `down`: menghadap kamera.
+- `up`: membelakangi kamera.
+- `left` / `right`: profil 3/4 menghadap samping.
+
+`right` **boleh** cermin dari `left` hanya kalau tidak ada detail asimetris (belahan
+rambut, pita, kancing). Kalau ada, gambar terpisah. Semua arah memakai pivot yang sama.
+Tengah telapak harus di x = 112 ±4 (`down`/`up`) atau ±10 (`left`/`right`).
+
+## 4. Animasi F1
+
+| State | Arah | Frame | Urutan | Irama |
+|---|---|---|---|---|
+| `idle` | 4 | 2 | 0 = netral, 1 = napas (bahu & kepala turun 1–2 px, kaki diam) | Frame 1 tampil 0,6 s tiap 2,4 s |
+| `walk` | 4 | **8** | 0 kontak kiri · 1 turun · 2 lewat · 3 naik · 4 kontak kanan · 5 turun · 6 lewat · 7 naik | Digerakkan oleh **jarak**: 1 siklus (8 frame) = 2 langkah = 60 unit dunia → 7,5 u per frame. Pada kecepatan jalan 165 u/s ≈ 22 fps, saat lari ≈ 34 fps |
+
+Aturan jalan:
+
+- **Panjang langkah.** Satu langkah 30 u = **78 px** runtime. Di tampilan samping,
+  jarak tumit depan ke tumit belakang saat kontak ±70 ±8 px, supaya kaki tidak meluncur.
+  Di `down`/`up`, kaki bergerak naik-turun ±10 px dan lebar telapak tetap.
+- **Bob badan.** 0, −2, −4, −2 (frame 0–3), lalu diulang untuk 4–7.
+- **Kaki yang menapak** tetap di y = 264 ±1.
+- **Lengan** berayun berlawanan dengan kaki. **Rambut** belakang terlambat 1 frame dari
+  badan, ayunan ≤ 4 px.
+- **Tinggi bbox** antar-frame berbeda ≤ 3 px selain bob. Tidak ada "denyut".
+- **Kedip** (opsional F1): frame `idle-<dir>-2` = frame 0 dengan mata tertutup. Ditampilkan
+  120 ms tiap 3–5 s.
+
+Renderer sudah membaca jumlah frame dari manifest. Kalau Codex hanya sanggup 6 frame
+jalan, kirim 6 dengan urutan yang sama (kontak, lewat, naik per langkah) dan tulis di
+manifest. Jangan dicampur antar-arah.
+
+## 5. Nama file & struktur kiriman
+
+```text
+kiriman-f1/
+  master/turnaround-{down,left,right,up}.png     896×1088 (tidak dimuat game)
+  base/idle-{dir}-{0,1}.png                      224×272
+  base/walk-{dir}-{0..7}.png                     224×272
+  bukti/di-kamar-{dir}.png                       sprite ditempel di latar-kamar (lihat §6)
+  bukti/jalan-{dir}.webp                         animasi 3 detik, ukuran tampil nyata dan 2×
+  bukti/validator.txt                            output check_frames.py
+  manifest.json
+  LAPORAN.md
+```
+
+- `base` = outfit pink kesayangan. Nama outfit lain di F3: `maroon`, `brown`, `black`,
+  `white`, `blue`, `cream`, `casual` (sama dengan `L.outfit` di save).
+- Format nama: huruf kecil, ASCII, `-` sebagai pemisah, frame mulai dari 0.
+
+`manifest.json`:
+
+```json
+{
+  "char": "zila", "version": 2, "batch": "F1", "status": "codex-delivery", "approved": false,
+  "frame": [224, 272], "pivot": [112, 264], "figure": 246, "units": 95,
+  "dirs": ["down", "left", "right", "up"],
+  "states": { "idle": 2, "walk": 8 },
+  "walk": { "cycleUnits": 60, "order": "contactL,down,pass,up,contactR,down,pass,up" },
+  "mirroredRight": false,
+  "outfits": { "base": { "label": "Pink kesayangan" } }
+}
+```
+
+`approved` hanya diubah oleh pemilik. Claude menggabungkan PNG ke atlas runtime
+(`assets/karakter/zila/v2/<outfit>.webp`). Codex tidak perlu membuat atlas.
+
+## 6. Bukti yang wajib dikirim
+
+1. **Tempel di kamar.** Per arah: idle-0 di 3 titik (karpet tengah, depan lemari, dekat
+   meja), pada skala tampil nyata. Pakai `docs/bedroom-v2/ref/skala-di-kamar.png` sebagai
+   acuan posisi.
+2. **Lembar banding.** Zila lama (`assets/bersama/zila-jalan-down-1`) di sebelah Zila V2
+   pada tinggi yang sama, untuk memeriksa identitas.
+3. **Animasi jalan** per arah, 3 detik, dengan garis lantai dan pivot. Ukuran tampil nyata
+   dan 2×.
+4. **Output validator.** Semua harus `ok`:
+
+```bash
+python3 tools/zila-v2/check_frames.py kiriman-f1
+```
+
+## 7. F2 (spesifikasi saja, belum dipesan)
+
+| State | Arah/tempat | Frame | Kanvas & jangkar |
+|---|---|---|---|
+| `interact` | 4 arah | 3: raih, sentuh, kembali | 224×272, pivot (112,264) |
+| `sitdown` / `sit` | `desk` | 3 transisi + 2 loop (mengetik) | 224×272. Pivot (112,264) = titik dunia (418,687). Tampak belakang. Bagian bawah tubuh akan tertutup sandaran kursi dari art kamar (kode memotong di y dunia 702). Lihat `ref/kursi-meja.png` |
+| `liedown` / `lie` | `bed` | 3 transisi + 2 loop (napas) | **224×384**. Pivot (112,64) = tengah kepala di bantal kiri = titik dunia (312,325). Tubuh lurus ke bawah di bawah selimut. Selimut depan dikirim sebagai lapisan `lie-bed-blanket.png` 224×384 yang cocok dengan selimut di `ref/kasur.png` |
+
+Bangun dan berdiri memakai urutan transisi yang dibalik, jadi tidak perlu frame baru.
+
+## 8. Kompatibilitas outfit (F3)
+
+- **Kerangka sama.** Setiap outfit memakai pose kerangka yang sama dengan `base`: frame ke-n
+  di arah yang sama punya posisi telapak, lutut, pinggul, dan tangan yang sama (±3 px).
+  Validator membandingkan tengah telapak tiap frame dengan `base` (dx ≤ 3, dy ≤ 1).
+- **Tinggi sama.** Tinggi, ukuran kepala, wajah, dan rambut sama. Beda tinggi kepala:badan
+  antar-outfit = **0**. Ini penyebab utama bug lama (lihat `AUDIT.md` §2).
+- **Siluet.** Rok/gaun boleh melebar, tapi tetap dalam margin. Sepatu boleh beda, telapak
+  tetap di y = 264, tanpa hak tinggi.
+- **Bukan recolor.** Setiap outfit adalah desain baru: bahan, potongan, lipatan, dan
+  aksesori.
+- **Warna yang diminta pemilik:** maroon, coklat, hitam, putih, biru. Ditambah krem dan
+  santai yang sudah ada di save.
+
+## 9. Kriteria LOLOS / GAGAL F1
+
+| Cek | Lolos |
+|---|---|
+| Validator | 0 gagal |
+| Identitas | Pemilik mengenali Zila tanpa diberi tahu (wajah, poni, dua pita, rambut panjang coklat) |
+| Konsistensi kamar | Tebal garis, saturasi, dan arah cahaya tidak terlihat "ditempel" pada `bukti/di-kamar-*` |
+| Jalan | Tanpa kaki meluncur pada video 1× dan 2×, tanpa denyut tinggi, ayunan lengan/kaki benar di 4 arah |
+| Tepi | Tanpa halo di latar terang (karpet) maupun gelap (lantai kayu) |
+
+## 10. Perbedaan dari Art Bible v2 / kontrak batch 1
+
+| Poin | Sebelumnya | Sekarang |
+|---|---|---|
+| Frame jalan | 4 (kontak, lewat, kontak, lewat) | **8** (6 boleh, lihat §4) |
+| Irama jalan | 8 fps tetap | Digerakkan oleh jarak, 7,5 u per frame |
+| Duduk/rebahan | Tidak per outfit (keputusan lama) | Diminta lagi oleh pemilik: F2 untuk pink, F3 untuk outfit lain |
+| Penurunan master | Nearest-neighbor | Filter halus, mengikuti gaya kamar HD |
+| Lapisan | Kepala/rambut/badan terpisah (head-locked) | **Frame penuh per outfit** (mode `full` di §11 Art Bible) supaya Codex lebih mudah. Kerangka sama dijaga oleh validator |

@@ -56,13 +56,25 @@ def frames(d, dirn, state):
     return [Image.open(os.path.join(d, f)).convert('RGBA') for f in fs]
 
 
-def sheet(d, out):
-    cols = 2 + len(frames(d, 'down', 'walk'))
+TRANS = [('settle-L', 'settle-{d}-L-{i}.png'), ('settle-R', 'settle-{d}-R-{i}.png'), ('start', 'start-{d}-{i}.png')]
+
+
+def sheet(d, out, meta=None):
+    """rows down,left,right,up (empty row for a direction not delivered yet); cols idle0 idle1
+    walk0..N-1, then the R3 transition cels when present: settle-L 0/1, settle-R 0/1, start 0/1"""
+    dirs = MA.present_dirs(d); n = len(frames(d, dirs[0], 'walk'))
+    has_t = all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in TRANS for i in (0, 1))
+    cols = 2 + n + (6 if has_t else 0)
     sh = Image.new('RGBA', (cols * FW, 4 * FH), (0, 0, 0, 0))
     for r, dn in enumerate(DIRS):
-        for c, im in enumerate(frames(d, dn, 'idle') + frames(d, dn, 'walk')): sh.paste(im, (c * FW, r * FH))
+        if dn not in dirs: continue
+        ims = frames(d, dn, 'idle')[:2] + frames(d, dn, 'walk')
+        if has_t: ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in TRANS for i in (0, 1)]
+        for c, im in enumerate(ims): sh.paste(im, (c * FW, r * FH))
     sh.save(out, quality=92, alpha_quality=100, method=6)
-    return cols - 2
+    if meta is not None and has_t:
+        meta['transCols'] = {dn: {k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(TRANS)} for dn in dirs}
+    return n
 
 
 def floor_bg(w, h, scale):
@@ -159,7 +171,19 @@ def legs(dirs, out):
     o.save(out, quality=82)
 
 
+def build_r3(src):
+    """python3 tools/zila-v2/f1_review_build.py --r3 <cel-dir>: sheet-r3.webp + motion-r3.json for the
+    preview (only the directions delivered so far; the preview falls back to OG for the others)"""
+    res = MA.run(src, 60, 'R3'); res['label'] = 'F1 R3'
+    res['manifestCheck'] = MA.manifest_check(os.path.join(src, '..', 'manifest.json'), res['dirs'], list(res['dirs']))
+    n = sheet(src, os.path.join(OUT, 'sheet-r3.webp'), res); res['walkCels'] = n
+    res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res)}
+    json.dump(res, open(os.path.join(OUT, 'motion-r3.json'), 'w'), indent=1)
+    print('sheet + motion r3', n, 'walk cels, dirs', ','.join(res['dirs']), '| gate fails', len(res['gate']['fails']))
+
+
 def main():
+    if '--r3' in sys.argv: return build_r3(sys.argv[sys.argv.index('--r3') + 1])
     os.makedirs(TMP, exist_ok=True); dirs = {}
     for r in REVS:
         d = os.path.join(TMP, r); os.makedirs(d, exist_ok=True); dirs[r] = d

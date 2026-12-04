@@ -212,7 +212,7 @@ let A_BG=null, SPR={}, dialog=null, di=0, time=0;
 const P={
   x:780,y:585,
   dir:'up',
-  speed:165,
+  speed:110,            // walk contract v2 (owner-approved): walk 110 u/s, Shift 165 u/s
   frame:0,
   moving:false,
   // Render the original bedroom sprite at its native height.
@@ -430,7 +430,7 @@ function update(dt){
   P.moving=!!(dx||dy);
   if(P.moving)P.frame+=dt*8;
 
-  const boost=(keys.ShiftLeft||keys.ShiftRight)?1.55:1;
+  const boost=(keys.ShiftLeft||keys.ShiftRight)?1.5:1;   // 165 u/s: provisional fast mode, no run cycle yet
   let nx=P.x+dx*P.speed*boost*dt;
   if(!blocked(nx,P.y))P.x=nx;
   let ny=P.y+dy*P.speed*boost*dt;

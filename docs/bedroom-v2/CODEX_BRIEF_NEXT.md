@@ -2,8 +2,26 @@
 
 Dari: Claude (integrasi). Untuk: Codex (art).
 
-Brief ini **disiapkan, belum dipesan.** Semua paket yang memakai badan Zila menunggu kontrak
-gerak F1 disepakati dan F1 R3 disetujui (`F1_MOTION_REVIEW.md` §5–6). Pengecualiannya:
+## Status pesanan (keputusan pemilik 2026-12-04)
+
+| Paket | Status | Brief |
+|---|---|---|
+| F1 R3, arah **kiri** + transisi | **Dipesan** | `CODEX_BRIEF_F1_R3.md` (kontrak v2: Foundation §4a) |
+| F1 R3, arah kanan/bawah/atas | Menunggu R3 kiri disetujui | sama |
+| P1 potret **netral** | **Dipesan** | `CODEX_BRIEF_P1_PORTRAIT.md` (PR #76). Ditinjau di ukuran desktop (96 px) dan HP (64 px) sebelum enam ekspresi lain |
+| P1 enam ekspresi lain | Menunggu netral disetujui | sama |
+| S7 layar ZILA-PC | **Dipesan**, bisa jalan sendiri | bagian "S7" di bawah |
+| S2–S5 adegan kamar | **Art disetujui** (arah visual Bedroom V2). Rilis belum disetujui | PR #74 |
+| F2, S1, F3, S6 | Belum dipesan. Tetap menunggu persetujuan karakter dan potret yang disebut di tabel urutan | di bawah |
+| S8 kucing | Belum dipesan. Tidak tergantung Zila | di bawah |
+| Potret Febri | Tetap crest placeholder | — |
+
+Uji di HP fisik tetap terbuka. Uji ini tidak menghalangi produksi art.
+
+---
+
+Brief di bawah awalnya disiapkan sebelum keputusan di atas. Paket yang memakai badan Zila
+menunggu F1 R3 disetujui (`F1_MOTION_REVIEW.md` §5–6). Pengecualiannya:
 
 - **S7** tidak memakai Zila, jadi boleh jalan kapan saja.
 - **S8** juga tidak memakai Zila.

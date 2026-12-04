@@ -1,6 +1,14 @@
 """Motion-aware audit of a Zila walk cycle (F1 review, docs/bedroom-v2/F1_MOTION_REVIEW.md).
 
-usage: python3 tools/zila-v2/motion_audit.py <cel-dir> --cycle 40 [--label R2] [--json out.json] [--gate 110]
+usage: python3 tools/zila-v2/motion_audit.py <cel-dir> --cycle 60 [--label R2] [--json out.json] [--gate 110]
+                                             [--dirs left,right] [--r3] [--manifest manifest.json]
+
+--dirs   only these directions (default: every direction that has walk cels in <cel-dir>), so a
+         single-direction delivery (R3 starts with `left`) can be audited on its own
+--r3     the approved walk contract v2 (CODEX_BRIEF_ZILA_V2_FOUNDATION.md §4a): 12 cels per cycle,
+         transition cels required (settle-<dir>-L-0/1, settle-<dir>-R-0/1, start-<dir>-0/1) and
+         per-cel support/contact metadata required in the manifest (--manifest, default
+         <cel-dir>/../manifest.json); metadata must agree with the raster
 
 <cel-dir> holds idle-<dir>-0.png and walk-<dir>-<n>.png (224x272, root pivot (112,264),
 figure 246 px = 95 world units). Everything is measured from the raster; metadata is not
@@ -156,10 +164,10 @@ def idle_shoes(d, dirn):
 
 def transitions(d, cycle, res):
     """foot pop (world units) at start / stop / turn, current vs proposed renderer policy"""
-    C = {dn: res[dn]['cels'] for dn in DIRS}; n = len(C['down'])
+    C = {dn: res[dn]['cels'] for dn in res}; n = len(next(iter(C.values())))
     dist2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
     out = {}
-    for dn in DIRS:
+    for dn in C:
         shoes = idle_shoes(d, dn)
         stop = [round(min(dist2(c['p'], s) for s in shoes), 2) for c in C[dn]]
         contact = [k for k, c in enumerate(C[dn]) if c['switch']] or [0]
@@ -168,6 +176,7 @@ def transitions(d, cycle, res):
     pairs = [('left', 'right'), ('right', 'left'), ('down', 'up'), ('up', 'down'), ('left', 'up'), ('down', 'left'), ('right', 'down'), ('up', 'right')]
     turn = {}
     for a, b in pairs:
+        if a not in C or b not in C or len(C[a]) != len(C[b]): continue
         cur = [dist2(C[a][k]['p'], C[b][k]['p']) for k in range(n)]
         new = [min(dist2(C[a][k]['p'], c['p']) for c in C[b]) for k in range(n)]
         turn[f'{a}->{b}'] = {'currentMaxU': round(max(cur), 2), 'currentMeanU': round(sum(cur) / n, 2), 'proposedMaxU': round(max(new), 2)}
@@ -208,23 +217,116 @@ def gate(out, speed):
     if not g['cadence'][0] <= cad <= g['cadence'][1]: fails.append(f"cadence {cad:.2f} steps/s at {speed} u/s (want {g['cadence'][0]}-{g['cadence'][1]})")
     C = out['dirs']; dist2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
     for a, b in (('left', 'right'), ('right', 'left'), ('down', 'up'), ('up', 'down')):
+        if a not in C or b not in C: continue      # single-direction delivery: checked once both exist
         lim = max(min(dist2(c['p'], q['p']) for q in C[b]['cels']) for c in C[a]['cels'])
         if lim > g['reverseArtLimitU']: fails.append(f"{a}->{b}: reversing pops the planted shoe up to {lim:.1f}u (no matching cel; strides not mirrored)")
     return fails
 
 
-def run(d, cycle, label):
+# transition cels and metadata (walk contract v2 / R3)
+GATE_R3 = {'cels': 12, 'holdU': 2.0, 'endVsIdleU': 2.0, 'fromIdleU': 2.0, 'intoCel0U': 2.0, 'headIoUmin': 0.93}
+
+
+def gate_r3(out):
+    g = GATE_R3; fails = []
+    for dn, r in out['dirs'].items():
+        if len(r['cels']) != g['cels']: fails.append(f"{dn}: {len(r['cels'])} walk cels (contract: {g['cels']})")
+        t = out['transitionCels'][dn]
+        if t['missing']: fails.append(f"{dn}: transition cels missing: {', '.join(t['missing'])}")
+        for name, v in t.items():
+            if name == 'missing': continue
+            for k in ('holdU', 'endVsIdleU', 'fromIdleU', 'intoCel0U'):
+                if k in v and v[k] > g[k]: fails.append(f"{dn} {name}: {k} {v[k]}u (max {g[k]}u)")
+            if v['headIoUvsIdle'] < g['headIoUmin']: fails.append(f"{dn} {name}: head differs from idle (IoU {v['headIoUvsIdle']})")
+    mc = out.get('manifestCheck', {})
+    if not mc.get('present'): fails.append('manifest with walk.cels support/contact metadata missing')
+    else:
+        for dn, v in mc['dirs'].items():
+            if not v['ok']: fails.append(f"{dn}: metadata " + (v.get('why') or '; '.join(v['problems'][:4])))
+    return fails
+
+
+def present_dirs(d):
+    return [dn for dn in DIRS if any(f.startswith(f'walk-{dn}-') for f in os.listdir(d))]
+
+
+def shoes(px, dirn):
+    """every grounded shoe in a cel, as world offsets from the root"""
+    if dirn in ('left', 'right'):
+        runs, g = side_runs(px); return [((x - PX) * S, (g - PY) * S) for x, _ in runs]
+    return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px)]
+
+
+def transition_cels(d, dirn, res):
+    """R3 transition cels: the root does not move, so a settle cel must keep the planted shoe where
+    the stance left it and end on the idle footing; a start cel must lead into walk cel 0.
+    Side = 'L' is the stance that contains cel 0 (contract: cel 0 = left foot contact)."""
+    dist2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+    idle_a = load(os.path.join(d, f'idle-{dirn}-0.png'))
+    idle_sh = idle_shoes(d, dirn); cels = res['cels']
+    first = {c['stance'] for c in cels if c['cel'] == 0}.pop()
+    out, missing = {}, []
+    for name, files in ((f'settle-L', [f'settle-{dirn}-L-{i}.png' for i in (0, 1)]),
+                        (f'settle-R', [f'settle-{dirn}-R-{i}.png' for i in (0, 1)]),
+                        ('start', [f'start-{dirn}-{i}.png' for i in (0, 1)])):
+        if not all(os.path.exists(os.path.join(d, f)) for f in files): missing += [f for f in files if not os.path.exists(os.path.join(d, f))]; continue
+        A = [load(os.path.join(d, f)) for f in files]
+        sh = [shoes(px, dirn) for _, px in A]
+        head = [round(band_iou(idle_a[0], a, 10, 120), 3) for a, _ in A]
+        r = {'headIoUvsIdle': min(head)}
+        if name.startswith('settle'):
+            want_first = name.endswith('L')
+            pts = [c['p'] for c in cels if (c['stance'] == first) == want_first]
+            # the shoe that carried the stance is still on its spot in cel 0 (closest of the stance's planted points)
+            r['holdU'] = round(min(min(dist2(s, p) for p in pts) for s in sh[0]), 2)
+            # the last cel stands like idle: every idle shoe has a shoe within reach
+            r['endVsIdleU'] = round(max(min(dist2(s, q) for q in sh[1]) for s in idle_sh), 2)
+        else:
+            r['fromIdleU'] = round(max(min(dist2(s, q) for q in sh[0]) for s in idle_sh), 2)
+            c0 = next(c for c in cels if c['cel'] == 0)['p']
+            r['intoCel0U'] = round(min(dist2(s, c0) for s in sh[1]), 2)
+        out[name] = r
+    out['missing'] = missing
+    return out
+
+
+def manifest_check(path, res, dirs):
+    """per-cel support/contact metadata vs the raster (contact in canvas px)"""
+    if not path or not os.path.exists(path): return {'present': False}
+    m = json.load(open(path)); out = {'present': True, 'dirs': {}}
+    meta = (m.get('walk') or {}).get('cels') or {}
+    for dn in dirs:
+        rows = meta.get(dn)
+        if not rows: out['dirs'][dn] = {'ok': False, 'why': 'walk.cels.' + dn + ' missing'}; continue
+        cels = res[dn]['cels']; bad = []
+        if len(rows) != len(cels): bad.append(f'{len(rows)} metadata rows for {len(cels)} cels')
+        first = {c['stance'] for c in cels if c['cel'] == 0}.pop()
+        for c, row in zip(cels, rows):
+            side = 'L' if c['stance'] == first else 'R'
+            if row.get('support') != side: bad.append(f"cel {c['cel']}: support {row.get('support')} but the raster plants {side}")
+            cx, cy = (row.get('contact') or [None, None])[:2]
+            if cx is None or abs(cx - c['x']) > 3 or abs(cy - c['row']) > 2: bad.append(f"cel {c['cel']}: contact {row.get('contact')} vs raster [{round(c['x'])}, {c['row']}]")
+        out['dirs'][dn] = {'ok': not bad, 'problems': bad}
+    return out
+
+
+def run(d, cycle, label, dirs=None):
+    dirs = dirs or present_dirs(d)
     out = {'label': label, 'cycleUnits': cycle, 'unitsPerPx': round(S, 4), 'dirs': {}}
-    for dn in DIRS: out['dirs'][dn] = audit_dir(d, dn, cycle)
+    for dn in dirs: out['dirs'][dn] = audit_dir(d, dn, cycle)
     out['transitions'] = transitions(d, cycle, out['dirs'])
-    out['speeds'] = speed_table(cycle, len(out['dirs']['down']['cels']))
+    out['speeds'] = speed_table(cycle, len(out['dirs'][dirs[0]]['cels']))
+    out['transitionCels'] = {dn: transition_cels(d, dn, out['dirs'][dn]) for dn in dirs}
     return out
 
 
 def main():
     d = sys.argv[1]; arg = lambda k, dflt: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else dflt
     cycle = float(arg('--cycle', 60)); label = arg('--label', os.path.basename(os.path.normpath(d)))
-    out = run(d, cycle, label)
+    dirs = arg('--dirs', '').split(',') if '--dirs' in sys.argv else None
+    out = run(d, cycle, label, dirs)
+    if '--r3' in sys.argv:
+        out['manifestCheck'] = manifest_check(arg('--manifest', os.path.join(d, '..', 'manifest.json')), out['dirs'], list(out['dirs']))
     for dn, r in out['dirs'].items():
         t = out['transitions'][dn]
         print(f"{label:4} {dn:5} cel {r['celUnits']}u | drift boundary {r['boundaryDriftU']:5}u continuous {r['continuousDriftU']:5}u | steps {r['stepsU']} ratio {r['stepRatio']} | "
@@ -233,7 +335,8 @@ def main():
     for s in out['speeds']: print('     ', s)
     if '--gate' in sys.argv:
         v = float(arg('--gate', 110)); fails = gate(out, v); out['gate'] = {'speed': v, 'thresholds': {k: v_ for k, v_ in GATE.items()}, 'fails': fails}
-        print(f"\nGATE (proposed walk contract, {v} u/s): {'PASS' if not fails else str(len(fails)) + ' FAIL'}"); [print('  FAIL', f) for f in fails]
+        if '--r3' in sys.argv: fails += gate_r3(out); out['gate']['fails'] = fails; out['gate']['r3'] = GATE_R3
+        print(f"\nGATE (walk contract v2{' + R3 transitions/metadata' if '--r3' in sys.argv else ''}, {v} u/s, dirs {','.join(out['dirs'])}): {'PASS' if not fails else str(len(fails)) + ' FAIL'}"); [print('  FAIL', f) for f in fails]
     if '--json' in sys.argv:
         with open(arg('--json', ''), 'w') as f: json.dump(out, f, indent=1)
 

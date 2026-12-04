@@ -70,6 +70,35 @@ const res = []; const ok = (v, n, p, info) => { res.push({ view: v, name: n, pas
     ok(view, 'tanpa error JavaScript', errs.length === 0, errs.slice(0, 3));
     await p.close();
   }
+  // R3 (walk contract v2): only once Codex has delivered and sheet-r3 / motion-r3 are built
+  if (fs.existsSync(path.join(__dirname, '../../docs/bedroom-v2/f1-review/motion-r3.json'))) {
+    const p = await browser.newPage({ viewport: { width: 1280, height: 800 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(srv.url + 'tools/zila-v2/f1-preview.html'); await p.waitForFunction(() => window.F1, null, { timeout: 15000 });
+    const dirs = await p.evaluate(() => F1.data.r3 && Object.keys(F1.data.r3.m.dirs));
+    ok('desktop', 'R3: sheet dan data gerak termuat', !!dirs, dirs);
+    await p.evaluate(() => { document.getElementById('rev').value = 'r3'; document.getElementById('cmp').checked = false; F1.policy = 'new'; F1.speed = 110; F1.reset(); });
+    const d = dirs && dirs.includes('left') ? ['ArrowLeft', 'left'] : ['ArrowRight', 'right'];
+    const x0 = await p.evaluate(() => F1.A.x);
+    await p.keyboard.down(d[0]); await p.waitForTimeout(50);
+    const st = await p.evaluate(() => ({ kind: F1.A.trans && F1.A.trans.kind, x: F1.A.x }));
+    await p.waitForTimeout(450);
+    const mv = await p.evaluate(() => ({ moving: F1.A.moving, x: F1.A.x }));
+    await p.keyboard.up(d[0]);
+    let settle = null; for (let i = 0; i < 40 && !settle; i++) { await p.waitForTimeout(10); settle = await p.evaluate(() => F1.A.trans && F1.A.trans.kind); }
+    const xs = await p.evaluate(() => F1.A.x); await p.waitForTimeout(400);
+    const end = await p.evaluate(() => ({ trans: F1.A.trans, moving: F1.A.moving, x: F1.A.x }));
+    ok('desktop', `R3 ${d[1]}: mulai memutar 2 cel transisi di tempat, lalu jalan; berhenti memutar settle di tempat, lalu idle`,
+      st.kind === 'start' && st.x === x0 && mv.moving && mv.x < x0 - 20 === (d[1] === 'left') && /^settle-[LR]$/.test(settle || '') && !end.trans && !end.moving && Math.abs(end.x - xs) < .01,
+      { st, mv, settle, end });
+    const other = await p.evaluate(() => ['down', 'up', 'left', 'right'].find(k => !Object.keys(F1.data.r3.m.dirs).includes(k)));
+    if (other) {
+      const k = { down: 'ArrowDown', up: 'ArrowUp', left: 'ArrowLeft', right: 'ArrowRight' }[other];
+      const y0 = await p.evaluate(() => [F1.A.x, F1.A.y]); await p.keyboard.down(k); await p.waitForTimeout(400); await p.keyboard.up(k);
+      const y1 = await p.evaluate(() => [F1.A.x, F1.A.y]);
+      ok('desktop', `R3: arah ${other} belum dikirim → memakai renderer sekarang (OG) tanpa error`, (y0[0] !== y1[0] || y0[1] !== y1[1]) && errs.length === 0, { y0, y1, errs });
+    }
+    await p.close();
+  }
   // fallback: R2 sheet missing -> current renderer art
   const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await p.route('**/sheet-r2.webp', r => r.abort());

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04T07:49:22.354Z",
+ "date": "2026-12-04T08:37:38.937Z",
  "note": "Chromium headless, emulated viewports, not a physical phone",
  "pass": 22,
  "fail": 0,
@@ -51,7 +51,7 @@
      8.51,
      3.12,
      6.57,
-     1.97,
+     3.12,
      3.12,
      8.51,
      1.97,
@@ -78,9 +78,9 @@
      2.32,
      0.77,
      0.77,
-     0.77,
-     2.32,
-     1.16
+     1.16,
+     1.16,
+     2.32
     ]
    }
   },
@@ -89,7 +89,7 @@
    "name": "usulan lebih halus dari aturan game sekarang saat balik arah (rata-rata)",
    "pass": true,
    "info": {
-    "usulan": 1.32,
+    "usulan": 1.35,
     "sekarang": 11.97
    }
   },
@@ -252,7 +252,7 @@
      ]
     },
     "og": {
-     "slipMax": 18.34,
+     "slipMax": 19.53,
      "pops": [
       {
        "type": "start",
@@ -303,7 +303,7 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.8,
+     "slipMax": 4.58,
      "pops": [
       {
        "type": "start",
@@ -343,7 +343,7 @@
      ]
     },
     "og": {
-     "slipMax": 38.39,
+     "slipMax": 39.59,
      "pops": [
       {
        "type": "start",
@@ -385,7 +385,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.8,
+     "slipMax": 4.58,
      "pops": [
       {
        "type": "start",
@@ -499,7 +499,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.8,
+     "slipMax": 4.58,
      "pops": [
       {
        "type": "start",
@@ -539,7 +539,7 @@
      ]
     },
     "og": {
-     "slipMax": 63.64,
+     "slipMax": 63.65,
      "pops": [
       {
        "type": "start",
@@ -585,7 +585,7 @@
    "speed": 90,
    "startstop": {
     "r2": {
-     "slipMax": 4.5,
+     "slipMax": 4.95,
      "pops": [
       {
        "type": "start",
@@ -634,7 +634,7 @@
      ]
     },
     "og": {
-     "slipMax": 19.23,
+     "slipMax": 17.74,
      "pops": [
       {
        "type": "start",
@@ -725,7 +725,7 @@
      ]
     },
     "og": {
-     "slipMax": 43.5,
+     "slipMax": 43.49,
      "pops": [
       {
        "type": "start",
@@ -767,7 +767,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.95,
+     "slipMax": 4.5,
      "pops": [
       {
        "type": "start",
@@ -881,7 +881,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.5,
+     "slipMax": 4.51,
      "pops": [
       {
        "type": "start",
@@ -921,7 +921,7 @@
      ]
     },
     "og": {
-     "slipMax": 79.49,
+     "slipMax": 79.5,
      "pops": [
       {
        "type": "start",
@@ -977,8 +977,8 @@
       },
       {
        "type": "stop",
-       "cel": 3,
-       "u": 1.97
+       "cel": 2,
+       "u": 3.12
       },
       {
        "type": "start",
@@ -1016,7 +1016,7 @@
      ]
     },
     "og": {
-     "slipMax": 20.08,
+     "slipMax": 20.07,
      "pops": [
       {
        "type": "start",
@@ -1067,7 +1067,7 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.62,
+     "slipMax": 4.63,
      "pops": [
       {
        "type": "start",
@@ -1107,7 +1107,7 @@
      ]
     },
     "og": {
-     "slipMax": 48.73,
+     "slipMax": 48.72,
      "pops": [
       {
        "type": "start",
@@ -1149,7 +1149,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.63,
+     "slipMax": 4.62,
      "pops": [
       {
        "type": "start",
@@ -1205,7 +1205,7 @@
      ]
     },
     "og": {
-     "slipMax": 64.17,
+     "slipMax": 64.15,
      "pops": [
       {
        "type": "start",
@@ -1280,12 +1280,12 @@
        "u": 10.05
       },
       {
-       "k0": 5,
+       "k0": 6,
        "k1": 6,
        "type": "turn",
        "from": "down",
        "to": "left",
-       "u": 10.37
+       "u": 10.83
       },
       {
        "k0": 0,
@@ -1303,7 +1303,7 @@
      ]
     },
     "og": {
-     "slipMax": 102.57,
+     "slipMax": 102.59,
      "pops": [
       {
        "type": "start",
@@ -1449,7 +1449,7 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.2,
+     "slipMax": 4.21,
      "pops": [
       {
        "type": "start",
@@ -1645,7 +1645,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.21,
+     "slipMax": 4.2,
      "pops": [
       {
        "type": "start",
@@ -1685,7 +1685,7 @@
      ]
     },
     "og": {
-     "slipMax": 151.16,
+     "slipMax": 151.14,
      "pops": [
       {
        "type": "start",
@@ -1780,7 +1780,7 @@
      ]
     },
     "og": {
-     "slipMax": 15.11,
+     "slipMax": 15.12,
      "pops": [
       {
        "type": "start",
@@ -1913,7 +1913,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.8,
+     "slipMax": 4.58,
      "pops": [
       {
        "type": "start",
@@ -2295,7 +2295,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.95,
+     "slipMax": 4.5,
      "pops": [
       {
        "type": "start",
@@ -2351,7 +2351,7 @@
      ]
     },
     "og": {
-     "slipMax": 52.56,
+     "slipMax": 52.57,
      "pops": [
       {
        "type": "start",
@@ -2449,7 +2449,7 @@
      ]
     },
     "og": {
-     "slipMax": 84.89,
+     "slipMax": 84.9,
      "pops": [
       {
        "type": "start",
@@ -2544,7 +2544,7 @@
      ]
     },
     "og": {
-     "slipMax": 18.63,
+     "slipMax": 18.61,
      "pops": [
       {
        "type": "start",
@@ -2595,7 +2595,7 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.15,
+     "slipMax": 4.14,
      "pops": [
       {
        "type": "start",
@@ -2677,7 +2677,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.63,
+     "slipMax": 4.62,
      "pops": [
       {
        "type": "start",
@@ -2718,22 +2718,22 @@
        "u": 5.11
       },
       {
-       "k0": 5,
-       "k1": 0,
+       "k0": 6,
+       "k1": 4,
        "type": "turn",
        "from": "left",
        "to": "down",
-       "u": 2.71
+       "u": 4.05
       },
       {
        "type": "stop",
-       "cel": 2,
-       "u": 10.42
+       "cel": 0,
+       "u": 0.38
       }
      ]
     },
     "og": {
-     "slipMax": 64.17,
+     "slipMax": 64.16,
      "pops": [
       {
        "type": "start",
@@ -2791,7 +2791,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.63,
+     "slipMax": 4.62,
      "pops": [
       {
        "type": "start",
@@ -2831,7 +2831,7 @@
      ]
     },
     "og": {
-     "slipMax": 102.58,
+     "slipMax": 104.41,
      "pops": [
       {
        "type": "start",
@@ -2977,29 +2977,13 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.2,
+     "slipMax": 4.21,
      "pops": [
       {
        "type": "start",
        "cel": 5,
        "rest": true,
        "u": 1.59
-      },
-      {
-       "k0": 3,
-       "k1": 1,
-       "type": "reverse",
-       "from": "left",
-       "to": "right",
-       "u": 0.77
-      },
-      {
-       "k0": 0,
-       "k1": 7,
-       "type": "reverse",
-       "from": "right",
-       "to": "left",
-       "u": 2.32
       },
       {
        "k0": 5,
@@ -3010,9 +2994,25 @@
        "u": 1.16
       },
       {
+       "k0": 6,
+       "k1": 6,
+       "type": "reverse",
+       "from": "right",
+       "to": "left",
+       "u": 1.16
+      },
+      {
+       "k0": 4,
+       "k1": 3,
+       "type": "reverse",
+       "from": "left",
+       "to": "right",
+       "u": 2.32
+      },
+      {
        "type": "stop",
-       "cel": 2,
-       "u": 7.54
+       "cel": 6,
+       "u": 1.04
       }
      ]
     },
@@ -3026,12 +3026,12 @@
        "u": 0.01
       },
       {
-       "k0": 0,
+       "k0": 1,
        "k1": 1,
        "type": "reverse",
        "from": "left",
        "to": "right",
-       "u": 16.02
+       "u": 6.76
       },
       {
        "k0": 0,
@@ -3173,7 +3173,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.21,
+     "slipMax": 4.2,
      "pops": [
       {
        "type": "start",
@@ -3190,12 +3190,12 @@
        "u": 2.13
       },
       {
-       "k0": 2,
+       "k0": 1,
        "k1": 2,
        "type": "turn",
        "from": "down",
        "to": "left",
-       "u": 10.11
+       "u": 5.15
       },
       {
        "k0": 1,
@@ -3207,13 +3207,13 @@
       },
       {
        "type": "stop",
-       "cel": 1,
-       "u": 10.43
+       "cel": 0,
+       "u": 15.45
       }
      ]
     },
     "og": {
-     "slipMax": 151.24,
+     "slipMax": 151.16,
      "pops": [
       {
        "type": "start",
@@ -3230,12 +3230,12 @@
        "u": 5.6
       },
       {
-       "k0": 3,
+       "k0": 2,
        "k1": 1,
        "type": "turn",
        "from": "down",
        "to": "left",
-       "u": 2.7
+       "u": 6.04
       },
       {
        "k0": 2,
@@ -3247,8 +3247,8 @@
       },
       {
        "type": "stop",
-       "cel": 3,
-       "u": 0
+       "cel": 2,
+       "u": 5.44
       }
      ]
     }

@@ -214,7 +214,17 @@ Bukti: `f1-review/kaki-zoom.webp`, `banding-*.webp`, dan filmstrip Codex.
 - 4 cel per 60 u, jadi tiap cel ditahan 15 u: kaki meluncur 21–180 u.
 - Tanpa bob.
 
-## 5. Usulan kontrak gerak jalan (menunggu persetujuan pemilik)
+## 5. Kontrak gerak jalan v2 (**disetujui pemilik 2026-12-04**)
+
+Pemilik menyetujui usulan di bawah dengan dua catatan:
+
+- **165 u/s (Shift) adalah mode cepat sementara**, bukan animasi lari final.
+- **Renderer OG tetap menjadi cadangan** sampai R3 lolos penerimaan teknis dan visual.
+
+Teks resmi: `CODEX_BRIEF_ZILA_V2_FOUNDATION.md` §4a.
+
+Pesanan aktif: R3 arah kiri saja, termasuk transisinya (`CODEX_BRIEF_F1_R3.md`). Arah lain
+menyusul setelah arah kiri disetujui.
 
 | Parameter | Usulan | Sekarang |
 |---|---|---|
@@ -232,14 +242,11 @@ Bukti: `f1-review/kaki-zoom.webp`, `banding-*.webp`, dan filmstrip Codex.
 | Renderer | Mulai di cel istirahat; berhenti menyelesaikan ≤ ½ langkah lalu settle; balik arah/belok mencocokkan kaki tumpu | Fase dari jarak, langsung ke idle |
 | Gerbang lolos | `check_frames.py --motion` 0 gagal **dan** `motion_audit.py --gate 110` 0 gagal **dan** review visual pemilik | — |
 
-**Keputusan pemilik yang dibutuhkan:**
+**Keputusan pemilik (2026-12-04):**
 
-1. **Kecepatan jalan 110 u/s** (Shift 165). Ini mengubah rasa game. Coba bandingkan di pratinjau
-   dengan tombol 110 dan 165.
-2. **12 cel per arah per outfit**, total 48 cel jalan per outfit. Pilihan yang lebih murah:
-   8 cel dengan siklus 40 u (seperti R2) di 72–90 u/s. Konsekuensinya Zila berjalan lebih pelan.
-
-Selama keputusan belum diambil, kontrak resmi (`CODEX_BRIEF_ZILA_V2_FOUNDATION.md`) tidak berubah.
+1. Jalan 110 u/s, Shift 165 u/s: **disetujui**. Sudah dipasang di game dengan renderer OG.
+2. 12 cel per arah, langkah simetris, validasi kontak berbasis gerak, transisi mulai/berhenti:
+   **disetujui**.
 
 ## 6. Permintaan revisi untuk Codex: F1 Motion R3
 

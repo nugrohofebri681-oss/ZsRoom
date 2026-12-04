@@ -1,0 +1,464 @@
+{
+ "label": "Sekarang (atlas OG sementara)",
+ "cycleUnits": 60,
+ "unitsPerPx": 0.3862,
+ "dirs": {
+  "down": {
+   "cels": [
+    {
+     "cel": 0,
+     "p": [
+      -3.09,
+      -1.16
+     ],
+     "shoe": "L",
+     "x": 104.0,
+     "row": 261,
+     "fitPx": 36.8,
+     "switch": false,
+     "along": -1.16,
+     "stance": 0
+    },
+    {
+     "cel": 1,
+     "p": [
+      5.79,
+      -0.39
+     ],
+     "shoe": "R",
+     "x": 127.0,
+     "row": 263,
+     "fitPx": 36.8,
+     "switch": true,
+     "along": -0.39,
+     "stance": 1
+    },
+    {
+     "cel": 2,
+     "p": [
+      2.51,
+      -1.16
+     ],
+     "shoe": "R",
+     "x": 118.5,
+     "row": 261,
+     "fitPx": 36.8,
+     "switch": false,
+     "along": -1.16,
+     "stance": 1
+    },
+    {
+     "cel": 3,
+     "p": [
+      -6.18,
+      -0.39
+     ],
+     "shoe": "L",
+     "x": 96.0,
+     "row": 263,
+     "fitPx": 36.8,
+     "switch": true,
+     "along": -0.39,
+     "stance": 0
+    }
+   ],
+   "celUnits": 15.0,
+   "boundaryDriftU": 14.23,
+   "continuousDriftU": 28.98,
+   "stepsU": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "stepRatio": 1.0,
+   "bobPx": 0,
+   "upperIoUvsIdle": {
+    "min": 0.93,
+    "mean": 0.979
+   },
+   "headIoUvsIdle": 0.925,
+   "torsoIoUvsIdle": {
+    "min": 0.861,
+    "max": 1.0
+   }
+  },
+  "left": {
+   "cels": [
+    {
+     "cel": 0,
+     "p": [
+      -12.74,
+      -0.39
+     ],
+     "x": 79.0,
+     "row": 263,
+     "switch": true,
+     "along": 12.74,
+     "stance": 1
+    },
+    {
+     "cel": 1,
+     "p": [
+      -3.48,
+      -0.39
+     ],
+     "x": 103.0,
+     "row": 263,
+     "switch": false,
+     "along": 3.48,
+     "stance": 1
+    },
+    {
+     "cel": 2,
+     "p": [
+      -12.36,
+      -0.39
+     ],
+     "x": 80.0,
+     "row": 263,
+     "switch": true,
+     "along": 12.36,
+     "stance": 0
+    },
+    {
+     "cel": 3,
+     "p": [
+      -3.48,
+      -0.39
+     ],
+     "x": 103.0,
+     "row": 263,
+     "switch": false,
+     "along": 3.48,
+     "stance": 0
+    }
+   ],
+   "celUnits": 15.0,
+   "boundaryDriftU": 6.12,
+   "continuousDriftU": 20.87,
+   "stepsU": [
+    30.39,
+    29.61,
+    30.39,
+    29.61
+   ],
+   "stepRatio": 1.03,
+   "bobPx": 0,
+   "upperIoUvsIdle": {
+    "min": 0.947,
+    "mean": 0.979
+   },
+   "headIoUvsIdle": 0.944,
+   "torsoIoUvsIdle": {
+    "min": 0.854,
+    "max": 1.0
+   }
+  },
+  "right": {
+   "cels": [
+    {
+     "cel": 0,
+     "p": [
+      9.08,
+      -0.39
+     ],
+     "x": 135.5,
+     "row": 263,
+     "switch": false,
+     "along": 9.08,
+     "stance": 0
+    },
+    {
+     "cel": 1,
+     "p": [
+      3.28,
+      -0.39
+     ],
+     "x": 120.5,
+     "row": 263,
+     "switch": false,
+     "along": 3.28,
+     "stance": 0
+    },
+    {
+     "cel": 2,
+     "p": [
+      11.39,
+      -0.39
+     ],
+     "x": 141.5,
+     "row": 263,
+     "switch": true,
+     "along": 11.39,
+     "stance": 0
+    },
+    {
+     "cel": 3,
+     "p": [
+      3.28,
+      -0.39
+     ],
+     "x": 120.5,
+     "row": 263,
+     "switch": false,
+     "along": 3.28,
+     "stance": 0
+    }
+   ],
+   "celUnits": 15.0,
+   "boundaryDriftU": 20.79,
+   "continuousDriftU": 51.64,
+   "stepsU": [
+    60.0,
+    60.0
+   ],
+   "stepRatio": 1.0,
+   "bobPx": 0,
+   "upperIoUvsIdle": {
+    "min": 0.845,
+    "mean": 0.957
+   },
+   "headIoUvsIdle": 0.847,
+   "torsoIoUvsIdle": {
+    "min": 0.79,
+    "max": 1.0
+   }
+  },
+  "up": {
+   "cels": [
+    {
+     "cel": 0,
+     "p": [
+      -3.28,
+      -0.39
+     ],
+     "shoe": "L",
+     "x": 103.5,
+     "row": 263,
+     "fitPx": 38.8,
+     "switch": false,
+     "along": 0.39,
+     "stance": 0
+    },
+    {
+     "cel": 1,
+     "p": [
+      -5.79,
+      -0.39
+     ],
+     "shoe": "L",
+     "x": 97.0,
+     "row": 263,
+     "fitPx": 38.8,
+     "switch": false,
+     "along": 0.39,
+     "stance": 0
+    },
+    {
+     "cel": 2,
+     "p": [
+      -5.21,
+      -5.79
+     ],
+     "shoe": "L",
+     "x": 98.5,
+     "row": 249,
+     "fitPx": 24.8,
+     "switch": false,
+     "along": 5.79,
+     "stance": 0
+    },
+    {
+     "cel": 3,
+     "p": [
+      -5.79,
+      -0.39
+     ],
+     "shoe": "L",
+     "x": 97.0,
+     "row": 263,
+     "fitPx": 24.8,
+     "switch": false,
+     "along": 0.39,
+     "stance": 0
+    }
+   ],
+   "celUnits": 15.0,
+   "boundaryDriftU": 20.41,
+   "continuousDriftU": 180.0,
+   "stepsU": [],
+   "stepRatio": null,
+   "bobPx": 0,
+   "upperIoUvsIdle": {
+    "min": 0.867,
+    "mean": 0.955
+   },
+   "headIoUvsIdle": 0.86,
+   "torsoIoUvsIdle": {
+    "min": 0.811,
+    "max": 1.0
+   }
+  }
+ },
+ "transitions": {
+  "down": {
+   "stopPopByPhaseU": [
+    3.18,
+    0.0,
+    3.37,
+    0.0
+   ],
+   "stopPopMaxU": 3.37,
+   "startPopCurrentWorstU": 3.37,
+   "startPopProposedU": 0.0
+  },
+  "left": {
+   "stopPopByPhaseU": [
+    9.26,
+    0.01,
+    8.88,
+    0.01
+   ],
+   "stopPopMaxU": 9.26,
+   "startPopCurrentWorstU": 9.26,
+   "startPopProposedU": 8.88
+  },
+  "right": {
+   "stopPopByPhaseU": [
+    5.8,
+    0.0,
+    8.11,
+    0.0
+   ],
+   "stopPopMaxU": 8.11,
+   "startPopCurrentWorstU": 8.11,
+   "startPopProposedU": 8.11
+  },
+  "up": {
+   "stopPopByPhaseU": [
+    2.51,
+    0.0,
+    5.44,
+    0.0
+   ],
+   "stopPopMaxU": 5.44,
+   "startPopCurrentWorstU": 5.44,
+   "startPopProposedU": 2.51
+  },
+  "turns": {
+   "left->right": {
+    "currentMaxU": 23.75,
+    "currentMeanU": 14.77,
+    "proposedMaxU": 16.02
+   },
+   "right->left": {
+    "currentMaxU": 23.75,
+    "currentMeanU": 14.77,
+    "proposedMaxU": 14.87
+   },
+   "down->up": {
+    "currentMaxU": 11.58,
+    "currentMeanU": 5.44,
+    "proposedMaxU": 9.07
+   },
+   "up->down": {
+    "currentMaxU": 11.58,
+    "currentMeanU": 5.44,
+    "proposedMaxU": 5.09
+   },
+   "left->up": {
+    "currentMaxU": 9.46,
+    "currentMeanU": 5.76,
+    "proposedMaxU": 6.95
+   },
+   "down->left": {
+    "currentMaxU": 14.89,
+    "currentMeanU": 9.14,
+    "proposedMaxU": 9.27
+   },
+   "right->down": {
+    "currentMaxU": 12.19,
+    "currentMeanU": 8.27,
+    "proposedMaxU": 5.6
+   },
+   "up->right": {
+    "currentMaxU": 17.46,
+    "currentMeanU": 11.99,
+    "proposedMaxU": 10.06
+   }
+  }
+ },
+ "speeds": [
+  {
+   "speed": 72,
+   "stepsPerSecond": 2.4,
+   "celsPerSecond": 4.8,
+   "msPerCel": 208.3,
+   "holdSlipU": 15.0
+  },
+  {
+   "speed": 90,
+   "stepsPerSecond": 3.0,
+   "celsPerSecond": 6.0,
+   "msPerCel": 166.7,
+   "holdSlipU": 15.0
+  },
+  {
+   "speed": 110,
+   "stepsPerSecond": 3.67,
+   "celsPerSecond": 7.3,
+   "msPerCel": 136.4,
+   "holdSlipU": 15.0
+  },
+  {
+   "speed": 165,
+   "stepsPerSecond": 5.5,
+   "celsPerSecond": 11.0,
+   "msPerCel": 90.9,
+   "holdSlipU": 15.0
+  }
+ ],
+ "walkCels": 4,
+ "gate": {
+  "speed": 110,
+  "thresholds": {
+   "boundaryDriftU": 1.0,
+   "holdSlipU": 5.0,
+   "stepRatio": 1.15,
+   "headIoUmin": 0.93,
+   "torsoIoUmax": 0.97,
+   "bobPx": [
+    2,
+    7
+   ],
+   "cadence": [
+    2.6,
+    3.8
+   ],
+   "reverseArtLimitU": 2.0
+  },
+  "fails": [
+   "down: planted shoe drifts 14.23u between cels (max 1.0)",
+   "down: 15.0u per cel -> slip while held (max 5.0u: more cels or a shorter cycle)",
+   "down: head differs from idle (IoU 0.925, min 0.93)",
+   "down: bob 0px (want 2-7)",
+   "left: planted shoe drifts 6.12u between cels (max 1.0)",
+   "left: 15.0u per cel -> slip while held (max 5.0u: more cels or a shorter cycle)",
+   "left: bob 0px (want 2-7)",
+   "right: planted shoe drifts 20.79u between cels (max 1.0)",
+   "right: 15.0u per cel -> slip while held (max 5.0u: more cels or a shorter cycle)",
+   "right: head differs from idle (IoU 0.847, min 0.93)",
+   "right: bob 0px (want 2-7)",
+   "up: planted shoe drifts 20.41u between cels (max 1.0)",
+   "up: 15.0u per cel -> slip while held (max 5.0u: more cels or a shorter cycle)",
+   "up: uneven steps [] (ratio None, max 1.15)",
+   "up: head differs from idle (IoU 0.86, min 0.93)",
+   "up: bob 0px (want 2-7)",
+   "left->right: reversing pops the planted shoe up to 16.0u (no matching cel; strides not mirrored)",
+   "right->left: reversing pops the planted shoe up to 14.9u (no matching cel; strides not mirrored)",
+   "down->up: reversing pops the planted shoe up to 9.1u (no matching cel; strides not mirrored)",
+   "up->down: reversing pops the planted shoe up to 5.1u (no matching cel; strides not mirrored)"
+  ]
+ }
+}

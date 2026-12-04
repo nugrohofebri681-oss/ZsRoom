@@ -1,0 +1,984 @@
+{
+  "root": [
+    112,
+    264
+  ],
+  "scale": 0.3861788617886179,
+  "proposedStepUnits": 20.0,
+  "proposedCycleUnits": 40,
+  "measurement": "Greatest drift from first stance sample of each shoe. Between-cel hold is excluded.",
+  "byDirection": {
+    "down": {
+      "samples": [
+        {
+          "phase": 0,
+          "travelUnits": 0.0,
+          "support": "A",
+          "authoredSolePx": [
+            99.0,
+            263.094
+          ],
+          "rasterSolePx": [
+            98.675,
+            263
+          ],
+          "authoredGroundWorld": [
+            -5.0203,
+            -0.35
+          ],
+          "rasterGroundWorld": [
+            -5.1457,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 1,
+          "travelUnits": 5.0,
+          "support": "A",
+          "authoredSolePx": [
+            99.0,
+            250.146
+          ],
+          "rasterSolePx": [
+            98.765,
+            250
+          ],
+          "authoredGroundWorld": [
+            -5.0203,
+            -0.35
+          ],
+          "rasterGroundWorld": [
+            -5.111,
+            -0.4065
+          ]
+        },
+        {
+          "phase": 2,
+          "travelUnits": 10.0,
+          "support": "A",
+          "authoredSolePx": [
+            99.0,
+            237.199
+          ],
+          "rasterSolePx": [
+            98.664,
+            237
+          ],
+          "authoredGroundWorld": [
+            -5.0203,
+            -0.35
+          ],
+          "rasterGroundWorld": [
+            -5.1502,
+            -0.4268
+          ]
+        },
+        {
+          "phase": 3,
+          "travelUnits": 15.0,
+          "support": "A",
+          "authoredSolePx": [
+            99.0,
+            224.252
+          ],
+          "rasterSolePx": [
+            98.556,
+            224
+          ],
+          "authoredGroundWorld": [
+            -5.0203,
+            -0.35
+          ],
+          "rasterGroundWorld": [
+            -5.192,
+            -0.4472
+          ]
+        },
+        {
+          "phase": 4,
+          "travelUnits": 20.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            263.094
+          ],
+          "rasterSolePx": [
+            123.893,
+            263
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            19.65
+          ],
+          "rasterGroundWorld": [
+            4.593,
+            19.6138
+          ]
+        },
+        {
+          "phase": 5,
+          "travelUnits": 25.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            250.146
+          ],
+          "rasterSolePx": [
+            123.893,
+            250
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            19.65
+          ],
+          "rasterGroundWorld": [
+            4.593,
+            19.5935
+          ]
+        },
+        {
+          "phase": 6,
+          "travelUnits": 30.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            237.199
+          ],
+          "rasterSolePx": [
+            123.893,
+            237
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            19.65
+          ],
+          "rasterGroundWorld": [
+            4.593,
+            19.5732
+          ]
+        },
+        {
+          "phase": 7,
+          "travelUnits": 35.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            224.252
+          ],
+          "rasterSolePx": [
+            123.976,
+            224
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            19.65
+          ],
+          "rasterGroundWorld": [
+            4.6247,
+            19.5528
+          ]
+        }
+      ],
+      "contactSpreads": {
+        "A": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.077
+        },
+        "B": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.069
+        }
+      },
+      "maxRasterWorldDrift": 0.077
+    },
+    "left": {
+      "samples": [
+        {
+          "phase": 0,
+          "travelUnits": 0.0,
+          "support": "A",
+          "authoredSolePx": [
+            77.105,
+            264.0
+          ],
+          "rasterSolePx": [
+            74.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -13.4756,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -14.3462,
+            0.0
+          ]
+        },
+        {
+          "phase": 1,
+          "travelUnits": 5.0,
+          "support": "A",
+          "authoredSolePx": [
+            90.053,
+            264.0
+          ],
+          "rasterSolePx": [
+            87.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -13.4756,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -14.3259,
+            0.0
+          ]
+        },
+        {
+          "phase": 2,
+          "travelUnits": 10.0,
+          "support": "A",
+          "authoredSolePx": [
+            103.0,
+            264.0
+          ],
+          "rasterSolePx": [
+            100.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -13.4756,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -14.3056,
+            0.0
+          ]
+        },
+        {
+          "phase": 3,
+          "travelUnits": 15.0,
+          "support": "A",
+          "authoredSolePx": [
+            115.947,
+            264.0
+          ],
+          "rasterSolePx": [
+            113.735,
+            264
+          ],
+          "authoredGroundWorld": [
+            -13.4756,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -14.3302,
+            0.0
+          ]
+        },
+        {
+          "phase": 4,
+          "travelUnits": 20.0,
+          "support": "B",
+          "authoredSolePx": [
+            94.105,
+            264.0
+          ],
+          "rasterSolePx": [
+            91.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -26.9106,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -27.7812,
+            0.0
+          ]
+        },
+        {
+          "phase": 5,
+          "travelUnits": 25.0,
+          "support": "B",
+          "authoredSolePx": [
+            107.053,
+            264.0
+          ],
+          "rasterSolePx": [
+            104.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -26.9106,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -27.7608,
+            0.0
+          ]
+        },
+        {
+          "phase": 6,
+          "travelUnits": 30.0,
+          "support": "B",
+          "authoredSolePx": [
+            120.0,
+            264.0
+          ],
+          "rasterSolePx": [
+            117.851,
+            264
+          ],
+          "authoredGroundWorld": [
+            -26.9106,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -27.7405,
+            0.0
+          ]
+        },
+        {
+          "phase": 7,
+          "travelUnits": 35.0,
+          "support": "B",
+          "authoredSolePx": [
+            132.947,
+            264.0
+          ],
+          "rasterSolePx": [
+            130.735,
+            264
+          ],
+          "authoredGroundWorld": [
+            -26.9106,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            -27.7651,
+            0.0
+          ]
+        }
+      ],
+      "contactSpreads": {
+        "A": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.041
+        },
+        "B": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.041
+        }
+      },
+      "maxRasterWorldDrift": 0.041
+    },
+    "right": {
+      "samples": [
+        {
+          "phase": 0,
+          "travelUnits": 0.0,
+          "support": "A",
+          "authoredSolePx": [
+            121.895,
+            264.0
+          ],
+          "rasterSolePx": [
+            124.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            3.8211,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            4.6672,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 1,
+          "travelUnits": 5.0,
+          "support": "A",
+          "authoredSolePx": [
+            108.947,
+            264.0
+          ],
+          "rasterSolePx": [
+            111.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            3.8211,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            4.6468,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 2,
+          "travelUnits": 10.0,
+          "support": "A",
+          "authoredSolePx": [
+            96.0,
+            264.0
+          ],
+          "rasterSolePx": [
+            98.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            3.8211,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            4.6265,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 3,
+          "travelUnits": 15.0,
+          "support": "A",
+          "authoredSolePx": [
+            83.053,
+            264.0
+          ],
+          "rasterSolePx": [
+            85.153,
+            263
+          ],
+          "authoredGroundWorld": [
+            3.8211,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            4.6321,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 4,
+          "travelUnits": 20.0,
+          "support": "B",
+          "authoredSolePx": [
+            143.895,
+            264.0
+          ],
+          "rasterSolePx": [
+            146.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            32.3171,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            33.1631,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 5,
+          "travelUnits": 25.0,
+          "support": "B",
+          "authoredSolePx": [
+            130.947,
+            264.0
+          ],
+          "rasterSolePx": [
+            133.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            32.3171,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            33.1428,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 6,
+          "travelUnits": 30.0,
+          "support": "B",
+          "authoredSolePx": [
+            118.0,
+            264.0
+          ],
+          "rasterSolePx": [
+            120.085,
+            263
+          ],
+          "authoredGroundWorld": [
+            32.3171,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            33.1224,
+            -0.3862
+          ]
+        },
+        {
+          "phase": 7,
+          "travelUnits": 35.0,
+          "support": "B",
+          "authoredSolePx": [
+            105.053,
+            264.0
+          ],
+          "rasterSolePx": [
+            107.153,
+            263
+          ],
+          "authoredGroundWorld": [
+            32.3171,
+            0.0
+          ],
+          "rasterGroundWorld": [
+            33.128,
+            -0.3862
+          ]
+        }
+      ],
+      "contactSpreads": {
+        "A": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.041
+        },
+        "B": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.041
+        }
+      },
+      "maxRasterWorldDrift": 0.041
+    },
+    "up": {
+      "samples": [
+        {
+          "phase": 0,
+          "travelUnits": 0.0,
+          "support": "A",
+          "authoredSolePx": [
+            101.0,
+            224.511
+          ],
+          "rasterSolePx": [
+            100.8,
+            225
+          ],
+          "authoredGroundWorld": [
+            -4.248,
+            -15.25
+          ],
+          "rasterGroundWorld": [
+            -4.3252,
+            -15.061
+          ]
+        },
+        {
+          "phase": 1,
+          "travelUnits": 5.0,
+          "support": "A",
+          "authoredSolePx": [
+            101.0,
+            237.458
+          ],
+          "rasterSolePx": [
+            100.8,
+            238
+          ],
+          "authoredGroundWorld": [
+            -4.248,
+            -15.25
+          ],
+          "rasterGroundWorld": [
+            -4.3252,
+            -15.0407
+          ]
+        },
+        {
+          "phase": 2,
+          "travelUnits": 10.0,
+          "support": "A",
+          "authoredSolePx": [
+            101.0,
+            250.405
+          ],
+          "rasterSolePx": [
+            100.571,
+            250
+          ],
+          "authoredGroundWorld": [
+            -4.248,
+            -15.25
+          ],
+          "rasterGroundWorld": [
+            -4.4135,
+            -15.4065
+          ]
+        },
+        {
+          "phase": 3,
+          "travelUnits": 15.0,
+          "support": "A",
+          "authoredSolePx": [
+            101.0,
+            263.353
+          ],
+          "rasterSolePx": [
+            100.571,
+            263
+          ],
+          "authoredGroundWorld": [
+            -4.248,
+            -15.25
+          ],
+          "rasterGroundWorld": [
+            -4.4135,
+            -15.3862
+          ]
+        },
+        {
+          "phase": 4,
+          "travelUnits": 20.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            224.511
+          ],
+          "rasterSolePx": [
+            122.289,
+            225
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            -35.25
+          ],
+          "rasterGroundWorld": [
+            3.9734,
+            -35.061
+          ]
+        },
+        {
+          "phase": 5,
+          "travelUnits": 25.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            237.458
+          ],
+          "rasterSolePx": [
+            122.364,
+            238
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            -35.25
+          ],
+          "rasterGroundWorld": [
+            4.0022,
+            -35.0407
+          ]
+        },
+        {
+          "phase": 6,
+          "travelUnits": 30.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            250.405
+          ],
+          "rasterSolePx": [
+            122.314,
+            250
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            -35.25
+          ],
+          "rasterGroundWorld": [
+            3.9829,
+            -35.4065
+          ]
+        },
+        {
+          "phase": 7,
+          "travelUnits": 35.0,
+          "support": "B",
+          "authoredSolePx": [
+            125.0,
+            263.353
+          ],
+          "rasterSolePx": [
+            122.32,
+            263
+          ],
+          "authoredGroundWorld": [
+            5.0203,
+            -35.25
+          ],
+          "rasterGroundWorld": [
+            3.9854,
+            -35.3862
+          ]
+        }
+      ],
+      "contactSpreads": {
+        "A": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.357
+        },
+        "B": {
+          "authoredMaxWorldDrift": 0.0,
+          "rasterMaxWorldDrift": 0.346
+        }
+      },
+      "maxRasterWorldDrift": 0.357
+    }
+  },
+  "legacyFlagComparison": {
+    "base/idle-down-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-down-1.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-left-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-left-1.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-right-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-right-1.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-up-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/idle-up-1.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-down-0.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-down-1.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-down-2.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-down-3.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-down-4.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-down-5.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-down-6.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-down-7.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-left-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-left-1.png": {
+      "r1": [],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-left-2.png": {
+      "r1": [],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-left-3.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-left-4.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-left-5.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-left-6.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-left-7.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-0.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-1.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-2.png": {
+      "r1": [],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-right-3.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-4.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-5.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-6.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-right-7.png": {
+      "r1": [],
+      "r2": []
+    },
+    "base/walk-up-0.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-up-1.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-up-2.png": {
+      "r1": [],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-up-3.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-up-4.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    },
+    "base/walk-up-5.png": {
+      "r1": [],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-up-6.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-y",
+        "sole-x"
+      ]
+    },
+    "base/walk-up-7.png": {
+      "r1": [
+        "sole-x"
+      ],
+      "r2": [
+        "sole-x"
+      ]
+    }
+  },
+  "oldValidatorR2Categories": {
+    "sole-x": 19,
+    "sole-y": 8
+  }
+}

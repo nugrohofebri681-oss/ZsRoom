@@ -1,0 +1,27 @@
+{
+  "revision": "F1-motion-r2",
+  "approved": false,
+  "officialContractChanged": false,
+  "frame": [
+    224,
+    272
+  ],
+  "rootPivot": [
+    112,
+    264
+  ],
+  "figure": 246,
+  "units": 95,
+  "candidateCycleUnits": 40,
+  "candidateStepUnits": 20,
+  "candidateFrameUnits": 5,
+  "reviewSpeedUnitsPerSecond": 72,
+  "stressSpeedUnitsPerSecond": 165,
+  "contactSamples": "bukti/revisi/contact-audit.json",
+  "transitionCels": {
+    "directory": "bukti/revisi/transition-cels",
+    "enter": 4,
+    "exit": 4,
+    "durationMs": 250
+  }
+}

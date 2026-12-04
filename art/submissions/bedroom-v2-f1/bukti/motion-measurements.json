@@ -1,0 +1,106 @@
+{
+  "down": {
+    "validatorPassed": 0,
+    "topRangePx": [
+      17,
+      25
+    ],
+    "footRangePx": [
+      104.0,
+      121.2
+    ]
+  },
+  "left": {
+    "validatorPassed": 8,
+    "topRangePx": [
+      17,
+      22
+    ],
+    "footRangePx": [
+      102.6,
+      111.6
+    ],
+    "sideContactSoleProjection": {
+      "0": {
+        "supportPixelIntervals": [
+          [
+            61,
+            102
+          ],
+          [
+            130,
+            166
+          ]
+        ],
+        "estimatedHeelSpacingPx": 64,
+        "estimatedHeelSpacingWorld": 24.72
+      },
+      "4": {
+        "supportPixelIntervals": [
+          [
+            59,
+            101
+          ],
+          [
+            135,
+            172
+          ]
+        ],
+        "estimatedHeelSpacingPx": 71,
+        "estimatedHeelSpacingWorld": 27.42
+      }
+    }
+  },
+  "right": {
+    "validatorPassed": 8,
+    "topRangePx": [
+      17,
+      20
+    ],
+    "footRangePx": [
+      102.6,
+      121.8
+    ],
+    "sideContactSoleProjection": {
+      "0": {
+        "supportPixelIntervals": [
+          [
+            60,
+            97
+          ],
+          [
+            137,
+            178
+          ]
+        ],
+        "estimatedHeelSpacingPx": 77,
+        "estimatedHeelSpacingWorld": 29.74
+      },
+      "4": {
+        "supportPixelIntervals": [
+          [
+            55,
+            91
+          ],
+          [
+            136,
+            178
+          ]
+        ],
+        "estimatedHeelSpacingPx": 81,
+        "estimatedHeelSpacingWorld": 31.28
+      }
+    }
+  },
+  "up": {
+    "validatorPassed": 2,
+    "topRangePx": [
+      12,
+      20
+    ],
+    "footRangePx": [
+      105.1,
+      121.4
+    ]
+  }
+}

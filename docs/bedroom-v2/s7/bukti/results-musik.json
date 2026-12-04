@@ -1,0 +1,1817 @@
+[
+ {
+  "view": "desktop",
+  "name": "ikon Musik S7 dipakai, tidak lagi ditandai \"segera\"",
+  "pass": true,
+  "info": {
+   "temp": "",
+   "label": "Musik"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "perpustakaan kosong: pesan jelas + tombol Tambah lagu, kontrol putar disembunyikan, tanpa sumber audio",
+  "pass": true,
+  "info": {
+   "empty": true,
+   "text": "Belum ada lagu.\n\nTambahkan file musik milikmu dari perangkat ini (MP3, WAV, OGG). Tidak ada yang diunduh atau diunggah.",
+   "vis": "block",
+   "ctl": "none",
+   "store": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun.",
+   "src": null,
+   "storage": "ok"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "penyimpanan IndexedDB tersedia dan dijelaskan (hanya di browser ini)",
+  "pass": true,
+  "info": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun."
+ },
+ {
+  "view": "desktop",
+  "name": "impor 3 file WAV: daftar putar berisi nama + durasi",
+  "pass": true,
+  "info": [
+   "Nada Uji A 0:06",
+   "Nada Uji B 0:04",
+   "Nada Uji C 0:03"
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "impor tidak memutar apa pun (putar hanya setelah aksi pengguna)",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A 0:06",
+    "Nada Uji B 0:04",
+    "Nada Uji C 0:03"
+   ],
+   "src": "",
+   "paused": true,
+   "note": "3 lagu ditambahkan."
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "file bukan audio / rusak / ganda ditolak dengan pesan, daftar tetap 3",
+  "pass": true,
+  "info": {
+   "rows": 3,
+   "note": "Tidak bisa diputar di browser ini: catatan.txt, rusak.mp3. Sudah ada: Nada Uji A.wav."
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Putar: lagu pertama berbunyi, judul + tombol Jeda",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.089583,
+   "src": "blob:http://localhost:46659/be8d5009-f460-49d7-a662-6ddfc2139c54",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "semua kontrol musik ≥ 44 px untuk sentuhan (slider ≥ 32 px tinggi)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "desktop",
+  "name": "jendela Musik di dalam layar laptop, tanpa luapan horizontal",
+  "pass": true,
+  "info": {
+   "win": {
+    "x": 546,
+    "y": 159,
+    "w": 480,
+    "h": 474,
+    "r": 1026,
+    "b": 633
+   },
+   "desk": {
+    "x": 230,
+    "y": 95,
+    "w": 820,
+    "h": 610,
+    "r": 1050,
+    "b": 705
+   },
+   "over": false
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "jendela Musik tidak menutupi bilah status",
+  "pass": true,
+  "info": {
+   "winB": 633,
+   "statusY": 641
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Jeda",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": true,
+   "t": 0.422164,
+   "src": "blob:http://localhost:46659/be8d5009-f460-49d7-a662-6ddfc2139c54",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Berikutnya → Nada Uji B diputar",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.077329,
+   "src": "blob:http://localhost:46659/5c64f8a0-a257-49fb-9d56-29c0544676aa",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Sebelumnya → Nada Uji A",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.087222,
+   "src": "blob:http://localhost:46659/bf2306a3-5561-48b0-b0c5-b037ee80428b",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "seek ke 50% → posisi ≈ 3 dtk dari 6 dtk",
+  "pass": true,
+  "info": 3.050993
+ },
+ {
+  "view": "desktop",
+  "name": "lagu selesai → lanjut otomatis ke lagu berikutnya",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.015153,
+   "src": "blob:http://localhost:46659/8d677b91-a576-4543-8738-010bb473e455",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "ketuk baris daftar putar → lagu itu diputar, baris ditandai",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji C",
+   "idx": 2,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.100665,
+   "src": "blob:http://localhost:46659/54a25ee1-ad47-407b-8607-c43bd513a552",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "volume 30% → audio.volume 0,3 dan diingat",
+  "pass": true,
+  "info": {
+   "vol": 0.3,
+   "vk": "0.3"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "tombol bisukan / nyalakan suara",
+  "pass": true,
+  "info": {
+   "m1": true,
+   "mlbl": "Nyalakan suara",
+   "m2": false
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "kecilkan: musik tetap berbunyi, kontrol putar/jeda + judul di bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 447.34375,
+    "y": 644,
+    "w": 44,
+    "h": 40,
+    "r": 491.34375,
+    "b": 684
+   },
+   "nameBox": {
+    "x": 493.34375,
+    "y": 644,
+    "w": 89.421875,
+    "h": 40,
+    "r": 582.765625,
+    "b": 684
+   },
+   "status": {
+    "x": 250,
+    "y": 641,
+    "w": 780,
+    "h": 46,
+    "r": 1030,
+    "b": 687
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "kontrol bilah status ≥ 40 px tinggi, tombol putar ≥ 44 px lebar, di dalam bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 447.34375,
+    "y": 644,
+    "w": 44,
+    "h": 40,
+    "r": 491.34375,
+    "b": 684
+   },
+   "nameBox": {
+    "x": 493.34375,
+    "y": 644,
+    "w": 89.421875,
+    "h": 40,
+    "r": 582.765625,
+    "b": 684
+   },
+   "status": {
+    "x": 250,
+    "y": 641,
+    "w": 780,
+    "h": 46,
+    "r": 1030,
+    "b": 687
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "putar/jeda dari bilah status",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "resumed": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "ketuk judul di bilah status → jendela Musik kembali",
+  "pass": true,
+  "info": {
+   "win": true,
+   "app": "musik",
+   "mini": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "buka aplikasi lain: musik tetap berbunyi, kontrol di bilah status",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "mini": true,
+   "app": "surat"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "tutup jendela Musik: berhenti, sumber audio dilepas, object URL dicabut",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "src": "",
+   "revoked": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "tutup ZILA-PC saat musik berbunyi: berhenti dan dilepas (tidak ada suara tanpa kontrol)",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "idx": 0,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 0,
+   "playLbl": ""
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "muat ulang: 3 lagu kembali dari IndexedDB, tidak diputar otomatis, volume diingat",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Pilih lagu",
+   "idx": -1,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "lagu tersimpan bisa diputar sesudah muat ulang",
+  "pass": true
+ },
+ {
+  "view": "desktop",
+  "name": "hapus satu lagu (bukan yang diputar): daftar 2, lagu yang diputar tetap jalan",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A",
+    "Nada Uji C"
+   ],
+   "idx": 0,
+   "playing": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Hapus semua: daftar kosong, IndexedDB kosong, audio dilepas",
+  "pass": true,
+  "info": {
+   "n": 0,
+   "empty": true,
+   "src": ""
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "toast \"Buka laptop · 1/3\" tidak menutupi kontrol PC: disembunyikan di atas PC, tampil di bilah status",
+  "pass": true,
+  "info": {
+   "on": true,
+   "vis": "hidden",
+   "hit": false,
+   "status": "♡ Buka laptop · 2/3",
+   "statusIn": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "pesan bilah status kembali normal sesudah 2,6 dtk",
+  "pass": true,
+  "info": "♡ little archive"
+ },
+ {
+  "view": "desktop",
+  "name": "PC ditutup: toast kamar kembali tampil seperti biasa",
+  "pass": true,
+  "info": {
+   "cls": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel",
+  "name": "ikon Musik S7 dipakai, tidak lagi ditandai \"segera\"",
+  "pass": true,
+  "info": {
+   "temp": "",
+   "label": "Musik"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "perpustakaan kosong: pesan jelas + tombol Tambah lagu, kontrol putar disembunyikan, tanpa sumber audio",
+  "pass": true,
+  "info": {
+   "empty": true,
+   "text": "Belum ada lagu.\n\nTambahkan file musik milikmu dari perangkat ini (MP3, WAV, OGG). Tidak ada yang diunduh atau diunggah.",
+   "vis": "block",
+   "ctl": "none",
+   "store": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun.",
+   "src": null,
+   "storage": "ok"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "penyimpanan IndexedDB tersedia dan dijelaskan (hanya di browser ini)",
+  "pass": true,
+  "info": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun."
+ },
+ {
+  "view": "ponsel",
+  "name": "impor 3 file WAV: daftar putar berisi nama + durasi",
+  "pass": true,
+  "info": [
+   "Nada Uji A 0:06",
+   "Nada Uji B 0:04",
+   "Nada Uji C 0:03"
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "impor tidak memutar apa pun (putar hanya setelah aksi pengguna)",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A 0:06",
+    "Nada Uji B 0:04",
+    "Nada Uji C 0:03"
+   ],
+   "src": "",
+   "paused": true,
+   "note": "3 lagu ditambahkan."
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "file bukan audio / rusak / ganda ditolak dengan pesan, daftar tetap 3",
+  "pass": true,
+  "info": {
+   "rows": 3,
+   "note": "Tidak bisa diputar di browser ini: catatan.txt, rusak.mp3. Sudah ada: Nada Uji A.wav."
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Putar: lagu pertama berbunyi, judul + tombol Jeda",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.061022,
+   "src": "blob:http://localhost:46659/57ef6e12-af4f-4420-9235-abc4c21454e1",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "semua kontrol musik ≥ 44 px untuk sentuhan (slider ≥ 32 px tinggi)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel",
+  "name": "jendela Musik di dalam layar laptop, tanpa luapan horizontal",
+  "pass": true,
+  "info": {
+   "win": {
+    "x": 23.703125,
+    "y": 144.84375,
+    "w": 342.59375,
+    "h": 542.3125,
+    "r": 366.296875,
+    "b": 687.15625
+   },
+   "desk": {
+    "x": 11.703125,
+    "y": 92.84375,
+    "w": 366.59375,
+    "h": 658.3125,
+    "r": 378.296875,
+    "b": 751.15625
+   },
+   "over": false
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "jendela Musik tidak menutupi bilah status",
+  "pass": true,
+  "info": {
+   "winB": 687.15625,
+   "statusY": 693.15625
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Jeda",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": true,
+   "t": 0.359143,
+   "src": "blob:http://localhost:46659/57ef6e12-af4f-4420-9235-abc4c21454e1",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Berikutnya → Nada Uji B diputar",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.073193,
+   "src": "blob:http://localhost:46659/f53fc509-c596-4ab7-8ddd-9e775f244223",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Sebelumnya → Nada Uji A",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.06125,
+   "src": "blob:http://localhost:46659/3691504e-2706-443f-87d9-f20d25ab2e00",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "seek ke 50% → posisi ≈ 3 dtk dari 6 dtk",
+  "pass": true,
+  "info": 3.025196
+ },
+ {
+  "view": "ponsel",
+  "name": "lagu selesai → lanjut otomatis ke lagu berikutnya",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.009914,
+   "src": "blob:http://localhost:46659/604596a4-2b43-4a35-b3a8-bae4866d8b7f",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "ketuk baris daftar putar → lagu itu diputar, baris ditandai",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji C",
+   "idx": 2,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.066567,
+   "src": "blob:http://localhost:46659/301b5c53-9096-4785-951a-a7462e91c027",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "volume 30% → audio.volume 0,3 dan diingat",
+  "pass": true,
+  "info": {
+   "vol": 0.3,
+   "vk": "0.3"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "tombol bisukan / nyalakan suara",
+  "pass": true,
+  "info": {
+   "m1": true,
+   "mlbl": "Nyalakan suara",
+   "m2": false
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "kecilkan: musik tetap berbunyi, kontrol putar/jeda + judul di bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 217.046875,
+    "y": 696.15625,
+    "w": 44,
+    "h": 40,
+    "r": 261.046875,
+    "b": 736.15625
+   },
+   "nameBox": {
+    "x": 263.046875,
+    "y": 696.15625,
+    "w": 89.421875,
+    "h": 40,
+    "r": 352.46875,
+    "b": 736.15625
+   },
+   "status": {
+    "x": 23.703125,
+    "y": 693.15625,
+    "w": 342.59375,
+    "h": 46,
+    "r": 366.296875,
+    "b": 739.15625
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "kontrol bilah status ≥ 40 px tinggi, tombol putar ≥ 44 px lebar, di dalam bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 217.046875,
+    "y": 696.15625,
+    "w": 44,
+    "h": 40,
+    "r": 261.046875,
+    "b": 736.15625
+   },
+   "nameBox": {
+    "x": 263.046875,
+    "y": 696.15625,
+    "w": 89.421875,
+    "h": 40,
+    "r": 352.46875,
+    "b": 736.15625
+   },
+   "status": {
+    "x": 23.703125,
+    "y": 693.15625,
+    "w": 342.59375,
+    "h": 46,
+    "r": 366.296875,
+    "b": 739.15625
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "putar/jeda dari bilah status",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "resumed": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "ketuk judul di bilah status → jendela Musik kembali",
+  "pass": true,
+  "info": {
+   "win": true,
+   "app": "musik",
+   "mini": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "buka aplikasi lain: musik tetap berbunyi, kontrol di bilah status",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "mini": true,
+   "app": "surat"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "tutup jendela Musik: berhenti, sumber audio dilepas, object URL dicabut",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "src": "",
+   "revoked": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "tutup ZILA-PC saat musik berbunyi: berhenti dan dilepas (tidak ada suara tanpa kontrol)",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "idx": 0,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 0,
+   "playLbl": ""
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "muat ulang: 3 lagu kembali dari IndexedDB, tidak diputar otomatis, volume diingat",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Pilih lagu",
+   "idx": -1,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "lagu tersimpan bisa diputar sesudah muat ulang",
+  "pass": true
+ },
+ {
+  "view": "ponsel",
+  "name": "hapus satu lagu (bukan yang diputar): daftar 2, lagu yang diputar tetap jalan",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A",
+    "Nada Uji C"
+   ],
+   "idx": 0,
+   "playing": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Hapus semua: daftar kosong, IndexedDB kosong, audio dilepas",
+  "pass": true,
+  "info": {
+   "n": 0,
+   "empty": true,
+   "src": ""
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "toast \"Buka laptop · 1/3\" tidak menutupi kontrol PC: disembunyikan di atas PC, tampil di bilah status",
+  "pass": true,
+  "info": {
+   "on": true,
+   "vis": "hidden",
+   "hit": false,
+   "status": "♡ Buka laptop · 2/3",
+   "statusIn": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "pesan bilah status kembali normal sesudah 2,6 dtk",
+  "pass": true,
+  "info": "♡ little archive"
+ },
+ {
+  "view": "ponsel",
+  "name": "PC ditutup: toast kamar kembali tampil seperti biasa",
+  "pass": true,
+  "info": {
+   "cls": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "ikon Musik S7 dipakai, tidak lagi ditandai \"segera\"",
+  "pass": true,
+  "info": {
+   "temp": "",
+   "label": "Musik"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "perpustakaan kosong: pesan jelas + tombol Tambah lagu, kontrol putar disembunyikan, tanpa sumber audio",
+  "pass": true,
+  "info": {
+   "empty": true,
+   "text": "Belum ada lagu.\n\nTambahkan file musik milikmu dari perangkat ini (MP3, WAV, OGG). Tidak ada yang diunduh atau diunggah.",
+   "vis": "block",
+   "ctl": "none",
+   "store": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun.",
+   "src": null,
+   "storage": "ok"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "penyimpanan IndexedDB tersedia dan dijelaskan (hanya di browser ini)",
+  "pass": true,
+  "info": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun."
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "impor 3 file WAV: daftar putar berisi nama + durasi",
+  "pass": true,
+  "info": [
+   "Nada Uji A 0:06",
+   "Nada Uji B 0:04",
+   "Nada Uji C 0:03"
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "impor tidak memutar apa pun (putar hanya setelah aksi pengguna)",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A 0:06",
+    "Nada Uji B 0:04",
+    "Nada Uji C 0:03"
+   ],
+   "src": "",
+   "paused": true,
+   "note": "3 lagu ditambahkan."
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "file bukan audio / rusak / ganda ditolak dengan pesan, daftar tetap 3",
+  "pass": true,
+  "info": {
+   "rows": 3,
+   "note": "Tidak bisa diputar di browser ini: catatan.txt, rusak.mp3. Sudah ada: Nada Uji A.wav."
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Putar: lagu pertama berbunyi, judul + tombol Jeda",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.059082,
+   "src": "blob:http://localhost:46659/09065560-00bb-458a-9296-16ebafa9802d",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "semua kontrol musik ≥ 44 px untuk sentuhan (slider ≥ 32 px tinggi)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "jendela Musik di dalam layar laptop, tanpa luapan horizontal",
+  "pass": true,
+  "info": {
+   "win": {
+    "x": 22.796875,
+    "y": 122.40625,
+    "w": 314.390625,
+    "h": 383.1875,
+    "r": 337.1875,
+    "b": 505.59375
+   },
+   "desk": {
+    "x": 10.796875,
+    "y": 70.40625,
+    "w": 338.390625,
+    "h": 499.1875,
+    "r": 349.1875,
+    "b": 569.59375
+   },
+   "over": false
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "jendela Musik tidak menutupi bilah status",
+  "pass": true,
+  "info": {
+   "winB": 505.59375,
+   "statusY": 511.59375
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Jeda",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": true,
+   "t": 0.25354,
+   "src": "blob:http://localhost:46659/09065560-00bb-458a-9296-16ebafa9802d",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Berikutnya → Nada Uji B diputar",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.065845,
+   "src": "blob:http://localhost:46659/72cebeb0-97ee-43da-bf2b-77ff28979ef0",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Sebelumnya → Nada Uji A",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.065472,
+   "src": "blob:http://localhost:46659/e2825e1b-c9b0-40b3-8da1-263772d8cc5b",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "seek ke 50% → posisi ≈ 3 dtk dari 6 dtk",
+  "pass": true,
+  "info": 3.029349
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "lagu selesai → lanjut otomatis ke lagu berikutnya",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.010229,
+   "src": "blob:http://localhost:46659/bbadd5bd-ec9a-4797-ac2d-eb2c7b6f8b19",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "ketuk baris daftar putar → lagu itu diputar, baris ditandai",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji C",
+   "idx": 2,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.061484,
+   "src": "blob:http://localhost:46659/8dea357d-0075-4711-acba-22ab692f6a5a",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "volume 30% → audio.volume 0,3 dan diingat",
+  "pass": true,
+  "info": {
+   "vol": 0.3,
+   "vk": "0.3"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tombol bisukan / nyalakan suara",
+  "pass": true,
+  "info": {
+   "m1": true,
+   "mlbl": "Nyalakan suara",
+   "m2": false
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "kecilkan: musik tetap berbunyi, kontrol putar/jeda + judul di bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 205.390625,
+    "y": 514.59375,
+    "w": 44,
+    "h": 40,
+    "r": 249.390625,
+    "b": 554.59375
+   },
+   "nameBox": {
+    "x": 251.390625,
+    "y": 514.59375,
+    "w": 79.796875,
+    "h": 40,
+    "r": 331.1875,
+    "b": 554.59375
+   },
+   "status": {
+    "x": 22.796875,
+    "y": 511.59375,
+    "w": 314.390625,
+    "h": 46,
+    "r": 337.1875,
+    "b": 557.59375
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "kontrol bilah status ≥ 40 px tinggi, tombol putar ≥ 44 px lebar, di dalam bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 205.390625,
+    "y": 514.59375,
+    "w": 44,
+    "h": 40,
+    "r": 249.390625,
+    "b": 554.59375
+   },
+   "nameBox": {
+    "x": 251.390625,
+    "y": 514.59375,
+    "w": 79.796875,
+    "h": 40,
+    "r": 331.1875,
+    "b": 554.59375
+   },
+   "status": {
+    "x": 22.796875,
+    "y": 511.59375,
+    "w": 314.390625,
+    "h": 46,
+    "r": 337.1875,
+    "b": 557.59375
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "putar/jeda dari bilah status",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "resumed": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "ketuk judul di bilah status → jendela Musik kembali",
+  "pass": true,
+  "info": {
+   "win": true,
+   "app": "musik",
+   "mini": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "buka aplikasi lain: musik tetap berbunyi, kontrol di bilah status",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "mini": true,
+   "app": "surat"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tutup jendela Musik: berhenti, sumber audio dilepas, object URL dicabut",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "src": "",
+   "revoked": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tutup ZILA-PC saat musik berbunyi: berhenti dan dilepas (tidak ada suara tanpa kontrol)",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "idx": 0,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 0,
+   "playLbl": ""
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "muat ulang: 3 lagu kembali dari IndexedDB, tidak diputar otomatis, volume diingat",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Pilih lagu",
+   "idx": -1,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "lagu tersimpan bisa diputar sesudah muat ulang",
+  "pass": true
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "hapus satu lagu (bukan yang diputar): daftar 2, lagu yang diputar tetap jalan",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A",
+    "Nada Uji C"
+   ],
+   "idx": 0,
+   "playing": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Hapus semua: daftar kosong, IndexedDB kosong, audio dilepas",
+  "pass": true,
+  "info": {
+   "n": 0,
+   "empty": true,
+   "src": ""
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "toast \"Buka laptop · 1/3\" tidak menutupi kontrol PC: disembunyikan di atas PC, tampil di bilah status",
+  "pass": true,
+  "info": {
+   "on": true,
+   "vis": "hidden",
+   "hit": true,
+   "status": "♡ Buka laptop · 2/3",
+   "statusIn": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "pesan bilah status kembali normal sesudah 2,6 dtk",
+  "pass": true,
+  "info": "♡ little archive"
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "PC ditutup: toast kamar kembali tampil seperti biasa",
+  "pass": true,
+  "info": {
+   "cls": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "landscape",
+  "name": "ikon Musik S7 dipakai, tidak lagi ditandai \"segera\"",
+  "pass": true,
+  "info": {
+   "temp": "",
+   "label": "Musik"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "perpustakaan kosong: pesan jelas + tombol Tambah lagu, kontrol putar disembunyikan, tanpa sumber audio",
+  "pass": true,
+  "info": {
+   "empty": true,
+   "text": "Belum ada lagu.\n\nTambahkan file musik milikmu dari perangkat ini (MP3, WAV, OGG). Tidak ada yang diunduh atau diunggah.",
+   "vis": "block",
+   "ctl": "none",
+   "store": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun.",
+   "src": null,
+   "storage": "ok"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "penyimpanan IndexedDB tersedia dan dijelaskan (hanya di browser ini)",
+  "pass": true,
+  "info": "Lagu disimpan hanya di browser ini (IndexedDB), tidak diunggah ke mana pun."
+ },
+ {
+  "view": "landscape",
+  "name": "impor 3 file WAV: daftar putar berisi nama + durasi",
+  "pass": true,
+  "info": [
+   "Nada Uji A 0:06",
+   "Nada Uji B 0:04",
+   "Nada Uji C 0:03"
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "impor tidak memutar apa pun (putar hanya setelah aksi pengguna)",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A 0:06",
+    "Nada Uji B 0:04",
+    "Nada Uji C 0:03"
+   ],
+   "src": "",
+   "paused": true,
+   "note": "3 lagu ditambahkan."
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "file bukan audio / rusak / ganda ditolak dengan pesan, daftar tetap 3",
+  "pass": true,
+  "info": {
+   "rows": 3,
+   "note": "Tidak bisa diputar di browser ini: catatan.txt, rusak.mp3. Sudah ada: Nada Uji A.wav."
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Putar: lagu pertama berbunyi, judul + tombol Jeda",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.067271,
+   "src": "blob:http://localhost:46659/31a725be-dbfd-4d1a-b52a-32abd0d481a5",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "semua kontrol musik ≥ 44 px untuk sentuhan (slider ≥ 32 px tinggi)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "landscape",
+  "name": "jendela Musik di dalam layar laptop, tanpa luapan horizontal",
+  "pass": true,
+  "info": {
+   "win": {
+    "x": 64.640625,
+    "y": 73.59375,
+    "w": 714.71875,
+    "h": 230.796875,
+    "r": 779.359375,
+    "b": 304.390625
+   },
+   "desk": {
+    "x": 50.640625,
+    "y": 15.59375,
+    "w": 742.71875,
+    "h": 358.796875,
+    "r": 793.359375,
+    "b": 374.390625
+   },
+   "over": false
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "jendela Musik tidak menutupi bilah status",
+  "pass": true,
+  "info": {
+   "winB": 304.390625,
+   "statusY": 310.390625
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Jeda",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": true,
+   "t": 0.328698,
+   "src": "blob:http://localhost:46659/31a725be-dbfd-4d1a-b52a-32abd0d481a5",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Berikutnya → Nada Uji B diputar",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.054422,
+   "src": "blob:http://localhost:46659/70e17c22-b0c4-4b26-ac8f-25d1dba738e3",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Sebelumnya → Nada Uji A",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji A",
+   "idx": 0,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.067449,
+   "src": "blob:http://localhost:46659/5948ad3b-6fbe-4582-876b-2159cdbfea40",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "seek ke 50% → posisi ≈ 3 dtk dari 6 dtk",
+  "pass": true,
+  "info": 3.030936
+ },
+ {
+  "view": "landscape",
+  "name": "lagu selesai → lanjut otomatis ke lagu berikutnya",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji B",
+   "idx": 1,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.00918,
+   "src": "blob:http://localhost:46659/2a74b24e-fe82-45b2-a0ad-247ed62fb8f9",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "ketuk baris daftar putar → lagu itu diputar, baris ditandai",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "title": "Nada Uji C",
+   "idx": 2,
+   "count": 3,
+   "loaded": true,
+   "paused": false,
+   "t": 0.066876,
+   "src": "blob:http://localhost:46659/f298b656-b2dc-444f-93d5-5ef5c1e6eac5",
+   "vol": 0.8,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Jeda"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "volume 30% → audio.volume 0,3 dan diingat",
+  "pass": true,
+  "info": {
+   "vol": 0.3,
+   "vk": "0.3"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "tombol bisukan / nyalakan suara",
+  "pass": true,
+  "info": {
+   "m1": true,
+   "mlbl": "Nyalakan suara",
+   "m2": false
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "kecilkan: musik tetap berbunyi, kontrol putar/jeda + judul di bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 267.984375,
+    "y": 313.390625,
+    "w": 44,
+    "h": 40,
+    "r": 311.984375,
+    "b": 353.390625
+   },
+   "nameBox": {
+    "x": 313.984375,
+    "y": 313.390625,
+    "w": 89.421875,
+    "h": 40,
+    "r": 403.40625,
+    "b": 353.390625
+   },
+   "status": {
+    "x": 70.640625,
+    "y": 310.390625,
+    "w": 702.71875,
+    "h": 46,
+    "r": 773.359375,
+    "b": 356.390625
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "kontrol bilah status ≥ 40 px tinggi, tombol putar ≥ 44 px lebar, di dalam bilah status",
+  "pass": true,
+  "info": {
+   "hidden": false,
+   "playing": true,
+   "name": "♪ Nada Uji A",
+   "play": {
+    "x": 267.984375,
+    "y": 313.390625,
+    "w": 44,
+    "h": 40,
+    "r": 311.984375,
+    "b": 353.390625
+   },
+   "nameBox": {
+    "x": 313.984375,
+    "y": 313.390625,
+    "w": 89.421875,
+    "h": 40,
+    "r": 403.40625,
+    "b": 353.390625
+   },
+   "status": {
+    "x": 70.640625,
+    "y": 310.390625,
+    "w": 702.71875,
+    "h": 46,
+    "r": 773.359375,
+    "b": 356.390625
+   },
+   "chip": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "putar/jeda dari bilah status",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "resumed": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "ketuk judul di bilah status → jendela Musik kembali",
+  "pass": true,
+  "info": {
+   "win": true,
+   "app": "musik",
+   "mini": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "buka aplikasi lain: musik tetap berbunyi, kontrol di bilah status",
+  "pass": true,
+  "info": {
+   "playing": true,
+   "mini": true,
+   "app": "surat"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "tutup jendela Musik: berhenti, sumber audio dilepas, object URL dicabut",
+  "pass": true,
+  "info": {
+   "paused": true,
+   "src": "",
+   "revoked": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "tutup ZILA-PC saat musik berbunyi: berhenti dan dilepas (tidak ada suara tanpa kontrol)",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "idx": 0,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 0,
+   "playLbl": ""
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "muat ulang: 3 lagu kembali dari IndexedDB, tidak diputar otomatis, volume diingat",
+  "pass": true,
+  "info": {
+   "playing": false,
+   "title": "Pilih lagu",
+   "idx": -1,
+   "count": 3,
+   "loaded": false,
+   "paused": true,
+   "t": 0,
+   "src": "",
+   "vol": 0.3,
+   "muted": false,
+   "rows": 3,
+   "playLbl": "Putar"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "lagu tersimpan bisa diputar sesudah muat ulang",
+  "pass": true
+ },
+ {
+  "view": "landscape",
+  "name": "hapus satu lagu (bukan yang diputar): daftar 2, lagu yang diputar tetap jalan",
+  "pass": true,
+  "info": {
+   "rows": [
+    "Nada Uji A",
+    "Nada Uji C"
+   ],
+   "idx": 0,
+   "playing": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Hapus semua: daftar kosong, IndexedDB kosong, audio dilepas",
+  "pass": true,
+  "info": {
+   "n": 0,
+   "empty": true,
+   "src": ""
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "toast \"Buka laptop · 1/3\" tidak menutupi kontrol PC: disembunyikan di atas PC, tampil di bilah status",
+  "pass": true,
+  "info": {
+   "on": true,
+   "vis": "hidden",
+   "hit": true,
+   "status": "♡ Buka laptop · 2/3",
+   "statusIn": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "pesan bilah status kembali normal sesudah 2,6 dtk",
+  "pass": true,
+  "info": "♡ little archive"
+ },
+ {
+  "view": "landscape",
+  "name": "PC ditutup: toast kamar kembali tampil seperti biasa",
+  "pass": true,
+  "info": {
+   "cls": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel",
+  "name": "IndexedDB diblokir: pemutar tetap jalan, pesan \"hilang saat halaman ditutup\"",
+  "pass": true,
+  "info": {
+   "storage": "off",
+   "store": "Penyimpanan browser tidak tersedia: daftar putar hilang saat halaman ditutup.",
+   "rows": 2,
+   "pl": true,
+   "errs": []
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "rollback ?pc=og: ZILA-PC lama apa adanya, tanpa pemutar dan tanpa perubahan toast",
+  "pass": true,
+  "info": {
+   "skinned": false,
+   "n": 13,
+   "zmu": false,
+   "cls": false
+  }
+ }
+]

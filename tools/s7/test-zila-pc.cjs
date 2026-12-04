@@ -80,11 +80,11 @@ const res = []; const ok = (v, n, pass, info) => { res.push({ view: v, name: n, 
     await p.click('.zpcIcon[data-app=catatan]');
     const note = await p.evaluate(async () => { const b = document.querySelector('.zpcWin .zpcItem'); const t = b.textContent; b.click(); await new Promise(r => setTimeout(r, 100)); const e = document.getElementById('ztoast'); return { t, toast: e.style.display === 'block' && e.textContent.length > 0 }; });
     ok(view, 'Catatan: DO_NOT_OPEN.txt tetap memunculkan toast aslinya', /DO_NOT_OPEN/.test(note.t) && note.toast, note);
-    // Musik (placeholder, honest)
+    // Musik: the real player (details in tools/s7/test-zila-musik.cjs)
     await p.evaluate(() => ZPC.closeWin());
     await p.click('.zpcIcon[data-app=musik]');
-    const mus = await p.evaluate(() => ({ temp: document.querySelector('.zpcIcon[data-app=musik]').dataset.temp, text: document.querySelector('.zpcWin .zpcBody').textContent }));
-    ok(view, 'Musik: ditandai sementara; jendela jujur bilang pemutar belum ada', mus.temp === '1' && /belum ada/.test(mus.text), mus);
+    const mus = await p.evaluate(() => ({ temp: document.querySelector('.zpcIcon[data-app=musik]').dataset.temp || '', player: !!document.querySelector('.zpcWin .zmu'), add: !!document.querySelector('.zpcWin .zmuAdd input[type=file]') }));
+    ok(view, 'Musik: pemutar musik (bukan placeholder), tombol Tambah lagu', !mus.temp && mus.player && mus.add, mus);
     await shot('4-musik');
     await p.evaluate(() => ZPC.closeWin());
     // Galeri -> the existing album

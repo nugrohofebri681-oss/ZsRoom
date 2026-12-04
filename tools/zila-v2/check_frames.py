@@ -1,7 +1,20 @@
 """Validate a Codex Zila V2 delivery against docs/bedroom-v2/CODEX_BRIEF_ZILA_V2_FOUNDATION.md.
 
-usage: python3 tools/zila-v2/check_frames.py <delivery-dir> [--json out.json]
+usage: python3 tools/zila-v2/check_frames.py <delivery-dir> [--json out.json] [--motion | --r3]
 <delivery-dir>/<outfit>/<state>-<dir>-<frame>.png, e.g. base/walk-down-3.png
+
+--motion (proposed contract, docs/bedroom-v2/F1_MOTION_REVIEW.md): the soles-row and feet-centre
+rules are NOT applied to walk cels, because a walk cel shows one planted shoe whose local position
+must move with the stride; the planted shoe is checked instead by tools/zila-v2/motion_audit.py
+--gate (contact drift, even steps, hold slip, head identity, arm swing, bob, cadence, reversal).
+Every other rule (size, RGBA, transparent corners, margins, head row, idle soles + centre, frame
+count, cross-outfit alignment of idle) is unchanged. Without --motion the official contract
+applies as before.
+--r3 (walk contract v2, owner-approved; CODEX_BRIEF_ZILA_V2_FOUNDATION.md §4a): --motion, plus 12
+walk cels per direction and the transition cels settle-<dir>-<L|R>-<0|1>.png and
+start-<dir>-<0|1>.png (structure rules as for walk cels; their footing is checked by
+motion_audit.py --r3). Directions are checked only where cels exist, so a left-only delivery
+passes the completeness check for `left` alone.
 A failing frame is a revision request for the art, never something to patch with offsets.
 """
 import sys, os, re, json
@@ -9,6 +22,7 @@ from PIL import Image
 W, H, PX, PY = 224, 272, 112, 264
 TOP, TOP_TOL, BOT_TOL, MARGIN = 18, 3, 1, 4
 NAME = re.compile(r'^(idle|walk|interact|sitdown|sit|liedown|lie)-(down|left|right|up|desk|bed)-(\d+)\.png$')
+TRANS = re.compile(r'^(settle)-(down|left|right|up)-([LR])-(\d+)\.png$|^(start)-(down|left|right|up)-(\d+)\.png$')
 COUNT = {'idle': 2, 'walk': 8, 'interact': 3, 'sitdown': 3, 'sit': 2, 'liedown': 3, 'lie': 2}
 LIE_SIZE = (224, 384)
 
@@ -23,6 +37,11 @@ def feet_x(im, bottom):
         xs += [x for x in range(im.width) if a.getpixel((x, y)) > 24]
     return sum(xs) / len(xs) if xs else None
 
+R3 = '--r3' in sys.argv
+MOTION = '--motion' in sys.argv or R3
+if R3: COUNT.update({'walk': 12, 'settle-L': 2, 'settle-R': 2, 'start': 2})
+
+
 def check(path, state, dirn):
     im = Image.open(path); errs = []
     if im.mode != 'RGBA': errs.append('not RGBA (needs real transparency)'); im = im.convert('RGBA')
@@ -35,7 +54,12 @@ def check(path, state, dirn):
     semi = sum(a.histogram()[1:255]) / (im.width * im.height)
     if b[0] < MARGIN or b[1] < MARGIN - 6 or b[2] > im.width - MARGIN: errs.append(f'bbox {b} breaks the {MARGIN}px margin')
     r = {'bbox': b, 'semi_alpha_ratio': round(semi, 4)}
-    if state in ('idle', 'walk', 'interact'):
+    if state in ('idle', 'walk', 'interact', 'settle-L', 'settle-R', 'start'):
+        if MOTION and state in ('walk', 'settle-L', 'settle-R', 'start'):
+            if b[3] > PY + BOT_TOL: errs.append(f'soles below the ground row (y={b[3]}, max {PY + BOT_TOL})')
+            if abs(b[1] - TOP) > TOP_TOL + 6: errs.append(f'top at y={b[1]} (want {TOP}±{TOP_TOL}, hair tufts +6)')
+            r['errors'] = errs; r['motion'] = 'planted shoe checked by motion_audit.py --gate'
+            return r
         if abs(b[3] - PY) > BOT_TOL: errs.append(f'soles at y={b[3]} (want {PY}±{BOT_TOL})')
         if abs(b[1] - TOP) > TOP_TOL + 6: errs.append(f'top at y={b[1]} (want {TOP}±{TOP_TOL}, hair tufts +6)')
         fx = feet_x(im, b[3]); r['feet_x'] = round(fx, 1) if fx else None
@@ -50,18 +74,30 @@ def main():
     for outfit in sorted(os.listdir(root)):
         d = os.path.join(root, outfit)
         if not os.path.isdir(d): continue
+        if MOTION and outfit in ('bukti', 'master', 'source'): continue   # review folders, not cels
         for f in sorted(os.listdir(d)):
             if f == 'lie-bed-blanket.png': continue   # overlay layer, checked by eye
             m = NAME.match(f)
+            t = TRANS.match(f) if R3 and not m else None
+            if t:
+                st = 'settle-' + t.group(3) if t.group(1) else 'start'; dr = t.group(2) or t.group(6); n = int(t.group(4) or t.group(7))
+                seen.setdefault((outfit, st, dr), set()).add(n)
+                r = check(os.path.join(d, f), st, dr); rep[f'{outfit}/{f}'] = r; fails += bool(r['errors']); continue
             if not m: rep[f'{outfit}/{f}'] = {'errors': ['name does not follow <state>-<dir>-<frame>.png']}; fails += 1; continue
             st, dr, n = m.group(1), m.group(2), int(m.group(3))
             seen.setdefault((outfit, st, dr), set()).add(n)
             r = check(os.path.join(d, f), st, dr); rep[f'{outfit}/{f}'] = r; fails += bool(r['errors'])
     # completeness + cross-outfit alignment (same frame n must put the feet in the same place)
+    if R3:   # every direction that has walk cels needs its transition set
+        for (outfit, st, dr) in [k for k in seen if k[1] == 'walk']:
+            for t in ('settle-L', 'settle-R', 'start'):
+                if (outfit, t, dr) not in seen: rep[f'{outfit}/{t}-{dr}'] = {'errors': [f'transition cels {t} for {dr} missing']}; fails += 1
     for (outfit, st, dr), ns in seen.items():
         if ns != set(range(COUNT[st])) and not (st == 'idle' and ns == set(range(3))):   # idle-2 = optional blink
             rep[f'{outfit}/{st}-{dr}'] = {'errors': [f'frames {sorted(ns)} (want 0..{COUNT[st] - 1})']}; fails += 1
     base = {k.split('/', 1)[1]: v for k, v in rep.items() if k.startswith('base/') and 'feet_x' in v}
+    # (with --motion, walk cels carry no feet_x: their cross-outfit alignment is the motion gate's
+    #  planted-shoe comparison, run per outfit)
     for k, v in rep.items():
         o, f = k.split('/', 1)
         if o != 'base' and f in base and v.get('feet_x') is not None:

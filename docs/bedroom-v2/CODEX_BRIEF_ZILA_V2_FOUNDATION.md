@@ -1,8 +1,15 @@
 # CODEX ART PRODUCTION BRIEF — ZILA V2 CHARACTER FOUNDATION
 
-Untuk: **Codex** (produksi art). Dari: Claude (integrasi gameplay). Status: **draf
-spesifikasi. Belum ada pesanan produksi.** Batch F1 baru dimulai kalau pemilik
-menyerahkan brief ini ke Codex.
+Untuk: **Codex** (produksi art). Dari: Claude (integrasi gameplay).
+
+**Status (2026-12-04):**
+
+- Kontrak ini **berlaku**.
+- **Kontrak gerak jalan v2 (§4a) disetujui pemilik** dan menggantikan aturan jalan §4.
+- F1 R1 dan R2 tidak disetujui (`F1_MOTION_REVIEW.md`).
+- Pesanan aktif: **F1 R3 arah kiri saja**, termasuk transisinya (`CODEX_BRIEF_F1_R3.md`). Tiga arah
+  lain menunggu persetujuan R3 kiri.
+- Renderer OG yang sekarang tetap menjadi cadangan sampai R3 lolos penerimaan teknis dan visual.
 
 Tujuannya satu sistem karakter Zila yang dipakai di kamar asli dan semua lokasi ZsRoom
 berikutnya. Brief ini memperbarui `docs/CHARACTER_ART_BIBLE.md` (v2) dan
@@ -75,6 +82,9 @@ Tengah telapak harus di x = 112 ±4 (`down`/`up`) atau ±10 (`left`/`right`).
 
 ## 4. Animasi F1
 
+> **Diganti oleh §4a untuk `walk`.** Baris `walk` dan aturan jalan di bawah adalah kontrak lama
+> (R1/R2). Baris `idle` tetap berlaku.
+
 | State | Arah | Frame | Urutan | Irama |
 |---|---|---|---|---|
 | `idle` | 4 | 2 | 0 = netral, 1 = napas (bahu & kepala turun 1–2 px, kaki diam) | Frame 1 tampil 0,6 s tiap 2,4 s |
@@ -96,6 +106,51 @@ Aturan jalan:
 Renderer sudah membaca jumlah frame dari manifest. Kalau Codex hanya sanggup 6 frame
 jalan, kirim 6 dengan urutan yang sama (kontak, lewat, naik per langkah) dan tulis di
 manifest. Jangan dicampur antar-arah.
+
+## 4a. Kontrak gerak jalan v2 (disetujui pemilik 2026-12-04)
+
+Dasar ukur dan alasan: `F1_MOTION_REVIEW.md` §2–5.
+
+| Parameter | Nilai |
+|---|---|
+| Root pivot, kanvas, skala | Tetap: (112, 264), 224×272, figur 246 px = 95 u |
+| Kecepatan jalan | **110 u/s** |
+| Shift | **165 u/s** (× 1,5) |
+| Siklus | **60 u** = 2 langkah × 30 u |
+| Cel jalan per arah | **12** (6 per langkah), interval 5 u (13 px kanvas), 45 ms per cel di 110 u/s |
+| Urutan cel | 0–5 langkah kaki **kiri** menumpu (0 = kontak), 6–11 langkah kaki **kanan** menumpu (6 = kontak). Per langkah: kontak, turun, lewat, naik, tinggi, turun-ke-kontak |
+| Kaki tumpu | Satu sepatu tumpu per cel. Selama satu langkah, sepatu itu mundur tepat 5 u per cel (±1 u) di kanvas, sehingga diam di dunia |
+| Metadata | `walk.cels.<dir>[i] = { "support": "L"/"R", "contact": [x, y] }` (px kanvas, titik tengah telapak tumpu di baris tanah). Harus cocok dengan raster: x ±3 px, y ±2 px |
+| Simetri | Langkah kiri dan kanan sama panjang (rasio ≤ 1,15). Kanan = cermin gerak kiri, dilukis sendiri |
+| Badan | Kepala dan rambut identik dengan idle (IoU ≥ 0,93 setelah bob). Lengan berayun berlawanan dengan kaki. Bob kepala 2–7 px. Cel dilukis utuh (tanpa kaki tempelan) |
+| Transisi | Per arah: `start-<dir>-0/1` (dari idle ke cel 0), `settle-<dir>-L-0/1` dan `settle-<dir>-R-0/1` (dari langkah kiri / kanan ke idle). 75 ms per cel. **Root tidak bergerak** di cel transisi: sepatu tumpu tetap di tempat, cel terakhir settle berdiri seperti idle (±2 u), dan cel terakhir start menyambung ke cel 0 (±2 u) |
+| Renderer | Mulai: putar `start`, lalu cel 0. Berhenti: selesaikan langkah sampai cel istirahat kalau ≤ ¼ siklus, lalu `settle` sesuai kaki tumpu. Balik arah / belok: lanjut di cel yang sepatu tumpunya paling dekat |
+
+**Shift 165 u/s adalah mode cepat sementara.** Mode ini memakai siklus jalan yang sama (5,5
+langkah/s). Ini bukan animasi lari final; siklus lari punya kontrak sendiri nanti.
+
+**Gerbang lolos R3** (ketiganya wajib; lolos validator saja tidak cukup):
+
+1. `python3 tools/zila-v2/check_frames.py <kiriman> --r3`: 0 gagal. Cek struktur tetap: ukuran,
+   RGBA, sudut transparan, margin, baris kepala, telapak dan pusat kaki idle, jumlah frame,
+   keselarasan lintas outfit. Untuk cel jalan dan transisi, aturan baris telapak dan pusat kaki
+   diganti oleh audit gerak.
+2. `python3 tools/zila-v2/motion_audit.py <kiriman>/base --cycle 60 --gate 110 --r3`: 0 gagal.
+   Ini mencakup:
+   - drift kaki tumpu;
+   - langkah rata;
+   - geser saat cel ditahan;
+   - kepala sama dengan idle;
+   - ayunan lengan dan bob;
+   - cadence;
+   - balik arah (setelah arah lawan ada);
+   - cel transisi;
+   - metadata.
+3. **Review visual pemilik** di `tools/zila-v2/f1-preview.html` (110 dan 165 u/s, mulai/berhenti
+   di tiap fase, balik arah, belok) dan di kamar.
+
+Game sudah memakai kecepatan v2 (`index.html`: `P.speed` 110, Shift × 1,5) dengan renderer OG.
+Atlas jalan baru baru dipasang setelah keempat arah R3 lolos gerbang.
 
 ## 5. Nama file & struktur kiriman
 
@@ -128,6 +183,14 @@ kiriman-f1/
   "outfits": { "base": { "label": "Pink kesayangan" } }
 }
 ```
+
+**Untuk R3 (kontrak gerak v2)** strukturnya sama dengan tambahan berikut:
+
+- `base/walk-{dir}-{0..11}.png`;
+- `base/start-{dir}-{0,1}.png` dan `base/settle-{dir}-{L,R}-{0,1}.png`;
+- di manifest: `"states": { "idle": 2, "walk": 12, "start": 2, "settle": 4 }`,
+  `"walk": { "cycleUnits": 60, "speed": 110, "cels": { "<dir>": [ {"support":"L","contact":[x,y]}, … ] } }`,
+  dan `"contract": "walk-v2"`.
 
 `approved` hanya diubah oleh pemilik. Claude menggabungkan PNG ke atlas runtime
 (`assets/karakter/zila/v2/<outfit>.webp`). Codex tidak perlu membuat atlas.
@@ -178,15 +241,17 @@ Bangun dan berdiri memakai urutan transisi yang dibalik, jadi tidak perlu frame 
 | Validator | 0 gagal |
 | Identitas | Pemilik mengenali Zila tanpa diberi tahu (wajah, poni, dua pita, rambut panjang coklat) |
 | Konsistensi kamar | Tebal garis, saturasi, dan arah cahaya tidak terlihat "ditempel" pada `bukti/di-kamar-*` |
-| Jalan | Tanpa kaki meluncur pada video 1× dan 2×, tanpa denyut tinggi, ayunan lengan/kaki benar di 4 arah |
+| Jalan | Tanpa kaki meluncur pada video 1× dan 2×, tanpa denyut tinggi, ayunan lengan/kaki benar di 4 arah. Sejak kontrak v2: gerbang §4a (validator `--r3`, audit gerak `--gate 110 --r3`, dan review visual pemilik) |
 | Tepi | Tanpa halo di latar terang (karpet) maupun gelap (lantai kayu) |
 
 ## 10. Perbedaan dari Art Bible v2 / kontrak batch 1
 
 | Poin | Sebelumnya | Sekarang |
 |---|---|---|
-| Frame jalan | 4 (kontak, lewat, kontak, lewat) | **8** (6 boleh, lihat §4) |
-| Irama jalan | 8 fps tetap | Digerakkan oleh jarak, 7,5 u per frame |
+| Frame jalan | 4 (kontak, lewat, kontak, lewat) | ~~8~~ → **12 + 6 transisi** (kontrak v2, §4a) |
+| Irama jalan | 8 fps tetap | Digerakkan oleh jarak: ~~7,5 u~~ → **5 u per cel** (§4a) |
+| Kecepatan | 165 u/s, Shift × 1,55 | **110 u/s, Shift 165 u/s** (§4a; Shift = mode cepat sementara) |
+| Validasi jalan | Baris telapak + pusat kaki per frame | Struktur tetap; kaki tumpu, langkah, transisi diukur gerak (§4a) |
 | Duduk/rebahan | Tidak per outfit (keputusan lama) | Diminta lagi oleh pemilik: F2 untuk pink, F3 untuk outfit lain |
 | Penurunan master | Nearest-neighbor | Filter halus, mengikuti gaya kamar HD |
 | Lapisan | Kepala/rambut/badan terpisah (head-locked) | **Frame penuh per outfit** (mode `full` di §11 Art Bible) supaya Codex lebih mudah. Kerangka sama dijaga oleh validator |

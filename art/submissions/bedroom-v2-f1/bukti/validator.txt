@@ -1,0 +1,42 @@
+ok   base/idle-down-0.png
+ok   base/idle-down-1.png
+ok   base/idle-left-0.png
+ok   base/idle-left-1.png
+ok   base/idle-right-0.png
+ok   base/idle-right-1.png
+ok   base/idle-up-0.png
+ok   base/idle-up-1.png
+FAIL base/walk-down-0.png  feet centre x=120.58275862068966 (want 112±4)
+FAIL base/walk-down-1.png  feet centre x=121.24657534246575 (want 112±4)
+FAIL base/walk-down-2.png  feet centre x=104.03900709219859 (want 112±4)
+FAIL base/walk-down-3.png  feet centre x=118.48469387755102 (want 112±4)
+FAIL base/walk-down-4.png  feet centre x=107.19310344827586 (want 112±4)
+FAIL base/walk-down-5.png  feet centre x=104.22260273972603 (want 112±4)
+FAIL base/walk-down-6.png  feet centre x=120.5 (want 112±4)
+FAIL base/walk-down-7.png  feet centre x=106.94090909090909 (want 112±4)
+ok   base/walk-left-0.png
+ok   base/walk-left-1.png
+ok   base/walk-left-2.png
+ok   base/walk-left-3.png
+ok   base/walk-left-4.png
+ok   base/walk-left-5.png
+ok   base/walk-left-6.png
+ok   base/walk-left-7.png
+ok   base/walk-right-0.png
+ok   base/walk-right-1.png
+ok   base/walk-right-2.png
+ok   base/walk-right-3.png
+ok   base/walk-right-4.png
+ok   base/walk-right-5.png
+ok   base/walk-right-6.png
+ok   base/walk-right-7.png
+FAIL base/walk-up-0.png  feet centre x=119.93385214007782 (want 112±4)
+FAIL base/walk-up-1.png  feet centre x=117.46232876712328 (want 112±4)
+ok   base/walk-up-2.png
+FAIL base/walk-up-3.png  feet centre x=121.41603053435115 (want 112±4)
+FAIL base/walk-up-4.png  feet centre x=105.09426229508196 (want 112±4)
+ok   base/walk-up-5.png
+FAIL base/walk-up-6.png  feet centre x=117.5041782729805 (want 112±4)
+FAIL base/walk-up-7.png  feet centre x=107.82157676348548 (want 112±4)
+
+40 checks, 14 failing

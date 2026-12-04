@@ -1,5 +1,7 @@
 # F1 · Zila V2, Pink kesayangan
 
+**Review terbaru** [F1 Motion R2](MOTION_R2.md). Catatan dan galeri berikut merekam pengajuan awal R1.
+
 **Kandidat visual dengan animasi yang masih perlu revisi.** Mengikuti brief Bedroom V2 pada `9cd478e`. Paket berisi empat master 896 × 1088 dari lukisan sumber yang lebih besar, delapan cel idle, dan 32 cel jalan. Semua cel runtime berukuran 224 × 272 dengan pivot (112,264). Tinggi neutral 246 px dipetakan ke 95 unit dunia. Kiri dan kanan dilukis terpisah. Pose F2 dan outfit F3 berada di luar paket ini.
 
 ![Zila OG dan V2 pada tinggi 95 unit](bukti/identitas-og-vs-v2.png)

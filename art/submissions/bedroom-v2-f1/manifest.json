@@ -2,7 +2,7 @@
   "char": "zila",
   "version": 2,
   "batch": "F1",
-  "status": "codex-delivery",
+  "status": "codex-motion-revision-review",
   "approved": false,
   "frame": [
     224,
@@ -33,5 +33,9 @@
     "base": {
       "label": "Pink kesayangan"
     }
+  },
+  "motionReview": {
+    "file": "motion-review.json",
+    "requiresContractReview": true
   }
 }

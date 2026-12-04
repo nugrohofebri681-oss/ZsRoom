@@ -1,0 +1,42 @@
+ok   base/idle-down-0.png
+ok   base/idle-down-1.png
+ok   base/idle-left-0.png
+ok   base/idle-left-1.png
+ok   base/idle-right-0.png
+ok   base/idle-right-1.png
+ok   base/idle-up-0.png
+ok   base/idle-up-1.png
+FAIL base/walk-down-0.png  feet centre x=98.27868852459017 (want 112±4)
+FAIL base/walk-down-1.png  soles at y=251 (want 264±1); feet centre x=98.38197424892704 (want 112±4)
+FAIL base/walk-down-2.png  soles at y=248 (want 264±1); feet centre x=124.2175572519084 (want 112±4)
+FAIL base/walk-down-3.png  feet centre x=124.28015564202335 (want 112±4)
+FAIL base/walk-down-4.png  feet centre x=124.21052631578948 (want 112±4)
+FAIL base/walk-down-5.png  soles at y=251 (want 264±1); feet centre x=124.23622047244095 (want 112±4)
+FAIL base/walk-down-6.png  soles at y=248 (want 264±1); feet centre x=98.2240663900415 (want 112±4)
+FAIL base/walk-down-7.png  feet centre x=98.39148936170213 (want 112±4)
+ok   base/walk-left-0.png
+FAIL base/walk-left-1.png  feet centre x=100.3072033898305 (want 112±10)
+FAIL base/walk-left-2.png  feet centre x=100.4015748031496 (want 112±10)
+ok   base/walk-left-3.png
+ok   base/walk-left-4.png
+ok   base/walk-left-5.png
+ok   base/walk-left-6.png
+ok   base/walk-left-7.png
+ok   base/walk-right-0.png
+ok   base/walk-right-1.png
+FAIL base/walk-right-2.png  feet centre x=101.72909698996655 (want 112±10)
+ok   base/walk-right-3.png
+ok   base/walk-right-4.png
+ok   base/walk-right-5.png
+ok   base/walk-right-6.png
+ok   base/walk-right-7.png
+FAIL base/walk-up-0.png  feet centre x=122.70422535211267 (want 112±4)
+FAIL base/walk-up-1.png  soles at y=248 (want 264±1); feet centre x=122.72727272727273 (want 112±4)
+FAIL base/walk-up-2.png  soles at y=251 (want 264±1); feet centre x=100.01834862385321 (want 112±4)
+FAIL base/walk-up-3.png  feet centre x=100.07373271889401 (want 112±4)
+FAIL base/walk-up-4.png  feet centre x=99.95927601809954 (want 112±4)
+FAIL base/walk-up-5.png  soles at y=248 (want 264±1); feet centre x=99.95132743362832 (want 112±4)
+FAIL base/walk-up-6.png  soles at y=251 (want 264±1); feet centre x=122.70422535211267 (want 112±4)
+FAIL base/walk-up-7.png  feet centre x=122.70422535211267 (want 112±4)
+
+40 checks, 19 failing

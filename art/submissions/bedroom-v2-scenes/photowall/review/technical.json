@@ -1,0 +1,26 @@
+{
+  "batch": "S5",
+  "baseSize": [
+    736,
+    1600
+  ],
+  "registeredStates": [
+    "neonoff"
+  ],
+  "hotspots": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "neon"
+  ],
+  "opaqueBases": 1,
+  "result": "PASS",
+  "nativeBases": {
+    "base": [
+      851,
+      1849
+    ]
+  }
+}

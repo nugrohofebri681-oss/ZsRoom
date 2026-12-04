@@ -1,0 +1,38 @@
+{
+  "down": {
+    "sourceRootX": 222,
+    "commonScale": 0.5795053003533569,
+    "walkingCels": 8,
+    "sources": [
+      "source/master-down.png",
+      "source/walk-down.png"
+    ]
+  },
+  "left": {
+    "sourceRootX": 214,
+    "commonScale": 0.6119402985074627,
+    "walkingCels": 8,
+    "sources": [
+      "source/master-left.png",
+      "source/walk-left.png"
+    ]
+  },
+  "right": {
+    "sourceRootX": 237,
+    "commonScale": 0.6074074074074074,
+    "walkingCels": 8,
+    "sources": [
+      "source/master-right.png",
+      "source/walk-right.png"
+    ]
+  },
+  "up": {
+    "sourceRootX": 223,
+    "commonScale": 0.6134663341645885,
+    "walkingCels": 8,
+    "sources": [
+      "source/master-up.png",
+      "source/walk-up.png"
+    ]
+  }
+}

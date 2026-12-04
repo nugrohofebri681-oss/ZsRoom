@@ -1,0 +1,52 @@
+{
+  "scenes": {
+    "table": {
+      "base": "assets/kamar/scene/table/base.webp",
+      "aspect": 1.25,
+      "layers": [
+        {
+          "src": "assets/kamar/scene/table/poured.png",
+          "state": "poured"
+        },
+        {
+          "src": "assets/kamar/scene/table/candleoff.png",
+          "state": "candleoff"
+        }
+      ],
+      "hotspots": {
+        "plant": [
+          22,
+          2,
+          24,
+          33
+        ],
+        "book": [
+          13,
+          39,
+          21,
+          26
+        ],
+        "teapot": [
+          37,
+          35,
+          28,
+          23
+        ],
+        "candle": [
+          64,
+          9,
+          14,
+          25
+        ],
+        "cup": [
+          67,
+          44,
+          17,
+          18
+        ]
+      },
+      "source": "codex",
+      "approved": false
+    }
+  }
+}

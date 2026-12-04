@@ -1,0 +1,26 @@
+{
+  "batch": "S4",
+  "baseSize": [
+    1600,
+    1280
+  ],
+  "registeredStates": [
+    "poured",
+    "candleoff"
+  ],
+  "hotspots": [
+    "plant",
+    "book",
+    "teapot",
+    "candle",
+    "cup"
+  ],
+  "opaqueBases": 1,
+  "result": "PASS",
+  "nativeBases": {
+    "base": [
+      1402,
+      1122
+    ]
+  }
+}

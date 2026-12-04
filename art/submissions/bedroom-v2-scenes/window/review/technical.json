@@ -1,0 +1,37 @@
+{
+  "batch": "S2",
+  "baseSize": [
+    1600,
+    914
+  ],
+  "registeredStates": [
+    "closed"
+  ],
+  "hotspots": [
+    "sky",
+    "curtainL",
+    "curtainR",
+    "plant",
+    "figure"
+  ],
+  "opaqueBases": 4,
+  "result": "PASS",
+  "nativeBases": {
+    "night": [
+      1659,
+      948
+    ],
+    "pagi": [
+      1659,
+      948
+    ],
+    "siang": [
+      1659,
+      948
+    ],
+    "sore": [
+      1659,
+      948
+    ]
+  }
+}

@@ -188,7 +188,7 @@ const ZILA_LINES = {
     comic: {
       title: 'Kucing Oranye & Payung',
       pages: [
-        ['Hujan sore.', 'Kucing oranye nunggu di depan toko.'],
+        ['Hujan sore. Si oranye bangun dari tidur siang.', 'Dia ngintip keluar pintu.'],
         ['Ada payung kuning jatuh.', '"Punya siapa ya?"'],
         ['Dia bawa payungnya keliling.', 'Ga ketemu yang punya.'],
         ['Akhirnya dipake berdua sama burung kecil.', 'Hujannya jadi ga serem.'],

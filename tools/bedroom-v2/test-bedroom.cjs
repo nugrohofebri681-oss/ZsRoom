@@ -162,9 +162,10 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
     // reading view: comic pages turn, counts as reading once
     await reset(); await p.evaluate(() => ZScenes.bookshelf()); await p.waitForTimeout(300);
     await p.click('#zsScene [data-act=comic]'); await p.waitForTimeout(200);
-    const pg1 = await p.evaluate(() => document.querySelector('.zsBook .zsPanel em')?.textContent);
+    const pageText = () => p.evaluate(() => document.querySelector('.zsBook :is(.zsPanel em,.cap span)')?.textContent);
+    const pg1 = await pageText();
     await p.click('#zsScene [data-act=next]'); await p.waitForTimeout(400);
-    const pg2 = await p.evaluate(() => document.querySelector('.zsBook .zsPanel em')?.textContent);
+    const pg2 = await pageText();
     await shot('scene-baca');
     await p.click('#zsScene [data-act=shut]'); await p.waitForTimeout(150);
     const back = await p.evaluate(() => !document.querySelector('.zsBook') && !!document.querySelector('#zsScene [data-act=comic]'));
@@ -181,13 +182,113 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
     const slept = await p.evaluate(() => document.getElementById('sleepMenu').classList.contains('on') && !ZScene.isOpen);
     ok(view, 'kasur: tidur minta lampu dimatikan, hotspot lampu = lampu kamar, lalu masuk alur tidur lama', refused && lampOff && slept, { refused, lampOff, slept });
     await p.evaluate(() => { closeSleepMenu(); dialog = null; vEnd(); ZR.toggleLamp(true); }); await p.waitForTimeout(700);
-    // tea: pour first, then sip (cooldown kept)
-    await reset(); await p.evaluate(() => ZScenes.table()); await p.waitForTimeout(250);
-    await p.click('#zsScene [data-act=sip]'); const needPour = await p.evaluate(() => /Tuang/.test(document.querySelector('#zsScene .zsLine').textContent));
-    await p.click('#zsScene [data-act=pour]'); await p.waitForTimeout(100); await p.click('#zsScene [data-act=sip]');
-    const sipped = await p.evaluate(() => /anget/.test(document.querySelector('#zsScene .zsLine').textContent));
-    ok(view, 'meja teh: harus tuang dulu, lalu minum', needPour && sipped);
-    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(300);
+    // ---- delivered Codex art (S2–S5, PR #73): images, painted states, real clicks on every hotspot
+    const loaded = () => p.waitForFunction(() => [...document.querySelectorAll('#zsScene .zsArt img, #zsScene .zsBook img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).then(() => true, () => false);
+    const opac = st => p.evaluate(s => { const l = document.querySelector('#zsScene .zsL[data-state=' + s + ']'); return l ? +getComputedStyle(l).opacity : -1; }, st);
+    const hasS = st => p.evaluate(s => document.getElementById('zsScene').classList.contains('s-' + s), st);
+    const lineNow = () => p.evaluate(() => document.querySelector('#zsScene .zsLine').textContent);
+    const clickHot = async id => { const b = await p.$(`#zsScene [data-hot=${id}]`); const r = await b.boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(90); };
+    ok(view, 'manifest art Codex termuat: window, bookshelf, table, photowall', await p.evaluate(async () => { await ZScene.ready; return ['window', 'bookshelf', 'table', 'photowall'].every(id => ZScene.delivered(id)); }));
+    for (const id of ['window', 'bookshelf', 'table', 'photowall']) {
+      await reset(); await p.evaluate(i => ZScenes[i](), id); const imgs = await loaded(); await p.waitForTimeout(250);
+      const a = await p.evaluate(() => {
+        const sc = document.getElementById('zsScene'), man = ZScene.delivered(ZScene.id), hs = [...sc.querySelectorAll('.zsHot')];
+        const R = hs.map(h => ({ id: h.dataset.hot, r: h.getBoundingClientRect() }));
+        let overlap = 0;
+        for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+          const A = R[i].r, B = R[j].r, w = Math.min(A.right, B.right) - Math.max(A.left, B.left), h = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
+          if (w > 0 && h > 0) overlap++;
+        }
+        // hit test: the hotspot's centre must reach that hotspot (nothing drawn on top of it)
+        const hit = R.filter(({ id, r }) => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.zsHot')?.dataset.hot === id).length;
+        return { art: sc.classList.contains('art'), tag: sc.querySelector('.zsTag').textContent, ids: R.map(x => x.id).sort().join(','), want: Object.keys(man.hotspots).sort().join(','),
+          minHot: Math.round(Math.min(...R.map(x => Math.min(x.r.width, x.r.height)))), overlap, hit, n: R.length,
+          temp: sc.querySelectorAll('.zsLayer.curtain,.zsLayer.neon,.zsLayer.candle,.zsMug').length, filter: getComputedStyle(sc.querySelector('.zsArt')).filter,
+          ratio: +(sc.querySelector('.zsStage').getBoundingClientRect().width / sc.querySelector('.zsStage').getBoundingClientRect().height).toFixed(2), aspect: +(+man.aspect).toFixed(2) };
+      });
+      ok(view, `art Codex ${id}: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art`, imgs && a.art && a.tag === '' && a.temp === 0 && a.filter === 'none' && Math.abs(a.ratio - a.aspect) < 0.03, a);
+      ok(view, `art Codex ${id}: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)`, a.ids === a.want && a.minHot >= 36 && a.overlap === 0 && a.hit === a.n, { ids: a.ids, minHot: a.minHot, overlap: a.overlap, hit: a.hit + '/' + a.n });
+      // real click on every hotspot (reopening after the ones that open the reader / change state)
+      const ids = a.ids.split(','), clicked = [];
+      for (const h of ids) {
+        if (!(await p.evaluate(() => ZScene.isOpen))) { await p.evaluate(i => ZScenes[i](), id); await p.waitForTimeout(200); }
+        const before = await lineNow(); await clickHot(h);
+        const got = await p.evaluate(([h, before]) => !!document.querySelector('.zsBook') || document.querySelector(`#zsScene [data-hot=${h}]`)?.classList.contains('tapped') && document.querySelector('#zsScene .zsLine').textContent !== before || document.querySelector('#zsScene .zsLine').textContent !== before, [h, before]);
+        if (got) clicked.push(h);
+        if (await p.evaluate(() => !!document.querySelector('.zsBook'))) await p.click('#zsScene [data-act=shut]');
+        if (h === 'teapot') await p.evaluate(() => ZScene.api.state('poured', false));
+      }
+      ok(view, `art Codex ${id}: klik mouse sungguhan di tiap hotspot memberi reaksi`, clicked.length === ids.length, { clicked: clicked.join(',') });
+      await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    }
+    // S2 window: four time-of-day bases + painted curtain layer
+    const tod = await p.evaluate(async () => {
+      const orig = ZR.partOfDay, out = {};
+      for (const t of ['pagi', 'siang', 'sore', 'malam']) {
+        ZR.partOfDay = () => t; ZScenes.window();
+        const im = document.querySelector('#zsScene .zsArt img'); await im.decode().catch(() => {});
+        out[t] = im.naturalWidth > 0 && im.src.endsWith('base-' + t + '.webp'); ZScene.close(true); vEnd();
+      }
+      ZR.partOfDay = orig; return out;
+    });
+    await p.waitForTimeout(500);
+    ok(view, 'jendela: 4 varian waktu (pagi/siang/sore/malam) termuat sesuai ZR.partOfDay', Object.values(tod).every(Boolean), tod);
+    if (view === 'desktop') for (const t of ['pagi', 'siang', 'sore', 'malam']) {
+      await p.evaluate(t => { const o = ZR.partOfDay; ZR.partOfDay = () => t; ZScenes.window(); ZR.partOfDay = o; }, t); await loaded(); await p.waitForTimeout(300);
+      await shot('art-jendela-' + t); await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    }
+    await reset(); await p.evaluate(() => ZScenes.window()); await loaded(); await p.waitForTimeout(200);
+    const c0 = await opac('closed'); await clickHot('curtainL'); await p.waitForTimeout(600);
+    const c1 = await opac('closed'), cs1 = await hasS('closed'), cBtn = await p.evaluate(() => document.querySelector('#zsScene [data-act=curtain] b').textContent);
+    await shot('art-jendela-tirai');
+    await clickHot('curtainR'); await p.waitForTimeout(600); const c2 = await opac('closed');
+    await p.click('#zsScene [data-act=curtain]'); await p.waitForTimeout(600); const c3 = await opac('closed');
+    ok(view, 'jendela: tirai pakai lapisan lukis closed.webp (hotspot kiri/kanan + tombol), buka lagi', c0 === 0 && c1 === 1 && cs1 && cBtn === 'Buka tirai' && c2 === 0 && c3 === 1, { c0, c1, c2, c3, cBtn });
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    // S3 comic: four illustrated pages in the reader, captions under the art
+    await reset(); await p.evaluate(() => ZScenes.bookshelf()); await p.waitForTimeout(200); await clickHot('comic'); await loaded(); await p.waitForTimeout(450);
+    const spread = () => p.evaluate(() => [...document.querySelectorAll('.zsBook .zsPage')].map(pg => {
+      const im = pg.querySelector('img'), cap = pg.querySelector('.cap'); if (!im) return null;
+      const ir = im.getBoundingClientRect(), cr = cap.getBoundingClientRect();
+      return { src: im.src.split('/').pop(), ok: im.naturalWidth > 0, cap: cap.textContent.length > 4, below: cr.top >= ir.bottom - 1, h: Math.round(ir.height) };
+    }));
+    const sp1 = await spread(); await shot('art-komik-1'); await p.click('#zsScene [data-act=next]'); await loaded(); await p.waitForTimeout(450);
+    const sp2 = await spread(); await shot('art-komik-2');
+    await p.click('#zsScene [data-act=next]'); await p.waitForTimeout(200);
+    const endBack = await p.evaluate(() => !document.querySelector('.zsBook') && ZScene.id === 'bookshelf' && document.querySelector('#zsScene .zsHots').style.visibility === '');
+    const pages = [...sp1, ...sp2].filter(Boolean);
+    ok(view, 'rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak', pages.map(x => x.src).join() === 'komik-1.webp,komik-2.webp,komik-3.webp,komik-4.webp' && pages.every(x => x.ok && x.cap && x.below && x.h >= 80) && endBack, { pages, endBack });
+    await clickHot('novel'); await p.waitForTimeout(300);
+    const orn = await p.evaluate(() => { const i = document.querySelector('.zsBook img.orn'); return !!i && i.complete && i.naturalWidth > 0; });
+    ok(view, 'rak buku: novel tetap teks, dengan hiasan bab dari Codex', orn);
+    await p.click('#zsScene [data-act=shut]'); await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    // S4 tea: teapot / cup hotspots drive the painted poured layer; drinking empties; cooldown kept
+    await reset(); await p.evaluate(() => ZScenes.table()); await loaded(); await p.waitForTimeout(200);
+    const T0 = await p.evaluate(() => ZILA_LINES.scene.tea);
+    await clickHot('cup'); const needPour = (await lineNow()) === T0.needPour && !(await hasS('poured'));
+    await clickHot('teapot'); await p.waitForTimeout(550); const pourOn = (await hasS('poured')) && (await opac('poured')) === 1;
+    await shot('art-teh-tuang');
+    await clickHot('cup'); await p.waitForTimeout(550); const drank = (await lineNow()) === T0.sip && !(await hasS('poured')) && (await opac('poured')) === 0;
+    await p.click('#zsScene [data-act=pour]'); await p.waitForTimeout(100); await p.click('#zsScene [data-act=sip]'); await p.waitForTimeout(100);
+    const cool = (await lineNow()) === (await p.evaluate(() => ZILA_LINES.room.teaEmpty || ZILA_LINES.scene.tea.empty)) && (await hasS('poured'));
+    await clickHot('candle'); await p.waitForTimeout(550); const candle = (await hasS('candleoff')) && (await opac('candleoff')) === 1;
+    ok(view, 'meja teh: klik cangkir minta tuang, teko → lapisan poured, minum → cangkir kosong, cooldown 90 dtk tetap (cangkir tetap penuh), lilin padam lukis', needPour && pourOn && drank && cool && candle, { needPour, pourOn, drank, cool, candle });
+    await shot('art-teh-lilin');
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    // S5 photo wall: five photos, painted neon off, no whole-panel darkening
+    await reset(); await p.evaluate(() => ZScenes.photowall()); await loaded(); await p.waitForTimeout(200);
+    const lines = new Set(); for (const h of ['p1', 'p2', 'p3', 'p4', 'p5']) { await clickHot(h); lines.add(await lineNow()); }
+    await clickHot('neon'); await p.waitForTimeout(550);
+    const neon = await p.evaluate(() => ({ off: document.getElementById('zsScene').classList.contains('s-neonoff'), filter: getComputedStyle(document.querySelector('#zsScene .zsArt')).filter, base: +getComputedStyle(document.querySelector('#zsScene .zsArt img')).opacity, seen: document.querySelectorAll('#zsScene .zsHot.seen').length }));
+    const nOp = await opac('neonoff'); await shot('art-foto-neon-mati');
+    await clickHot('neon'); await p.waitForTimeout(550); const nOp2 = await opac('neonoff');
+    ok(view, 'dinding foto: 5 foto masing-masing punya baris sendiri, neon mati = lapisan lukis, tanpa filter gelap seluruh panel', lines.size === 5 && neon.off && neon.filter === 'none' && neon.base === 1 && nOp === 1 && nOp2 === 0 && neon.seen === 6, { lines: lines.size, ...neon, nOp, nOp2 });
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(450);
+    // from the room: still opens the delivered scene
+    await reset(); await p.evaluate(() => { Object.assign(P, { x: 965, y: 360, dir: 'up' }); interact(); }); await p.waitForTimeout(400);
+    const fromRoom = await p.evaluate(() => ZScene.id === 'photowall' && document.getElementById('zsScene').classList.contains('art'));
+    ok(view, 'dari kamar: tekan dinding foto membuka adegan dengan art Codex', fromRoom);
+    await p.evaluate(() => ZScene.close()); await p.waitForTimeout(500);
 
     // frame time over 2 s of walking
     await reset();

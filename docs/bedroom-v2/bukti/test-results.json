@@ -1,7 +1,7 @@
 {
- "date": "2026-12-04T03:50:11.523Z",
+ "date": "2026-12-04T07:01:01.114Z",
  "note": "Chromium headless, emulated viewports, not a physical phone",
- "pass": 68,
+ "pass": 125,
  "fail": 0,
  "results": [
   {
@@ -162,7 +162,7 @@
     "id": "window",
     "inside": true,
     "hots": 5,
-    "minHot": 72
+    "minHot": 63
    }
   },
   {
@@ -173,7 +173,7 @@
     "id": "bookshelf",
     "inside": true,
     "hots": 5,
-    "minHot": 94
+    "minHot": 65
    }
   },
   {
@@ -194,8 +194,8 @@
    "info": {
     "id": "table",
     "inside": true,
-    "hots": 3,
-    "minHot": 105
+    "hots": 5,
+    "minHot": 82
    }
   },
   {
@@ -206,7 +206,7 @@
     "id": "photowall",
     "inside": true,
     "hots": 6,
-    "minHot": 69
+    "minHot": 61
    }
   },
   {
@@ -214,7 +214,7 @@
    "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
    "pass": true,
    "info": {
-    "pg1": "Hujan sore.",
+    "pg1": "Hujan sore. Si oranye bangun dari tidur siang.",
     "pg2": "Dia bawa payungnya keliling."
    }
   },
@@ -230,7 +230,256 @@
   },
   {
    "view": "desktop",
-   "name": "meja teh: harus tuang dulu, lalu minum",
+   "name": "manifest art Codex termuat: window, bookshelf, table, photowall",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex window: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "want": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 63,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.75,
+    "aspect": 1.75
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex window: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 63,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex window: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "curtainL,curtainR,figure,plant,sky"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex bookshelf: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "box,comic,novel,plant,plush",
+    "want": "box,comic,novel,plant,plush",
+    "minHot": 65,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.6,
+    "aspect": 0.6
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex bookshelf: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "box,comic,novel,plant,plush",
+    "minHot": 65,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex bookshelf: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "box,comic,novel,plant,plush"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex table: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "book,candle,cup,plant,teapot",
+    "want": "book,candle,cup,plant,teapot",
+    "minHot": 82,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.25,
+    "aspect": 1.25
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex table: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "book,candle,cup,plant,teapot",
+    "minHot": 82,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex table: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "book,candle,cup,plant,teapot"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex photowall: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "want": "neon,p1,p2,p3,p4,p5",
+    "minHot": 61,
+    "overlap": 0,
+    "hit": 6,
+    "n": 6,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.46,
+    "aspect": 0.46
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex photowall: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "minHot": 61,
+    "overlap": 0,
+    "hit": "6/6"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "art Codex photowall: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "neon,p1,p2,p3,p4,p5"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "jendela: 4 varian waktu (pagi/siang/sore/malam) termuat sesuai ZR.partOfDay",
+   "pass": true,
+   "info": {
+    "pagi": true,
+    "siang": true,
+    "sore": true,
+    "malam": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "jendela: tirai pakai lapisan lukis closed.webp (hotspot kiri/kanan + tombol), buka lagi",
+   "pass": true,
+   "info": {
+    "c0": 0,
+    "c1": 1,
+    "c2": 0,
+    "c3": 1,
+    "cBtn": "Buka tirai"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "pass": true,
+   "info": {
+    "pages": [
+     {
+      "src": "komik-1.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 358
+     },
+     {
+      "src": "komik-2.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 373
+     },
+     {
+      "src": "komik-3.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 373
+     },
+     {
+      "src": "komik-4.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 358
+     }
+    ],
+    "endBack": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "rak buku: novel tetap teks, dengan hiasan bab dari Codex",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "meja teh: klik cangkir minta tuang, teko → lapisan poured, minum → cangkir kosong, cooldown 90 dtk tetap (cangkir tetap penuh), lilin padam lukis",
+   "pass": true,
+   "info": {
+    "needPour": true,
+    "pourOn": true,
+    "drank": true,
+    "cool": true,
+    "candle": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "dinding foto: 5 foto masing-masing punya baris sendiri, neon mati = lapisan lukis, tanpa filter gelap seluruh panel",
+   "pass": true,
+   "info": {
+    "lines": 5,
+    "off": true,
+    "filter": "none",
+    "base": 1,
+    "seen": 6,
+    "nOp": 1,
+    "nOp2": 0
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "dari kamar: tekan dinding foto membuka adegan dengan art Codex",
    "pass": true
   },
   {
@@ -239,7 +488,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 16.9
+    "p95": 17.1
    }
   },
   {
@@ -388,7 +637,7 @@
     "id": "window",
     "inside": true,
     "hots": 5,
-    "minHot": 47
+    "minHot": 41
    }
   },
   {
@@ -399,7 +648,7 @@
     "id": "bookshelf",
     "inside": true,
     "hots": 5,
-    "minHot": 53
+    "minHot": 36
    }
   },
   {
@@ -420,8 +669,8 @@
    "info": {
     "id": "table",
     "inside": true,
-    "hots": 3,
-    "minHot": 59
+    "hots": 5,
+    "minHot": 46
    }
   },
   {
@@ -432,7 +681,7 @@
     "id": "photowall",
     "inside": true,
     "hots": 6,
-    "minHot": 39
+    "minHot": 36
    }
   },
   {
@@ -440,7 +689,7 @@
    "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
    "pass": true,
    "info": {
-    "pg1": "Hujan sore.",
+    "pg1": "Hujan sore. Si oranye bangun dari tidur siang.",
     "pg2": "Dia bawa payungnya keliling."
    }
   },
@@ -456,7 +705,256 @@
   },
   {
    "view": "landscape",
-   "name": "meja teh: harus tuang dulu, lalu minum",
+   "name": "manifest art Codex termuat: window, bookshelf, table, photowall",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex window: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "want": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 41,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.75,
+    "aspect": 1.75
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex window: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 41,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex window: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "curtainL,curtainR,figure,plant,sky"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex bookshelf: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "box,comic,novel,plant,plush",
+    "want": "box,comic,novel,plant,plush",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.6,
+    "aspect": 0.6
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex bookshelf: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "box,comic,novel,plant,plush",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex bookshelf: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "box,comic,novel,plant,plush"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex table: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "book,candle,cup,plant,teapot",
+    "want": "book,candle,cup,plant,teapot",
+    "minHot": 46,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.25,
+    "aspect": 1.25
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex table: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "book,candle,cup,plant,teapot",
+    "minHot": 46,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex table: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "book,candle,cup,plant,teapot"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex photowall: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "want": "neon,p1,p2,p3,p4,p5",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": 6,
+    "n": 6,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.46,
+    "aspect": 0.46
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex photowall: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": "6/6"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "art Codex photowall: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "neon,p1,p2,p3,p4,p5"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "jendela: 4 varian waktu (pagi/siang/sore/malam) termuat sesuai ZR.partOfDay",
+   "pass": true,
+   "info": {
+    "pagi": true,
+    "siang": true,
+    "sore": true,
+    "malam": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "jendela: tirai pakai lapisan lukis closed.webp (hotspot kiri/kanan + tombol), buka lagi",
+   "pass": true,
+   "info": {
+    "c0": 0,
+    "c1": 1,
+    "c2": 0,
+    "c3": 1,
+    "cBtn": "Buka tirai"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "pass": true,
+   "info": {
+    "pages": [
+     {
+      "src": "komik-1.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 186
+     },
+     {
+      "src": "komik-2.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 199
+     },
+     {
+      "src": "komik-3.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 186
+     },
+     {
+      "src": "komik-4.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 186
+     }
+    ],
+    "endBack": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "rak buku: novel tetap teks, dengan hiasan bab dari Codex",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "meja teh: klik cangkir minta tuang, teko → lapisan poured, minum → cangkir kosong, cooldown 90 dtk tetap (cangkir tetap penuh), lilin padam lukis",
+   "pass": true,
+   "info": {
+    "needPour": true,
+    "pourOn": true,
+    "drank": true,
+    "cool": true,
+    "candle": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "dinding foto: 5 foto masing-masing punya baris sendiri, neon mati = lapisan lukis, tanpa filter gelap seluruh panel",
+   "pass": true,
+   "info": {
+    "lines": 5,
+    "off": true,
+    "filter": "none",
+    "base": 1,
+    "seen": 6,
+    "nOp": 1,
+    "nOp2": 0
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "dari kamar: tekan dinding foto membuka adegan dengan art Codex",
    "pass": true
   },
   {
@@ -465,7 +963,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 16.8
+    "p95": 17.1
    }
   },
   {
@@ -614,7 +1112,7 @@
     "id": "window",
     "inside": true,
     "hots": 5,
-    "minHot": 37
+    "minHot": 36
    }
   },
   {
@@ -625,7 +1123,7 @@
     "id": "bookshelf",
     "inside": true,
     "hots": 5,
-    "minHot": 103
+    "minHot": 71
    }
   },
   {
@@ -646,8 +1144,8 @@
    "info": {
     "id": "table",
     "inside": true,
-    "hots": 3,
-    "minHot": 66
+    "hots": 5,
+    "minHot": 50
    }
   },
   {
@@ -658,7 +1156,7 @@
     "id": "photowall",
     "inside": true,
     "hots": 6,
-    "minHot": 76
+    "minHot": 66
    }
   },
   {
@@ -666,7 +1164,7 @@
    "name": "rak buku: baca komik, halaman berganti, tutup buku kembali ke rak",
    "pass": true,
    "info": {
-    "pg1": "Hujan sore.",
+    "pg1": "Hujan sore. Si oranye bangun dari tidur siang.",
     "pg2": "Dia bawa payungnya keliling."
    }
   },
@@ -682,7 +1180,256 @@
   },
   {
    "view": "portrait",
-   "name": "meja teh: harus tuang dulu, lalu minum",
+   "name": "manifest art Codex termuat: window, bookshelf, table, photowall",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex window: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "want": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.75,
+    "aspect": 1.75
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex window: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "curtainL,curtainR,figure,plant,sky",
+    "minHot": 36,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex window: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "curtainL,curtainR,figure,plant,sky"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex bookshelf: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "box,comic,novel,plant,plush",
+    "want": "box,comic,novel,plant,plush",
+    "minHot": 71,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.6,
+    "aspect": 0.6
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex bookshelf: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "box,comic,novel,plant,plush",
+    "minHot": 71,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex bookshelf: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "box,comic,novel,plant,plush"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex table: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "book,candle,cup,plant,teapot",
+    "want": "book,candle,cup,plant,teapot",
+    "minHot": 50,
+    "overlap": 0,
+    "hit": 5,
+    "n": 5,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 1.25,
+    "aspect": 1.25
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex table: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "book,candle,cup,plant,teapot",
+    "minHot": 50,
+    "overlap": 0,
+    "hit": "5/5"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex table: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "book,candle,cup,plant,teapot"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex photowall: gambar & lapisan termuat, tanpa label sementara, tanpa art CSS sementara, aspek stage = art",
+   "pass": true,
+   "info": {
+    "art": true,
+    "tag": "",
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "want": "neon,p1,p2,p3,p4,p5",
+    "minHot": 66,
+    "overlap": 0,
+    "hit": 6,
+    "n": 6,
+    "temp": 0,
+    "filter": "none",
+    "ratio": 0.46,
+    "aspect": 0.46
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex photowall: semua hotspot manifest ada, ≥ 36 px, tidak bertumpuk, bisa diklik (hit test)",
+   "pass": true,
+   "info": {
+    "ids": "neon,p1,p2,p3,p4,p5",
+    "minHot": 66,
+    "overlap": 0,
+    "hit": "6/6"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art Codex photowall: klik mouse sungguhan di tiap hotspot memberi reaksi",
+   "pass": true,
+   "info": {
+    "clicked": "neon,p1,p2,p3,p4,p5"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "jendela: 4 varian waktu (pagi/siang/sore/malam) termuat sesuai ZR.partOfDay",
+   "pass": true,
+   "info": {
+    "pagi": true,
+    "siang": true,
+    "sore": true,
+    "malam": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "jendela: tirai pakai lapisan lukis closed.webp (hotspot kiri/kanan + tombol), buka lagi",
+   "pass": true,
+   "info": {
+    "c0": 0,
+    "c1": 1,
+    "c2": 0,
+    "c3": 1,
+    "cBtn": "Buka tirai"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "pass": true,
+   "info": {
+    "pages": [
+     {
+      "src": "komik-1.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 206
+     },
+     {
+      "src": "komik-2.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 220
+     },
+     {
+      "src": "komik-3.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 206
+     },
+     {
+      "src": "komik-4.webp",
+      "ok": true,
+      "cap": true,
+      "below": true,
+      "h": 206
+     }
+    ],
+    "endBack": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "rak buku: novel tetap teks, dengan hiasan bab dari Codex",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "meja teh: klik cangkir minta tuang, teko → lapisan poured, minum → cangkir kosong, cooldown 90 dtk tetap (cangkir tetap penuh), lilin padam lukis",
+   "pass": true,
+   "info": {
+    "needPour": true,
+    "pourOn": true,
+    "drank": true,
+    "cool": true,
+    "candle": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "dinding foto: 5 foto masing-masing punya baris sendiri, neon mati = lapisan lukis, tanpa filter gelap seluruh panel",
+   "pass": true,
+   "info": {
+    "lines": 5,
+    "off": true,
+    "filter": "none",
+    "base": 1,
+    "seen": 6,
+    "nOp": 1,
+    "nOp2": 0
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "dari kamar: tekan dinding foto membuka adegan dengan art Codex",
    "pass": true
   },
   {
@@ -691,7 +1438,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 16.9
+    "p95": 17.1
    }
   },
   {

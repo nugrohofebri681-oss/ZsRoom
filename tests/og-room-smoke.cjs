@@ -95,7 +95,7 @@ function serve() {
     check(walk.moved, 'Zila walks in the new outfit');
     check(walk.frames > 2.5 && walk.frames < 7, `walk frames advance at ~8 fps (got ${walk.frames.toFixed(1)} in 0.6 s)`);
 
-    // --- desk: activity sheet, Zila keeps standing where she is
+    // --- desk: activity sheet; Zila sits on the desk chair (bedroom V2), stands up when it closes
     await p.evaluate(() => { P.x = 470; P.y = 760; P.dir = 'up'; P.pose = 'stand'; });
     await p.waitForTimeout(150);
     const before = await p.evaluate(() => [P.x, P.y]);
@@ -103,7 +103,7 @@ function serve() {
     await p.waitForTimeout(400);
     check(await p.evaluate(() => document.getElementById('zuSheet').classList.contains('on') && document.querySelectorAll('#zuActs .zuAct').length === 4),
       'desk opens the activity sheet with 4 verbs');
-    check(await p.evaluate(b => P.pose === 'stand' && P.x === b[0] && P.y === b[1], before), 'no seated sprite and no teleport at the desk');
+    check(await p.evaluate(() => P.pose === 'sit' && typeof ZV2 !== 'undefined' && ZV2.seat === 'desk'), 'Zila sits on the desk chair (V2 seat, every outfit)');
     check(await visible(p, '#zuActs .zuAct'), 'desk actions are inside the screen');
     check(await p.evaluate(() => { const r = document.querySelector('#zuActs .zuAct').getBoundingClientRect(); return r.height >= 44; }), 'desk actions ≥ 44 px tall');
     await shot(p, `${name}-desk`);
@@ -116,7 +116,7 @@ function serve() {
     await p.waitForTimeout(300);
     check(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('zsroom-kamar-v1')); return !!s.journal[s.day].text; }), 'journal entry saved for today');
     check(await p.evaluate(() => document.getElementById('zuMoment').classList.contains('on')), 'journal card shown after saving');
-    await p.evaluate(() => vEnd());
+    await p.evaluate(() => vEnd()); await p.waitForTimeout(700);
     // photos + focus
     await p.evaluate(() => interact()); await p.waitForTimeout(250);
     await p.evaluate(() => document.querySelector('[data-act=photos]').click());
@@ -129,7 +129,7 @@ function serve() {
     check(await p.evaluate(() => ZR.state().study.n === 3), 'focus steps counted (3/3)');
     await p.waitForTimeout(1000);
     check(await p.evaluate(() => document.getElementById('zuMoment').classList.contains('on')), 'focus reward card shown');
-    await p.evaluate(() => vEnd());
+    await p.evaluate(() => vEnd()); await p.waitForTimeout(700);
     check(await p.evaluate(() => !vBusy() && P.pose === 'stand'), 'desk closes cleanly');
     const after = await p.evaluate(async () => { const x = P.x; keys.KeyD = true; await new Promise(r => setTimeout(r, 300)); keys.KeyD = false; return P.x - x; });
     check(after > 20, 'Zila walks again after the desk');
@@ -138,20 +138,21 @@ function serve() {
     await p.waitForTimeout(250);
     await p.evaluate(() => document.querySelector('[data-act=laptop]').click());
     check(await p.evaluate(() => document.getElementById('zilaLaptop').classList.contains('on')), 'laptop opens ZILA-PC');
-    await p.evaluate(() => closeLaptop());
-    check(await p.evaluate(() => P.x === 470 && P.y === 760 && !vBusy()), 'closing ZILA-PC keeps Zila in place');
+    await p.evaluate(() => closeLaptop()); await p.waitForTimeout(700);
+    check(await p.evaluate(() => P.pose === 'stand' && P.x === ZV2.SEATS.desk.stand.x && P.y === ZV2.SEATS.desk.stand.y && !vBusy() && !blocked(P.x, P.y)), 'closing ZILA-PC: Zila stands up in front of the desk (walkable spot)');
 
-    // --- bed: sheet, rest, old sleep flow still reachable
+    // --- bed: Level C scene (kamar/scenes.js), Zila lies down; rest, old sleep flow still reachable
     await p.evaluate(() => { P.x = 480; P.y = 520; P.dir = 'left'; ZBed.open(); });
     await p.waitForTimeout(250);
-    check(await p.evaluate(() => document.querySelectorAll('#zuActs .zuAct').length === 4 && P.pose === 'stand'), 'bed opens an activity sheet (no lying sprite)');
+    check(await p.evaluate(() => ZScene.id === 'bed' && document.querySelectorAll('#zsScene .zsActs .zuAct').length === 4 && P.pose === 'lie'), 'bed opens the bed scene with 4 verbs and Zila lies down');
     await p.evaluate(() => document.querySelector('[data-act=rest]').click());
     check(await p.evaluate(() => document.querySelector('[data-act=rest]').classList.contains('done')), 'resting gives feedback');
     await p.evaluate(() => document.querySelector('[data-act=scroll]').click());
     await p.waitForTimeout(200);
     check(await p.evaluate(() => document.getElementById('sleepMenu').classList.contains('on')), 'scroll still runs the sleep flow');
     await p.evaluate(() => { clearInterval(L.timer); clearTimeout(L.delay); closeSleepMenu(); dialog = null; vEnd(); });
-    check(await p.evaluate(() => !vBusy()), 'sleep flow closes');
+    await p.waitForTimeout(700);
+    check(await p.evaluate(() => !vBusy() && P.pose === 'stand'), 'sleep flow closes and Zila gets up');
 
     // --- cat panel uses the same header
     await p.evaluate(() => lOpen('cat')); await p.waitForTimeout(200);

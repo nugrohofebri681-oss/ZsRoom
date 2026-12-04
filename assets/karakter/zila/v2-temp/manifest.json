@@ -1,0 +1,332 @@
+{
+ "char": "zila",
+ "version": 2,
+ "status": "temp-og-normalized",
+ "units": 95,
+ "pxPerUnit": 2.5894736842105264,
+ "frame": [
+  224,
+  272
+ ],
+ "pivot": [
+  112,
+  264
+ ],
+ "figure": 246,
+ "dirs": [
+  "down",
+  "left",
+  "right",
+  "up"
+ ],
+ "cols": [
+  "idle0",
+  "idle1",
+  "walk0",
+  "walk1",
+  "walk2",
+  "walk3"
+ ],
+ "fps": {
+  "walk": 8,
+  "idle": 2
+ },
+ "outfits": {
+  "original": {
+   "src": "assets/karakter/zila/v2-temp/original.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      249,
+      247
+     ],
+     "walk": "4-phase",
+     "source": "bersama/zila-jalan"
+    },
+    "left": {
+     "headMatchHeight": [
+      251,
+      247
+     ],
+     "walk": "4-phase",
+     "source": "bersama/zila-jalan"
+    },
+    "right": {
+     "headMatchHeight": [
+      253,
+      247
+     ],
+     "walk": "4-phase",
+     "source": "bersama/zila-jalan"
+    },
+    "up": {
+     "headMatchHeight": [
+      251,
+      249
+     ],
+     "walk": "4-phase",
+     "source": "bersama/zila-jalan"
+    }
+   }
+  },
+  "maroon": {
+   "src": "assets/karakter/zila/v2-temp/maroon.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      263,
+      267
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-maroon"
+    },
+    "left": {
+     "headMatchHeight": [
+      267,
+      245
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-maroon"
+    },
+    "right": {
+     "headMatchHeight": [
+      249,
+      249
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-maroon"
+    },
+    "up": {
+     "headMatchHeight": [
+      211,
+      211
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-maroon"
+    }
+   }
+  },
+  "brown": {
+   "src": "assets/karakter/zila/v2-temp/brown.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      269,
+      269
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-brown"
+    },
+    "left": {
+     "headMatchHeight": [
+      259,
+      263
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-brown"
+    },
+    "right": {
+     "headMatchHeight": [
+      253,
+      261
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-brown"
+    },
+    "up": {
+     "headMatchHeight": [
+      215,
+      211
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-brown"
+    }
+   }
+  },
+  "black": {
+   "src": "assets/karakter/zila/v2-temp/black.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      281,
+      281
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-black"
+    },
+    "left": {
+     "headMatchHeight": [
+      277,
+      279
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-black"
+    },
+    "right": {
+     "headMatchHeight": [
+      281,
+      281
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-black"
+    },
+    "up": {
+     "headMatchHeight": [
+      213,
+      213
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-black"
+    }
+   }
+  },
+  "white": {
+   "src": "assets/karakter/zila/v2-temp/white.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      271,
+      271
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-white"
+    },
+    "left": {
+     "headMatchHeight": [
+      279,
+      271
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-white"
+    },
+    "right": {
+     "headMatchHeight": [
+      281,
+      281
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-white"
+    },
+    "up": {
+     "headMatchHeight": [
+      211,
+      211
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-white"
+    }
+   }
+  },
+  "blue": {
+   "src": "assets/karakter/zila/v2-temp/blue.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      267,
+      263
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-blue"
+    },
+    "left": {
+     "headMatchHeight": [
+      259,
+      255
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-blue"
+    },
+    "right": {
+     "headMatchHeight": [
+      245,
+      249
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-blue"
+    },
+    "up": {
+     "headMatchHeight": [
+      211,
+      213
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-blue"
+    }
+   }
+  },
+  "cream": {
+   "src": "assets/karakter/zila/v2-temp/cream.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      279,
+      281
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-cream"
+    },
+    "left": {
+     "headMatchHeight": [
+      263,
+      267
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-cream"
+    },
+    "right": {
+     "headMatchHeight": [
+      267,
+      263
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-cream"
+    },
+    "up": {
+     "headMatchHeight": [
+      211,
+      213
+     ],
+     "walk": "2-pose",
+     "source": "kamar/lemari-aktivitas + walk-room-cream"
+    }
+   }
+  },
+  "casual": {
+   "src": "assets/karakter/zila/v2-temp/casual.webp",
+   "rows": {
+    "down": {
+     "headMatchHeight": [
+      253,
+      255
+     ],
+     "walk": "4-phase",
+     "source": "sabang/zila-pantai"
+    },
+    "left": {
+     "headMatchHeight": [
+      251,
+      243
+     ],
+     "walk": "4-phase",
+     "source": "sabang/zila-pantai"
+    },
+    "right": {
+     "headMatchHeight": [
+      249,
+      249
+     ],
+     "walk": "4-phase",
+     "source": "sabang/zila-pantai"
+    },
+    "up": {
+     "headMatchHeight": [
+      247,
+      243
+     ],
+     "walk": "4-phase",
+     "source": "sabang/zila-pantai"
+    }
+   }
+  }
+ }
+}

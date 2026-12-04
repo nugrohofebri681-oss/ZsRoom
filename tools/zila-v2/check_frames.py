@@ -1,0 +1,76 @@
+"""Validate a Codex Zila V2 delivery against docs/bedroom-v2/CODEX_BRIEF_ZILA_V2_FOUNDATION.md.
+
+usage: python3 tools/zila-v2/check_frames.py <delivery-dir> [--json out.json]
+<delivery-dir>/<outfit>/<state>-<dir>-<frame>.png, e.g. base/walk-down-3.png
+A failing frame is a revision request for the art, never something to patch with offsets.
+"""
+import sys, os, re, json
+from PIL import Image
+W, H, PX, PY = 224, 272, 112, 264
+TOP, TOP_TOL, BOT_TOL, MARGIN = 18, 3, 1, 4
+NAME = re.compile(r'^(idle|walk|interact|sitdown|sit|liedown|lie)-(down|left|right|up|desk|bed)-(\d+)\.png$')
+COUNT = {'idle': 2, 'walk': 8, 'interact': 3, 'sitdown': 3, 'sit': 2, 'liedown': 3, 'lie': 2}
+LIE_SIZE = (224, 384)
+
+def bbox(im):
+    a = im.getchannel('A'); b = a.point(lambda v: 255 if v > 24 else 0).getbbox()
+    return b, a
+
+def feet_x(im, bottom):
+    """centre of opaque pixels in the lowest 10 rows (the soles)"""
+    a = im.getchannel('A'); xs = []
+    for y in range(max(0, bottom - 10), bottom):
+        xs += [x for x in range(im.width) if a.getpixel((x, y)) > 24]
+    return sum(xs) / len(xs) if xs else None
+
+def check(path, state, dirn):
+    im = Image.open(path); errs = []
+    if im.mode != 'RGBA': errs.append('not RGBA (needs real transparency)'); im = im.convert('RGBA')
+    want = LIE_SIZE if state in ('lie', 'liedown') else (W, H)
+    if im.size != want: return {'errors': [f'size {im.size} != {want}']}
+    b, a = bbox(im)
+    if not b: return {'errors': ['empty frame']}
+    corners = [a.getpixel(p) for p in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]]
+    if max(corners) > 0: errs.append('background not transparent at corners')
+    semi = sum(a.histogram()[1:255]) / (im.width * im.height)
+    if b[0] < MARGIN or b[1] < MARGIN - 6 or b[2] > im.width - MARGIN: errs.append(f'bbox {b} breaks the {MARGIN}px margin')
+    r = {'bbox': b, 'semi_alpha_ratio': round(semi, 4)}
+    if state in ('idle', 'walk', 'interact'):
+        if abs(b[3] - PY) > BOT_TOL: errs.append(f'soles at y={b[3]} (want {PY}±{BOT_TOL})')
+        if abs(b[1] - TOP) > TOP_TOL + 6: errs.append(f'top at y={b[1]} (want {TOP}±{TOP_TOL}, hair tufts +6)')
+        fx = feet_x(im, b[3]); r['feet_x'] = round(fx, 1) if fx else None
+        tol = 4 if dirn in ('down', 'up') else 10
+        if fx is None or abs(fx - PX) > tol: errs.append(f'feet centre x={fx} (want {PX}±{tol})')
+    r['errors'] = errs
+    return r
+
+def main():
+    root = sys.argv[1]; out = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
+    rep, fails, seen = {}, 0, {}
+    for outfit in sorted(os.listdir(root)):
+        d = os.path.join(root, outfit)
+        if not os.path.isdir(d): continue
+        for f in sorted(os.listdir(d)):
+            if f == 'lie-bed-blanket.png': continue   # overlay layer, checked by eye
+            m = NAME.match(f)
+            if not m: rep[f'{outfit}/{f}'] = {'errors': ['name does not follow <state>-<dir>-<frame>.png']}; fails += 1; continue
+            st, dr, n = m.group(1), m.group(2), int(m.group(3))
+            seen.setdefault((outfit, st, dr), set()).add(n)
+            r = check(os.path.join(d, f), st, dr); rep[f'{outfit}/{f}'] = r; fails += bool(r['errors'])
+    # completeness + cross-outfit alignment (same frame n must put the feet in the same place)
+    for (outfit, st, dr), ns in seen.items():
+        if ns != set(range(COUNT[st])) and not (st == 'idle' and ns == set(range(3))):   # idle-2 = optional blink
+            rep[f'{outfit}/{st}-{dr}'] = {'errors': [f'frames {sorted(ns)} (want 0..{COUNT[st] - 1})']}; fails += 1
+    base = {k.split('/', 1)[1]: v for k, v in rep.items() if k.startswith('base/') and 'feet_x' in v}
+    for k, v in rep.items():
+        o, f = k.split('/', 1)
+        if o != 'base' and f in base and v.get('feet_x') is not None:
+            dx = abs(v['feet_x'] - base[f]['feet_x']); dy = abs(v['bbox'][3] - base[f]['bbox'][3])
+            if dx > 3 or dy > 1: v['errors'].append(f'feet differ from base {f} by dx={dx:.1f} dy={dy}'); fails += 1
+    for k, v in rep.items():
+        print(('FAIL ' if v['errors'] else 'ok   ') + k + ('  ' + '; '.join(v['errors']) if v['errors'] else ''))
+    print(f'\n{len(rep)} checks, {fails} failing')
+    if out: json.dump(rep, open(out, 'w'), indent=1)
+    sys.exit(1 if fails else 0)
+
+if __name__ == '__main__': main()

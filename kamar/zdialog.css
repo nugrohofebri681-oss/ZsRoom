@@ -1,0 +1,32 @@
+/* ZDialog: bottom dialogue box (kamar/zdialog.js). Warm cream paper from the bedroom art,
+   plum ink, rose name tag. Positioned by JS inside the gameplay viewport. */
+:root{
+  --zd-paper:#fbf1e4; --zd-paper2:#f4e2cc; --zd-ink:#3a2229; --zd-edge:#2a1720; --zd-line:#c99a7e;
+  --zd-rose:#c4557a; --zd-rose2:#f6c3d4; --zd-dim:#8a6a64;
+}
+#zDialog{position:absolute;z-index:6900;left:0;top:0;display:none;box-sizing:border-box;
+  padding:10px 16px 12px;min-height:84px;border-radius:12px;
+  background:linear-gradient(180deg,var(--zd-paper),var(--zd-paper2));color:var(--zd-ink);
+  border:3px solid var(--zd-edge);box-shadow:0 0 0 2px var(--zd-line) inset,0 6px 0 #0000002e,0 14px 30px #0006;
+  font:600 15px/1.5 ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;text-align:left;
+  opacity:0;transform:translateY(10px);transition:opacity .16s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+#zDialog.on{display:block}
+#zDialog.on.in{opacity:1;transform:none}
+#zDialog.out{opacity:0;transform:translateY(8px)}
+#zDialog.say{cursor:pointer;pointer-events:auto}
+#zDialog.bark{pointer-events:none;min-height:0;padding-top:8px;padding-bottom:9px}
+#zDialog .zdHead{position:absolute;left:14px;top:-15px;display:flex;align-items:center;gap:6px;padding:2px 12px 2px 4px;
+  border-radius:999px;background:var(--zd-rose);color:#fff;border:2px solid var(--zd-edge);
+  font:800 12px/1.5 ui-rounded,"Nunito",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#zDialog.noname .zdHead{display:none}
+#zDialog .zdFace:empty{display:none}
+#zDialog .zdFace .zuPortrait{--s:22px}
+#zDialog .zdText{margin:6px 0 0;min-height:2.9em;overflow-wrap:anywhere}
+#zDialog.bark .zdText{min-height:0}
+#zDialog .zdRest{visibility:hidden}
+#zDialog .zdNext{position:absolute;right:12px;bottom:6px;font:800 11px/1 ui-rounded,system-ui,sans-serif;color:var(--zd-rose);
+  letter-spacing:.04em;animation:zdNudge .9s ease-in-out infinite}
+#zDialog .zdNext:empty,#zDialog.typing .zdNext{visibility:hidden}
+@keyframes zdNudge{50%{transform:translateY(2px);opacity:.55}}
+@media (max-width:520px),(max-height:420px){#zDialog{font-size:14px;padding:9px 12px 10px;min-height:74px}}
+@media (prefers-reduced-motion:reduce){#zDialog,#zDialog .zdNext{transition:none;animation:none}}

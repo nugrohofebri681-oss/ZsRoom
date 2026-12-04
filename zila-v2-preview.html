@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zila V2 · pratinjau animasi</title>
+<style>
+/* Review page for the Zila V2 character atlas (not part of the game). Plays every outfit x
+   direction with the same frame rules the bedroom renderer uses (kamar/zila-v2.js). */
+:root{--bg:#2a1b22;--card:#fbf1e4;--ink:#3a2229;--line:#d9b8a0;--accent:#c4557a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:3px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{font-size:16px;margin:0 12px 0 0}
+.tag{background:#ffd9a3;border-radius:8px;padding:2px 8px;font-weight:800;font-size:12px}
+label{display:flex;gap:6px;align-items:center;font-weight:600}
+button{font:700 13px system-ui;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;min-height:36px;cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:16px}
+.card{background:var(--card);border-radius:14px;padding:10px;border:2px solid var(--line)}
+.card h2{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.card h2 small{font-weight:600;color:#8a6a64}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+canvas{width:100%;aspect-ratio:224/272;background:#f3e2cf;border-radius:8px;image-rendering:auto}
+.dir{font-size:11px;text-align:center;color:#8a6a64}
+p.note{color:#fbf1e4;margin:0 16px 16px;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Zila V2 · pratinjau animasi</h1><span class="tag">ASET SEMENTARA · art OG dinormalisasi</span>
+  <div id="modes"><button data-m="walk" class="on">Jalan</button> <button data-m="idle">Diam (napas)</button></div>
+  <label>Kecepatan <select id="fps"><option value="8">8 fps (jalan biasa)</option><option value="11" selected>11 fps (≈ kecepatan kamar)</option><option value="4">4 fps (lambat)</option><option value="1">1 fps (per frame)</option></select></label>
+  <label><input type="checkbox" id="guide" checked> garis lantai &amp; pivot</label>
+</header>
+<p class="note">Setiap kartu memakai kanvas 224×272 dan pivot (112,264) yang sama. Garis hijau adalah lantai, garis tegak adalah pivot.
+Outfit lemari memakai dua pose langkah dari sheet yang sama (A, B, A, B). Pink dan santai memakai siklus 4 fase (A, lewat, B, lewat). Detail ada di docs/bedroom-v2/ZILA_V2_SPEC.md.</p>
+<main id="grid"></main>
+<script>
+(async () => {
+  const man = await (await fetch('assets/karakter/zila/v2-temp/manifest.json')).json();
+  const NAMES = { original: 'Pink kesayangan', maroon: 'Dress maroon', brown: 'Daster coklat', black: 'Tanktop hitam', white: 'Dress putih', blue: 'Piyama biru', cream: 'Tanktop maroon · rok krem', casual: 'Pink santai' };
+  const [FW, FH] = man.frame, [PX, PY] = man.pivot, DIRS = man.dirs;
+  const imgs = {}, cards = [];
+  let mode = 'walk';
+  for (const [o, def] of Object.entries(man.outfits)) {
+    const im = new Image(); im.src = def.src; imgs[o] = im;
+    const card = document.createElement('section'); card.className = 'card'; card.dataset.outfit = o;
+    card.innerHTML = '<h2>' + (NAMES[o] || o) + '<small>' + def.rows.down.walk + '</small></h2><div class="row"></div><div class="row"></div>';
+    const row = card.querySelectorAll('.row');
+    for (const d of DIRS) {
+      const c = document.createElement('canvas'); c.width = FW; c.height = FH; c.dataset.dir = d; row[0].append(c); cards.push([o, d, c]);
+      const l = document.createElement('div'); l.className = 'dir'; l.textContent = d; row[1].append(l);
+    }
+    document.getElementById('grid').append(card);
+  }
+  document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); });
+  const t0 = performance.now();
+  function frame(now) {
+    const fps = +document.getElementById('fps').value, guide = document.getElementById('guide').checked;
+    const k = Math.floor((now - t0) / 1000 * fps);
+    const col = mode === 'walk' ? 2 + k % 4 : ((now - t0) / 1000 % 2.4 > 1.8 ? 1 : 0);
+    for (const [o, d, c] of cards) {
+      const g = c.getContext('2d'); g.clearRect(0, 0, FW, FH);
+      g.fillStyle = 'rgba(33,21,35,.2)'; g.beginPath(); g.ellipse(PX, PY - 2, 50, 12, 0, 0, 7); g.fill();
+      if (imgs[o].complete) g.drawImage(imgs[o], col * FW, DIRS.indexOf(d) * FH, FW, FH, 0, 0, FW, FH);
+      if (guide) { g.strokeStyle = '#2bb36a'; g.beginPath(); g.moveTo(0, PY + .5); g.lineTo(FW, PY + .5); g.stroke(); g.strokeStyle = '#7a6ad0'; g.beginPath(); g.moveTo(PX + .5, 0); g.lineTo(PX + .5, FH); g.stroke(); }
+    }
+    window.__col = col;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

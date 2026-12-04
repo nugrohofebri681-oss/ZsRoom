@@ -1,0 +1,657 @@
+{
+ "folder": "art/submissions/p1-portrait/zila/expressions-v1",
+ "checks": [
+  {
+   "name": "portrait.json ada, approved:false, eyeLine/chin/face diisi",
+   "pass": true,
+   "info": {
+    "eyeLine": 228,
+    "chin": 321,
+    "face": [
+     207,
+     163,
+     163,
+     158
+    ],
+    "approved": false
+   }
+  },
+  {
+   "name": "minimal potret netral ada",
+   "pass": true,
+   "info": [
+    "netral",
+    "senang",
+    "malu",
+    "fokus",
+    "capek",
+    "sedih",
+    "kaget"
+   ]
+  },
+  {
+   "name": "netral: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "netral: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "netral: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "netral: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "netral: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "netral: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "netral: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3971,
+    "kulit": 0.484
+   }
+  },
+  {
+   "name": "netral: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.5
+   }
+  },
+  {
+   "name": "senang: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "senang: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "senang: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "senang: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "senang: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "senang: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "senang: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3971,
+    "kulit": 0.518
+   }
+  },
+  {
+   "name": "senang: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.6
+   }
+  },
+  {
+   "name": "senang: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "senang: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "senang: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  {
+   "name": "malu: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "malu: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "malu: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "malu: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "malu: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "malu: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "malu: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 4083,
+    "kulit": 0.468
+   }
+  },
+  {
+   "name": "malu: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.6
+   }
+  },
+  {
+   "name": "malu: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "malu: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "malu: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  {
+   "name": "fokus: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "fokus: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "fokus: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "fokus: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "fokus: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "fokus: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "fokus: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3982,
+    "kulit": 0.496
+   }
+  },
+  {
+   "name": "fokus: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.5
+   }
+  },
+  {
+   "name": "fokus: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "fokus: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "fokus: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  {
+   "name": "capek: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "capek: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "capek: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "capek: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "capek: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "capek: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "capek: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3992,
+    "kulit": 0.511
+   }
+  },
+  {
+   "name": "capek: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.5
+   }
+  },
+  {
+   "name": "capek: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "capek: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "capek: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  {
+   "name": "sedih: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "sedih: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "sedih: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "sedih: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "sedih: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "sedih: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "sedih: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3959,
+    "kulit": 0.498
+   }
+  },
+  {
+   "name": "sedih: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.6
+   }
+  },
+  {
+   "name": "sedih: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "sedih: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "sedih: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  {
+   "name": "kaget: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "kaget: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "kaget: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "kaget: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "kaget: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "kaget: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "kaget: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3950,
+    "kulit": 0.491
+   }
+  },
+  {
+   "name": "kaget: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.4,
+    "kb": 15.5
+   }
+  },
+  {
+   "name": "kaget: siluet sama dengan netral (IoU ≥ 0,97)",
+   "pass": true,
+   "info": 1.0
+  },
+  {
+   "name": "kaget: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)",
+   "pass": true,
+   "info": {
+    "alpha": 0.0,
+    "rgb": 0.0
+   }
+  },
+  {
+   "name": "kaget: puncak kepala & sisi ±2 px dari netral",
+   "pass": true,
+   "info": {
+    "top": 0,
+    "left": 0,
+    "right": 0
+   }
+  }
+ ],
+ "exprs": {
+  "netral": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "senang": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "malu": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "fokus": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "capek": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "sedih": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  },
+  "kaget": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  }
+ }
+}

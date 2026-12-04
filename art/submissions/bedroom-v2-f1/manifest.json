@@ -1,0 +1,37 @@
+{
+  "char": "zila",
+  "version": 2,
+  "batch": "F1",
+  "status": "codex-delivery",
+  "approved": false,
+  "frame": [
+    224,
+    272
+  ],
+  "pivot": [
+    112,
+    264
+  ],
+  "figure": 246,
+  "units": 95,
+  "dirs": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "states": {
+    "idle": 2,
+    "walk": 8
+  },
+  "walk": {
+    "cycleUnits": 60,
+    "order": "contactL,down,pass,up,contactR,down,pass,up"
+  },
+  "mirroredRight": false,
+  "outfits": {
+    "base": {
+      "label": "Pink kesayangan"
+    }
+  }
+}

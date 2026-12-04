@@ -19,8 +19,10 @@ ZDialog.configure({
   onAdvance: () => nextLine(),                    // ketuk setelah baris selesai diketik
   hint: () => isTouch ? 'ketuk / A ▸' : 'E / klik ▸',
 });
-ZDialog.say({ speaker: 'Zila', text, face });     // satu baris, efek mesin tik, ▼ lanjut
-ZDialog.bark({ speaker: 'Zila', text, ms: 2600 }); // celetukan, hilang sendiri
+ZDialog.say({ speaker: 'Zila', expr: 'senang', text: 'Hehe, lucu yaa.' }); // mesin tik, ▼ lanjut
+ZDialog.bark({ speaker: 'Zila', expr: 'capek', text, ms: 2600 });         // celetukan, hilang sendiri
+ZDialog.say('Baris polos.');                     // = pembicara yang sama, expr 'netral'
+ZDialog.speaker('ibu', { name: 'Ibu', who: 'ibu' });  // daftarkan NPC baru (potret: crest dulu)
 ZDialog.hide();
 ZDialog.typing; ZDialog.complete(); ZDialog.tap();
 ```
@@ -38,6 +40,24 @@ Perilaku:
 - **Teks.** Tinggi kotak tidak berubah selama efek mesin tik (sisa teks dirender transparan).
 - **Aksesibilitas.** `prefers-reduced-motion` mematikan mesin tik dan animasi.
   `aria-live="polite"`.
+
+- **Potret (P1).**
+  - Potret pembicara ada di kiri kotak: 96 px di desktop, 64 px di HP. Untuk bark: 56 / 44 px.
+  - Nama ada di tag atas, teks di kanan.
+  - Ganti ekspresi antarbaris = cross-fade 180 ms di bingkai yang sama. Ganti pembicara =
+    langsung tukar.
+  - Ekspresi diambil dari `expr` tiap baris. Default `netral`. Kuncinya sama dengan
+    Art Bible §8.
+  - Gambar diambil dari `ZUI.PORTRAITS[who][expr]`. Kalau belum ada art yang disetujui,
+    dipakai crest monogram dengan label ekspresi. Crest ditandai `data-temp="1"` sebagai
+    placeholder.
+  - Pembicara terdaftar: `zila`, `febri`. Febri tetap crest sampai ada rujukan wajah dari
+    pemilik.
+  - Data baris: string, atau `{ speaker, expr, text }` di `ZILA_LINES`. Baris objek tetap
+    terbaca sebagai teks lewat `String()`, jadi jalur kanvas lama dan log Mixue tidak rusak.
+  - Brief art: `CODEX_BRIEF_P1_PORTRAIT.md`.
+  - Pratinjau: `tools/p1/dialog-preview.html`.
+  - Tes: `node tools/p1/test-p1-dialog.cjs`.
 
 Untuk dipakai di map lain: muat `zdialog.css` dan `zdialog.js`, panggil `configure` dengan
 viewport kanvas map tersebut, lalu ganti panggilan bubble lama dengan `say` / `bark`.

@@ -3,7 +3,9 @@
 Dari: Claude (integrasi). Untuk: Codex (art).
 Dasar: `docs/CHARACTER_ART_BIBLE.md` §6 (palet), §8 (ekspresi), §13 (portrait).
 
-**Status: siap dipesan, bertahap.**
+**Status (2026-12-04): tahap 1 dipesan.** Pemilik menyetujui produksi potret `netral`. Potret itu
+ditinjau di ukuran desktop (96 px) dan HP (64 px) sebelum enam ekspresi lain dibuat. Potret
+Febri tetap placeholder.
 
 1. **Tahap 1:** potret `netral` saja, outfit pink (`original`).
 2. **Tahap 2:** enam ekspresi lain, **hanya setelah pemilik menyetujui tahap 1.** Bingkai,

@@ -1,6 +1,7 @@
 # P1: potret dialog — integrasi
 
-**Status: kode siap, art belum ada.**
+**Status: kode siap. Potret `netral` dipesan ke Codex (keputusan pemilik 2026-12-04).** Uji di HP
+fisik tetap terbuka dan tidak menghalangi produksi art.
 
 - Slot potret di kotak dialog memakai **crest monogram sementara** (`data-temp="1"`) sampai
   Codex mengirim potret `netral` dan pemilik menyetujuinya.

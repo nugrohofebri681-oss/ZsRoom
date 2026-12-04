@@ -123,8 +123,8 @@ Dasar ukur dan alasan: `F1_MOTION_REVIEW.md` §2–5.
 | Metadata | `walk.cels.<dir>[i] = { "support": "L"/"R", "contact": [x, y] }` (px kanvas, titik tengah telapak tumpu di baris tanah). Harus cocok dengan raster: x ±3 px, y ±2 px |
 | Simetri | Langkah kiri dan kanan sama panjang (rasio ≤ 1,15). Kanan = cermin gerak kiri, dilukis sendiri |
 | Badan | Kepala dan rambut identik dengan idle (IoU ≥ 0,93 setelah bob). Lengan berayun berlawanan dengan kaki. Bob kepala 2–7 px. Cel dilukis utuh (tanpa kaki tempelan) |
-| Transisi | Per arah: `start-<dir>-0/1` (dari idle ke cel 0), `settle-<dir>-L-0/1` dan `settle-<dir>-R-0/1` (dari langkah kiri / kanan ke idle). 75 ms per cel. **Root tidak bergerak** di cel transisi: sepatu tumpu tetap di tempat, cel terakhir settle berdiri seperti idle (±2 u), dan cel terakhir start menyambung ke cel 0 (±2 u) |
-| Renderer | Mulai: putar `start`, lalu cel 0. Berhenti: selesaikan langkah sampai cel istirahat kalau ≤ ¼ siklus, lalu `settle` sesuai kaki tumpu. Balik arah / belok: lanjut di cel yang sepatu tumpunya paling dekat |
+| Transisi | Per arah: `start-<dir>-0/1` (dari idle ke cel 0), `settle-<dir>-L-0/1` dan `settle-<dir>-R-0/1` (dari langkah kiri / kanan ke idle). **Settle**: 75 ms per cel, root diam; sepatu tumpu tetap di tempat; cel terakhir berdiri seperti idle (±2 u). **Start** (koreksi 2026-12-04): root **ikut maju** sesuai art; renderer memakai jarak yang terukur dari kaki belakang (R3 kiri: start-1 di 4,6 u, cel 0 di 10,4 u). Cel terakhir start menyambung ke cel 0 (±2 u). Aturan lama "root diam" untuk start keliru: di art R3 kaki tumpu start-1 sudah 4,6 u di depan start-0, jadi root diam membuat kaki lompat 4,6 u |
+| Renderer (v2, 2026-12-04) | **Mulai**: start-0 lalu start-1 menurut jarak (melambat-masuk dari 0,45 v), lalu cel 0. **Berhenti**: kalau masih di cel entri settle dan ≤ 1,25 u lewat awalnya, settle di tempat; kalau tidak, jalan terus (melambat ke 0,45 v) sampai awal cel entri berikutnya **dari kaki mana pun**, lalu `settle-L`/`settle-R` dengan root diam. Cel entri = cel jalan yang sepatu tumpunya ada di posisi sepatu `settle-X-0` (±2 u), diukur dari art. **Tekan lagi** saat settle-0: lanjut jalan di cel entri tanpa start; sesudahnya: start. Balik arah / belok: lanjut di cel yang sepatu tumpunya paling dekat |
 
 **Shift 165 u/s adalah mode cepat sementara.** Mode ini memakai siklus jalan yang sama (5,5
 langkah/s). Ini bukan animasi lari final; siklus lari punya kontrak sendiri nanti.
@@ -145,7 +145,13 @@ langkah/s). Ini bukan animasi lari final; siklus lari punya kontrak sendiri nant
    - cadence;
    - balik arah (setelah arah lawan ada);
    - cel transisi;
-   - metadata.
+   - metadata;
+   - **mulai/berhenti terlihat** (simulasi renderer v2 dari tiap 12 fase × 3 posisi lepas, di 110 dan
+     165 u/s): pendaratan tiap pergantian cel jalan termasuk 11→0 ≤ 2 u; lompatan kaki terlihat saat
+     berhenti ≤ 2 u; jalan sesudah lepas ≤ 15 u (¼ siklus); lepas → idle ≤ 0,35 s di 110 u/s; mulai
+     ≤ 2 u; tekan lagi saat settle ≤ 2 u; minimal satu cel entri per kaki. Angka lama
+     `stopPopByPhaseU` / `startPopCurrentWorstU` tetap dicatat tetapi hanya **diagnostik** (jarak ke
+     idle kalau renderer memotong langsung tanpa art transisi), bukan lompatan yang terlihat.
 3. **Review visual pemilik** di `tools/zila-v2/f1-preview.html` (110 dan 165 u/s, mulai/berhenti
    di tiap fase, balik arah, belok) dan di kamar.
 

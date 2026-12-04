@@ -6,7 +6,7 @@ Dari: Claude (integrasi). Untuk: Codex (art).
 
 | Paket | Status | Brief |
 |---|---|---|
-| F1 R3, arah **kiri** + transisi | **Dipesan** | `CODEX_BRIEF_F1_R3.md` (kontrak v2: Foundation §4a) |
+| F1 R3, arah **kiri** + transisi | Dikirim (PR #79), **belum lolos**: 4 gagal mulai/berhenti terlihat. Koreksi R3.1 disiapkan | `F1_R3_REVIEW.md`, `CODEX_BRIEF_F1_R3_KOREKSI.md` (K2 menunggu keputusan pemilik) |
 | F1 R3, arah kanan/bawah/atas | Menunggu R3 kiri disetujui | sama |
 | P1 potret **netral** | **Dipesan** | `CODEX_BRIEF_P1_PORTRAIT.md` (PR #76). Ditinjau di ukuran desktop (96 px) dan HP (64 px) sebelum enam ekspresi lain |
 | P1 enam ekspresi lain | Menunggu netral disetujui | sama |

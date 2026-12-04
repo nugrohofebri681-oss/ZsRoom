@@ -85,10 +85,16 @@
   function read(api, kind) {
     const B = T()[kind], S = T().shelf; let page = 0, turned = 0;
     const art = api.art && api.art.pages || {}, imgs = kind === 'comic' ? art.comic || [] : [];
-    const book = document.createElement('div'); book.className = 'zsBook' + (imgs.length ? ' img' : '');
+    // narrow screens (phone portrait) read one page at a time so the pictures stay large
+    const single = api.stage.parentElement.clientWidth < 520, per = single ? 1 : 2;
+    const book = document.createElement('div'); book.className = 'zsBook' + (imgs.length ? ' img' : '') + (single ? ' single' : '');
     api.layer('read').replaceChildren(book); api.layer('read').style.cssText = 'pointer-events:auto;background:#3a2229';
+    ZScene.el.classList.add('reading');
     // open book = landscape spread; illustrated comic pages are 3:4 with a caption strip underneath
-    const ratio0 = api.stage.style.getPropertyValue('--ratio'); api.stage.style.setProperty('--ratio', imgs.length ? 1.24 : 1.45);
+    const ratio0 = api.stage.style.getPropertyValue('--ratio');
+    // short landscape phones: one page with its caption beside the picture (height is the limit)
+    const side = single && imgs.length && innerHeight <= 460; if (side) book.classList.add('side');
+    api.stage.style.setProperty('--ratio', side ? 1.25 : (imgs.length ? 0.62 : 0.72) * per);
     api.stage.querySelector('.zsHots').style.visibility = 'hidden';
     const paint = () => {
       const pg = i => {
@@ -99,8 +105,9 @@
           : '<p style="margin:0"></p><p style="margin:0"></p>';
         return '<div class="zsPage"><h5></h5>' + body + '<span class="pn">' + (i + 1) + '</span></div>';
       };
-      book.innerHTML = pg(page) + pg(page + 1);
-      [page, page + 1].forEach((i, k) => {
+      const show = single ? [page] : [page, page + 1];
+      book.innerHTML = show.map(pg).join('');
+      show.forEach((i, k) => {
         const el = book.children[k], p = B.pages[i]; if (!p) return;
         if (imgs[i]) { const sp = el.querySelectorAll('.cap span'); sp[0].textContent = p[0]; sp[1].textContent = p[1]; el.querySelector('img').alt = (i === 0 ? B.title + ' — ' : '') + p.join(' '); return; }
         if (kind === 'novel' && art.novelOrnament && i === 0) el.querySelector('h5').insertAdjacentHTML('beforebegin', '<img class="orn" alt="" src="' + art.novelOrnament + '">');
@@ -112,12 +119,12 @@
     };
     paint();
     api.line(S.pick, 'fokus');
-    const close = () => { api.stage.style.setProperty('--ratio', ratio0); api.layer('read').replaceChildren(); api.layer('read').style.cssText = ''; api.stage.querySelector('.zsHots').style.visibility = ''; api.actions(lastActs); api.line(S.done, 'senang'); };
+    const close = () => { ZScene.el.classList.remove('reading'); api.stage.style.setProperty('--ratio', ratio0); api.layer('read').replaceChildren(); api.layer('read').style.cssText = ''; api.stage.querySelector('.zsHots').style.visibility = ''; api.actions(lastActs); api.line(S.done, 'senang'); };
     const lastActs = shelfActs(api);
     api.actions([
-      { id: 'prev', label: '◂ Balik', fn: () => { if (page > 0) { page -= 2; paint(); } } },
+      { id: 'prev', label: '◂ Balik', fn: () => { if (page > 0) { page -= per; paint(); } } },
       { id: 'next', label: 'Lanjut ▸', primary: true, fn: () => {
-        if (page + 2 < B.pages.length) { page += 2; paint(); api.line(next(kind, B.react), 'senang'); if (++turned === 1) ZR.event('book'); }
+        if (page + per < B.pages.length) { page += per; paint(); api.line(next(kind, B.react), 'senang'); if (++turned === 1) ZR.event('book'); }
         else close();
       } },
       { id: 'shut', label: 'Tutup buku', icon: 'close', ghost: true, fn: close },

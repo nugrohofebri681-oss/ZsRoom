@@ -1,7 +1,7 @@
 {
- "date": "2026-12-04T07:01:01.114Z",
+ "date": "2026-12-04T08:02:45.310Z",
  "note": "Chromium headless, emulated viewports, not a physical phone",
- "pass": 125,
+ "pass": 129,
  "fail": 0,
  "results": [
   {
@@ -410,7 +410,7 @@
   },
   {
    "view": "desktop",
-   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah/samping gambar (tidak menutupi), selesai kembali ke rak",
    "pass": true,
    "info": {
     "pages": [
@@ -418,32 +418,49 @@
       "src": "komik-1.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 358
+      "clear": true,
+      "h": 478
      },
      {
       "src": "komik-2.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 373
+      "clear": true,
+      "h": 478
      },
      {
       "src": "komik-3.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 373
+      "clear": true,
+      "h": 478
      },
      {
       "src": "komik-4.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 358
+      "clear": true,
+      "h": 478
      }
     ],
-    "endBack": true
+    "endBack": true,
+    "views": 2,
+    "imgWidthPx": [
+     320,
+     320
+    ]
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "rak buku: gambar komik cukup besar (≥ 150 px lebar per halaman)",
+   "pass": true,
+   "info": {
+    "imgWidthPx": [
+     320,
+     320
+    ],
+    "views": 2
    }
   },
   {
@@ -488,7 +505,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 17.1
+    "p95": 16.9
    }
   },
   {
@@ -690,7 +707,7 @@
    "pass": true,
    "info": {
     "pg1": "Hujan sore. Si oranye bangun dari tidur siang.",
-    "pg2": "Dia bawa payungnya keliling."
+    "pg2": "Ada payung kuning jatuh."
    }
   },
   {
@@ -885,7 +902,7 @@
   },
   {
    "view": "landscape",
-   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah/samping gambar (tidak menutupi), selesai kembali ke rak",
    "pass": true,
    "info": {
     "pages": [
@@ -893,32 +910,53 @@
       "src": "komik-1.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 186
+      "clear": true,
+      "h": 223
      },
      {
       "src": "komik-2.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 199
+      "clear": true,
+      "h": 223
      },
      {
       "src": "komik-3.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 186
+      "clear": true,
+      "h": 223
      },
      {
       "src": "komik-4.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 186
+      "clear": true,
+      "h": 223
      }
     ],
-    "endBack": true
+    "endBack": true,
+    "views": 4,
+    "imgWidthPx": [
+     167,
+     167,
+     167,
+     167
+    ]
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "rak buku: gambar komik cukup besar (≥ 150 px lebar per halaman)",
+   "pass": true,
+   "info": {
+    "imgWidthPx": [
+     167,
+     167,
+     167,
+     167
+    ],
+    "views": 4
    }
   },
   {
@@ -963,7 +1001,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 17.1
+    "p95": 17
    }
   },
   {
@@ -971,6 +1009,25 @@
    "name": "tanpa error JavaScript",
    "pass": true,
    "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "aset adegan: pemanasan cache ringan sebelum adegan dibuka (1 varian jendela, tanpa halaman komik, ≤ 1,5 MB, tanpa gambar didekode)",
+   "pass": true,
+   "info": {
+    "kb": 1124,
+    "files": [
+     "window/base-pagi.webp 235KB",
+     "window/closed.webp 237KB",
+     "bookshelf/base.webp 171KB",
+     "table/base.webp 266KB",
+     "table/poured.webp 27KB",
+     "table/candleoff.webp 37KB",
+     "photowall/base.webp 125KB",
+     "photowall/neonoff.webp 26KB"
+    ],
+    "decodedImgs": 0
+   }
   },
   {
    "view": "portrait",
@@ -1165,7 +1222,7 @@
    "pass": true,
    "info": {
     "pg1": "Hujan sore. Si oranye bangun dari tidur siang.",
-    "pg2": "Dia bawa payungnya keliling."
+    "pg2": "Ada payung kuning jatuh."
    }
   },
   {
@@ -1360,7 +1417,7 @@
   },
   {
    "view": "portrait",
-   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak",
+   "name": "rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah/samping gambar (tidak menutupi), selesai kembali ke rak",
    "pass": true,
    "info": {
     "pages": [
@@ -1368,32 +1425,53 @@
       "src": "komik-1.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 206
+      "clear": true,
+      "h": 421
      },
      {
       "src": "komik-2.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 220
+      "clear": true,
+      "h": 421
      },
      {
       "src": "komik-3.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 206
+      "clear": true,
+      "h": 421
      },
      {
       "src": "komik-4.webp",
       "ok": true,
       "cap": true,
-      "below": true,
-      "h": 206
+      "clear": true,
+      "h": 421
      }
     ],
-    "endBack": true
+    "endBack": true,
+    "views": 4,
+    "imgWidthPx": [
+     285,
+     285,
+     285,
+     285
+    ]
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "rak buku: gambar komik cukup besar (≥ 150 px lebar per halaman)",
+   "pass": true,
+   "info": {
+    "imgWidthPx": [
+     285,
+     285,
+     285,
+     285
+    ],
+    "views": 4
    }
   },
   {
@@ -1438,7 +1516,7 @@
    "pass": true,
    "info": {
     "median": 16.7,
-    "p95": 17.1
+    "p95": 16.9
    }
   },
   {

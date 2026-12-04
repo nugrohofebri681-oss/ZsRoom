@@ -28,6 +28,16 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
     const shot = n => p.screenshot({ path: path.join(OUT, `${view}-${n}.png`) });
     const reset = () => p.evaluate(() => { dialog = null; di = 0; for (const k in keys) keys[k] = false; P.pose = 'stand'; P.moving = false; });
     await shot('1-mulai');
+    // mobile asset budget: before any scene opens, only the HTTP cache is warmed (one window base,
+    // no comic pages), and no scene image is decoded or held
+    if (view === 'portrait') {
+      await p.waitForTimeout(7000);
+      const net = await p.evaluate(() => performance.getEntriesByType('resource').filter(e => e.name.includes('/assets/kamar/scene/') && !e.name.endsWith('.json')).map(e => ({ f: e.name.split('/scene/')[1], kb: Math.round(e.encodedBodySize / 1024) })));
+      const imgs = await p.evaluate(() => [...document.images].filter(i => i.src.includes('/assets/kamar/scene/')).length);
+      const kb = net.reduce((a, b) => a + b.kb, 0);
+      ok(view, 'aset adegan: pemanasan cache ringan sebelum adegan dibuka (1 varian jendela, tanpa halaman komik, ≤ 1,5 MB, tanpa gambar didekode)',
+        net.filter(x => /window\/base-/.test(x.f)).length === 1 && !net.some(x => /pages\//.test(x.f)) && kb <= 1536 && imgs === 0, { kb, files: net.map(x => x.f + ' ' + x.kb + 'KB'), decodedImgs: imgs });
+    }
 
     // atlases loaded
     ok(view, 'semua atlas outfit termuat', await p.evaluate(o => o.every(k => ZV2.manifest.outfits[k]), OUTFITS));
@@ -250,14 +260,20 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
     const spread = () => p.evaluate(() => [...document.querySelectorAll('.zsBook .zsPage')].map(pg => {
       const im = pg.querySelector('img'), cap = pg.querySelector('.cap'); if (!im) return null;
       const ir = im.getBoundingClientRect(), cr = cap.getBoundingClientRect();
-      return { src: im.src.split('/').pop(), ok: im.naturalWidth > 0, cap: cap.textContent.length > 4, below: cr.top >= ir.bottom - 1, h: Math.round(ir.height) };
+      return { src: im.src.split('/').pop(), ok: im.naturalWidth > 0, cap: cap.textContent.length > 4, clear: cr.top >= ir.bottom - 1 || cr.left >= ir.right - 1, h: Math.round(ir.height) };
     }));
-    const sp1 = await spread(); await shot('art-komik-1'); await p.click('#zsScene [data-act=next]'); await loaded(); await p.waitForTimeout(450);
-    const sp2 = await spread(); await shot('art-komik-2');
-    await p.click('#zsScene [data-act=next]'); await p.waitForTimeout(200);
-    const endBack = await p.evaluate(() => !document.querySelector('.zsBook') && ZScene.id === 'bookshelf' && document.querySelector('#zsScene .zsHots').style.visibility === '');
-    const pages = [...sp1, ...sp2].filter(Boolean);
-    ok(view, 'rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah gambar (tidak menutupi), selesai kembali ke rak', pages.map(x => x.src).join() === 'komik-1.webp,komik-2.webp,komik-3.webp,komik-4.webp' && pages.every(x => x.ok && x.cap && x.below && x.h >= 80) && endBack, { pages, endBack });
+    // page through to the end (two pages per spread, one per view on narrow phones)
+    const pages = [], sizes = []; let views = 0, endBack = false;
+    for (let i = 0; i < 6; i++) {
+      const sp = (await spread()).filter(Boolean); if (!sp.length) break; pages.push(...sp); views++;
+      sizes.push(await p.evaluate(() => Math.round(document.querySelector('.zsBook .zsPage img').getBoundingClientRect().width)));
+      if (i < 2) await shot('art-komik-' + (i + 1));
+      await p.click('#zsScene [data-act=next]'); await loaded(); await p.waitForTimeout(450);
+      endBack = await p.evaluate(() => !document.querySelector('.zsBook') && ZScene.id === 'bookshelf' && document.querySelector('#zsScene .zsHots').style.visibility === '');
+      if (endBack) break;
+    }
+    ok(view, 'rak buku: 4 halaman komik bergambar termuat berurutan, teks di bawah/samping gambar (tidak menutupi), selesai kembali ke rak', pages.map(x => x.src).join() === 'komik-1.webp,komik-2.webp,komik-3.webp,komik-4.webp' && pages.every(x => x.ok && x.cap && x.clear && x.h >= 80) && endBack, { pages, endBack, views, imgWidthPx: sizes });
+    ok(view, 'rak buku: gambar komik cukup besar (≥ 150 px lebar per halaman)', Math.min(...sizes) >= 150, { imgWidthPx: sizes, views });
     await clickHot('novel'); await p.waitForTimeout(300);
     const orn = await p.evaluate(() => { const i = document.querySelector('.zsBook img.orn'); return !!i && i.complete && i.naturalWidth > 0; });
     ok(view, 'rak buku: novel tetap teks, dengan hiasan bab dari Codex', orn);

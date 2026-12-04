@@ -1,0 +1,102 @@
+[
+ {
+  "view": "desktop",
+  "v": "A",
+  "dialog": [
+   300,
+   666,
+   680,
+   118
+  ],
+  "port": [
+   314,
+   674,
+   96,
+   96
+  ],
+  "img": [
+   316,
+   676,
+   92,
+   92
+  ],
+  "src": "../../art/submissions/p1-portrait/zila/netral-192.webp",
+  "temp": "",
+  "errs": []
+ },
+ {
+  "view": "desktop",
+  "v": "B",
+  "dialog": [
+   300,
+   666,
+   680,
+   118
+  ],
+  "port": [
+   314,
+   674,
+   96,
+   96
+  ],
+  "img": [
+   316,
+   676,
+   92,
+   92
+  ],
+  "src": "../../art/submissions/p1-portrait/zila/r2/netral-192.webp",
+  "temp": "",
+  "errs": []
+ },
+ {
+  "view": "mobile",
+  "v": "A",
+  "dialog": [
+   8,
+   578,
+   374,
+   82
+  ],
+  "port": [
+   19,
+   585,
+   64,
+   64
+  ],
+  "img": [
+   21,
+   587,
+   60,
+   60
+  ],
+  "src": "../../art/submissions/p1-portrait/zila/netral-192.webp",
+  "temp": "",
+  "errs": []
+ },
+ {
+  "view": "mobile",
+  "v": "B",
+  "dialog": [
+   8,
+   578,
+   374,
+   82
+  ],
+  "port": [
+   19,
+   585,
+   64,
+   64
+  ],
+  "img": [
+   21,
+   587,
+   60,
+   60
+  ],
+  "src": "../../art/submissions/p1-portrait/zila/r2/netral-192.webp",
+  "temp": "",
+  "errs": []
+ }
+]

@@ -39,6 +39,13 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
         net.filter(x => /window\/base-/.test(x.f)).length === 1 && !net.some(x => /pages\//.test(x.f)) && kb <= 1536 && imgs === 0, { kb, files: net.map(x => x.f + ' ' + x.kb + 'KB'), decodedImgs: imgs });
     }
 
+    // S2–S5: art approved by the owner, release not approved (recorded separately in the manifest)
+    if (view === 'desktop') {
+      const ap = JSON.parse(fs.readFileSync(path.join(__dirname, '../../assets/kamar/scene/manifest.json'), 'utf8')).scenes;
+      const rows = Object.entries(ap).map(([k, v]) => [k, v.approval && v.approval.art.approved === true, v.approval && v.approval.release.approved === false, v.approved === undefined]);
+      ok(view, 'manifest adegan: art disetujui pemilik, rilis belum (dicatat terpisah)', rows.length === 4 && rows.every(r => r[1] && r[2] && r[3]), rows);
+    }
+
     // atlases loaded
     ok(view, 'semua atlas outfit termuat', await p.evaluate(o => o.every(k => ZV2.manifest.outfits[k]), OUTFITS));
 

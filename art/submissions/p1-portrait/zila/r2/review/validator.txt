@@ -1,0 +1,27 @@
+Versi A
+PASS portrait.json ada, approved:false, eyeLine/chin/face diisi  {"eyeLine": 228, "chin": 321, "face": [207, 196, 163, 126], "approved": false}
+PASS minimal potret netral ada  ["netral"]
+PASS netral: master 512×512 RGBA  {"mode": "RGBA", "size": [512, 512], "hasAlpha": true}
+PASS netral: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)  0
+PASS netral: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)  511
+PASS netral: puncak kepala 3–12% dari atas  0.082
+PASS netral: garis mata 42% ±3%  0.445
+PASS netral: puncak→dagu 58% ±4%, dagu 66% ±4%  {"kepala": 0.545, "dagu": 0.627}
+PASS netral: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)  {"warna": 3998, "kulit": 0.573}
+PASS netral: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)  {"size": [192, 192], "alpha": true, "psnrA": 99.0, "psnrRGB": 37.3, "kb": 15.6}
+
+10/10 lolos
+
+Versi B
+PASS portrait.json ada, approved:false, eyeLine/chin/face diisi  {"eyeLine": 228, "chin": 321, "face": [207, 196, 163, 126], "approved": false}
+PASS minimal potret netral ada  ["netral"]
+PASS netral: master 512×512 RGBA  {"mode": "RGBA", "size": [512, 512], "hasAlpha": true}
+PASS netral: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)  0
+PASS netral: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)  511
+PASS netral: puncak kepala 3–12% dari atas  0.082
+PASS netral: garis mata 42% ±3%  0.445
+PASS netral: puncak→dagu 58% ±4%, dagu 66% ±4%  {"kepala": 0.545, "dagu": 0.627}
+PASS netral: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)  {"warna": 3971, "kulit": 0.575}
+PASS netral: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)  {"size": [192, 192], "alpha": true, "psnrA": 99.0, "psnrRGB": 37.4, "kb": 15.5}
+
+10/10 lolos

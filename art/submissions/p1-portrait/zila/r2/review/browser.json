@@ -1,0 +1,134 @@
+[
+  {
+    "variant": "A",
+    "viewport": {
+      "id": "desktop",
+      "width": 1280,
+      "height": 800,
+      "touch": false
+    },
+    "frame": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "portrait": {
+      "x": 316,
+      "y": 676,
+      "width": 92,
+      "height": 92
+    },
+    "dialogue": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    },
+    "source": {
+      "path": "/art/submissions/p1-portrait/zila/netral-192.webp",
+      "width": 192,
+      "height": 192
+    },
+    "errors": []
+  },
+  {
+    "variant": "B",
+    "viewport": {
+      "id": "desktop",
+      "width": 1280,
+      "height": 800,
+      "touch": false
+    },
+    "frame": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "portrait": {
+      "x": 316,
+      "y": 676,
+      "width": 92,
+      "height": 92
+    },
+    "dialogue": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    },
+    "source": {
+      "path": "/art/submissions/p1-portrait/zila/r2/netral-192.webp",
+      "width": 192,
+      "height": 192
+    },
+    "errors": []
+  },
+  {
+    "variant": "A",
+    "viewport": {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "touch": true
+    },
+    "frame": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "portrait": {
+      "x": 21,
+      "y": 587,
+      "width": 60,
+      "height": 60
+    },
+    "dialogue": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    },
+    "source": {
+      "path": "/art/submissions/p1-portrait/zila/netral-192.webp",
+      "width": 192,
+      "height": 192
+    },
+    "errors": []
+  },
+  {
+    "variant": "B",
+    "viewport": {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "touch": true
+    },
+    "frame": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "portrait": {
+      "x": 21,
+      "y": 587,
+      "width": 60,
+      "height": 60
+    },
+    "dialogue": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    },
+    "source": {
+      "path": "/art/submissions/p1-portrait/zila/r2/netral-192.webp",
+      "width": 192,
+      "height": 192
+    },
+    "errors": []
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "versionA": {
+    "master": "2561e962dae69965dbd874861419aa18125eee8b2e3e6ab8d06a1bba1b1a28a2",
+    "runtime": "5a572de71f3f3add0556d03e4224a33c2b8dcb38071995531b492982c156b509"
+  },
+  "versionB": {
+    "master": "bcae46d6af2e683434f57c01eb0a668a80bbba934aeaf360be5d07c52c521c92",
+    "runtime": "4d23361a9cf0ad451cab0028e5975955682060eb4e1dc5f0311d6a9c0ae2023c"
+  },
+  "masterSize": [
+    512,
+    512
+  ],
+  "alphaIdentical": true,
+  "changedRGBPixels": 9598,
+  "unchangedOutsidePatches": true,
+  "patches": [
+    {
+      "feature": "iris dekat",
+      "source": "source/retouch-02.png",
+      "center": [
+        264,
+        228
+      ],
+      "allowedRGBPixels": 1734
+    },
+    {
+      "feature": "iris jauh",
+      "source": "source/retouch-02.png",
+      "center": [
+        341,
+        227
+      ],
+      "allowedRGBPixels": 1191
+    },
+    {
+      "feature": "jepit kiri gambar",
+      "source": "source/retouch-02.png",
+      "center": [
+        151,
+        125
+      ],
+      "allowedRGBPixels": 4296
+    },
+    {
+      "feature": "jepit kanan gambar",
+      "source": "source/retouch-01.png",
+      "center": [
+        379,
+        118
+      ],
+      "allowedRGBPixels": 2652
+    }
+  ]
+}

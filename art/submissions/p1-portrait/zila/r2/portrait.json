@@ -1,0 +1,16 @@
+{
+  "who": "zila",
+  "outfit": "original",
+  "eyeLine": 228,
+  "chin": 321,
+  "face": [
+    207,
+    196,
+    163,
+    126
+  ],
+  "exprs": [
+    "netral"
+  ],
+  "approved": false
+}

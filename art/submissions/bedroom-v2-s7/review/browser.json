@@ -1,0 +1,36 @@
+[
+  {
+    "name": "desktop",
+    "width": 1280,
+    "height": 800,
+    "screenWidth": 600,
+    "states": [
+      "day",
+      "night",
+      "boot"
+    ],
+    "controls": [
+      "close",
+      "open",
+      "minimize"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android",
+    "width": 360,
+    "height": 800,
+    "screenWidth": 320,
+    "states": [
+      "day",
+      "night",
+      "boot"
+    ],
+    "controls": [
+      "close",
+      "open",
+      "minimize"
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,99 @@
+{
+ "folder": "art/submissions/p1-portrait/zila",
+ "checks": [
+  {
+   "name": "portrait.json ada, approved:false, eyeLine/chin/face diisi",
+   "pass": true,
+   "info": {
+    "eyeLine": 228,
+    "chin": 321,
+    "face": [
+     207,
+     196,
+     163,
+     126
+    ],
+    "approved": false
+   }
+  },
+  {
+   "name": "minimal potret netral ada",
+   "pass": true,
+   "info": [
+    "netral"
+   ]
+  },
+  {
+   "name": "netral: master 512×512 RGBA",
+   "pass": true,
+   "info": {
+    "mode": "RGBA",
+    "size": [
+     512,
+     512
+    ],
+    "hasAlpha": true
+   }
+  },
+  {
+   "name": "netral: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "netral: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)",
+   "pass": true,
+   "info": 511
+  },
+  {
+   "name": "netral: puncak kepala 3–12% dari atas",
+   "pass": true,
+   "info": 0.082
+  },
+  {
+   "name": "netral: garis mata 42% ±3%",
+   "pass": true,
+   "info": 0.445
+  },
+  {
+   "name": "netral: puncak→dagu 58% ±4%, dagu 66% ±4%",
+   "pass": true,
+   "info": {
+    "kepala": 0.545,
+    "dagu": 0.627
+   }
+  },
+  {
+   "name": "netral: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)",
+   "pass": true,
+   "info": {
+    "warna": 3998,
+    "kulit": 0.573
+   }
+  },
+  {
+   "name": "netral: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)",
+   "pass": true,
+   "info": {
+    "size": [
+     192,
+     192
+    ],
+    "alpha": true,
+    "psnrA": 99.0,
+    "psnrRGB": 37.3,
+    "kb": 15.6
+   }
+  }
+ ],
+ "exprs": {
+  "netral": {
+   "bbox": [
+    21,
+    42,
+    489,
+    511
+   ]
+  }
+ }
+}

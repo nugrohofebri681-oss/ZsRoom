@@ -1,0 +1,18 @@
+[
+  {
+    "name": "desktop",
+    "width": 1280,
+    "height": 800,
+    "portraitSize": 96,
+    "source": "../../art/submissions/p1-portrait/zila/netral-192.webp",
+    "errors": []
+  },
+  {
+    "name": "android",
+    "width": 390,
+    "height": 844,
+    "portraitSize": 64,
+    "source": "../../art/submissions/p1-portrait/zila/netral-192.webp",
+    "errors": []
+  }
+]

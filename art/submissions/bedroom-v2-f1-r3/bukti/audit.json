@@ -1,0 +1,284 @@
+{
+ "label": "base",
+ "cycleUnits": 60.0,
+ "unitsPerPx": 0.3862,
+ "dirs": {
+  "left": {
+   "cels": [
+    {
+     "cel": 0,
+     "p": [
+      -15.06,
+      -0.39
+     ],
+     "x": 73.0,
+     "row": 263,
+     "switch": true,
+     "along": 15.06,
+     "stance": 1
+    },
+    {
+     "cel": 1,
+     "p": [
+      -9.85,
+      0.0
+     ],
+     "x": 86.5,
+     "row": 264,
+     "switch": false,
+     "along": 9.85,
+     "stance": 1
+    },
+    {
+     "cel": 2,
+     "p": [
+      -5.02,
+      0.0
+     ],
+     "x": 99.0,
+     "row": 264,
+     "switch": false,
+     "along": 5.02,
+     "stance": 1
+    },
+    {
+     "cel": 3,
+     "p": [
+      -0.19,
+      -0.39
+     ],
+     "x": 111.5,
+     "row": 263,
+     "switch": false,
+     "along": 0.19,
+     "stance": 1
+    },
+    {
+     "cel": 4,
+     "p": [
+      5.02,
+      -0.39
+     ],
+     "x": 125.0,
+     "row": 263,
+     "switch": false,
+     "along": -5.02,
+     "stance": 1
+    },
+    {
+     "cel": 5,
+     "p": [
+      10.04,
+      -0.39
+     ],
+     "x": 138.0,
+     "row": 263,
+     "switch": false,
+     "along": -10.04,
+     "stance": 1
+    },
+    {
+     "cel": 6,
+     "p": [
+      -14.87,
+      -0.39
+     ],
+     "x": 73.5,
+     "row": 263,
+     "switch": true,
+     "along": 14.87,
+     "stance": 0
+    },
+    {
+     "cel": 7,
+     "p": [
+      -10.04,
+      0.0
+     ],
+     "x": 86.0,
+     "row": 264,
+     "switch": false,
+     "along": 10.04,
+     "stance": 0
+    },
+    {
+     "cel": 8,
+     "p": [
+      -5.02,
+      0.0
+     ],
+     "x": 99.0,
+     "row": 264,
+     "switch": false,
+     "along": 5.02,
+     "stance": 0
+    },
+    {
+     "cel": 9,
+     "p": [
+      0.19,
+      -0.39
+     ],
+     "x": 112.5,
+     "row": 263,
+     "switch": false,
+     "along": -0.19,
+     "stance": 0
+    },
+    {
+     "cel": 10,
+     "p": [
+      5.02,
+      0.0
+     ],
+     "x": 125.0,
+     "row": 264,
+     "switch": false,
+     "along": -5.02,
+     "stance": 0
+    },
+    {
+     "cel": 11,
+     "p": [
+      9.85,
+      -0.39
+     ],
+     "x": 137.5,
+     "row": 263,
+     "switch": false,
+     "along": -9.85,
+     "stance": 0
+    }
+   ],
+   "celUnits": 5.0,
+   "boundaryDriftU": 0.21,
+   "continuousDriftU": 5.03,
+   "stepsU": [
+    30.19,
+    29.81,
+    30.19,
+    29.81
+   ],
+   "stepRatio": 1.01,
+   "bobPx": 4,
+   "upperIoUvsIdle": {
+    "min": 0.94,
+    "mean": 0.973
+   },
+   "headIoUvsIdle": 1.0,
+   "torsoIoUvsIdle": {
+    "min": 0.806,
+    "max": 0.881
+   }
+  }
+ },
+ "transitions": {
+  "left": {
+   "stopPopByPhaseU": [
+    13.32,
+    8.12,
+    3.3,
+    1.55,
+    6.76,
+    11.78,
+    13.13,
+    8.31,
+    3.3,
+    1.93,
+    6.77,
+    11.59
+   ],
+   "stopPopMaxU": 13.32,
+   "startPopCurrentWorstU": 13.32,
+   "startPopProposedU": 13.13
+  },
+  "turns": {}
+ },
+ "speeds": [
+  {
+   "speed": 72,
+   "stepsPerSecond": 2.4,
+   "celsPerSecond": 14.4,
+   "msPerCel": 69.4,
+   "holdSlipU": 5.0
+  },
+  {
+   "speed": 90,
+   "stepsPerSecond": 3.0,
+   "celsPerSecond": 18.0,
+   "msPerCel": 55.6,
+   "holdSlipU": 5.0
+  },
+  {
+   "speed": 110,
+   "stepsPerSecond": 3.67,
+   "celsPerSecond": 22.0,
+   "msPerCel": 45.5,
+   "holdSlipU": 5.0
+  },
+  {
+   "speed": 165,
+   "stepsPerSecond": 5.5,
+   "celsPerSecond": 33.0,
+   "msPerCel": 30.3,
+   "holdSlipU": 5.0
+  }
+ ],
+ "transitionCels": {
+  "left": {
+   "settle-L": {
+    "headIoUvsIdle": 1.0,
+    "holdU": 0.19,
+    "endVsIdleU": 0.0
+   },
+   "settle-R": {
+    "headIoUvsIdle": 1.0,
+    "holdU": 0.19,
+    "endVsIdleU": 0.0
+   },
+   "start": {
+    "headIoUvsIdle": 1.0,
+    "fromIdleU": 1.74,
+    "intoCel0U": 1.22
+   },
+   "missing": []
+  }
+ },
+ "manifestCheck": {
+  "present": true,
+  "dirs": {
+   "left": {
+    "ok": true,
+    "problems": []
+   }
+  }
+ },
+ "gate": {
+  "speed": 110.0,
+  "thresholds": {
+   "boundaryDriftU": 1.0,
+   "holdSlipU": 5.0,
+   "stepRatio": 1.15,
+   "headIoUmin": 0.93,
+   "torsoIoUmax": 0.97,
+   "bobPx": [
+    2,
+    7
+   ],
+   "cadence": [
+    2.6,
+    3.8
+   ],
+   "reverseArtLimitU": 2.0
+  },
+  "fails": [],
+  "r3": {
+   "cels": 12,
+   "holdU": 2.0,
+   "endVsIdleU": 2.0,
+   "fromIdleU": 2.0,
+   "intoCel0U": 2.0,
+   "headIoUmin": 0.93
+  }
+ }
+}

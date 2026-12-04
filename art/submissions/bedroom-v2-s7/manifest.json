@@ -1,0 +1,148 @@
+{
+  "package": "S7",
+  "id": "zila-pc",
+  "approved": false,
+  "assets": [
+    {
+      "id": "wallpaper-day",
+      "file": "assets/wallpaper-day.webp",
+      "width": 1600,
+      "height": 1000,
+      "alpha": false,
+      "sha256": "33689f59c5349aca620f55ae9e1c5f8ce6fcc059d684973fea7091424910cc4b",
+      "source": "source/wallpaper-day.png"
+    },
+    {
+      "id": "wallpaper-night",
+      "file": "assets/wallpaper-night.webp",
+      "width": 1600,
+      "height": 1000,
+      "alpha": false,
+      "sha256": "112514127b0e0fd8b6c5e401859c4f36ef51fa18d49d403988f8c303a10588d1",
+      "source": "source/wallpaper-night.png"
+    },
+    {
+      "id": "boot",
+      "file": "assets/boot.webp",
+      "width": 1600,
+      "height": 1000,
+      "alpha": false,
+      "sha256": "ff90f8a82df9d18edc9add71dda46bec3f3d4bedfd166a42bf68d1bb16d66ff9",
+      "source": "source/boot.png"
+    },
+    {
+      "id": "icon-surat",
+      "file": "assets/icon-surat.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "38b80f34b5abb485762ea9c586a0256b1c95c92db41b37a07a17b810681fbef5",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "icon-game",
+      "file": "assets/icon-game.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "1a74c5776e09ecf7bbed877b4b47b557ce5b1f19b52136392a9717181170b445",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "icon-galeri",
+      "file": "assets/icon-galeri.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "81aa0fd583f63239a5e3a0daebd2fde195f79e5d53c7842fea529ae1b69a7f65",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "icon-catatan",
+      "file": "assets/icon-catatan.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "c3124ac76d87e87da795541b50c380913264d31be7766c1d428f27ef59424863",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "icon-musik",
+      "file": "assets/icon-musik.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "66958eccca5fb11f39ef9a38101e51cc844bd4b1291bd2e59f51901a6a9ad363",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "icon-fokus",
+      "file": "assets/icon-fokus.png",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "sha256": "a62528e89d2394f71d64b9ed1bae641b5ae1929e2237ac4f60453a5f5e955da9",
+      "source": "source/icons.png"
+    },
+    {
+      "id": "window-frame",
+      "file": "assets/window-frame.png",
+      "width": 256,
+      "height": 206,
+      "alpha": true,
+      "sha256": "beb479ac57a74306ce295717778398413f6505ca881b76f84bd3a3b81ea8b651",
+      "source": "source/window-controls.png",
+      "insets": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "center": "transparent"
+    },
+    {
+      "id": "button-close",
+      "file": "assets/button-close.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "sha256": "a1b08d61daf2653dc399f5705866d9b6d4f94dd154e91b749849060ba84676e5",
+      "source": "source/window-controls.png"
+    },
+    {
+      "id": "button-minimize",
+      "file": "assets/button-minimize.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "sha256": "f7baf71f2344825ce708e529ea7029d9b2fcb5cd193a27ff0b402e1f5d65cbcd",
+      "source": "source/window-controls.png"
+    },
+    {
+      "id": "cursor-arrow",
+      "file": "assets/cursor-arrow.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "sha256": "5ddfdbe30bf50499b0a9ce0f123ac29e326ae80af7a706a80f9c9b7374d5cbce",
+      "source": "source/window-controls.png",
+      "hotspot": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "cursor-hand",
+      "file": "assets/cursor-hand.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "sha256": "97688d1a7854f12e90c5737e09e16ea69f468373a602b015899f22c83c1d7b8c",
+      "source": "source/window-controls.png",
+      "hotspot": [
+        10,
+        2
+      ]
+    }
+  ]
+}

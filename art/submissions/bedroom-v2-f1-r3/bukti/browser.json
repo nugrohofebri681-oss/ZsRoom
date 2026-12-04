@@ -1,0 +1,42 @@
+[
+  {
+    "speed": 110,
+    "settle": "settle-L",
+    "dist": 86.16300000000012,
+    "slipMax": 3.9721919641429198,
+    "pops": [
+      {
+        "type": "start",
+        "cel": 0,
+        "rest": false,
+        "u": 13.32
+      },
+      {
+        "type": "stop",
+        "cel": 5,
+        "u": 11.78
+      }
+    ],
+    "errors": []
+  },
+  {
+    "speed": 165,
+    "settle": "settle-R",
+    "dist": 96.26100000000008,
+    "slipMax": 4.402000000000157,
+    "pops": [
+      {
+        "type": "start",
+        "cel": 0,
+        "rest": false,
+        "u": 13.32
+      },
+      {
+        "type": "stop",
+        "cel": 7,
+        "u": 8.31
+      }
+    ],
+    "errors": []
+  }
+]

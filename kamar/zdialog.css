@@ -29,4 +29,34 @@
 #zDialog .zdNext:empty,#zDialog.typing .zdNext{visibility:hidden}
 @keyframes zdNudge{50%{transform:translateY(2px);opacity:.55}}
 @media (max-width:520px),(max-height:420px){#zDialog{font-size:14px;padding:9px 12px 10px;min-height:74px}}
-@media (prefers-reduced-motion:reduce){#zDialog,#zDialog .zdNext{transition:none;animation:none}}
+
+/* ---- P1 portrait slot: bust on the left, name tag above the text, text on the right ----
+   --zdP is the portrait frame size (Art Bible §13 display size 96 px on desktop). The frame
+   sits inside the box, so the box never grows over the joystick / A button. */
+#zDialog{--zdP:96px}
+#zDialog.port{padding-left:calc(var(--zdP) + 28px);min-height:calc(var(--zdP) + 22px)}
+#zDialog.port .zdHead{left:calc(var(--zdP) + 22px)}
+#zDialog .zdPort{display:none}
+#zDialog.port .zdPort{display:block;box-sizing:border-box;position:absolute;left:11px;bottom:11px;width:var(--zdP);height:var(--zdP);border-radius:10px;
+  overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff6ec,#f1d6c0 62%,#e2b8a0);
+  border:2px solid var(--zd-edge);box-shadow:0 0 0 2px var(--zd-line) inset}
+#zDialog .zdLayer{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .18s ease}
+#zDialog .zdLayer.enter{opacity:0}
+#zDialog .zdLayer .zuPortrait.dlg{--s:calc(var(--zdP)*.66);transform:translateY(-4%)}
+#zDialog .zdLayer .zuPortrait.dlg .expr{bottom:calc(var(--s)*-.3)}
+/* approved art: the 192 px bust fills the frame, bottom edge on the frame edge */
+#zDialog .zdLayer.art{place-items:end center}
+#zDialog .zdLayer.art .zuPortrait{width:100%;height:100%;border-radius:0;background:none;box-shadow:none;transform:none}
+#zDialog .zdLayer.art .zuPortrait img{border-radius:0;object-fit:contain;object-position:50% 100%}
+#zDialog .zdLayer.art .zuPortrait .clip{display:none}
+#zDialog.bark{--zdP:56px}
+#zDialog.bark.port{min-height:calc(var(--zdP) + 18px);padding-left:calc(var(--zdP) + 24px)}
+#zDialog.bark .zdPort{left:9px;bottom:9px}
+@media (max-width:520px),(max-height:420px){
+  #zDialog{--zdP:64px}
+  #zDialog.port{padding-left:calc(var(--zdP) + 22px);min-height:calc(var(--zdP) + 18px)}
+  #zDialog.port .zdPort{left:8px;bottom:8px}
+  #zDialog.port .zdHead{left:calc(var(--zdP) + 16px)}
+  #zDialog.bark{--zdP:44px}
+}
+@media (prefers-reduced-motion:reduce){#zDialog,#zDialog .zdNext,#zDialog .zdLayer{transition:none;animation:none}}

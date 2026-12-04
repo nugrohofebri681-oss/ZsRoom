@@ -324,12 +324,16 @@
   let zdPlaced = 0;
   function syncBubble(now) {
     if (!mode.room) return;
-    const line = dialog ? dialog[di] : null;
-    const want = line ? 'd:' + di + ':' + line : (say && now < say.until && !vBusy()) ? 's:' + say.text : '';
+    // a line is a string or { speaker, expr, text } (kamar/dialog.js); no expr = 'netral'
+    const raw = dialog ? dialog[di] : null;
+    const line = raw == null ? null : typeof raw === 'object' ? raw : { text: raw };
+    const want = line ? 'd:' + di + ':' + (line.speaker || '') + ':' + (line.expr || '') + ':' + line.text
+      : (say && now < say.until && !vBusy()) ? 's:' + say.text : '';
     if (want !== dialogShown) {
       dialogShown = want;
-      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }) });
-      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || moodExpr(), size: 'xs', label: false }) });
+      if (line) ZDialog.say({ speaker: line.speaker || 'Zila', expr: line.expr || 'netral', text: line.text });
+      // remarks keep following mood (tired -> capek) unless the caller named an expression
+      else if (want) ZDialog.bark({ speaker: 'Zila', expr: say.expr || moodExpr(), text: say.text, ms: say.until - now });
       else if (ZDialog.open) ZDialog.hide();
       deckIdle(true);
     }

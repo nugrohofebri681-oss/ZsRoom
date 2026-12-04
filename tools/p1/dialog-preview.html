@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P1 Potret Dialog</title>
+<link rel="stylesheet" href="../../kamar/ui.css">
+<link rel="stylesheet" href="../../kamar/zdialog.css">
+<style>
+  /* Isolated preview of the bottom dialogue box with portraits (P1). Not part of the game. */
+  html,body{margin:0;height:100%;background:#1b1118;color:#f6e9ef;font:14px/1.4 system-ui,sans-serif}
+  #bar{position:fixed;left:0;right:0;top:0;z-index:9000;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#120b10e8}
+  #bar button,#bar select{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #6b465f;background:#2a1a25;color:inherit}
+  #bar .tag{padding:2px 8px;border-radius:9px;background:#c4557a;color:#fff;font-weight:700;font-size:12px}
+  #bar #note{opacity:.75;font-size:12px}
+  #shell{position:fixed;left:0;right:0;bottom:0;top:var(--barH,44px);overflow:hidden}
+  #stage{position:absolute;inset:0;background:#2a1a25 url(../../assets/kamar/latar-kamar-bersih.webp) center/cover no-repeat}
+  #joystickZone,#mobileActions{position:absolute;display:none;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55}
+  #joystickZone{left:18px;bottom:22px;width:150px;height:150px}
+  #mobileActions{right:20px;bottom:28px;width:84px;height:84px;display:none;place-items:center;font:800 26px system-ui;color:#fff}
+  body.touch #joystickZone{display:block} body.touch #mobileActions{display:grid}
+  #log{position:absolute;right:8px;top:8px;max-width:300px;padding:6px 8px;border-radius:8px;background:#0009;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="tag">P1 · pratinjau</span>
+  <button id="go">▶ Mulai percakapan</button>
+  <select id="expr" aria-label="Ekspresi">
+    <option>netral</option><option>senang</option><option>malu</option><option>fokus</option><option>capek</option><option>sedih</option><option>kaget</option>
+  </select>
+  <button id="one">Satu baris</button>
+  <button id="bark">Bark</button>
+  <label><input type="checkbox" id="touch"> kontrol sentuh</label>
+  <span id="note"></span>
+</div>
+<div id="shell">
+  <div id="stage"></div>
+  <div id="joystickZone"></div>
+  <div id="mobileActions">A</div>
+  <div id="log"></div>
+</div>
+<script>
+  // the base game owns these; the preview has no overlays to lock
+  var vBegin = function () {}, vEnd = function () {}, vBusy = function () { return false; }, lines = {};
+</script>
+<script src="../../kamar/dialog.js"></script>
+<script src="../../kamar/ui.js"></script>
+<script src="../../kamar/zdialog.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  document.documentElement.style.setProperty('--barH', $('bar').offsetHeight + 'px');
+  addEventListener('resize', () => document.documentElement.style.setProperty('--barH', $('bar').offsetHeight + 'px'));
+
+  // ?potret=<folder>/ loads Codex submissions named {expr}-192.webp for review (not approved art).
+  // Without it every speaker shows the monogram crest, the temporary placeholder.
+  const src = q.get('potret');
+  const note = $('note');
+  note.textContent = src ? 'potret: ' + src + ' (kiriman, belum disetujui)' : 'potret: crest sementara (art P1 belum ada)';
+  if (src) ZDialog.EXPRS.forEach(e => {
+    const url = src.replace(/\/?$/, '/') + e + '-192.webp', i = new Image();
+    i.onload = () => { ZUI.PORTRAITS.zila[e] = url; };
+    i.src = url;
+  });
+
+  const touch = $('touch');
+  touch.checked = matchMedia('(pointer:coarse)').matches || q.has('touch');
+  const syncTouch = () => { document.body.classList.toggle('touch', touch.checked); ZDialog.place(); };
+  touch.onchange = syncTouch; syncTouch();
+
+  let convo = null, i = 0;
+  const log = $('log');
+  const show = () => {
+    const l = convo[i];
+    ZDialog.say(l);
+    log.textContent = (i + 1) + '/' + convo.length + '  ' + (ZDialog.speakerId || '') + ' · ' + (ZDialog.expr || '-');
+  };
+  ZDialog.configure({
+    host: $('shell'),
+    viewport: () => { const r = $('stage').getBoundingClientRect(), h = $('shell').getBoundingClientRect(); return { left: r.left - h.left, top: r.top - h.top, width: r.width, height: r.height }; },
+    avoid: () => touch.checked ? [$('joystickZone'), $('mobileActions')] : [],
+    onAdvance: () => { if (!convo) return; i++; if (i >= convo.length) { convo = null; ZDialog.hide(); log.textContent = 'selesai'; } else show(); },
+    hint: () => touch.checked ? 'ketuk / A ▸' : 'E / klik ▸',
+  });
+  const start = () => { convo = ZILA_LINES.p1Demo; i = 0; show(); };
+  $('go').onclick = start;
+  $('one').onclick = () => { convo = [{ speaker: 'Zila', expr: $('expr').value, text: 'Hehe, lucu yaa.' }]; i = 0; show(); };
+  $('bark').onclick = () => { convo = null; ZDialog.bark({ speaker: 'Zila', expr: $('expr').value, text: 'Hmm.. anget.', ms: 2600 }); };
+  $('mobileActions').onclick = () => ZDialog.tap();
+  addEventListener('keydown', e => { if (['KeyE', 'Space', 'Enter'].includes(e.code) && ZDialog.kind === 'say') { e.preventDefault(); ZDialog.tap(); } });
+  window.P1 = { start, get i() { return i; }, get convo() { return convo; } };
+  if (!q.has('idle')) setTimeout(start, 300);
+})();
+</script>
+</body>
+</html>

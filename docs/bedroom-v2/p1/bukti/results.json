@@ -1,0 +1,651 @@
+{
+ "passed": 57,
+ "failed": 0,
+ "results": [
+  {
+   "view": "desktop",
+   "name": "layout: potret kiri, nama di atas, teks di kanan",
+   "pass": true,
+   "info": {
+    "port": {
+     "l": 314,
+     "t": 594.3439331054688,
+     "r": 410,
+     "b": 690.3439331054688,
+     "w": 96,
+     "h": 96
+    },
+    "text": {
+     "l": 427,
+     "t": 605.3439331054688,
+     "r": 961,
+     "b": 648.8439331054688,
+     "w": 534,
+     "h": 43.5
+    },
+    "head": {
+     "l": 421,
+     "t": 574.3439331054688,
+     "r": 472.4375,
+     "b": 600.3439331054688,
+     "w": 51.4375,
+     "h": 26
+    }
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "kotak di bawah, di dalam layar, tidak menutupi joystick / tombol A",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 300,
+     "t": 586.3439331054688,
+     "r": 980,
+     "b": 704.3439331054688,
+     "w": 680,
+     "h": 118
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "ukuran potret responsif (desktop 96 px, HP 64 px) dan teks ≥ 14 px",
+   "pass": true,
+   "info": {
+    "port": 96,
+    "font": 15
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "placeholder crest ditandai sementara (data-temp)",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
+   "pass": true,
+   "info": {
+    "a": 17,
+    "cps": 42.26752859272036,
+    "b": 77,
+    "len": 77,
+    "vA": "hidden",
+    "vB": "visible",
+    "typing": false
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "desktop",
+   "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
+   "pass": true,
+   "info": {
+    "rectJump": 0
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
+   "pass": true,
+   "info": {
+    "during": 2,
+    "opNew": 0.0840444,
+    "after": 1,
+    "swap": 1,
+    "febriExpr": "netral",
+    "who": "febri"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
+   "pass": true
+  },
+  {
+   "view": "desktop",
+   "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
+   "pass": true,
+   "info": {
+    "a": "netral",
+    "aSpk": "Zila",
+    "b": "netral",
+    "n1": 6,
+    "n2": 6,
+    "c": "senang"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
+   "pass": true,
+   "info": {
+    "w": 56,
+    "nx": "",
+    "open": false,
+    "expr": "capek"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
+   "pass": true,
+   "info": {
+    "img": true,
+    "label": false,
+    "temp": "",
+    "fill": "92x92 / 92",
+    "srcExpr": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
+   "pass": true,
+   "info": {
+    "layers": 1,
+    "full": true
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "game: baris kucing memakai expr dari data (netral, senang, senang) dan teks benar",
+   "pass": true,
+   "info": [
+    {
+     "expr": "netral",
+     "text": "Meow~"
+    },
+    {
+     "expr": "senang",
+     "text": "Kenapa, Oyen? Laper ya?"
+    },
+    {
+     "expr": "senang",
+     "text": "Iyaa iyaa, bntr."
+    }
+   ]
+  },
+  {
+   "view": "desktop",
+   "name": "game: kotak dialog di bawah, potret tidak menimpa teks, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 300,
+     "t": 586,
+     "r": 980,
+     "b": 704,
+     "w": 680,
+     "h": 118
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "baris objek tetap terbaca sebagai teks di jalur lama (String())",
+   "pass": true,
+   "info": "Hmm.. kok ga ngantuk ya. | Hehe, lumayan lah hari ini."
+  },
+  {
+   "view": "desktop",
+   "name": "game: bark dari ZR.sayLine memakai ekspresi yang diminta",
+   "pass": true,
+   "info": {
+    "kind": "bark",
+    "expr": "senang"
+   }
+  },
+  {
+   "view": "desktop",
+   "name": "tanpa error halaman",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "landscape",
+   "name": "layout: potret kiri, nama di atas, teks di kanan",
+   "pass": true,
+   "info": {
+    "port": {
+     "l": 191,
+     "t": 269.17376708984375,
+     "r": 255,
+     "b": 333.17376708984375,
+     "w": 64,
+     "h": 64
+    },
+    "text": {
+     "l": 269,
+     "t": 280.17376708984375,
+     "r": 669,
+     "b": 320.76751708984375,
+     "w": 400,
+     "h": 40.59375
+    },
+    "head": {
+     "l": 263,
+     "t": 250.1737518310547,
+     "r": 314.4375,
+     "b": 276.17376708984375,
+     "w": 51.4375,
+     "h": 26.000015258789062
+    }
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "kotak di bawah, di dalam layar, tidak menutupi joystick / tombol A",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 180,
+     "t": 262.17376708984375,
+     "r": 684,
+     "b": 344.17376708984375,
+     "w": 504,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "ukuran potret responsif (desktop 96 px, HP 64 px) dan teks ≥ 14 px",
+   "pass": true,
+   "info": {
+    "port": 64,
+    "font": 14
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "placeholder crest ditandai sementara (data-temp)",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
+   "pass": true,
+   "info": {
+    "a": 18,
+    "cps": 44.76498383490842,
+    "b": 77,
+    "len": 77,
+    "vA": "hidden",
+    "vB": "visible",
+    "typing": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "landscape",
+   "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
+   "pass": true,
+   "info": {
+    "rectJump": 0
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
+   "pass": true,
+   "info": {
+    "during": 2,
+    "opNew": 0.0835767,
+    "after": 1,
+    "swap": 1,
+    "febriExpr": "netral",
+    "who": "febri"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
+   "pass": true
+  },
+  {
+   "view": "landscape",
+   "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
+   "pass": true,
+   "info": {
+    "a": "netral",
+    "aSpk": "Zila",
+    "b": "netral",
+    "n1": 6,
+    "n2": 6,
+    "c": "senang"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
+   "pass": true,
+   "info": {
+    "w": 44,
+    "nx": "",
+    "open": false,
+    "expr": "capek"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
+   "pass": true,
+   "info": {
+    "img": true,
+    "label": false,
+    "temp": "",
+    "fill": "60x60 / 60",
+    "srcExpr": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
+   "pass": true,
+   "info": {
+    "layers": 1,
+    "full": true
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "game: baris kucing memakai expr dari data (netral, senang, senang) dan teks benar",
+   "pass": true,
+   "info": [
+    {
+     "expr": "netral",
+     "text": "Meow~"
+    },
+    {
+     "expr": "senang",
+     "text": "Kenapa, Oyen? Laper ya?"
+    },
+    {
+     "expr": "senang",
+     "text": "Iyaa iyaa, bntr."
+    }
+   ]
+  },
+  {
+   "view": "landscape",
+   "name": "game: kotak dialog di bawah, potret tidak menimpa teks, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 141,
+     "t": 267,
+     "r": 659.390625,
+     "b": 349,
+     "w": 518.390625,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "baris objek tetap terbaca sebagai teks di jalur lama (String())",
+   "pass": true,
+   "info": "Hmm.. kok ga ngantuk ya. | Hehe, lumayan lah hari ini."
+  },
+  {
+   "view": "landscape",
+   "name": "game: bark dari ZR.sayLine memakai ekspresi yang diminta",
+   "pass": true,
+   "info": {
+    "kind": "bark",
+    "expr": "senang"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "tanpa error halaman",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "layout: potret kiri, nama di atas, teks di kanan",
+   "pass": true,
+   "info": {
+    "port": {
+     "l": 19,
+     "t": 585.6363525390625,
+     "r": 83,
+     "b": 649.6363525390625,
+     "w": 64,
+     "h": 64
+    },
+    "text": {
+     "l": 97,
+     "t": 596.6363525390625,
+     "r": 367,
+     "b": 637.2301025390625,
+     "w": 270,
+     "h": 40.59375
+    },
+    "head": {
+     "l": 91,
+     "t": 566.6363525390625,
+     "r": 142.4375,
+     "b": 592.6363525390625,
+     "w": 51.4375,
+     "h": 26
+    }
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "kotak di bawah, di dalam layar, tidak menutupi joystick / tombol A",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 8,
+     "t": 578.6363525390625,
+     "r": 382,
+     "b": 660.6363525390625,
+     "w": 374,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ukuran potret responsif (desktop 96 px, HP 64 px) dan teks ≥ 14 px",
+   "pass": true,
+   "info": {
+    "port": 64,
+    "font": 14
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "placeholder crest ditandai sementara (data-temp)",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
+   "pass": true,
+   "info": {
+    "a": 17,
+    "cps": 42.32013940749843,
+    "b": 77,
+    "len": 77,
+    "vA": "hidden",
+    "vB": "visible",
+    "typing": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
+   "pass": true,
+   "info": {
+    "rectJump": 0
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
+   "pass": true,
+   "info": {
+    "during": 2,
+    "opNew": 0.0832549,
+    "after": 1,
+    "swap": 1,
+    "febriExpr": "netral",
+    "who": "febri"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
+   "pass": true,
+   "info": {
+    "a": "netral",
+    "aSpk": "Zila",
+    "b": "netral",
+    "n1": 6,
+    "n2": 6,
+    "c": "senang"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
+   "pass": true,
+   "info": {
+    "w": 44,
+    "nx": "",
+    "open": false,
+    "expr": "capek"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
+   "pass": true,
+   "info": {
+    "img": true,
+    "label": false,
+    "temp": "",
+    "fill": "60x60 / 60",
+    "srcExpr": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
+   "pass": true,
+   "info": {
+    "layers": 1,
+    "full": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "game: baris kucing memakai expr dari data (netral, senang, senang) dan teks benar",
+   "pass": true,
+   "info": [
+    {
+     "expr": "netral",
+     "text": "Meow~"
+    },
+    {
+     "expr": "senang",
+     "text": "Kenapa, Oyen? Laper ya?"
+    },
+    {
+     "expr": "senang",
+     "text": "Iyaa iyaa, bntr."
+    }
+   ]
+  },
+  {
+   "view": "portrait",
+   "name": "game: kotak dialog di bawah, potret tidak menimpa teks, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 8,
+     "t": 518,
+     "r": 382,
+     "b": 600,
+     "w": 374,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "baris objek tetap terbaca sebagai teks di jalur lama (String())",
+   "pass": true,
+   "info": "Hmm.. kok ga ngantuk ya. | Hehe, lumayan lah hari ini."
+  },
+  {
+   "view": "portrait",
+   "name": "game: bark dari ZR.sayLine memakai ekspresi yang diminta",
+   "pass": true,
+   "info": {
+    "kind": "bark",
+    "expr": "senang"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "tanpa error halaman",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

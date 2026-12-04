@@ -14,18 +14,18 @@
 const ZILA_LINES = {
   // short lines for objects that only talk (the base game's `lines` table)
   base: {
-    bed: ['Hmm.. kok ga ngantuk ya.'],
+    bed: [{ expr: 'capek', text: 'Hmm.. kok ga ngantuk ya.' }],
     nightstand: ['Lampunya masih anget.'],
     window: ['Kotanya masih nyala semua.'],
-    vanity: ['Okee, dandan bntr.'],
-    wardrobe: ['Bajunya banyak, bingung milihnya.'],
-    mirror: ['Hehe, lumayan lah hari ini.'],
+    vanity: [{ expr: 'senang', text: 'Okee, dandan bntr.' }],
+    wardrobe: [{ expr: 'fokus', text: 'Bajunya banyak, bingung milihnya.' }],
+    mirror: [{ expr: 'malu', text: 'Hehe, lumayan lah hari ini.' }],
     desk: ['Meja belajar.', 'Laptop, buku, catatan.. lengkap.'],
     bookshelf: ['Rak buku. Nanti diisi lagi.'],
-    cat: ['Meow~', 'Kenapa, Oyen? Laper ya?', 'Iyaa iyaa, bntr.'],
+    cat: ['Meow~', { expr: 'senang', text: 'Kenapa, Oyen? Laper ya?' }, { expr: 'senang', text: 'Iyaa iyaa, bntr.' }],
     catbed: ['Zzz.. purrr..', 'Yang ini tidur terus dari tadi.'],
     table: ['Lilin sama tanaman kecil. Adem.'],
-    door: ['Pintu keluar.', 'Nanti dulu, di kamar aja.'],
+    door: ['Pintu keluar.', { expr: 'senang', text: 'Nanti dulu, di kamar aja.' }],
   },
   desk: ['Hmm.. bosen. Ngapain ya.', 'Buka laptop aja deh.'],
 
@@ -223,6 +223,30 @@ const ZILA_LINES = {
       neonOff: 'Neonnya dimatiin.', neonOn: 'Good vibes nyala lagi.',
     },
   },
+  // P1 portrait preview (tools/p1/dialog-preview.html): one short conversation that walks
+  // through all seven expressions. Febri has no portrait art yet: the crest stands in.
+  p1Demo: [
+    { speaker: 'Zila', expr: 'netral', text: 'Hmm, udah sore ternyata.' },
+    { expr: 'senang', text: 'Hehe, lucu yaa. Oyen tidur lagi.' },
+    { speaker: 'Febri', text: 'Lagi ngapain?' },
+    { speaker: 'Zila', expr: 'malu', text: 'Ga ngapa-ngapain kok. Cuma ngaca bntr.' },
+    { expr: 'fokus', text: 'Bntr, lagi nyusun catatan dulu.' },
+    { expr: 'capek', text: 'Aduh.. capek juga ya hari ini.' },
+    { expr: 'sedih', text: 'Tehnya udah dingin. Lupa diminum.' },
+    { expr: 'kaget', text: 'Eh! Lampunya mati sendiri?' },
+    { expr: 'senang', text: 'Oh, ketekan ternyata. Okee, aman.' },
+  ],
 };
+// Dialogue lines are strings or { speaker, expr, text } (ZDialog, P1 portraits). Without a
+// speaker the line is Zila's; without expr it is 'netral'. The old canvas box and the Mixue
+// log print lines with String(), so object lines also stringify to their text.
+(function textual(v) {
+  if (Array.isArray(v)) v.forEach(textual);
+  else if (v && typeof v === 'object') {
+    if (typeof v.text === 'string' && !Object.prototype.hasOwnProperty.call(v, 'toString'))
+      Object.defineProperty(v, 'toString', { value() { return this.text; } });
+    else Object.values(v).forEach(textual);
+  }
+})(ZILA_LINES);
 // Base object lines follow the same voice.
 if (typeof lines === 'object') Object.assign(lines, ZILA_LINES.base);

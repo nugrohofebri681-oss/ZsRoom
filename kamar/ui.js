@@ -8,7 +8,9 @@
  * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL. It is empty on
  * purpose: no canonical portrait art exists yet, so ZUI.portrait() draws a
  * monogram crest with the expression as a label. When Codex delivers approved
- * portraits, add their URLs here; nothing else has to change. Cropping the
+ * P1 portraits (docs/bedroom-v2/CODEX_BRIEF_P1_PORTRAIT.md), add their URLs
+ * here (assets/karakter/zila/portrait/{expr}-192.webp); the sheet crest, HUD
+ * avatar and the ZDialog portrait slot all pick them up, nothing else changes. Cropping the
  * full-body walk sprite is no longer used for the profile picture.
  *
  * Loaded after kamar/dialog.js and before room.js. Uses vBegin / vEnd from the

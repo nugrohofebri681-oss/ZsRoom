@@ -1,0 +1,1013 @@
+[
+ {
+  "view": "desktop",
+  "name": "skin S7 aktif; grid lama disembunyikan",
+  "pass": true,
+  "info": "none"
+ },
+ {
+  "view": "desktop",
+  "name": "6 ikon: Surat, Game, Galeri, Catatan, Musik, Fokus; art 128 px termuat",
+  "pass": true,
+  "info": [
+   "surat:true",
+   "game:true",
+   "galeri:true",
+   "catatan:true",
+   "musik:true",
+   "fokus:true"
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "13 tombol aplikasi asli tetap ada dengan fungsi aslinya",
+  "pass": true,
+  "info": 13
+ },
+ {
+  "view": "desktop",
+  "name": "ikon tidak terpotong: semua di dalam layar laptop",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "desktop",
+  "name": "target sentuh ikon ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    96,
+    112
+   ],
+   [
+    96,
+    112
+   ],
+   [
+    96,
+    112
+   ],
+   [
+    96,
+    112
+   ],
+   [
+    96,
+    112
+   ],
+   [
+    96,
+    112
+   ]
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "gambar ikon ≥ 48 px, label ≥ 12 px",
+  "pass": true,
+  "info": [
+   [
+    72,
+    13
+   ],
+   [
+    72,
+    13
+   ],
+   [
+    72,
+    13
+   ],
+   [
+    72,
+    13
+   ],
+   [
+    72,
+    13
+   ],
+   [
+    72,
+    13
+   ]
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "tombol tutup laptop ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   92.875,
+   44
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "wallpaper siang sesuai waktu (wallpaper komputer, bukan jendela kamar)",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-day.webp\")"
+ },
+ {
+  "view": "desktop",
+  "name": "tanpa scroll horizontal",
+  "pass": true
+ },
+ {
+  "view": "desktop",
+  "name": "Surat: jendela berisi 9 surat asli",
+  "pass": true,
+  "info": 9
+ },
+ {
+  "view": "desktop",
+  "name": "jendela aplikasi di dalam layar laptop",
+  "pass": true,
+  "info": {
+   "x": 546,
+   "y": 181,
+   "w": 480,
+   "h": 478,
+   "r": 1026,
+   "b": 659
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "kontrol jendela (kecilkan, tutup) ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    44,
+    44
+   ],
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "baris surat: tinggi ≥ 44 px, judul ≥ 13 px, sub ≥ 12 px",
+  "pass": true,
+  "info": {
+   "minH": 57.09375,
+   "font": 14,
+   "sub": 12
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "surat terbuka di penampil asli (iframe surat/...)",
+  "pass": true,
+  "info": {
+   "on": true,
+   "src": "surat/for-you-on-the-heavy-days.html"
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "kecilkan → chip di bilah status → buka lagi; tutup",
+  "pass": true,
+  "info": {
+   "a": {
+    "win": true,
+    "chip": true,
+    "chipH": 30
+   },
+   "b": {
+    "win": true,
+    "chip": true
+   },
+   "closed": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Game: SAYANG OS dan GAME CENTER, keduanya membuka SAYANG OS",
+  "pass": true,
+  "info": [
+   "openZApp('SAYANG OS')",
+   "openZApp('SAYANG OS')"
+  ]
+ },
+ {
+  "view": "desktop",
+  "name": "Catatan: DO_NOT_OPEN.txt tetap memunculkan toast aslinya",
+  "pass": true,
+  "info": {
+   "t": "📄DO_NOT_OPEN.txtdefinitely suspicious",
+   "toast": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Musik: ditandai sementara; jendela jujur bilang pemutar belum ada",
+  "pass": true,
+  "info": {
+   "temp": "1",
+   "text": "Pemutar musik belum ada di ZILA-PC.Ikon ini sudah dipasang; lagunya menyusul."
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Galeri: membuka Foto Kita (album yang sama), ZILA-PC tetap terbuka",
+  "pass": true,
+  "info": {
+   "open": true,
+   "pc": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "Fokus: menutup ZILA-PC dan membuka \"Fokus bentar\" di meja (fungsi yang sudah ada)",
+  "pass": true,
+  "info": {
+   "pc": false,
+   "sheet": true,
+   "text": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "layar boot tampil saat menyala lalu hilang sendiri",
+  "pass": true,
+  "info": {
+   "shown": true,
+   "gone": true
+  }
+ },
+ {
+  "view": "desktop",
+  "name": "malam: wallpaper malam",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-night.webp\")"
+ },
+ {
+  "view": "desktop",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel",
+  "name": "skin S7 aktif; grid lama disembunyikan",
+  "pass": true,
+  "info": "none"
+ },
+ {
+  "view": "ponsel",
+  "name": "6 ikon: Surat, Game, Galeri, Catatan, Musik, Fokus; art 128 px termuat",
+  "pass": true,
+  "info": [
+   "surat:true",
+   "game:true",
+   "galeri:true",
+   "catatan:true",
+   "musik:true",
+   "fokus:true"
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "13 tombol aplikasi asli tetap ada dengan fungsi aslinya",
+  "pass": true,
+  "info": 13
+ },
+ {
+  "view": "ponsel",
+  "name": "ikon tidak terpotong: semua di dalam layar laptop",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel",
+  "name": "target sentuh ikon ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    109,
+    100
+   ],
+   [
+    109,
+    100
+   ],
+   [
+    109,
+    100
+   ],
+   [
+    109,
+    100
+   ],
+   [
+    109,
+    100
+   ],
+   [
+    109,
+    100
+   ]
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "gambar ikon ≥ 48 px, label ≥ 12 px",
+  "pass": true,
+  "info": [
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ]
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "tombol tutup laptop ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   44,
+   44
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "wallpaper siang sesuai waktu (wallpaper komputer, bukan jendela kamar)",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-day.webp\")"
+ },
+ {
+  "view": "ponsel",
+  "name": "tanpa scroll horizontal",
+  "pass": true
+ },
+ {
+  "view": "ponsel",
+  "name": "Surat: jendela berisi 9 surat asli",
+  "pass": true,
+  "info": 9
+ },
+ {
+  "view": "ponsel",
+  "name": "jendela aplikasi di dalam layar laptop",
+  "pass": true,
+  "info": {
+   "x": 23.703125,
+   "y": 154.84375,
+   "w": 342.59375,
+   "h": 554.3125,
+   "r": 366.296875,
+   "b": 709.15625
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "kontrol jendela (kecilkan, tutup) ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    44,
+    44
+   ],
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "baris surat: tinggi ≥ 44 px, judul ≥ 13 px, sub ≥ 12 px",
+  "pass": true,
+  "info": {
+   "minH": 57.09375,
+   "font": 14,
+   "sub": 12
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "surat terbuka di penampil asli (iframe surat/...)",
+  "pass": true,
+  "info": {
+   "on": true,
+   "src": "surat/for-you-on-the-heavy-days.html"
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "kecilkan → chip di bilah status → buka lagi; tutup",
+  "pass": true,
+  "info": {
+   "a": {
+    "win": true,
+    "chip": true,
+    "chipH": 30
+   },
+   "b": {
+    "win": true,
+    "chip": true
+   },
+   "closed": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Game: SAYANG OS dan GAME CENTER, keduanya membuka SAYANG OS",
+  "pass": true,
+  "info": [
+   "openZApp('SAYANG OS')",
+   "openZApp('SAYANG OS')"
+  ]
+ },
+ {
+  "view": "ponsel",
+  "name": "Catatan: DO_NOT_OPEN.txt tetap memunculkan toast aslinya",
+  "pass": true,
+  "info": {
+   "t": "📄DO_NOT_OPEN.txtdefinitely suspicious",
+   "toast": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Musik: ditandai sementara; jendela jujur bilang pemutar belum ada",
+  "pass": true,
+  "info": {
+   "temp": "1",
+   "text": "Pemutar musik belum ada di ZILA-PC.Ikon ini sudah dipasang; lagunya menyusul."
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Galeri: membuka Foto Kita (album yang sama), ZILA-PC tetap terbuka",
+  "pass": true,
+  "info": {
+   "open": true,
+   "pc": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "Fokus: menutup ZILA-PC dan membuka \"Fokus bentar\" di meja (fungsi yang sudah ada)",
+  "pass": true,
+  "info": {
+   "pc": false,
+   "sheet": true,
+   "text": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "layar boot tampil saat menyala lalu hilang sendiri",
+  "pass": true,
+  "info": {
+   "shown": true,
+   "gone": true
+  }
+ },
+ {
+  "view": "ponsel",
+  "name": "malam: wallpaper malam",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-night.webp\")"
+ },
+ {
+  "view": "ponsel",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "skin S7 aktif; grid lama disembunyikan",
+  "pass": true,
+  "info": "none"
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "6 ikon: Surat, Game, Galeri, Catatan, Musik, Fokus; art 128 px termuat",
+  "pass": true,
+  "info": [
+   "surat:true",
+   "game:true",
+   "galeri:true",
+   "catatan:true",
+   "musik:true",
+   "fokus:true"
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "13 tombol aplikasi asli tetap ada dengan fungsi aslinya",
+  "pass": true,
+  "info": 13
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "ikon tidak terpotong: semua di dalam layar laptop",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "target sentuh ikon ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    99,
+    100
+   ],
+   [
+    99,
+    100
+   ],
+   [
+    99,
+    100
+   ],
+   [
+    99,
+    100
+   ],
+   [
+    99,
+    100
+   ],
+   [
+    99,
+    100
+   ]
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "gambar ikon ≥ 48 px, label ≥ 12 px",
+  "pass": true,
+  "info": [
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ],
+   [
+    60,
+    12.5
+   ]
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tombol tutup laptop ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   44,
+   44
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "wallpaper siang sesuai waktu (wallpaper komputer, bukan jendela kamar)",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-day.webp\")"
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tanpa scroll horizontal",
+  "pass": true
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Surat: jendela berisi 9 surat asli",
+  "pass": true,
+  "info": 9
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "jendela aplikasi di dalam layar laptop",
+  "pass": true,
+  "info": {
+   "x": 22.796875,
+   "y": 132.40625,
+   "w": 314.390625,
+   "h": 395.1875,
+   "r": 337.1875,
+   "b": 527.59375
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "kontrol jendela (kecilkan, tutup) ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    44,
+    44
+   ],
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "baris surat: tinggi ≥ 44 px, judul ≥ 13 px, sub ≥ 12 px",
+  "pass": true,
+  "info": {
+   "minH": 57.09375,
+   "font": 14,
+   "sub": 12
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "surat terbuka di penampil asli (iframe surat/...)",
+  "pass": true,
+  "info": {
+   "on": true,
+   "src": "surat/for-you-on-the-heavy-days.html"
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "kecilkan → chip di bilah status → buka lagi; tutup",
+  "pass": true,
+  "info": {
+   "a": {
+    "win": true,
+    "chip": true,
+    "chipH": 30
+   },
+   "b": {
+    "win": true,
+    "chip": true
+   },
+   "closed": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Game: SAYANG OS dan GAME CENTER, keduanya membuka SAYANG OS",
+  "pass": true,
+  "info": [
+   "openZApp('SAYANG OS')",
+   "openZApp('SAYANG OS')"
+  ]
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Catatan: DO_NOT_OPEN.txt tetap memunculkan toast aslinya",
+  "pass": true,
+  "info": {
+   "t": "📄DO_NOT_OPEN.txtdefinitely suspicious",
+   "toast": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Musik: ditandai sementara; jendela jujur bilang pemutar belum ada",
+  "pass": true,
+  "info": {
+   "temp": "1",
+   "text": "Pemutar musik belum ada di ZILA-PC.Ikon ini sudah dipasang; lagunya menyusul."
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Galeri: membuka Foto Kita (album yang sama), ZILA-PC tetap terbuka",
+  "pass": true,
+  "info": {
+   "open": true,
+   "pc": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "Fokus: menutup ZILA-PC dan membuka \"Fokus bentar\" di meja (fungsi yang sudah ada)",
+  "pass": true,
+  "info": {
+   "pc": false,
+   "sheet": true,
+   "text": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "layar boot tampil saat menyala lalu hilang sendiri",
+  "pass": true,
+  "info": {
+   "shown": true,
+   "gone": true
+  }
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "malam: wallpaper malam",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-night.webp\")"
+ },
+ {
+  "view": "ponsel-kecil",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "landscape",
+  "name": "skin S7 aktif; grid lama disembunyikan",
+  "pass": true,
+  "info": "none"
+ },
+ {
+  "view": "landscape",
+  "name": "6 ikon: Surat, Game, Galeri, Catatan, Musik, Fokus; art 128 px termuat",
+  "pass": true,
+  "info": [
+   "surat:true",
+   "game:true",
+   "galeri:true",
+   "catatan:true",
+   "musik:true",
+   "fokus:true"
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "13 tombol aplikasi asli tetap ada dengan fungsi aslinya",
+  "pass": true,
+  "info": 13
+ },
+ {
+  "view": "landscape",
+  "name": "ikon tidak terpotong: semua di dalam layar laptop",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "landscape",
+  "name": "target sentuh ikon ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    103,
+    96
+   ],
+   [
+    103,
+    96
+   ],
+   [
+    103,
+    96
+   ],
+   [
+    103,
+    96
+   ],
+   [
+    103,
+    96
+   ],
+   [
+    103,
+    96
+   ]
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "gambar ikon ≥ 48 px, label ≥ 12 px",
+  "pass": true,
+  "info": [
+   [
+    54,
+    13
+   ],
+   [
+    54,
+    13
+   ],
+   [
+    54,
+    13
+   ],
+   [
+    54,
+    13
+   ],
+   [
+    54,
+    13
+   ],
+   [
+    54,
+    13
+   ]
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "tombol tutup laptop ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   92.875,
+   44
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "wallpaper siang sesuai waktu (wallpaper komputer, bukan jendela kamar)",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-day.webp\")"
+ },
+ {
+  "view": "landscape",
+  "name": "tanpa scroll horizontal",
+  "pass": true
+ },
+ {
+  "view": "landscape",
+  "name": "Surat: jendela berisi 9 surat asli",
+  "pass": true,
+  "info": 9
+ },
+ {
+  "view": "landscape",
+  "name": "jendela aplikasi di dalam layar laptop",
+  "pass": true,
+  "info": {
+   "x": 64.640625,
+   "y": 73.5859375,
+   "w": 714.71875,
+   "h": 282.796875,
+   "r": 779.359375,
+   "b": 356.3828125
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "kontrol jendela (kecilkan, tutup) ≥ 44×44 px",
+  "pass": true,
+  "info": [
+   [
+    44,
+    44
+   ],
+   [
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "baris surat: tinggi ≥ 44 px, judul ≥ 13 px, sub ≥ 12 px",
+  "pass": true,
+  "info": {
+   "minH": 57.09375,
+   "font": 14,
+   "sub": 12
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "surat terbuka di penampil asli (iframe surat/...)",
+  "pass": true,
+  "info": {
+   "on": true,
+   "src": "surat/for-you-on-the-heavy-days.html"
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "kecilkan → chip di bilah status → buka lagi; tutup",
+  "pass": true,
+  "info": {
+   "a": {
+    "win": true,
+    "chip": true,
+    "chipH": 30
+   },
+   "b": {
+    "win": true,
+    "chip": true
+   },
+   "closed": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Game: SAYANG OS dan GAME CENTER, keduanya membuka SAYANG OS",
+  "pass": true,
+  "info": [
+   "openZApp('SAYANG OS')",
+   "openZApp('SAYANG OS')"
+  ]
+ },
+ {
+  "view": "landscape",
+  "name": "Catatan: DO_NOT_OPEN.txt tetap memunculkan toast aslinya",
+  "pass": true,
+  "info": {
+   "t": "📄DO_NOT_OPEN.txtdefinitely suspicious",
+   "toast": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Musik: ditandai sementara; jendela jujur bilang pemutar belum ada",
+  "pass": true,
+  "info": {
+   "temp": "1",
+   "text": "Pemutar musik belum ada di ZILA-PC.Ikon ini sudah dipasang; lagunya menyusul."
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Galeri: membuka Foto Kita (album yang sama), ZILA-PC tetap terbuka",
+  "pass": true,
+  "info": {
+   "open": true,
+   "pc": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "Fokus: menutup ZILA-PC dan membuka \"Fokus bentar\" di meja (fungsi yang sudah ada)",
+  "pass": true,
+  "info": {
+   "pc": false,
+   "sheet": true,
+   "text": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "layar boot tampil saat menyala lalu hilang sendiri",
+  "pass": true,
+  "info": {
+   "shown": true,
+   "gone": true
+  }
+ },
+ {
+  "view": "landscape",
+  "name": "malam: wallpaper malam",
+  "pass": true,
+  "info": "url(\"assets/kamar/zila-pc/wallpaper-night.webp\")"
+ },
+ {
+  "view": "landscape",
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ },
+ {
+  "view": "desktop",
+  "name": "rollback ?pc=og: ZILA-PC lama apa adanya (13 tombol, tanpa skin)",
+  "pass": true,
+  "info": {
+   "skinned": false,
+   "grid": "grid",
+   "n": 13,
+   "newIcons": 0
+  }
+ }
+]

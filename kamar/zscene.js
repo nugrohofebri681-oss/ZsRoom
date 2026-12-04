@@ -31,7 +31,21 @@ const ZScene = (() => {
   const $ = s => el.querySelector(s);
   const art = $('.zsArt'), layers = $('.zsLayers'), hots = $('.zsHots'), fx = $('.zsFx'), stage = $('.zsStage');
   let cur = null, api = null, manifest = null;
-  fetch('assets/kamar/scene/manifest.json').then(r => r.ok ? r.json() : null).then(m => { manifest = m; }).catch(() => {});
+  // Delivered Codex art: load the manifest once, then warm the HTTP cache (bytes only, nothing
+  // decoded or kept in memory) so a scene does not open on a half-loaded picture. Only the
+  // current time-of-day window base is fetched; the rest load when a scene needs them. Decoded,
+  // all S2-S5 images together would be ~100 MB of bitmaps, so none are held between scenes.
+  const ready = fetch('assets/kamar/scene/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+    manifest = m;
+    const urls = [];
+    for (const d of Object.values((m && m.scenes) || {})) {
+      urls.push(typeof d.base === 'object' ? (d.base[ZR.partOfDay()] || Object.values(d.base)[0]) : d.base);
+      (d.layers || []).forEach(l => urls.push(l.src));
+    }
+    const warm = urls.filter(Boolean), go = () => { const u = warm.shift(); if (u) fetch(u, { priority: 'low' }).catch(() => {}).finally(() => setTimeout(go, 150)); };
+    setTimeout(go, 4000);   // after the room itself has loaded
+    return true;
+  }).catch(() => false);
 
   const delivered = id => manifest && manifest.scenes && manifest.scenes[id];
   function pct(def, hs) {
@@ -91,12 +105,12 @@ const ZScene = (() => {
     if (!el.parentNode) host().append(el);
     if (typeof vBusy === 'function' && vBusy()) return false;
     if (typeof vBegin === 'function') vBegin('room-scene');
-    cur = def; el.dataset.scene = def.id; el.className = 'on';
+    cur = def; el.dataset.scene = def.id; el.className = 'on'; el.classList.toggle('art', !!delivered(def.id));
     $('.zuKicker').textContent = def.kicker || ''; $('.zuTitle').textContent = def.title || '';
     const face = $('.zsFace'); face.replaceChildren(); if (typeof ZUI === 'object') face.append(ZUI.portrait({ expr: def.expr || 'netral', size: 'sm', label: false }));
     layers.replaceChildren(); fx.replaceChildren(); hots.style.visibility = '';
     api = {
-      stage, def,
+      stage, def, art: delivered(def.id) || null,
       line(text, expr) { const p = $('.zsLine'); p.textContent = text; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); if (expr) { face.replaceChildren(ZUI.portrait({ expr, size: 'sm', label: false })); } },
       pop, actions: buildActs, close: () => close(),
       state(name, on) { el.classList.toggle('s-' + name, on === undefined ? !el.classList.contains('s-' + name) : !!on); return el.classList.contains('s-' + name); },
@@ -122,5 +136,5 @@ const ZScene = (() => {
   // vEnd from elsewhere (e.g. a flow handing over to the sleep menu) also closes the scene
   if (typeof vEnd === 'function') { const prev = vEnd; vEnd = function () { if (cur) close(true); return prev.apply(this, arguments); }; }
 
-  return { open, close: () => close(), get isOpen() { return !!cur; }, get id() { return cur && cur.id; }, get api() { return api; }, el };
+  return { ready, delivered, open, close: () => close(), get isOpen() { return !!cur; }, get id() { return cur && cur.id; }, get api() { return api; }, el };
 })();

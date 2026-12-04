@@ -1,0 +1,23 @@
+{
+  "batch": "S3",
+  "baseSize": [
+    960,
+    1600
+  ],
+  "registeredStates": [],
+  "hotspots": [
+    "plant",
+    "comic",
+    "plush",
+    "novel",
+    "box"
+  ],
+  "opaqueBases": 1,
+  "result": "PASS",
+  "nativeBases": {
+    "base": [
+      971,
+      1619
+    ]
+  }
+}

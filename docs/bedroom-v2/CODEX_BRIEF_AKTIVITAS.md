@@ -1,6 +1,18 @@
 # CODEX ART PRODUCTION BRIEF — ADEGAN INTERAKSI KAMAR (Level C)
 
-Untuk: **Codex**. Dari: Claude (integrasi). Status: **permintaan produksi siap diserahkan.**
+Untuk: **Codex**. Dari: Claude (integrasi).
+
+> **Status (update):** S2–S5 sudah dikirim Codex (PR #73) dan sudah terpasang di branch
+> `claude/og-bedroom-v2-scenes`. Statusnya uji integrasi, belum untuk main.
+> - Aset runtime adalah salinan WebP q90 (17 MB → 3,1 MB, PSNR ≥ 36 dB). File asli Codex
+>   tetap utuh di `art/submissions/bedroom-v2-scenes/`. Lihat `tools/bedroom-v2/scene_assets.py`.
+> - Hasil cek: semua hotspot ≥ 36 px, tidak bertumpuk, dan lolos hit test di 3 viewport.
+> - Catatan art untuk Codex: halaman komik 1 menggambar kucing bangun tidur lalu keluar, bukan
+>   "nunggu di depan toko". Teks halaman 1 sudah disesuaikan dengan gambar, jadi tidak perlu
+>   revisi.
+> - Masih menunggu: S1 (setelah F1), S6–S8.
+
+Status awal: **permintaan produksi siap diserahkan.**
 Paket S1–S5 menunggu persetujuan pemilik untuk dikirim ke Codex. Paket yang
 menampilkan Zila (S1) **menunggu karakter master F1 disetujui** (lihat
 `CODEX_BRIEF_ZILA_V2_FOUNDATION.md`). Paket tanpa Zila (S2–S5) bisa jalan lebih dulu.

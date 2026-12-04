@@ -6,9 +6,9 @@
  *              sleep / call keep the original sleep flow
  *   table      tea: pour, sip (90 s cooldown, same as before), candle, book, plant
  *   photowall  new interactable: polaroids on the wall and the neon sign
- * Every scene uses a crop of the original bedroom art until Codex delivers its art package
- * (docs/bedroom-v2/CODEX_BRIEF_AKTIVITAS.md); hotspot positions follow the room art, and
- * a delivered manifest can override them. All lines live in ZILA_LINES.scene.
+ * Scenes listed in assets/kamar/scene/manifest.json use the delivered Codex art (S2-S5): its
+ * hotspots, painted state layers and reading pages (api.art). Temporary CSS art (curtains,
+ * glows, the placeholder mug) is only built when a scene still runs on a crop of the room art. All lines live in ZILA_LINES.scene.
  * Loaded after aktivitas.js and before zila-v2.js (which wraps ZBed.open to lie down first).
  */
 (() => {
@@ -45,7 +45,7 @@
           b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); seen(api, 'figure');
         } },
       ],
-      onOpen(api) { api.layer('curtain'); },
+      onOpen(api) { if (!api.art) api.layer('curtain'); },   // delivered: painted closed.webp layer
       actions: [
         { id: 'curtain', label: 'Tutup tirai', icon: 'moon', fn: (api, b) => curtain(api, null, null, b) },
         { id: 'done', label: 'Udah', icon: 'close', ghost: true, fn: api => api.close() },
@@ -84,21 +84,33 @@
   }
   function read(api, kind) {
     const B = T()[kind], S = T().shelf; let page = 0, turned = 0;
-    const book = document.createElement('div'); book.className = 'zsBook';
+    const art = api.art && api.art.pages || {}, imgs = kind === 'comic' ? art.comic || [] : [];
+    // narrow screens (phone portrait) read one page at a time so the pictures stay large
+    const single = api.stage.parentElement.clientWidth < 520, per = single ? 1 : 2;
+    const book = document.createElement('div'); book.className = 'zsBook' + (imgs.length ? ' img' : '') + (single ? ' single' : '');
     api.layer('read').replaceChildren(book); api.layer('read').style.cssText = 'pointer-events:auto;background:#3a2229';
-    const ratio0 = api.stage.style.getPropertyValue('--ratio'); api.stage.style.setProperty('--ratio', 1.45);   // open book = landscape spread
+    ZScene.el.classList.add('reading');
+    // open book = landscape spread; illustrated comic pages are 3:4 with a caption strip underneath
+    const ratio0 = api.stage.style.getPropertyValue('--ratio');
+    // short landscape phones: one page with its caption beside the picture (height is the limit)
+    const side = single && imgs.length && innerHeight <= 460; if (side) book.classList.add('side');
+    api.stage.style.setProperty('--ratio', side ? 1.25 : (imgs.length ? 0.62 : 0.72) * per);
     api.stage.querySelector('.zsHots').style.visibility = 'hidden';
     const paint = () => {
       const pg = i => {
         const p = B.pages[i]; if (!p) return '<div class="zsPage"></div>';
+        if (imgs[i]) return '<div class="zsPage art"><img alt="" src="' + imgs[i] + '"><p class="cap"><span></span><span></span></p><span class="pn">' + (i + 1) + '</span></div>';
         const body = kind === 'comic'
           ? '<div class="zsPanel"><em></em></div><div class="zsPanel"><em></em></div>'
           : '<p style="margin:0"></p><p style="margin:0"></p>';
         return '<div class="zsPage"><h5></h5>' + body + '<span class="pn">' + (i + 1) + '</span></div>';
       };
-      book.innerHTML = pg(page) + pg(page + 1);
-      [page, page + 1].forEach((i, k) => {
+      const show = single ? [page] : [page, page + 1];
+      book.innerHTML = show.map(pg).join('');
+      show.forEach((i, k) => {
         const el = book.children[k], p = B.pages[i]; if (!p) return;
+        if (imgs[i]) { const sp = el.querySelectorAll('.cap span'); sp[0].textContent = p[0]; sp[1].textContent = p[1]; el.querySelector('img').alt = (i === 0 ? B.title + ' — ' : '') + p.join(' '); return; }
+        if (kind === 'novel' && art.novelOrnament && i === 0) el.querySelector('h5').insertAdjacentHTML('beforebegin', '<img class="orn" alt="" src="' + art.novelOrnament + '">');
         el.querySelector('h5').textContent = i === 0 ? B.title : (kind === 'comic' ? '' : p[0]);
         if (kind === 'comic') { const em = el.querySelectorAll('em'); em[0].textContent = p[0]; em[1].textContent = p[1]; }
         else { const ps = el.querySelectorAll('p'); ps[0].textContent = p[1]; ps[1].remove(); }
@@ -107,12 +119,12 @@
     };
     paint();
     api.line(S.pick, 'fokus');
-    const close = () => { api.stage.style.setProperty('--ratio', ratio0); api.layer('read').replaceChildren(); api.layer('read').style.cssText = ''; api.stage.querySelector('.zsHots').style.visibility = ''; api.actions(lastActs); api.line(S.done, 'senang'); };
+    const close = () => { ZScene.el.classList.remove('reading'); api.stage.style.setProperty('--ratio', ratio0); api.layer('read').replaceChildren(); api.layer('read').style.cssText = ''; api.stage.querySelector('.zsHots').style.visibility = ''; api.actions(lastActs); api.line(S.done, 'senang'); };
     const lastActs = shelfActs(api);
     api.actions([
-      { id: 'prev', label: '◂ Balik', fn: () => { if (page > 0) { page -= 2; paint(); } } },
+      { id: 'prev', label: '◂ Balik', fn: () => { if (page > 0) { page -= per; paint(); } } },
       { id: 'next', label: 'Lanjut ▸', primary: true, fn: () => {
-        if (page + 2 < B.pages.length) { page += 2; paint(); api.line(next(kind, B.react), 'senang'); if (++turned === 1) ZR.event('book'); }
+        if (page + per < B.pages.length) { page += per; paint(); api.line(next(kind, B.react), 'senang'); if (++turned === 1) ZR.event('book'); }
         else close();
       } },
       { id: 'shut', label: 'Tutup buku', icon: 'close', ghost: true, fn: close },
@@ -162,16 +174,22 @@
 
   // ----------------------------------------------------------------- tea table
   function teaScene() {
-    const t = T().tea; let fill = 0;
+    const t = T().tea;
     ZScene.open({
       id: 'table', kicker: 'Meja teh', title: t.title, expr: 'senang',
       art: { crop: [940, 690, 150, 125] }, line: t.open,
       hotspots: [
+        // teapot + cup only exist in the delivered Codex art (the room art has no tea set)
+        ...(ZScene.delivered('table') ? [
+          { id: 'teapot', label: 'Teko', box: [37, 35, 28, 23], tap: api => pour(api) },
+          { id: 'cup', label: 'Cangkir', box: [67, 44, 17, 18], tap: api => sip(api) },
+        ] : []),
         { id: 'candle', label: 'Lilin', room: [1042, 708, 28, 56], tap(api) { const off = api.state('candleoff'); api.line(off ? t.candleOff : t.candleOn, 'netral'); seen(api, 'candle'); } },
         { id: 'book', label: 'Buku kecil', room: [972, 744, 32, 34], tap(api) { api.line(t.book, 'fokus'); seen(api, 'book'); } },
         { id: 'plant', label: 'Tanaman', room: [978, 696, 50, 52], tap(api) { const [x, y] = centre(api, 'plant'); api.pop(x, y, '♡'); api.line(t.plant, 'senang'); seen(api, 'plant'); } },
       ],
       onOpen(api) {
+        if (api.art) return;   // painted cup / candle states replace the CSS placeholder art
         api.layer('candle');
         const mug = document.createElement('div'); mug.className = 'zsMug'; mug.innerHTML = '<i></i><b></b>';
         const tag = document.createElement('div'); tag.className = 'zsMugTag'; tag.textContent = 'cangkir · art menyusul';
@@ -179,18 +197,29 @@
         api.mug = mug;
       },
       actions: [
-        { id: 'pour', label: 'Tuang teh', icon: 'sparkle', primary: true, fn: api => {
-          if (fill >= 70) { api.line(t.poured, 'netral'); return; }
-          fill = 70; api.mug.style.setProperty('--fill', '70%'); api.mug.style.setProperty('--steam', '1'); api.line(t.pour, 'fokus');
-        } },
-        { id: 'sip', label: 'Minum', icon: 'heart', fn: api => {
-          if (!fill) { api.line(t.needPour, 'netral'); return; }
-          if (!ZR.drinkTea()) { api.line(ZILA_LINES.room.teaEmpty || t.empty, 'netral'); return; }
-          fill = 0; api.mug.style.setProperty('--fill', '0%'); api.mug.style.setProperty('--steam', '0'); api.pop(48, 30, '♡'); api.line(t.sip, 'senang');
-        } },
+        { id: 'pour', label: 'Tuang teh', icon: 'sparkle', primary: true, fn: api => pour(api) },
+        { id: 'sip', label: 'Minum', icon: 'heart', fn: api => sip(api) },
         { id: 'done', label: 'Udah', icon: 'close', ghost: true, fn: api => api.close() },
       ],
     });
+  }
+
+  // pour -> painted "poured" layer (or the CSS mug); drinking empties the cup again.
+  // ZR.drinkTea() keeps the 90 s cooldown: when it refuses, the cup stays full.
+  function pour(api) {
+    if (api.has('poured')) { api.line(T().tea.poured, 'netral'); return; }
+    api.state('poured', true); seen(api, 'teapot');
+    if (api.mug) { api.mug.style.setProperty('--fill', '70%'); api.mug.style.setProperty('--steam', '1'); }
+    else { const [x, y] = centre(api, 'cup'); api.pop(x, y - 8, '~', 'steam'); }
+    api.line(T().tea.pour, 'fokus');
+  }
+  function sip(api) {
+    const t = T().tea;
+    if (!api.has('poured')) { api.line(t.needPour, 'netral'); return; }
+    if (!ZR.drinkTea()) { api.line(ZILA_LINES.room.teaEmpty || t.empty, 'netral'); return; }
+    api.state('poured', false); seen(api, 'cup');
+    if (api.mug) { api.mug.style.setProperty('--fill', '0%'); api.mug.style.setProperty('--steam', '0'); }
+    const [x, y] = api.hot('cup') ? centre(api, 'cup') : [48, 30]; api.pop(x, y - 6, '♡'); api.line(t.sip, 'senang');
   }
 
   // ----------------------------------------------------------------- photo wall (new interactable)
@@ -205,7 +234,7 @@
         shot('p4', [953, 122, 38, 46], 3), shot('p5', [930, 168, 56, 38], 4),
         { id: 'neon', label: 'Neon', room: [920, 226, 80, 42], tap(api) { const off = api.state('neonoff'); api.line(off ? P.neonOff : P.neonOn, off ? 'netral' : 'senang'); seen(api, 'neon'); } },
       ],
-      onOpen(api) { api.layer('neon'); },
+      onOpen(api) { if (!api.art) api.layer('neon'); },   // delivered: painted neonoff.webp layer
       actions: [{ id: 'done', label: 'Udah', icon: 'close', ghost: true, fn: api => api.close() }],
     });
   }

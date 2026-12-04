@@ -1,0 +1,53 @@
+{
+  "scenes": {
+    "window": {
+      "base": {
+        "pagi": "assets/kamar/scene/window/base-pagi.webp",
+        "siang": "assets/kamar/scene/window/base-siang.webp",
+        "sore": "assets/kamar/scene/window/base-sore.webp",
+        "malam": "assets/kamar/scene/window/base-malam.webp"
+      },
+      "aspect": 1.75054704595186,
+      "layers": [
+        {
+          "src": "assets/kamar/scene/window/closed.png",
+          "state": "closed"
+        }
+      ],
+      "hotspots": {
+        "sky": [
+          25,
+          18,
+          49,
+          40
+        ],
+        "curtainL": [
+          3,
+          12,
+          10,
+          68
+        ],
+        "curtainR": [
+          86,
+          12,
+          11,
+          68
+        ],
+        "plant": [
+          16,
+          61,
+          13,
+          27
+        ],
+        "figure": [
+          38,
+          72,
+          12,
+          16
+        ]
+      },
+      "source": "codex",
+      "approved": false
+    }
+  }
+}

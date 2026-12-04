@@ -1,4 +1,264 @@
 {
- "note": "Level C scene art from Codex (docs/bedroom-v2/CODEX_BRIEF_AKTIVITAS.md). A scene listed here replaces its temporary room-art crop. Empty = all scenes use temporary art.",
- "scenes": {}
+ "note": "Level C scene art from Codex (docs/bedroom-v2/CODEX_BRIEF_AKTIVITAS.md). A scene listed here replaces its temporary room-art crop. State layers are the Codex PNGs re-encoded as WebP with identical alpha (tools/bedroom-v2/scene_assets.py).",
+ "scenes": {
+  "window": {
+   "base": {
+    "pagi": "assets/kamar/scene/window/base-pagi.webp",
+    "siang": "assets/kamar/scene/window/base-siang.webp",
+    "sore": "assets/kamar/scene/window/base-sore.webp",
+    "malam": "assets/kamar/scene/window/base-malam.webp"
+   },
+   "aspect": 1.75054704595186,
+   "layers": [
+    {
+     "src": "assets/kamar/scene/window/closed.webp",
+     "state": "closed"
+    }
+   ],
+   "hotspots": {
+    "sky": [
+     25,
+     18,
+     49,
+     40
+    ],
+    "curtainL": [
+     3,
+     12,
+     10,
+     68
+    ],
+    "curtainR": [
+     86,
+     12,
+     11,
+     68
+    ],
+    "plant": [
+     16,
+     61,
+     13,
+     27
+    ],
+    "figure": [
+     38,
+     72,
+     12,
+     16
+    ]
+   },
+   "source": "codex",
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
+  },
+  "bookshelf": {
+   "base": "assets/kamar/scene/bookshelf/base.webp",
+   "aspect": 0.6,
+   "layers": [],
+   "hotspots": {
+    "plant": [
+     19,
+     4,
+     35,
+     21
+    ],
+    "comic": [
+     21,
+     31,
+     23,
+     15
+    ],
+    "plush": [
+     46,
+     31,
+     37,
+     15
+    ],
+    "novel": [
+     22,
+     50,
+     29,
+     16
+    ],
+    "box": [
+     55,
+     52,
+     27,
+     14
+    ]
+   },
+   "source": "codex",
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "pages": {
+    "comic": [
+     "assets/kamar/scene/bookshelf/pages/komik-1.webp",
+     "assets/kamar/scene/bookshelf/pages/komik-2.webp",
+     "assets/kamar/scene/bookshelf/pages/komik-3.webp",
+     "assets/kamar/scene/bookshelf/pages/komik-4.webp"
+    ],
+    "novelOrnament": "assets/kamar/scene/bookshelf/pages/novel-hiasan.png"
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
+  },
+  "table": {
+   "base": "assets/kamar/scene/table/base.webp",
+   "aspect": 1.25,
+   "layers": [
+    {
+     "src": "assets/kamar/scene/table/poured.webp",
+     "state": "poured"
+    },
+    {
+     "src": "assets/kamar/scene/table/candleoff.webp",
+     "state": "candleoff"
+    }
+   ],
+   "hotspots": {
+    "plant": [
+     22,
+     2,
+     24,
+     33
+    ],
+    "book": [
+     13,
+     39,
+     21,
+     26
+    ],
+    "teapot": [
+     37,
+     35,
+     28,
+     23
+    ],
+    "candle": [
+     64,
+     9,
+     14,
+     25
+    ],
+    "cup": [
+     67,
+     44,
+     17,
+     18
+    ]
+   },
+   "source": "codex",
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
+  },
+  "photowall": {
+   "base": "assets/kamar/scene/photowall/base.webp",
+   "aspect": 0.46,
+   "layers": [
+    {
+     "src": "assets/kamar/scene/photowall/neonoff.webp",
+     "state": "neonoff"
+    }
+   ],
+   "hotspots": {
+    "p1": [
+     15,
+     14,
+     28,
+     16
+    ],
+    "p2": [
+     55,
+     14,
+     28,
+     16
+    ],
+    "p3": [
+     15,
+     33,
+     28,
+     16
+    ],
+    "p4": [
+     55,
+     33,
+     28,
+     16
+    ],
+    "p5": [
+     34,
+     51,
+     30,
+     16
+    ],
+    "neon": [
+     22,
+     72,
+     62,
+     16
+    ]
+   },
+   "source": "codex",
+   "approval": {
+    "art": {
+     "approved": true,
+     "by": "owner",
+     "date": "2026-12-04",
+     "scope": "Bedroom V2 visual direction; keep the five clean polaroids in the popup, the dense collage stays in the room art"
+    },
+    "release": {
+     "approved": false,
+     "pending": [
+      "owner release approval",
+      "physical device test",
+      "merge to main"
+     ]
+    }
+   },
+   "status": "art-approved, release-pending (PR #73 art, PR #74 integration; not in main)"
+  }
+ }
 }

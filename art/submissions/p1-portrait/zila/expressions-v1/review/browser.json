@@ -1,0 +1,450 @@
+[
+  {
+    "name": "desktop",
+    "expr": "netral",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/netral-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "senang",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/senang-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "malu",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/malu-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "fokus",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/fokus-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "capek",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/capek-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "sedih",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/sedih-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "expr": "kaget",
+    "width": 1280,
+    "height": 800,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/kaget-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 314,
+        "y": 674,
+        "width": 96,
+        "height": 96
+      },
+      "face": {
+        "x": 316,
+        "y": 676,
+        "width": 92,
+        "height": 92
+      },
+      "bar": {
+        "x": 300,
+        "y": 666,
+        "width": 680,
+        "height": 118
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "netral",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/netral-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "senang",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/senang-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "malu",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/malu-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "fokus",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/fokus-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "capek",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/capek-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "sedih",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/sedih-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "expr": "kaget",
+    "width": 390,
+    "height": 844,
+    "source": [
+      "/art/submissions/p1-portrait/zila/expressions-v1/kaget-192.webp",
+      192,
+      192
+    ],
+    "geometry": {
+      "slot": {
+        "x": 19,
+        "y": 585,
+        "width": 64,
+        "height": 64
+      },
+      "face": {
+        "x": 21,
+        "y": 587,
+        "width": 60,
+        "height": 60
+      },
+      "bar": {
+        "x": 8,
+        "y": 578,
+        "width": 374,
+        "height": 82
+      }
+    },
+    "errors": []
+  }
+]

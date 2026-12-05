@@ -1,0 +1,42 @@
+{
+  "canonicalMaster": "bcae46d6af2e683434f57c01eb0a668a80bbba934aeaf360be5d07c52c521c92",
+  "canonicalRuntime": "4d23361a9cf0ad451cab0028e5975955682060eb4e1dc5f0311d6a9c0ae2023c",
+  "expressions": {
+    "senang": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 13885,
+      "sourceSha256": "f7da3167ef0cf88f2cb268f22a02b4a85c012e5ca7b643fdabb7027cfe956e2b"
+    },
+    "malu": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 13988,
+      "sourceSha256": "51620822fa463e69777cc91fd39926c6536a9bb64f5098a90aff5ec50c94eff1"
+    },
+    "fokus": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 14082,
+      "sourceSha256": "4792172eff9181fd20c767816c85e1113b175f3670dd90f5edd886b48ceff4a2"
+    },
+    "capek": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 13879,
+      "sourceSha256": "69d7376a1841ba856f6fc10a0e707eda81a1bd97a84fb978d2c104ffdf4c72a8"
+    },
+    "sedih": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 14167,
+      "sourceSha256": "d1bc6020d6d3008503f3adf8a19101e1363541ac35cf9c2bf7e8779cbc24eb13"
+    },
+    "kaget": {
+      "alphaIdentical": true,
+      "outsideFaceRGBIdentical": true,
+      "changedRGBPixels": 14884,
+      "sourceSha256": "8aa3f113d9cf54e5bfa7eb2a9189619f62779386bbee4f7cbe4eaa1c72cdaf90"
+    }
+  }
+}

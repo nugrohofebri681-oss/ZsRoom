@@ -1,17 +1,16 @@
 # P1: potret dialog — integrasi
 
-**Status: 5 dari 7 ekspresi terpasang.** Pemilik memilih **versi B (R2)** sebagai potret netral
-Zila yang kanonik (2026-12-04). Dari kiriman Codex PR #83, pemilik menyetujui **senang, malu,
-capek, kaget** (2026-12-05); semuanya terpasang. **fokus** dan **sedih** sedang direvisi kecil
-(`../CODEX_BRIEF_P1_REVISI_FOKUS_SEDIH.md`) dan sementara tampil sebagai art netral. Uji di HP
-fisik **belum dilakukan**.
+**Status: P1 DIBEKUKAN (2026-12-05). Ketujuh ekspresi terpasang.** Pemilik memilih **versi B (R2)**
+sebagai potret netral (2026-12-04). Dari PR #83 pemilik menyetujui **senang, malu, capek, kaget**.
+Dari PR #85 pemilik menyetujui **fokus R2** dan **sedih R2** (2026-12-05). Tidak ada revisi kosmetik
+lagi. Uji di HP fisik **belum dilakukan**.
 
 - Art runtime: `assets/karakter/zila/portrait/netral-192.webp`, salinan byte-sama dari
   `art/submissions/p1-portrait/zila/r2/netral-192.webp` (sha256 `4d23361a…`). Master dan versi A
   tetap di `art/submissions/`.
-- Ekspresi: `senang/malu/capek/kaget-192.webp`, salinan byte-sama dari
-  `art/submissions/p1-portrait/zila/expressions-v1/`. Perbandingan 64 px:
-  `../p1-review/ekspresi-64px-x3.png`.
+- Ekspresi: `senang/malu/capek/kaget-192.webp` (salinan byte-sama dari
+  `art/submissions/p1-portrait/zila/expressions-v1/`) dan `fokus/sedih-192.webp` (dari `expressions-v2/`,
+  PR #85). Perbandingan 64 px ketujuh ekspresi: `../p1-review/ekspresi-final-64px-x3.png`.
 - Brief art: `../CODEX_BRIEF_P1_PORTRAIT.md`.
 
 ## Sistem potret (`kamar/ui.js`)
@@ -19,7 +18,7 @@ fisik **belum dilakukan**.
 `ZUI.PORTRAIT_SET` adalah satu-satunya daftar art yang disetujui:
 
 ```js
-zila: { dir: 'assets/karakter/zila/portrait/', exprs: ['netral', 'senang', 'malu', 'capek', 'kaget'] }
+zila: { dir: 'assets/karakter/zila/portrait/', exprs: ['netral', 'senang', 'malu', 'fokus', 'capek', 'sedih', 'kaget'] }
 ```
 
 `ZUI.PORTRAITS[who][expr]` dibangun dari daftar itu. URL di-resolve dari lokasi `kamar/ui.js`,
@@ -28,7 +27,7 @@ jadi halaman alat di subfolder juga benar.
 | Keadaan | Yang tampil |
 |---|---|
 | Ekspresi punya art | Art ekspresi itu |
-| Ekspresi belum punya art (`fokus`, `sedih` sekarang) | Art `netral`, ditandai `data-fallback="netral"`. `ZDialog.expr` tetap ekspresi baris itu |
+| Ekspresi belum punya art (tidak ada lagi untuk Zila) | Art `netral`, ditandai `data-fallback="netral"`. `ZDialog.expr` tetap ekspresi baris itu |
 | Orang tanpa art (Febri) | Crest monogram, `data-temp="1"` |
 | Art gagal dimuat | Crest monogram, `data-temp="1"`, bingkai sama. URL rusak tidak dicoba ulang |
 
@@ -63,7 +62,7 @@ jadi halaman alat di subfolder juga benar.
 
 | Tes | Hasil |
 |---|---|
-| `node tools/p1/test-p1-dialog.cjs` | **87/87 lolos** (29 cek × desktop, landscape, portrait), termasuk pergantian ekspresi per baris dengan art asli (bukti `*-8-ekspresi-*.webp`). Hasil: `bukti/results.json` |
+| `node tools/p1/test-p1-dialog.cjs` | **87/87 lolos** (29 cek × desktop, landscape, portrait), termasuk pergantian ketujuh ekspresi per baris dengan art asli (bukti `*-8-ekspresi-*.webp`). Regresi: `tests/og-room-smoke.cjs` ✅ (asersi HUD diperbarui: crest memakai art potret yang disetujui), `tests/og-album.cjs` ✅, `tools/bedroom-v2/test-bedroom.cjs` 130/130 ✅. Hasil: `bukti/results.json` |
 | `node tools/bedroom-v2/test-bedroom.cjs` | 130/130 lolos |
 | `node tests/og-room-smoke.cjs`, `node tests/og-album.cjs` | lolos |
 | `python3 tools/p1/check_portrait.py <folder>` | Validator untuk kiriman Codex. Diuji dengan data sintetis di luar repo |

@@ -13,7 +13,7 @@ const VIEWS = [
   ['landscape', { viewport: { width: 800, height: 360 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, true],
   ['portrait', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, true],
 ];
-const APPROVED = ['netral', 'senang', 'malu', 'capek', 'kaget'];   // owner 2026-12-05; fokus/sedih in revision
+const APPROVED = ['netral', 'senang', 'malu', 'fokus', 'capek', 'sedih', 'kaget'];   // all seven, owner 2026-12-05 (P1 frozen)
 const results = [];
 const ok = (view, name, pass, info) => { results.push({ view, name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + view + ' · ' + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 
@@ -166,7 +166,7 @@ const GEO = () => {
     await p.goto(srv.url + 'tools/p1/dialog-preview.html?idle' + (touch ? '&touch' : ''));
     await p.waitForFunction(() => typeof P1 === 'object');
     const reg = await p.evaluate(() => ({ set: ZUI.PORTRAIT_SET.zila.exprs.slice(), url: ZUI.PORTRAITS.zila.netral }));
-    ok(view, 'ZUI.PORTRAITS: zila netral = runtime R2 (B) + 4 ekspresi disetujui (PR #83); fokus/sedih belum', reg.set.join() === APPROVED.join() && /assets\/karakter\/zila\/portrait\/netral-192\.webp$/.test(reg.url), reg);
+    ok(view, 'ZUI.PORTRAITS: tujuh ekspresi Zila terdaftar (netral B, PR #83, fokus/sedih R2 PR #85)', reg.set.join() === APPROVED.join() && /assets\/karakter\/zila\/portrait\/netral-192\.webp$/.test(reg.url), reg);
     await p.evaluate(() => P1.start());
     await p.waitForFunction(() => { const i = document.querySelector('#zDialog .zdPort img'); return i && i.complete && i.naturalWidth > 0; });
     const a0 = await p.evaluate(() => {
@@ -211,9 +211,9 @@ const GEO = () => {
       }
       ZDialog.hide(); return { out, jump };
     }, APPROVED);
-    ok(view, 'art asli: 5 ekspresi disetujui tampil per baris (192 px), fokus/sedih = art netral (data-fallback), 1 lapis sesudah cross-fade', real.out.every(x => x.ok), real.out.filter(x => !x.ok));
+    ok(view, 'art asli: ketujuh ekspresi tampil per baris dengan gambarnya sendiri (192 px, tanpa fallback), 1 lapis sesudah cross-fade', real.out.every(x => x.ok), real.out.filter(x => !x.ok));
     ok(view, 'art asli: bingkai tidak bergeser saat ganti ekspresi', real.jump < 1, { jump: real.jump });
-    for (const e of ['senang', 'malu', 'capek', 'kaget']) {      // evidence: approved art in the real dialog frame
+    for (const e of ['senang', 'malu', 'fokus', 'capek', 'sedih', 'kaget']) {      // evidence: approved art in the real dialog frame
       await p.evaluate(e => ZDialog.say({ speaker: 'Zila', expr: e, text: 'Ekspresi ' + e + '.' }), e);
       await p.waitForTimeout(400); await p.evaluate(() => ZDialog.complete()); await shot('8-ekspresi-' + e);
     }
@@ -248,14 +248,15 @@ const GEO = () => {
       await new Promise(r => setTimeout(r, 600));
       const port = document.querySelector('#zDialog .zdPort');
       const out = { temp: port.dataset.temp, mono: !!port.querySelector('.mono'), img: !!port.querySelector('img'), w: Math.round(port.getBoundingClientRect().width) };
-      ZDialog.say({ speaker: 'Zila', expr: 'fokus', text: 'Tidak dicoba ulang.' }); await new Promise(r => setTimeout(r, 300));
+      ZDialog.say({ speaker: 'Febri', text: 'Sekali lagi.' });
+      ZDialog.say({ speaker: 'Zila', expr: 'netral', text: 'Tidak dicoba ulang.' }); await new Promise(r => setTimeout(r, 300));
       out.retry = !!document.querySelector('#zDialog .zdLayer:last-child img');
       ZUI.PORTRAITS.zila.netral = keep; ZDialog.hide(); return out;
     });
     await p.evaluate(async () => { ZDialog.say({ speaker: 'Zila', expr: 'netral', text: 'Kembali.' }); await new Promise(r => setTimeout(r, 300)); ZDialog.hide(); });
     ok(view, 'gambar gagal dimuat → crest monogram (data-temp), bingkai sama, URL rusak tidak dicoba ulang', br.temp === '1' && br.mono && !br.img && !br.retry && br.w === (view === 'desktop' ? 96 : 64), br);
     const perFile = APPROVED.map(e => [e, reqs.filter(u => u === e + '-192.webp').length]);
-    ok(view, 'cache: tiap ekspresi disetujui diambil sekali untuk seluruh sesi; fokus/sedih tidak diminta', perFile.every(([, n]) => n === 1) && !reqs.some(u => /^(fokus|sedih)-/.test(u)), { perFile, reqs });
+    ok(view, 'cache: tiap ekspresi diambil sekali untuk seluruh sesi', perFile.every(([, n]) => n === 1), { perFile, reqs });
     p.off('request', onReq);
 
     // ---------------------------------------------------------------- real game

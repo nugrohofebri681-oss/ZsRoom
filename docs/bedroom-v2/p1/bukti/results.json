@@ -9,25 +9,25 @@
    "info": {
     "port": {
      "l": 314,
-     "t": 594.3447875976562,
+     "t": 594.1737670898438,
      "r": 410,
-     "b": 690.3447875976562,
+     "b": 690.1737670898438,
      "w": 96,
      "h": 96
     },
     "text": {
      "l": 427,
-     "t": 605.3447875976562,
+     "t": 605.1737670898438,
      "r": 961,
-     "b": 648.8447875976562,
+     "b": 648.6737670898438,
      "w": 534,
      "h": 43.5
     },
     "head": {
      "l": 421,
-     "t": 574.3447875976562,
+     "t": 574.1737670898438,
      "r": 472.4375,
-     "b": 600.3447875976562,
+     "b": 600.1737670898438,
      "w": 51.4375,
      "h": 26
     }
@@ -40,9 +40,9 @@
    "info": {
     "box": {
      "l": 300,
-     "t": 586.3447875976562,
+     "t": 586.1737670898438,
      "r": 980,
-     "b": 704.3447875976562,
+     "b": 704.1737670898438,
      "w": 680,
      "h": 118
     },
@@ -70,7 +70,7 @@
    "pass": true,
    "info": {
     "a": 18,
-    "cps": 44.73161033795664,
+    "cps": 44.820717131470204,
     "b": 77,
     "len": 77,
     "vA": "hidden",
@@ -103,7 +103,7 @@
    "pass": true,
    "info": {
     "during": 2,
-    "opNew": 0.0838023,
+    "opNew": 0.0832307,
     "after": 1,
     "swap": 1,
     "febriExpr": "netral",
@@ -162,17 +162,19 @@
   },
   {
    "view": "desktop",
-   "name": "ZUI.PORTRAITS: zila netral = runtime R2 (B) + 4 ekspresi disetujui (PR #83); fokus/sedih belum",
+   "name": "ZUI.PORTRAITS: tujuh ekspresi Zila terdaftar (netral B, PR #83, fokus/sedih R2 PR #85)",
    "pass": true,
    "info": {
     "set": [
      "netral",
      "senang",
      "malu",
+     "fokus",
      "capek",
+     "sedih",
      "kaget"
     ],
-    "url": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
+    "url": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
    }
   },
   {
@@ -209,7 +211,7 @@
   },
   {
    "view": "desktop",
-   "name": "art asli: 5 ekspresi disetujui tampil per baris (192 px), fokus/sedih = art netral (data-fallback), 1 lapis sesudah cross-fade",
+   "name": "art asli: ketujuh ekspresi tampil per baris dengan gambarnya sendiri (192 px, tanpa fallback), 1 lapis sesudah cross-fade",
    "pass": true,
    "info": []
   },
@@ -230,7 +232,7 @@
      "e": "netral",
      "during": {
       "n": 2,
-      "op": 0.0835364
+      "op": 0.0838185
      },
      "after": 1,
      "own": true,
@@ -240,7 +242,7 @@
      "e": "senang",
      "during": {
       "n": 2,
-      "op": 0.0833594
+      "op": 0.0836411
      },
      "after": 1,
      "own": true,
@@ -250,7 +252,7 @@
      "e": "malu",
      "during": {
       "n": 2,
-      "op": 0.0831825
+      "op": 0.083464
      },
      "after": 1,
      "own": true,
@@ -260,7 +262,7 @@
      "e": "fokus",
      "during": {
       "n": 2,
-      "op": 0.0838104
+      "op": 0.083287
      },
      "after": 1,
      "own": true,
@@ -270,7 +272,7 @@
      "e": "capek",
      "during": {
       "n": 2,
-      "op": 0.0836331
+      "op": 0.0839153
      },
      "after": 1,
      "own": true,
@@ -280,7 +282,7 @@
      "e": "sedih",
      "during": {
       "n": 2,
-      "op": 0.0842626
+      "op": 0.0837379
      },
      "after": 1,
      "own": true,
@@ -290,7 +292,7 @@
      "e": "kaget",
      "during": {
       "n": 2,
-      "op": 0.0840848
+      "op": 0.0835606
      },
      "after": 1,
      "own": true,
@@ -300,7 +302,7 @@
      "e": "netral",
      "during": {
       "n": 2,
-      "op": 0.0831022
+      "op": 0.0833835
      },
      "after": 1,
      "own": true,
@@ -322,7 +324,7 @@
   },
   {
    "view": "desktop",
-   "name": "cache: tiap ekspresi disetujui diambil sekali untuk seluruh sesi; fokus/sedih tidak diminta",
+   "name": "cache: tiap ekspresi diambil sekali untuk seluruh sesi",
    "pass": true,
    "info": {
     "perFile": [
@@ -339,7 +341,15 @@
       1
      ],
      [
+      "fokus",
+      1
+     ],
+     [
       "capek",
+      1
+     ],
+     [
+      "sedih",
       1
      ],
      [
@@ -351,7 +361,9 @@
      "netral-192.webp",
      "senang-192.webp",
      "malu-192.webp",
+     "fokus-192.webp",
      "capek-192.webp",
+     "sedih-192.webp",
      "kaget-192.webp"
     ]
    }
@@ -414,7 +426,7 @@
    "info": {
     "src": "senang-192.webp",
     "temp": "",
-    "head": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
+    "head": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
    }
   },
   {
@@ -430,27 +442,27 @@
    "info": {
     "port": {
      "l": 191,
-     "t": 269.34356689453125,
+     "t": 269.3441467285156,
      "r": 255,
-     "b": 333.34356689453125,
+     "b": 333.3441467285156,
      "w": 64,
      "h": 64
     },
     "text": {
      "l": 269,
-     "t": 280.34356689453125,
+     "t": 280.3441467285156,
      "r": 669,
-     "b": 320.93731689453125,
+     "b": 320.9378967285156,
      "w": 400,
      "h": 40.59375
     },
     "head": {
      "l": 263,
-     "t": 250.3435516357422,
+     "t": 250.34414672851562,
      "r": 314.4375,
-     "b": 276.34356689453125,
+     "b": 276.3441467285156,
      "w": 51.4375,
-     "h": 26.000015258789062
+     "h": 26
     }
    }
   },
@@ -461,9 +473,9 @@
    "info": {
     "box": {
      "l": 180,
-     "t": 262.34356689453125,
+     "t": 262.3441467285156,
      "r": 684,
-     "b": 344.34356689453125,
+     "b": 344.3441467285156,
      "w": 504,
      "h": 82
     },
@@ -490,429 +502,8 @@
    "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
    "pass": true,
    "info": {
-    "a": 18,
-    "cps": 44.809559372671366,
-    "b": 77,
-    "len": 77,
-    "vA": "hidden",
-    "vB": "visible",
-    "typing": false
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
-   "pass": true,
-   "info": []
-  },
-  {
-   "view": "landscape",
-   "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
-   "pass": true
-  },
-  {
-   "view": "landscape",
-   "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
-   "pass": true,
-   "info": {
-    "rectJump": 0
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
-   "pass": true,
-   "info": {
-    "during": 2,
-    "opNew": 0.0837862,
-    "after": 1,
-    "swap": 1,
-    "febriExpr": "netral",
-    "who": "febri"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
-   "pass": true
-  },
-  {
-   "view": "landscape",
-   "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
-   "pass": true,
-   "info": {
-    "a": "netral",
-    "aSpk": "Zila",
-    "b": "netral",
-    "n1": 6,
-    "n2": 6,
-    "c": "senang"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
-   "pass": true,
-   "info": {
-    "w": 44,
-    "nx": "",
-    "open": false,
-    "expr": "capek"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
-   "pass": true,
-   "info": {
-    "img": true,
-    "label": false,
-    "temp": "",
-    "fill": "60x60 / 60",
-    "srcExpr": true
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
-   "pass": true,
-   "info": {
-    "layers": 1,
-    "full": true
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "ZUI.PORTRAITS: zila netral = runtime R2 (B) + 4 ekspresi disetujui (PR #83); fokus/sedih belum",
-   "pass": true,
-   "info": {
-    "set": [
-     "netral",
-     "senang",
-     "malu",
-     "capek",
-     "kaget"
-    ],
-    "url": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "potret B tampil di bingkai 64 px, rata bawah, tanpa label, tidak ditandai sementara",
-   "pass": true,
-   "info": {
-    "temp": "",
-    "label": false,
-    "nat": 192,
-    "frame": 64,
-    "img": [
-     2,
-     2,
-     60,
-     60
-    ],
-    "src": "netral-192.webp"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "percakapan dengan art: ekspresi per baris benar; ekspresi belum ada = art netral (data-fallback), Febri = crest",
-   "pass": true,
-   "info": []
-  },
-  {
-   "view": "landscape",
-   "name": "bingkai tetap saat ganti ekspresi dengan art",
-   "pass": true,
-   "info": {
-    "jump2": 0
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "art asli: 5 ekspresi disetujui tampil per baris (192 px), fokus/sedih = art netral (data-fallback), 1 lapis sesudah cross-fade",
-   "pass": true,
-   "info": []
-  },
-  {
-   "view": "landscape",
-   "name": "art asli: bingkai tidak bergeser saat ganti ekspresi",
-   "pass": true,
-   "info": {
-    "jump": 0
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "6 ekspresi tambahan: tiap baris memakai gambarnya sendiri, cross-fade 2 lapis lalu 1",
-   "pass": true,
-   "info": [
-    {
-     "e": "netral",
-     "during": {
-      "n": 2,
-      "op": 0.0839799
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "senang",
-     "during": {
-      "n": 2,
-      "op": 0.0838023
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "malu",
-     "during": {
-      "n": 2,
-      "op": 0.0844325
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "fokus",
-     "during": {
-      "n": 2,
-      "op": 0.0842545
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "capek",
-     "during": {
-      "n": 2,
-      "op": 0.0832709
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "sedih",
-     "during": {
-      "n": 2,
-      "op": 0.0838991
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "kaget",
-     "during": {
-      "n": 2,
-      "op": 0.0837217
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    },
-    {
-     "e": "netral",
-     "during": {
-      "n": 2,
-      "op": 0.0843516
-     },
-     "after": 1,
-     "own": true,
-     "fb": ""
-    }
-   ]
-  },
-  {
-   "view": "landscape",
-   "name": "gambar gagal dimuat → crest monogram (data-temp), bingkai sama, URL rusak tidak dicoba ulang",
-   "pass": true,
-   "info": {
-    "temp": "1",
-    "mono": true,
-    "img": false,
-    "w": 64,
-    "retry": false
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "cache: tiap ekspresi disetujui diambil sekali untuk seluruh sesi; fokus/sedih tidak diminta",
-   "pass": true,
-   "info": {
-    "perFile": [
-     [
-      "netral",
-      1
-     ],
-     [
-      "senang",
-      1
-     ],
-     [
-      "malu",
-      1
-     ],
-     [
-      "capek",
-      1
-     ],
-     [
-      "kaget",
-      1
-     ]
-    ],
-    "reqs": [
-     "netral-192.webp",
-     "senang-192.webp",
-     "malu-192.webp",
-     "capek-192.webp",
-     "kaget-192.webp"
-    ]
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "game: baris kucing memakai expr dari data (netral, senang, senang) dan teks benar",
-   "pass": true,
-   "info": [
-    {
-     "expr": "netral",
-     "text": "Meow~"
-    },
-    {
-     "expr": "senang",
-     "text": "Kenapa, Oyen? Laper ya?"
-    },
-    {
-     "expr": "senang",
-     "text": "Iyaa iyaa, bntr."
-    }
-   ]
-  },
-  {
-   "view": "landscape",
-   "name": "game: kotak dialog di bawah, potret tidak menimpa teks, tidak menutupi kontrol",
-   "pass": true,
-   "info": {
-    "box": {
-     "l": 141,
-     "t": 267,
-     "r": 659.390625,
-     "b": 349,
-     "w": 518.390625,
-     "h": 82
-    },
-    "overJoy": false,
-    "overA": false
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "baris objek tetap terbaca sebagai teks di jalur lama (String())",
-   "pass": true,
-   "info": "Hmm.. kok ga ngantuk ya. | Hehe, lumayan lah hari ini."
-  },
-  {
-   "view": "landscape",
-   "name": "game: bark dari ZR.sayLine memakai ekspresi yang diminta",
-   "pass": true,
-   "info": {
-    "kind": "bark",
-    "expr": "senang"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "game: bark senang memakai art senang; kepala lembar aktivitas tetap potret B (netral)",
-   "pass": true,
-   "info": {
-    "src": "senang-192.webp",
-    "temp": "",
-    "head": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
-   }
-  },
-  {
-   "view": "landscape",
-   "name": "tanpa error halaman",
-   "pass": true,
-   "info": []
-  },
-  {
-   "view": "portrait",
-   "name": "layout: potret kiri, nama di atas, teks di kanan",
-   "pass": true,
-   "info": {
-    "port": {
-     "l": 19,
-     "t": 585.343505859375,
-     "r": 83,
-     "b": 649.343505859375,
-     "w": 64,
-     "h": 64
-    },
-    "text": {
-     "l": 97,
-     "t": 596.343505859375,
-     "r": 367,
-     "b": 636.937255859375,
-     "w": 270,
-     "h": 40.59375
-    },
-    "head": {
-     "l": 91,
-     "t": 566.343505859375,
-     "r": 142.4375,
-     "b": 592.343505859375,
-     "w": 51.4375,
-     "h": 26
-    }
-   }
-  },
-  {
-   "view": "portrait",
-   "name": "kotak di bawah, di dalam layar, tidak menutupi joystick / tombol A",
-   "pass": true,
-   "info": {
-    "box": {
-     "l": 8,
-     "t": 578.343505859375,
-     "r": 382,
-     "b": 660.343505859375,
-     "w": 374,
-     "h": 82
-    },
-    "overJoy": false,
-    "overA": false
-   }
-  },
-  {
-   "view": "portrait",
-   "name": "ukuran potret responsif (desktop 96 px, HP 64 px) dan teks ≥ 14 px",
-   "pass": true,
-   "info": {
-    "port": 64,
-    "font": 14
-   }
-  },
-  {
-   "view": "portrait",
-   "name": "placeholder crest ditandai sementara (data-temp)",
-   "pass": true
-  },
-  {
-   "view": "portrait",
-   "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
-   "pass": true,
-   "info": {
     "a": 17,
-    "cps": 42.351768809177734,
+    "cps": 42.246520874755156,
     "b": 77,
     "len": 77,
     "vA": "hidden",
@@ -921,18 +512,18 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
    "pass": true,
    "info": []
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
    "pass": true
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
    "pass": true,
    "info": {
@@ -940,12 +531,12 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
    "pass": true,
    "info": {
     "during": 2,
-    "opNew": 0.0835203,
+    "opNew": 0.0836814,
     "after": 1,
     "swap": 1,
     "febriExpr": "netral",
@@ -953,12 +544,12 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
    "pass": true
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
    "pass": true,
    "info": {
@@ -971,7 +562,7 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
    "pass": true,
    "info": {
@@ -982,7 +573,7 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
    "pass": true,
    "info": {
@@ -994,7 +585,7 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
    "pass": true,
    "info": {
@@ -1003,22 +594,24 @@
    }
   },
   {
-   "view": "portrait",
-   "name": "ZUI.PORTRAITS: zila netral = runtime R2 (B) + 4 ekspresi disetujui (PR #83); fokus/sedih belum",
+   "view": "landscape",
+   "name": "ZUI.PORTRAITS: tujuh ekspresi Zila terdaftar (netral B, PR #83, fokus/sedih R2 PR #85)",
    "pass": true,
    "info": {
     "set": [
      "netral",
      "senang",
      "malu",
+     "fokus",
      "capek",
+     "sedih",
      "kaget"
     ],
-    "url": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
+    "url": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "potret B tampil di bingkai 64 px, rata bawah, tanpa label, tidak ditandai sementara",
    "pass": true,
    "info": {
@@ -1036,13 +629,13 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "percakapan dengan art: ekspresi per baris benar; ekspresi belum ada = art netral (data-fallback), Febri = crest",
    "pass": true,
    "info": []
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "bingkai tetap saat ganti ekspresi dengan art",
    "pass": true,
    "info": {
@@ -1050,13 +643,13 @@
    }
   },
   {
-   "view": "portrait",
-   "name": "art asli: 5 ekspresi disetujui tampil per baris (192 px), fokus/sedih = art netral (data-fallback), 1 lapis sesudah cross-fade",
+   "view": "landscape",
+   "name": "art asli: ketujuh ekspresi tampil per baris dengan gambarnya sendiri (192 px, tanpa fallback), 1 lapis sesudah cross-fade",
    "pass": true,
    "info": []
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "art asli: bingkai tidak bergeser saat ganti ekspresi",
    "pass": true,
    "info": {
@@ -1064,7 +657,7 @@
    }
   },
   {
-   "view": "portrait",
+   "view": "landscape",
    "name": "6 ekspresi tambahan: tiap baris memakai gambarnya sendiri, cross-fade 2 lapis lalu 1",
    "pass": true,
    "info": [
@@ -1072,7 +665,7 @@
      "e": "netral",
      "during": {
       "n": 2,
-      "op": 0.0831986
+      "op": 0.0840041
      },
      "after": 1,
      "own": true,
@@ -1142,7 +735,440 @@
      "e": "netral",
      "during": {
       "n": 2,
-      "op": 0.0843759
+      "op": 0.0835686
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    }
+   ]
+  },
+  {
+   "view": "landscape",
+   "name": "gambar gagal dimuat → crest monogram (data-temp), bingkai sama, URL rusak tidak dicoba ulang",
+   "pass": true,
+   "info": {
+    "temp": "1",
+    "mono": true,
+    "img": false,
+    "w": 64,
+    "retry": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "cache: tiap ekspresi diambil sekali untuk seluruh sesi",
+   "pass": true,
+   "info": {
+    "perFile": [
+     [
+      "netral",
+      1
+     ],
+     [
+      "senang",
+      1
+     ],
+     [
+      "malu",
+      1
+     ],
+     [
+      "fokus",
+      1
+     ],
+     [
+      "capek",
+      1
+     ],
+     [
+      "sedih",
+      1
+     ],
+     [
+      "kaget",
+      1
+     ]
+    ],
+    "reqs": [
+     "netral-192.webp",
+     "senang-192.webp",
+     "malu-192.webp",
+     "fokus-192.webp",
+     "capek-192.webp",
+     "sedih-192.webp",
+     "kaget-192.webp"
+    ]
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "game: baris kucing memakai expr dari data (netral, senang, senang) dan teks benar",
+   "pass": true,
+   "info": [
+    {
+     "expr": "netral",
+     "text": "Meow~"
+    },
+    {
+     "expr": "senang",
+     "text": "Kenapa, Oyen? Laper ya?"
+    },
+    {
+     "expr": "senang",
+     "text": "Iyaa iyaa, bntr."
+    }
+   ]
+  },
+  {
+   "view": "landscape",
+   "name": "game: kotak dialog di bawah, potret tidak menimpa teks, tidak menutupi kontrol",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 141,
+     "t": 267,
+     "r": 659.390625,
+     "b": 349,
+     "w": 518.390625,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "baris objek tetap terbaca sebagai teks di jalur lama (String())",
+   "pass": true,
+   "info": "Hmm.. kok ga ngantuk ya. | Hehe, lumayan lah hari ini."
+  },
+  {
+   "view": "landscape",
+   "name": "game: bark dari ZR.sayLine memakai ekspresi yang diminta",
+   "pass": true,
+   "info": {
+    "kind": "bark",
+    "expr": "senang"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "game: bark senang memakai art senang; kepala lembar aktivitas tetap potret B (netral)",
+   "pass": true,
+   "info": {
+    "src": "senang-192.webp",
+    "temp": "",
+    "head": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
+   }
+  },
+  {
+   "view": "landscape",
+   "name": "tanpa error halaman",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "layout: potret kiri, nama di atas, teks di kanan",
+   "pass": true,
+   "info": {
+    "port": {
+     "l": 19,
+     "t": 585.1737060546875,
+     "r": 83,
+     "b": 649.1737060546875,
+     "w": 64,
+     "h": 64
+    },
+    "text": {
+     "l": 97,
+     "t": 596.1737060546875,
+     "r": 367,
+     "b": 636.7674560546875,
+     "w": 270,
+     "h": 40.59375
+    },
+    "head": {
+     "l": 91,
+     "t": 566.1737060546875,
+     "r": 142.4375,
+     "b": 592.1737060546875,
+     "w": 51.4375,
+     "h": 26
+    }
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "kotak di bawah, di dalam layar, tidak menutupi joystick / tombol A",
+   "pass": true,
+   "info": {
+    "box": {
+     "l": 8,
+     "t": 578.1737060546875,
+     "r": 382,
+     "b": 660.1737060546875,
+     "w": 374,
+     "h": 82
+    },
+    "overJoy": false,
+    "overA": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ukuran potret responsif (desktop 96 px, HP 64 px) dan teks ≥ 14 px",
+   "pass": true,
+   "info": {
+    "port": 64,
+    "font": 14
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "placeholder crest ditandai sementara (data-temp)",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "mesin tik ±46 karakter/detik, ▼ muncul setelah baris selesai",
+   "pass": true,
+   "info": {
+    "a": 18,
+    "cps": 44.79840716774645,
+    "b": 77,
+    "len": 77,
+    "vA": "hidden",
+    "vB": "visible",
+    "typing": false
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "percakapan 9 baris: ekspresi & pembicara sesuai data di tiap baris",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "ketuk pertama menyelesaikan baris, ketuk kedua lanjut; selesai menutup kotak",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "bingkai potret tidak bergeser saat ganti ekspresi / pembicara",
+   "pass": true,
+   "info": {
+    "rectJump": 0
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ganti ekspresi = cross-fade (2 lapis sebentar, lalu 1); ganti pembicara = langsung",
+   "pass": true,
+   "info": {
+    "during": 2,
+    "opNew": 0.0833111,
+    "after": 1,
+    "swap": 1,
+    "febriExpr": "netral",
+    "who": "febri"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "Febri: data dipakai ulang, default netral, crest (tanpa wajah karangan)",
+   "pass": true
+  },
+  {
+   "view": "portrait",
+   "name": "default netral (string polos = pembicara sama, ekspresi netral; ekspresi tak dikenal); ganti ekspresi di baris sama tidak mengulang ketikan",
+   "pass": true,
+   "info": {
+    "a": "netral",
+    "aSpk": "Zila",
+    "b": "netral",
+    "n1": 6,
+    "n2": 6,
+    "c": "senang"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "bark: potret kecil, tanpa ▼, hilang sendiri",
+   "pass": true,
+   "info": {
+    "w": 44,
+    "nx": "",
+    "open": false,
+    "expr": "capek"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "jalur art: gambar mengisi bingkai, tanpa label, tidak ditandai sementara",
+   "pass": true,
+   "info": {
+    "img": true,
+    "label": false,
+    "temp": "",
+    "fill": "60x60 / 60",
+    "srcExpr": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "prefers-reduced-motion: ganti wajah tanpa animasi, teks langsung penuh",
+   "pass": true,
+   "info": {
+    "layers": 1,
+    "full": true
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "ZUI.PORTRAITS: tujuh ekspresi Zila terdaftar (netral B, PR #83, fokus/sedih R2 PR #85)",
+   "pass": true,
+   "info": {
+    "set": [
+     "netral",
+     "senang",
+     "malu",
+     "fokus",
+     "capek",
+     "sedih",
+     "kaget"
+    ],
+    "url": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "potret B tampil di bingkai 64 px, rata bawah, tanpa label, tidak ditandai sementara",
+   "pass": true,
+   "info": {
+    "temp": "",
+    "label": false,
+    "nat": 192,
+    "frame": 64,
+    "img": [
+     2,
+     2,
+     60,
+     60
+    ],
+    "src": "netral-192.webp"
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "percakapan dengan art: ekspresi per baris benar; ekspresi belum ada = art netral (data-fallback), Febri = crest",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "bingkai tetap saat ganti ekspresi dengan art",
+   "pass": true,
+   "info": {
+    "jump2": 0
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "art asli: ketujuh ekspresi tampil per baris dengan gambarnya sendiri (192 px, tanpa fallback), 1 lapis sesudah cross-fade",
+   "pass": true,
+   "info": []
+  },
+  {
+   "view": "portrait",
+   "name": "art asli: bingkai tidak bergeser saat ganti ekspresi",
+   "pass": true,
+   "info": {
+    "jump": 0
+   }
+  },
+  {
+   "view": "portrait",
+   "name": "6 ekspresi tambahan: tiap baris memakai gambarnya sendiri, cross-fade 2 lapis lalu 1",
+   "pass": true,
+   "info": [
+    {
+     "e": "netral",
+     "during": {
+      "n": 2,
+      "op": 0.0835767
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "senang",
+     "during": {
+      "n": 2,
+      "op": 0.0833996
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "malu",
+     "during": {
+      "n": 2,
+      "op": 0.0840283
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "fokus",
+     "during": {
+      "n": 2,
+      "op": 0.0838507
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "capek",
+     "during": {
+      "n": 2,
+      "op": 0.0836734
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "sedih",
+     "during": {
+      "n": 2,
+      "op": 0.0834962
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "kaget",
+     "during": {
+      "n": 2,
+      "op": 0.0833192
+     },
+     "after": 1,
+     "own": true,
+     "fb": ""
+    },
+    {
+     "e": "netral",
+     "during": {
+      "n": 2,
+      "op": 0.0839476
      },
      "after": 1,
      "own": true,
@@ -1164,7 +1190,7 @@
   },
   {
    "view": "portrait",
-   "name": "cache: tiap ekspresi disetujui diambil sekali untuk seluruh sesi; fokus/sedih tidak diminta",
+   "name": "cache: tiap ekspresi diambil sekali untuk seluruh sesi",
    "pass": true,
    "info": {
     "perFile": [
@@ -1181,7 +1207,15 @@
       1
      ],
      [
+      "fokus",
+      1
+     ],
+     [
       "capek",
+      1
+     ],
+     [
+      "sedih",
       1
      ],
      [
@@ -1193,7 +1227,9 @@
      "netral-192.webp",
      "senang-192.webp",
      "malu-192.webp",
+     "fokus-192.webp",
      "capek-192.webp",
+     "sedih-192.webp",
      "kaget-192.webp"
     ]
    }
@@ -1256,7 +1292,7 @@
    "info": {
     "src": "senang-192.webp",
     "temp": "",
-    "head": "http://localhost:38855/assets/karakter/zila/portrait/netral-192.webp"
+    "head": "http://localhost:34799/assets/karakter/zila/portrait/netral-192.webp"
    }
   },
   {

@@ -81,8 +81,10 @@ function serve() {
     await p.waitForTimeout(150);
     check(await p.evaluate(() => L.outfit === 'maroon' && localStorage.getItem('zila-lemari-v1') === 'maroon'), 'outfit worn and saved under zila-lemari-v1');
     await p.evaluate(() => vEnd());
-    check(await p.evaluate(() => { const a = document.getElementById('zrAvatar'); return a.classList.contains('zuPortrait') && !a.querySelector('img'); }),
-      'HUD profile is a portrait crest, not a shrunken walk sprite');
+    // since P1 the crest shows the approved portrait art (assets/karakter/zila/portrait/*-192.webp); never a walk sprite
+    check(await p.evaluate(() => { const a = document.getElementById('zrAvatar'), im = a.querySelector('img');
+      return a.classList.contains('zuPortrait') && (!im || /assets\/karakter\/zila\/portrait\/[a-z]+-192\.webp$/.test(im.src)); }),
+      'HUD profile is a portrait crest (approved portrait art), not a shrunken walk sprite');
 
     // --- walk after changing outfit: same 8 fps cadence as the pink walk
     const walk = await p.evaluate(async () => {

@@ -9,8 +9,8 @@
  * PORTRAIT_SET below: one folder per person and the list of approved expressions,
  * each a file {expr}-192.webp. The owner chose Zila netral R2 (version B, PR #81)
  * as the canonical neutral portrait on 2026-12-04; senang, malu, capek and kaget
- * (PR #83) were approved on 2026-12-05. fokus and sedih are in a minor revision and
- * fall back to netral art until they are added. To add one, copy the approved runtime file into
+ * (PR #83) and fokus/sedih R2 (PR #85) were approved on 2026-12-05. All seven are in
+ * and P1 is frozen: no further cosmetic revisions. To add one, copy the approved runtime file into
  * the folder and add its name to `exprs`; the sheet crest, HUD avatar and the
  * ZDialog portrait slot all pick it up, nothing else changes.
  *   - an expression without art shows the netral art (data-fallback="netral");
@@ -31,7 +31,7 @@ const ZUI = (() => {
   const PEOPLE = { zila: { name: 'ZILA', mono: 'Z' }, febri: { name: 'FEBRI', mono: 'F' } };
   // approved portrait art only (owner-approved). Paths are relative to the repo root.
   const PORTRAIT_SET = {
-    zila: { dir: 'assets/karakter/zila/portrait/', exprs: ['netral', 'senang', 'malu', 'capek', 'kaget'] },   // netral = R2 (B) 2026-12-04; senang/malu/capek/kaget PR #83 2026-12-05; fokus/sedih in revision -> netral
+    zila: { dir: 'assets/karakter/zila/portrait/', exprs: ['netral', 'senang', 'malu', 'fokus', 'capek', 'sedih', 'kaget'] },   // FROZEN 2026-12-05: netral R2 (B); senang/malu/capek/kaget PR #83; fokus/sedih R2 PR #85
     febri: { dir: '', exprs: [] },
   };
   // resolve against this script (kamar/ui.js -> repo root), so tool pages in subfolders work too

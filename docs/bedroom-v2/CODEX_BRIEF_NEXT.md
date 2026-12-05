@@ -2,14 +2,14 @@
 
 Dari: Claude (integrasi). Untuk: Codex (art).
 
-## Status pesanan (keputusan pemilik 2026-12-04)
+## Status pesanan (keputusan pemilik 2026-12-04, diperbarui 2026-12-05)
 
 | Paket | Status | Brief |
 |---|---|---|
-| F1 R3, arah **kiri** + transisi | **Dipesan** | `CODEX_BRIEF_F1_R3.md` (kontrak v2: Foundation §4a) |
-| F1 R3, arah kanan/bawah/atas | Menunggu R3 kiri disetujui | sama |
-| P1 potret **netral** | **Dipesan** | `CODEX_BRIEF_P1_PORTRAIT.md` (PR #76). Ditinjau di ukuran desktop (96 px) dan HP (64 px) sebelum enam ekspresi lain |
-| P1 enam ekspresi lain | Menunggu netral disetujui | sama |
+| F1 R3.1, arah **kiri** + transisi | **Lolos uji integrasi** (PR #84 → PR #80), referensi teknis. Pemeriksaan visual 1×: stop-0 → 1 bersih; koreksi kecil K4 (2 cel sisipan), lalu dibekukan | `F1_R3_REVIEW.md` §8–9, `CODEX_BRIEF_F1_R31_K4.md` |
+| F1 arah kanan, bawah, atas | **Dipesan**, prioritas kanan (termasuk 2 cel sisipan K4), lalu bawah, lalu atas | `CODEX_BRIEF_F1_ARAH_LAIN.md` |
+| P1 potret **netral** | **Disetujui** (potret B), terpasang di PR #81 | `CODEX_BRIEF_P1_PORTRAIT.md` |
+| P1 ekspresi | PR #83: senang, malu, capek, kaget **disetujui**; fokus dan sedih **revisi kecil** (jelas di 64 px) | `CODEX_BRIEF_P1_REVISI_FOKUS_SEDIH.md` (branch P1) |
 | S7 layar ZILA-PC | **Dipesan**, bisa jalan sendiri | bagian "S7" di bawah |
 | S2–S5 adegan kamar | **Art disetujui** (arah visual Bedroom V2). Rilis belum disetujui | PR #74 |
 | F2, S1, F3, S6 | Belum dipesan. Tetap menunggu persetujuan karakter dan potret yang disebut di tabel urutan | di bawah |

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 R3.1 · Jalan kiri</title>
+<style>
+body{margin:16px;background:#211624;color:#fff1e0;font:15px system-ui}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px}
+button,select{font:inherit;padding:5px 8px;color:inherit;background:#492f47;border:1px solid #916c82;border-radius:5px}
+button{cursor:pointer;touch-action:none}
+canvas{display:block;max-width:100%;height:auto;background:#362435}
+output{display:block;margin:9px 0;font-variant-numeric:tabular-nums}
+</style>
+<header>
+<strong>F1 R3.1 · Jalan kiri</strong>
+<label>Kecepatan <select id="speed"><option>110</option><option>165</option></select></label>
+<label>Skala <select id="zoom"><option value="1">1×</option><option value="2">2×</option></select></label>
+<button id="walk">◀ Tahan untuk berjalan</button>
+<label>Fase lepas <select id="phase"></select></label>
+<label>Bagian cel <select id="fraction"><option>0</option><option>0.25</option><option>0.5</option><option>0.75</option><option>0.999</option></select></label>
+<button id="replay">Putar uji</button>
+</header>
+<canvas id="room" width="520" height="295" aria-label="Zila berjalan di kamar asli"></canvas>
+<output id="status">Memuat artwork…</output>
+<script type="module">
+import {planStop} from './stop-plan.js';
+const geo = await fetch('./geometry.json').then(r => r.json());
+const art = Object.fromEntries(await Promise.all(Object.keys(geo.foot).map(async key => {
+ const sprite = new Image();
+ sprite.src = '../base/' + key + '.png';
+ await sprite.decode();
+ return [key,sprite];
+})));
+const roomArt = new Image();
+roomArt.src = '../../../../assets/kamar/latar-kamar-bersih.webp';
+await roomArt.decode();
+const byId = id => document.getElementById(id);
+const canvas = byId('room');
+const ctx = canvas.getContext('2d');
+const speed = () => +byId('speed').value;
+const phaseAt = value => Math.floor(value / 5 + 1e-7) % 12;
+const scale = 95 / 246;
+const fmt = (value, n=2) => value.toFixed(n);
+for (let i=0;i<12;i++) byId('phase').add(new Option(i,i));
+let x=414, name='idle-left-0', run=null, report=null, raf=0;
+function resize() {
+ const factor=+byId('zoom').value;
+ canvas.width=520*factor; canvas.height=295*factor;
+ canvas.style.width=canvas.width+'px';
+ paint();
+}
+function paint() {
+ const factor=+byId('zoom').value;
+ ctx.setTransform(factor,0,0,factor,0,0);
+ ctx.drawImage(roomArt,538,495,520,295,0,0,520,295);
+ ctx.drawImage(art[name],x-112*scale,200-264*scale,224*scale,272*scale);
+}
+function choose(nameNext, xNext) {
+ name=nameNext;
+ x=xNext;
+ paint();
+}
+function framesThrough(speed, distance) {
+ const begin=geo.startUnits;
+ const runTime=(begin+distance)/speed;
+ const frames=[
+  {frame:'start-left-0',root:0,at:0},
+  {frame:'start-left-1',root:geo.startCel1Units,at:geo.startCel1Units/speed},
+ ];
+ for(let d=0;d<distance+1e-6;d+=5){
+  frames.push({frame:'walk-left-'+phaseAt(d),root:begin+d,at:(begin+d)/speed});
+ }
+ return {frames,begin,runTime};
+}
+function makeReplay(phase,fraction,speedValue) {
+ const distance=60+phase*5+fraction*5;
+ const test=planStop(geo,phase,fraction,speedValue);
+ if(!test) throw Error('Tidak ada kontak yang cocok');
+ const {frames,begin,runTime}=framesThrough(speedValue,distance);
+ for (const f of test.frames) frames.push({frame:f.frame,root:begin+distance+f.root,at:runTime+f.at});
+ return {...test,frames,releaseAt:runTime};
+}
+function render(timeline,time,origin) {
+ let i=0;
+ while(i+1<timeline.length&&time>=timeline[i+1].at) i++;
+ const f=timeline[i],next=timeline[i+1];
+ const mix=next&&next.at>f.at?Math.max(0,Math.min(1,(time-f.at)/(next.at-f.at))):0;
+ choose(f.frame,origin-f.root-(next?(next.root-f.root)*mix:0));
+}
+function animateTest(test,origin) {
+ cancelAnimationFrame(raf);
+ const from=performance.now();
+ const loop=now=>{
+  const t=(now-from)/1000;
+  render(test.frames,t,origin);
+  if(t<test.frames.at(-1).at) raf=requestAnimationFrame(loop);
+  else reportResult(test);
+ };
+ raf=requestAnimationFrame(loop);
+}
+function reportResult(test) {
+ report=test;
+ byId('status').value=`Fase ${test.phase} · geser kontak ${fmt(test.visiblePop)} u · jarak ${fmt(test.travel)} u · idle ${fmt(test.idleSec,3)} s`;
+}
+function play(){run=null;report=null;animateTest(makeReplay(+byId('phase').value,+byId('fraction').value,speed()),414);}
+function press() {
+ if(run)return;
+ cancelAnimationFrame(raf);
+ if(x<160)x=414;
+ const v=speed();
+ run={at:performance.now(),origin:x,speed:v,distance:0};
+ const tick=now=>{
+  if(!run)return;
+  const travel=(now-run.at)*v/1000;
+  run.distance=travel;
+  const frame=travel<geo.startCel1Units?'start-left-0':travel<geo.startUnits?'start-left-1':'walk-left-'+phaseAt(travel-geo.startUnits);
+  choose(frame, Math.max(56,run.origin-travel));
+  if(x>79)raf=requestAnimationFrame(tick);
+  else release();
+ };
+ raf=requestAnimationFrame(tick);
+}
+function release(){
+ if(!run)return;
+ const active=run;run=null;
+ if(active.distance<geo.startUnits){
+  cancelAnimationFrame(raf);
+  choose('idle-left-0',x);
+  return;
+ }
+ const distance=active.distance-geo.startUnits;
+ const phase=phaseAt(distance),fraction=(distance/5)%1;
+ const test=planStop(geo,phase,fraction,active.speed);
+ if(test)animateTest(test,x);
+ else {choose('idle-left-0',x);byId('status').value='Posisi pelepasan ini perlu diperiksa';}
+}
+byId('replay').onclick=play;
+byId('zoom').onchange=resize;
+byId('walk').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);press();};
+byId('walk').onpointerup=release;
+byId('walk').onpointercancel=release;
+addEventListener('keydown',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA'){e.preventDefault();press();}});
+addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')release();});
+addEventListener('blur',release);
+window.F1R31={
+ sample(phase,fraction,v,time,factor) {
+  byId('zoom').value=factor;resize();
+  const test=makeReplay(phase,fraction,v);
+  render(test.frames,time,414);
+  return {test,x,name};
+ },
+ get report(){return report;}
+};
+resize();
+byId('status').value='Tahan ← atau pilih fase untuk menguji pelepasan input.';
+</script>
+</html>

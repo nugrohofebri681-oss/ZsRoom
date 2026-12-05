@@ -323,7 +323,47 @@
    "stopCels": {
     "present": false,
     "contactCels": null,
-    "rootAdvanceU": null
+    "rootAdvanceU": null,
+    "weightTorsoVsFrontShoeU": null
+   },
+   "plan": {
+    "planted": [
+     15.06,
+     9.85,
+     5.02,
+     0.19,
+     -5.02,
+     -10.04,
+     14.87,
+     10.04,
+     5.02,
+     -0.19,
+     -5.02,
+     -9.85
+    ],
+    "side": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L",
+     "L",
+     "R",
+     "R",
+     "R",
+     "R",
+     "R",
+     "R"
+    ],
+    "contact": {
+     "L": 0,
+     "R": 6
+    },
+    "entryTolU": 1.25,
+    "anchorTolU": 2.0,
+    "stopFront": null,
+    "stopRear": null,
+    "stopAdvU": null
    },
    "startUnits": 10.43,
    "startCel1Units": 4.63,
@@ -352,10 +392,15 @@
       "visiblePopU": 12.16,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk0",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -364,10 +409,32 @@
       "visiblePopU": 12.07,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk0",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.3,
+      "visiblePopU": 11.82,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk0",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -376,10 +443,32 @@
       "visiblePopU": 10.82,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk0",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.75,
+      "visiblePopU": 9.57,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk0",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -388,10 +477,15 @@
       "visiblePopU": 8.11,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -400,10 +494,32 @@
       "visiblePopU": 6.86,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.3,
+      "visiblePopU": 6.61,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -412,10 +528,32 @@
       "visiblePopU": 5.61,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.75,
+      "visiblePopU": 4.36,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -424,10 +562,15 @@
       "visiblePopU": 3.28,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk2",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -436,10 +579,32 @@
       "visiblePopU": 2.03,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk2",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.3,
+      "visiblePopU": 1.78,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk2",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -448,10 +613,32 @@
       "visiblePopU": 0.78,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk2",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.75,
+      "visiblePopU": 0.47,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk2",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -460,10 +647,15 @@
       "visiblePopU": 1.54,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk3",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -472,10 +664,32 @@
       "visiblePopU": 2.79,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk3",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.3,
+      "visiblePopU": 3.04,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk3",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -484,10 +698,32 @@
       "visiblePopU": 4.04,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk3",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.75,
+      "visiblePopU": 5.29,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk3",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -496,10 +732,15 @@
       "visiblePopU": 6.76,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk4",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -508,10 +749,32 @@
       "visiblePopU": 8.01,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk4",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.3,
+      "visiblePopU": 8.26,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk4",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -520,10 +783,32 @@
       "visiblePopU": 9.26,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk4",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.75,
+      "visiblePopU": 10.51,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk4",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -532,10 +817,15 @@
       "visiblePopU": 11.78,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk5",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -544,10 +834,32 @@
       "visiblePopU": 13.03,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk5",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.3,
+      "visiblePopU": 13.28,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk5",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -556,10 +868,32 @@
       "visiblePopU": 14.28,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk5",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.75,
+      "visiblePopU": 15.53,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk5",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -568,10 +902,15 @@
       "visiblePopU": 13.13,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk6",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -580,10 +919,32 @@
       "visiblePopU": 11.88,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk6",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.3,
+      "visiblePopU": 11.63,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk6",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -592,10 +953,32 @@
       "visiblePopU": 10.63,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk6",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.75,
+      "visiblePopU": 9.38,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk6",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -604,10 +987,15 @@
       "visiblePopU": 8.3,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk7",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -616,10 +1004,32 @@
       "visiblePopU": 7.05,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk7",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.3,
+      "visiblePopU": 6.8,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk7",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -628,10 +1038,32 @@
       "visiblePopU": 5.8,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk7",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.75,
+      "visiblePopU": 4.55,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk7",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -640,10 +1072,15 @@
       "visiblePopU": 3.28,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk8",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -652,10 +1089,32 @@
       "visiblePopU": 2.03,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk8",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.3,
+      "visiblePopU": 1.78,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk8",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -664,10 +1123,32 @@
       "visiblePopU": 0.78,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk8",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.75,
+      "visiblePopU": 0.47,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk8",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -676,10 +1157,15 @@
       "visiblePopU": 1.93,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk9",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -688,10 +1174,32 @@
       "visiblePopU": 3.18,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk9",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.3,
+      "visiblePopU": 3.43,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk9",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -700,10 +1208,32 @@
       "visiblePopU": 4.43,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk9",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.75,
+      "visiblePopU": 5.68,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk9",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -712,10 +1242,15 @@
       "visiblePopU": 6.76,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk10",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -724,10 +1259,32 @@
       "visiblePopU": 8.01,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk10",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.3,
+      "visiblePopU": 8.26,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk10",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -736,10 +1293,32 @@
       "visiblePopU": 9.26,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk10",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.75,
+      "visiblePopU": 10.51,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk10",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      },
      {
@@ -748,10 +1327,15 @@
       "visiblePopU": 11.59,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk11",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0
       ]
      },
      {
@@ -760,10 +1344,32 @@
       "visiblePopU": 12.84,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk11",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.3,
+      "visiblePopU": 13.09,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk11",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0
       ]
      },
      {
@@ -772,14 +1378,36 @@
       "visiblePopU": 14.09,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 0,
       "frames": [
        "walk11",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.75,
+      "visiblePopU": 15.34,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 0,
+      "frames": [
+       "walk11",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0
       ]
      }
     ],
-    "stopVisiblePopMaxU": 14.28,
+    "stopVisiblePopMaxU": 15.53,
     "overshootMaxU": 0.0,
     "travelMaxU": 0.0
    },
@@ -791,6 +1419,7 @@
       "visiblePopU": 1.74,
       "overshootU": 15.0,
       "travelU": 15.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -800,6 +1429,15 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0
       ]
      },
      {
@@ -808,6 +1446,7 @@
       "visiblePopU": 1.74,
       "overshootU": 13.75,
       "travelU": 13.75,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -817,6 +1456,42 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       13.75,
+       13.75,
+       13.75
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 13.5,
+      "travelU": 13.5,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       13.5,
+       13.5,
+       13.5
       ]
      },
      {
@@ -825,6 +1500,7 @@
       "visiblePopU": 1.74,
       "overshootU": 12.5,
       "travelU": 12.5,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -834,6 +1510,42 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       12.5,
+       12.5,
+       12.5
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 11.25,
+      "travelU": 11.25,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       11.25,
+       11.25,
+       11.25
       ]
      },
      {
@@ -842,6 +1554,7 @@
       "visiblePopU": 1.74,
       "overshootU": 10.0,
       "travelU": 10.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -850,6 +1563,14 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
       ]
      },
      {
@@ -858,6 +1579,7 @@
       "visiblePopU": 1.74,
       "overshootU": 8.75,
       "travelU": 8.75,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -866,6 +1588,39 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       8.75,
+       8.75,
+       8.75
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 8.5,
+      "travelU": 8.5,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk1",
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       8.5,
+       8.5,
+       8.5
       ]
      },
      {
@@ -874,6 +1629,7 @@
       "visiblePopU": 1.74,
       "overshootU": 7.5,
       "travelU": 7.5,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -882,6 +1638,39 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       7.5,
+       7.5,
+       7.5
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 6.25,
+      "travelU": 6.25,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk1",
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       6.25,
+       6.25,
+       6.25
       ]
      },
      {
@@ -890,6 +1679,7 @@
       "visiblePopU": 1.74,
       "overshootU": 5.0,
       "travelU": 5.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk2",
@@ -897,6 +1687,13 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
       ]
      },
      {
@@ -905,6 +1702,7 @@
       "visiblePopU": 1.74,
       "overshootU": 3.75,
       "travelU": 3.75,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk2",
@@ -912,6 +1710,36 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       3.75,
+       3.75,
+       3.75
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 3.5,
+      "travelU": 3.5,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       3.5,
+       3.5,
+       3.5
       ]
      },
      {
@@ -920,6 +1748,7 @@
       "visiblePopU": 1.74,
       "overshootU": 2.5,
       "travelU": 2.5,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk2",
@@ -927,6 +1756,36 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 1.25,
+      "travelU": 1.25,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk2",
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       1.25,
+       1.25,
+       1.25
       ]
      },
      {
@@ -935,12 +1794,19 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk3",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -949,12 +1815,40 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk3",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -963,12 +1857,40 @@
       "visiblePopU": 2.31,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk3",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.75,
+      "visiblePopU": 3.56,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk3",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -977,12 +1899,19 @@
       "visiblePopU": 5.02,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk4",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -991,12 +1920,40 @@
       "visiblePopU": 6.27,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk4",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.3,
+      "visiblePopU": 6.52,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk4",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1005,12 +1962,40 @@
       "visiblePopU": 7.52,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk4",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.75,
+      "visiblePopU": 8.77,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk4",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1019,12 +2004,19 @@
       "visiblePopU": 10.04,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk5",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1033,12 +2025,40 @@
       "visiblePopU": 11.29,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk5",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.3,
+      "visiblePopU": 11.54,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk5",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1047,12 +2067,40 @@
       "visiblePopU": 12.54,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk5",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.75,
+      "visiblePopU": 13.79,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk5",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1061,12 +2109,19 @@
       "visiblePopU": 14.29,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk6",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1075,12 +2130,40 @@
       "visiblePopU": 13.62,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk6",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.3,
+      "visiblePopU": 13.37,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk6",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1089,12 +2172,40 @@
       "visiblePopU": 12.37,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk6",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.75,
+      "visiblePopU": 11.12,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk6",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1103,12 +2214,19 @@
       "visiblePopU": 10.04,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk7",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1117,12 +2235,40 @@
       "visiblePopU": 8.79,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk7",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.3,
+      "visiblePopU": 8.54,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk7",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1131,12 +2277,40 @@
       "visiblePopU": 7.54,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk7",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.75,
+      "visiblePopU": 6.29,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk7",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1145,12 +2319,19 @@
       "visiblePopU": 5.02,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1159,12 +2340,40 @@
       "visiblePopU": 3.77,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.3,
+      "visiblePopU": 3.52,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1173,12 +2382,40 @@
       "visiblePopU": 2.52,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1187,12 +2424,19 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk9",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1201,12 +2445,40 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk9",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk9",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1215,12 +2487,40 @@
       "visiblePopU": 2.69,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk9",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.75,
+      "visiblePopU": 3.94,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk9",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1229,12 +2529,19 @@
       "visiblePopU": 5.02,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk10",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1243,12 +2550,40 @@
       "visiblePopU": 6.27,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk10",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.3,
+      "visiblePopU": 6.52,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk10",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1257,12 +2592,40 @@
       "visiblePopU": 7.52,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk10",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.75,
+      "visiblePopU": 8.77,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk10",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1271,12 +2634,19 @@
       "visiblePopU": 9.85,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk11",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1285,12 +2655,40 @@
       "visiblePopU": 11.1,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk11",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.3,
+      "visiblePopU": 11.35,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk11",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1299,12 +2697,40 @@
       "visiblePopU": 12.35,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": null,
       "transitionCels": 2,
       "frames": [
        "walk11",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.75,
+      "visiblePopU": 13.6,
+      "overshootU": 0.0,
+      "travelU": 0.0,
+      "entry": null,
+      "transitionCels": 2,
+      "frames": [
+       "walk11",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       0.0,
+       0.0,
+       0.0
       ]
      }
     ],
@@ -1320,6 +2746,11 @@
       "visiblePopU": 1.74,
       "overshootU": 15.0,
       "travelU": 15.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -1328,6 +2759,14 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       15.0,
+       15.0
       ]
      },
      {
@@ -1336,6 +2775,11 @@
       "visiblePopU": 1.74,
       "overshootU": 13.75,
       "travelU": 13.75,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -1344,6 +2788,43 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       13.75,
+       13.75
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 13.5,
+      "travelU": 13.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       13.5,
+       13.5
       ]
      },
      {
@@ -1352,6 +2833,11 @@
       "visiblePopU": 1.74,
       "overshootU": 12.5,
       "travelU": 12.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk0",
@@ -1360,6 +2846,43 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       12.5,
+       12.5
+      ]
+     },
+     {
+      "cel": 0,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 11.25,
+      "travelU": 11.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       11.25,
+       11.25
       ]
      },
      {
@@ -1368,6 +2891,11 @@
       "visiblePopU": 1.74,
       "overshootU": 10.0,
       "travelU": 10.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -1375,6 +2903,13 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       10.0,
+       10.0
       ]
      },
      {
@@ -1383,6 +2918,11 @@
       "visiblePopU": 1.74,
       "overshootU": 8.75,
       "travelU": 8.75,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -1390,6 +2930,40 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       8.75,
+       8.75
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 8.5,
+      "travelU": 8.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       8.5,
+       8.5
       ]
      },
      {
@@ -1398,6 +2972,11 @@
       "visiblePopU": 1.74,
       "overshootU": 7.5,
       "travelU": 7.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk1",
@@ -1405,6 +2984,40 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       7.5,
+       7.5
+      ]
+     },
+     {
+      "cel": 1,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 6.25,
+      "travelU": 6.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       6.25,
+       6.25
       ]
      },
      {
@@ -1413,12 +3026,23 @@
       "visiblePopU": 1.74,
       "overshootU": 5.0,
       "travelU": 5.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk2",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       5.0,
+       5.0
       ]
      },
      {
@@ -1427,12 +3051,48 @@
       "visiblePopU": 1.74,
       "overshootU": 3.75,
       "travelU": 3.75,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk2",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       3.75,
+       3.75
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 3.5,
+      "travelU": 3.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       3.5,
+       3.5
       ]
      },
      {
@@ -1441,12 +3101,48 @@
       "visiblePopU": 1.74,
       "overshootU": 2.5,
       "travelU": 2.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk2",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       2.5,
+       2.5
+      ]
+     },
+     {
+      "cel": 2,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 1.25,
+      "travelU": 1.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       1.25,
+       1.25
       ]
      },
      {
@@ -1455,12 +3151,23 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk3",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1469,12 +3176,58 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk3",
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 28.5,
+      "travelU": 28.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       23.5,
+       28.5,
+       28.5,
+       28.5
       ]
      },
      {
@@ -1483,6 +3236,11 @@
       "visiblePopU": 1.74,
       "overshootU": 27.5,
       "travelU": 27.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk3",
@@ -1494,6 +3252,52 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       22.5,
+       27.5,
+       27.5,
+       27.5
+      ]
+     },
+     {
+      "cel": 3,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 26.25,
+      "travelU": 26.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       21.25,
+       26.25,
+       26.25,
+       26.25
       ]
      },
      {
@@ -1502,6 +3306,11 @@
       "visiblePopU": 1.74,
       "overshootU": 25.0,
       "travelU": 25.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk4",
@@ -1512,6 +3321,16 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       20.0,
+       25.0,
+       25.0,
+       25.0
       ]
      },
      {
@@ -1520,6 +3339,11 @@
       "visiblePopU": 1.74,
       "overshootU": 23.75,
       "travelU": 23.75,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk4",
@@ -1530,6 +3354,49 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       18.75,
+       23.75,
+       23.75,
+       23.75
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 23.5,
+      "travelU": 23.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       23.5,
+       23.5,
+       23.5
       ]
      },
      {
@@ -1538,6 +3405,11 @@
       "visiblePopU": 1.74,
       "overshootU": 22.5,
       "travelU": 22.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk4",
@@ -1548,6 +3420,49 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       22.5,
+       22.5,
+       22.5
+      ]
+     },
+     {
+      "cel": 4,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 21.25,
+      "travelU": 21.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       21.25,
+       21.25,
+       21.25
       ]
      },
      {
@@ -1556,6 +3471,11 @@
       "visiblePopU": 1.74,
       "overshootU": 20.0,
       "travelU": 20.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk5",
@@ -1565,6 +3485,15 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       20.0,
+       20.0,
+       20.0
       ]
      },
      {
@@ -1573,6 +3502,11 @@
       "visiblePopU": 1.74,
       "overshootU": 18.75,
       "travelU": 18.75,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk5",
@@ -1582,6 +3516,46 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       18.75,
+       18.75,
+       18.75
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 18.5,
+      "travelU": 18.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       18.5,
+       18.5
       ]
      },
      {
@@ -1590,6 +3564,11 @@
       "visiblePopU": 1.74,
       "overshootU": 17.5,
       "travelU": 17.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk5",
@@ -1599,6 +3578,46 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       17.5,
+       17.5
+      ]
+     },
+     {
+      "cel": 5,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 16.25,
+      "travelU": 16.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk5",
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       16.25,
+       16.25
       ]
      },
      {
@@ -1607,6 +3626,11 @@
       "visiblePopU": 1.74,
       "overshootU": 15.0,
       "travelU": 15.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk6",
@@ -1615,6 +3639,14 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       15.0,
+       15.0
       ]
      },
      {
@@ -1623,6 +3655,11 @@
       "visiblePopU": 1.74,
       "overshootU": 13.75,
       "travelU": 13.75,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk6",
@@ -1631,6 +3668,43 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       13.75,
+       13.75
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 13.5,
+      "travelU": 13.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       13.5,
+       13.5
       ]
      },
      {
@@ -1639,6 +3713,11 @@
       "visiblePopU": 1.74,
       "overshootU": 12.5,
       "travelU": 12.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk6",
@@ -1647,6 +3726,43 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       12.5,
+       12.5
+      ]
+     },
+     {
+      "cel": 6,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 11.25,
+      "travelU": 11.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk6",
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       11.25,
+       11.25
       ]
      },
      {
@@ -1655,6 +3771,11 @@
       "visiblePopU": 1.74,
       "overshootU": 10.0,
       "travelU": 10.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk7",
@@ -1662,6 +3783,13 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       10.0,
+       10.0
       ]
      },
      {
@@ -1670,6 +3798,11 @@
       "visiblePopU": 1.74,
       "overshootU": 8.75,
       "travelU": 8.75,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk7",
@@ -1677,6 +3810,40 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       8.75,
+       8.75
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 8.5,
+      "travelU": 8.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       8.5,
+       8.5
       ]
      },
      {
@@ -1685,6 +3852,11 @@
       "visiblePopU": 1.74,
       "overshootU": 7.5,
       "travelU": 7.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk7",
@@ -1692,6 +3864,40 @@
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       7.5,
+       7.5
+      ]
+     },
+     {
+      "cel": 7,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 6.25,
+      "travelU": 6.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk7",
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       6.25,
+       6.25
       ]
      },
      {
@@ -1700,12 +3906,23 @@
       "visiblePopU": 1.74,
       "overshootU": 5.0,
       "travelU": 5.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       5.0,
+       5.0
       ]
      },
      {
@@ -1714,12 +3931,48 @@
       "visiblePopU": 1.74,
       "overshootU": 3.75,
       "travelU": 3.75,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       3.75,
+       3.75
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.3,
+      "visiblePopU": 1.74,
+      "overshootU": 3.5,
+      "travelU": 3.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       3.5,
+       3.5
       ]
      },
      {
@@ -1728,12 +3981,48 @@
       "visiblePopU": 1.74,
       "overshootU": 2.5,
       "travelU": 2.5,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk8",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       2.5,
+       2.5
+      ]
+     },
+     {
+      "cel": 8,
+      "frac": 0.75,
+      "visiblePopU": 1.74,
+      "overshootU": 1.25,
+      "travelU": 1.25,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk8",
+       "settle-R-0",
+       "settle-R-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       1.25,
+       1.25
       ]
      },
      {
@@ -1742,12 +4031,23 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk9",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       0.0,
+       0.0,
+       0.0
       ]
      },
      {
@@ -1756,12 +4056,58 @@
       "visiblePopU": 1.74,
       "overshootU": 0.0,
       "travelU": 0.0,
+      "entry": {
+       "cel": 9,
+       "kind": "settle",
+       "side": "R"
+      },
       "transitionCels": 2,
       "frames": [
        "walk9",
        "settle-R-0",
        "settle-R-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.3,
+      "visiblePopU": 4.42,
+      "overshootU": 28.5,
+      "travelU": 28.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk9",
+       "walk10",
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       23.5,
+       28.5,
+       28.5,
+       28.5
       ]
      },
      {
@@ -1770,6 +4116,11 @@
       "visiblePopU": 4.42,
       "overshootU": 27.5,
       "travelU": 27.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk9",
@@ -1781,6 +4132,52 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       22.5,
+       27.5,
+       27.5,
+       27.5
+      ]
+     },
+     {
+      "cel": 9,
+      "frac": 0.75,
+      "visiblePopU": 4.42,
+      "overshootU": 26.25,
+      "travelU": 26.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk9",
+       "walk10",
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       21.25,
+       26.25,
+       26.25,
+       26.25
       ]
      },
      {
@@ -1789,6 +4186,11 @@
       "visiblePopU": 4.42,
       "overshootU": 25.0,
       "travelU": 25.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk10",
@@ -1799,6 +4201,16 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       20.0,
+       25.0,
+       25.0,
+       25.0
       ]
      },
      {
@@ -1807,6 +4219,11 @@
       "visiblePopU": 4.42,
       "overshootU": 23.75,
       "travelU": 23.75,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk10",
@@ -1817,6 +4234,49 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       18.75,
+       23.75,
+       23.75,
+       23.75
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.3,
+      "visiblePopU": 4.42,
+      "overshootU": 23.5,
+      "travelU": 23.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk10",
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       23.5,
+       23.5,
+       23.5
       ]
      },
      {
@@ -1825,6 +4285,11 @@
       "visiblePopU": 4.42,
       "overshootU": 22.5,
       "travelU": 22.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk10",
@@ -1835,6 +4300,49 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       22.5,
+       22.5,
+       22.5
+      ]
+     },
+     {
+      "cel": 10,
+      "frac": 0.75,
+      "visiblePopU": 4.42,
+      "overshootU": 21.25,
+      "travelU": 21.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk10",
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       21.25,
+       21.25,
+       21.25
       ]
      },
      {
@@ -1843,6 +4351,11 @@
       "visiblePopU": 4.42,
       "overshootU": 20.0,
       "travelU": 20.0,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk11",
@@ -1852,6 +4365,15 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -0.0,
+       5.0,
+       10.0,
+       15.0,
+       20.0,
+       20.0,
+       20.0
       ]
      },
      {
@@ -1860,6 +4382,11 @@
       "visiblePopU": 4.42,
       "overshootU": 18.75,
       "travelU": 18.75,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk11",
@@ -1869,6 +4396,46 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -1.25,
+       3.75,
+       8.75,
+       13.75,
+       18.75,
+       18.75,
+       18.75
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.3,
+      "visiblePopU": 4.42,
+      "overshootU": 18.5,
+      "travelU": 18.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -1.5,
+       3.5,
+       8.5,
+       13.5,
+       18.5,
+       18.5,
+       18.5
       ]
      },
      {
@@ -1877,6 +4444,11 @@
       "visiblePopU": 4.42,
       "overshootU": 17.5,
       "travelU": 17.5,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
       "transitionCels": 2,
       "frames": [
        "walk11",
@@ -1886,14 +4458,68 @@
        "settle-L-0",
        "settle-L-1",
        "idle"
+      ],
+      "roots": [
+       -2.5,
+       2.5,
+       7.5,
+       12.5,
+       17.5,
+       17.5,
+       17.5
+      ]
+     },
+     {
+      "cel": 11,
+      "frac": 0.75,
+      "visiblePopU": 4.42,
+      "overshootU": 16.25,
+      "travelU": 16.25,
+      "entry": {
+       "cel": 3,
+       "kind": "settle",
+       "side": "L"
+      },
+      "transitionCels": 2,
+      "frames": [
+       "walk11",
+       "walk0",
+       "walk1",
+       "walk2",
+       "settle-L-0",
+       "settle-L-1",
+       "idle"
+      ],
+      "roots": [
+       -3.75,
+       1.25,
+       6.25,
+       11.25,
+       16.25,
+       16.25,
+       16.25
       ]
      }
     ],
     "stopVisiblePopMaxU": 4.42,
-    "overshootMaxU": 27.5,
-    "travelMaxU": 27.5,
-    "timeToIdleMaxS@110": 0.495,
-    "timeToIdleMaxS@165": 0.38
+    "overshootMaxU": 28.7,
+    "travelMaxU": 28.7,
+    "dense": {
+     "positionsPerCel": 100,
+     "visiblePopMaxU": 4.42,
+     "overshootMaxU": 28.7,
+     "travelMaxU": 28.7,
+     "worstTravelAt": {
+      "cel": 3,
+      "frac": 0.26
+     },
+     "timeToIdleMaxS": {
+      "110": 0.51,
+      "165": 0.39
+     }
+    },
+    "timeToIdleMaxS@110": 0.51,
+    "timeToIdleMaxS@165": 0.39
    },
    "start": {
     "distanceDrivenVisiblePopU": 1.74,
@@ -1960,8 +4586,8 @@
   "fails": [
    "left: walk landing pop 11->0 4.42u (max 2.0u)",
    "left: stop visible pop 4.42u when released in cel(s) [9, 10, 11] (max 2.0u)",
-   "left: walks 27.5u after release in cel(s) [3, 4, 5, 9, 10, 11] (max 15.0u: needs more settle entry points)",
-   "left: release -> idle 0.495s at 110 u/s (max 0.35s)"
+   "left: stopping distance 28.7u (release -> idle, walking 28.7u + stop cels) in cel(s) [3, 4, 5, 9, 10, 11] (max 15.0u)",
+   "left: release -> idle 0.51s at 110 u/s (max 0.35s)"
   ]
  }
 }

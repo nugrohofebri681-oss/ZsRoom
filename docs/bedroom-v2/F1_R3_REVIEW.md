@@ -86,7 +86,7 @@ Pemeriksaan struktur dan kontak yang lama tidak diubah. Kriteria baru ditambahka
 |---|---|---|
 | Pendaratan tiap pergantian cel jalan, termasuk 11 → 0 | ≤ 2 u | ❌ 11 → 0: 4,42 u (yang lain ≤ 0,75) |
 | Lompatan terlihat saat berhenti, semua fase | ≤ 2 u | ❌ 4,42 u (fase 9–11, lewat 11 → 0) |
-| Jalan sesudah lepas | ≤ 15 u (¼ siklus) | ❌ 27,5 u (fase 3–5, 9–11) |
+| Jalan sesudah lepas (definisi lama; sejak 2026-12-05 diganti total perpindahan root lepas → idle, lihat §8) | ≤ 15 u (¼ siklus) | ❌ 27,5 u (fase 3–5, 9–11) |
 | Lepas → idle di 110 u/s | ≤ 0,35 s | ❌ 0,495 s |
 | Mulai | ≤ 2 u | ✅ 1,74 u |
 | Tekan lagi saat settle | ≤ 2 u | ✅ 1,74 u |
@@ -155,8 +155,65 @@ Hasil dengan fixture:
 Yang masih gagal hanya warisan K1 (pendaratan 11 → 0, 4,4 u). Gerak badan total sesudah lepas bisa
 sampai 25,8 u, termasuk ±13 u maju di cel stop.
 
-**Catatan definisi.** Batas 15 u dipakai untuk **jalan sesudah lepas**, sesuai kontrak §4a. Kalau
-pemilik ingin batas 15 u untuk gerak badan total, jarak maju di cel stop harus jauh lebih kecil
-daripada pose mendarat yang alami (± ½ langkah). Ini butuh keputusan pemilik.
+**Catatan definisi (usang).** Bagian ini ditulis sebelum keputusan pemilik 2026-12-05. Sejak itu
+batas 15 u berlaku untuk **seluruh perpindahan root dari lepas tombol sampai idle**, termasuk cel
+stop. Fixture dan alat perbandingan alternatif sudah dihapus karena kiriman asli R3.1 memenuhinya
+(§8).
 
 Atlas produksi tidak diubah. Renderer OG tetap jadi cadangan. R3 tidak dipasang ke game.
+
+## 8. R3.1 asli: uji integrasi (keputusan pemilik 2026-12-05)
+
+Kiriman Codex PR #84 (`codex/art/f1-r3-1-left`, `a8c53f9`) digabung ke branch review ini tanpa
+mengubah art. `manifest.json` tetap `approved: false`; persetujuan art tetap di tangan pemilik.
+
+**Definisi jarak berhenti.** `travelU` = seluruh perpindahan root dari lepas tombol sampai idle,
+termasuk semua cel stop. Gerbang `stopTotalU` ≤ 15 u. `overshootU` (jalan saja) tinggal diagnostik.
+
+**Perencana stop berjangkar** (sama dengan `bukti/stop-plan.js` milik Codex), dipakai di
+`motion_audit.py` dan `f1-preview.html`. Sesudah lepas, cel berikutnya diperiksa satu per satu:
+
+- settle-X di awal cel kalau cel itu cel entri settle (±1,25 u);
+- stop-X-0 dengan sepatu **depan** di sepatu tumpu X kalau fase kaki X 0–2;
+- stop-Y-0 dengan sepatu **belakang** di sepatu tumpu X kalau fase 4–5;
+- toleransi jangkar stop 2,0 u (= batas lompatan); root yang paling awal menang;
+- stop-X-1 maju `stopAdv` = 5,41 u sehingga sepatu depan tetap diam.
+
+| Cek (gerbang `motion_audit --r31 --gate 110`) | Batas | R3.1 |
+|---|---|---|
+| Validator `check_frames --r31` | 24 cel | ✅ 24/24 |
+| Pendaratan tiap pergantian cel jalan | ≤ 2 u | ✅ 0,75 u |
+| **Total perpindahan root lepas → idle** (100 posisi per cel) | ≤ 15 u | ✅ maks 14,36 u (cel 5, ±0,79); grid 12×5: 13,91 u |
+| Lompatan kaki saat masuk stop/settle | ≤ 2 u | ⚠️ 2,0 u, tepat di batas (grid: 1,95 u) |
+| Jalan sesudah lepas (diagnostik) | — | 8,95 u |
+| Lepas → idle | ≤ 0,35 s | ✅ 0,262 s di 110 u/s, 0,225 s di 165 u/s |
+| Mulai | ≤ 2 u | ✅ 1,74 u |
+| Tekan lagi (saat stop-0/settle-0) | ≤ 2 u | ✅ 1,95 u |
+| Kedua sisi stop dipakai | L dan R | ✅ |
+| Perpindahan berat (torso terhadap sepatu depan) | menuju depan | ✅ monoton; ⚠️ lihat catatan |
+
+**Uji renderer** (`tools/zila-v2/test-r31.cjs`, **27/27 lolos**), di `f1-preview.html?rev=r31`,
+12 fase × 5 posisi × 110/165 u/s:
+
+- bingkai renderer = simulasi audit;
+- root transisi = simulasi (±0,06 u);
+- jarak total = simulasi (±0,05 u) dan ≤ 15 u;
+- root tidak pernah mundur;
+- waktu ≤ 0,35 s;
+- mulai, tekan lagi saat stop-0 (lanjut tanpa lompatan) dan saat stop-1 (start), balik arah termasuk saat stop;
+- tanpa error JS.
+
+`test-f1-preview.cjs` (R2/R3/OG) tetap **31/31**.
+
+**Kamera kamar asli 1×.** `r31/stop-12fase-r31-v2-110.webp` dan `-165.webp`: tiap fase lepas
+berakhir idle dekat titik lepas, tanpa root mundur dan tanpa kaki meluncur yang terlihat.
+
+**Catatan untuk review visual pemilik** (lolos gerbang, tetapi perlu mata):
+
+1. Lompatan masuk stop maksimum 2,0 u, tepat di batas.
+2. Dari stop-0 ke stop-1 torso bergeser ±10,7 u dalam satu cel (cel jalan 5 u). Arahnya benar
+   (berat pindah ke kaki depan), tetapi bisa terlihat menyentak di 1×.
+
+**Status.** Semua gerbang resmi lolos. F1 kiri R3.1 **dikunci sebagai referensi** untuk arah
+kanan, bawah, dan atas (`CODEX_BRIEF_F1_ARAH_LAIN.md`). Belum dipasang ke game; renderer OG tetap
+cadangan. Uji di HP fisik belum dilakukan.

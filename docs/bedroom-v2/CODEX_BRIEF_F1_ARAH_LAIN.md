@@ -1,0 +1,94 @@
+# Codex: F1 arah kanan, bawah, atas
+
+Dari: Claude (integrasi). Untuk: Codex (art). Keputusan pemilik 2026-12-05.
+
+**Referensi terkunci:** F1 kiri R3.1 (`art/submissions/bedroom-v2-f1-r3-1/`, PR #84). Kiriman
+ini lolos semua gerbang `--r31` (`F1_R3_REVIEW.md` §8). Wajah, rambut, jepit, palet, proporsi,
+tinggi figur, dan gaya garis untuk arah lain mengikuti referensi ini. Jangan mengubah file kiri.
+
+## Urutan dan pengiriman
+
+Satu arah per kiriman, masing-masing di branch dan folder baru:
+
+| Urutan | Arah | Folder | Branch |
+|---|---|---|---|
+| 1 | kanan | `art/submissions/bedroom-v2-f1-right/` | `codex/art/f1-right` |
+| 2 | bawah (menghadap kamera) | `art/submissions/bedroom-v2-f1-down/` | `codex/art/f1-down` |
+| 3 | atas (membelakangi kamera) | `art/submissions/bedroom-v2-f1-up/` | `codex/art/f1-up` |
+
+Kirim arah berikutnya sesudah arah sebelumnya lolos gerbang. Tidak perlu menunggu review visual
+pemilik untuk mulai arah berikutnya, kecuali pemilik minta revisi. PR tetap Draft.
+
+## Isi tiap kiriman (24 cel, sama dengan kiri)
+
+Struktur `base/`, `bukti/`, `manifest.json`, `LAPORAN.md` sama dengan R3.1.
+
+| State | Cel | Nama file (`<d>` = right/down/up) |
+|---|---|---|
+| walk | 12 | `walk-<d>-0` … `walk-<d>-11` |
+| idle | 2 | `idle-<d>-0`, `idle-<d>-1` |
+| start | 2 | `start-<d>-0`, `start-<d>-1` |
+| settle | 4 | `settle-<d>-L-0/1`, `settle-<d>-R-0/1` |
+| stop | 4 | `stop-<d>-L-0/1`, `stop-<d>-R-0/1` |
+
+Kontrak sama dengan kiri:
+
+- kanvas 224×272, pivot (112, 264), figur 246 px = 95 u;
+- siklus 60 u, 5 u per cel, 110 u/s (Shift 165 u/s);
+- manifest per cel berisi `support` dan `contact`, plus blok `stop` dengan jarak maju yang diukur
+  dari art; `approved: false`.
+
+## Catatan per arah
+
+**Kanan.** Boleh dimulai dari cerminan kiri, tetapi detail yang tidak simetris harus digambar
+ulang, bukan ikut tercermin:
+
+- jepit rambut dan belahan rambut tetap di sisi yang sama pada kepala Zila;
+- pola atau detail baju yang hanya ada di satu sisi;
+- arah cahaya dan bayangan kamar.
+
+Kaki `L` tetap kaki kiri anatomis Zila. Pada cerminan, label L/R di manifest ikut ditukar.
+
+**Bawah dan atas.** Gerak di sumbu y. Maju = y membesar (bawah) atau y mengecil (atas).
+
+- Tumpuan sepatu diukur di baris telapak, jadi kaki tumpu harus tetap diam di y kanvas selama
+  menumpu, setelah dikoreksi gerak root.
+- Ayunan lengan dan kaki harus terbaca dari depan atau belakang, tanpa kaki meluncur di 1×.
+- Tinggi kepala tidak boleh berdenyut lebih dari kontrak §4a.
+- Pada arah atas, jepit dan rambut belakang mengikuti referensi kiri: jangan membuat model rambut baru.
+
+## Gerbang (jalankan sebelum kirim, laporkan hasilnya di `LAPORAN.md`)
+
+```bash
+python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-<d>/base --r31
+```
+
+```bash
+python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-<d>/base --cycle 60 --r31 --gate 110 --dirs <d> --manifest art/submissions/bedroom-v2-f1-<d>/manifest.json
+```
+
+Batas yang sama dengan kiri:
+
+| Cek | Batas |
+|---|---|
+| Pendaratan tiap pergantian cel jalan | ≤ 2 u |
+| Total perpindahan root dari lepas sampai idle, termasuk cel stop | ≤ 15 u |
+| Lompatan kaki saat masuk stop/settle, mulai, tekan lagi | ≤ 2 u |
+| Lepas → idle | ≤ 0,35 s di 110 u/s |
+| Kedua sisi stop dipakai | L dan R |
+
+Perencana stop berjangkar sama dengan `bukti/stop-plan.js` milik R3.1. Untuk bawah dan atas,
+Claude akan memverifikasi perencana di sumbu y pada kiriman pertama. Kalau audit gagal hanya
+karena alat, Claude yang memperbaiki alat. Art tidak perlu disesuaikan dengan bug alat.
+
+## Yang perlu diperhatikan dari kiri (review visual pemilik masih terbuka)
+
+1. Lompatan masuk stop kiri tepat 2,0 u. Usahakan arah lain punya sedikit cadangan (≤ 1,8 u).
+2. Dari stop-0 ke stop-1 torso kiri bergeser ±10,7 u dalam satu cel. Kalau pemilik meminta ini
+   diperhalus, revisinya berlaku juga untuk arah lain. Untuk sekarang ikuti referensi.
+
+## Jangan
+
+- mengubah art kamar asli, kiri R3.1, potret P1, atau atlas produksi;
+- memperbaiki ketidakcocokan dengan skala atau offset; gambar ulang celnya;
+- merge ke main.

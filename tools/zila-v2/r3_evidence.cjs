@@ -4,26 +4,27 @@
 // Each tile starts from idle, walks left and releases the key once the walk reaches that phase,
 // then plays whatever the renderer policy shows until idle. Frames go to a temp folder and
 // tools/zila-v2/r3_evidence_pack.py turns them into animated WebP.
-//   node tools/zila-v2/r3_evidence.cjs <tmpdir>
+//   node tools/zila-v2/r3_evidence.cjs <tmpdir> [rev=r3]   (rev r31: only the v2 policy)
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs');
 const { chromium } = require('playwright');
-const TMP = process.argv[2]; if (!TMP) { console.error('usage: r3_evidence.cjs <tmpdir>'); process.exit(2); }
+const TMP = process.argv[2]; if (!TMP) { console.error('usage: r3_evidence.cjs <tmpdir> [rev]'); process.exit(2); }
+const REVID = process.argv[3] || 'r3';
 
 (async () => {
   const srv = await serve(), browser = await chromium.launch();
   const p = await browser.newPage({ viewport: { width: 1280, height: 800 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(srv.url + 'tools/zila-v2/f1-preview.html'); await p.waitForFunction(() => window.F1 && F1.data.r3, null, { timeout: 15000 });
+  await p.goto(srv.url + 'tools/zila-v2/f1-preview.html?rev=' + REVID); await p.waitForFunction(id => window.F1 && F1.data[id], REVID, { timeout: 15000 });
   const meta = [];
-  for (const policy of ['new', 'pr75']) for (const v of [110, 165]) {
-    const tag = `${policy === 'new' ? 'v2' : 'pr75'}-${v}`; fs.mkdirSync(path.join(TMP, tag), { recursive: true });
-    const frames = await p.evaluate(async ({ policy, v }) => {
+  for (const policy of REVID === 'r3' ? ['new', 'pr75'] : ['new']) for (const v of [110, 165]) {
+    const tag = `${REVID === 'r3' ? '' : REVID + '-'}${policy === 'new' ? 'v2' : 'pr75'}-${v}`; fs.mkdirSync(path.join(TMP, tag), { recursive: true });
+    const frames = await p.evaluate(async ({ policy, v, REVID }) => {
       F1.policy = policy; F1.speed = v;
-      const R = F1.data.r3, n = R.n;
+      const R = F1.data[REVID], n = R.n;
       const FW = 224, FH = 272, PX = 112, PY = 264, S = 95 / 246, ROWL = 1;
       const TW = 256, TH = 132, COLS = 4, HEAD = 22, cv = document.createElement('canvas');
       cv.width = TW * COLS; cv.height = HEAD + TH * Math.ceil(n / COLS); const g = cv.getContext('2d');
       const room = new Image(); room.src = '../../assets/kamar/latar-kamar-bersih.webp'; await room.decode();
-      const tiles = [...Array(n)].map((_, k) => ({ k, c: Object.assign(F1.mk('r3', 0), { dir: 'left', x: 865, y: 578 }), t: 0, phase: 'idle', rel: null, done: 0 }));
+      const tiles = [...Array(n)].map((_, k) => ({ k, c: Object.assign(F1.mk(REVID, 0), { dir: 'left', x: 865, y: 578 }), t: 0, phase: 'idle', rel: null, done: 0 }));
       const dt = 1 / 60, out = []; let f = 0;
       const key = { dx: -1, dy: 0, dir: 'left' }, none = { dx: 0, dy: 0 };
       while (f < 400) {
@@ -40,7 +41,7 @@ const TMP = process.argv[2]; if (!TMP) { console.error('usage: r3_evidence.cjs <
         if (f % 2 === 0) {   // 30 fps output
           g.fillStyle = '#1c1420'; g.fillRect(0, 0, cv.width, cv.height);
           g.fillStyle = '#fff'; g.font = '600 12px system-ui';
-          g.fillText(`Zila F1 R3 kiri · ${v} u/s · aturan ${policy === 'new' ? 'v2 (usulan)' : 'PR #75 (lama)'} · skala 1× gameplay · titik merah = tombol dilepas`, 8, 15);
+          g.fillText(`Zila F1 ${REVID === 'r3' ? 'R3' : 'R3.1'} kiri · ${v} u/s · aturan ${policy === 'new' ? 'v2 (usulan)' : 'PR #75 (lama)'} · skala 1× gameplay · titik merah = tombol dilepas`, 8, 15);
           for (const T of tiles) {
             const ox = (T.k % COLS) * TW, oy = HEAD + Math.floor(T.k / COLS) * TH, c = T.c;
             g.save(); g.beginPath(); g.rect(ox + 1, oy + 1, TW - 2, TH - 2); g.clip();
@@ -62,7 +63,7 @@ const TMP = process.argv[2]; if (!TMP) { console.error('usage: r3_evidence.cjs <
         if (tiles.every(T => T.done > .5)) break;
       }
       return out;
-    }, { policy, v });
+    }, { policy, v, REVID });
     frames.forEach((d, i) => fs.writeFileSync(path.join(TMP, tag, String(i).padStart(4, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64')));
     meta.push({ tag, frames: frames.length }); console.log(tag, frames.length, 'frames');
   }

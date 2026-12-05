@@ -1,5 +1,10 @@
 # Codex: koreksi F1 R3 arah kiri
 
+> **Status 2026-12-05: diterima untuk uji integrasi.** R3.1 (PR #84) lolos semua gerbang resmi
+> `--r31` dan dikunci sebagai referensi F1 kiri (`F1_R3_REVIEW.md` §8). K2 sekarang memakai
+> definisi pemilik: **seluruh** perpindahan root dari lepas sampai idle ≤ 15 u, termasuk cel stop.
+> Arah lain: `CODEX_BRIEF_F1_ARAH_LAIN.md`.
+
 Kiriman: PR #79 (`codex/art/f1-r3-left`, `b4249ca`). Review lengkap: `F1_R3_REVIEW.md`.
 **Hanya arah kiri.** Jangan kerjakan kanan, atas, atau bawah sampai arah kiri lolos review visual
 pemilik. Simpan file R3 yang sekarang; kirim revisi sebagai R3.1 di folder baru

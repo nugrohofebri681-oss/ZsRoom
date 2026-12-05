@@ -271,10 +271,12 @@ def gate_r3(out, need_stop=False):
         sc = t.get('stopCels') or {}
         if need_stop and not sc.get('present'): fails.append(f"{dn}: contact-to-stop cels stop-{dn}-L/R-0/1 missing (R3.1, K2)")
         if sc.get('present'):
-            for x, h in sc['holdU'].items():
-                if h > g['holdU']: fails.append(f"{dn} stop-{x}: stop-{x}-0 does not keep the grounded rear shoe of the walk cel before ({h}u, max {g['holdU']}u)")
             for x, ra in sc['rootAdvanceU'].items():
                 if not (0 <= ra[0] <= ra[1] <= cycle_of(out) / 2): fails.append(f"{dn} stop-{x}: root advance {ra}u must rise and stay within half a cycle")
+            # every stop pair is reachable: used by at least one release position
+            used = {(r['entry'] or {}).get('side') for r in t['v2']['stop'] if (r['entry'] or {}).get('kind') == 'stop'}
+            for x in 'LR':
+                if x not in used: fails.append(f"{dn} stop-{x}: no release position can enter stop-{x} within {ENTRY_TOL_U}u (anchor shoes do not match the walk)")
         if (t['repressVisiblePopMaxU'] or 0) > g['repressVisiblePopU']: fails.append(f"{dn}: re-press during settle pops {t['repressVisiblePopMaxU']}u")
     mc = out.get('manifestCheck', {})
     if not mc.get('present'): fails.append('manifest with walk.cels support/contact metadata missing')
@@ -296,6 +298,7 @@ def gate_r3(out, need_stop=False):
 SIM_SPEEDS = (110, 165)
 DECEL_FLOOR = 0.45          # stop: speed eases from v to 0.45 v over the finishing distance
 SETTLE_CEL_S = 0.075        # transition cels, 75 ms each
+ANCHOR_TOL_U = 2.0   # a stop anchor may sit up to the visible-pop limit off the planted shoe (Codex stop-plan.js uses the same)
 FRACS = (0.0, 0.25, 0.3, 0.5, 0.75)   # release positions in each cel; 0.3 = just past ENTRY_TOL_U (worst case)
 ENTRY_TOL_U = 1.25          # inside an entry cel, settle at once up to this far past its onset (the shoe has slid at most this much)
 
@@ -330,12 +333,50 @@ def transition_sim(d, dirn, res, cycle):
     side = ['L' if c['stance'] == first else 'R' for c in cels]
     # settle entry cels: walk cels of that side whose planted shoe is where settle-X-0 keeps it (root fixed)
     entry = {x: [k for k in range(n) if side[k] == x and min(abs(planted[k] - g) for g in G[f'settle-{x}-0']) <= 2.0] for x in 'LR'}
-    # stop-from-contact (R3.1): contact cel = first cel of each side; root advance per stop cel from the art
+    # stop cels (R3.1, K2): stop-X-0 is a two-feet landing pose. It is placed on the shoe that is planted
+    # right now: its FRONT shoe on side X's support shoe early in X's stance (cels contact..contact+2),
+    # or its REAR shoe on the other side's support shoe late in that stance (contact+4, +5: the X foot
+    # comes down from the swing). stop-X-1 keeps stop-X-0's front shoe; the root advance between them
+    # is measured from the art. Same rule as Codex's bukti/stop-plan.js (PR #84), with pops and the
+    # total stopping distance measured here from the raster.
     contact = {x: next(k for k in range(n) if side[k] == x and side[k - 1] != x) for x in 'LR'}
     has_stop = all(f'stop-{x}-{i}' in G for x in 'LR' for i in (0, 1))
-    stop_root = {x: [0.0, round(max(0.0, max(G[f'stop-{x}-0']) - max(G[f'stop-{x}-1'])), 2)] for x in 'LR'} if has_stop else None
-    # entries: (cel, kind, side)
-    ENT = [(e, 'settle', x) for x in 'LR' for e in entry[x]] + ([(contact[x], 'stop', x) for x in 'LR'] if has_stop else [])
+    stop_adv = {x: round(max(0.0, max(G[f'stop-{x}-0']) - max(G[f'stop-{x}-1'])), 2) for x in 'LR'} if has_stop else None
+    stop_root = {x: [0.0, stop_adv[x]] for x in 'LR'} if has_stop else None
+    other = {'L': 'R', 'R': 'L'}
+    ENT = [(e, 'settle', x) for x in 'LR' for e in entry[x]]
+
+    def plan(k, off):
+        """release in walk cel k, `off` u past its onset -> (root of the entry rel. cel k onset, kind, side, cel p, walk cels j)"""
+        best = None
+        for j in range(n):
+            p = (k + j) % n; lo, hi = max(off, j * per), (j + 1) * per
+            A = j * per + planted[p]; x = side[p]; idx = (p - contact[x]) % n
+            cands = []
+            if p in entry[x]: cands.append((j * per, 'settle', x))                       # root fixed at the cel onset
+            if has_stop and idx <= 2: cands.append((A - max(G[f'stop-{x}-0']), 'stop', x))  # front shoe on the support shoe
+            if has_stop and idx in (4, 5): cands.append((A - min(G[f'stop-{other[x]}-0']), 'stop', other[x]))  # rear shoe on it
+            for r_, kd, sx in cands:
+                r = min(max(r_, lo), hi - 1e-6); popu = abs(r - r_)
+                if popu <= (ENTRY_TOL_U if kd == 'settle' else ANCHOR_TOL_U) + 1e-9:
+                    c = (r, kd != 'settle', kd, sx, p, j)
+                    if best is None or c[:2] < best[:2]: best = c
+            if best is not None and best[0] < hi: return best[0], best[2], best[3], best[4], best[5]
+        raise RuntimeError('no stop entry')
+
+    def torso(name):            # alpha centroid of the torso band (canvas rows 120-200), along travel, u from the pivot
+        im = Image.open(os.path.join(d, f'{dirn}'.join(name.split('{d}')) + '.png')).getchannel('A'); xs = []
+        for y in range(120, 200, 2):
+            xs += [x for x in range(0, im.width, 2) if im.getpixel((x, y)) > 128]
+        return sum(xs) / len(xs) if xs else PX
+
+    def weight(x):
+        """torso position (world, u) at stop-X-0 -> stop-X-1 -> idle, relative to the held front shoe"""
+        ax_ = AXIS[dirn][0] or 1
+        r1 = stop_adv[x]; front0 = max(G[f'stop-{x}-0'])
+        pts = [(f'stop-{x}-0', 0.0), (f'stop-{x}-1', r1), ('idle', r1)]
+        return [round(r_ + (torso({'idle': 'idle-{d}-0'}.get(nm, nm.replace('stop-', 'stop-{d}-'))) - PX) * S * ax_ - front0, 2) for nm, r_ in pts]
+
     # start: the foot that stays planted (rearmost shoe) tells how far the root has travelled in each
     # start cel; walk cel 0 begins where the rear shoe of walk 0 says (art-derived, not assumed)
     s1_u = round(min(G['start-0']) - min(G['start-1']), 2); start_u = round(min(G['start-0']) - min(G['walk0']), 2)
@@ -343,12 +384,11 @@ def transition_sim(d, dirn, res, cycle):
     def pop(fa, ra, fb, rb):         # world = root + local (along travel; root advances +)
         return min(abs((ra + a) - (rb + b)) for a in G[fa] for b in G[fb])
 
-    def tail(kind, x, onset, cur):
-        """transition frames after reaching an entry; onset = entry cel onset root, cur = root now"""
+    def tail(kind, x, r):
+        """transition frames from the entry root r"""
         if kind == 'settle':
-            return [(f'settle-{x}-0', cur), (f'settle-{x}-1', cur), ('idle', cur)], cur
-        r0 = max(cur, onset + stop_root[x][0]); r1 = max(r0, onset + stop_root[x][1])
-        return [(f'stop-{x}-0', r0), (f'stop-{x}-1', r1), ('idle', r1)], r1
+            return [(f'settle-{x}-0', r), (f'settle-{x}-1', r), ('idle', r)], r
+        return [(f'stop-{x}-0', r), (f'stop-{x}-1', r + stop_adv[x]), ('idle', r + stop_adv[x])], r + stop_adv[x]
 
     def stop_frames(k, frac, policy):
         """[(frame, root)], walked-after-release, total root travel; roots relative to the release point.
@@ -367,24 +407,13 @@ def transition_sim(d, dirn, res, cycle):
             else:
                 x = side[k]; r = 0.0; to = 0.0
             return fr + [(f'settle-{x}-0', r), (f'settle-{x}-1', r), ('idle', r)], max(0.0, to), max(0.0, r)
-        # v2: already inside an entry cel and no more than ENTRY_TOL_U past its onset: transition now.
-        # Otherwise walk on (easing) to the next entry ONSET of either foot and either kind; the
-        # renderer switches to the transition there (the entry walk cel itself is not shown again).
-        here = [(e, kd, x) for e, kd, x in ENT if e == k]
-        if here and off <= ENTRY_TOL_U + 1e-9:
-            e, kd, x = min(here, key=lambda t: t[1] != 'settle')     # same cel: settle (root fixed) first
-            tl, end = tail(kd, x, -off, 0.0)
-            return fr + tl, 0.0, end
-        cand = []
-        for e, kd, x in ENT:
-            t = ((e - k) % n) * per - off
-            if t < -1e-6: t += cycle
-            cand.append((t, kd != 'settle', e, kd, x))
-        to, _, e, kd, x = min(cand)
-        steps = round((to + off) / per)
-        fr += [(f'walk{(k + j) % n}', j * per - off) for j in range(1, steps)]
-        tl, end = tail(kd, x, to, to)
-        return fr + tl, max(0.0, to), end
+        # v2: the earliest entry (settle at its cel onset, or a stop anchored on the planted shoe) the root
+        # can reach within ENTRY_TOL_U; walk on (easing) to it. Roots are relative to the release point.
+        r, kd, x, p, j = plan(k, off)
+        last = j if r > j * per + 1e-6 else j - 1          # an entry exactly on a cel onset replaces that walk cel
+        fr += [(f'walk{(k + i) % n}', i * per - off) for i in range(1, last + 1)]
+        tl, end = tail(kd, x, r - off)
+        return fr + tl, max(0.0, r - off), end
 
     def worst(fr):
         return round(max(pop(a, ra, b, rb) for (a, ra), (b, rb) in zip(fr, fr[1:])), 2)
@@ -392,26 +421,38 @@ def transition_sim(d, dirn, res, cycle):
     # landing continuity: every walk frame change, including the 11 -> 0 wrap (boundary drift skips switch cels)
     bnd = [{'from': k, 'to': (k + 1) % n, 'u': round(pop(f'walk{k}', 0.0, f'walk{(k + 1) % n}', per), 2)} for k in range(n)]
     out = {'available': True, 'walkLoop': {'boundaries': bnd, 'landingMaxU': max(b['u'] for b in bnd)}, 'entryCels': entry,
-           'stopCels': {'present': has_stop, 'contactCels': contact if has_stop else None, 'rootAdvanceU': stop_root},
+           'stopCels': {'present': has_stop, 'contactCels': contact if has_stop else None, 'rootAdvanceU': stop_root,
+                         'weightTorsoVsFrontShoeU': {x: weight(x) for x in 'LR'} if has_stop else None},
+           # inputs of plan(), so the preview renderer runs the identical rule
+           'plan': {'planted': [round(v, 3) for v in planted], 'side': side, 'contact': contact, 'entryTolU': ENTRY_TOL_U, 'anchorTolU': ANCHOR_TOL_U,
+                    'stopFront': {x: round(max(G[f'stop-{x}-0']), 3) for x in 'LR'} if has_stop else None,
+                    'stopRear': {x: round(min(G[f'stop-{x}-0']), 3) for x in 'LR'} if has_stop else None, 'stopAdvU': stop_adv},
            'startUnits': start_u, 'startCel1Units': s1_u,
            'diagnostic': {'snapToIdlePopByPhaseU': [round(min(abs(planted[j] - g) for g in G['idle']), 2) for j in range(n)],
                           'note': 'distance planted shoe -> idle shoe; the pop only if the renderer cut to idle with no transition art'}}
-    if has_stop:   # stop cels: the support shoe stays put (world) and the last cel stands like idle
-        # stop-X-0 keeps the shoe that was grounded in the walk cel before the contact cel (world, root at the contact onset)
-        out['stopCels']['holdU'] = {x: round(min(abs(a - (planted[contact[x] - 1] - per)) for a in G[f'stop-{x}-0']), 2) for x in 'LR'}
     for pol in ('snap', 'pr75', 'v2'):
         rows = []
         for k in range(n):
             for f in FRACS:
                 fr, over, total = stop_frames(k, f, pol)
                 rows.append({'cel': k, 'frac': f, 'visiblePopU': worst(fr), 'overshootU': round(over, 2), 'travelU': round(total, 2),
-                             'transitionCels': sum(1 for a, _ in fr if a.startswith(('settle', 'stop'))), 'frames': [a for a, _ in fr]})
+                             'entry': (lambda q: {'cel': q[3], 'kind': q[1], 'side': q[2]})(plan(k, f * per)) if pol == 'v2' else None,
+                             'transitionCels': sum(1 for a, _ in fr if a.startswith(('settle', 'stop'))), 'frames': [a for a, _ in fr], 'roots': [round(r_, 2) for _, r_ in fr]})
         out[pol] = {'stop': rows, 'stopVisiblePopMaxU': max(r['visiblePopU'] for r in rows), 'overshootMaxU': max(r['overshootU'] for r in rows),
                     'travelMaxU': max(r['travelU'] for r in rows)}
+    # dense check: 100 release positions per cel (the gate takes the worst of both grids)
+    v2 = out['v2']; dense = []
+    for k in range(n):
+        for i in range(100):
+            fr, over, total = stop_frames(k, i / 100, 'v2'); dense.append((worst(fr), over, total, k, i / 100))
+    v2['dense'] = {'positionsPerCel': 100, 'visiblePopMaxU': max(d_[0] for d_ in dense), 'overshootMaxU': round(max(d_[1] for d_ in dense), 2),
+                   'travelMaxU': round(max(d_[2] for d_ in dense), 2), 'worstTravelAt': (lambda d_: {'cel': d_[3], 'frac': d_[4]})(max(dense, key=lambda d_: d_[2])),
+                   'timeToIdleMaxS': {str(v): round(max(d_[1] / (v * (1 + DECEL_FLOOR) / 2) + 2 * SETTLE_CEL_S for d_ in dense), 3) for v in SIM_SPEEDS}}
+    v2['stopVisiblePopMaxU'] = max(v2['stopVisiblePopMaxU'], v2['dense']['visiblePopMaxU'])
+    v2['travelMaxU'] = max(v2['travelMaxU'], v2['dense']['travelMaxU']); v2['overshootMaxU'] = max(v2['overshootMaxU'], v2['dense']['overshootMaxU'])
     # time from release to idle (v2), per speed: walking on with ease-out + the transition cels (75 ms each)
-    v2 = out['v2']
     for v in SIM_SPEEDS:
-        v2[f'timeToIdleMaxS@{v}'] = round(max(r['overshootU'] / (v * (1 + DECEL_FLOOR) / 2) + r['transitionCels'] * SETTLE_CEL_S for r in v2['stop']), 3)
+        v2[f'timeToIdleMaxS@{v}'] = max(v2['dense']['timeToIdleMaxS'][str(v)], round(max(r['overshootU'] / (v * (1 + DECEL_FLOOR) / 2) + r['transitionCels'] * SETTLE_CEL_S for r in v2['stop']), 3))
     # start (v2): idle -> start-0 (root 0) -> start-1 (root s1) -> walk0 (root start_u); and with the root fixed
     s_dist = [('idle', 0.0), ('start-0', 0.0), ('start-1', s1_u), ('walk0', start_u), ('walk1', start_u + per)]
     s_fixed = [('idle', 0.0), ('start-0', 0.0), ('start-1', 0.0), ('walk0', 0.0)]
@@ -424,10 +465,13 @@ def transition_sim(d, dirn, res, cycle):
     for x in 'LR':
         for e in entry[x]: rp.append(round(pop(f'settle-{x}-0', 0.0, f'walk{e}', 0.0), 2))
         rp.append(round(pop(f'settle-{x}-1', 0.0, 'start-0', 0.0), 2))
-        if has_stop:
-            r0 = stop_root[x][0]; j = int(r0 // per)
-            rp.append(round(pop(f'stop-{x}-0', r0, f'walk{(contact[x] + j) % n}', j * per), 2))
-            rp.append(round(pop(f'stop-{x}-1', 0.0, 'start-0', 0.0), 2))
+        if has_stop: rp.append(round(pop(f'stop-{x}-1', 0.0, 'start-0', 0.0), 2))
+    # from stop-X-0: walking resumes at the cel where the stop began, the root where it is
+    if has_stop:
+        for k in range(n):
+            for f in FRACS:
+                r, kd, x, p, j = plan(k, f * per)
+                if kd == 'stop': rp.append(round(pop(f'stop-{x}-0', r, f'walk{p}', j * per), 2))
     out['repressVisiblePopMaxU'] = max(rp) if rp else None
     return out
 

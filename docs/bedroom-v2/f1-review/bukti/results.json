@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04T10:27:36.004Z",
+ "date": "2026-12-05T13:54:16.458Z",
  "note": "Chromium headless, emulated viewports, not a physical phone",
  "pass": 31,
  "fail": 0,
@@ -51,7 +51,7 @@
      8.51,
      3.12,
      6.57,
-     1.97,
+     3.12,
      3.12,
      8.51,
      1.97,
@@ -77,7 +77,7 @@
      1.16,
      2.32,
      0.77,
-     2.32,
+     0.77,
      0.77,
      2.32,
      1.16
@@ -89,8 +89,8 @@
    "name": "usulan lebih halus dari aturan game sekarang saat balik arah (rata-rata)",
    "pass": true,
    "info": {
-    "usulan": 1.45,
-    "sekarang": 11.13
+    "usulan": 1.32,
+    "sekarang": 11.97
    }
   },
   {
@@ -281,7 +281,7 @@
     ],
     "y1": [
      760,
-     626
+     625.9835000000002
     ],
     "errs": []
    }
@@ -362,7 +362,7 @@
      ]
     },
     "og": {
-     "slipMax": 19.54,
+     "slipMax": 18.34,
      "pops": [
       {
        "type": "start",
@@ -443,7 +443,7 @@
       },
       {
        "k0": 2,
-       "k1": 3,
+       "k1": 2,
        "type": "reverse",
        "from": "left",
        "to": "right",
@@ -458,7 +458,7 @@
      ]
     },
     "og": {
-     "slipMax": 39.59,
+     "slipMax": 39.6,
      "pops": [
       {
        "type": "start",
@@ -484,7 +484,7 @@
       },
       {
        "k0": 0,
-       "k1": 1,
+       "k1": 0,
        "type": "reverse",
        "from": "left",
        "to": "right",
@@ -705,7 +705,7 @@
    "speed": 90,
    "startstop": {
     "r2": {
-     "slipMax": 4.95,
+     "slipMax": 4.5,
      "pops": [
       {
        "type": "start",
@@ -758,7 +758,7 @@
      ]
     },
     "og": {
-     "slipMax": 19.23,
+     "slipMax": 17.74,
      "pops": [
       {
        "type": "start",
@@ -838,12 +838,12 @@
        "u": 19.31
       },
       {
-       "k0": 1,
+       "k0": 0,
        "k1": 1,
        "type": "reverse",
        "from": "left",
        "to": "right",
-       "u": 9.27
+       "u": 19.31
       },
       {
        "type": "stop",
@@ -879,12 +879,12 @@
        "u": 21.82
       },
       {
-       "k0": 3,
+       "k0": 2,
        "k1": 3,
        "type": "reverse",
        "from": "left",
        "to": "right",
-       "u": 6.76
+       "u": 23.75
       },
       {
        "type": "stop",
@@ -897,7 +897,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.51,
+     "slipMax": 4.95,
      "pops": [
       {
        "type": "start",
@@ -954,7 +954,7 @@
      ]
     },
     "og": {
-     "slipMax": 56.39,
+     "slipMax": 54.9,
      "pops": [
       {
        "type": "start",
@@ -1054,7 +1054,7 @@
      ]
     },
     "og": {
-     "slipMax": 79.5,
+     "slipMax": 79.49,
      "pops": [
       {
        "type": "start",
@@ -1101,7 +1101,7 @@
    "speed": 110,
    "startstop": {
     "r2": {
-     "slipMax": 4.62,
+     "slipMax": 4.63,
      "pops": [
       {
        "type": "start",
@@ -1111,8 +1111,8 @@
       },
       {
        "type": "stop",
-       "cel": 3,
-       "u": 1.97,
+       "cel": 2,
+       "u": 3.12,
        "kind": "diagnostic"
       },
       {
@@ -1154,7 +1154,7 @@
      ]
     },
     "og": {
-     "slipMax": 20.08,
+     "slipMax": 20.07,
      "pops": [
       {
        "type": "start",
@@ -1250,7 +1250,7 @@
      ]
     },
     "og": {
-     "slipMax": 50.56,
+     "slipMax": 48.73,
      "pops": [
       {
        "type": "start",
@@ -1293,7 +1293,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.63,
+     "slipMax": 4.62,
      "pops": [
       {
        "type": "start",
@@ -1450,7 +1450,7 @@
      ]
     },
     "og": {
-     "slipMax": 102.57,
+     "slipMax": 102.58,
      "pops": [
       {
        "type": "start",
@@ -1497,7 +1497,7 @@
    "speed": 165,
    "startstop": {
     "r2": {
-     "slipMax": 4.18,
+     "slipMax": 4.2,
      "pops": [
       {
        "type": "start",
@@ -1646,7 +1646,7 @@
      ]
     },
     "og": {
-     "slipMax": 49.62,
+     "slipMax": 49.66,
      "pops": [
       {
        "type": "start",
@@ -1805,7 +1805,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.2,
+     "slipMax": 4.21,
      "pops": [
       {
        "type": "start",
@@ -1846,7 +1846,7 @@
      ]
     },
     "og": {
-     "slipMax": 151.14,
+     "slipMax": 151.16,
      "pops": [
       {
        "type": "start",
@@ -1893,7 +1893,7 @@
    "speed": 72,
    "startstop": {
     "r2": {
-     "slipMax": 4.35,
+     "slipMax": 4.36,
      "pops": [
       {
        "type": "start",
@@ -2042,7 +2042,7 @@
      ]
     },
     "og": {
-     "slipMax": 32.49,
+     "slipMax": 32.48,
      "pops": [
       {
        "type": "start",
@@ -2085,7 +2085,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.58,
+     "slipMax": 4.8,
      "pops": [
       {
        "type": "start",
@@ -2201,7 +2201,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.8,
+     "slipMax": 4.58,
      "pops": [
       {
        "type": "start",
@@ -2431,8 +2431,8 @@
       },
       {
        "type": "stop",
-       "cel": 2,
-       "u": 7.54,
+       "cel": 1,
+       "u": 2.54,
        "kind": "diagnostic"
       }
      ]
@@ -2531,14 +2531,14 @@
       },
       {
        "type": "stop",
-       "cel": 1,
-       "u": 5.4,
+       "cel": 0,
+       "u": 0.38,
        "kind": "diagnostic"
       }
      ]
     },
     "og": {
-     "slipMax": 52.57,
+     "slipMax": 52.56,
      "pops": [
       {
        "type": "start",
@@ -2588,8 +2588,8 @@
       },
       {
        "type": "stop",
-       "cel": 2,
-       "u": 3.37,
+       "cel": 1,
+       "u": 0,
        "kind": "diagnostic"
       }
      ]
@@ -2597,7 +2597,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.95,
+     "slipMax": 4.51,
      "pops": [
       {
        "type": "start",
@@ -2685,7 +2685,7 @@
    "speed": 110,
    "startstop": {
     "r2": {
-     "slipMax": 3.66,
+     "slipMax": 3.28,
      "pops": [
       {
        "type": "start",
@@ -2738,7 +2738,7 @@
      ]
     },
     "og": {
-     "slipMax": 18.62,
+     "slipMax": 18.63,
      "pops": [
       {
        "type": "start",
@@ -2793,7 +2793,7 @@
    },
    "reverse": {
     "r2": {
-     "slipMax": 4.54,
+     "slipMax": 4.15,
      "pops": [
       {
        "type": "start",
@@ -2818,23 +2818,23 @@
        "u": 0.77
       },
       {
-       "k0": 4,
-       "k1": 3,
+       "k0": 3,
+       "k1": 1,
        "type": "reverse",
        "from": "left",
        "to": "right",
-       "u": 2.32
+       "u": 0.77
       },
       {
        "type": "stop",
-       "cel": 0,
-       "u": 2.54,
+       "cel": 6,
+       "u": 1.04,
        "kind": "diagnostic"
       }
      ]
     },
     "og": {
-     "slipMax": 48.72,
+     "slipMax": 48.73,
      "pops": [
       {
        "type": "start",
@@ -2877,7 +2877,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.62,
+     "slipMax": 4.63,
      "pops": [
       {
        "type": "start",
@@ -2993,7 +2993,7 @@
    },
    "square": {
     "r2": {
-     "slipMax": 4.62,
+     "slipMax": 4.63,
      "pops": [
       {
        "type": "start",
@@ -3034,7 +3034,7 @@
      ]
     },
     "og": {
-     "slipMax": 102.58,
+     "slipMax": 102.59,
      "pops": [
       {
        "type": "start",
@@ -3273,7 +3273,7 @@
    },
    "turn": {
     "r2": {
-     "slipMax": 4.2,
+     "slipMax": 4.21,
      "pops": [
       {
        "type": "start",

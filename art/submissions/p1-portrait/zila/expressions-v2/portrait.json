@@ -1,0 +1,18 @@
+{
+  "who": "zila",
+  "outfit": "original",
+  "eyeLine": 228,
+  "chin": 321,
+  "face": [
+    207,
+    163,
+    163,
+    158
+  ],
+  "exprs": [
+    "fokus",
+    "sedih"
+  ],
+  "approved": false,
+  "neutralReference": "../r2/netral.png"
+}

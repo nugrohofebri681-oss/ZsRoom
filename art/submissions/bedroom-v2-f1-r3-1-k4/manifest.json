@@ -1,0 +1,17 @@
+{
+  "revision": "R3.1 + K4",
+  "base": "../bedroom-v2-f1-r3-1",
+  "dirs": ["left"],
+  "frame": [224, 272],
+  "pivot": [112, 264],
+  "figurePx": 246,
+  "heightUnits": 95,
+  "transitionMs": 75,
+  "stopApproach": {
+    "left": {
+      "L": {"file": "base/stop-left-L-a.png", "rearContact": [143, 263], "rootOffsetU": 0},
+      "R": {"file": "base/stop-left-R-a.png", "rearContact": [143, 263], "rootOffsetU": 0}
+    }
+  },
+  "approved": false
+}

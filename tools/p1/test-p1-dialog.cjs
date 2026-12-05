@@ -13,6 +13,7 @@ const VIEWS = [
   ['landscape', { viewport: { width: 800, height: 360 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, true],
   ['portrait', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, true],
 ];
+const APPROVED = ['netral', 'senang', 'malu', 'capek', 'kaget'];   // owner 2026-12-05; fokus/sedih in revision
 const results = [];
 const ok = (view, name, pass, info) => { results.push({ view, name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + view + ' · ' + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 
@@ -165,7 +166,7 @@ const GEO = () => {
     await p.goto(srv.url + 'tools/p1/dialog-preview.html?idle' + (touch ? '&touch' : ''));
     await p.waitForFunction(() => typeof P1 === 'object');
     const reg = await p.evaluate(() => ({ set: ZUI.PORTRAIT_SET.zila.exprs.slice(), url: ZUI.PORTRAITS.zila.netral }));
-    ok(view, 'ZUI.PORTRAITS: zila netral = runtime R2 (B), hanya ekspresi yang disetujui', reg.set.join() === 'netral' && /assets\/karakter\/zila\/portrait\/netral-192\.webp$/.test(reg.url), reg);
+    ok(view, 'ZUI.PORTRAITS: zila netral = runtime R2 (B) + 4 ekspresi disetujui (PR #83); fokus/sedih belum', reg.set.join() === APPROVED.join() && /assets\/karakter\/zila\/portrait\/netral-192\.webp$/.test(reg.url), reg);
     await p.evaluate(() => P1.start());
     await p.waitForFunction(() => { const i = document.querySelector('#zDialog .zdPort img'); return i && i.complete && i.naturalWidth > 0; });
     const a0 = await p.evaluate(() => {
@@ -185,12 +186,38 @@ const GEO = () => {
       const s = await p.evaluate(() => { const port = document.querySelector('#zDialog .zdPort'), L = port.lastElementChild, im = L && L.querySelector('img');
         return { expr: ZDialog.expr, who: port.dataset.who, pe: port.dataset.expr, fb: L && L.querySelector('.zuPortrait').dataset.fallback || '', img: im ? im.src.split('/').pop() : null, r: port.getBoundingClientRect().toJSON() }; });
       if (!f2) f2 = s.r; else jump2 = Math.max(jump2, Math.abs(s.r.x - f2.x), Math.abs(s.r.y - f2.y), Math.abs(s.r.width - f2.width));
-      const want = spk2 === 'zila' ? { img: 'netral-192.webp', fb: demo2[k].expr === 'netral' ? '' : 'netral' } : { img: null, fb: '' };
+      const own = APPROVED.includes(demo2[k].expr);
+      const want = spk2 === 'zila' ? { img: (own ? demo2[k].expr : 'netral') + '-192.webp', fb: own ? '' : 'netral' } : { img: null, fb: '' };
       seq2.push({ k, want: spk2 + '/' + demo2[k].expr, got: s.who + '/' + s.pe, ok: s.who === spk2 && s.pe === demo2[k].expr && s.expr === demo2[k].expr && s.img === want.img && s.fb === want.fb, s: { img: s.img, fb: s.fb } });
       await p.evaluate(() => { ZDialog.tap(); ZDialog.tap(); });
     }
     ok(view, 'percakapan dengan art: ekspresi per baris benar; ekspresi belum ada = art netral (data-fallback), Febri = crest', seq2.every(x => x.ok), seq2.filter(x => !x.ok));
     ok(view, 'bingkai tetap saat ganti ekspresi dengan art', jump2 < 1, { jump2 });
+    // real approved art: one dialogue, one line per expression, in the order a scene would use them
+    const real = await p.evaluate(async (APPROVED) => {
+      ZDialog.hide(); await new Promise(r => setTimeout(r, 200));
+      const out = []; let f = null, jump = 0;
+      for (const e of ['netral', 'senang', 'malu', 'fokus', 'capek', 'sedih', 'kaget', 'senang', 'netral']) {
+        ZDialog.say({ speaker: 'Zila', expr: e, text: 'Baris ' + e + '.' });
+        await new Promise(r => setTimeout(r, 320));
+        const port = document.querySelector('#zDialog .zdPort'), L = port.lastElementChild, im = L.querySelector('img');
+        if (im && !im.complete) await new Promise(r => { im.onload = im.onerror = r; });
+        const r = port.getBoundingClientRect();
+        if (!f) f = r; else jump = Math.max(jump, Math.abs(r.x - f.x), Math.abs(r.y - f.y), Math.abs(r.width - f.width), Math.abs(r.height - f.height));
+        const own = APPROVED.includes(e);
+        const src = im ? im.src.split('/').pop() : null;
+        out.push({ e, src, nat: im ? im.naturalWidth : 0, fb: L.querySelector('.zuPortrait').dataset.fallback || '', layers: port.children.length,
+          ok: src === (own ? e : 'netral') + '-192.webp' && im.naturalWidth === 192 && (L.querySelector('.zuPortrait').dataset.fallback || '') === (own ? '' : 'netral') && port.dataset.expr === e && !port.dataset.temp && port.children.length === 1 });
+      }
+      ZDialog.hide(); return { out, jump };
+    }, APPROVED);
+    ok(view, 'art asli: 5 ekspresi disetujui tampil per baris (192 px), fokus/sedih = art netral (data-fallback), 1 lapis sesudah cross-fade', real.out.every(x => x.ok), real.out.filter(x => !x.ok));
+    ok(view, 'art asli: bingkai tidak bergeser saat ganti ekspresi', real.jump < 1, { jump: real.jump });
+    for (const e of ['senang', 'malu', 'capek', 'kaget']) {      // evidence: approved art in the real dialog frame
+      await p.evaluate(e => ZDialog.say({ speaker: 'Zila', expr: e, text: 'Ekspresi ' + e + '.' }), e);
+      await p.waitForTimeout(400); await p.evaluate(() => ZDialog.complete()); await shot('8-ekspresi-' + e);
+    }
+    await p.evaluate(() => ZDialog.hide()); await p.waitForTimeout(200);
     // six more expressions: registered like Codex will deliver them (generated test cards, not art)
     const six = await p.evaluate(async () => {
       const card = e => { const c = document.createElement('canvas'); c.width = c.height = 192; const g = c.getContext('2d');
@@ -208,6 +235,7 @@ const GEO = () => {
         out.push({ e, during, after: document.querySelectorAll('#zDialog .zdLayer').length, own: im && im.src === ZUI.PORTRAITS.zila[e], fb: document.querySelector('#zDialog .zdLayer:last-child .zuPortrait').dataset.fallback || '' });
       }
       for (const k in ZUI.PORTRAITS.zila) if (!(k in keep)) delete ZUI.PORTRAITS.zila[k];
+      Object.assign(ZUI.PORTRAITS.zila, keep);
       ZDialog.hide(); return out;
     });
     ok(view, '6 ekspresi tambahan: tiap baris memakai gambarnya sendiri, cross-fade 2 lapis lalu 1',
@@ -220,14 +248,14 @@ const GEO = () => {
       await new Promise(r => setTimeout(r, 600));
       const port = document.querySelector('#zDialog .zdPort');
       const out = { temp: port.dataset.temp, mono: !!port.querySelector('.mono'), img: !!port.querySelector('img'), w: Math.round(port.getBoundingClientRect().width) };
-      ZDialog.say({ speaker: 'Zila', expr: 'senang', text: 'Tidak dicoba ulang.' }); await new Promise(r => setTimeout(r, 300));
+      ZDialog.say({ speaker: 'Zila', expr: 'fokus', text: 'Tidak dicoba ulang.' }); await new Promise(r => setTimeout(r, 300));
       out.retry = !!document.querySelector('#zDialog .zdLayer:last-child img');
       ZUI.PORTRAITS.zila.netral = keep; ZDialog.hide(); return out;
     });
     await p.evaluate(async () => { ZDialog.say({ speaker: 'Zila', expr: 'netral', text: 'Kembali.' }); await new Promise(r => setTimeout(r, 300)); ZDialog.hide(); });
     ok(view, 'gambar gagal dimuat → crest monogram (data-temp), bingkai sama, URL rusak tidak dicoba ulang', br.temp === '1' && br.mono && !br.img && !br.retry && br.w === (view === 'desktop' ? 96 : 64), br);
-    const netralReqs = reqs.filter(u => u === 'netral-192.webp').length;
-    ok(view, 'cache: netral-192.webp diambil sekali untuk seluruh percakapan', netralReqs === 1, { netralReqs, reqs });
+    const perFile = APPROVED.map(e => [e, reqs.filter(u => u === e + '-192.webp').length]);
+    ok(view, 'cache: tiap ekspresi disetujui diambil sekali untuk seluruh sesi; fokus/sedih tidak diminta', perFile.every(([, n]) => n === 1) && !reqs.some(u => /^(fokus|sedih)-/.test(u)), { perFile, reqs });
     p.off('request', onReq);
 
     // ---------------------------------------------------------------- real game
@@ -258,7 +286,7 @@ const GEO = () => {
     await p.waitForTimeout(200);
     const gArt = await p.evaluate(() => { const i = document.querySelector('#zDialog .zdPort img'); return { src: i ? i.src.split('/').pop() : null, temp: document.querySelector('#zDialog .zdPort').dataset.temp,
       head: (document.querySelector('#zuSheet .zuHead .zuPortrait img') || {}).src || null }; });
-    ok(view, 'game: potret B tampil di dialog dan kepala lembar aktivitas', gArt.src === 'netral-192.webp' && !gArt.temp && /netral-192\.webp$/.test(gArt.head || ''), gArt);
+    ok(view, 'game: bark senang memakai art senang; kepala lembar aktivitas tetap potret B (netral)', gArt.src === 'senang-192.webp' && !gArt.temp && /netral-192\.webp$/.test(gArt.head || ''), gArt);
     await shot('6-game-potret-B');
     if (await p.evaluate(() => typeof ZDesk !== 'undefined')) {          // sheet head crest with the art (round crop)
       await p.evaluate(() => { ZDialog.hide(); ZDesk.open(); }); await p.waitForTimeout(450); await shot('7-lembar-potret-B');

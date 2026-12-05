@@ -142,3 +142,25 @@ Yang diminta, tetap 4 cel di folder kiriman dan durasi 37,5 ms per cel:
 
 Perintah uji tetap sama (`check_frames --k4`, `motion_audit --k4 --gate 110`). Claude menjalankan
 `test-r31.cjs` pada art asli sebelum arah kiri dibekukan.
+
+### Revisi 2, arah kanan (PR #86)
+
+Kasusnya sama persis dengan arah kiri. Fase kanan digeser 6 cel, jadi sisi L/R tertukar. Ukuran
+kiriman kanan: `stop-right-R-a` lead 23,17 u, `stop-right-L-a` lead 22,40 u. Langkah dari
+`walk-right-5` (lead 33,60 u) adalah **10,43 u**.
+
+1. Ganti nama file, piksel tidak diubah:
+   - `stop-right-R-a.png` → `stop-right-R-b.png`;
+   - `stop-right-L-a.png` → `stop-right-L-b.png`.
+2. Tambahkan cel baru:
+
+   | Cel baru | Setelah | Lead target | Rentang lolos |
+   |---|---|---|---|
+   | `stop-right-R-a` | `walk-right-5` (33,60) | **≈ 28,4 u** | 25,1–31,7 |
+   | `stop-right-L-a` | `walk-right-11` (32,83) | **≈ 27,6 u** | 24,3–30,9 |
+
+3. Kirim folder kanan dengan 28 cel. Uji dengan `check_frames --k4` dan
+   `motion_audit --dirs right --k4 --gate 110`.
+
+Balik arah kiri↔kanan **tidak memerlukan perubahan art**. Lompatan 5,02 u diperbaiki di controller
+dengan pemilihan kaki tumpu (`F1_R3_REVIEW.md` §12).

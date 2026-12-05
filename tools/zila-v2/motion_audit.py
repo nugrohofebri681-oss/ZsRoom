@@ -125,6 +125,8 @@ def planted(d, dirn, cycle):
                 pick[i] = front if fwd(front) - exp >= .4 * cycle / 2 else cont
         for i, (_, px) in enumerate(A):
             x, g = pick[i], R[i][1]; cels.append({'cel': i, 'p': ((x - PX) * S, (g - PY) * S), 'x': x, 'row': g})
+            other = [q[0] for q in R[i][0] if q[0] != x and q[1] >= 6]          # second grounded shoe (double support)
+            if other: cels[-1]['pOther'] = ((other[0] - PX) * S, (g - PY) * S)
         for i, c in enumerate(cels):   # a new stance starts where the planted shoe jumps forward
             c['switch'] = c['p'][0] * ax[0] > cels[i - 1]['p'][0] * ax[0] + per * .5
     else:
@@ -137,6 +139,10 @@ def planted(d, dirn, cycle):
     for c in cels: c['along'] = c['p'][0] * ax[0] + c['p'][1] * ax[1]
     sw = [i for i, c in enumerate(cels) if c['switch']] or [0]
     for i, c in enumerate(cels): c['stance'] = sum(1 for k in sw if k <= i) % max(1, len(sw))
+    if dirn in ('left', 'right'):   # anatomical feet (contract: cel 0 = left-foot contact); both shoes on double-support cels
+        for c in cels:
+            f = 'L' if c['stance'] == cels[0]['stance'] else 'R'
+            c['feet'] = {f: c['p'], **({'LR'[f == 'L']: c.pop('pOther')} if 'pOther' in c else {})}
     return cels, per, A
 
 
@@ -162,6 +168,15 @@ def audit_dir(d, dirn, cycle):
             'headIoUvsIdle': round(min(head), 3), 'torsoIoUvsIdle': {'min': round(min(torso), 3), 'max': round(max(torso), 3)}}
 
 
+def reverse_match(c, target):
+    """(pop u, target cel) on reversal with the root kept: side views keep the SAME anatomical foot planted,
+    using either grounded shoe on a double-support (contact) cel; other views: planted point to planted point"""
+    d2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+    if 'feet' in c and all('feet' in q for q in target):
+        return min((d2(p, q['feet'][f]), q['cel']) for q in target for f, p in c['feet'].items() if f in q['feet'])
+    return min((d2(c['p'], q['p']), q['cel']) for q in target)
+
+
 def idle_shoes(d, dirn):
     _, px = load(os.path.join(d, f'idle-{dirn}-0.png'))
     if dirn in ('left', 'right'):
@@ -185,7 +200,7 @@ def transitions(d, cycle, res):
     for a, b in pairs:
         if a not in C or b not in C or len(C[a]) != len(C[b]): continue
         cur = [dist2(C[a][k]['p'], C[b][k]['p']) for k in range(n)]
-        new = [min(dist2(C[a][k]['p'], c['p']) for c in C[b]) for k in range(n)]
+        new = [reverse_match(C[a][k], C[b])[0] for k in range(n)]
         turn[f'{a}->{b}'] = {'currentMaxU': round(max(cur), 2), 'currentMeanU': round(sum(cur) / n, 2), 'proposedMaxU': round(max(new), 2)}
     out['turns'] = turn
     return out
@@ -225,7 +240,7 @@ def gate(out, speed):
     C = out['dirs']; dist2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
     for a, b in (('left', 'right'), ('right', 'left'), ('down', 'up'), ('up', 'down')):
         if a not in C or b not in C: continue      # single-direction delivery: checked once both exist
-        lim = max(min(dist2(c['p'], q['p']) for q in C[b]['cels']) for c in C[a]['cels'])
+        lim = max(reverse_match(c, C[b]['cels'])[0] for c in C[a]['cels'])
         if lim > g['reverseArtLimitU']: fails.append(f"{a}->{b}: reversing pops the planted shoe up to {lim:.1f}u (no matching cel; strides not mirrored)")
     return fails
 

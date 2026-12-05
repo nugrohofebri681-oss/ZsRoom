@@ -385,3 +385,85 @@ Kaki ayun saat drop sama dengan di 60 fps.
 **Status:** F1 kiri **belum dibekukan**. Sudah dikirim ke Codex: permintaan revisi kecil, yaitu
 ganti nama 2 file dan 2 cel `-a` baru (`CODEX_BRIEF_F1_R31_K4.md`, bagian "Revisi 2"). 24 cel
 R3.1 tetap tidak berubah.
+
+## 12. F1 kanan (PR #86) dan balik arah kiri↔kanan (2026-12-05)
+
+**Struktur kiriman.** 26 cel: 24 cel R3.1 dan 2 cel sisipan `-a`. Kontrak K4 terbaru meminta
+`-a` dan `-b`, jadi `check_frames --r31/--k4` pada folder kiriman menolak sisipan yang belum lengkap
+(2 gagal). Tanpa sisipan, 24 cel dasar kanan lolos `motion_audit --r31 --gate 110`.
+
+**Konsistensi dengan kiri.**
+
+- Kaki dan siluet di bawah baris 200 sama persis dengan cermin kiri (0 px beda), dengan fase digeser
+  6 cel. Pemetaan kaki anatomis benar: cel 0–5 menumpu kaki L, cel 6–11 kaki R. Metadata
+  `support`/`contact` cocok dengan raster.
+- Kepala, rambut, jepit, dan warna dilukis ulang untuk arah kanan: ±550 px beda alfa di kepala, dan
+  pencahayaan dari kiri-atas. IoU kepala terhadap idle 0,941.
+- Gerak jalan, jarak berhenti, dan waktu identik dengan kiri.
+
+Review visual lengan saat berhenti dan jepit sisi jauh di 1× tetap perlu dilakukan pemilik.
+
+**K4 kanan.** Masalahnya sama dengan kiri. Uji dengan salinan `-a` sebagai `-b` (pengisi):
+
+| Ukuran | Hasil |
+|---|---|
+| Kaki ayun sebagaimana tampil | **10,43 u** (`walk-right-5 → stop-right-R-a`) |
+| Total root | 14,36 u |
+| Lepas → idle | 0,334 s |
+| Kontak | 2,00 u |
+| Sepatu tumpu | Identik |
+
+Lead cel kiriman 23,17 u (R) / 22,40 u (L) adalah posisi langkah kedua. Permintaan ke Codex sama
+dengan arah kiri ("Revisi 2", bagian kanan).
+
+**Lompatan balik arah 5,02 u: penyebab dan perbaikan controller (tanpa mengubah art).**
+
+Urutan pemeriksaan sesuai instruksi pemilik:
+
+| Diperiksa | Temuan |
+|---|---|
+| Fase animasi | Benar. Kanan = cermin kiri dengan fase +6 cel, jadi kontak L tetap di cel 0 |
+| Pemetaan kaki L/R | Benar (lihat di atas) |
+| Posisi root | Tidak melompat. Pada frame balik arah, root bergerak paling jauh satu frame jalan |
+| **Pemilihan kaki tumpu** | **Penyebabnya.** Aturan lama hanya mencocokkan satu titik tumpu per cel (`p`) |
+
+Kenapa aturan lama gagal: di cel kontak (`walk-*-0` dan `-6`), kaki yang baru mendarat ada 15 u di
+depan root. Sesudah berbalik, kaki itu ada 15 u di belakang. Siklus arah lawan tidak punya titik
+tumpu sejauh itu di belakang, karena kaki sudah diangkat di −10 u. Akibatnya, aturan lama memilih
+cel terdekat dan kaki lompat 5,02 u. Pilihan ini kadang juga jatuh ke kaki yang salah secara
+anatomis.
+
+Padahal di cel kontak **kedua kaki menapak**. Perbaikannya:
+
+- **audit:** `reverse_match`, dengan `dirs.*.cels[k].feet` = semua sepatu yang menapak, berlabel
+  kaki anatomis;
+- **renderer pratinjau:** aturan yang sama.
+
+Controller memilih cel arah baru yang membuat **kaki yang sama** (L tetap L) tetap di tempat,
+memakai sepatu mana pun yang menapak. Contoh: kiri cel 0 → kanan cel 6. Kaki L baru mendarat di
+depan dan menjadi kaki belakang yang masih menapak; kaki R di belakang menjadi kaki depan. Selisih
+keduanya ≤ 0,58 u. Root tidak diubah, jadi tidak ada sliding.
+
+| Balik arah | Aturan lama | Pemilihan kaki tumpu |
+|---|---|---|
+| Kiri → kanan, maks | 5,02 u | **0,58 u** |
+| Kanan → kiri, maks | 5,02 u | **0,58 u** |
+
+Ambang `reverseArtLimitU` tetap 2 u. Gerbang gabungan kiri + kanan (`--r31`, 48 cel) sekarang
+**PASS**.
+
+**Uji renderer** (`node tools/zila-v2/test-f1-reverse.cjs`, set gabungan `?rev=lr`): **8/8**.
+Cakupannya 480 kasus: 12 cel × 5 posisi × 2 arah × 110/165 u/s × 60/30 fps.
+
+- kaki yang dipertahankan ≤ 0,58 u;
+- selalu kaki anatomis yang sama;
+- root tidak melompat;
+- di layar, kaki bergeser ≤ lompatan art + satu frame jalan (maks 2,41 u di 110 u/s, 60 fps);
+- sesudah balik arah, geser kaki tumpu sama dengan jalan biasa (≤ 5 u di 60 fps).
+
+Catatan: di 165 u/s dan 30 fps, satu frame menempuh 5,5 u, lebih dari satu cel. Pelacak pratinjau
+bisa melewatkan cel kontak, dan angka 30 u muncul **juga saat jalan biasa tanpa balik arah**. Ini
+batas mode Shift sementara di 30 fps, bukan akibat balik arah.
+
+Regresi: `test-r31.cjs` 41/41 dan `test-f1-preview.cjs` 31/31. `motion-r31.json` hanya bertambah
+field `feet`; semua angka lain identik.

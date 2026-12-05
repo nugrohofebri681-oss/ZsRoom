@@ -183,7 +183,7 @@ def build_r3(src, tag='r3', need_stop=False, need_k4=False):
     for the preview (only the directions delivered so far; the preview falls back to OG for the others).
        python3 tools/zila-v2/f1_review_build.py --k4 <cel-dir>             -> sheet-k4.webp + motion-k4.json
     --r31 also requires the contact-to-stop cels in the gate (R3.1, K2); --k4 also the inserted stop-X-a/b cels."""
-    res = MA.run(src, 60, tag.upper()); res['label'] = {'r3': 'F1 R3', 'r31': 'F1 R3.1', 'k4': 'F1 R3.1 + K4'}.get(tag, 'F1 ' + tag)
+    res = MA.run(src, 60, tag.upper()); res['label'] = {'r3': 'F1 R3', 'r31': 'F1 R3.1', 'k4': 'F1 R3.1 + K4', 'lr': 'F1 R3.1 kiri + kanan (PR #86)'}.get(tag, 'F1 ' + tag)
     res['manifestCheck'] = MA.manifest_check(os.path.join(src, '..', 'manifest.json'), res['dirs'], list(res['dirs']))
     n = sheet(src, os.path.join(OUT, f'sheet-{tag}.webp'), res); res['walkCels'] = n
     res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res, need_stop, need_k4)}

@@ -1,9 +1,13 @@
 #!/usr/bin/env node
-// R3.1 (K2) pipeline test BEFORE Codex delivers: builds a TEST FIXTURE (R3 frames reused as stop cels,
+// R3.1 (K2) pipeline test BEFORE Codex delivers: builds TEST FIXTURES (R3 frames reused as stop cels,
 // tools/zila-v2/make_r31_fixture.py), runs the audit and drives the real preview step() on it:
-// every walking phase x 3 release positions at 110 and 165 u/s, start, re-press, reversal, release->idle.
-// The fixture inherits R3's art faults (K1 landing pop), so the gate is expected to fail on those only.
-// Output files (sheet/motion-r31fx) are removed at the end.   node tools/zila-v2/test-r31-fixture.cjs
+// every walking phase x 5 release positions at 110 and 165 u/s, start, re-press, reversal, release->idle.
+//   short fixture   (K2 revised 2026-12-05: last step short, root advance 0) -> browser tests; the
+//                   stopping distance (ALL root travel release -> idle) must be <= 15 u
+//   contact fixture (K2 of 2026-12-04: body moves over the front foot) -> audit only; the gate must
+//                   report the stopping distance (> 15 u)
+// The fixtures' poses are stand-ins (foot pops, K1), so the gate fails on those; never on distance/time.
+// Output files (sheet/motion-r31fx*) are removed at the end.   node tools/zila-v2/test-r31-fixture.cjs
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), REV = path.join(ROOT, 'docs/bedroom-v2/f1-review');
@@ -11,11 +15,19 @@ const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass
 // --delivery <dir>: run the same checks on Codex's real R3.1 delivery (then the gate must PASS)
 const DELIV = process.argv.includes('--delivery') ? path.resolve(process.argv[process.argv.indexOf('--delivery') + 1]) : null;
 const FX = DELIV || fs.mkdtempSync(path.join(os.tmpdir(), 'r31fx-'));
-const outs = ['sheet-r31fx.webp', 'motion-r31fx.json'].map(f => path.join(REV, f));
+const FXB = DELIV ? null : fs.mkdtempSync(path.join(os.tmpdir(), 'r31fxb-'));
+const outs = ['sheet-r31fx.webp', 'motion-r31fx.json', 'sheet-r31fxb.webp', 'motion-r31fxb.json'].map(f => path.join(REV, f));
 (async () => {
   let srv, browser;
   try {
-    if (!DELIV) execFileSync('python3', ['tools/zila-v2/make_r31_fixture.py', 'art/submissions/bedroom-v2-f1-r3', FX], { cwd: ROOT });
+    if (!DELIV) {
+      execFileSync('python3', ['tools/zila-v2/make_r31_fixture.py', 'art/submissions/bedroom-v2-f1-r3', FX, '--short'], { cwd: ROOT });
+      execFileSync('python3', ['tools/zila-v2/make_r31_fixture.py', 'art/submissions/bedroom-v2-f1-r3', FXB], { cwd: ROOT });
+      execFileSync('python3', ['tools/zila-v2/f1_review_build.py', '--r31', path.join(FXB, 'base'), '--tag', 'r31fxb'], { cwd: ROOT });
+      const B = JSON.parse(fs.readFileSync(outs[3])), BV = B.transitionSim.left.v2;
+      ok('desain K2 lama (badan maju ke kaki depan): gerbang menolak jarak berhenti total > 15u',
+        BV.travelMaxU > 15 && B.gate.fails.some(f => /stopping distance/.test(f)) && B.transitionSim.left.stopCels.rootAdvanceU.L[1] > 10, { travelMaxU: BV.travelMaxU, adv: B.transitionSim.left.stopCels.rootAdvanceU });
+    }
     console.log(DELIV ? 'R3.1 delivery: ' + DELIV : 'R3.1 TEST FIXTURE (R3 frames reused, not art)');
     const cf = execFileSync('python3', ['tools/zila-v2/check_frames.py', FX, '--r31'], { cwd: ROOT }).toString();
     ok('check_frames --r31: fixture lengkap (stop-L/R ×2 dikenali)', /0 failing/.test(cf), cf.trim().split('\n').pop());
@@ -23,12 +35,14 @@ const outs = ['sheet-r31fx.webp', 'motion-r31fx.json'].map(f => path.join(REV, f
     ok('check_frames --r31: kiriman R3 tanpa cel stop ditolak', /stop-L for left missing/.test(cfMissing) && /stop-R for left missing/.test(cfMissing));
     execFileSync('python3', ['tools/zila-v2/f1_review_build.py', '--r31', path.join(FX, 'base'), '--tag', 'r31fx'], { cwd: ROOT });
     const M = JSON.parse(fs.readFileSync(outs[1])), T = M.transitionSim.left, V2 = T.v2;
-    ok('audit: cel stop terbaca, kontak L=0 R=6, sepatu tumpu diam (≤2u)', T.stopCels.present && T.stopCels.contactCels.L === 0 && T.stopCels.contactCels.R === 6 && Math.max(...Object.values(T.stopCels.holdU)) <= 2, T.stopCels);
-    ok('audit: jalan sesudah lepas ≤ 15u di semua 12 fase × 3 posisi', V2.overshootMaxU <= 15, V2.overshootMaxU);
+    if (DELIV) ok('audit: cel stop terbaca, kontak L=0 R=6, stop-X-0 menahan sepatu belakang (≤2u)', T.stopCels.present && T.stopCels.contactCels.L === 0 && T.stopCels.contactCels.R === 6 && Math.max(...Object.values(T.stopCels.holdU)) <= 2, T.stopCels);
+    // fixture: the stand-in poses cannot hold the rear shoe (that is the art's job); the measured advance must be 0
+    else ok('audit: cel stop terbaca, kontak L=0 R=6, maju akar diukur dari art = 0 (langkah pendek)', T.stopCels.present && T.stopCels.contactCels.L === 0 && T.stopCels.contactCels.R === 6 && T.stopCels.rootAdvanceU.L[1] === 0 && T.stopCels.rootAdvanceU.R[1] === 0, T.stopCels);
+    ok('audit: jarak berhenti TOTAL (lepas → idle, termasuk cel stop) ≤ 15u di 12 fase × 5 posisi', V2.travelMaxU <= 15, { travelMaxU: V2.travelMaxU, walkMaxU: V2.overshootMaxU });
     ok('audit: lepas → idle ≤ 0,35 s di 110 u/s (dan 165)', V2['timeToIdleMaxS@110'] <= .35 && V2['timeToIdleMaxS@165'] <= .35, [V2['timeToIdleMaxS@110'], V2['timeToIdleMaxS@165']]);
     const fails = M.gate.fails;
     if (DELIV) ok('gerbang motion_audit --r31: LOLOS (0 gagal)', fails.length === 0, fails);
-    else ok('gerbang: yang gagal hanya warisan K1 R3 (pendaratan 11→0 dan fase 9–11 lewat 11→0)', fails.length && fails.every(f => /11->0|cel\(s\) \[9, 10, 11\]/.test(f)), fails);
+    else ok('gerbang fixture: tidak ada kegagalan jarak/waktu (yang gagal hanya pose pengganti dan warisan K1)', fails.length && !fails.some(f => /stopping distance|release -> idle/.test(f)), fails);
     srv = await serve(); browser = await chromium.launch();
     const p = await browser.newPage({ viewport: { width: 1280, height: 800 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(srv.url + 'tools/zila-v2/f1-preview.html?fixture&rev=r31fx'); await p.waitForFunction(() => window.F1 && F1.data.r31fx, null, { timeout: 15000 });
@@ -41,7 +55,8 @@ const outs = ['sheet-r31fx.webp', 'motion-r31fx.json'].map(f => path.join(REV, f
       const out = { stops: [], starts: [], repress: [], reverse: null };
       for (const v of [110, 165]) {
         F1.speed = v;
-        for (let k = 0; k < n; k++) for (const frac of [0, .25, .5]) {
+        const FR = [...new Set(sim.v2.stop.map(r => r.frac))];
+        for (let k = 0; k < n; k++) for (const frac of FR) {
           const c = mk(), per = c.cyc / n; c.moving = true; c.dist = (n + k + frac) * per;
           const x0 = c.x, frames = []; let t = 0, back = false, lastX = c.x, walked = 0, transX = null;
           while (t < 2 && (c.moving || c.trans || c.fin)) {
@@ -80,13 +95,13 @@ const outs = ['sheet-r31fx.webp', 'motion-r31fx.json'].map(f => path.join(REV, f
     for (const v of [110, 165]) {
       const st = det.stops.filter(r => r.v === v);
       const badF = st.filter(r => r.frames.join('>') !== r.want.join('>'));
-      ok(`@${v}: lepas di 12 fase × 3 posisi → bingkai renderer = simulasi audit (settle dan stop dari kontak)`, !badF.length, badF.slice(0, 2));
+      ok(`@${v}: lepas di 12 fase × 5 posisi → bingkai renderer = simulasi audit (settle dan stop dari kontak)`, !badF.length, badF.slice(0, 2));
       const badW = st.filter(r => Math.abs(r.walked - r.wantWalk) > .05 || Math.abs(r.travel - r.wantTravel) > .05);
       ok(`@${v}: jarak jalan sesudah lepas dan jarak total = simulasi (±0,05u)`, !badW.length, badW.slice(0, 2).map(r => [r.k, r.frac, r.walked, r.wantWalk, r.travel, r.wantTravel]));
-      ok(`@${v}: jalan sesudah lepas ≤ 15u`, st.every(r => r.walked <= 15.01), Math.max(...st.map(r => r.walked)));
+      ok(`@${v}: jarak berhenti total di renderer ≤ 15u`, st.every(r => r.travel <= 15.01), Math.max(...st.map(r => r.travel)));
       ok(`@${v}: akar tidak pernah mundur saat berhenti`, st.every(r => !r.back));
-      const needStop = st.filter(r => [4, 5, 10, 11].includes(r.k) || ([3, 9].includes(r.k) && r.frac === .5));
-      ok(`@${v}: stop dari kontak dipakai di fase yang di R3 harus jalan sampai 27,5u (4–5, 10–11, dan 3/9 lewat ½ cel)`, needStop.every(r => r.frames.some(f => f.startsWith('stop'))), needStop.filter(r => !r.frames.some(f => f.startsWith('stop'))).map(r => [r.k, r.frac]));
+      const needStop = st.filter(r => [4, 5, 10, 11].includes(r.k) || ([3, 9].includes(r.k) && r.frac > .25));
+      ok(`@${v}: stop dari kontak dipakai di fase yang di R3 harus jalan sampai 27,5u (4–5, 10–11, dan 3/9 lewat ¼ cel)`, needStop.every(r => r.frames.some(f => f.startsWith('stop'))), needStop.filter(r => !r.frames.some(f => f.startsWith('stop'))).map(r => [r.k, r.frac]));
       const sm = det.starts.find(r => r.v === v), sf = sm.seq.map(s => s.f).join('>'), at = Object.fromEntries(sm.seq.map(s => [s.f, s.u]));
       ok(`@${v}: mulai = start-0 > start-1 > walk0, akar ikut jarak art`, /^start-0>start-1>walk0/.test(sf) && Math.abs(at.walk0 - M.transitionSim.left.startUnits) <= v / 240 + .01, sm.seq);
       const rp = det.repress.filter(r => r.v === v);
@@ -99,7 +114,7 @@ const outs = ['sheet-r31fx.webp', 'motion-r31fx.json'].map(f => path.join(REV, f
   } finally {
     if (browser) await browser.close(); if (srv) srv.close();
     for (const f of outs) if (fs.existsSync(f)) fs.unlinkSync(f);
-    if (!DELIV) fs.rmSync(FX, { recursive: true, force: true });
+    if (!DELIV) { fs.rmSync(FX, { recursive: true, force: true }); fs.rmSync(FXB, { recursive: true, force: true }); }
   }
   const fail = res.filter(r => !r.pass).length; console.log(`\n${res.length - fail}/${res.length} lolos`); process.exitCode = fail ? 1 : 0;
 })();

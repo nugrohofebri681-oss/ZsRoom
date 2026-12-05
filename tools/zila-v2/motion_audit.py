@@ -228,7 +228,7 @@ GATE_R3 = {'cels': 12, 'holdU': 2.0, 'endVsIdleU': 2.0, 'fromIdleU': 2.0, 'intoC
            # start/stop acceptance (visible, simulated with the v2 renderer policy; see transition_sim)
            'landingU': 2.0,            # every walk frame change incl. the 11 -> 0 wrap: grounded foot stays put
            'stopVisiblePopU': 2.0,     # release at every phase (12 cels x 2 sub-positions)
-           'stopOvershootU': 15.0,     # at most a quarter cycle walked after release
+           'stopTotalU': 15.0,         # ALL root travel release -> idle (owner 2026-12-05), stop cels included
            'timeToIdleMaxS': 0.35,     # release -> idle at 110 u/s
            'startVisiblePopU': 2.0,    # idle -> start-0 -> start-1 -> walk 0 -> walk 1, root distance-driven
            'repressVisiblePopU': 2.0,  # key pressed again during settle
@@ -263,16 +263,16 @@ def gate_r3(out, need_stop=False):
         if v2['stopVisiblePopMaxU'] > g['stopVisiblePopU']:
             bad = sorted({r['cel'] for r in v2['stop'] if r['visiblePopU'] > g['stopVisiblePopU']})
             fails.append(f"{dn}: stop visible pop {v2['stopVisiblePopMaxU']}u when released in cel(s) {bad} (max {g['stopVisiblePopU']}u)")
-        if v2['overshootMaxU'] > g['stopOvershootU']:
-            bad = sorted({r['cel'] for r in v2['stop'] if r['overshootU'] > g['stopOvershootU']})
-            fails.append(f"{dn}: walks {v2['overshootMaxU']}u after release in cel(s) {bad} (max {g['stopOvershootU']}u: needs more settle entry points)")
+        if v2['travelMaxU'] > g['stopTotalU']:
+            bad = sorted({r['cel'] for r in v2['stop'] if r['travelU'] > g['stopTotalU']})
+            fails.append(f"{dn}: stopping distance {v2['travelMaxU']}u (release -> idle, walking {v2['overshootMaxU']}u + stop cels) in cel(s) {bad} (max {g['stopTotalU']}u)")
         if v2['timeToIdleMaxS@110'] > g['timeToIdleMaxS']: fails.append(f"{dn}: release -> idle {v2['timeToIdleMaxS@110']}s at 110 u/s (max {g['timeToIdleMaxS']}s)")
         if t['start']['distanceDrivenVisiblePopU'] > g['startVisiblePopU']: fails.append(f"{dn}: start visible pop {t['start']['distanceDrivenVisiblePopU']}u (max {g['startVisiblePopU']}u)")
         sc = t.get('stopCels') or {}
         if need_stop and not sc.get('present'): fails.append(f"{dn}: contact-to-stop cels stop-{dn}-L/R-0/1 missing (R3.1, K2)")
         if sc.get('present'):
             for x, h in sc['holdU'].items():
-                if h > g['holdU']: fails.append(f"{dn} stop-{x}: support shoe moves {h}u during the stop cels (max {g['holdU']}u)")
+                if h > g['holdU']: fails.append(f"{dn} stop-{x}: stop-{x}-0 does not keep the grounded rear shoe of the walk cel before ({h}u, max {g['holdU']}u)")
             for x, ra in sc['rootAdvanceU'].items():
                 if not (0 <= ra[0] <= ra[1] <= cycle_of(out) / 2): fails.append(f"{dn} stop-{x}: root advance {ra}u must rise and stay within half a cycle")
         if (t['repressVisiblePopMaxU'] or 0) > g['repressVisiblePopU']: fails.append(f"{dn}: re-press during settle pops {t['repressVisiblePopMaxU']}u")
@@ -296,7 +296,7 @@ def gate_r3(out, need_stop=False):
 SIM_SPEEDS = (110, 165)
 DECEL_FLOOR = 0.45          # stop: speed eases from v to 0.45 v over the finishing distance
 SETTLE_CEL_S = 0.075        # transition cels, 75 ms each
-FRACS = (0.0, 0.25, 0.5)    # release at the onset, a quarter and half way through each cel
+FRACS = (0.0, 0.25, 0.3, 0.5, 0.75)   # release positions in each cel; 0.3 = just past ENTRY_TOL_U (worst case)
 ENTRY_TOL_U = 1.25          # inside an entry cel, settle at once up to this far past its onset (the shoe has slid at most this much)
 
 
@@ -308,9 +308,13 @@ def transition_sim(d, dirn, res, cycle):
     """Simulate what the renderer (tools/zila-v2/f1-preview.html, policy v2) shows on release/press.
     Entry points for stopping, measured from the art:
       settle-X : walk cels whose planted shoe sits where settle-X-0 keeps it (root fixed in settle)
-      stop-X   : (R3.1, K2) the contact cel of side X; the stop cels keep the front (support) shoe
-                 where it landed while the root moves over it. Root advance per stop cel is measured
-                 from the art: contact planted shoe - front shoe of stop-X-k (manifest may state it too)."""
+      stop-X   : (R3.1, K2) replaces the contact cel of side X at its onset (root does not jump).
+                 stop-X-0 keeps the shoe grounded in the walk cel before (rear shoe, world +-2 u);
+                 stop-X-1 keeps the front shoe of stop-X-0. Root advance of stop-X-1 is measured from
+                 the art (front shoe stop-X-0 - front shoe stop-X-1): K2 as revised 2026-12-05 puts the
+                 landing foot down short, under the body, so the advance is ~0; the K2 design of
+                 2026-12-04 (body moves over a full-stride front foot) measures ~13 u.
+    Stopping distance (owner, 2026-12-05) = ALL root travel from release to idle (travelU)."""
     cels = res['cels']; n = len(cels); per = cycle / n; ax = AXIS[dirn]
     along = lambda p: p[0] * ax[0] + p[1] * ax[1]
     G = {f'walk{k}': [along(s) for s in _frame_shoes(d, dirn, f'walk-{dirn}-{k}')] for k in range(n)}
@@ -329,7 +333,7 @@ def transition_sim(d, dirn, res, cycle):
     # stop-from-contact (R3.1): contact cel = first cel of each side; root advance per stop cel from the art
     contact = {x: next(k for k in range(n) if side[k] == x and side[k - 1] != x) for x in 'LR'}
     has_stop = all(f'stop-{x}-{i}' in G for x in 'LR' for i in (0, 1))
-    stop_root = {x: [round(planted[contact[x]] - max(G[f'stop-{x}-{i}']), 2) for i in (0, 1)] for x in 'LR'} if has_stop else None
+    stop_root = {x: [0.0, round(max(0.0, max(G[f'stop-{x}-0']) - max(G[f'stop-{x}-1'])), 2)] for x in 'LR'} if has_stop else None
     # entries: (cel, kind, side)
     ENT = [(e, 'settle', x) for x in 'LR' for e in entry[x]] + ([(contact[x], 'stop', x) for x in 'LR'] if has_stop else [])
     # start: the foot that stays planted (rearmost shoe) tells how far the root has travelled in each
@@ -393,7 +397,8 @@ def transition_sim(d, dirn, res, cycle):
            'diagnostic': {'snapToIdlePopByPhaseU': [round(min(abs(planted[j] - g) for g in G['idle']), 2) for j in range(n)],
                           'note': 'distance planted shoe -> idle shoe; the pop only if the renderer cut to idle with no transition art'}}
     if has_stop:   # stop cels: the support shoe stays put (world) and the last cel stands like idle
-        out['stopCels']['holdU'] = {x: round(max(min(abs((stop_root[x][i] + a) - planted[contact[x]]) for a in G[f'stop-{x}-{i}']) for i in (0, 1)), 2) for x in 'LR'}
+        # stop-X-0 keeps the shoe that was grounded in the walk cel before the contact cel (world, root at the contact onset)
+        out['stopCels']['holdU'] = {x: round(min(abs(a - (planted[contact[x] - 1] - per)) for a in G[f'stop-{x}-0']), 2) for x in 'LR'}
     for pol in ('snap', 'pr75', 'v2'):
         rows = []
         for k in range(n):

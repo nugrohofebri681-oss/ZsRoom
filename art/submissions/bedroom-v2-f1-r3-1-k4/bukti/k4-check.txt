@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "cases": 1200,
+    "insertedCases": 510,
+    "baselineLegBackU": 16.99,
+    "travelU": 14.36,
+    "legBackU": 8.497,
+    "contactPopU": 2.0,
+    "adaptiveFloorPopU": 2.144,
+    "idleS110": 0.3341
+  },
+  "insertions": {
+    "L": {
+      "size": [
+        224,
+        272
+      ],
+      "transparentCorners": true,
+      "rearShoeIdentical": true,
+      "rearContactDeltaPx": 0.0,
+      "adaptiveFloorDiagnosticDeltaPx": 0.5,
+      "headIdentical": true,
+      "swingLeadAheadPx": 22.0
+    },
+    "R": {
+      "size": [
+        224,
+        272
+      ],
+      "transparentCorners": true,
+      "rearShoeIdentical": true,
+      "rearContactDeltaPx": 0.0,
+      "adaptiveFloorDiagnosticDeltaPx": 0.0,
+      "headIdentical": true,
+      "swingLeadAheadPx": 22.0
+    }
+  }
+}

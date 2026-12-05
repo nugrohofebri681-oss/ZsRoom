@@ -1,3 +1,7 @@
+# F1 K4 R2 · right
+
+Laporan revisi terbaru dan tautan bukti tersedia di [bukti R2](bukti/r2/README.md). Catatan berikut berasal dari kiriman sebelumnya.
+
 # F1 · Arah kanan R3.1 + K4
 
 Kiriman berisi 26 cel pada kanvas 224×272, pivot (112,264), figur 246 px. Ada 12 walk, 2 idle, 2 start, 4 settle, 4 stop, serta 2 cel sisipan K4. Siklus tetap 60 u dan 110 u/s. Kaki L/R dipetakan kembali ke sisi anatomis, dan fase diputar enam cel sehingga siklus dimulai pada kontak L.

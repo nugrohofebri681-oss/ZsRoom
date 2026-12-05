@@ -19,7 +19,7 @@
     "start": 2,
     "settle": 4,
     "stop": 4,
-    "stopApproach": 2
+    "stopApproach": 4
   },
   "walk": {
     "cycleUnits": 60,
@@ -127,21 +127,36 @@
       ]
     }
   },
-  "revision": "R3.1 right + K4",
+  "revision": "R3.1 + K4 R2",
   "stopApproach": {
     "right": {
       "L": {
+        "files": [
+          "base/stop-right-L-a.png",
+          "base/stop-right-L-b.png"
+        ],
         "rearContact": [
           81,
           263
-        ]
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 27.6
       },
       "R": {
+        "files": [
+          "base/stop-right-R-a.png",
+          "base/stop-right-R-b.png"
+        ],
         "rearContact": [
           81,
           263
-        ]
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 28.4
       }
     }
-  }
+  },
+  "stopApproachMs": 37.5
 }

@@ -36,7 +36,7 @@ direction changes, snap to idle) and the PROPOSED policy (start on a contact cel
 the cel whose planted shoe lands closest to the planted point).
 Speed table: cadence, cel rate and hold slip at 72, 90, 110 and 165 u/s.
 """
-import sys, os, json, math
+import sys, os, re, json, math
 from PIL import Image
 W, H, PX, PY, FIG, UNITS = 224, 272, 112, 264, 246, 95
 S = UNITS / FIG
@@ -55,10 +55,11 @@ def lowest(px, x, y0=PY + 6):
     return None
 
 
-def side_runs(px):
-    """shoe runs touching the ground row: [(centre x, length)], ground row"""
+def side_runs(px, g=None):
+    """shoe runs touching the ground row: [(centre x, length)], ground row. g: use this ground row
+    instead of the cel's lowest pixel (K4 inserted cels: the floor of stop-X-0, see _frame_shoes)"""
     low = [lowest(px, x) for x in range(W)]
-    g = max(v for v in low if v is not None)
+    g = max(v for v in low if v is not None) if g is None else g
     cols = [x for x, v in enumerate(low) if v is not None and v >= g - 2]
     runs, cur = [], [cols[0]]
     for x in cols[1:]:
@@ -322,6 +323,12 @@ ENTRY_TOL_U = 1.25          # inside an entry cel, settle at once up to this far
 
 
 def _frame_shoes(d, dirn, name):
+    """K4 inserted cels (stop-X-a/-b) share stop-X-0's root and are anchored on its rear shoe, so their
+    contact is read in stop-X-0's floor window (renderer-consistent). With the cel's own lowest pixel the
+    window shifts up 1 px when the front foot is airborne and a pixel-identical rear shoe reads ~0.2 u off."""
+    m = re.match(r'^(stop-.+-[LR])-[ab]$', name)
+    if m and dirn in ('left', 'right') and os.path.exists(os.path.join(d, m.group(1) + '-0.png')):
+        return shoes(load(os.path.join(d, name + '.png'))[1], dirn, side_runs(load(os.path.join(d, m.group(1) + '-0.png'))[1])[1])
     return shoes(load(os.path.join(d, name + '.png'))[1], dirn)
 
 
@@ -542,10 +549,10 @@ def present_dirs(d):
     return [dn for dn in DIRS if any(f.startswith(f'walk-{dn}-') for f in os.listdir(d))]
 
 
-def shoes(px, dirn):
+def shoes(px, dirn, g=None):
     """every grounded shoe in a cel, as world offsets from the root"""
     if dirn in ('left', 'right'):
-        runs, g = side_runs(px); return [((x - PX) * S, (g - PY) * S) for x, _ in runs]
+        runs, g = side_runs(px, g); return [((x - PX) * S, (g - PY) * S) for x, _ in runs]
     return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px)]
 
 

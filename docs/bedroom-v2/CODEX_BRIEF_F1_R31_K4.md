@@ -104,3 +104,41 @@ bukan hasil.
 - review visual 1× tidak menunjukkan sentakan.
 
 Sesudah K4 lolos, arah kiri dibekukan: tidak ada revisi lain.
+
+## Revisi 2 (2026-12-05, sesudah uji art asli PR #87)
+
+Hasil uji gabungan ada di `F1_R3_REVIEW.md` §11. Cel kiriman bagus: sepatu tumpunya identik piksel
+dengan `stop-X-0`, kontaknya 2,00 u, dan tidak ada cel terlewat. Masalahnya hanya posisinya. Lead
+cel kiriman, 22,40 u (R) dan 23,17 u (L), adalah posisi langkah **kedua**. Kalau cel ini dipakai
+sebagai `-a`, langkah dari `walk-left-5`/`-11` sebagaimana tampil adalah **10,43 u**, lebih dari 9 u.
+Angka 8,50 u di LAPORAN memakai model cel-di-awal; renderer di 60 fps mengukur 10,43 u.
+
+Yang diminta, tetap 4 cel di folder kiriman dan durasi 37,5 ms per cel:
+
+1. **24 cel R3.1 tidak diubah.**
+2. Ganti nama file kiriman, **pikselnya jangan diubah**:
+   - `stop-left-R-a.png` → `stop-left-R-b.png`;
+   - `stop-left-L-a.png` → `stop-left-L-b.png`.
+3. Tambahkan **satu cel baru per sisi**, `stop-left-R-a.png` dan `stop-left-L-a.png`. Ini pose di
+   antara `walk-left-5`/`-11` dan cel `-b`:
+
+   | Cel baru | Lead target | Rentang lolos | Perkiraan langkah (sebagaimana tampil) |
+   |---|---|---|---|
+   | `stop-left-R-a` | **≈ 27,6 u** | 24,3–30,9 | 32,83 → 27,6 → 22,40 → 13,90 = 5,2 / 5,2 / 8,5 |
+   | `stop-left-L-a` | **≈ 28,4 u** | 25,1–31,7 | 33,60 → 28,4 → 23,17 → 14,68 = 5,2 / 5,2 / 8,5 |
+
+   Rentang dihitung dari 9 u dikurangi 0,5 u cadangan untuk 30 fps. Ini target, bukan hasil.
+
+4. Syarat lain di atas tetap berlaku:
+   - sepatu tumpu identik dengan sepatu belakang `stop-X-0`;
+   - kepala setinggi `stop-X-0` dan tidak mundur;
+   - lengan bertahap;
+   - rambut, wajah, dan palet sama dengan R3.1.
+
+   Kaki ayun di `-a` masih di udara, di antara pose `walk-5/11` dan `-b`.
+5. Perbarui `manifest.json` dan `LAPORAN.md`. Laporkan `legBackU.stopMaxU` dari audit, bukan dari
+   skrip sendiri. Audit sekarang membaca kontak `-a/-b` di jendela lantai `stop-X-0`, jadi angkanya
+   sama dengan `check-k4.py`, yaitu 2,00 u.
+
+Perintah uji tetap sama (`check_frames --k4`, `motion_audit --k4 --gate 110`). Claude menjalankan
+`test-r31.cjs` pada art asli sebelum arah kiri dibekukan.

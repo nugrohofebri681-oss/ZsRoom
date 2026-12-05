@@ -296,3 +296,92 @@ masing-masing, total tetap 75 ms), dengan target ±6,3 u per langkah. Ambang tid
 - yang gagal hanya kaki ayun (18,92 u), sesuai harapan karena fixture tidak mengubah pose.
 
 Angka akhir K4 baru berlaku sesudah art asli dari Codex diuji bersama renderer.
+
+## 11. K4 art asli dari Codex (PR #87): hasil uji gabungan art + renderer (2026-12-05)
+
+Kiriman PR #87 berisi 2 cel: `stop-left-R-a` dan `stop-left-L-a`, 1 per sisi. Kontrak terbaru
+meminta 4. Untuk uji gabungan, folder uji dirakit dari 24 cel R3.1 asli, ditambah cel kiriman
+sebagai `-a` dan salinannya sebagai `-b`. Salinan `-b` hanya pengisi supaya pipeline jalan; bukan
+art dan tidak dikomit. `-b` salinan berdurasi 37,5 ms di root yang sama, jadi tidak mengubah
+lompatan kaki.
+
+| Pemeriksaan pemilik | Hasil art asli | |
+|---|---|---|
+| 1. Kaki ayun ≤ 9 u, semua posisi lepas (1.200 + grid), sebagaimana tampil | **10,43 u** (lepas di cel 5 / 11, `walk-5 → -a`). Di 30 fps 10,72 u | **GAGAL** |
+| 2. Total root ≤ 15 u | 14,36 u (audit), 14,31 u di renderer semua profil dt | lolos |
+| 2. Lepas → idle ≤ 0,35 s (gameplay normal) | audit 0,334 s; renderer 60 fps 0,350 s, 30 fps 0,333 s (termasuk 1 frame tampilan) | lolos |
+| 3. dt bervariasi | Tidak ada cel terlewat pada 60 fps, 30 fps, jitter, dan drop (240 lepas per profil) | lolos |
+| 4. Kaki tumpu diam | Root tiap cel transisi = rencana ±0,06 u, drift 0. Sepatu belakang `-a` identik piksel dengan `stop-X-0` (0 px beda di baris 240–271) | lolos |
+| Lompatan kontak ≤ 2 u | 2,00 u (lihat definisi di bawah) | lolos |
+
+`test-r31.cjs` pada folder uji: **41/47**. Keenam kegagalan adalah satu masalah yang sama, kaki ayun:
+
+- gerbang audit;
+- cek K4;
+- empat profil dt.
+
+**Kenapa angka Codex 8,50 u berbeda dari 10,43 u.** Codex mengukur cel jalan di awal cel. Renderer
+menahan cel jalan sambil menggesernya mengikuti root sampai frame berikutnya (§10). Cara ukur ini
+yang dipakai gerbang: renderer di 60 fps mengukur tepat 10,43 u.
+
+| Lead (u) | Sisi R | Sisi L |
+|---|---|---|
+| `walk-left-5` / `-11` | 32,83 | 33,60 |
+| Kiriman (`-a`) | 22,40 | 23,17 |
+| `stop-X-0` | 13,90 | 14,68 |
+
+Langkahnya: 32,83 → 22,40 = **10,43**, lalu 22,40 → 13,90 = 8,50.
+
+**Posisi cel kiriman cocok untuk langkah KEDUA, bukan pertama.** Ganti nama cel kiriman menjadi
+`-b` tanpa mengubah piksel. Lalu tambahkan satu cel baru `-a` per sisi, dengan lead ≈ 27,6 u (R)
+dan ≈ 28,4 u (L), yaitu titik tengah antara `walk-5/11` dan cel kiriman. Perkiraan langkahnya
+≈ 5,2 → 5,2 → 8,5 u. Ini angka perkiraan, bukan hasil; baru berlaku sesudah art asli diuji.
+
+Kalau cel kiriman tetap `-a` dan `-b` baru diletakkan sesudahnya, langkah pertama tetap 10,43 u.
+Pilihan itu tidak bisa lolos tanpa melonggarkan ambang.
+
+**Definisi kontak: 2,00 u vs 2,144 u.** Sepatu tumpu `-a` identik piksel dengan sepatu belakang
+`stop-X-0`, dan renderer menaruhnya di root yang sama. Jadi di layar, sepatu itu bergeser persis
+sejauh `walk → stop-X-0`, yaitu paling banyak 2,00 u (toleransi jangkar).
+
+Angka 2,144 u muncul dari cara audit lama mencari jendela lantai. Jendela diambil dari piksel
+terendah cel itu sendiri. Di `stop-X-0` piksel terendah ada di baris 264, karena kaki depan
+menapak. Di `-a` kaki depan masih di udara, jadi piksel terendah ada di baris 263. Akibatnya
+jendela naik 1 px dan ikut memasukkan kolom tumit. Pusat sepatu yang pikselnya sama pun terbaca
+bergeser 0,19 u.
+
+Audit sekarang membaca kontak cel `-a/-b` di jendela lantai `stop-X-0`. Alasannya: cel ini memang
+dijangkarkan pada sepatu itu, di root yang sama. Hasil keputusan ini:
+
+- hasilnya 2,00 u, sama dengan `check-k4.py` Codex;
+- ambang tetap 2 u;
+- definisi untuk semua cel lain tidak berubah. Keluaran audit R3.1 (tanpa sisipan) identik
+  byte-per-byte dengan sebelumnya.
+
+Dua definisi alternatif sudah diuji dan ditolak, karena keduanya mengubah posisi kaki tumpu yang
+dipakai rencana renderer:
+
+- **lantai tetap baris 264 untuk semua cel:** jarak berhenti R3.1 naik ke 18,74 u;
+- **lantai per sepatu:** jarak berhenti naik ke 16,42 u.
+
+Keduanya juga menggeser referensi R3.1 yang sudah diterima pemilik.
+
+**Waktu saat frame stall (dilaporkan terpisah, bukan gameplay normal).** Untuk gameplay normal,
+batas 0,35 s terpenuhi di 60 fps dan 30 fps (lihat tabel). Saat frame stall:
+
+| Profil | Lepas → idle maks |
+|---|---|
+| Jitter acak 7–50 ms | 0,376 s |
+| Drop 100 / 250 ms | 0,467 s |
+
+Batas 0,35 s **tidak bisa dijamin** saat satu frame saja sudah 250 ms. Yang dijamin saat pemulihan:
+
+- tidak ada cel terlewat;
+- root tetap mengikuti rencana dan tidak mundur;
+- tidak ada lompatan tambahan.
+
+Kaki ayun saat drop sama dengan di 60 fps.
+
+**Status:** F1 kiri **belum dibekukan**. Sudah dikirim ke Codex: permintaan revisi kecil, yaitu
+ganti nama 2 file dan 2 cel `-a` baru (`CODEX_BRIEF_F1_R31_K4.md`, bagian "Revisi 2"). 24 cel
+R3.1 tetap tidak berubah.

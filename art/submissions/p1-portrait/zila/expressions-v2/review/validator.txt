@@ -1,0 +1,34 @@
+PASS portrait.json ada, approved:false, eyeLine/chin/face diisi  {"eyeLine": 228, "chin": 321, "face": [207, 163, 163, 158], "approved": false}
+PASS minimal potret netral ada  ["netral", "fokus", "sedih"]
+PASS netral: master 512×512 RGBA  {"mode": "RGBA", "size": [512, 512], "hasAlpha": true}
+PASS netral: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)  0
+PASS netral: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)  511
+PASS netral: puncak kepala 3–12% dari atas  0.082
+PASS netral: garis mata 42% ±3%  0.445
+PASS netral: puncak→dagu 58% ±4%, dagu 66% ±4%  {"kepala": 0.545, "dagu": 0.627}
+PASS netral: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)  {"warna": 3971, "kulit": 0.484}
+PASS netral: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)  {"size": [192, 192], "alpha": true, "psnrA": 99.0, "psnrRGB": 37.4, "kb": 15.5}
+PASS fokus: master 512×512 RGBA  {"mode": "RGBA", "size": [512, 512], "hasAlpha": true}
+PASS fokus: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)  0
+PASS fokus: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)  511
+PASS fokus: puncak kepala 3–12% dari atas  0.082
+PASS fokus: garis mata 42% ±3%  0.445
+PASS fokus: puncak→dagu 58% ±4%, dagu 66% ±4%  {"kepala": 0.545, "dagu": 0.627}
+PASS fokus: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)  {"warna": 4004, "kulit": 0.509}
+PASS fokus: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)  {"size": [192, 192], "alpha": true, "psnrA": 99.0, "psnrRGB": 37.4, "kb": 15.5}
+PASS fokus: siluet sama dengan netral (IoU ≥ 0,97)  1.0
+PASS fokus: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)  {"alpha": 0.0, "rgb": 0.0}
+PASS fokus: puncak kepala & sisi ±2 px dari netral  {"top": 0, "left": 0, "right": 0}
+PASS sedih: master 512×512 RGBA  {"mode": "RGBA", "size": [512, 512], "hasAlpha": true}
+PASS sedih: tidak terpotong di atas/kiri/kanan (tepi 3 px kosong)  0
+PASS sedih: bust menyentuh tepi bawah (bahu terpotong bingkai, bukan melayang)  511
+PASS sedih: puncak kepala 3–12% dari atas  0.082
+PASS sedih: garis mata 42% ±3%  0.445
+PASS sedih: puncak→dagu 58% ±4%, dagu 66% ±4%  {"kepala": 0.545, "dagu": 0.627}
+PASS sedih: dilukis (≥ 64 warna), ada kulit di kotak wajah (≥ 25%)  {"warna": 4095, "kulit": 0.5}
+PASS sedih: ekspor 192×192 WebP beralpha = master diperkecil (PSNR ≥ 30 dB)  {"size": [192, 192], "alpha": true, "psnrA": 99.0, "psnrRGB": 37.4, "kb": 15.6}
+PASS sedih: siluet sama dengan netral (IoU ≥ 0,97)  1.0
+PASS sedih: kepala/rambut/jepit di atas dagu identik di luar kotak wajah (alpha ≤ 0,2%, warna Δ ≤ 3)  {"alpha": 0.0, "rgb": 0.0}
+PASS sedih: puncak kepala & sisi ±2 px dari netral  {"top": 0, "left": 0, "right": 0}
+
+32/32 lolos

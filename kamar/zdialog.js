@@ -99,8 +99,11 @@ const ZDialog = (() => {
   function layer(who, expr) {
     const d = document.createElement('div'); d.className = 'zdLayer';
     const p = ZUI.portrait({ who, expr, size: 'dlg', label: true });
+    const crest = () => { d.classList.remove('art'); p.dataset.temp = '1'; d.dataset.temp = '1'; };   // crest = temporary placeholder
     if (p.querySelector('img')) { d.classList.add('art'); p.querySelector('.expr')?.remove(); }
-    else { p.dataset.temp = '1'; d.dataset.temp = '1'; }            // crest = temporary placeholder
+    else crest();
+    // art that fails to load falls back to the crest; the frame stays where it is
+    p.addEventListener('zu-portrait-fallback', () => { crest(); if (port.lastElementChild === d) port.dataset.temp = '1'; });
     d.append(p); return d;
   }
   // portrait frame: same speaker -> cross-fade the face; new speaker -> swap at once
@@ -123,7 +126,7 @@ const ZDialog = (() => {
   function warm(who) {
     if (warmed.has(who)) return; warmed.add(who);
     const set = (ZUI.PORTRAITS || {})[who] || {};
-    EXPRS.forEach(e => { if (set[e]) { const i = new Image(); i.decoding = 'async'; i.src = set[e]; } });
+    EXPRS.forEach(e => { if (set[e]) ZUI.preload ? ZUI.preload(set[e]) : (new Image().src = set[e]); });
   }
   function setSpeaker(l) {
     name.textContent = l.name || '';

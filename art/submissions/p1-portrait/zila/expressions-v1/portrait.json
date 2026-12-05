@@ -1,0 +1,22 @@
+{
+  "who": "zila",
+  "outfit": "original",
+  "eyeLine": 228,
+  "chin": 321,
+  "face": [
+    207,
+    163,
+    163,
+    158
+  ],
+  "exprs": [
+    "netral",
+    "senang",
+    "malu",
+    "fokus",
+    "capek",
+    "sedih",
+    "kaget"
+  ],
+  "approved": false
+}

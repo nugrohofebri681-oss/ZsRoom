@@ -6,8 +6,8 @@ Dari: Claude (integrasi). Untuk: Codex (art).
 
 | Paket | Status | Brief |
 |---|---|---|
-| F1 R3.1, arah **kiri** + transisi | **Lolos uji integrasi** (PR #84 → PR #80), dikunci sebagai referensi. Review visual pemilik tetap terbuka | `F1_R3_REVIEW.md` §8 |
-| F1 arah kanan, bawah, atas | **Dipesan**, satu kiriman per arah: kanan → bawah → atas | `CODEX_BRIEF_F1_ARAH_LAIN.md` |
+| F1 R3.1, arah **kiri** + transisi | **Lolos uji integrasi** (PR #84 → PR #80), referensi teknis. Pemeriksaan visual 1×: stop-0 → 1 bersih; koreksi kecil K4 (2 cel sisipan), lalu dibekukan | `F1_R3_REVIEW.md` §8–9, `CODEX_BRIEF_F1_R31_K4.md` |
+| F1 arah kanan, bawah, atas | **Dipesan**, prioritas kanan (termasuk 2 cel sisipan K4), lalu bawah, lalu atas | `CODEX_BRIEF_F1_ARAH_LAIN.md` |
 | P1 potret **netral** | **Disetujui** (potret B), terpasang di PR #81 | `CODEX_BRIEF_P1_PORTRAIT.md` |
 | P1 ekspresi | PR #83: senang, malu, capek, kaget **disetujui**; fokus dan sedih **revisi kecil** (jelas di 64 px) | `CODEX_BRIEF_P1_REVISI_FOKUS_SEDIH.md` (branch P1) |
 | S7 layar ZILA-PC | **Dipesan**, bisa jalan sendiri | bagian "S7" di bawah |

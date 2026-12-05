@@ -415,6 +415,21 @@ def transition_sim(d, dirn, res, cycle):
         tl, end = tail(kd, x, r - off)
         return fr + tl, max(0.0, r - off), end
 
+    LEG_ROWS = (215, 267)
+    lead_c = {}
+    def lead(name):             # most forward leg pixel (canvas rows 215-266), u from the pivot along travel; side views only
+        if name not in lead_c:
+            nm = 'walk-{d}-' + name[4:] if name.startswith('walk') else 'idle-{d}-0' if name == 'idle' else name.split('-', 1)[0] + '-{d}-' + name.split('-', 1)[1]
+            im = Image.open(os.path.join(d, f'{dirn}'.join(nm.split('{d}')) + '.png')).getchannel('A')
+            xs = [x for y in range(*LEG_ROWS) for x in range(0, im.width) if im.getpixel((x, y)) > 128]
+            lead_c[name] = max((x - PX) * AXIS[dirn][0] for x in xs) * S
+        return lead_c[name]
+
+    def swing_back(fr):         # largest backward jump of the leading leg between shown frames (u, >= 0)
+        if not AXIS[dirn][0]: return None
+        w = [r_ + lead(a) for a, r_ in fr]
+        return round(max([0.0] + [w[i] - w[i + 1] for i in range(len(w) - 1)]), 2)
+
     def worst(fr):
         return round(max(pop(a, ra, b, rb) for (a, ra), (b, rb) in zip(fr, fr[1:])), 2)
 
@@ -435,7 +450,7 @@ def transition_sim(d, dirn, res, cycle):
         for k in range(n):
             for f in FRACS:
                 fr, over, total = stop_frames(k, f, pol)
-                rows.append({'cel': k, 'frac': f, 'visiblePopU': worst(fr), 'overshootU': round(over, 2), 'travelU': round(total, 2),
+                rows.append({'cel': k, 'frac': f, 'visiblePopU': worst(fr), 'overshootU': round(over, 2), 'travelU': round(total, 2), 'legBackU': swing_back(fr),
                              'entry': (lambda q: {'cel': q[3], 'kind': q[1], 'side': q[2]})(plan(k, f * per)) if pol == 'v2' else None,
                              'transitionCels': sum(1 for a, _ in fr if a.startswith(('settle', 'stop'))), 'frames': [a for a, _ in fr], 'roots': [round(r_, 2) for _, r_ in fr]})
         out[pol] = {'stop': rows, 'stopVisiblePopMaxU': max(r['visiblePopU'] for r in rows), 'overshootMaxU': max(r['overshootU'] for r in rows),
@@ -448,6 +463,13 @@ def transition_sim(d, dirn, res, cycle):
     v2['dense'] = {'positionsPerCel': 100, 'visiblePopMaxU': max(d_[0] for d_ in dense), 'overshootMaxU': round(max(d_[1] for d_ in dense), 2),
                    'travelMaxU': round(max(d_[2] for d_ in dense), 2), 'worstTravelAt': (lambda d_: {'cel': d_[3], 'frac': d_[4]})(max(dense, key=lambda d_: d_[2])),
                    'timeToIdleMaxS': {str(v): round(max(d_[1] / (v * (1 + DECEL_FLOOR) / 2) + 2 * SETTLE_CEL_S for d_ in dense), 3) for v in SIM_SPEEDS}}
+    # diagnostic (2026-12-05 visual check): the leading leg pulled back in one frame when a stop starts.
+    # Not a gate; compared with the walk loop's own largest backward step.
+    if AXIS[dirn][0]:
+        wl = [(f'walk{k % n}', k * per) for k in range(2 * n + 1)]
+        v2['legBackU'] = {'walkLoopMaxU': swing_back(wl), 'stopMaxU': max(r['legBackU'] for r in v2['stop']),
+                          'releasesOverWalk': sum(1 for r in v2['stop'] if r['legBackU'] > swing_back(wl) + 1e-9), 'releases': len(v2['stop']),
+                          'note': 'leading leg (canvas rows 215-266) moving backward between shown frames; airborne, so not foot sliding'}
     v2['stopVisiblePopMaxU'] = max(v2['stopVisiblePopMaxU'], v2['dense']['visiblePopMaxU'])
     v2['travelMaxU'] = max(v2['travelMaxU'], v2['dense']['travelMaxU']); v2['overshootMaxU'] = max(v2['overshootMaxU'], v2['dense']['overshootMaxU'])
     # time from release to idle (v2), per speed: walking on with ease-out + the transition cels (75 ms each)

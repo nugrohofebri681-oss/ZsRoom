@@ -1,7 +1,8 @@
 # Codex: koreksi F1 R3 arah kiri
 
 > **Status 2026-12-05: diterima untuk uji integrasi.** R3.1 (PR #84) lolos semua gerbang resmi
-> `--r31` dan dikunci sebagai referensi F1 kiri (`F1_R3_REVIEW.md` §8). K2 sekarang memakai
+> `--r31` dan dipakai sebagai referensi teknis F1 kiri (`F1_R3_REVIEW.md` §8). Pemeriksaan
+> visual akhir (§9) menemukan satu masalah kecil; koreksinya K4 (`CODEX_BRIEF_F1_R31_K4.md`), lalu kiri dibekukan. K2 sekarang memakai
 > definisi pemilik: **seluruh** perpindahan root dari lepas sampai idle ≤ 15 u, termasuk cel stop.
 > Arah lain: `CODEX_BRIEF_F1_ARAH_LAIN.md`.
 

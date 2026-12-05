@@ -30,6 +30,7 @@ Struktur `base/`, `bukti/`, `manifest.json`, `LAPORAN.md` sama dengan R3.1.
 | start | 2 | `start-<d>-0`, `start-<d>-1` |
 | settle | 4 | `settle-<d>-L-0/1`, `settle-<d>-R-0/1` |
 | stop | 4 | `stop-<d>-L-0/1`, `stop-<d>-R-0/1` |
+| stop sisipan (K4, kanan saja) | 2 | `stop-<d>-L-a`, `stop-<d>-R-a` |
 
 Kontrak sama dengan kiri:
 
@@ -37,6 +38,13 @@ Kontrak sama dengan kiri:
 - siklus 60 u, 5 u per cel, 110 u/s (Shift 165 u/s);
 - manifest per cel berisi `support` dan `contact`, plus blok `stop` dengan jarak maju yang diukur
   dari art; `approved: false`.
+
+**Cel sisipan K4.** Pemeriksaan visual kiri (`F1_R3_REVIEW.md` §9) menemukan kaki ayun tertarik
+mundur 10–17 u saat stop dimasuki lewat jangkar sepatu belakang. Arah kiri mendapat 2 cel sisipan
+(`CODEX_BRIEF_F1_R31_K4.md`). Untuk **kanan**, buat cel `-a` dengan syarat yang sama dan kirim
+bersama 24 cel lainnya, supaya tidak perlu revisi kedua. Arah kanan boleh dimulai sekarang, tanpa
+menunggu K4 kiri disetujui. Untuk bawah dan atas, perlu tidaknya cel `-a` diputuskan setelah
+kiriman pertama diukur, karena kaki di sumbu y tidak bisa diukur dengan cara yang sama.
 
 ## Catatan per arah
 
@@ -81,11 +89,12 @@ Perencana stop berjangkar sama dengan `bukti/stop-plan.js` milik R3.1. Untuk baw
 Claude akan memverifikasi perencana di sumbu y pada kiriman pertama. Kalau audit gagal hanya
 karena alat, Claude yang memperbaiki alat. Art tidak perlu disesuaikan dengan bug alat.
 
-## Yang perlu diperhatikan dari kiri (review visual pemilik masih terbuka)
+## Yang perlu diperhatikan dari kiri
 
 1. Lompatan masuk stop kiri tepat 2,0 u. Usahakan arah lain punya sedikit cadangan (≤ 1,8 u).
-2. Dari stop-0 ke stop-1 torso kiri bergeser ±10,7 u dalam satu cel. Kalau pemilik meminta ini
-   diperhalus, revisinya berlaku juga untuk arah lain. Untuk sekarang ikuti referensi.
+2. stop-0 → stop-1 sudah diperiksa visual dan tidak menyentak. Ikuti referensi kiri.
+3. Kaki ayun tidak boleh mundur lebih dari 9 u antar frame mana pun (diagnostik `legBackU`
+   di audit). Cel sisipan K4 ada untuk ini.
 
 ## Jangan
 

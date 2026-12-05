@@ -214,6 +214,35 @@ berakhir idle dekat titik lepas, tanpa root mundur dan tanpa kaki meluncur yang 
 2. Dari stop-0 ke stop-1 torso bergeser ±10,7 u dalam satu cel (cel jalan 5 u). Arahnya benar
    (berat pindah ke kaki depan), tetapi bisa terlihat menyentak di 1×.
 
-**Status.** Semua gerbang resmi lolos. F1 kiri R3.1 **dikunci sebagai referensi** untuk arah
-kanan, bawah, dan atas (`CODEX_BRIEF_F1_ARAH_LAIN.md`). Belum dipasang ke game; renderer OG tetap
+**Status.** Semua gerbang resmi lolos. F1 kiri R3.1 dipakai sebagai **referensi teknis** untuk arah
+kanan, bawah, dan atas (`CODEX_BRIEF_F1_ARAH_LAIN.md`). Pemeriksaan visual akhir ada di §9. Belum dipasang ke game; renderer OG tetap
 cadangan. Uji di HP fisik belum dilakukan.
+
+## 9. Pemeriksaan visual akhir 1× (2026-12-05)
+
+Diminta pemilik: periksa stop-0 → stop-1 (torso 10,7 u) dan lompatan kontak 2 u di kamera kamar
+asli 1×. Bekukan arah kiri kalau tidak menyentak; kalau ada masalah nyata, koreksi sekecil mungkin.
+
+Bukti di `f1-review/r31/`:
+
+- `stop-filmstrip-1x-x3.webp`: frame yang tampil dari lepas sampai idle di lantai kamar, untuk fase 1, 4, 5 dan 9. Dibuat dengan `tools/zila-v2/r31_filmstrip.py`;
+- `stop01-onion-1x-x4.webp`: pasangan frame ditumpuk (biru = sebelum, merah = sesudah), dibandingkan dengan pasangan jalan biasa. Dibuat dengan `tools/zila-v2/r31_onion.py`.
+
+| Yang diperiksa | Ukuran | Kesimpulan |
+|---|---|---|
+| stop-0 → stop-1 | Kepala maju **5,41 u** (cel jalan: 4,95–5,05 u). Sepatu depan diam. Pita "torso" 10,7 u ikut menghitung lengan; jalan biasa sendiri sampai 9,5 u di pita itu. Gerak seluruh siluet 8,4 u (jalan: sampai 7,1 u). Onion skin terlihat setara pasangan jalan 7→8 | **Tidak menyentak.** Tidak perlu koreksi |
+| Lompatan kontak 2,0 u (1,95 u di grid) | ±2 px di 1×, sekali, di sepatu tumpu | Tidak terlihat sebagai sliding. Tidak perlu koreksi |
+| stop-1 → idle | 0 u | Bersih |
+| **Masuk stop lewat jangkar sepatu belakang** (lepas di fase 3¼–5 dan 9¼–11, 26/60 posisi) | Kaki yang terjulur ke depan di `walk-left-4/5` atau `-10/11` **tertarik mundur 10–17 u dalam satu frame** saat `stop-*-0` muncul. Jalan biasa paling banyak 3,9 u | **Masalah visual nyata.** Bukan sliding (kaki di udara), tetapi terbaca sebagai sentakan kaki ke belakang |
+
+Audit gerbang tidak menangkap masalah ini, karena gerbang hanya mengukur sepatu yang menumpu.
+`motion_audit.py` sekarang melaporkan diagnostik `transitionSim.<dir>.v2.legBackU`: kaki terdepan
+(baris kanvas 215–266) yang mundur antar frame. Nilainya: jalan 3,88 u, stop 16,99 u. Ini bukan
+gerbang, dan ambang lama tidak diubah.
+
+**Koreksi kode saja tidak cukup.** Kalau jangkar belakang dimatikan, jarak berhenti naik ke 27,0 u
+dan waktu ke 0,421 s, gagal di dua gerbang.
+
+**Koreksi terkecil:** 2 cel sisipan `stop-left-R-a` / `stop-left-L-a` (`CODEX_BRIEF_F1_R31_K4.md`).
+24 cel R3.1 tidak diubah. Root tidak bergerak di cel sisipan, jadi jarak berhenti tetap. Waktu ke
+idle naik ke ±0,34 s, masih ≤ 0,35 s. Arah kiri **dibekukan sesudah K4 lolos**; tidak ada revisi lain.

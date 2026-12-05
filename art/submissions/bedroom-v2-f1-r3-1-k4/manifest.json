@@ -1,17 +1,162 @@
 {
-  "revision": "R3.1 + K4",
-  "base": "../bedroom-v2-f1-r3-1",
-  "dirs": ["left"],
-  "frame": [224, 272],
-  "pivot": [112, 264],
+  "contract": "walk-v2",
+  "dirs": [
+    "left"
+  ],
+  "frame": [
+    224,
+    272
+  ],
   "figurePx": 246,
   "heightUnits": 95,
-  "transitionMs": 75,
-  "stopApproach": {
-    "left": {
-      "L": {"file": "base/stop-left-L-a.png", "rearContact": [143, 263], "rootOffsetU": 0},
-      "R": {"file": "base/stop-left-R-a.png", "rearContact": [143, 263], "rootOffsetU": 0}
+  "pivot": [
+    112,
+    264
+  ],
+  "states": {
+    "idle": 2,
+    "walk": 12,
+    "start": 2,
+    "settle": 4,
+    "stop": 4,
+    "stopApproach": 4
+  },
+  "walk": {
+    "cycleUnits": 60,
+    "speed": 110,
+    "cels": {
+      "left": [
+        {
+          "support": "L",
+          "contact": [
+            73,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            86,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            138,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            73,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            86,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            138,
+            264
+          ]
+        }
+      ]
     }
   },
-  "approved": false
+  "transitionMs": 75,
+  "approved": false,
+  "stop": {
+    "left": {
+      "L": [
+        7.917,
+        13.323
+      ],
+      "R": [
+        7.724,
+        13.13
+      ]
+    }
+  },
+  "revision": "R3.1 + K4 R2",
+  "stopApproachMs": 37.5,
+  "stopApproach": {
+    "left": {
+      "L": {
+        "files": [
+          "base/stop-left-L-a.png",
+          "base/stop-left-L-b.png"
+        ],
+        "rearContact": [
+          143,
+          263
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 28.4
+      },
+      "R": {
+        "files": [
+          "base/stop-left-R-a.png",
+          "base/stop-left-R-b.png"
+        ],
+        "rearContact": [
+          143,
+          263
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 27.6
+      }
+    }
+  }
 }

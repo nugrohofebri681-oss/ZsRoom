@@ -1,3 +1,7 @@
+# F1 K4 R2 · left
+
+Laporan revisi terbaru dan tautan bukti tersedia di [bukti R2](bukti/r2/README.md). Catatan berikut berasal dari kiriman sebelumnya.
+
 # F1 K4 · Dua cel sisipan kiri
 
 Dua PNG di `base/` adalah satu-satunya cel baru. Semua 24 cel R3.1 tetap menjadi referensi. Imagegen bawaan menghasilkan pose kaki ayun di antara akhir jalan dan kontak pendek stop, serta retouch lengan. Pada registrasi final, ujung sepatu ayun berada 22 px di depan stop-0 dan masih di udara. Kepala dan raster sepatu belakang identik dengan stop-0. Root sisipan sama dengan stop-0.

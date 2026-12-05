@@ -1,10 +1,10 @@
-# Codex: F1 kiri R3.1, koreksi kecil K4 (2 cel sisipan)
+# Codex: F1 kiri R3.1, koreksi kecil K4 (cel sisipan, disetujui pemilik 2026-12-05)
 
 Dari: Claude (integrasi). Untuk: Codex (art). Pemeriksaan visual akhir 2026-12-05,
 atas instruksi pemilik: "Jika ada masalah visual nyata, lakukan koreksi sekecil mungkin
 tanpa mengulang seluruh produksi."
 
-**Semua 24 cel R3.1 tetap dipakai dan tidak boleh diubah.** Yang diminta hanya **2 cel baru**.
+**Semua 24 cel R3.1 tetap dipakai dan tidak boleh diubah.** Yang diminta hanya **4 cel baru** (2 per sisi).
 
 ## Temuan
 
@@ -17,28 +17,51 @@ Bukti di `docs/bedroom-v2/f1-review/r31/`:
 |---|---|
 | stop-0 → stop-1 | **Tidak menyentak.** Kepala maju 5,41 u, sama dengan satu cel jalan (5 u), dan sepatu depan diam. Angka torso 10,7 u ikut menghitung ayunan lengan; jalan biasa sendiri sampai 9,5 u per cel di pita yang sama |
 | Lompatan kontak 2,0 u | Di batas, tetapi setara satu px di 1×. Tidak terlihat sebagai sliding |
-| **Masuk stop lewat jangkar sepatu belakang** | **Masalah nyata.** Kaki ayun yang sudah terjulur ke depan di `walk-left-4/5` atau `walk-left-10/11` tertarik mundur **10–17 u dalam satu frame** saat `stop-*-0` muncul. Jalan biasa paling banyak 3,9 u. Ini terjadi pada **26 dari 60** posisi lepas (fase 3¼–5 dan 9¼–11). Kakinya di udara, jadi ini bukan sliding, tetapi di 1× terbaca sebagai sentakan kaki ke belakang |
+| **Masuk stop lewat jangkar sepatu belakang** | **Masalah nyata.** Kaki ayun yang sudah terjulur ke depan di `walk-left-4/5` atau `walk-left-10/11` tertarik mundur dalam satu frame saat `stop-*-0` muncul: **sampai 18,92 u sebagaimana tampil di renderer** (jalan biasa paling banyak 8,88 u dengan cara ukur yang sama). Kalau cel jalan dihitung di awal cel, angkanya 10–17 u (jalan biasa 3,9 u). Ini terjadi pada **26 dari 60** posisi lepas (fase 3¼–5 dan 9¼–11). Kakinya di udara, jadi ini bukan sliding, tetapi di 1× terbaca sebagai sentakan kaki ke belakang |
 
 Kenapa tidak bisa diperbaiki di kode saja: kalau jangkar belakang dimatikan, Zila harus melangkah
 sampai kontak berikutnya. Jarak berhenti naik ke 27 u dan waktu ke 0,42 s, melanggar batas 15 u
 dan 0,35 s, dan pemilik melarang batas dilonggarkan.
 
-## Yang diminta: `stop-left-R-a` dan `stop-left-L-a`
+## Yang diminta: 2 cel sisipan per sisi
 
-Satu cel sisipan per sisi. Renderer menampilkannya **satu cel (75 ms) tepat sebelum `stop-X-0`**,
-hanya saat stop dimasuki lewat jangkar belakang:
+> **Revisi 2026-12-05 (sebelum produksi).** Versi pertama brief ini meminta 1 cel per sisi. Setelah
+> renderer dan audit diuji bersama, ternyata satu cel tidak cukup. Renderer menggeser cel jalan
+> mengikuti root sampai frame berikutnya, jadi lompatan mundur yang **benar-benar tampil** adalah
+> **18,92 u**, bukan 16,99 u. Satu cel paling baik membaginya jadi 2 × 9,46 u, lebih dari batas
+> 9 u yang ditetapkan pemilik. Batas tidak dilonggarkan. Karena itu, mintanya **2 cel per sisi**,
+> masing-masing setengah durasi (37,5 ms). Total waktu tetap 75 ms, jadi jarak dan waktu berhenti
+> tidak berubah.
 
-- lepas di fase 3¼–5: `stop-left-R-a` lalu `stop-left-R-0`;
-- lepas di fase 9¼–11: `stop-left-L-a` lalu `stop-left-L-0`.
+File: `stop-left-R-a`, `stop-left-R-b`, `stop-left-L-a`, `stop-left-L-b`.
 
-Cel `-a` digambar di **root yang sama dengan `stop-X-0`**.
+Renderer menampilkan `-a` lalu `-b`, masing-masing 37,5 ms, tepat sebelum `stop-X-0`, dan hanya
+saat stop dimasuki lewat jangkar belakang:
+
+- lepas di fase 3¼–5: `stop-left-R-a` → `stop-left-R-b` → `stop-left-R-0` → `stop-left-R-1`;
+- lepas di fase 9¼–11: `stop-left-L-a` → `stop-left-L-b` → `stop-left-L-0` → `stop-left-L-1`.
+
+Kedua cel digambar di **root yang sama dengan `stop-X-0`**.
+
+**Posisi ujung depan kaki terdepan** (`leadU` di audit: piksel kaki paling depan di baris kanvas
+215–266, diukur dari pivot ke arah jalan, dalam u; 1 u = 2,589 px):
+
+| Cel | Sisi R | Sisi L |
+|---|---|---|
+| `walk-left-5` / `walk-left-11` (sudah ada) | 32,8 u | 33,6 u |
+| **`stop-X-a`** (baru) | **≈ 26,5 u** (24,8–27,0) | **≈ 27,3 u** (25,6–27,8) |
+| **`stop-X-b`** (baru) | **≈ 20,2 u** (18,0–22,0) | **≈ 21,0 u** (18,8–22,8) |
+| `stop-X-0` (sudah ada) | 13,9 u | 14,7 u |
+
+Dengan begitu setiap pergantian frame mundur ±6,3 u, masih di bawah 9 u dengan cadangan. Jalan
+biasa sendiri mencapai 8,88 u kalau diukur dengan cara yang sama.
 
 | Bagian | Syarat |
 |---|---|
-| Sepatu belakang (kaki tumpu) | Posisi dan bentuknya **sama dengan sepatu belakang `stop-X-0`** (≤ 1 px). Kaki ini menumpu, jadi tidak boleh bergeser |
-| Kaki ayun (kaki X) | Masih di udara, turun dan mundur setengah jalan antara jangkauan `walk-left-5`/`-11` dan pendaratannya di `stop-X-0`. Ujung depannya kira-kira **8–9 u (21–23 px) di depan** ujung depan kaki di `stop-X-0`. Dengan begitu tiap pergantian frame mundur ≤ 9 u |
-| Badan, kepala | Kepala setinggi `stop-X-0` (±1 px) dan tidak bergerak mundur dari `walk-left-5`/`-11`. Berat badan tetap condong ke depan (rem), bukan tertarik ke belakang |
-| Lengan | Antara pose lengan `walk-left-5`/`-11` dan `stop-X-0` |
+| Sepatu belakang (kaki tumpu) | Posisi dan bentuknya **sama dengan sepatu belakang `stop-X-0`** (≤ 1 px, audit ≤ 0,5 u). Kaki ini menumpu, jadi tidak boleh bergeser |
+| Kaki ayun (kaki X) | Di `-a` masih di udara, sedikit turun dan mundur dari jangkauan `walk-left-5`/`-11`. Di `-b` hampir menyentuh lantai. Ujung depannya di posisi pada tabel |
+| Badan, kepala | Kepala setinggi `stop-X-0` (±1 px) dan tidak bergerak mundur. Berat badan tetap condong ke depan (rem), bukan tertarik ke belakang |
+| Lengan | Bertahap dari pose lengan `walk-left-5`/`-11` ke `stop-X-0` |
 | Rambut, jepit, wajah, palet, garis | Sama persis dengan R3.1 |
 
 Kanvas, pivot, dan ukuran figur sama: 224×272, pivot (112, 264), figur 246 px.
@@ -46,23 +69,38 @@ Kanvas, pivot, dan ukuran figur sama: 224×272, pivot (112, 264), figur 246 px.
 ## Pengiriman
 
 - Branch `codex/art/f1-r3-1-left-k4`, folder `art/submissions/bedroom-v2-f1-r3-1-k4/`.
-- Isi: hanya 2 PNG di `base/`, `manifest.json` (tambahkan `stopApproach`: sisi → sepatu belakang),
-  dan `LAPORAN.md` berisi filmstrip 1× fase 4, 5, 10 dan 11, sebelum dan sesudah.
+- Isi: **salinan lengkap 24 cel R3.1 tanpa perubahan + 4 cel baru** di `base/`, supaya folder bisa
+  diuji langsung. Tambahkan juga `manifest.json` dan `LAPORAN.md`.
+- Jalankan dua perintah berikut dan laporkan hasilnya di `LAPORAN.md`:
+
+```bash
+python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-r3-1-k4 --k4
+```
+
+```bash
+python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-r3-1-k4/base --cycle 60 --k4 --gate 110 --manifest art/submissions/bedroom-v2-f1-r3-1-k4/manifest.json
+```
+
 - `approved: false`. PR Draft.
 
-Claude yang akan:
+Claude yang akan menjalankan `node tools/zila-v2/test-r31.cjs art/submissions/bedroom-v2-f1-r3-1-k4`.
+Tes ini menggabungkan art dan renderer, dan mencakup:
 
-- menambahkan cel `-a` ke renderer dan audit;
-- menjalankan ulang `check_frames --r31` dan gerbang `motion_audit --r31`, dengan batas yang sama;
-- mengukur ulang `legBackU`.
+- gerbang di atas;
+- semua 1.200 posisi lepas;
+- 60 fps, 30 fps, jitter acak, dan frame drop 100/250 ms;
+- tidak ada cel terlewat;
+- kaki tumpu diam;
+- bukti 1×.
 
-Waktu ke idle diperkirakan naik dari 0,262 s ke ±0,34 s, masih ≤ 0,35 s. Jarak berhenti tidak
-berubah, karena root tidak bergerak di cel `-a`.
+Angka akhir baru berlaku sesudah tes ini dijalankan pada art asli. Angka di brief ini adalah target,
+bukan hasil.
 
 ## Ukuran keberhasilan
 
-- `legBackU.stopMaxU` ≤ 9 u, sekarang 16,99 u. Nilainya dilaporkan di `motion-r31.json` → `transitionSim.left.v2.legBackU`;
-- semua gerbang `--r31` tetap lolos tanpa mengubah ambang;
+- `legBackU.stopMaxU` ≤ 9 u **sebagaimana tampil** di semua posisi lepas. Sekarang 18,92 u; jalan biasa 8,88 u. Nilainya ada di `transitionSim.left.v2.legBackU`;
+- semua gerbang `--k4` lolos tanpa mengubah ambang: total jarak ≤ 15 u, lepas → idle ≤ 0,35 s, lompatan kaki ≤ 2 u;
+- tidak ada cel yang terlewat pada 60 fps, 30 fps, jitter, atau frame drop;
 - review visual 1× tidak menunjukkan sentakan.
 
 Sesudah K4 lolos, arah kiri dibekukan: tidak ada revisi lain.

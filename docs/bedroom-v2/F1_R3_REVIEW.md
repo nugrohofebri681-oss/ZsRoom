@@ -246,3 +246,53 @@ dan waktu ke 0,421 s, gagal di dua gerbang.
 **Koreksi terkecil:** 2 cel sisipan `stop-left-R-a` / `stop-left-L-a` (`CODEX_BRIEF_F1_R31_K4.md`).
 24 cel R3.1 tidak diubah. Root tidak bergerak di cel sisipan, jadi jarak berhenti tetap. Waktu ke
 idle naik ke ±0,34 s, masih ≤ 0,35 s. Arah kiri **dibekukan sesudah K4 lolos**; tidak ada revisi lain.
+
+## 10. K4 disetujui pemilik: persiapan pipeline (2026-12-05)
+
+Pemilik menyetujui K4 dengan lima syarat sebelum arah kiri dibekukan:
+
+1. kaki ayun ≤ 9 u di **semua** posisi lepas;
+2. total ≤ 15 u dan waktu ≤ 0,35 s;
+3. delta time bervariasi tanpa frame terlewat;
+4. kaki tumpu diam;
+5. hasil dicek di 1×.
+
+**Pengukuran disamakan dengan renderer.** Renderer menggeser cel jalan mengikuti root sampai frame
+berikutnya. Jadi lompatan yang tampil adalah selisih `leadU` dua cel, bukan selisih dari awal cel.
+
+| Ukuran (`legBackU`) | Jalan biasa | Stop R3.1 |
+|---|---|---|
+| Sebagaimana tampil (dipakai gerbang) | 8,88 u | **18,92 u** |
+| Cel jalan di awal cel (model lama) | 3,88 u | 16,99 u |
+
+Renderer di 60/30 fps mengukur tepat 18,92 u, sama dengan audit.
+
+**Brief K4 diperbaiki sebelum produksi.** Satu cel sisipan hanya bisa membagi 18,92 u menjadi
+2 × 9,46 u, lebih dari 9 u. Brief sekarang meminta **2 cel per sisi** (`-a`, `-b`, 37,5 ms
+masing-masing, total tetap 75 ms), dengan target ±6,3 u per langkah. Ambang tidak dilonggarkan.
+
+**Yang sudah siap:**
+
+| Alat | K4 |
+|---|---|
+| `check_frames.py --k4` | Menuntut `stop-<d>-L/R-a/b`. Tanpa `--k4` cel ini opsional, tetapi harus lengkap untuk kedua sisi begitu ada |
+| `motion_audit.py --k4` | Cel sisipan dipakai hanya untuk jangkar belakang, di root `stop-X-0`. Waktu dihitung ½ cel per sisipan. Gerbang baru: `legBackU` ≤ 9 u (sebagaimana tampil, 1.200 posisi lepas + grid) dan sepatu tumpu sisipan = sepatu belakang `stop-X-0` (≤ 0,5 u). Ambang lama tidak berubah |
+| `f1-preview.html` (rev `k4`) | Durasi per cel. Cel transisi **tidak pernah terlewat**: paling banyak satu cel maju per frame, dan cel terakhir tampil minimal sekali sebelum idle |
+| `f1_review_build.py --k4` | `sheet-k4.webp` + `motion-k4.json` |
+| `test-r31.cjs [dir]` | Otomatis memakai mode K4 kalau sisipan ada. Uji baru dengan dt yang dikirim **tanpa batas** ke `step()`: 60 fps, 30 fps, jitter acak 7–50 ms, frame drop 100/250 ms. 120 posisi lepas × 2 kecepatan per profil. Diperiksa: urutan cel transisi = rencana audit (tidak ada yang terlewat), root cel transisi = rencana dan diam selama cel tampil, jarak = rencana dan ≤ 15 u, akar tidak mundur, kaki ayun ≤ 9 u antar frame yang tampil (dibandingkan dengan jalan biasa di profil yang sama), dan waktu ≤ 0,35 s (+1 frame tampilan di 60/30 fps) |
+
+**Hasil sekarang (art R3.1 tanpa sisipan):**
+
+- `test-r31.cjs` **41/41**;
+- `test-f1-preview.cjs` 31/31;
+- kaki ayun 18,92 u di semua profil dt (dilaporkan sebagai INFO). Jalan biasa yang tampil: 7,05 u di 60 fps dan 5,22 u di 30 fps.
+
+**Uji pipeline dengan fixture** (`stop-X-a/b` = salinan `stop-X-0`; bukan art, tidak dikomit):
+
+- `check_frames --k4` 28/28;
+- tidak ada cel terlewat di semua profil dt;
+- root dan jarak = rencana;
+- waktu audit 0,334 s di 110 u/s (≤ 0,35);
+- yang gagal hanya kaki ayun (18,92 u), sesuai harapan karena fixture tidak mengubah pose.
+
+Angka akhir K4 baru berlaku sesudah art asli dari Codex diuji bersama renderer.

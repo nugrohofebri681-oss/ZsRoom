@@ -61,7 +61,7 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
 <script>
 'use strict';
 const BASE = '../../docs/bedroom-v2/f1-review/';
-const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1' };   // r31 appears once Codex delivers R3.1
+const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1', k4: 'F1 R3.1 + K4' };   // k4 appears once Codex delivers the K4 inserted cels
 const FW = 224, FH = 272, PX = 112, PY = 264, FIG = 246, U = 95, S = U / FIG;
 const AX = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] }, ROW = { down: 0, left: 1, right: 2, up: 3 };
 const FLOOR = { x0: 250, x1: 1270, y0: 330, y1: 800 };
@@ -128,25 +128,38 @@ function nextEntry(c) {
     const cands = [];
     if (t.entryCels[x].includes(q)) cands.push([j * p, 'settle', x]);
     if (P.stopFront && idx <= 2) cands.push([A - P.stopFront[x], 'stop', x]);
-    if (P.stopFront && (idx === 4 || idx === 5)) cands.push([A - P.stopRear[other[x]], 'stop', other[x]]);
-    for (const [r_, kd, sx] of cands) {
+    if (P.stopFront && (idx === 4 || idx === 5)) cands.push([A - P.stopRear[other[x]], 'stop', other[x], true]);
+    for (const [r_, kd, sx, rear] of cands) {
       const r = Math.min(Math.max(r_, lo), hi - 1e-6);
       if (Math.abs(r - r_) > (kd === 'settle' ? P.entryTolU : P.anchorTolU) + 1e-9) continue;
-      if (!best || r < best.r || (r === best.r && kd === 'settle' && best.kind !== 'settle')) best = { r, kind: kd, x: sx, e: q };
+      if (!best || r < best.r || (r === best.r && kd === 'settle' && best.kind !== 'settle')) best = { r, kind: kd, x: sx, e: q, rear: !!rear };
     }
     if (best && best.r < hi) break;
   }
   return { ...best, to: Math.max(0, best.r - off) };
 }
-function startSettle(c, x, e) { c.trans = { kind: 'settle-' + x, t: 0, e }; c.moving = false; c.stance = null; c.trail = []; }
+function startSettle(c, x, e) { c.trans = { kind: 'settle-' + x, t: 0, e, ci: 0, a: 0, dur: [TCEL, TCEL] }; c.moving = false; c.stance = null; c.trail = []; }
+// Transition cels (settle / stop: 75 ms each; the K4 inserted cels 37.5 ms each) advance by time but
+// never skip: at most one cel per rendered frame, and the last cel is shown at least once before idle.
+// A long frame (30 fps, a drop) stretches a cel instead of hiding it, so no cel is ever jumped over.
+function advanceCel(T) {
+  if (T.ci == null) { T.ci = 0; T.a = 0; T.dur = [TCEL, TCEL]; }
+  let end = 0; for (let i = 0; i <= T.ci; i++) end += T.dur[i];     // when the cel on screen ends
+  if (T.ci >= T.dur.length - 1) return T.t >= end - 1e-9;         // done (last cel already on screen)
+  if (T.t >= end - 1e-9) T.ci++;
+  return false;
+}
 // stop-X: time-driven (75 ms per cel); stop-X-0 at the entry root, stop-X-1 at + the art's advance
 // (front shoe kept), never backwards
-function startStop(c, x, e) {
-  c.trans = { kind: 'stop-' + x, t: 0, e, adv: simOf(c).stopCels.rootAdvanceU[x], at: 0, cel: -1, dist0: c.dist };
+function startStop(c, x, e, rear) {
+  // K4: a rear-anchored stop shows stop-X-a, stop-X-b first (37.5 ms each, same root as stop-X-0) when the art has them
+  const tc = transOf(c), a = rear && simOf(c).plan.approach && tc && tc['stop-' + x + '-a'] && tc['stop-' + x + '-b'] ? 2 : 0;
+  c.trans = { kind: 'stop-' + x, t: 0, e, adv: simOf(c).stopCels.rootAdvanceU[x], at: 0, cel: -1, dist0: c.dist, ci: 0, a,
+    dur: a ? [TCEL / 2, TCEL / 2, TCEL, TCEL] : [TCEL, TCEL] };
   c.moving = false; c.stance = null; c.trail = []; stopRoot(c);
 }
 function stopRoot(c) {
-  const T = c.trans, i = Math.min(1, Math.floor(T.t / TCEL)); if (i === T.cel) return; T.cel = i;
+  const T = c.trans, i = Math.max(0, (T.ci || 0) - (T.a || 0)); if (i === T.cel) return; T.cel = i;
   const want = T.adv[i]; if (want > T.at) { const d = want - T.at; move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); T.at = want; }
 }
 function step(c, inp, dt) {
@@ -169,13 +182,14 @@ function step(c, inp, dt) {
       else return;
     } else if (want) {
       // pressed again: from settle-X-0 / stop-X-0 resume walking where the root is; later, play start
-      const T = c.trans, resume = policy === 'new' && T.t < TCEL && T.e != null && (!dir || dir === c.dir);
+      const T = c.trans, resume = policy === 'new' && (T.ci == null ? T.t < TCEL : T.ci <= (T.a || 0)) && T.e != null && (!dir || dir === c.dir);
       c.trans = null;
       if (resume) { c.moving = true; c.dist = T.kind.startsWith('stop') ? T.dist0 + T.at : T.e * per(c); c.stance = null; log(`${c.r.toUpperCase()} jalan lagi dari ${T.kind}-0 → cel ${celOf(c)}`); }
     }
     else {
-      if (c.trans.kind.startsWith('stop')) stopRoot(c);
-      if (c.trans.t >= 2 * TCEL) { log(`${c.r.toUpperCase()} ${c.trans.kind} selesai → idle`); c.trans = null; }
+      const done = advanceCel(c.trans);
+      if (done) { log(`${c.r.toUpperCase()} ${c.trans.kind} selesai → idle`); c.trans = null; }
+      else if (c.trans.kind.startsWith('stop')) stopRoot(c);
       c.idleT += dt; return;
     }
   }
@@ -188,7 +202,7 @@ function step(c, inp, dt) {
     const f = c.fin;
     if (f.to > 1e-6) { const d = Math.min(f.to, ease(v, f.to, f.total) * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; f.to -= d; track(c, false); if (f.to > 1e-6) return; }
     if (f.kind === 'settle' && f.total > 1e-6) c.dist = Math.round(c.dist / per(c)) * per(c);   // settle: exactly on the cel onset (float residue)
-    if (f.kind === 'stop') { startStop(c, f.x, f.e); log(`${c.r.toUpperCase()} stop-${f.x} di cel ${f.e} (akar maju ${simOf(c).stopCels.rootAdvanceU[f.x][1]}u)`); }
+    if (f.kind === 'stop') { startStop(c, f.x, f.e, f.rear); log(`${c.r.toUpperCase()} stop-${f.x} di cel ${f.e} (akar maju ${simOf(c).stopCels.rootAdvanceU[f.x][1]}u)`); }
     else { startSettle(c, f.x, f.e); log(`${c.r.toUpperCase()} settle-${f.x} dari cel ${f.e} (akar tetap)`); }
     c.fin = null; return;
   }
@@ -239,7 +253,13 @@ function track(c, started) {
 
 // sheet column shown for a character: 0/1 idle, 2.. walk cels, then the transition columns
 function colOf(c) {
-  if (c.trans && transOf(c)) return transOf(c)[c.trans.kind][c.trans.d != null ? (c.trans.d < simOf(c).startCel1Units ? 0 : 1) : Math.min(1, Math.floor(c.trans.t / TCEL))];
+  if (c.trans && transOf(c)) {
+    const T = c.trans;
+    if (T.d != null) return transOf(c)[T.kind][T.d < simOf(c).startCel1Units ? 0 : 1];
+    if (T.ci == null) return transOf(c)[T.kind][Math.min(1, Math.floor(T.t / TCEL))];   // start cels (pr75)
+    if (T.a && T.ci < T.a) return transOf(c)[T.kind + '-' + 'ab'[T.ci]][0];
+    return transOf(c)[T.kind][T.ci - (T.a || 0)];
+  }
   if (c.moving || c.finish > 0 || c.fin) return 2 + celOf(c);
   return (c.idleT % 2.4) > 1.8 ? 1 : 0;
 }

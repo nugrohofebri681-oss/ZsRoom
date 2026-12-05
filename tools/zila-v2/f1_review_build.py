@@ -58,6 +58,7 @@ def frames(d, dirn, state):
 
 TRANS = [('settle-L', 'settle-{d}-L-{i}.png'), ('settle-R', 'settle-{d}-R-{i}.png'), ('start', 'start-{d}-{i}.png')]
 STOP = [('stop-L', 'stop-{d}-L-{i}.png'), ('stop-R', 'stop-{d}-R-{i}.png')]   # R3.1 contact-to-stop (K2)
+APPROACH = [(f'stop-{x}-{i}', f'stop-{{d}}-{x}-{i}.png') for x in 'LR' for i in 'ab']  # K4: two inserted cels per side
 
 
 def sheet(d, out, meta=None):
@@ -66,16 +67,19 @@ def sheet(d, out, meta=None):
     dirs = MA.present_dirs(d); n = len(frames(d, dirs[0], 'walk'))
     has_t = all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in TRANS for i in (0, 1))
     T = TRANS + (STOP if has_t and all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in STOP for i in (0, 1)) else [])
-    cols = 2 + n + (2 * len(T) if has_t else 0)
+    A = APPROACH if has_t and len(T) > len(TRANS) and all(os.path.exists(os.path.join(d, f.format(d=dn))) for dn in dirs for _, f in APPROACH) else []
+    cols = 2 + n + (2 * len(T) + len(A) if has_t else 0)
     sh = Image.new('RGBA', (cols * FW, 4 * FH), (0, 0, 0, 0))
     for r, dn in enumerate(DIRS):
         if dn not in dirs: continue
         ims = frames(d, dn, 'idle')[:2] + frames(d, dn, 'walk')
         if has_t: ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in T for i in (0, 1)]
+        ims += [Image.open(os.path.join(d, f.format(d=dn))).convert('RGBA') for _, f in A]
         for c, im in enumerate(ims): sh.paste(im, (c * FW, r * FH))
     sh.save(out, quality=92, alpha_quality=100, method=6)
     if meta is not None and has_t:
-        meta['transCols'] = {dn: {k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(T)} for dn in dirs}
+        meta['transCols'] = {dn: {**{k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(T)},
+                                  **{k: [2 + n + 2 * len(T) + j] for j, (k, _) in enumerate(A)}} for dn in dirs}
     return n
 
 
@@ -173,21 +177,23 @@ def legs(dirs, out):
     o.save(out, quality=82)
 
 
-def build_r3(src, tag='r3', need_stop=False):
+def build_r3(src, tag='r3', need_stop=False, need_k4=False):
     """python3 tools/zila-v2/f1_review_build.py --r3 <cel-dir>            -> sheet-r3.webp + motion-r3.json
        python3 tools/zila-v2/f1_review_build.py --r31 <cel-dir> [--tag t] -> sheet-r31.webp + motion-r31.json
     for the preview (only the directions delivered so far; the preview falls back to OG for the others).
-    --r31 also requires the contact-to-stop cels in the gate (R3.1, K2)."""
-    res = MA.run(src, 60, tag.upper()); res['label'] = {'r3': 'F1 R3', 'r31': 'F1 R3.1'}.get(tag, 'F1 ' + tag)
+       python3 tools/zila-v2/f1_review_build.py --k4 <cel-dir>             -> sheet-k4.webp + motion-k4.json
+    --r31 also requires the contact-to-stop cels in the gate (R3.1, K2); --k4 also the inserted stop-X-a/b cels."""
+    res = MA.run(src, 60, tag.upper()); res['label'] = {'r3': 'F1 R3', 'r31': 'F1 R3.1', 'k4': 'F1 R3.1 + K4'}.get(tag, 'F1 ' + tag)
     res['manifestCheck'] = MA.manifest_check(os.path.join(src, '..', 'manifest.json'), res['dirs'], list(res['dirs']))
     n = sheet(src, os.path.join(OUT, f'sheet-{tag}.webp'), res); res['walkCels'] = n
-    res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res, need_stop)}
+    res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res, need_stop, need_k4)}
     json.dump(res, open(os.path.join(OUT, f'motion-{tag}.json'), 'w'), indent=1)
     print(f'sheet + motion {tag}', n, 'walk cels, dirs', ','.join(res['dirs']), '| gate fails', len(res['gate']['fails']))
 
 
 def main():
     if '--r3' in sys.argv: return build_r3(sys.argv[sys.argv.index('--r3') + 1])
+    if '--k4' in sys.argv: return build_r3(sys.argv[sys.argv.index('--k4') + 1], 'k4', True, True)
     if '--r31' in sys.argv:
         return build_r3(sys.argv[sys.argv.index('--r31') + 1], sys.argv[sys.argv.index('--tag') + 1] if '--tag' in sys.argv else 'r31', True)
     os.makedirs(TMP, exist_ok=True); dirs = {}

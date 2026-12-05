@@ -19,7 +19,7 @@ Satu arah per kiriman, masing-masing di branch dan folder baru:
 Kirim arah berikutnya sesudah arah sebelumnya lolos gerbang. Tidak perlu menunggu review visual
 pemilik untuk mulai arah berikutnya, kecuali pemilik minta revisi. PR tetap Draft.
 
-## Isi tiap kiriman (24 cel, sama dengan kiri)
+## Isi tiap kiriman (24 cel seperti kiri, plus 4 cel sisipan K4 untuk kanan)
 
 Struktur `base/`, `bukti/`, `manifest.json`, `LAPORAN.md` sama dengan R3.1.
 
@@ -30,7 +30,7 @@ Struktur `base/`, `bukti/`, `manifest.json`, `LAPORAN.md` sama dengan R3.1.
 | start | 2 | `start-<d>-0`, `start-<d>-1` |
 | settle | 4 | `settle-<d>-L-0/1`, `settle-<d>-R-0/1` |
 | stop | 4 | `stop-<d>-L-0/1`, `stop-<d>-R-0/1` |
-| stop sisipan (K4, kanan saja) | 2 | `stop-<d>-L-a`, `stop-<d>-R-a` |
+| stop sisipan (K4, kanan saja) | 4 | `stop-<d>-L-a/b`, `stop-<d>-R-a/b` (37,5 ms masing-masing) |
 
 Kontrak sama dengan kiri:
 
@@ -40,10 +40,10 @@ Kontrak sama dengan kiri:
   dari art; `approved: false`.
 
 **Cel sisipan K4.** Pemeriksaan visual kiri (`F1_R3_REVIEW.md` §9) menemukan kaki ayun tertarik
-mundur 10–17 u saat stop dimasuki lewat jangkar sepatu belakang. Arah kiri mendapat 2 cel sisipan
-(`CODEX_BRIEF_F1_R31_K4.md`). Untuk **kanan**, buat cel `-a` dengan syarat yang sama dan kirim
+mundur sampai 18,92 u (sebagaimana tampil) saat stop dimasuki lewat jangkar sepatu belakang. Arah kiri
+mendapat 2 cel sisipan per sisi, `-a` dan `-b` (`CODEX_BRIEF_F1_R31_K4.md`). Untuk **kanan**, buat cel `-a`/`-b` dengan syarat yang sama dan kirim
 bersama 24 cel lainnya, supaya tidak perlu revisi kedua. Arah kanan boleh dimulai sekarang, tanpa
-menunggu K4 kiri disetujui. Untuk bawah dan atas, perlu tidaknya cel `-a` diputuskan setelah
+menunggu K4 kiri disetujui. Untuk bawah dan atas, perlu tidaknya cel `-a`/`-b` diputuskan setelah
 kiriman pertama diukur, karena kaki di sumbu y tidak bisa diukur dengan cara yang sama.
 
 ## Catatan per arah
@@ -67,12 +67,14 @@ Kaki `L` tetap kaki kiri anatomis Zila. Pada cerminan, label L/R di manifest iku
 
 ## Gerbang (jalankan sebelum kirim, laporkan hasilnya di `LAPORAN.md`)
 
+Untuk **kanan** pakai `--k4`. Untuk **bawah/atas** pakai `--r31` sampai keputusan cel sisipan untuk arah itu diambil.
+
 ```bash
-python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-<d>/base --r31
+python3 tools/zila-v2/check_frames.py art/submissions/bedroom-v2-f1-<d> --k4
 ```
 
 ```bash
-python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-<d>/base --cycle 60 --r31 --gate 110 --dirs <d> --manifest art/submissions/bedroom-v2-f1-<d>/manifest.json
+python3 tools/zila-v2/motion_audit.py art/submissions/bedroom-v2-f1-<d>/base --cycle 60 --k4 --gate 110 --dirs <d> --manifest art/submissions/bedroom-v2-f1-<d>/manifest.json
 ```
 
 Batas yang sama dengan kiri:
@@ -93,8 +95,8 @@ karena alat, Claude yang memperbaiki alat. Art tidak perlu disesuaikan dengan bu
 
 1. Lompatan masuk stop kiri tepat 2,0 u. Usahakan arah lain punya sedikit cadangan (≤ 1,8 u).
 2. stop-0 → stop-1 sudah diperiksa visual dan tidak menyentak. Ikuti referensi kiri.
-3. Kaki ayun tidak boleh mundur lebih dari 9 u antar frame mana pun (diagnostik `legBackU`
-   di audit). Cel sisipan K4 ada untuk ini.
+3. Kaki ayun tidak boleh mundur lebih dari 9 u antar frame yang tampil (`legBackU` di audit,
+   gerbang `--k4`). Cel sisipan K4 ada untuk ini.
 
 ## Jangan
 

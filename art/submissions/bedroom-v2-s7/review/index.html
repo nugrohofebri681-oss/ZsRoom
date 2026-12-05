@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S7 · Review ZILA-PC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#2d1929 url("../../../../assets/kamar/latar-kamar-bersih.webp") center/cover no-repeat;color:#fff4e7;font:600 14px/1.4 system-ui;display:grid;place-content:center;padding:12px}
+main{width:min(616px,calc(100vw - 24px));padding:7px;background:#211621;border:1px solid #b9909d;border-radius:14px;box-shadow:0 12px 36px #140810b5}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:3px 3px 8px}
+header strong{margin-right:auto}
+button{cursor:url("../assets/cursor-hand.png") 10 2,pointer;background:#562d49;color:#fff4e7;border:1px solid #b9909d;border-radius:6px;font:inherit;padding:2px 6px}
+button[aria-pressed=true]{background:#7c4c68}
+#screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#3d2636 url("../assets/wallpaper-day.webp") center/cover;cursor:url("../assets/cursor-arrow.png") 3 2,auto}
+#screen[data-mode=night]{background-image:url("../assets/wallpaper-night.webp")}
+#screen[data-mode=boot]{background-image:url("../assets/boot.webp")}
+#screen[data-mode=boot] > *{visibility:hidden}
+ul{position:absolute;top:6%;left:4%;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:4px;max-width:40%;margin:0;padding:0;list-style:none}
+li button{display:grid;justify-items:center;min-width:0;width:100%;background:#302033df;border-color:#e9bbaa77;padding:2px 4px;font-size:clamp(9px,2.5vw,12px)}
+li img{width:min(46px,10vw);height:auto}
+article{position:absolute;right:4%;bottom:8%;width:54%;min-height:58%;padding:9px 10px;border:12px solid transparent;border-image:url("../assets/window-frame.png") 32 stretch;background:#312033f5;background-clip:padding-box;color:#fbe9db}
+article div{display:flex;align-items:center;gap:4px}
+article div strong{margin-right:auto}
+.ctrl{padding:0;border:0;background:none;width:22px;height:22px}
+.ctrl img{display:block;width:100%}
+@media(max-width:420px){article{font-size:11px;border-width:9px;padding:6px;min-height:48%}}
+</style>
+<main>
+ <header><strong>ZILA-PC · Review artwork</strong><button data-mode="day" aria-pressed="true">Siang</button><button data-mode="night" aria-pressed="false">Malam</button><button data-mode="boot" aria-pressed="false">Boot</button></header>
+ <section id="screen" data-mode="day" aria-label="Preview desktop">
+  <ul>
+   <li><button data-app="Surat"><img src="../assets/icon-surat.png" alt="">Surat</button>
+   <li><button data-app="Game"><img src="../assets/icon-game.png" alt="">Game</button>
+   <li><button data-app="Galeri"><img src="../assets/icon-galeri.png" alt="">Galeri</button>
+   <li><button data-app="Catatan"><img src="../assets/icon-catatan.png" alt="">Catatan</button>
+   <li><button data-app="Musik"><img src="../assets/icon-musik.png" alt="">Musik</button>
+   <li><button data-app="Fokus"><img src="../assets/icon-fokus.png" alt="">Fokus</button>
+  </ul>
+  <article>
+   <div><strong>Catatan</strong><button class="ctrl" aria-label="Kecilkan"><img src="../assets/button-minimize.png" alt=""></button><button class="ctrl" aria-label="Tutup"><img src="../assets/button-close.png" alt=""></button></div>
+   <p>Simpan cerita kecil hari ini.</p>
+  </article>
+ </section>
+</main>
+<script>
+const screenEl = document.querySelector('#screen');
+const app = screenEl.querySelector('article');
+document.querySelectorAll('header button').forEach(button => {
+ button.onclick = () => {
+  screenEl.dataset.mode = button.dataset.mode;
+  document.querySelectorAll('header button').forEach(control => control.setAttribute('aria-pressed', control === button));
+ };
+});
+screenEl.querySelectorAll('[data-app]').forEach(button => {
+ button.onclick = () => {
+  app.querySelector('strong').textContent = button.dataset.app;
+  app.hidden = false;
+ };
+});
+app.querySelectorAll('button').forEach(button => {button.onclick = () => {app.hidden = true;};});
+</script>
+</html>

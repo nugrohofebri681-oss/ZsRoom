@@ -1,0 +1,15 @@
+PASS wallpaper-day 1600 1000
+PASS wallpaper-night 1600 1000
+PASS boot 1600 1000
+PASS icon-surat 128 128
+PASS icon-game 128 128
+PASS icon-galeri 128 128
+PASS icon-catatan 128 128
+PASS icon-musik 128 128
+PASS icon-fokus 128 128
+PASS window-frame 256 206
+PASS button-close 64 64
+PASS button-minimize 64 64
+PASS cursor-arrow 32 32
+PASS cursor-hand 32 32
+14/14 assets pass

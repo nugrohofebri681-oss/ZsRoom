@@ -1,0 +1,159 @@
+/* ZILA-PC skin (S7). Scoped to #zilaLaptop.zpc so ?pc=og keeps the old look untouched. */
+#zilaLaptop.zpc { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#zilaLaptop.zpc .zdesk { background: #241628; border: 6px solid #1a1020; border-radius: 14px; box-shadow: 0 0 0 3px #b45d82, 0 18px 50px #0009; image-rendering: auto; }
+#zilaLaptop.zpc .zdesk:after { display: none; }
+#zilaLaptop.zpc .zwall { background: #3a2440 center / cover no-repeat; }
+#zilaLaptop.zpc .zbar { background: linear-gradient(#2a1a30, #1d1222); border-bottom: 2px solid #b45d82; }
+#zilaLaptop.zpc .zbrand { font: 800 14px/1 system-ui, sans-serif; letter-spacing: .5px; text-shadow: none; }
+/* the original close button, same function, now with the S7 control art; 44 px target */
+#zilaLaptop.zpc .zclose { min-width: 44px; min-height: 44px; padding: 0 12px 0 44px; border: 0; border-radius: 22px; box-shadow: none;
+  background: #ffffff14 url(../assets/kamar/zila-pc/button-close.png) 4px 50% / 36px 36px no-repeat; color: #ffe3ee; font: 700 13px system-ui, sans-serif; }
+#zilaLaptop.zpc .zclose:hover { background-color: #ffffff22; }
+
+/* desktop icons: label on a pill so it reads over any part of the wallpaper */
+.zpcIcons { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 96px); grid-auto-rows: 112px; gap: 10px 14px;
+  padding: 22px 22px 60px; height: calc(100% - 48px); box-sizing: border-box; align-content: start; overflow-y: auto; }
+.zpcIcon { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 6px 2px; border: 0; border-radius: 12px;
+  background: transparent; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.zpcIcon img { width: 72px; height: 72px; filter: drop-shadow(0 3px 4px #0007); pointer-events: none; }
+.zpcIcon span { font: 700 13px/1.2 system-ui, sans-serif; padding: 2px 8px; border-radius: 9px; background: #1c1020cc; color: #fff; }
+.zpcIcon:hover, .zpcIcon:focus-visible { background: #ffffff26; outline: none; }
+.zpcIcon:focus-visible span { box-shadow: 0 0 0 2px #ffe1a7; }
+.zpcIcon:active img { transform: translateY(1px) scale(.97); }
+.zpcIcon[data-temp] span::after { content: " ·segera"; font-weight: 500; opacity: .75; }
+
+/* app window: S7 9-slice frame (32 px corners), controls as separate sprites */
+/* desktop: icons in two columns on the left, the window on the right so it never covers them */
+.zpcWin { position: absolute; z-index: 5; right: 18px; top: 58px; width: min(480px, calc(100% - 270px)); max-height: calc(100% - 58px - 66px);   /* between the top bar and the status bar */
+ 
+  display: flex; flex-direction: column; box-sizing: border-box; border: 16px solid transparent; border-image: url(../assets/kamar/zila-pc/window-frame.png) 32 fill / 16px / 0 stretch;
+  background: #23152a; background-clip: border-box; border-radius: 14px; box-shadow: 0 14px 34px #0008; color: #fbeaf1; }
+.zpcWin[hidden] { display: none; }
+.zpcWin header { display: flex; align-items: center; gap: 4px; padding: 0 0 6px 4px; }
+.zpcWinTitle { flex: 1; font: 800 16px/1.2 system-ui, sans-serif; }
+.zpcBtn { width: 44px; height: 44px; padding: 4px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.zpcBtn img { width: 34px; height: 34px; display: block; margin: auto; pointer-events: none; }
+.zpcBtn:hover, .zpcBtn:focus-visible { background: #ffffff1c; outline: none; }
+.zpcBody { overflow-y: auto; overscroll-behavior: contain; min-height: 60px; }
+.zpcList { display: grid; gap: 8px; }
+/* the original app buttons inside a window: same element, same onclick, readable list rows */
+#zilaLaptop.zpc .zpcItem { min-height: 52px; display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+  padding: 7px 10px; border: 1px solid #ffffff1f; border-radius: 10px; background: #ffffff0f; box-shadow: none; color: #fff; font: 700 14px/1.25 system-ui, sans-serif; cursor: pointer; }
+#zilaLaptop.zpc .zpcItem:hover, #zilaLaptop.zpc .zpcItem:focus-visible { background: #ffffff20; outline: none; }
+#zilaLaptop.zpc .zpcItem:active { transform: none; }
+#zilaLaptop.zpc .zpcItem .zico { grid-row: 1 / 3; width: 40px; height: 40px; font-size: 22px; border: 0; border-radius: 10px; box-shadow: none; background: #d79ab333; }
+#zilaLaptop.zpc .zpcItem .zsub { grid-column: 2; font: 500 12px/1.3 system-ui, sans-serif; color: #e6c9d7; }
+.zpcNote { margin: 4px 2px 8px; font: 600 14px/1.4 system-ui, sans-serif; }
+.zpcNote.dim { font-weight: 500; color: #d9bccb; }
+
+/* minimised window: a chip in the status bar */
+#zilaLaptop.zpc .zstatus { background: #1c1020e6; border: 0; border-radius: 10px; box-shadow: none; height: 46px; gap: 6px; font: 600 12px system-ui, sans-serif; }
+#zilaLaptop.zpc .zstatus > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#zilaLaptop.zpc .zstatus > span:first-child { flex: 0 1 auto; }
+/* goal toasts: shown in the status bar while the PC is open, never over the PC controls */
+body.zpc-on #zrToast { visibility: hidden; }
+#zilaLaptop.zpc .zstatus .zpcMsg { color: #fff; background: #b45d8240; padding: 3px 8px; border-radius: 9px; }
+#zilaLaptop.zpc .zstatus .zpcMsg b { color: #ffd98a; }
+.zpcChip { display: inline-flex; align-items: center; gap: 6px; height: 30px; min-width: 44px; margin-left: 10px; padding: 0 10px 0 4px; border: 0; border-radius: 15px;
+  background: #b45d8255; color: #fff; font: 700 12px system-ui, sans-serif; cursor: pointer; }
+.zpcChip[hidden] { display: none; }
+.zpcChip img { width: 24px; height: 24px; }
+.zpcChip { height: 40px; border-radius: 20px; }
+/* music control in the status bar (player minimised or behind another app) */
+.zpcMusic { display: inline-flex; align-items: center; gap: 2px; min-width: 0; flex: 0 1 auto; }
+.zpcMusic[hidden] { display: none; }
+.zpcMusic button { height: 40px; border: 0; background: #ffffff1a; color: #fff; font: 700 12px system-ui, sans-serif; cursor: pointer; }
+.zpcMusicPlay { flex: 0 0 44px; width: 44px; border-radius: 20px 0 0 20px; font-size: 13px !important; }
+.zpcMusicName { max-width: 150px; padding: 0 12px 0 8px; border-radius: 0 20px 20px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zpcMusic button:hover, .zpcMusic button:focus-visible { background: #ffffff30; outline: none; }
+
+/* ---------- Musik app (ZMusic) ---------- */
+.zmu { display: grid; gap: 10px; font: 500 14px/1.35 system-ui, sans-serif; color: #fbeaf1; }
+.zmu svg { width: 22px; height: 22px; display: block; margin: auto; }
+.zmu svg.f path { fill: currentColor; } .zmu svg.s path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.zmuNow { display: flex; align-items: center; gap: 12px; }
+.zmuArt { flex: 0 0 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; color: #ffd0e2; background: linear-gradient(135deg, #b45d82, #5b3a78); box-shadow: inset 0 0 0 1px #ffffff30; }
+.zmuArt svg { width: 28px; height: 28px; }
+.zmu.playing .zmuArt svg { animation: zmuBeat 1.2s ease-in-out infinite; }
+@keyframes zmuBeat { 50% { transform: scale(1.08) } }
+.zmuMeta { min-width: 0; display: grid; }
+.zmuTitle { font: 800 16px/1.25 system-ui, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zmuSub { font-size: 12.5px; color: #e6c9d7; }
+.zmuSeekRow { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 8px; font: 600 12.5px/1 ui-monospace, monospace; color: #e6c9d7; }
+.zmuSeekRow span:last-child { text-align: right; }
+.zmu input[type=range] { --p: 0%; -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+.zmu input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff9cc0 var(--p), #ffffff2e var(--p)); }
+.zmu input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff9cc0 var(--p), #ffffff2e var(--p)); }
+.zmu input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #b45d82; }
+.zmu input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #b45d82; }
+.zmu input[type=range]:disabled { opacity: .45; cursor: default; }
+.zmu input[type=range]:focus-visible { outline: 2px solid #ffe1a7; outline-offset: 2px; border-radius: 6px; }
+.zmuCtl { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.zmuB { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #ffffff14; color: #fff; cursor: pointer; }
+.zmuB.main { width: 58px; height: 58px; background: #e889ad; color: #2a1222; box-shadow: 0 3px 0 #8f3d62; }
+.zmuB.main svg { width: 26px; height: 26px; }
+.zmuB:hover:not(:disabled), .zmuB:focus-visible { background: #ffffff2a; outline: none; } .zmuB.main:hover:not(:disabled), .zmuB.main:focus-visible { background: #f39cc0; box-shadow: 0 3px 0 #8f3d62, 0 0 0 3px #ffe1a7; }
+.zmuB:disabled { opacity: .4; cursor: default; }
+.zmuVol { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+.zmuVolR { width: 96px !important; }
+.zmuList { display: grid; gap: 6px; }
+.zmuRow { display: flex; align-items: stretch; gap: 4px; }
+.zmuPick { flex: 1; min-width: 0; min-height: 48px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; text-align: left;
+  border: 1px solid #ffffff1f; border-radius: 10px; background: #ffffff0f; color: #fff; font: 600 14px/1.25 system-ui, sans-serif; cursor: pointer; }
+.zmuPick .n { font: 700 12px ui-monospace, monospace; color: #e6c9d7; text-align: center; }
+.zmuPick .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zmuPick .d { font: 600 12.5px ui-monospace, monospace; color: #e6c9d7; }
+.zmuRow.cur .zmuPick { background: #b45d8240; border-color: #ff9cc080; }
+.zmuRow.cur .zmuPick .n { color: #ffd98a; }
+.zmuPick:hover, .zmuPick:focus-visible { background: #ffffff20; outline: none; }
+.zmuDel { flex: 0 0 48px; border: 0; border-radius: 10px; background: transparent; color: #e6c9d7; cursor: pointer; }
+.zmuDel svg { width: 18px; height: 18px; }
+.zmuDel:hover, .zmuDel:focus-visible { background: #ffffff1a; color: #fff; outline: none; }
+.zmuEmpty { display: none; padding: 12px; border: 1px dashed #ffffff40; border-radius: 12px; text-align: center; }
+.zmuEmpty p { margin: 2px 0; } .zmuEmpty p + p { color: #e6c9d7; font-size: 13px; }
+.zmu.isEmpty .zmuEmpty { display: block; }
+.zmu.isEmpty .zmuSeekRow, .zmu.isEmpty .zmuCtl { display: none; }
+.zmuFoot { display: flex; gap: 8px; flex-wrap: wrap; }
+.zmuAdd { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 24px; background: #e889ad; color: #2a1222; font: 800 14px system-ui, sans-serif; cursor: pointer; }
+.zmuAdd svg { width: 20px; height: 20px; margin: 0; }
+.zmuAdd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.zmuAdd:hover, .zmuAdd:focus-visible, .zmuAdd:focus-within { background: #f39cc0; outline: none; box-shadow: 0 0 0 3px #ffe1a7; }
+.zmuClear { min-height: 48px; padding: 0 14px; border: 1px solid #ffffff33; border-radius: 24px; background: transparent; color: #f2d7e3; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+.zmuClear[hidden] { display: none; }
+.zmuClear:hover, .zmuClear:focus-visible { background: #ffffff1a; outline: none; }
+.zmuNote { margin: 0; min-height: 0; font-size: 13px; color: #ffd98a; } .zmuNote:empty { display: none; }
+.zmuStore { margin: 0; font-size: 12px; color: #cfb2c2; }
+@media (prefers-reduced-motion: reduce) { .zmu.playing .zmuArt svg { animation: none; } }
+
+.zpcBoot { position: absolute; inset: 0; z-index: 20; background: #120b16; cursor: pointer; }
+.zpcBoot[hidden] { display: none; }
+.zpcBoot img { width: 100%; height: 100%; object-fit: cover; display: block; animation: zpcBoot .9s ease both; }
+@keyframes zpcBoot { 0% { opacity: 0 } 25% { opacity: 1 } 80% { opacity: 1 } 100% { opacity: .2 } }
+
+/* S7 cursors only where there is a mouse */
+@media (pointer: fine) {
+  #zilaLaptop.zpc .zdesk { cursor: url(../assets/kamar/zila-pc/cursor-arrow.png) 3 2, default; }
+  #zilaLaptop.zpc .zdesk button { cursor: url(../assets/kamar/zila-pc/cursor-hand.png) 10 2, pointer; }
+}
+@media (prefers-reduced-motion: reduce) { .zpcBoot img { animation: none; } }
+
+/* phones: keep icons, labels, controls and touch targets readable */
+@media (max-width: 600px) {
+  #zilaLaptop.zpc .zdesk { width: 94%; height: 78%; border-width: 4px; }
+  .zpcIcons { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 100px; gap: 6px; padding: 14px 10px 56px; height: calc(100% - 42px); }
+  .zpcIcon img { width: 60px; height: 60px; }
+  .zpcIcon span { font-size: 12.5px; }
+  #zilaLaptop.zpc .zclose { padding: 0; width: 44px; font-size: 0; background-position: 50% 50%; }
+  .zpcWin { right: 8px; width: calc(100% - 16px); top: 48px; max-height: calc(100% - 48px - 60px); }   /* phones: over the icons; close it to pick another app */
+  #zilaLaptop.zpc .zstatus { left: 8px; right: 8px; bottom: 8px; padding: 0 6px; }
+  #zilaLaptop.zpc .zstatus:has(.zpcMusic:not([hidden])) > span:last-child, #zilaLaptop.zpc .zstatus:has(.zpcChip:not([hidden])) > span:last-child { display: none; }
+  .zpcMusicName { max-width: 110px; }
+  .zmuVol { margin-left: 0; } .zmuVolR { width: 84px !important; }
+}
+@media (max-height: 460px) {   /* phone landscape */
+  #zilaLaptop.zpc .zdesk { height: 92%; }
+  .zpcIcons { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 96px; padding-top: 10px; }
+  .zpcWin { right: 8px; width: calc(100% - 16px); top: 52px; }
+  .zpcIcon img { width: 54px; height: 54px; }
+  .zpcWin { max-height: calc(100% - 52px - 64px); }
+}

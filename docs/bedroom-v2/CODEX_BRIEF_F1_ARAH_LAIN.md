@@ -103,3 +103,27 @@ karena alat, Claude yang memperbaiki alat. Art tidak perlu disesuaikan dengan bu
 - mengubah art kamar asli, kiri R3.1, potret P1, atau atlas produksi;
 - memperbaiki ketidakcocokan dengan skala atau offset; gambar ulang celnya;
 - merge ke main.
+
+## Mulai F1 bawah, lalu atas (pemilik 2026-12-05)
+
+Kiri dan kanan **dibekukan** (K4 R2, `F1_R3_REVIEW.md` §13). Jadikan keduanya acuan identitas,
+palet, gaya garis, dan pose berhenti. Produksi **bawah** dimulai sekarang dari
+`art/submissions/bedroom-v2-f1/master/turnaround-down.png`. **Atas** menyusul setelah bawah lolos,
+dari `turnaround-up.png`.
+
+Sumbu Y diukur berbeda dari arah samping (`F1_R3_REVIEW.md` §13 D):
+
+- **Kontak.** Kaki tumpu harus **diam di dunia**: sol tumpu bergeser tepat 5 u (13 px) per cel
+  melawan arah root, ±1 u. Sol tumpu tidak perlu berada di baris lantai yang sama. Kaki yang terangkat
+  harus jelas terangkat. Jangan menggambarnya diam di tempat seperti kaki tumpu.
+- **Label kaki anatomis.** Menghadap kamera, kaki **kiri** Zila ada di separuh **kanan** layar.
+  Membelakangi kamera, di separuh kiri. Cel 0–5 menumpu kaki L, dan `support` di manifest memakai label
+  anatomis.
+- **Kaki ayun.** Angkat kaki secukupnya, maksimal sekitar 6 px kanvas. Angkatan kaki di sumbu Y
+  bercampur dengan maju/mundur, jadi angkatan besar akan terbaca sebagai sentakan.
+- **K4.** Belum ada cel `-a/-b` untuk bawah/atas. Kirim 24 cel dengan gerbang `--r31`. Claude
+  mengukur kaki ayun pada kiriman pertama dan baru meminta sisipan kalau memang perlu.
+- **Balik arah bawah↔atas** ditangani Claude di controller. Jangan menambah cel putar tanpa diminta.
+
+Gerbang tetap seperti di atas. Kalau audit gagal karena alat belum menangani sumbu Y, tulis di
+`LAPORAN.md`; Claude yang memperbaiki alat, bukan art.

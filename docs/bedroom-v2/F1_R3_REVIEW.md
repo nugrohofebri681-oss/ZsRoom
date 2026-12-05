@@ -467,3 +467,148 @@ batas mode Shift sementara di 30 fps, bukan akibat balik arah.
 
 Regresi: `test-r31.cjs` 41/41 dan `test-f1-preview.cjs` 31/31. `motion-r31.json` hanya bertambah
 field `feet`; semua angka lain identik.
+
+## 13. K4 R2 (PR #89 kiri, PR #88 kanan): integrasi, controller Shift, pembekuan (2026-12-05)
+
+### A. Integrasi pada art asli
+
+Kedua kiriman di-merge ke branch review tanpa mengubah raster. Yang dicek byte-per-byte:
+
+- 24 cel R3.1 kiri identik;
+- 24 cel dasar kanan identik;
+- `-b` = file `-a` lama.
+
+Cel `-a` baru dari Codex:
+
+| Arah | Cel | Lead |
+|---|---|---|
+| Kiri | `stop-left-L-a` | 28,58 u |
+| Kiri | `stop-left-R-a` | 27,42 u |
+| Kanan | `stop-right-L-a` | 27,03 u |
+| Kanan | `stop-right-R-a` | 28,19 u |
+
+| Pemeriksaan (alat resmi, art asli) | Kiri | Kanan |
+|---|---|---|
+| `check_frames --k4` | 28/28 | 28/28 |
+| `motion_audit --k4 --gate 110` | PASS | PASS |
+| Kaki ayun, 1.200 posisi lepas + grid (sebagaimana tampil) | **8,88 u** (= jalan biasa sendiri) | **8,88 u** |
+| Jarak berhenti total | 14,36 u | 14,36 u |
+| Lepas → idle (audit, 110 / 165 u/s) | 0,334 / 0,298 s | 0,334 / 0,298 s |
+| Renderer 60 fps / 30 fps (+1 frame tampilan) | 0,350 / 0,333 s | 0,350 / 0,333 s |
+| Kontak masuk stop | 2,00 u | 2,00 u |
+| Sepatu tumpu `-a/-b` vs `stop-X-0` | 0,00 u | 0,00 u |
+| Root cel transisi = rencana, drift | ±0,06 u, 0 | ±0,06 u, 0 |
+| `test-r31.cjs <kiriman>` | **58/58** | **58/58** |
+
+`test-r31.cjs` sekarang bisa menguji kiri maupun kanan; arahnya dideteksi dari kiriman. Regresi:
+
+- R3.1 tanpa K4: 44/44;
+- `test-f1-preview`: 31/31;
+- balik arah kiri↔kanan pada set gabungan K4 R2 (`?rev=lr`): 8/8, maksimum 0,58 u.
+
+**Bukti 1× di lantai kamar asli** (`docs/bedroom-v2/f1-review/k4r2/`): 12 fase lepas per file, untuk
+kiri dan kanan, di 110 dan 165 u/s, pada 60 dan 30 fps.
+
+- `stop-12fase-lr-v2-{110,165}[-30fps].webp` (kiri);
+- `stop-12fase-lr-right-v2-{110,165}[-30fps].webp` (kanan).
+
+Pada fps 30, setiap frame WebP adalah satu frame tampilan 30 fps.
+
+### B. Kegagalan 45/47 Codex: dipisah dan diperbaiki di controller
+
+Uji dt sekarang mengukur tiga jenis pasangan frame secara terpisah, masing-masing dengan batas 9 u.
+Gerbang K4 tidak dilonggarkan.
+
+| Pasangan frame | Kiri: maks dari 4 profil | Kanan: maks dari 4 profil |
+|---|---|---|
+| walk → K4 (masuk berhenti) | 5,41 u | 5,79 u |
+| K4 → K4 → idle | 8,50 u | 8,50 u |
+| walk → walk sebelum berhenti | 7,05 u (60 fps), 6,91 u (jitter) | 7,69 u (jitter) |
+
+Kedua kegagalan Codex berasal dari jenis **walk → walk**, bukan dari K4:
+
+- 30 fps: `walk11 → walk1`, 10,72 u;
+- jitter: `walk5 → walk7`, 9,38 u.
+
+Di 165 u/s satu frame 33 ms menempuh 5,5 u, lebih dari satu cel (5 u), jadi frame melewati satu cel.
+Yang terlewat adalah **cel kontak** (`walk0`/`walk6`, saat kaki mendarat). Melompati cel kontak
+membuat kaki depan tertarik mundur. Lompatan dua cel di tengah ayunan aman (≤ 8,4 u).
+
+Opsi controller yang dievaluasi:
+
+| Opsi | Hasil |
+|---|---|
+| Interpolasi pose (campuran dua cel) | Ditolak: menghasilkan bayangan ganda di pixel art 1× dan bukan pose yang dilukis |
+| Cadence lebih pelan saat Shift (siklus > 60 u) | Ditolak: langkah art tetap 30 u, jadi sepatu tumpu meluncur 0,5 u per cel |
+| **Pemilihan cel tampil berbasis kontak** | **Dipakai** |
+
+Aturan yang dipakai (`dispCel` di `f1-preview.html`):
+
+- Fase jalan (`celOf`), kecepatan dunia, dan semua aturan stop/belok tidak berubah. Hanya cel yang
+  tampil yang dipilih.
+- Kalau satu frame melompati lebih dari satu cel, controller memilih cel terjauh yang:
+  - tidak melewati cel kontak;
+  - tidak menarik kaki depan mundur lebih dari 9 u.
+- Layar boleh tertinggal paling banyak 1 cel dari fase, lalu menyusul di frame berikutnya.
+- **Masuk berhenti berbasis kontak:** cel jalan terakhir menurut rencana harus tampil minimal satu
+  frame, di root entri, sebelum cel transisi pertama.
+  - Tanpa aturan ini, jitter 165 u/s menghasilkan `walk6 → stop-R-0` = 9,26 u.
+  - Biayanya paling lama satu frame tambahan, dan hanya terjadi saat frame melompat.
+
+Hasil jalan biasa, 12 fase awal × 2,5 s:
+
+| Profil | 110 u/s | 165 u/s | Cel kontak terlewat |
+|---|---|---|---|
+| 60 fps | 7,05 u | 6,13 u | 0 |
+| 30 fps | 5,22 u | 8,40 u | 0 |
+| Jitter 7–50 ms | 8,49 u | 8,71 u (kanan 8,82 u) | 0 |
+
+Sebelumnya: 30 fps 10,72 u, jitter 9,38 u.
+
+Pemeriksaan visual 30 dan 60 fps: lihat bukti 1× di atas dan potongan frame per frame di 165 u/s, 30
+fps (fase 5 kiri dan fase 11 kanan). Kaki berganti berurutan, tidak ada sentakan saat mendarat, dan
+masuk K4 → idle mulus.
+
+### C. Pembekuan F1 kiri dan kanan
+
+Semua audit inti dan uji visual lolos, jadi artwork kiri dan kanan **dibekukan**.
+
+- **Catatan:** `docs/bedroom-v2/f1-review/F1_FREEZE.json`, sha256 dari 28 + 28 PNG.
+- **Penjaga:** `python3 tools/zila-v2/f1_freeze.py --check`. `test-r31.cjs` juga gagal kalau satu
+  byte saja berubah.
+- Manifest tetap `approved:false`: persetujuan aset final tetap di tangan pemilik.
+- Tidak ada revisi kosmetik.
+
+### Batasan performa mode Shift yang belum selesai (dicatat terpisah)
+
+Shift 165 u/s adalah mode cepat sementara, bukan animasi lari final (kontrak §4a).
+
+| Kondisi | Yang terjadi | Status |
+|---|---|---|
+| 165 u/s, 30 fps | Cel kontak kadang ditahan 1 frame (14 kali dalam 12 × 2,5 s). Kaki ayun ≤ 8,4 u, sepatu tumpu ≤ 4,56 u | Dalam batas |
+| 165 u/s, jitter 7–50 ms | Sepatu tumpu bergeser sampai **7,3 u** saat layar tertinggal 1 cel (jalan normal ≤ 5 u). Kaki ayun ≤ 8,8 u | **Batasan terbuka.** Solusi bersihnya siklus lari sendiri (lebih banyak cel per langkah), bukan memperlambat dunia |
+| Jitter: lepas → idle | 0,374 s | Bukan gameplay normal |
+| Frame stall 100/250 ms | Satu frame menempuh 11–41 u, jadi cel jalan pasti terlewat. Geser sepatu terukur 35–64 u, lepas → idle 0,467 s. Tidak ada cel transisi terlewat, root mengikuti rencana | Tidak bisa dijamin; dilaporkan saja |
+
+### D. Arah bawah dan atas: penyesuaian sumbu Y
+
+Diukur pada cel R2 bawah/atas yang ada. Tiga aturan arah horizontal **tidak berlaku** di sumbu Y.
+
+1. **Kontak.** Di tampak depan/belakang kedua sol selalu tergambar, dan sol kaki tumpu tidak berada
+   di baris lantai tetap. Pada R2 bawah, sol tumpu bergerak dari baris 262 ke 223 sementara posisinya
+   di dunia diam (perspektif). Kaki terangkat bisa lebih rendah di layar daripada kaki tumpu. Karena
+   itu, aturan "jendela lantai 2 px" dari tampak samping salah untuk arah vertikal.
+   - Audit sekarang menandai kaki **menapak** kalau posisinya di dunia tetap terhadap cel tetangga
+     (≤ 1,5 u), dan memberi label anatomis. Menghadap kamera, kaki kiri Zila ada di separuh kanan
+     layar; membelakangi kamera, di separuh kiri. Hasilnya ada di `cels[].feet`, dan semua sol di
+     `cels[].soles`.
+   - Label `shoe` lama hanya separuh layar, bukan kaki anatomis.
+2. **Kaki ayun.** Angkatan kaki menggeser sol ke atas layar. Itu terbaca **mundur** saat berjalan ke
+   bawah dan **maju** saat berjalan ke atas. Ukuran `legBackU` tampak samping tidak dipindahkan begitu
+   saja: audit mencatat `legBackU.axis = 'y', measured: false`. Ukuran per-kaki akan dikalibrasi
+   terhadap review 1× pada kiriman bawah pertama, sebelum gerbang mirip K4 diberlakukan untuk arah ini.
+3. **Balik arah bawah↔atas.** Saat berbalik, kaki kiri pindah dari separuh kanan ke separuh kiri
+   layar, jadi aturan "kaki anatomis sama tetap menapak" dari kiri↔kanan tidak berlaku. Pada R2 hasilnya
+   11,39 u. Perlu aturan sendiri (cel putar atau geser root yang terukur), diputuskan setelah art ada.
+
+Keluaran audit kiri dan kanan tidak berubah oleh penyesuaian ini (identik byte-per-byte).

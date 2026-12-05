@@ -106,6 +106,10 @@ def top_row(a):
     b = a.point(lambda v: 255 if v > 24 else 0).getbbox(); return b[1] if b else None
 
 
+Y_STILL_U = 1.5   # Y axis: a sole is grounded if it stays within this of its world position in a neighbouring cel
+along_y = lambda p_, ax: p_[0] * ax[0] + p_[1] * ax[1]
+
+
 def planted(d, dirn, cycle):
     files = sorted((f for f in os.listdir(d) if f.startswith(f'walk-{dirn}-')), key=lambda f: int(f.rsplit('-', 1)[1][:-4]))
     n = len(files); per = cycle / n; ax = AXIS[dirn]
@@ -143,6 +147,25 @@ def planted(d, dirn, cycle):
         for c in cels:
             f = 'L' if c['stance'] == cels[0]['stance'] else 'R'
             c['feet'] = {f: c['p'], **({'LR'[f == 'L']: c.pop('pOther')} if 'pOther' in c else {})}
+    else:
+        # Y axis (owner 2026-12-05: do not assume the side-view contact rule). In a front/back view both soles are
+        # always drawn and the planted sole is NOT on a fixed floor row: it travels up/down the canvas while it stays
+        # still in the world (perspective), and a lifted sole can sit lower than a planted one. So a foot is grounded
+        # when its world position (root + sole) stays put to the next or previous cel (<= Y_STILL_U), not when it is
+        # the lowest pixel. Anatomical side: facing the camera (down) Zila's left foot is on the screen's right half;
+        # facing away (up) on the left half.
+        Lh = 1 if dirn == 'down' else 0
+        sl = [half_soles(px) for _, px in A]
+        loc = [[((x - PX) * S, (y - PY) * S) for y, x in s_] for s_ in sl]
+        wld = [[k * per + along_y(p_, ax) for p_ in loc[k]] for k in range(n)]
+        for k, c in enumerate(cels):
+            feet, grounded = {}, []
+            for h in (0, 1):
+                f = 'L' if h == Lh else 'R'
+                nb = [wld[(k + 1) % n][h] + (cycle if k == n - 1 else 0), wld[k - 1][h] - (cycle if k == 0 else 0)]
+                if min(abs(wld[k][h] - w) for w in nb) <= Y_STILL_U: feet[f] = loc[k][h]; grounded.append(f)
+            c['feet'] = feet or {c['shoe'] == 'LR'[Lh] and 'L' or 'R': c['p']}
+            c['soles'] = {('L' if h == Lh else 'R'): loc[k][h] for h in (0, 1)}   # both soles, grounded or not
     return cels, per, A
 
 
@@ -530,6 +553,11 @@ def transition_sim(d, dirn, res, cycle):
                           'onsetModel': {'walkLoopMaxU': swing_back(wl, False), 'stopMaxU': max(swing_back(stop_frames(r['cel'], r['frac'], 'v2')[0], False) for r in v2['stop'])},
                           'note': 'leading leg (canvas rows 215-266) moving backward between shown frames, as rendered (a walk cel '
                                   'slides with the root until the next frame); airborne, so not foot sliding. onsetModel: walk cels at their onset'}
+    else:   # Y axis: the side-view leading-leg measure does not transfer (see planted(): lift and depth share screen y)
+        v2['legBackU'] = {'axis': 'y', 'measured': False,
+                          'note': 'not measured on the Y axis yet: a lifted sole moves up the canvas, which reads as backward when walking down '
+                                  'and forward when walking up. Claude calibrates a per-foot sole-track measure (cels[].soles) against the 1x '
+                                  'review on the first down/up delivery before any K4-style gate applies to these views.'}
     v2['stopVisiblePopMaxU'] = max(v2['stopVisiblePopMaxU'], v2['dense']['visiblePopMaxU'])
     v2['travelMaxU'] = max(v2['travelMaxU'], v2['dense']['travelMaxU']); v2['overshootMaxU'] = max(v2['overshootMaxU'], v2['dense']['overshootMaxU'])
     # time from release to idle (v2), per speed: walking on with ease-out + the transition cels (75 ms each)

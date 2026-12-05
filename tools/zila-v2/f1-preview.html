@@ -61,7 +61,7 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
 <script>
 'use strict';
 const BASE = '../../docs/bedroom-v2/f1-review/';
-const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1', k4: 'F1 R3.1 + K4', lr: 'F1 R3.1 kiri + kanan' };   // k4 appears once Codex delivers the K4 inserted cels
+const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1', k4: 'F1 R3.1 + K4', k4r: 'F1 R3.1 + K4 kanan', lr: 'F1 kiri + kanan (K4 R2)' };   // k4 appears once Codex delivers the K4 inserted cels
 const FW = 224, FH = 272, PX = 112, PY = 264, FIG = 246, U = 95, S = U / FIG;
 const AX = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] }, ROW = { down: 0, left: 1, right: 2, up: 3 };
 const FLOOR = { x0: 250, x1: 1270, y0: 330, y1: 800 };
@@ -199,8 +199,16 @@ function step(c, inp, dt) {
       const row = simOf(c).v2.stop.find(r => r.cel === c.fin.k0 && r.frac === 0);
       log(`${c.r.toUpperCase()} lepas di cel ${c.fin.k0}: jalan ${ne.to.toFixed(1)}u ke cel ${ne.e} lalu ${ne.kind}-${ne.x}` + (row ? ` (pop terlihat ${row.visiblePopU}u)` : ''));
       c.pops.push({ type: 'stop', cel: c.fin.k0, u: row ? row.visiblePopU : null, overshootU: +ne.to.toFixed(2), kind: 'visible' }); }
-    const f = c.fin;
+    const f = c.fin, shown0 = c.disp;   // walk cel on screen in the previous frame
     if (f.to > 1e-6) { const d = Math.min(f.to, ease(v, f.to, f.total) * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; f.to -= d; track(c, false); if (f.to > 1e-6) return; }
+    // contact-based entry: the walk cel the plan shows last (the one whose span holds the entry root) must be on screen
+    // for at least one frame before the first transition cel. A long frame can carry the root from an earlier cel straight
+    // to the entry; then show that walk cel at the entry root for one frame (its planted shoe is where the plan puts it).
+    if (policy === 'new' && !f.lastShown) {
+      const n = rev(c.r, c.dir).n, kLast = ((Math.ceil(c.dist / per(c) - 1e-6) - 1) % n + n) % n;
+      f.lastShown = true;
+      if (f.total > 1e-6 && shown0 != null && shown0 !== kLast) { c.disp = kLast; c.entryHold = (c.entryHold || 0) + 1; return; }
+    }
     if (f.kind === 'settle' && f.total > 1e-6) c.dist = Math.round(c.dist / per(c)) * per(c);   // settle: exactly on the cel onset (float residue)
     if (f.kind === 'stop') { startStop(c, f.x, f.e, f.rear); log(`${c.r.toUpperCase()} stop-${f.x} di cel ${f.e} (akar maju ${simOf(c).stopCels.rootAdvanceU[f.x][1]}u)`); }
     else { startSettle(c, f.x, f.e); log(`${c.r.toUpperCase()} settle-${f.x} dari cel ${f.e} (akar tetap)`); }
@@ -250,9 +258,32 @@ function step(c, inp, dt) {
   track(c, !wasMoving && c.moving);
 }
 function move(c, dx, dy) { c.x = Math.max(FLOOR.x0 + c.ox, Math.min(FLOOR.x1 + c.ox - 170, c.x + dx)); c.y = Math.max(FLOOR.y0, Math.min(FLOOR.y1, c.y + dy)); }
+// displayed walk cel (owner 2026-12-05, Shift at 30 fps / jitter). celOf() is the walk phase from the distance
+// walked; it drives every rule (stops, turns, plans) and the world speed never changes. Only the cel ON SCREEN is
+// chosen here. When one frame moves the root more than one cel (165 u/s x 33 ms = 5.5 u > 5 u) the frame would
+// drop a cel. Pick the furthest cel up to the phase cel that (a) never drops a CONTACT cel (walk 0/6, the landing:
+// dropping it pulls the leading leg back 10.7 u) and (b) does not pull the leading leg back more than LEG_MAX
+// between the two frames; the screen may trail the phase by at most one cel. Side views with lead data only.
+const LEG_MAX = 9;
+function dispCel(c) {
+  const k = celOf(c), n = rev(c.r, c.dir).n, cs = cels(c, c.dir), sim = simOf(c), lead = sim && sim.plan.leadU;
+  const fresh = policy !== 'new' || c.disp == null || c.dispDir !== c.dir || c.stance === null;
+  const ahead = fresh ? 0 : (k - c.disp + n) % n;
+  if (fresh || ahead <= 1 || ahead >= n / 2) { c.dispDir = c.dir; c.dispD = c.dist; return (c.disp = k); }
+  const back = q => lead ? (c.dispD + lead['walk' + c.disp]) - (c.dist + lead['walk' + q]) : 0;
+  let pick = null;
+  for (let j = 1; j <= ahead; j++) {
+    const q = (c.disp + j) % n;
+    if (back(q) <= LEG_MAX && ahead - j <= 1) pick = q;
+    if (cs[q].switch && j < ahead) break;        // cannot step past a contact cel in this frame
+  }
+  if (pick == null) pick = (c.disp + 1) % n;     // nothing within the limits: one cel forward (trails the phase)
+  if (pick !== k) c.dispLag = (c.dispLag || 0) + 1;
+  c.dispD = c.dist; return (c.disp = pick);
+}
 function track(c, started) {
-  if (!c.moving && c.finish <= 0) { c.slip = 0; return; }
-  const k = celOf(c), cs = cels(c, c.dir), p = planted(c);
+  if (!c.moving && c.finish <= 0) { c.slip = 0; c.disp = null; return; }
+  const k = dispCel(c), cs = cels(c, c.dir), p = planted(c, c.dir, k);
   if (c.stance === null || (k !== c.prev && cs[k].switch)) { c.stance = p; c.trail.push(p); if (c.trail.length > 12) c.trail.shift(); }
   c.slip = dist2(p, c.stance); c.slipMax = Math.max(c.slipMax, c.slip); c.prev = k;
   if (started) { log(`${c.r.toUpperCase()} mulai di cel ${k}${cs[k].switch ? ' (kontak)' : ''}`); c.pops.push({ type: 'start', cel: k, rest: k === restCel(c, c.dir), u: rev(c.r, c.dir).m.transitions[c.dir].stopPopByPhaseU[k] }); }
@@ -267,7 +298,7 @@ function colOf(c) {
     if (T.a && T.ci < T.a) return transOf(c)[T.kind + '-' + 'ab'[T.ci]][0];
     return transOf(c)[T.kind][T.ci - (T.a || 0)];
   }
-  if (c.moving || c.finish > 0 || c.fin) return 2 + celOf(c);
+  if (c.moving || c.finish > 0 || c.fin) return 2 + (c.disp ?? celOf(c));
   return (c.idleT % 2.4) > 1.8 ? 1 : 0;
 }
 function drawChar(c) {

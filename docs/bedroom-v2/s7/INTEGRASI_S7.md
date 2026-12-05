@@ -148,7 +148,8 @@ Regresi: `tests/og-room-smoke.cjs` ✅, `tests/og-album.cjs` ✅, `tools/bedroom
 
 ## Catatan terbuka
 
-- **Uji di HP fisik belum dilakukan.**
+- **Uji di HP fisik belum dilakukan.** Rencana dan daftar cek: `../UJI_HP_FISIK.md`. Dijalankan setelah ada build terintegrasi.
+- **Feature freeze (keputusan pemilik 2026-12-05):** pemutar Musik fase 1 diterima; tidak ada fitur baru di S7.
 - Detail kecil ikon (bunga di buku, segel surat) melebur di ukuran ponsel. Siluet tetap terbaca.
   Catatan ini juga ada di laporan Codex.
 - Pemutaran musik diuji di Chromium headless saja. Safari iOS dan Firefox belum diuji: dukungan

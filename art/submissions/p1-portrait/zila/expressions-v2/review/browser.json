@@ -1,0 +1,254 @@
+[
+  {
+    "key": "desktop",
+    "label": "netral",
+    "pathname": "/art/submissions/p1-portrait/zila/r2/netral-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "desktop",
+    "label": "capek",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/capek-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "desktop",
+    "label": "fokus-r1",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/fokus-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "desktop",
+    "label": "fokus-r2",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v2/fokus-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "desktop",
+    "label": "sedih-r1",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/sedih-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "desktop",
+    "label": "sedih-r2",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v2/sedih-192.webp",
+    "viewport": [
+      1280,
+      800
+    ],
+    "slot": {
+      "x": 314,
+      "y": 674,
+      "width": 96,
+      "height": 96
+    },
+    "box": {
+      "x": 300,
+      "y": 666,
+      "width": 680,
+      "height": 118
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "netral",
+    "pathname": "/art/submissions/p1-portrait/zila/r2/netral-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "capek",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/capek-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "fokus-r1",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/fokus-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "fokus-r2",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v2/fokus-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "sedih-r1",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v1/sedih-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  },
+  {
+    "key": "mobile",
+    "label": "sedih-r2",
+    "pathname": "/art/submissions/p1-portrait/zila/expressions-v2/sedih-192.webp",
+    "viewport": [
+      390,
+      844
+    ],
+    "slot": {
+      "x": 19,
+      "y": 585,
+      "width": 64,
+      "height": 64
+    },
+    "box": {
+      "x": 8,
+      "y": 578,
+      "width": 374,
+      "height": 82
+    }
+  }
+]

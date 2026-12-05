@@ -1,0 +1,26 @@
+{
+  "fokus": {
+    "previousExpressionSha256": "1509d8159eebc9d9f2c8af80e85a1fda62b94ee9265e9f4a8788f941ed43744b",
+    "changedPixels": 10371,
+    "changeBounds": [
+      207,
+      165,
+      370,
+      301
+    ],
+    "identicalAlpha": true,
+    "outsideEyeBrowMouthZonesIdentical": true
+  },
+  "sedih": {
+    "previousExpressionSha256": "cfeee4a30372e2cd813ced54ca1fe6bd8e8d9706aa64073630b538c0fed29626",
+    "changedPixels": 10541,
+    "changeBounds": [
+      207,
+      166,
+      370,
+      300
+    ],
+    "identicalAlpha": true,
+    "outsideEyeBrowMouthZonesIdentical": true
+  }
+}

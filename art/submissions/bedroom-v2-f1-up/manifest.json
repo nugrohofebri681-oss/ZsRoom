@@ -22,7 +22,7 @@
     "stop": 4,
     "k4": 4
   },
-  "approved": false,
+  "approved": true,
   "transitionMs": 75,
   "walk": {
     "cycleUnits": 60,
@@ -136,5 +136,12 @@
       "stop-up-R-a",
       "stop-up-R-b"
     ]
+  },
+  "approval": {
+    "by": "owner",
+    "date": "2026-12-06",
+    "decision": "F1 FOUR-DIRECTION ART FREEZE APPROVED",
+    "reviewedCommit": "69c33b1",
+    "freezeRecord": "docs/bedroom-v2/f1-review/F1_FREEZE.json"
   }
 }

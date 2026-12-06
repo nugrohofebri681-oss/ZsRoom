@@ -2,8 +2,8 @@
  *
  * Runs the same controller as tools/zila-v2/f1-preview.html (kamar/zila-f1-core.js: start/stop/settle/K4 cels, turns
  * that keep a grounded shoe, Shift 165 u/s, display-cel rules for long frames) on the review sheet
- * docs/bedroom-v2/f1-review/sheet-<rev>.webp. Default rev f4 = frozen left/right + Codex down/up CANDIDATES
- * (approved:false, revision brief CODEX_BRIEF_F1_VERTIKAL_R2.md). Not final art.
+ * docs/bedroom-v2/f1-review/sheet-<rev>.webp. Default rev f4 = the F1 art of all four directions (left/right R3.1+K4,
+ * down/up R3), owner-approved and frozen 2026-12-06 (F1_FREEZE.json, F1_R3_REVIEW.md §19).
  *
  * Scope: room map, outfit 'original', standing pose. Seated/lying poses, gestures, other outfits and other maps fall
  * through to the existing renderers (ZV2 / Motion / OG). ?f1=0 turns it off, ?f1rev=lr picks another review rev.

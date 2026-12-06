@@ -1,7 +1,7 @@
 {
- "status": "READY_FOR_OWNER_APPROVAL",
- "approved": false,
- "note": "Candidate record only. Freezing down/up (f1_freeze.py --write) and approved:true are owner decisions.",
+ "status": "APPROVED_AND_FROZEN",
+ "approved": true,
+ "note": "Owner approved 2026-12-06 on commit 69c33b1; the enforced record is F1_FREEZE.json (manifests changed only by approved:true).",
  "contract": {
   "walkCels": 12,
   "cycleU": 60,

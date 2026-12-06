@@ -6,7 +6,12 @@
                                                        manifest sha256, source commits, official gate results;
                                                        status READY_FOR_OWNER_APPROVAL (freezes nothing, approves nothing)
    python3 tools/zila-v2/f1_freeze.py --check-candidate verify the four packages still match the candidate record
-The record does not set approved:true in any manifest: approval stays the owner's."""
+   python3 tools/zila-v2/f1_freeze.py --approve <date> <reviewed-commit>
+                                                       OWNER DECISION ONLY (given 2026-12-06 for commit 69c33b1): freeze all
+                                                       four directions, set approved:true in their manifests, record the
+                                                       approval and the manifest sha256 in F1_FREEZE.json
+--check also verifies the recorded approval: approved:true and byte-identical manifests.
+--write and --candidate never set approved:true; only --approve does, and only on an explicit owner decision."""
 import hashlib, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 REC = os.path.join(ROOT, 'docs/bedroom-v2/f1-review/F1_FREEZE.json')
@@ -26,7 +31,14 @@ def check():
         now = sorted(f for f in os.listdir(base) if f.endswith('.png'))
         if now != sorted(files): bad.append(f'{d}: file set changed')
         bad += [f'{d}/base/{f}: changed' for f, h in files.items() if not os.path.exists(os.path.join(base, f)) or sha(os.path.join(base, f)) != h]
-    print('\n'.join(bad) or f"F1 freeze intact: {', '.join(f'{d} ({len(v)} cel)' for d, v in rec['frozen'].items())}"); return not bad
+    ap = rec.get('approval')
+    if ap:
+        for d, h in ap['manifests'].items():
+            man = os.path.join(ROOT, d, 'manifest.json')
+            if sha(man) != h: bad.append(f'{d}/manifest.json: changed after approval')
+            if json.load(open(man)).get('approved') is not True: bad.append(f'{d}/manifest.json: approved is not true')
+            if d not in rec['frozen']: bad.append(f'{d}: approved but not frozen')
+    print('\n'.join(bad) or (f"F1 approved {ap['date']} ({ap['reviewedCommit']}); " if ap else '') + f"F1 freeze intact: {', '.join(f'{d} ({len(v)} cel)' for d, v in rec['frozen'].items())}"); return not bad
 
 CAND = os.path.join(ROOT, 'docs/bedroom-v2/f1-review/F1_FREEZE_CANDIDATE.json')
 PKG = {'left': 'art/submissions/bedroom-v2-f1-r3-1-k4', 'right': 'art/submissions/bedroom-v2-f1-right',
@@ -62,10 +74,30 @@ def check_candidate():
         base = os.path.join(ROOT, r['package'], 'base')
         if sorted(f for f in os.listdir(base) if f.endswith('.png')) != sorted(r['cels']): bad.append(f'{d}: file set changed')
         bad += [f'{d}/{f}: changed' for f, h in r['cels'].items() if not os.path.exists(os.path.join(base, f)) or sha(os.path.join(base, f)) != h]
-        if sha(os.path.join(ROOT, r['package'], 'manifest.json')) != r['manifestSha256']: bad.append(f'{d}: manifest changed')
+        if rec['status'] != 'APPROVED_AND_FROZEN' and sha(os.path.join(ROOT, r['package'], 'manifest.json')) != r['manifestSha256']: bad.append(f'{d}: manifest changed')
     print('\n'.join(bad) or 'F1 candidate intact: ' + ', '.join(f"{d} ({len(r['cels'])} cel)" for d, r in rec['directions'].items())); return not bad
 
+def approve(date, commit):
+    dirs = list(PKG.values()); cand = json.load(open(CAND))
+    if not check_candidate(): sys.exit('cels differ from the reviewed candidate: not approving')
+    write(dirs)
+    for d in dirs:
+        man = os.path.join(ROOT, d, 'manifest.json'); m = json.load(open(man))
+        m['approved'] = True; m['approval'] = {'by': 'owner', 'date': date, 'decision': 'F1 FOUR-DIRECTION ART FREEZE APPROVED', 'reviewedCommit': commit,
+                                               'freezeRecord': 'docs/bedroom-v2/f1-review/F1_FREEZE.json'}
+        open(man, 'w').write(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+    rec = json.load(open(REC))
+    rec['approval'] = {'by': 'owner', 'date': date, 'decision': 'F1 FOUR-DIRECTION ART FREEZE APPROVED', 'reviewedCommit': commit,
+                       'directions': {k: v for k, v in PKG.items()}, 'cels': sum(len(rec['frozen'][d]) for d in dirs),
+                       'manifests': {d: sha(os.path.join(ROOT, d, 'manifest.json')) for d in dirs},
+                       'rule': 'F1 artwork is not changed again unless a real bug is found in playable testing (owner decision).'}
+    json.dump(rec, open(REC, 'w'), indent=1)
+    cand['status'] = 'APPROVED_AND_FROZEN'; cand['approved'] = True
+    cand['note'] = f'Owner approved {date} on commit {commit}; the enforced record is F1_FREEZE.json (manifests changed only by approved:true).'
+    json.dump(cand, open(CAND, 'w'), indent=1)
+
 if __name__ == '__main__':
+    if '--approve' in sys.argv: i = sys.argv.index('--approve'); approve(sys.argv[i + 1], sys.argv[i + 2]); sys.exit(0 if check() else 1)
     if '--candidate' in sys.argv: candidate(); sys.exit(0)
     if '--check-candidate' in sys.argv: sys.exit(0 if check_candidate() else 1)
     if '--write' in sys.argv: write(sys.argv[sys.argv.index('--write') + 1:])

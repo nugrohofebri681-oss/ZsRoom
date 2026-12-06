@@ -1198,3 +1198,127 @@ tidak terlihat, ini tidak memenuhi syarat "cacat yang benar-benar terlihat", seh
 2. Uji di HP Android fisik.
 3. Merge ke `main`.
 4. Opsional, putaran polish: tambalan sub-piksel di walk-down-11.
+
+## 19. Persetujuan pemilik, pembekuan empat arah, dan Android playable (2026-12-06)
+
+### A. Keputusan pemilik
+
+"OWNER DECISION: F1 FOUR-DIRECTION ART FREEZE APPROVED", berdasarkan commit `69c33b1`.
+
+Pembekuan dijalankan dengan:
+
+```
+python3 tools/zila-v2/f1_freeze.py --approve 2026-12-06 69c33b1
+```
+
+Mode ini hanya untuk keputusan pemilik. Perintah ini:
+1. Memastikan cel yang dibekukan identik byte dengan kandidat yang ditinjau (`--check-candidate`). Kalau berbeda,
+   perintah berhenti.
+2. Membekukan keempat paket di `F1_FREEZE.json`: `bedroom-v2-f1-r3-1-k4` (kiri), `bedroom-v2-f1-right`,
+   `bedroom-v2-f1-down`, dan `bedroom-v2-f1-up`. Totalnya 112 cel, 28 per arah.
+3. Mengisi `approved: true` dan blok `approval` (oleh pemilik, tanggal, keputusan, commit yang ditinjau) di
+   keempat manifest. Hanya dua isian itu yang berubah. Tidak ada PNG yang berubah.
+4. Mencatat sha256 keempat manifest sesudah persetujuan di `F1_FREEZE.json`, beserta aturannya: "F1 artwork is not
+   changed again unless a real bug is found in playable testing."
+5. Menandai `F1_FREEZE_CANDIDATE.json` sebagai `APPROVED_AND_FROZEN`.
+
+Sejak itu `f1_freeze.py --check` juga memeriksa persetujuannya: `approved:true` dan manifest identik byte.
+
+### B. Verifikasi sesudah pembekuan
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `f1_freeze.py --check` | approved 2026-12-06 (69c33b1), 4 × 28 cel utuh |
+| `f1_freeze.py --check-candidate` | utuh |
+| test-r31 kiri / kanan | 58/58, 58/58 (termasuk pemeriksaan beku) |
+| test-f1-turns lr / f4 | 12/12, 12/12 |
+| test-f1-reverse | 8/8 |
+| test-f1-preview | 31/31 |
+| test-f1-frames | 15/15 |
+| test-f1-room f4 | 21/21 |
+| test-bedroom | 130/130 |
+| og-room-smoke, og-album | lulus |
+| cek-karakter selftest | 10/10 |
+| **test-android-a05 (baru)** | **14/14**, stabil di 3 putaran |
+
+Catatan: `test-r31` adalah uji paket satu arah horizontal. Uji ini tidak berlaku untuk paket bawah/atas (berhenti
+karena tidak ada data `transitionSim` horizontal). Bawah dan atas diuji lewat gerbang resmi (§18 C),
+`test-f1-turns f4`, `test-f1-room`, dan `test-android-a05`.
+
+### C. Uji Android playable: `tools/zila-v2/test-android-a05.cjs`
+
+Uji ini mengemulasikan HP kelas Samsung A05:
+- potret 360×800 CSS px, DPR 2, layar sentuh, user agent Android Chrome;
+- **CPU diperlambat 4×**;
+- **waktu nyata** (requestAnimationFrame, bukan langkah sintetis).
+
+Semua masukan berupa **multi-touch sungguhan lewat CDP** pada tombol di layar. Setiap frame dicatat: posisi,
+arah, cel F1, dan kamera.
+
+| Uji | Hasil |
+|---|---|
+| Joystick bawah / atas / kiri / kanan: jalan dengan cel F1, lepas → idle | lolos |
+| Joystick diputar tanpa diangkat, 8 belokan (termasuk berbalik): urutan arah benar | lolos |
+| Joystick diagonal bergoyang: arah hadap tidak berkedip | lolos |
+| RUN ditahan dengan jari kedua: 165 u/s, RUN dilepas → kembali 110 u/s | lolos (diukur dalam waktu game) |
+| Dorong ke dinding: menghadap dinding, tanpa jalan di tempat | lolos |
+| Tombol A di depan lemari: lemari terbuka, joystick tidak menggerakkan Zila, tombol tutup berfungsi | lolos |
+| Ketuk lantai: berjalan dengan cel F1, berhenti idle | lolos |
+| Potret, berjalan ke bawah kamar: kaki dan kepala tidak terpotong | lolos |
+| Lanskap 800×360: joystick jalan lalu berhenti | lolos |
+| Tidak ada error JS | lolos |
+
+Di semua kasus: kamera tidak pernah melompat (langkah kamera ≤ 12 u per frame), karakter tidak pernah keluar
+layar, dan tidak ada lompatan posisi selain geseran pivot stop-X-0 → stop-X-1. Geseran pivot itu sesuai kontrak
+(≤ 5,5 u): sepatu tetap menapak, dan pop kaki yang terlihat dibatasi ≤ 2 u di `test-f1-room`.
+
+Median frame time dengan CPU 4× lebih lambat adalah 16,7–33 ms.
+
+Bukti tangkapan layar ada di `docs/bedroom-v2/f1-review/android/`:
+- `a05-potret-jalan.jpg`
+- `a05-potret-run.jpg`
+- `a05-potret-lemari.jpg`
+- `a05-potret-bawah.jpg`
+- `a05-lanskap.jpg`
+- `a05-results.json`
+
+Dua temuan harness, keduanya bukan bug game:
+1. CDP `touchEnd` melepas tepat titik yang disebut. Melepas jari dengan `touchMove` tanpa titik itu tidak memicu
+   `pointerup`.
+2. Loop game membatasi dt di 33 ms (`index.html`). Jadi saat frame > 33 ms, dunia memang melambat. Kecepatan
+   diukur dalam waktu game.
+
+Catatan perilaku lama (tidak diubah): kamera potret memakai lerp 0,14 per frame, bukan per detik. Pada 30 fps,
+kamera tertinggal sedikit lebih jauh daripada pada 60 fps. Gerakannya tetap halus.
+
+### D. Pratinjau di HP
+
+- `main` dan GitHub Pages produksi tidak disentuh. Cabang pratinjau: `preview-f1-r3-left-review`.
+- Pratinjau proyek ini sebelumnya memakai pola `raw.githack.com/<owner>/ZsRoom/<cabang-preview>/index.html`.
+  Dari lingkungan ini **URL tersebut tidak bisa saya verifikasi** (akses jaringan ke host itu ditolak), jadi
+  statusnya **belum terverifikasi**.
+- Cara yang pasti jalan adalah prosedur lokal di §16 F:
+  - komputer di Wi-Fi yang sama dengan `python3 -m http.server 8080 --bind 0.0.0.0`, lalu buka
+    `http://<IP>:8080/`; atau
+  - Termux di HP: `git clone -b preview-f1-r3-left-review …`, lalu `python -m http.server 8080`, lalu buka
+    `http://localhost:8080/`.
+
+### E. Checklist uji HP fisik (Samsung A05)
+
+1. **Buka game, masuk kamar.** Pastikan Zila tampil dengan art F1. `?f1=0` dipakai sebagai pembanding.
+2. **Joystick empat arah.** Jalan ke bawah, atas, kiri, dan kanan. Tiap arah memakai langkah F1, kaki menapak, dan
+   tidak meluncur.
+3. **Lepas joystick di tengah langkah.** Zila berhenti dalam ±⅓ detik, tanpa kaki "melompat".
+4. **Belok tanpa mengangkat jari.** Coba bawah→kiri→atas→kanan, lalu balik arah. Tidak boleh ada kedip atau loncat.
+5. **Joystick diagonal.** Arah hadap tidak berganti-ganti.
+6. **RUN.** Tahan RUN sambil berjalan: lebih cepat. Lepas RUN: kembali jalan biasa.
+7. **Ketuk lantai.** Zila berjalan ke titik yang diketuk lalu berhenti rapi.
+8. **Dinding dan furnitur.** Dorong ke dinding: Zila berhenti menghadap dinding, tidak jalan di tempat.
+9. **Tombol A.** Coba lemari, meja (duduk), kasur, cermin/vanity, Oyen, lampu tidur, pintu. Semua terbuka, dan
+   Zila diam selama panel terbuka.
+10. **Kamera potret.** Kamera mengikuti dengan halus. Di dekat pintu bawah, kaki dan kepala tidak terpotong.
+11. **Putar HP ke lanskap dan kembali.** Kontrol tetap berfungsi.
+12. **Kinerja.** Tidak terasa patah-patah, dan HP tidak cepat panas dalam 5 menit.
+13. Catat bug beserta arah, aksi terakhir, dan tangkapan layar atau rekaman bila bisa.
+
+**Belum diuji di HP fisik.** Semua hasil di atas berasal dari emulasi Playwright. Tidak ada merge ke `main`.

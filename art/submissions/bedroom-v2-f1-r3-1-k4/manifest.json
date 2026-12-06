@@ -114,7 +114,7 @@
     }
   },
   "transitionMs": 75,
-  "approved": false,
+  "approved": true,
   "stop": {
     "left": {
       "L": [
@@ -158,5 +158,12 @@
         "targetLeadU": 27.6
       }
     }
+  },
+  "approval": {
+    "by": "owner",
+    "date": "2026-12-06",
+    "decision": "F1 FOUR-DIRECTION ART FREEZE APPROVED",
+    "reviewedCommit": "69c33b1",
+    "freezeRecord": "docs/bedroom-v2/f1-review/F1_FREEZE.json"
   }
 }

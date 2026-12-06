@@ -792,3 +792,169 @@ Uji ini memakai art kiri/kanan beku ditambah fixture sintetis bawah/atas 224×31
 
 Uji ini memeriksa geometri dan controller. Kalibrasi gerak dan balik arah bawah↔atas pada animasi asli di 1×
 menunggu kiriman Codex (urutan pemilik: bawah dulu, lalu atas).
+
+## 16. F1 bawah (PR #90) dan atas (PR #91): tinjauan, kalibrasi, integrasi empat arah di kamar asli (2026-12-06)
+
+Status: **art bawah dan atas perlu revisi** (brief [`CODEX_BRIEF_F1_VERTIKAL_R2.md`](CODEX_BRIEF_F1_VERTIKAL_R2.md),
+dikomentari di PR #90 dan #91). `approved:false` di semua kiriman. Integrasi empat arah berjalan di kamar asli
+memakai art ini sebagai **kandidat** (rev `f4`), bukan art final.
+
+### A. Verdict bawah
+
+Struktur dan geometri **lolos**:
+- 24/24 cel, 224×312, pivot (112,264), checksum 29/29.
+- `--r31 --gate` LULUS.
+- Selip tapak tumpu 0,02–0,37 u, lateral 0,77 u, langkah 30/30 u.
+- Pop berhenti 1,98 u (0,288 s).
+
+Gambar **gagal**:
+- **start-down-1 rusak:** kaki berupa lempengan, tidak tersambung ke pinggul, sepatunya ganda.
+- **Sambungan tempel persegi:**
+  - walk-down-0: takik di lutut dalam.
+  - walk-down-10: sepatu terpotong.
+  - walk-down-11: ada fragmen lepas di bawah sepatu.
+  - settle-down-L-0 dan settle-down-R-0: potongan vertikal.
+- **Kaki belakang terangkat ke rok** di walk 0/1/5/6/7/11. Di 1× gerak ini terbaca seperti berbaris.
+
+Di strip kamar 1× (`kamar-1x/down.webp`), siklus jalan, mulai, dan berhenti terbaca utuh tanpa kedip.
+
+### B. Verdict atas
+
+Struktur dan geometri **lolos**:
+- 24/24 cel, checksum OK, `--r31 --gate` LULUS.
+- Selip tapak 0,02–0,37 u, lateral 0,58 u.
+- Pop berhenti 1,96 u.
+
+Gambar **gagal**, dan kekhawatiran pemilik terbukti di gerak 1×:
+- **Kaki tumpu berupa tabung merah muda** di walk-up-2/5/8/11, tanpa kulit, lutut, maupun bentuk sepatu. Di strip
+  kamar `kamar-1x/up.webp` (kolom u4/u7/u10/u13) kaki ini terlihat sebagai tongkat lurus yang berkedip setiap 3 cel.
+- **Kaki depan lurus kaku dari pinggul ke tumit** di walk-up-0/6.
+- **walk-up-7 buram.**
+- **Noda sol** di walk-up-1/7.
+- **Seam putih** di settle-up-L-0.
+
+Masalah ini tidak disembunyikan di controller (aturan pemilik). Perbaikannya diminta ke Codex.
+
+### C. Revisi Codex yang dibutuhkan
+
+Daftar per cel ada di brief R2. Ringkasnya:
+1. Atas: gambar ulang kaki di walk 0/2/5/6/8/11 dengan lutut dan anatomi, lalu bersihkan walk 1/7 dan settle-up-L-0.
+2. Bawah: gambar ulang start-down-1, buang sambungan di walk 0/10/11 dan settle-L/R-0, dan turunkan angkatan lutut
+   kaki belakang.
+3. Kedua arah: tambahkan 4 cel K4 vertikal per arah (`stop-<arah>-L/R-a/b`).
+
+Posisi tapak, kanvas, pivot, dan proporsi tetap. Raster kiri dan kanan tidak disentuh.
+
+### D. Kalibrasi K4 vertikal
+
+Gerbang 9 u dipertahankan, karena tidak ada bukti yang membenarkan perubahannya. Baseline loop jalan 5,02 u.
+
+| Arah | Masuk berhenti dari tumpu belakang (walk5→stop-R-0, walk11→stop-L-0) | Titik lepas > 9 u |
+|---|---|---|
+| Bawah | 11,59 u | 26 dari 60 |
+| Atas | 13,13 u | 8 dari 60 |
+
+Semua titik lepas lain ≤ 7,72 u. Solusinya sama dengan K4 horizontal: tambah cel a/b (brief R2). Sampai cel
+itu datang, controller kamar memakai stop-X-0/1 yang ada. Lompatan ini sudah diukur dan tetap tercatat sebagai
+pemblokir.
+
+Balik arah bawah↔atas memakai aturan **sol layar**: sol yang menapak tetap di tempatnya di layar, kaki
+anatomis mana pun. Pencocokan terbaik 1,35 u (aturan kaki yang sama memberi 11,59 u). Belok tegak lurus
+(samping↔depan/belakang) tidak bisa mempertahankan satu kaki, karena tapak samping segaris dengan root
+sedangkan tapak depan/belakang menyebar ke kedalaman. Batasnya mengikuti pencocokan audit per pasangan
+(8,7–14,7 u). Di strip 1× (`turn-*.webp`) pergantian ini terbaca sebagai belok seketika: tinggi badan dan
+kepala tetap.
+
+### E. Integrasi empat arah di kamar asli
+
+**Modul baru `kamar/zila-f1.js`**, dimuat setelah `zila-v2.js` bersama `kamar/zila-f1-core.js`:
+- Memakai controller yang sama dengan pratinjau: start/stop/settle/K4, belok yang menjaga sepatu tumpu,
+  Shift 165 u/s, dan aturan cel tampil.
+- Sheet berbaris campuran 312/272/272/312 dengan pivot dunia yang sama.
+- Aktif hanya di kamar, untuk outfit original, dalam pose berdiri. Duduk, berbaring, gestur, outfit lain, dan
+  peta lain tetap memakai renderer yang ada.
+- `?f1=0` mematikan modul ini, `?f1rev=` memilih rev.
+
+**Perilaku dalam permainan:**
+- **Status sibuk dan pembungkus lain tetap berlaku.** Rantai `update` kamar (dialog, menu, `V.busy`, energi,
+  prompt) tetap berjalan. Gerak kunci dasar dipakai hanya sebagai sinyal "boleh bergerak", lalu dibatalkan.
+- **Tabrakan.** `blocked()` dicek per sumbu.
+- **Menekan ke dinding.** Zila menghadap arah itu, atau berhenti dengan cel F1, tanpa jalan di tempat.
+- **Ketuk-untuk-jalan.** Rute tetap menggerakkan P. F1 menampilkan cel jalan dari jarak tempuh, lalu cel
+  stop/settle saat rute selesai. Arah hadap ke objek yang dituju tetap dipertahankan.
+- **Empat arah.** Bila dua sumbu ditekan, sumbu hadap yang sedang dipakai dipertahankan, jadi joystick
+  diagonal tidak berkedip.
+
+**Uji `node tools/zila-v2/test-f1-room.cjs`: 20/20 lolos**, di kamar asli, langkah sinkron 60/30 fps:
+- 2.880 kasus: 12 pasangan arah × 12 cel × (belok saat jalan + lepas 0/0,07/0,17/0,33 s) × 110/165 × 60/30.
+- **Tapak dalam satu arah.** Paling buruk 6,96 u. Angka ini sama dengan berhenti biasa terburuk (6,95 u, slip
+  tahan cel kontrak ≤ 5 u).
+- **Frame ganti arah.** Tidak ada yang melebihi pencocokan audit + satu frame.
+- **Root dan arah.** Root tidak melompat (≤ 5,5 u), dan arah tepat berganti sekali per kasus.
+- **Reaksi.** Paling lama 200 ms di 30 fps (batas 150 ms + 2 frame).
+- **Kecepatan.** 110/165 u/s ±3% di empat arah dan kedua fps.
+- **Dinding dan status sibuk.** Lihat perilaku di atas.
+- **Kepala idle.** Tinggi kepala sama di empat arah (88,0 u di atas P.y).
+- **Kamera potret (390×844).** Sol terendah semua frame (P.y + 22,4) dan kepala tidak terpotong di batas bawah
+  kamar (876).
+- **Joystick (pointer emulasi).** Jalan, berhenti ke idle, dan diagonal yang bergoyang tidak berkedip.
+- **Ketuk-untuk-jalan.** Berjalan dengan cel F1 dan berhenti dengan cel F1.
+- **Tanpa error JS.**
+
+**Regresi:** `test-bedroom` 130/130 (uji jalan outfit original membaca kolom F1), `test-r31` 44/44,
+`test-f1-reverse` 8/8, `test-f1-preview` 31/31, `test-f1-frames` 15/15, `test-f1-turns` lr 12/12 dan f4 12/12,
+`test_vertical_audit` 27/27, `f1_freeze --check` utuh.
+
+**Bukti 1× di renderer kamar asli** ada di `docs/bedroom-v2/f1-review/kamar-1x/`, dibuat dengan
+`f1_room_evidence.cjs` lalu `.py` pada viewport 1536×1024 DPR 1, yaitu 1 u = 1 px:
+- Strip empat arah, normal dan Shift: idle → mulai → jalan → lepas → berhenti → idle.
+- 12 strip belok.
+- `potret-bawah-kamera.webp`: HP potret, Zila di titik terendah menghadap bawah dan atas, lalu setelah berjalan
+  ke bawah dan berhenti.
+
+GIF per urutan bisa dibuat ulang dengan alat yang sama. GIF tidak di-commit karena ukurannya ±36 MB.
+
+### F. Kesiapan Android
+
+Sudah tersedia:
+- **Kontrol yang sudah ada:** joystick, RUN (Shift 165 u/s), A (interaksi), dan ketuk lantai. Semuanya
+  menggerakkan F1.
+- **Kamera potret:** kamera yang ada (lerp 0,14) mengikuti P dari F1.
+- **Performa:** emulasi HP dengan throttle CPU 4× menunjukkan frame time yang sama dengan F1 hidup maupun mati
+  (median 33,2 ms). Sheet f4 berukuran 1,5 MB WebP.
+- **Service worker** memakai network-first, jadi tidak ada cache basi.
+
+**Belum diuji di HP fisik.**
+
+**Belum ada URL pratinjau yang bisa dipastikan.** GitHub Pages hanya menerbitkan `main` (game yang sudah
+terbit, tidak disentuh), dan cabang `preview-f1-r3-left-review` tidak punya host yang terverifikasi.
+
+**Cara main di HP Android** (build lokal dari cabang ini):
+1. **Lewat komputer di Wi-Fi yang sama:**
+   1. Di komputer, jalankan `git fetch origin preview-f1-r3-left-review`, lalu
+      `git checkout preview-f1-r3-left-review`.
+   2. Di folder repo, jalankan `python3 -m http.server 8080 --bind 0.0.0.0`.
+   3. Di Chrome Android, buka `http://<IP-komputer>:8080/`. IP komputer bisa dicek dengan `ipconfig` atau
+      `ip addr`.
+2. **Langsung di HP dengan Termux:**
+   1. `pkg install git python`
+   2. `git clone -b preview-f1-r3-left-review https://github.com/nugrohofebri681-oss/ZsRoom.git`
+   3. `cd ZsRoom && python -m http.server 8080`
+   4. Buka `http://localhost:8080/` di Chrome.
+3. **Yang dicoba:**
+   - Joystick ke empat arah, termasuk diagonal.
+   - Lepas joystick di tengah langkah.
+   - Belok saat berjalan dan saat berhenti.
+   - Tahan RUN.
+   - Ketuk lantai.
+   - Jalan ke dinding.
+   - Jalan ke pintu bawah dalam mode potret.
+   - Bandingkan dengan `?f1=0`.
+
+### G. Pemblokir yang tersisa
+
+1. Revisi art bawah dan atas dari Codex (brief R2), termasuk 8 cel K4 vertikal. Setelah itu kalibrasi ulang
+   dengan perintah yang sama, lalu bekukan bawah dan atas seperti kiri/kanan.
+2. Uji di HP fisik oleh pemilik.
+3. Persetujuan art (`approved:false`) dan merge tetap keputusan pemilik. Tidak ada yang di-merge ke `main`.
+4. Utang teknis lama: Shift masih memakai siklus jalan, karena siklus lari belum ada (F2).

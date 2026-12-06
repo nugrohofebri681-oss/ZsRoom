@@ -1,0 +1,404 @@
+[
+  {
+    "speed": 110,
+    "frameRect": [
+      224,
+      312
+    ],
+    "cases": [
+      {
+        "phase": 0,
+        "release": {
+          "y": 576.5999999999987,
+          "time": 0.9666666666666667,
+          "phase": 0
+        },
+        "finished": {
+          "time": 1.2333333333333334,
+          "y": 564.0100009999998
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 12.59
+      },
+      {
+        "phase": 1,
+        "release": {
+          "y": 571.0999999999985,
+          "time": 1.0166666666666666,
+          "phase": 1
+        },
+        "finished": {
+          "time": 1.2,
+          "y": 564.0100009999999
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 7.09
+      },
+      {
+        "phase": 2,
+        "release": {
+          "y": 565.5999999999984,
+          "time": 1.0666666666666667,
+          "phase": 2
+        },
+        "finished": {
+          "time": 1.2166666666666666,
+          "y": 562.4659999999999
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 3.134
+      },
+      {
+        "phase": 3,
+        "release": {
+          "y": 561.9333333333317,
+          "time": 1.1,
+          "phase": 3
+        },
+        "finished": {
+          "time": 1.25,
+          "y": 561.9333333333317
+        },
+        "states": [
+          "settle-L"
+        ],
+        "travel": 0
+      },
+      {
+        "phase": 4,
+        "release": {
+          "y": 556.4333333333316,
+          "time": 1.15,
+          "phase": 4
+        },
+        "finished": {
+          "time": 1.35,
+          "y": 549.0100009999998
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 7.423
+      },
+      {
+        "phase": 5,
+        "release": {
+          "y": 550.9333333333315,
+          "time": 1.2,
+          "phase": 5
+        },
+        "finished": {
+          "time": 1.35,
+          "y": 547.4649999999999
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 3.468
+      },
+      {
+        "phase": 6,
+        "release": {
+          "y": 545.4333333333313,
+          "time": 1.25,
+          "phase": 6
+        },
+        "finished": {
+          "time": 1.5,
+          "y": 534.0100009999999
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 11.423
+      },
+      {
+        "phase": 7,
+        "release": {
+          "y": 541.7666666666646,
+          "time": 1.2833333333333332,
+          "phase": 7
+        },
+        "finished": {
+          "time": 1.4833333333333334,
+          "y": 534.0100009999999
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 7.757
+      },
+      {
+        "phase": 8,
+        "release": {
+          "y": 536.2666666666645,
+          "time": 1.3333333333333333,
+          "phase": 8
+        },
+        "finished": {
+          "time": 1.4833333333333334,
+          "y": 532.4659999999999
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 3.801
+      },
+      {
+        "phase": 9,
+        "release": {
+          "y": 530.7666666666644,
+          "time": 1.3833333333333333,
+          "phase": 9
+        },
+        "finished": {
+          "time": 1.6333333333333333,
+          "y": 519.0100009999999
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 11.757
+      },
+      {
+        "phase": 10,
+        "release": {
+          "y": 527.0999999999976,
+          "time": 1.4166666666666667,
+          "phase": 10
+        },
+        "finished": {
+          "time": 1.6166666666666667,
+          "y": 519.0100009999998
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 8.09
+      },
+      {
+        "phase": 11,
+        "release": {
+          "y": 521.5999999999975,
+          "time": 1.4666666666666666,
+          "phase": 11
+        },
+        "finished": {
+          "time": 1.6166666666666667,
+          "y": 517.4649999999999
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 4.135
+      }
+    ]
+  },
+  {
+    "speed": 165,
+    "frameRect": [
+      224,
+      312
+    ],
+    "cases": [
+      {
+        "phase": 0,
+        "release": {
+          "y": 576.6,
+          "time": 0.7166666666666667,
+          "phase": 0
+        },
+        "finished": {
+          "time": 0.9333333333333333,
+          "y": 564.010001
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 12.59
+      },
+      {
+        "phase": 1,
+        "release": {
+          "y": 571.1,
+          "time": 0.75,
+          "phase": 1
+        },
+        "finished": {
+          "time": 0.9166666666666666,
+          "y": 564.010001
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 7.09
+      },
+      {
+        "phase": 2,
+        "release": {
+          "y": 565.6,
+          "time": 0.7833333333333333,
+          "phase": 2
+        },
+        "finished": {
+          "time": 0.9333333333333333,
+          "y": 562.466
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 3.134
+      },
+      {
+        "phase": 3,
+        "release": {
+          "y": 560.1,
+          "time": 0.8166666666666667,
+          "phase": 3
+        },
+        "finished": {
+          "time": 1.0166666666666666,
+          "y": 549.010001
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 11.09
+      },
+      {
+        "phase": 4,
+        "release": {
+          "y": 554.6,
+          "time": 0.85,
+          "phase": 4
+        },
+        "finished": {
+          "time": 1,
+          "y": 549.010001
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 5.59
+      },
+      {
+        "phase": 5,
+        "release": {
+          "y": 551.85,
+          "time": 0.8666666666666667,
+          "phase": 5
+        },
+        "finished": {
+          "time": 1.0166666666666666,
+          "y": 547.465
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 4.385
+      },
+      {
+        "phase": 6,
+        "release": {
+          "y": 546.35,
+          "time": 0.9,
+          "phase": 6
+        },
+        "finished": {
+          "time": 1.1166666666666667,
+          "y": 534.010001
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 12.34
+      },
+      {
+        "phase": 7,
+        "release": {
+          "y": 540.85,
+          "time": 0.9333333333333333,
+          "phase": 7
+        },
+        "finished": {
+          "time": 1.1,
+          "y": 534.010001
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 6.84
+      },
+      {
+        "phase": 8,
+        "release": {
+          "y": 535.35,
+          "time": 0.9666666666666667,
+          "phase": 8
+        },
+        "finished": {
+          "time": 1.1166666666666667,
+          "y": 532.26
+        },
+        "states": [
+          "stop-R"
+        ],
+        "travel": 3.09
+      },
+      {
+        "phase": 9,
+        "release": {
+          "y": 529.85,
+          "time": 1,
+          "phase": 9
+        },
+        "finished": {
+          "time": 1.2,
+          "y": 519.010001
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 10.84
+      },
+      {
+        "phase": 10,
+        "release": {
+          "y": 527.1,
+          "time": 1.0166666666666666,
+          "phase": 10
+        },
+        "finished": {
+          "time": 1.2,
+          "y": 519.010001
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 8.09
+      },
+      {
+        "phase": 11,
+        "release": {
+          "y": 521.6,
+          "time": 1.05,
+          "phase": 11
+        },
+        "finished": {
+          "time": 1.2,
+          "y": 517.465
+        },
+        "states": [
+          "stop-L"
+        ],
+        "travel": 4.135
+      }
+    ]
+  }
+]

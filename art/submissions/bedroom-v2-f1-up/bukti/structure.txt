@@ -1,0 +1,26 @@
+ok   base/idle-up-0.png
+ok   base/idle-up-1.png
+ok   base/settle-up-L-0.png
+ok   base/settle-up-L-1.png
+ok   base/settle-up-R-0.png
+ok   base/settle-up-R-1.png
+ok   base/start-up-0.png
+ok   base/start-up-1.png
+ok   base/stop-up-L-0.png
+ok   base/stop-up-L-1.png
+ok   base/stop-up-R-0.png
+ok   base/stop-up-R-1.png
+ok   base/walk-up-0.png
+ok   base/walk-up-1.png
+ok   base/walk-up-10.png
+ok   base/walk-up-11.png
+ok   base/walk-up-2.png
+ok   base/walk-up-3.png
+ok   base/walk-up-4.png
+ok   base/walk-up-5.png
+ok   base/walk-up-6.png
+ok   base/walk-up-7.png
+ok   base/walk-up-8.png
+ok   base/walk-up-9.png
+
+24 checks, 0 failing

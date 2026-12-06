@@ -1,0 +1,10 @@
+base down  cel 5.0u | drift boundary  0.02u continuous  4.75u | steps [30.0, 30.0, 30.0, 30.0] ratio 1.0 | bob 4px | upper IoU 0.945 | stop pop max 15.45u | start pop worst 15.45u, contact 15.45u
+base up    cel 5.0u | drift boundary  0.02u continuous  4.75u | steps [30.0, 30.0, 30.0, 30.0] ratio 1.0 | bob 4px | upper IoU 0.94 | stop pop max 14.68u | start pop worst 14.68u, contact 14.67u
+     turn down->up     {'currentMaxU': 31.94, 'currentMeanU': 19.68, 'proposedMaxU': 1.35, 'rule': 'screen sole', 'sameFootMaxU': 11.59}
+     turn up->down     {'currentMaxU': 31.94, 'currentMeanU': 19.68, 'proposedMaxU': 1.35, 'rule': 'screen sole', 'sameFootMaxU': 11.59}
+      {'speed': 72, 'stepsPerSecond': 2.4, 'celsPerSecond': 14.4, 'msPerCel': 69.4, 'holdSlipU': 5.0}
+      {'speed': 90, 'stepsPerSecond': 3.0, 'celsPerSecond': 18.0, 'msPerCel': 55.6, 'holdSlipU': 5.0}
+      {'speed': 110, 'stepsPerSecond': 3.67, 'celsPerSecond': 22.0, 'msPerCel': 45.5, 'holdSlipU': 5.0}
+      {'speed': 165, 'stepsPerSecond': 5.5, 'celsPerSecond': 33.0, 'msPerCel': 30.3, 'holdSlipU': 5.0}
+
+GATE (walk contract v2 + R3.1 stop cels, 110.0 u/s, dirs down,up): PASS

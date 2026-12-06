@@ -4,4 +4,5 @@ base down  cel 5.0u | drift boundary  0.02u continuous  4.75u | steps [30.0, 30.
       {'speed': 110, 'stepsPerSecond': 3.67, 'celsPerSecond': 22.0, 'msPerCel': 45.5, 'holdSlipU': 5.0}
       {'speed': 165, 'stepsPerSecond': 5.5, 'celsPerSecond': 33.0, 'msPerCel': 30.3, 'holdSlipU': 5.0}
 
-GATE (walk contract v2 + R3.1 stop cels, 110.0 u/s, dirs down): PASS
+GATE (walk contract v2 + R3.1 stop cels + K4 inserted cels, 110.0 u/s, dirs down): 1 FAIL
+  FAIL down: release -> idle 0.363s at 110 u/s (max 0.35s)

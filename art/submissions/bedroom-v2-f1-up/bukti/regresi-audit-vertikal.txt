@@ -1,0 +1,29 @@
+PASS down 312 px, kaki tumpu diam di dunia: lolos semua gerbang sumbu Y  {"supportStepMaxU": 0.37, "swingBackMaxU": 0.0, "stepsU": [30.0, 30.0], "canvas": {"height": 312, "lowestSoleRow": 303, "belowPivotU": 15.06, "clipped": []}}
+PASS down: kaki tumpu L di cel 0-5, R di cel 6-11 (label anatomis dari sisi layar)  ["L", "L", "L", "L", "L", "L", "R", "R", "R", "R", "R", "R"]
+PASS down: langkah 30 u kiri dan kanan  [30.0, 30.0]
+PASS down: sol depan saat kontak ±15 u di bawah pivot (butuh ≥ 39 px di bawah pivot)  {"height": 312, "lowestSoleRow": 303, "belowPivotU": 15.06, "clipped": []}
+PASS down: cel kontak 0 dan 6 menapak dua kaki, cel lain satu kaki  ["LR", "L", "L", "L", "L", "L", "LR", "R", "R", "R", "R", "R"]
+PASS up 312 px, kaki tumpu diam di dunia: lolos semua gerbang sumbu Y  {"supportStepMaxU": 0.37, "swingBackMaxU": 0.0, "stepsU": [30.0, 30.0], "canvas": {"height": 312, "lowestSoleRow": 303, "belowPivotU": 15.06, "clipped": []}}
+PASS up: kaki tumpu L di cel 0-5, R di cel 6-11 (label anatomis dari sisi layar)  ["L", "L", "L", "L", "L", "L", "R", "R", "R", "R", "R", "R"]
+PASS up: langkah 30 u kiri dan kanan  [30.0, 30.0]
+PASS up: sol depan saat kontak ±15 u di bawah pivot (butuh ≥ 39 px di bawah pivot)  {"height": 312, "lowestSoleRow": 303, "belowPivotU": 15.06, "clipped": []}
+PASS up: cel kontak 0 dan 6 menapak dua kaki, cel lain satu kaki  ["LR", "L", "L", "L", "L", "L", "LR", "R", "R", "R", "R", "R"]
+PASS down 272 px (kanvas kontrak sekarang): sol depan terpotong di tepi bawah -> gagal  ["down: sole clipped at the canvas bottom in 10 cels (walk-down-0.png, walk-down-1.png, walk-down-10.png...): canvas 272 px is too short for the stride", "down: support sole slides 5.0u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+PASS down benar: perkiraan angkat kaki ≈ 4 px (fixture 4 px), tanpa peringatan  {"L": 4.0, "R": 4.0, "gated": false, "assumes": "time-symmetric swing"}
+PASS down cacat "lift" 16 px: diperingatkan (belum gerbang sampai dikalibrasi di 1x)  {"warn": ["down: swing lift estimated {'L': 16.0, 'R': 16.0} px (brief ~6 px; estimate assumes a symmetric swing - check at 1x)"], "gate": []}
+PASS up benar: perkiraan angkat kaki ≈ 4 px (fixture 4 px), tanpa peringatan  {"L": 4.0, "R": 4.0, "gated": false, "assumes": "time-symmetric swing"}
+PASS up cacat "lift" 16 px: diperingatkan (belum gerbang sampai dikalibrasi di 1x)  {"warn": ["up: swing lift estimated {'L': 16.0, 'R': 16.0} px (brief ~6 px; estimate assumes a symmetric swing - check at 1x)"], "gate": []}
+PASS down cacat "slip" tertangkap (slides)  ["down: support sole slides 1.52u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+PASS up cacat "slip" tertangkap (slides)  ["up: support sole slides 1.52u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+PASS down cacat "flight" tertangkap (slides)  ["down: support sole slides 3.07u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+PASS up cacat "flight" tertangkap (slides)  ["up: support sole slides 3.07u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+PASS down cacat "limp" tertangkap (uneven steps)  ["down: sole clipped at the canvas bottom in 2 cels (walk-down-11.png, walk-down-6.png...): canvas 312 px is too short for the stride", "down: support sole slides 2.68u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)", "down: uneven steps [26.52, 33.48] (ratio 1.26, max 1.15)"]
+PASS up cacat "limp" tertangkap (uneven steps)  ["up: swing sole goes back 2.34u between cels (lift reads as a jerk on Y, max 2.32u = 6 px)", "up: uneven steps [23.82, 36.18] (ratio 1.52, max 1.15)"]
+PASS down cacat "wobble" tertangkap (sideways)  ["down: support sole shifts sideways 1.54u (max 1.0)"]
+PASS up cacat "wobble" tertangkap (sideways)  ["up: support sole shifts sideways 1.54u (max 1.0)"]
+PASS balik bawah↔atas: sol yang menapak tetap di tempatnya di layar ≤ 2 u (aturan sol layar)  {"down->up": {"currentMaxU": 22.84, "currentMeanU": 14.57, "proposedMaxU": 0.0, "rule": "screen sole", "sameFootMaxU": 11.59}, "up->down": {"currentMaxU": 22.84, "currentMeanU": 14.57, "proposedMaxU": 0.0, "rule": "screen sole", "sameFootMaxU": 11.59}}
+PASS balik bawah↔atas: kaki anatomis yang sama akan melompat ke sisi lain (alasan aturan sol layar)  {"down->up": 11.59, "up->down": 11.59}
+PASS gerbang pembalikan (reverseArtLimitU) lolos untuk bawah↔atas  []
+PASS F1 R2 bawah/atas (8 cel, langkah separuh): gagal karena kaki tumpu meluncur, bukan karena kanvas  ["down: support sole slides 7.89u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)", "up: support sole slides 7.5u in the world between cels (max 1.0; brief: 5 u = 13 px per cel against the root)"]
+
+27/27 lolos

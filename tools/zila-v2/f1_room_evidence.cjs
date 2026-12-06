@@ -11,7 +11,7 @@ const OUT = path.resolve(process.argv[2] || 'f1-room-frames'), REV = process.arg
 (async () => {
   const srv = await serve(), browser = await chromium.launch();
   const open = async opt => {
-    const p = await browser.newPage(opt); await p.goto(srv.url + 'index.html?f1rev=' + REV); await p.evaluate(() => localStorage.clear()); await p.reload();
+    const p = await browser.newPage(opt); await p.goto(srv.url + 'index.html?zila=f1&f1rev=' + REV); await p.evaluate(() => localStorage.clear()); await p.reload();
     await p.waitForFunction(() => typeof L === 'object' && L.ready && typeof ZR === 'object' && typeof ZF1 === 'object', null, { timeout: 20000 });
     await p.evaluate(() => ZF1.loaded); await p.waitForTimeout(800); return p;
   };

@@ -1,58 +1,44 @@
 [
  {
-  "name": "A05 potret: mode potret, F1 aktif empat arah",
+  "name": "A05 potret: mode potret, karakter versi lemari (F1 tidak aktif)",
   "pass": true
  },
  {
-  "name": "joystick down: jalan ke down dengan cel F1, lepas → idle, tanpa lompatan, kamera halus",
+  "name": "joystick down: jalan ke down dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 102,
-   "cels": 18,
+   "along": 100.2,
+   "cels": 4,
    "end": {
     "dir": "down",
-    "col": 0,
+    "col": 3,
     "mv": false
    },
-   "frames": 77,
-   "extraJumpU": 0.01,
+   "frames": 80,
+   "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
    "dirs": [
     "up",
     "down"
    ],
-   "medianFrameMs": 33.3,
+   "medianFrameMs": 33.2,
    "longFrames": 0,
-   "worst": {
-    "i": 54,
-    "d": 3.86,
-    "dtMs": 33.3,
-    "from": [
-     "down",
-     22,
-     true
-    ],
-    "to": [
-     "down",
-     23,
-     true
-    ]
-   }
+   "worst": null
   }
  },
  {
-  "name": "joystick up: jalan ke up dengan cel F1, lepas → idle, tanpa lompatan, kamera halus",
+  "name": "joystick up: jalan ke up dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 102,
-   "cels": 18,
+   "along": 101.8,
+   "cels": 4,
    "end": {
     "dir": "up",
-    "col": 0,
+    "col": 2,
     "mv": false
    },
-   "frames": 65,
+   "frames": 76,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -61,84 +47,56 @@
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 1,
    "worst": null
   }
  },
  {
-  "name": "joystick left: jalan ke left dengan cel F1, lepas → idle, tanpa lompatan, kamera halus",
+  "name": "joystick left: jalan ke left dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.1,
-   "cels": 18,
+   "along": 105.8,
+   "cels": 4,
    "end": {
     "dir": "left",
-    "col": 0,
+    "col": 2,
     "mv": false
    },
-   "frames": 75,
-   "extraJumpU": 1.56,
-   "camStepU": 3.12,
+   "frames": 87,
+   "extraJumpU": 0,
+   "camStepU": 2.49,
    "offscreen": 0,
    "dirs": [
     "down",
     "left"
    ],
-   "medianFrameMs": 33.3,
+   "medianFrameMs": 16.7,
    "longFrames": 0,
-   "worst": {
-    "i": 50,
-    "d": 5.41,
-    "dtMs": 33.3,
-    "from": [
-     "left",
-     22,
-     true
-    ],
-    "to": [
-     "left",
-     23,
-     true
-    ]
-   }
+   "worst": null
   }
  },
  {
-  "name": "joystick right: jalan ke right dengan cel F1, lepas → idle, tanpa lompatan, kamera halus",
+  "name": "joystick right: jalan ke right dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 104.7,
-   "cels": 18,
+   "along": 103.7,
+   "cels": 4,
    "end": {
     "dir": "right",
-    "col": 0,
+    "col": 1,
     "mv": false
    },
-   "frames": 82,
-   "extraJumpU": 3.49,
-   "camStepU": 2.77,
+   "frames": 80,
+   "extraJumpU": 0,
+   "camStepU": 2.98,
    "offscreen": 0,
    "dirs": [
     "down",
     "right"
    ],
    "medianFrameMs": 16.7,
-   "longFrames": 0,
-   "worst": {
-    "i": 52,
-    "d": 5.41,
-    "dtMs": 16.6,
-    "from": [
-     "right",
-     22,
-     true
-    ],
-    "to": [
-     "right",
-     23,
-     true
-    ]
-   }
+   "longFrames": 1,
+   "worst": null
   }
  },
  {
@@ -155,9 +113,9 @@
     "left",
     "right"
    ],
-   "frames": 222,
+   "frames": 201,
    "extraJumpU": 0,
-   "camStepU": 2.97,
+   "camStepU": 2.78,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -165,7 +123,7 @@
     "up",
     "right"
    ],
-   "medianFrameMs": 16.7,
+   "medianFrameMs": 16.8,
    "longFrames": 0,
    "worst": null
   }
@@ -175,9 +133,9 @@
   "pass": true,
   "info": {
    "flips": 1,
-   "frames": 102,
+   "frames": 98,
    "extraJumpU": 0,
-   "camStepU": 0,
+   "camStepU": 2.55,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -194,15 +152,15 @@
   "info": {
    "vRun": 165,
    "vWalk": 110,
-   "frames": 120,
+   "frames": 117,
    "extraJumpU": 0,
-   "camStepU": 4.62,
+   "camStepU": 4.72,
    "offscreen": 0,
    "dirs": [
     "right"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 1,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -212,15 +170,15 @@
   "info": {
    "x": 1290,
    "end": {
-    "t": 33864.4,
-    "gt": 32.342700000000185,
+    "t": 33762.7,
+    "gt": 32.004400000000345,
     "x": 1290,
     "y": 600,
     "dir": "right",
-    "f1": true,
-    "col": 0,
+    "f1": false,
+    "col": 3,
     "mv": false,
-    "cx": 793.2499997498486,
+    "cx": 793.24999972798,
     "cy": 6,
     "vw": 543.75,
     "vh": 870
@@ -243,22 +201,22 @@
   }
  },
  {
-  "name": "ketuk lantai (sentuh): Zila berjalan dengan cel F1 lalu berhenti idle, tanpa lompatan",
+  "name": "ketuk lantai (sentuh): Zila berjalan dengan frame jalan lalu berhenti idle, tanpa lompatan",
   "pass": true,
   "info": {
-   "moved": 184.7,
-   "cels": 14,
-   "frames": 99,
+   "moved": 181.1,
+   "cels": 4,
+   "frames": 85,
    "extraJumpU": 0,
-   "camStepU": 3.53,
+   "camStepU": 3.6,
    "offscreen": 0,
    "dirs": [
     "down",
     "right",
     "up"
    ],
-   "medianFrameMs": 33.3,
-   "longFrames": 3,
+   "medianFrameMs": 49.9,
+   "longFrames": 13,
    "worst": null
   }
  },
@@ -267,7 +225,7 @@
   "pass": true,
   "info": {
    "mapNow": "room",
-   "frames": 84,
+   "frames": 101,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -275,7 +233,7 @@
     "down"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 4,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -283,8 +241,8 @@
   "name": "lanskap 800×360: joystick jalan kiri lalu berhenti, tanpa lompatan, tidak keluar layar",
   "pass": true,
   "info": {
-   "frames": 99,
-   "extraJumpU": 3.47,
+   "frames": 105,
+   "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
    "dirs": [
@@ -292,22 +250,8 @@
     "left"
    ],
    "medianFrameMs": 16.7,
-   "longFrames": 1,
-   "worst": {
-    "i": 57,
-    "d": 5.41,
-    "dtMs": 16.8,
-    "from": [
-     "left",
-     20,
-     true
-    ],
-    "to": [
-     "left",
-     21,
-     true
-    ]
-   }
+   "longFrames": 0,
+   "worst": null
   }
  },
  {

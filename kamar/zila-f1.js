@@ -6,7 +6,8 @@
  * down/up R3), owner-approved and frozen 2026-12-06 (F1_FREEZE.json, F1_R3_REVIEW.md §19).
  *
  * Scope: room map, outfit 'original', standing pose. Seated/lying poses, gestures, other outfits and other maps fall
- * through to the existing renderers (ZV2 / Motion / OG). ?f1=0 turns it off, ?f1rev=lr picks another review rev.
+ * through to the existing renderers (ZV2 / Motion / OG). Inactive unless ?zila=f1 (kamar/zila-mode.js, owner decision
+ * 2026-12-06: the wardrobe sprites are the room character); ?f1rev=lr picks another review rev, ?f1=0 turns it off.
  *
  * Movement keeps the room rules: every busy/dialog wrapper in the update chain still decides whether Zila may move
  * (detected from whether the base update moved P; that movement is then undone), collision is blocked() per axis, tap-to-walk routes
@@ -17,7 +18,7 @@
 const ZF1 = (() => {
   'use strict';
   const q = new URLSearchParams(location.search);
-  const REV = q.get('f1rev') || 'f4', OFF = q.get('f1') === '0', BASE = 'docs/bedroom-v2/f1-review/';
+  const REV = q.get('f1rev') || 'f4', OFF = q.get('f1') === '0' || (typeof ZCHAR === 'object' && ZCHAR.mode !== 'f1'), BASE = 'docs/bedroom-v2/f1-review/';
   const UNITS = 95, FEET = 7, SPEED = 110;
   const data = {}; let core = null, c = null, ready = false, navWas = false, mine = null;
   const st = { frames: 0, resets: 0, blockedStops: 0 };

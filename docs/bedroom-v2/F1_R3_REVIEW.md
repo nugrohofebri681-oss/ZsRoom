@@ -1322,3 +1322,82 @@ kamera tertinggal sedikit lebih jauh daripada pada 60 fps. Gerakannya tetap halu
 13. Catat bug beserta arah, aksi terakhir, dan tangkapan layar atau rekaman bila bisa.
 
 **Belum diuji di HP fisik.** Semua hasil di atas berasal dari emulasi Playwright. Tidak ada merge ke `main`.
+
+## 20. Keputusan pemilik: karakter kamar kembali ke sprite lemari (2026-12-06)
+
+> "Tolong jadikan sprite lemari yang sudah ada sebagai referensi utama … Simpan F1 baru sebagai alternatif yang
+> tidak aktif."
+
+### A. Audit: karakter di menu lemari dan renderer lamanya
+
+Gambar Zila di menu lemari adalah gambar OG yang sudah ada (`lURL()` di `kamar/lemari.js`):
+
+| Outfit | Pratinjau lemari | Saat berdiri/jalan di kamar (renderer lama, dipakai lagi) |
+|---|---|---|
+| Pink kesayangan (`original`) | `V_ZILA[dir][0]` (`assets/bersama/zila-jalan-<dir>-1..3.webp`) | `index.html` `vFrames`: 3 gambar per arah, siklus `[1,0,2,0]`, bob 0,6 |
+| Pink santai (`casual`) | `V_BEACH[dir][0]` | `vBeachFrames`, siklus yang sama (`kamar/lemari.js`) |
+| Maroon, coklat, hitam, putih, biru, krem | `assets/kamar/lemari-aktivitas-<o>-<dir>.webp` | `navigation.js` `Motion.draw('room-<o>')` (`assets/kamar/walk-room-<o>.webp`, 2 langkah per arah) berselang dengan gambar lemari yang sama (`kamar/lemari.js`, bob 1,3) |
+
+Semua gambar ini sudah ada dan tidak diubah. Rantai lama ternyata masih utuh di bawah ZV2 dan F1: keduanya hanya
+membungkus `drawPlayer`.
+
+### B. Perbedaan dengan F1
+
+| Hal | Lemari (aktif) | F1 (nonaktif) |
+|---|---|---|
+| Gambar | OG chibi: kepala besar, badan lebih lebar (siluet samping ±68 u) | gambar Codex baru, lebih ramping (siluet samping ±56 u) |
+| Tinggi | 95 u | 95 u |
+| Siklus jalan | 3 gambar, 4 fase, **berbasis waktu** (`P.frame += dt·8`): langkah sama di 110 dan 165 u/s | 12 cel berbasis jarak (60 u per siklus) |
+| Mulai / berhenti | langsung (idle = gambar 0) | cel start, stop, settle, dan K4 (±0,33 s) |
+| Belok | arah hadap langsung berganti | aturan sepatu menapak saat belok |
+| Diagonal | gerak diagonal (0,707 per sumbu); arah hadap vertikal menang | empat arah, dengan histeresis sumbu |
+| Idle | gambar statis | napas 2 gambar |
+| Semua outfit | ya, dengan gambar outfit masing-masing | hanya `original` (outfit lain jatuh ke renderer lama) |
+
+Selebihnya, kecepatan (110 u/s, Shift 165), collision, kamera, joystick, RUN, A, ketuk lantai, dan semua interaksi
+sama, karena berasal dari kode kamar yang sama.
+
+### C. Perubahan (tanpa menggambar ulang, tanpa menghapus aset)
+
+- `kamar/zila-mode.js` (baru): `ZCHAR.mode` = `lemari` (bawaan), `v2`, atau `f1`.
+  - Dipilih dengan `?zila=lemari|v2|f1`.
+  - `?f1rev=<rev>` saja tetap berarti F1, supaya tautan tinjauan lama tetap jalan.
+- `kamar/zila-v2.js`: pose berdiri/jalan hanya digambar ZV2 dalam mode `v2`. Pose duduk di meja dan berbaring di
+  kasur tetap digambar ZV2 di semua mode, karena rantai lama tidak pernah menggambarnya per outfit (§ Bedroom V2).
+  Pose itu memakai atlas yang dinormalisasi dari gambar OG yang sama.
+- `kamar/zila-f1.js`: aktif hanya dalam mode `f1`. Dalam mode lain, sheet F1 tidak diunduh, dan kontrol kembali ke
+  controller kamar sendiri.
+- Aset F1, sheet review, pembekuan, dan persetujuannya **tidak diubah** (`f1_freeze.py --check` utuh). F1 tetap bisa
+  dicoba dengan `?zila=f1`.
+
+### D. Bukti 1× di renderer kamar asli (`docs/bedroom-v2/zila-lemari/`)
+
+Dibuat dengan `tools/bedroom-v2/zila-lemari-evidence.cjs` dan `.py`. Viewport 1536×1024 dengan DPR 1, sehingga
+1 u = 1 px, dan update/render kamar sungguhan pada 60 fps.
+
+- `banding-<arah>.webp` (dan versi `-2x`): baris 1 lemari, baris 2 F1. Isinya idle, setiap frame ke-3 saat jalan,
+  dan berhenti.
+- `banding-<arah>-anim.webp`: animasi lemari vs F1 berdampingan, kecepatan asli.
+- `outfit-<arah>.webp`: 8 outfit × jalan per arah, dengan sprite lemari masing-masing.
+- `menu-lemari.webp`: menu lemari sebagai acuan.
+
+### E. Uji
+
+| Uji | Hasil |
+|---|---|
+| test-bedroom (mode lemari bawaan; uji jalan memakai frame yang benar-benar digambar) | 130/130 |
+| test-android-a05 **lemari** (`docs/bedroom-v2/zila-lemari/android/`) | 14/14 |
+| test-android-a05 **f1** (`?zila=f1`) | 14/14 |
+| test-f1-room (`?zila=f1`) | 21/21 |
+| test-f1-frames | 15/15 |
+| test-f1-turns f4 | 12/12 |
+| test-r31 kanan | 58/58 |
+| og-room-smoke, og-album | lulus |
+| f1_freeze `--check` | utuh, approved |
+
+### F. Pratinjau di HP
+
+- Cabang `preview-f1-r3-left-review`: buka `index.html` untuk versi lemari (bawaan), atau `index.html?zila=f1`
+  untuk F1.
+- Prosedur lokal ada di §16 F. URL githack (§19 D) masih belum terverifikasi dari lingkungan ini.
+- **Belum diuji di HP fisik.** `main` tidak diubah.

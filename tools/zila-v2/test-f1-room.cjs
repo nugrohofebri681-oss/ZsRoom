@@ -17,7 +17,7 @@ const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass
     srv = await serve(); browser = await chromium.launch();
     const open = async (opt, q = '') => {
       const p = await browser.newPage(opt), errs = []; p.on('pageerror', e => errs.push(e.message));
-      await p.goto(srv.url + 'index.html?f1rev=' + REV + q); await p.evaluate(() => localStorage.clear()); await p.reload();
+      await p.goto(srv.url + 'index.html?zila=f1&f1rev=' + REV + q); await p.evaluate(() => localStorage.clear()); await p.reload();
       await p.waitForFunction(() => typeof L === 'object' && L.ready && typeof ZR === 'object' && typeof ZF1 === 'object', null, { timeout: 20000 });
       await p.evaluate(() => ZF1.loaded); await p.waitForTimeout(500); return { p, errs };
     };

@@ -130,6 +130,7 @@ const ZV2 = (() => {
     tick();
     if ((P.pose === 'sit' || P.pose === 'lie') && st.seat) return drawSeated(X);
     if (P.pose !== 'stand') return false;
+    if (typeof ZCHAR === 'object' && ZCHAR.mode !== 'v2') return false;   // standing/walking: the chosen renderer (zila-mode.js)
     if (typeof V === 'object' && V.gesture && performance.now() < V.gesture.until && outfit() === 'original') return false; // pink-only gesture art
     shadow(X, P.x, P.y);
     return blit(X, outfit(), P.dir || 'down', frameOf(P), Math.round(P.x), Math.round(P.y));

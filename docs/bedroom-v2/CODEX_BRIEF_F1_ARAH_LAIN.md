@@ -125,5 +125,13 @@ Sumbu Y diukur berbeda dari arah samping (`F1_R3_REVIEW.md` §13 D):
   mengukur kaki ayun pada kiriman pertama dan baru meminta sisipan kalau memang perlu.
 - **Balik arah bawah↔atas** ditangani Claude di controller. Jangan menambah cel putar tanpa diminta.
 
+**Catatan kanvas (2026-12-06, menunggu keputusan pemilik).** Kaki tumpu yang diam di dunia dengan root di tengah
+kedua kaki menempatkan sol depan saat kontak 15 u (39 px) di bawah pivot, di baris 303. Kanvas 224×272 hanya
+menyisakan 8 px di bawah pivot (`F1_R3_REVIEW.md` §14 A). Jadi **jangan memendekkan langkah supaya muat**
+(itu yang membuat R2 meluncur 2,5 u per cel), dan **jangan memindah pivot**. Usulan Claude adalah kanvas
+bawah/atas **224×312** dengan pivot tetap (112, 264). Sketsa dan pose boleh dikerjakan di ukuran itu. Kirim
+cel final setelah pemilik memutuskan. Audit sudah menangani tinggi kanvas mana pun dan menandai sol yang
+terpotong.
+
 Gerbang tetap seperti di atas. Kalau audit gagal karena alat belum menangani sumbu Y, tulis di
 `LAPORAN.md`; Claude yang memperbaiki alat, bukan art.

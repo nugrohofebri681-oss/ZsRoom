@@ -49,8 +49,8 @@ def load(path):
     a = Image.open(path).convert('RGBA').getchannel('A'); return a, a.load()
 
 
-def lowest(px, x, y0=PY + 6):
-    for y in range(min(H - 1, y0), 150, -1):
+def lowest(px, x, y0=PY + 6, h=H):
+    for y in range(min(h - 1, y0), 150, -1):
         if px[x, y] > 128: return y
     return None
 
@@ -73,10 +73,12 @@ def side_contact(px):
     runs, g = side_runs(px); return max(runs, key=lambda r: r[1])[0], g
 
 
-def half_soles(px):
+def half_soles(px, h=None):
+    """lowest sole in each screen half (down/up views). h: canvas height, scan from its last row (a vertical
+    stride puts the front sole up to 15 u = 39 px below the pivot, see vertical_walk); None keeps the old scan"""
     out = []
     for xs in (range(64, PX - 6), range(PX + 6, 160)):   # gap so one shoe never leaks into the other half
-        low = {x: lowest(px, x) or 0 for x in xs}; y = max(low.values())
+        low = {x: (lowest(px, x, h - 1, h) if h else lowest(px, x)) or 0 for x in xs}; y = max(low.values())
         cols = [x for x in xs if low[x] >= y - 2]
         out.append((y, sum(cols) / len(cols)))
     return out
@@ -134,7 +136,7 @@ def planted(d, dirn, cycle):
         for i, c in enumerate(cels):   # a new stance starts where the planted shoe jumps forward
             c['switch'] = c['p'][0] * ax[0] > cels[i - 1]['p'][0] * ax[0] + per * .5
     else:
-        soles = [half_soles(px) for _, px in A]; e = per / S * (-1 if dirn == 'down' else 1)
+        soles = [half_soles(px, a.size[1]) for a, px in A]; e = per / S * (-1 if dirn == 'down' else 1)
         for i in range(n):
             err = [min(abs(soles[(i + 1) % n][h][0] - soles[i][h][0] - e), abs(soles[i][h][0] - soles[i - 1][h][0] - e)) for h in (0, 1)]
             h = 0 if err[0] <= err[1] else 1; y, x = soles[i][h]
@@ -155,7 +157,7 @@ def planted(d, dirn, cycle):
         # the lowest pixel. Anatomical side: facing the camera (down) Zila's left foot is on the screen's right half;
         # facing away (up) on the left half.
         Lh = 1 if dirn == 'down' else 0
-        sl = [half_soles(px) for _, px in A]
+        sl = [half_soles(px, a.size[1]) for a, px in A]
         loc = [[((x - PX) * S, (y - PY) * S) for y, x in s_] for s_ in sl]
         wld = [[k * per + along_y(p_, ax) for p_ in loc[k]] for k in range(n)]
         for k, c in enumerate(cels):
@@ -167,6 +169,87 @@ def planted(d, dirn, cycle):
             c['feet'] = feet or {c['shoe'] == 'LR'[Lh] and 'L' or 'R': c['p']}
             c['soles'] = {('L' if h == Lh else 'R'): loc[k][h] for h in (0, 1)}   # both soles, grounded or not
     return cels, per, A
+
+
+# Y axis gates (owner 2026-12-06: calibrate for the perspective, do not copy the horizontal gates). Each limit names
+# where it comes from; 'diag' rows are measured and reported but not gated until the first real down/up delivery has
+# been reviewed at 1x.
+GATE_V = {
+    'supportStepU': 1.0,            # brief: support sole moves 5 u (13 px) per cel against the root, +-1 u -> world <= 1 u
+    'supportLateralU': 1.0,         # the root never moves in x on a vertical walk: the support sole keeps its screen x
+    'swingBackU': round(6 * S, 2),  # brief: lift <= ~6 px. On Y a lift reads as a step back (down: up the screen =
+                                    # backwards; up: up the screen = forwards, then back on landing)
+    'stepRatio': 1.15,              # left and right steps the same length (physics, same as GATE)
+    'clippedCels': 0,               # no walk/idle cel touches the canvas bottom row (a clipped sole cannot be measured)
+}
+
+
+def vertical_walk(d, dirn, cycle, cels, per):
+    """per-foot world tracks on a down/up walk (both soles always drawn, anatomical labels from planted()).
+    Between two cels the SUPPORT foot is the one whose world position changes least; the other is the swing foot.
+    support step   world change of the support sole between cels (art + root, what the player sees sliding)
+    support x      screen-x change of the support sole (root does not move sideways)
+    swing back     the swing sole moving backwards in the world between cels (lift read along Y)
+    swing advance  per-cel advance of the swing sole; even = no lurch (diagnostic until calibrated at 1x)
+    steps          world distance between successive landings, from the support switches
+    canvas         lowest sole row and cels touching the bottom row (needed margin below the pivot)"""
+    n = len(cels); ax = AXIS[dirn]; feet = sorted(cels[0]['soles'])
+    Wd = lambda k, f: (k // n) * cycle + (k % n) * per + along_y(cels[k % n]['soles'][f], ax)
+    X = lambda k, f: cels[k % n]['soles'][f][0]
+    bnd, landings = [], []
+    for k in range(2 * n):
+        dw = {f: Wd(k + 1, f) - Wd(k, f) for f in feet}; sup = min(feet, key=lambda f: abs(dw[f])); sw = [f for f in feet if f != sup][0]
+        bnd.append({'k': k % n, 'sup': sup, 'supU': abs(dw[sup]), 'latU': abs(X(k + 1, sup) - X(k, sup)), 'swBack': max(0.0, -dw[sw]), 'swAdv': dw[sw]})
+    for i in range(1, len(bnd)):
+        if bnd[i]['sup'] != bnd[i - 1]['sup']: landings.append(Wd(bnd[i]['k'] + (n if i >= n else 0), bnd[i]['sup']))
+    steps = [round(b - a, 2) for a, b in zip(landings, landings[1:])]
+    B = bnd[:n]; adv = [b['swAdv'] for b in B if b['swAdv'] > 0]
+    clipped, low = [], 0
+    for f in sorted(os.listdir(d)):
+        if not re.match(rf'(walk|idle)-{dirn}-\d+\.png$', f): continue
+        a, px = load(os.path.join(d, f)); h = a.size[1]; low = max(low, max(y for y, _ in half_soles(px, h)))
+        if any(px[x, h - 1] > 128 for x in range(a.size[0])): clipped.append(f)
+    sup_n = {f: sum(1 for b in B if b['sup'] == f) for f in feet}
+    # lift estimate. A lift moves the sole up the screen, which on Y reads as backwards (down) or forwards (up), so
+    # over one swing it takes ~L/2 off the first cel's advance and adds it to the last (down; reversed for up).
+    # last - first ~= L, ASSUMING a time-symmetric swing path (ease-in = ease-out). Diagnostic until calibrated.
+    lift = {}
+    for f in feet:
+        span = [b['swAdv'] for b in B[i:] + B[:i] if b['sup'] != f] if (i := next((j for j in range(n) if B[j]['sup'] != f and B[j - 1]['sup'] == f), None)) is not None else []
+        if len(span) >= 2: lift[f] = round((span[-1] - span[0]) * (1 if dirn == 'down' else -1) / S, 1)
+    return {'boundaries': [{'k': b['k'], 'support': b['sup'], 'supportStepU': round(b['supU'], 2), 'swingAdvanceU': round(b['swAdv'], 2)} for b in B],
+            'supportStepMaxU': round(max(b['supU'] for b in B), 2), 'supportLateralMaxU': round(max(b['latU'] for b in B), 2),
+            'swingBackMaxU': round(max(b['swBack'] for b in B), 2),
+            'swingAdvanceU': {'max': round(max(adv), 2) if adv else None, 'mean': round(sum(adv) / len(adv), 2) if adv else None,
+                              'evenness': round(max(adv) / (sum(adv) / len(adv)), 2) if adv else None, 'gated': False},
+            'liftEstimatePx': {**lift, 'gated': False, 'assumes': 'time-symmetric swing'},
+            'supportCels': sup_n, 'stepsU': steps[:4], 'stepRatio': round(max(steps[:4]) / min(steps[:4]), 2) if len(steps) >= 2 and min(steps[:4]) > 0 else None,
+            'canvas': {'height': h, 'lowestSoleRow': low, 'belowPivotU': round((low - PY) * S, 2), 'clipped': clipped},
+            'note': 'support = foot whose world position changes least between two cels; landings from support switches'}
+
+
+def warn_vertical(out, lift_px=6):
+    """not gated yet (owner 2026-12-06: calibrate at 1x on the first real down/up delivery)"""
+    w = []
+    for dn, r in out['dirs'].items():
+        v = r.get('vertical')
+        if not v: continue
+        hi = {f: x for f, x in v['liftEstimatePx'].items() if isinstance(x, (int, float)) and x > lift_px}
+        if hi: w.append(f"{dn}: swing lift estimated {hi} px (brief ~{lift_px} px; estimate assumes a symmetric swing - check at 1x)")
+    return w
+
+
+def gate_vertical(out):
+    g = GATE_V; fails = []
+    for dn, r in out['dirs'].items():
+        v = r.get('vertical')
+        if not v: continue
+        if v['canvas']['clipped']: fails.append(f"{dn}: sole clipped at the canvas bottom in {len(v['canvas']['clipped'])} cels ({', '.join(v['canvas']['clipped'][:3])}...): canvas {v['canvas']['height']} px is too short for the stride")
+        if v['supportStepMaxU'] > g['supportStepU']: fails.append(f"{dn}: support sole slides {v['supportStepMaxU']}u in the world between cels (max {g['supportStepU']}; brief: 5 u = 13 px per cel against the root)")
+        if v['supportLateralMaxU'] > g['supportLateralU']: fails.append(f"{dn}: support sole shifts sideways {v['supportLateralMaxU']}u (max {g['supportLateralU']})")
+        if v['swingBackMaxU'] > g['swingBackU']: fails.append(f"{dn}: swing sole goes back {v['swingBackMaxU']}u between cels (lift reads as a jerk on Y, max {g['swingBackU']}u = 6 px)")
+        if v['stepRatio'] is None or v['stepRatio'] > g['stepRatio']: fails.append(f"{dn}: uneven steps {v['stepsU']} (ratio {v['stepRatio']}, max {g['stepRatio']})")
+    return fails
 
 
 def audit_dir(d, dirn, cycle):
@@ -188,23 +271,29 @@ def audit_dir(d, dirn, cycle):
             'celUnits': round(per, 2), 'boundaryDriftU': round(bd, 2), 'continuousDriftU': round(cont, 2),
             'stepsU': steps, 'stepRatio': round(max(steps) / min(steps), 2) if steps and min(steps) > 0 else None,
             'bobPx': max(tops) - min(tops), 'upperIoUvsIdle': {'min': round(min(ious), 3), 'mean': round(sum(ious) / len(ious), 3)},
-            'headIoUvsIdle': round(min(head), 3), 'torsoIoUvsIdle': {'min': round(min(torso), 3), 'max': round(max(torso), 3)}}
+            'headIoUvsIdle': round(min(head), 3), 'torsoIoUvsIdle': {'min': round(min(torso), 3), 'max': round(max(torso), 3)},
+            **({'vertical': vertical_walk(d, dirn, cycle, cels, per)} if dirn in ('down', 'up') else {})}
 
 
-def reverse_match(c, target):
+def reverse_match(c, target, screen=False):
     """(pop u, target cel) on reversal with the root kept: side views keep the SAME anatomical foot planted,
-    using either grounded shoe on a double-support (contact) cel; other views: planted point to planted point"""
+    using either grounded shoe on a double-support (contact) cel; other views: planted point to planted point.
+    screen (down<->up): facing the camera Zila's left foot is on the screen's right half, facing away on the left,
+    so the same anatomical foot jumps to the other side (~2 x 6 u). Keep the grounded SOLE where it is on screen
+    instead, whichever anatomical foot it becomes (the whole figure flips on that frame anyway)"""
     d2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+    if screen and 'feet' in c and all('feet' in q for q in target):
+        return min((d2(p, r), q['cel']) for q in target for p in c['feet'].values() for r in q['feet'].values())
     if 'feet' in c and all('feet' in q for q in target):
         return min((d2(p, q['feet'][f]), q['cel']) for q in target for f, p in c['feet'].items() if f in q['feet'])
     return min((d2(c['p'], q['p']), q['cel']) for q in target)
 
 
 def idle_shoes(d, dirn):
-    _, px = load(os.path.join(d, f'idle-{dirn}-0.png'))
+    a, px = load(os.path.join(d, f'idle-{dirn}-0.png'))
     if dirn in ('left', 'right'):
         x, g = side_contact(px); return [((x - PX) * S, (g - PY) * S)]
-    return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px)]
+    return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px, a.size[1])]
 
 
 def transitions(d, cycle, res):
@@ -223,8 +312,10 @@ def transitions(d, cycle, res):
     for a, b in pairs:
         if a not in C or b not in C or len(C[a]) != len(C[b]): continue
         cur = [dist2(C[a][k]['p'], C[b][k]['p']) for k in range(n)]
-        new = [reverse_match(C[a][k], C[b])[0] for k in range(n)]
-        turn[f'{a}->{b}'] = {'currentMaxU': round(max(cur), 2), 'currentMeanU': round(sum(cur) / n, 2), 'proposedMaxU': round(max(new), 2)}
+        vv = a in ('down', 'up') and b in ('down', 'up')
+        new = [reverse_match(C[a][k], C[b], vv)[0] for k in range(n)]
+        turn[f'{a}->{b}'] = {'currentMaxU': round(max(cur), 2), 'currentMeanU': round(sum(cur) / n, 2), 'proposedMaxU': round(max(new), 2),
+                             **({'rule': 'screen sole', 'sameFootMaxU': round(max(reverse_match(C[a][k], C[b])[0] for k in range(n)), 2)} if vv else {})}
     out['turns'] = turn
     return out
 
@@ -252,9 +343,10 @@ GATE = {
 def gate(out, speed):
     g = GATE; fails = []
     for dn, r in out['dirs'].items():
-        if r['boundaryDriftU'] > g['boundaryDriftU']: fails.append(f"{dn}: planted shoe drifts {r['boundaryDriftU']}u between cels (max {g['boundaryDriftU']})")
+        if 'vertical' in r: pass   # drift and steps: gate_vertical (Y axis, world-still support sole)
+        elif r['boundaryDriftU'] > g['boundaryDriftU']: fails.append(f"{dn}: planted shoe drifts {r['boundaryDriftU']}u between cels (max {g['boundaryDriftU']})")
         if r['celUnits'] > g['holdSlipU']: fails.append(f"{dn}: {r['celUnits']}u per cel -> slip while held (max {g['holdSlipU']}u: more cels or a shorter cycle)")
-        if r['stepRatio'] is None or r['stepRatio'] > g['stepRatio']: fails.append(f"{dn}: uneven steps {r['stepsU']} (ratio {r['stepRatio']}, max {g['stepRatio']})")
+        if 'vertical' not in r and (r['stepRatio'] is None or r['stepRatio'] > g['stepRatio']): fails.append(f"{dn}: uneven steps {r['stepsU']} (ratio {r['stepRatio']}, max {g['stepRatio']})")
         if r['headIoUvsIdle'] < g['headIoUmin']: fails.append(f"{dn}: head differs from idle (IoU {r['headIoUvsIdle']}, min {g['headIoUmin']})")
         if r['torsoIoUvsIdle']['min'] > g['torsoIoUmax']: fails.append(f"{dn}: upper body frozen, no arm swing (torso IoU >= {r['torsoIoUvsIdle']['min']})")
         if not g['bobPx'][0] <= r['bobPx'] <= g['bobPx'][1]: fails.append(f"{dn}: bob {r['bobPx']}px (want {g['bobPx'][0]}-{g['bobPx'][1]})")
@@ -263,9 +355,9 @@ def gate(out, speed):
     C = out['dirs']; dist2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
     for a, b in (('left', 'right'), ('right', 'left'), ('down', 'up'), ('up', 'down')):
         if a not in C or b not in C: continue      # single-direction delivery: checked once both exist
-        lim = max(reverse_match(c, C[b]['cels'])[0] for c in C[a]['cels'])
+        lim = max(reverse_match(c, C[b]['cels'], a in ('down', 'up'))[0] for c in C[a]['cels'])
         if lim > g['reverseArtLimitU']: fails.append(f"{a}->{b}: reversing pops the planted shoe up to {lim:.1f}u (no matching cel; strides not mirrored)")
-    return fails
+    return fails + gate_vertical(out)
 
 
 # transition cels and metadata (walk contract v2 / R3)
@@ -367,7 +459,7 @@ def _frame_shoes(d, dirn, name):
     m = re.match(r'^(stop-.+-[LR])-[ab]$', name)
     if m and dirn in ('left', 'right') and os.path.exists(os.path.join(d, m.group(1) + '-0.png')):
         return shoes(load(os.path.join(d, name + '.png'))[1], dirn, side_runs(load(os.path.join(d, m.group(1) + '-0.png'))[1])[1])
-    return shoes(load(os.path.join(d, name + '.png'))[1], dirn)
+    a, px = load(os.path.join(d, name + '.png')); return shoes(px, dirn, None, a.size[1])
 
 
 def transition_sim(d, dirn, res, cycle):
@@ -592,11 +684,11 @@ def present_dirs(d):
     return [dn for dn in DIRS if any(f.startswith(f'walk-{dn}-') for f in os.listdir(d))]
 
 
-def shoes(px, dirn, g=None):
+def shoes(px, dirn, g=None, h=H):
     """every grounded shoe in a cel, as world offsets from the root"""
     if dirn in ('left', 'right'):
         runs, g = side_runs(px, g); return [((x - PX) * S, (g - PY) * S) for x, _ in runs]
-    return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px)]
+    return [((x - PX) * S, (y - PY) * S) for y, x in half_soles(px, h)]
 
 
 def transition_cels(d, dirn, res):
@@ -613,7 +705,7 @@ def transition_cels(d, dirn, res):
                         ('start', [f'start-{dirn}-{i}.png' for i in (0, 1)])):
         if not all(os.path.exists(os.path.join(d, f)) for f in files): missing += [f for f in files if not os.path.exists(os.path.join(d, f))]; continue
         A = [load(os.path.join(d, f)) for f in files]
-        sh = [shoes(px, dirn) for _, px in A]
+        sh = [shoes(px, dirn, None, a.size[1]) for a, px in A]
         head = [round(band_iou(idle_a[0], a, 10, 120), 3) for a, _ in A]
         r = {'headIoUvsIdle': min(head)}
         if name.startswith('settle'):

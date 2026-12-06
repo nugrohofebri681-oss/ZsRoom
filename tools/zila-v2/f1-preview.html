@@ -138,7 +138,15 @@ function nextEntry(c) {
   }
   return { ...best, to: Math.max(0, best.r - off) };
 }
-function startSettle(c, x, e) { c.trans = { kind: 'settle-' + x, t: 0, e, ci: 0, a: 0, dur: [TCEL, TCEL] }; c.moving = false; c.stance = null; c.trail = []; }
+// a NEW direction pressed while a split-stance stop cel is on screen (K4 stop-X-a/b or stop-X-0: one foot forward, one
+// back): finish planting first. start-0 stands with the feet together, so cutting to it pops a shoe 7-12 u; stop-X-1 is
+// already feet-together. Costs at most the remaining stop cels (<= 150 ms). Same direction keeps the resume rule.
+function holdStop(c, dir) {
+  const T = c.trans, hold = policy === 'new' && T.kind.startsWith('stop') && dir && dir !== c.dir && (T.ci || 0) - (T.a || 0) < 1;
+  if (hold && !T.held) { T.held = dir; log(`${c.r.toUpperCase()} arah baru ${dir} saat ${T.kind}: selesaikan tapak dulu`); }
+  return hold;
+}
+function startSettle(c, x, e) { c.disp = null; c.trans = { kind: 'settle-' + x, t: 0, e, ci: 0, a: 0, dur: [TCEL, TCEL] }; c.moving = false; c.stance = null; c.trail = []; }
 // Transition cels (settle / stop: 75 ms each; the K4 inserted cels 37.5 ms each) advance by time but
 // never skip: at most one cel per rendered frame, and the last cel is shown at least once before idle.
 // A long frame (30 fps, a drop) stretches a cel instead of hiding it, so no cel is ever jumped over.
@@ -156,7 +164,7 @@ function startStop(c, x, e, rear) {
   const tc = transOf(c), a = rear && simOf(c).plan.approach && tc && tc['stop-' + x + '-a'] && tc['stop-' + x + '-b'] ? 2 : 0;
   c.trans = { kind: 'stop-' + x, t: 0, e, adv: simOf(c).stopCels.rootAdvanceU[x], at: 0, cel: -1, dist0: c.dist, ci: 0, a,
     dur: a ? [TCEL / 2, TCEL / 2, TCEL, TCEL] : [TCEL, TCEL] };
-  c.moving = false; c.stance = null; c.trail = []; stopRoot(c);
+  c.moving = false; c.stance = null; c.trail = []; c.disp = null; stopRoot(c);
 }
 function stopRoot(c) {
   const T = c.trans, i = Math.max(0, (T.ci || 0) - (T.a || 0)); if (i === T.cel) return; T.cel = i;
@@ -173,14 +181,14 @@ function step(c, inp, dt) {
       // distance-driven: start-0 until the art's start-1 advance, start-1 until walk cel 0's advance
       const d = Math.min(ease(v, c.trans.d, t.startUnits) * dt, t.startUnits - c.trans.d);
       move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.trans.d += d;
-      if (c.trans.d >= t.startUnits - 1e-6) { c.trans = null; c.moving = true; c.dist = 0; c.stance = null; log(`${c.r.toUpperCase()} start selesai → cel 0`); }
+      if (c.trans.d >= t.startUnits - 1e-6) { c.trans = null; c.moving = true; c.dist = 0; c.stance = null; c.disp = null; log(`${c.r.toUpperCase()} start selesai → cel 0`); }
       return;
     }
     if (c.trans.kind === 'start') {
       if (!want) c.trans = null;
       else if (c.trans.t >= 2 * TCEL) { c.trans = null; c.fromStart = true; }
       else return;
-    } else if (want) {
+    } else if (want && !holdStop(c, dir)) {
       // pressed again: from settle-X-0 / stop-X-0 resume walking where the root is; later, play start
       const T = c.trans, resume = policy === 'new' && (T.ci == null ? T.t < TCEL : T.ci <= (T.a || 0)) && T.e != null && (!dir || dir === c.dir);
       c.trans = null;
@@ -231,7 +239,11 @@ function step(c, inp, dt) {
       // (audit reverse_match); otherwise planted point to planted point
       const cur = cels(c, c.dir)[celOf(c)], cs = cels(c, dir); let best = 0, bd = 1e9;
       cs.forEach((q, i) => {
-        const pairs = cur.feet && q.feet ? Object.keys(cur.feet).filter(f => q.feet[f]).map(f => [cur.feet[f], q.feet[f]]) : [[cur.p, q.p]];
+        // down<->up: the figure flips and Zila's left foot changes screen side, so keep the grounded SOLE on its screen
+        // spot whichever anatomical foot it becomes (audit reverse_match screen=True, F1_R3_REVIEW.md §14 C)
+        const vv = AX[c.dir][0] === 0 && AX[dir][0] === 0;
+        const pairs = cur.feet && q.feet ? (vv ? Object.values(cur.feet).flatMap(a => Object.values(q.feet).map(b => [a, b]))
+          : Object.keys(cur.feet).filter(f => q.feet[f]).map(f => [cur.feet[f], q.feet[f]])) : [[cur.p, q.p]];
         pairs.forEach(([a, b]) => { const d = dist2(a, b); if (d < bd) { bd = d; best = i; } });
       });
       c.dist = (Math.floor(c.dist / c.cyc) * rev(c.r, c.dir).n + best) * per(c);   // start of the matched cel: no landing on the turn frame
@@ -242,6 +254,7 @@ function step(c, inp, dt) {
   }
   if (want && !c.moving) {
     if (dir) c.dir = dir;
+    c.disp = null;   // the walk cel shown before the stop belongs to the old stride (and maybe the old direction)
     if (transOf(c) && policy === 'new' && simOf(c)) { c.trans = { kind: 'start', t: 0, d: 0 }; log(`${c.r.toUpperCase()} mulai: start-0/1 ikut jarak (${simOf(c).startUnits}u)`); return; }
     if (transOf(c) && !c.fromStart) { c.trans = { kind: 'start', t: 0 }; log(`${c.r.toUpperCase()} mulai: 2 cel transisi (akar tetap)`); return; }
     if (c.fromStart) { c.dist = 0; c.fromStart = false; }            // start-1 leads into walk cel 0

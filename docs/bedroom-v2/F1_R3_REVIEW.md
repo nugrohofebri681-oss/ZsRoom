@@ -612,3 +612,141 @@ Diukur pada cel R2 bawah/atas yang ada. Tiga aturan arah horizontal **tidak berl
    11,39 u. Perlu aturan sendiri (cel putar atau geser root yang terukur), diputuskan setelah art ada.
 
 Keluaran audit kiri dan kanan tidak berubah oleh penyesuaian ini (identik byte-per-byte).
+
+## 14. Audit sumbu Y, transisi antarah, dan kendala kanvas bawah/atas (2026-12-06)
+
+Status per 2026-12-06: Codex **belum mengirim** F1 bawah maupun atas (tidak ada branch `codex/art/f1-down`
+atau PR). Pekerjaan di bawah tidak membutuhkan art baru. Art kiri dan kanan tidak disentuh
+(`f1_freeze.py --check`: 28 + 28 cel utuh). Manifest tetap `approved:false`.
+
+### A. Temuan geometri: kanvas 272 px tidak muat untuk langkah bawah/atas
+
+Kaki tumpu yang diam di dunia bergeser 5 u per cel melawan root. Dengan root di tengah antara kedua kaki,
+seperti pada kiri dan kanan yang sudah dibekukan, sol depan saat kontak berada **+15 u = 39 px di bawah
+pivot**, yaitu di baris 303. Kanvas kontrak 224×272 berakhir di baris 271, karena pivot (112, 264) hanya
+menyisakan 8 px.
+
+| Pilihan | Akibat |
+|---|---|
+| Gambar di 272 px | sol depan terpotong di tepi bawah (10 dari 12 cel pada fixture) |
+| Langkah dipendekkan supaya muat (cara R2) | kaki tumpu meluncur: R2 = 2,5 u per cel, total 7,5–7,9 u |
+| Pivot dipindah ke kaki depan | badan bergeser 15 u terhadap idle saat mulai/berhenti, dan sorting kedalaman meleset 15 u |
+| **Kanvas bawah/atas 224×312, pivot tetap (112, 264)** | sol depan di baris 303 muat, root tetap di tengah seperti arah samping (**rekomendasi**) |
+
+Rekomendasi Claude: kanvas khusus bawah/atas **224×312** dengan pivot tetap. File PNG kiri/kanan tidak
+diubah (checksum tetap). Sheet dan renderer mengisi baris samping dengan transparan saat build. Ini perubahan
+kontrak, jadi **menunggu keputusan pemilik**. Brief Codex sudah diberi catatan supaya kiriman final tidak
+dibuat di 272 px sebelum ada keputusan.
+
+### B. Audit sumbu Y (dikalibrasi, bukan salinan gerbang samping)
+
+`motion_audit.py` → `vertical_walk()` / `gate_vertical()` / `warn_vertical()`. Kaki tumpu di antara dua cel
+adalah kaki yang posisi dunianya (root + sol) paling sedikit berubah. Label anatomisnya diambil dari sisi
+layar: menghadap kamera, kaki L ada di kanan.
+
+| Ukuran | Batas | Asal batas |
+|---|---|---|
+| Kaki tumpu meluncur di dunia antar cel | ≤ 1,0 u | brief: 5 u (13 px) per cel ±1 u |
+| Kaki tumpu bergeser ke samping | ≤ 1,0 u | root tidak bergerak di x pada jalan vertikal |
+| Kaki ayun mundur di dunia antar cel | ≤ 2,32 u (6 px) | brief: angkat maks ~6 px |
+| Langkah kiri : kanan | ≤ 1,15 | fisika langkah, sama untuk semua arah |
+| Cel menyentuh tepi bawah kanvas | 0 | sol terpotong tidak bisa diukur |
+| Perkiraan angkat kaki | peringatan > 6 px | **belum gerbang**: diasumsikan ayunan simetris; dikalibrasi di 1× pada kiriman pertama |
+| Kerataan maju kaki ayun | dilaporkan | **belum gerbang**: dikalibrasi di 1× |
+
+Sebuah angkatan menggeser sol ke atas layar. Di sumbu Y gerakan itu terbaca sebagai mundur (bawah) atau maju
+(atas). Pada ayunan 6 cel, angkatan L mengurangi kira-kira L/2 dari maju cel pertama dan menambahkannya pada
+cel terakhir. Karena itu angkat ≈ selisih maju cel terakhir dan cel pertama. Pada fixture terbaca 4,0 px
+(benar 4) dan 16,0 px (benar 16).
+
+Uji mandiri `python3 tools/zila-v2/test_vertical_audit.py`: **27/27 lolos**. Fixture sintetis dibuat oleh
+`vfixture.py`: gumpalan datar dengan geometri yang diketahui, **bukan art**.
+
+- Jalan benar di kanvas 312 px lolos untuk bawah maupun atas: tumpuan L di cel 0–5 dan R di cel 6–11,
+  langkah 30/30 u, cel 0 dan 6 menapak dua kaki.
+- Jalan yang sama di 272 px gagal karena sol terpotong.
+- Setiap cacat tertangkap: kaki meluncur 1,52 u, melayang, pincang 1,26–1,52, goyang ke samping 1,54 u,
+  dan angkat 16 px (sebagai peringatan).
+- F1 R2 bawah/atas gagal karena kaki meluncur (7,89 / 7,5 u), bukan karena kanvas.
+- Keluaran audit kiri dan kanan tetap identik dengan sebelumnya. Diperiksa untuk `dirs`, `transitions`,
+  `transitionCels`, `transitionSim` dan `speeds` pada K4 kiri dan kanan.
+
+### C. Balik arah bawah↔atas: aturan "sol layar"
+
+Saat berbalik, seluruh figur berganti gambar. Kaki kiri pindah dari separuh kanan layar ke separuh kiri, jadi
+mempertahankan kaki anatomis yang sama memaksa sol melompat sekitar 11,4–11,6 u. Aturan baru untuk bawah↔atas
+adalah mempertahankan **sol yang sedang menapak di titik layarnya**, apa pun label anatomisnya.
+
+| Aturan | R2 | fixture |
+|---|---|---|
+| Kaki anatomis sama | 11,39 u | 11,59 u |
+| Sol layar | 0,77 u | 0,00 u |
+
+Aturan ini terpasang di audit (`reverse_match(..., screen=True)`, termasuk gerbang `reverseArtLimitU`) dan di
+controller preview, tetapi baru untuk pasangan bawah↔atas. Pengujiannya pada art asli menunggu art bawah/atas
+12 cel. Kiri↔kanan tetap memakai aturan kaki anatomis yang sama.
+
+### D. Transisi saat berhenti lalu berbalik arah: dua cacat controller diperbaiki
+
+`node tools/zila-v2/test-f1-turns.cjs` menjalankan controller asli pada art kiri + kanan beku. Ada 2.064
+kasus: 12 cel lepas × jeda 0–0,45 s (jalan, jalan-keluar, K4, stop, settle, idle) × 2 arah × 110/165 u/s ×
+60/30 fps. Setiap frame diperiksa di dunia dengan sepatu menapak yang dibaca dari raster (`frame_shoes.py`).
+
+| Cacat | Gejala | Perbaikan |
+|---|---|---|
+| Cel jalan basi | setelah start selesai, satu frame menampilkan cel jalan lama (mis. walk-11) di arah baru: kaki lompat **25,6 u** | `c.disp` dikosongkan setiap kali transisi dimulai/selesai |
+| Balik arah saat cel kuda-kuda (K4 -a/-b, stop-X-0) | langsung ke start-0 yang berkaki rapat: kaki lompat **7,1–12,0 u** | tapak diselesaikan dulu sampai stop-X-1 (kaki rapat), baru start ke arah baru |
+
+Hasilnya **11/11 lolos**.
+
+- Di setiap fase, pergeseran kaki per frame tidak lebih buruk dari berhenti biasa tanpa balik arah.
+  Maksimalnya 6,88 u, sama dengan baseline, yaitu slip tahan cel kontrak 5 u ditambah satu frame jalan.
+- Root tidak pernah melompat lebih dari 5,5 u per frame.
+- Karakter selalu berakhir berjalan ke arah baru.
+
+**Harga perbaikan kedua: reaksi lebih lambat bila tombol ditekan tepat saat K4.** Dari fase lain
+reaksinya ≤ 33 ms.
+
+| Fase saat tombol ditekan | 60 fps | 30 fps |
+|---|---|---|
+| stop | 133 ms | 133 ms |
+| K4 | 133 ms | **200 ms** |
+
+Angka 200 ms di 30 fps berasal dari tiga cel stop yang dibulatkan ke frame (33 + 33 + 100 ms) ditambah satu
+frame stop-X-1. Ini perlu dinilai di HP sungguhan; belum diuji di HP fisik.
+
+Belok tegak lurus dan bawah↔atas sudah tercakup oleh uji yang sama. Uji itu berjalan otomatis begitu kedua
+arah ada dalam satu rev; sekarang tercetak `WAITING`.
+
+### E. Uji regresi
+
+| Uji | Hasil |
+|---|---|
+| `test-r31` K4 kiri | 58/58 |
+| `test-r31` K4 kanan | 58/58 |
+| `test-r31` R3.1 | 44/44 |
+| `test-f1-reverse` | 8/8 |
+| `test-f1-preview` | 31/31 |
+| `test-f1-turns` | 11/11 |
+| `test_vertical_audit` | 27/27 |
+| `f1_freeze --check` | utuh |
+
+### F. Kesiapan integrasi ke controller kamar asli
+
+**Belum siap.** Syarat pemilik adalah keempat arah lolos dulu. Yang sudah siap untuk dipindah dari preview:
+
+- pemilih cel tampil (`dispCel`);
+- masuk stop berbasis kontak;
+- K4;
+- aturan balik kiri↔kanan;
+- dua perbaikan di D.
+
+Yang masih menunggu:
+
+1. keputusan kanvas bawah/atas (A);
+2. kiriman Codex bawah, lalu atas;
+3. kalibrasi angkat kaki dan kerataan ayun di 1× pada kiriman itu;
+4. uji aturan sol layar dan belok tegak lurus pada art asli;
+5. bukti 1× di kamar asli, 30/60 fps × 110/165 u/s, untuk keempat arah.
+
+Batasan Shift (§13) tetap dicatat terpisah dan tidak berubah.

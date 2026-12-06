@@ -162,7 +162,7 @@ function ZilaF1Core(env) {
         cs.forEach((q, i) => {
           // down<->up: the figure flips and Zila's left foot changes screen side, so keep the grounded SOLE on its screen
           // spot whichever anatomical foot it becomes (audit reverse_match screen=True, F1_R3_REVIEW.md §14 C)
-          const vv = AX[c.dir][0] === 0 && AX[dir][0] === 0;
+          const vv = !(AX[c.dir][1] === 0 && AX[dir][1] === 0);   // every turn except left<->right (perpendicular too: side and front/back strides share no foot geometry)
           const pairs = cur.feet && q.feet ? (vv ? Object.values(cur.feet).flatMap(a => Object.values(q.feet).map(b => [a, b]))
             : Object.keys(cur.feet).filter(f => q.feet[f]).map(f => [cur.feet[f], q.feet[f]])) : [[cur.p, q.p]];
           pairs.forEach(([a, b]) => { const d = dist2(a, b); if (d < bd) { bd = d; best = i; } });

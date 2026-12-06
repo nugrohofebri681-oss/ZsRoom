@@ -65,18 +65,23 @@ def sheet(d, out, meta=None):
     """rows down,left,right,up (empty row for a direction not delivered yet); cols idle0 idle1
     walk0..N-1, then the R3 transition cels when present: settle-L 0/1, settle-R 0/1, start 0/1"""
     dirs = MA.present_dirs(d); n = len(frames(d, dirs[0], 'walk'))
-    has_t = all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in TRANS for i in (0, 1))
-    T = TRANS + (STOP if has_t and all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in STOP for i in (0, 1)) else [])
-    A = APPROACH if has_t and len(T) > len(TRANS) and all(os.path.exists(os.path.join(d, f.format(d=dn))) for dn in dirs for _, f in APPROACH) else []
-    cols = 2 + n + (2 * len(T) + len(A) if has_t else 0)
+    ex = lambda f, dn, i=None: os.path.exists(os.path.join(d, f.format(d=dn, i=i)))
+    # transition columns PER DIRECTION (a four-direction sheet may have K4 cels for left/right only)
+    TD, AD = {}, {}
+    for dn in dirs:
+        if not all(ex(f, dn, i) for _, f in TRANS for i in (0, 1)): TD[dn] = []; AD[dn] = []; continue
+        TD[dn] = TRANS + (STOP if all(ex(f, dn, i) for _, f in STOP for i in (0, 1)) else [])
+        AD[dn] = APPROACH if len(TD[dn]) > len(TRANS) and all(ex(f, dn) for _, f in APPROACH) else []
+    has_t = any(TD.values())
+    cols = 2 + n + max(2 * len(TD[dn]) + len(AD[dn]) for dn in dirs)
     # rows keep each direction's own canvas height (F1 V2: down/up 224x312, left/right 224x272, pivot (112,264) in
     # all of them); the source PNGs are pasted unchanged, a missing direction keeps an empty 272 px row
     rows = {}
     for dn in DIRS:
         if dn not in dirs: continue
         ims = frames(d, dn, 'idle')[:2] + frames(d, dn, 'walk')
-        if has_t: ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in T for i in (0, 1)]
-        ims += [Image.open(os.path.join(d, f.format(d=dn))).convert('RGBA') for _, f in A]
+        ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in TD[dn] for i in (0, 1)]
+        ims += [Image.open(os.path.join(d, f.format(d=dn))).convert('RGBA') for _, f in AD[dn]]
         sizes = {im.size for im in ims}
         if len(sizes) != 1 or next(iter(sizes))[0] != FW: raise SystemExit(f'{dn}: mixed frame sizes {sorted(sizes)} (one canvas per direction)')
         rows[dn] = ims
@@ -90,8 +95,8 @@ def sheet(d, out, meta=None):
     if meta is not None and any(h != FH for h in hts.values()):
         meta['frames'] = {dn: [FW, hts[dn]] for dn in DIRS}; meta['rowY'] = rowY; meta['pivot'] = [PX, PY]
     if meta is not None and has_t:
-        meta['transCols'] = {dn: {**{k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(T)},
-                                  **{k: [2 + n + 2 * len(T) + j] for j, (k, _) in enumerate(A)}} for dn in dirs}
+        meta['transCols'] = {dn: {**{k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(TD[dn])},
+                                  **{k: [2 + n + 2 * len(TD[dn]) + j] for j, (k, _) in enumerate(AD[dn])}} for dn in dirs if TD[dn]}
     return n
 
 

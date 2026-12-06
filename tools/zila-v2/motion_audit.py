@@ -308,11 +308,12 @@ def transitions(d, cycle, res):
         out[dn] = {'stopPopByPhaseU': stop, 'stopPopMaxU': max(stop),
                    'startPopCurrentWorstU': max(stop), 'startPopProposedU': min(stop[k] for k in contact)}
     pairs = [('left', 'right'), ('right', 'left'), ('down', 'up'), ('up', 'down'), ('left', 'up'), ('down', 'left'), ('right', 'down'), ('up', 'right')]
+    pairs += [(a, b) for a in DIRS for b in DIRS if a != b and (a, b) not in pairs]   # all 12 ordered pairs (four-direction review)
     turn = {}
     for a, b in pairs:
         if a not in C or b not in C or len(C[a]) != len(C[b]): continue
         cur = [dist2(C[a][k]['p'], C[b][k]['p']) for k in range(n)]
-        vv = a in ('down', 'up') and b in ('down', 'up')
+        vv = not (a in ('left', 'right') and b in ('left', 'right'))   # down<->up and perpendicular turns: screen sole
         new = [reverse_match(C[a][k], C[b], vv)[0] for k in range(n)]
         turn[f'{a}->{b}'] = {'currentMaxU': round(max(cur), 2), 'currentMeanU': round(sum(cur) / n, 2), 'proposedMaxU': round(max(new), 2),
                              **({'rule': 'screen sole', 'sameFootMaxU': round(max(reverse_match(C[a][k], C[b])[0] for k in range(n)), 2)} if vv else {})}

@@ -1,0 +1,130 @@
+{
+  "contract": "walk-v2",
+  "revision": "F1 vertical R1",
+  "dirs": [
+    "down"
+  ],
+  "frame": [
+    224,
+    312
+  ],
+  "pivot": [
+    112,
+    264
+  ],
+  "figurePx": 246,
+  "heightUnits": 95,
+  "states": {
+    "walk": 12,
+    "idle": 2,
+    "start": 2,
+    "settle": 4,
+    "stop": 4
+  },
+  "approved": false,
+  "transitionMs": 75,
+  "walk": {
+    "cycleUnits": 60,
+    "speed": 110,
+    "cels": {
+      "down": [
+        {
+          "support": "L",
+          "contact": [
+            126,
+            303
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            126,
+            290
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            126,
+            277
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            126,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            126,
+            251
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            126,
+            238
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            98,
+            303
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            96,
+            290
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            96,
+            277
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            96,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            96,
+            251
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            96,
+            238
+          ]
+        }
+      ]
+    }
+  },
+  "stop": {
+    "down": {
+      "L": [
+        0.0,
+        3.86
+      ],
+      "R": [
+        0.0,
+        3.86
+      ]
+    }
+  }
+}

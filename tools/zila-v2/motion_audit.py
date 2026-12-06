@@ -579,7 +579,11 @@ def transition_sim(d, dirn, res, cycle):
     def lead(name):             # most forward leg pixel (canvas rows 215-266), u from the pivot along travel; side views only
         if name not in lead_c:
             nm = 'walk-{d}-' + name[4:] if name.startswith('walk') else 'idle-{d}-0' if name == 'idle' else name.split('-', 1)[0] + '-{d}-' + name.split('-', 1)[1]
-            im = Image.open(os.path.join(d, f'{dirn}'.join(nm.split('{d}')) + '.png')).getchannel('A')
+            fn = os.path.join(d, f'{dirn}'.join(nm.split('{d}')) + '.png')
+            if not AXIS[dirn][0]:   # Y axis (calibrated 2026-12-06 on F1 down/up): the more forward of the two soles
+                a_, px_ = load(fn); lead_c[name] = max((y - PY) * AXIS[dirn][1] for y, _ in half_soles(px_, a_.size[1])) * S
+                return lead_c[name]
+            im = Image.open(fn).getchannel('A')
             xs = [x for y in range(*LEG_ROWS) for x in range(0, im.width) if im.getpixel((x, y)) > 128]
             lead_c[name] = max((x - PX) * AXIS[dirn][0] for x in xs) * S
         return lead_c[name]
@@ -588,7 +592,6 @@ def transition_sim(d, dirn, res, cycle):
         """largest backward jump of the leading leg between shown frames (u, >= 0). held=True: as rendered -
         the renderer slides a walk cel with the root, so a walk cel is still on screen just before the next
         frame's root (worst case); a transition cel keeps its root. held=False: walk cels at their onset."""
-        if not AXIS[dirn][0]: return None
         m = 0.0
         for (a, ra), (b, rb) in zip(fr, fr[1:]):
             wa = (rb if held and a.startswith('walk') else ra) + lead(a)
@@ -636,7 +639,7 @@ def transition_sim(d, dirn, res, cycle):
                    'timeToIdleMaxS': {str(v): round(max(d_[1] / (v * (1 + DECEL_FLOOR) / 2) + d_[5] * SETTLE_CEL_S for d_ in dense), 3) for v in SIM_SPEEDS}}
     # diagnostic (2026-12-05 visual check): the leading leg pulled back in one frame when a stop starts.
     # Not a gate; compared with the walk loop's own largest backward step.
-    if AXIS[dirn][0]:
+    if True:
         wl = [(f'walk{k % n}', k * per) for k in range(2 * n + 1)]
         dl = max(dense, key=lambda d_: d_[6])
         v2['legBackU'] = {'walkLoopMaxU': swing_back(wl), 'stopMaxU': max(max(r['legBackU'] for r in v2['stop']), dl[6]),
@@ -645,11 +648,10 @@ def transition_sim(d, dirn, res, cycle):
                           'onsetModel': {'walkLoopMaxU': swing_back(wl, False), 'stopMaxU': max(swing_back(stop_frames(r['cel'], r['frac'], 'v2')[0], False) for r in v2['stop'])},
                           'note': 'leading leg (canvas rows 215-266) moving backward between shown frames, as rendered (a walk cel '
                                   'slides with the root until the next frame); airborne, so not foot sliding. onsetModel: walk cels at their onset'}
-    else:   # Y axis: the side-view leading-leg measure does not transfer (see planted(): lift and depth share screen y)
-        v2['legBackU'] = {'axis': 'y', 'measured': False,
-                          'note': 'not measured on the Y axis yet: a lifted sole moves up the canvas, which reads as backward when walking down '
-                                  'and forward when walking up. Claude calibrates a per-foot sole-track measure (cels[].soles) against the 1x '
-                                  'review on the first down/up delivery before any K4-style gate applies to these views.'}
+        if not AXIS[dirn][0]:
+            v2['legBackU'].update({'axis': 'y', 'measured': True, 'lead': 'front sole (half_soles), u along travel',
+                                   'note': 'Y axis: the leading leg is the more forward of the two soles. A lift moves a sole up the screen, so on '
+                                           'down a lifted front foot reads slightly backward (<= ~2 u for a 6 px lift); calibrated on F1 down/up'})
     v2['stopVisiblePopMaxU'] = max(v2['stopVisiblePopMaxU'], v2['dense']['visiblePopMaxU'])
     v2['travelMaxU'] = max(v2['travelMaxU'], v2['dense']['travelMaxU']); v2['overshootMaxU'] = max(v2['overshootMaxU'], v2['dense']['overshootMaxU'])
     # time from release to idle (v2), per speed: walking on with ease-out + the transition cels (75 ms each)

@@ -1,6 +1,6 @@
 {
   "contract": "walk-v2",
-  "revision": "F1 vertical R1",
+  "revision": "F1 vertical R2",
   "dirs": [
     "down"
   ],
@@ -19,7 +19,8 @@
     "idle": 2,
     "start": 2,
     "settle": 4,
-    "stop": 4
+    "stop": 4,
+    "k4": 4
   },
   "approved": false,
   "transitionMs": 75,
@@ -73,14 +74,14 @@
         {
           "support": "R",
           "contact": [
-            98,
+            97,
             303
           ]
         },
         {
           "support": "R",
           "contact": [
-            96,
+            95,
             290
           ]
         },
@@ -108,7 +109,7 @@
         {
           "support": "R",
           "contact": [
-            96,
+            97,
             238
           ]
         }
@@ -126,5 +127,14 @@
         3.86
       ]
     }
+  },
+  "k4": {
+    "transitionMs": 37.5,
+    "frames": [
+      "stop-down-L-a",
+      "stop-down-L-b",
+      "stop-down-R-a",
+      "stop-down-R-b"
+    ]
   }
 }

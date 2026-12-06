@@ -8,8 +8,12 @@ ok   base/start-down-0.png
 ok   base/start-down-1.png
 ok   base/stop-down-L-0.png
 ok   base/stop-down-L-1.png
+ok   base/stop-down-L-a.png
+ok   base/stop-down-L-b.png
 ok   base/stop-down-R-0.png
 ok   base/stop-down-R-1.png
+ok   base/stop-down-R-a.png
+ok   base/stop-down-R-b.png
 ok   base/walk-down-0.png
 ok   base/walk-down-1.png
 ok   base/walk-down-10.png
@@ -23,4 +27,4 @@ ok   base/walk-down-7.png
 ok   base/walk-down-8.png
 ok   base/walk-down-9.png
 
-24 checks, 0 failing
+28 checks, 0 failing

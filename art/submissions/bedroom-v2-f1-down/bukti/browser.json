@@ -1,404 +1,484 @@
-[
-  {
-    "speed": 110,
-    "frameRect": [
-      224,
-      312
-    ],
-    "cases": [
-      {
-        "phase": 0,
-        "release": {
-          "y": 596.6300000000014,
-          "time": 0.95,
-          "phase": 0
-        },
-        "finished": {
-          "time": 1.2166666666666666,
-          "y": 609.9899990000002
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 13.36
-      },
-      {
-        "phase": 1,
-        "release": {
-          "y": 602.1300000000015,
-          "time": 1,
-          "phase": 1
-        },
-        "finished": {
-          "time": 1.1833333333333333,
-          "y": 609.9899990000001
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 7.86
-      },
-      {
-        "phase": 2,
-        "release": {
-          "y": 607.6300000000016,
-          "time": 1.05,
-          "phase": 2
-        },
-        "finished": {
-          "time": 1.2,
-          "y": 611.5340000000001
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 3.904
-      },
-      {
-        "phase": 3,
-        "release": {
-          "y": 611.2966666666683,
-          "time": 1.0833333333333333,
-          "phase": 3
-        },
-        "finished": {
-          "time": 1.2333333333333334,
-          "y": 611.2966666666683
-        },
-        "states": [
-          "settle-L"
-        ],
-        "travel": 0
-      },
-      {
-        "phase": 4,
-        "release": {
-          "y": 616.7966666666684,
-          "time": 1.1333333333333333,
-          "phase": 4
-        },
-        "finished": {
-          "time": 1.35,
-          "y": 627.3080000000001
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 10.511
-      },
-      {
-        "phase": 5,
-        "release": {
-          "y": 622.2966666666686,
-          "time": 1.1833333333333333,
-          "phase": 5
-        },
-        "finished": {
-          "time": 1.3333333333333333,
-          "y": 627.3080000000001
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 5.011
-      },
-      {
-        "phase": 6,
-        "release": {
-          "y": 627.7966666666687,
-          "time": 1.2333333333333334,
-          "phase": 6
-        },
-        "finished": {
-          "time": 1.4833333333333334,
-          "y": 639.9899990000001
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 12.193
-      },
-      {
-        "phase": 7,
-        "release": {
-          "y": 631.4633333333354,
-          "time": 1.2666666666666666,
-          "phase": 7
-        },
-        "finished": {
-          "time": 1.4666666666666666,
-          "y": 639.9899990000001
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 8.527
-      },
-      {
-        "phase": 8,
-        "release": {
-          "y": 636.9633333333355,
-          "time": 1.3166666666666667,
-          "phase": 8
-        },
-        "finished": {
-          "time": 1.4666666666666666,
-          "y": 641.5340000000001
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 4.571
-      },
-      {
-        "phase": 9,
-        "release": {
-          "y": 642.4633333333356,
-          "time": 1.3666666666666667,
-          "phase": 9
-        },
-        "finished": {
-          "time": 1.65,
-          "y": 657.3080000000001
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 14.845
-      },
-      {
-        "phase": 10,
-        "release": {
-          "y": 646.1300000000024,
-          "time": 1.4,
-          "phase": 10
-        },
-        "finished": {
-          "time": 1.6333333333333333,
-          "y": 657.3080000000002
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 11.178
-      },
-      {
-        "phase": 11,
-        "release": {
-          "y": 651.6300000000025,
-          "time": 1.45,
-          "phase": 11
-        },
-        "finished": {
-          "time": 1.6,
-          "y": 657.3080000000001
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 5.678
-      }
-    ]
-  },
-  {
-    "speed": 165,
-    "frameRect": [
-      224,
-      312
-    ],
-    "cases": [
-      {
-        "phase": 0,
-        "release": {
-          "y": 596.6299999999999,
-          "time": 0.7166666666666667,
-          "phase": 0
-        },
-        "finished": {
-          "time": 0.9333333333333333,
-          "y": 609.9899989999999
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 13.36
-      },
-      {
-        "phase": 1,
-        "release": {
-          "y": 602.1299999999999,
-          "time": 0.75,
-          "phase": 1
-        },
-        "finished": {
-          "time": 0.9166666666666666,
-          "y": 609.9899989999999
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 7.86
-      },
-      {
-        "phase": 2,
-        "release": {
-          "y": 607.6299999999999,
-          "time": 0.7833333333333333,
-          "phase": 2
-        },
-        "finished": {
-          "time": 0.9333333333333333,
-          "y": 611.5339999999999
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 3.904
-      },
-      {
-        "phase": 3,
-        "release": {
-          "y": 613.1299999999999,
-          "time": 0.8166666666666667,
-          "phase": 3
-        },
-        "finished": {
-          "time": 1.05,
-          "y": 627.3079999999998
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 14.178
-      },
-      {
-        "phase": 4,
-        "release": {
-          "y": 618.6299999999999,
-          "time": 0.85,
-          "phase": 4
-        },
-        "finished": {
-          "time": 1.0333333333333332,
-          "y": 627.308
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 8.678
-      },
-      {
-        "phase": 5,
-        "release": {
-          "y": 621.3799999999999,
-          "time": 0.8666666666666667,
-          "phase": 5
-        },
-        "finished": {
-          "time": 1.0166666666666666,
-          "y": 627.3079999999999
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 5.928
-      },
-      {
-        "phase": 6,
-        "release": {
-          "y": 626.8799999999999,
-          "time": 0.9,
-          "phase": 6
-        },
-        "finished": {
-          "time": 1.1166666666666667,
-          "y": 639.9899989999999
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 13.11
-      },
-      {
-        "phase": 7,
-        "release": {
-          "y": 632.3799999999999,
-          "time": 0.9333333333333333,
-          "phase": 7
-        },
-        "finished": {
-          "time": 1.1,
-          "y": 639.9899989999999
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 7.61
-      },
-      {
-        "phase": 8,
-        "release": {
-          "y": 637.8799999999999,
-          "time": 0.9666666666666667,
-          "phase": 8
-        },
-        "finished": {
-          "time": 1.1166666666666667,
-          "y": 641.7399999999999
-        },
-        "states": [
-          "stop-R"
-        ],
-        "travel": 3.86
-      },
-      {
-        "phase": 9,
-        "release": {
-          "y": 643.3799999999999,
-          "time": 1,
-          "phase": 9
-        },
-        "finished": {
-          "time": 1.2166666666666666,
-          "y": 657.308
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 13.928
-      },
-      {
-        "phase": 10,
-        "release": {
-          "y": 646.1299999999999,
-          "time": 1.0166666666666666,
-          "phase": 10
-        },
-        "finished": {
-          "time": 1.2166666666666666,
-          "y": 657.3079999999998
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 11.178
-      },
-      {
-        "phase": 11,
-        "release": {
-          "y": 651.6299999999999,
-          "time": 1.05,
-          "phase": 11
-        },
-        "finished": {
-          "time": 1.2,
-          "y": 657.3079999999999
-        },
-        "states": [
-          "stop-L"
-        ],
-        "travel": 5.678
-      }
-    ]
-  }
-]
+{
+  "sampleHz": 120,
+  "renderer": "kamar/ZF1",
+  "cases": [
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 0,
+      "actualCal": 2.333,
+      "travel": 11.527,
+      "seconds": 0.25,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 1,
+      "actualCal": 6.917,
+      "travel": 6.943,
+      "seconds": 0.19166666666666665,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 2,
+      "actualCal": 11.5,
+      "travel": 3.904,
+      "seconds": 0.15833333333333333,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 3,
+      "actualCal": 17,
+      "travel": 14.178,
+      "seconds": 0.35833333333333334,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": [
+        0,
+        0,
+        0,
+        0,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        26,
+        27,
+        22,
+        22,
+        22,
+        23,
+        23,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 4,
+      "actualCal": 21.583,
+      "travel": 9.595,
+      "seconds": 0.3,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 5,
+      "actualCal": 27.083,
+      "travel": 4.095,
+      "seconds": 0.23333333333333334,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": [
+        0,
+        0,
+        0,
+        0,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        26,
+        26,
+        27,
+        22,
+        22,
+        23,
+        23,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 6,
+      "actualCal": 31.667,
+      "travel": 12.193,
+      "seconds": 0.2583333333333333,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 7,
+      "actualCal": 37.167,
+      "travel": 6.693,
+      "seconds": 0.19166666666666665,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 8,
+      "actualCal": 41.75,
+      "travel": 3.86,
+      "seconds": 0.15833333333333333,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 9,
+      "actualCal": 47.25,
+      "travel": 13.928,
+      "seconds": 0.35833333333333334,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": [
+        0,
+        0,
+        0,
+        0,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        10,
+        11,
+        12,
+        12,
+        13,
+        24,
+        25,
+        20,
+        20,
+        20,
+        21,
+        21,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 10,
+      "actualCal": 51.833,
+      "travel": 9.345,
+      "seconds": 0.3,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 110,
+      "phase": 11,
+      "actualCal": 57.333,
+      "travel": 3.86,
+      "seconds": 0.23333333333333334,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": [
+        0,
+        0,
+        0,
+        0,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        10,
+        11,
+        12,
+        13,
+        24,
+        24,
+        25,
+        20,
+        20,
+        21,
+        21,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 0,
+      "actualCal": 1.875,
+      "travel": 11.985,
+      "seconds": 0.225,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 1,
+      "actualCal": 7.375,
+      "travel": 6.485,
+      "seconds": 0.175,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 2,
+      "actualCal": 11.5,
+      "travel": 3.904,
+      "seconds": 0.15833333333333333,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 3,
+      "actualCal": 17,
+      "travel": 14.178,
+      "seconds": 0.31666666666666665,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 4,
+      "actualCal": 22.5,
+      "travel": 8.678,
+      "seconds": 0.26666666666666666,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 5,
+      "actualCal": 26.625,
+      "travel": 4.553,
+      "seconds": 0.23333333333333334,
+      "encountered": [
+        "stop-R-a",
+        "stop-R-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 6,
+      "actualCal": 32.125,
+      "travel": 11.735,
+      "seconds": 0.21666666666666667,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 7,
+      "actualCal": 37.625,
+      "travel": 6.235,
+      "seconds": 0.175,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 8,
+      "actualCal": 41.75,
+      "travel": 3.86,
+      "seconds": 0.15833333333333333,
+      "encountered": [],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 9,
+      "actualCal": 47.25,
+      "travel": 13.928,
+      "seconds": 0.31666666666666665,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 10,
+      "actualCal": 52.75,
+      "travel": 8.428,
+      "seconds": 0.26666666666666666,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": []
+    },
+    {
+      "direction": "down",
+      "speed": 165,
+      "phase": 11,
+      "actualCal": 56.875,
+      "travel": 4.303,
+      "seconds": 0.23333333333333334,
+      "encountered": [
+        "stop-L-a",
+        "stop-L-b"
+      ],
+      "shown": []
+    }
+  ]
+}

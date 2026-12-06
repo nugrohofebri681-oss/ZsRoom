@@ -3,15 +3,13 @@
     "from": "walk-down-11",
     "to": "stop-down-L-a",
     "leadU": 10.81,
-    "pullbackU": 4.25,
-    "rearShiftU": 0.0
+    "pullbackU": 4.25
   },
   {
     "from": "stop-down-L-a",
     "to": "stop-down-L-b",
     "leadU": 6.95,
-    "pullbackU": 3.86,
-    "rearShiftU": 0.0
+    "pullbackU": 3.86
   },
   {
     "from": "stop-down-L-b",
@@ -23,15 +21,13 @@
     "from": "walk-down-5",
     "to": "stop-down-R-a",
     "leadU": 11.2,
-    "pullbackU": 3.86,
-    "rearShiftU": 0.0
+    "pullbackU": 3.86
   },
   {
     "from": "stop-down-R-a",
     "to": "stop-down-R-b",
     "leadU": 7.34,
-    "pullbackU": 3.86,
-    "rearShiftU": 0.0
+    "pullbackU": 3.86
   },
   {
     "from": "stop-down-R-b",

@@ -1,6 +1,6 @@
 """Synthetic down/up walk cels for testing the Y-axis audit (NOT art: flat blobs with known geometry).
 
-usage: python3 tools/zila-v2/vfixture.py <out-dir> --dir down|up [--h 312] [--fault none|slip|flight|lift|limp|wobble]
+usage: python3 tools/zila-v2/vfixture.py <out-dir> --dir down|up [--h 312] [--fault none|slip|flight|lift|limp|wobble] [--trans]
 
 Geometry follows walk contract v2 (12 cels, cycle 60 u, 5 u per cel, pivot (112, 264), 246 px = 95 u) with a
 WORLD-STILL support sole: cels 0-6 left foot on the ground (double support on contact cels 0 and 6), the root
@@ -66,7 +66,12 @@ def main():
     dirn, h, fault = arg('--dir', 'down'), int(arg('--h', 312)), arg('--fault', 'none')
     os.makedirs(out, exist_ok=True)
     draw(dirn, 0, fault, h, idle=True).save(os.path.join(out, f'idle-{dirn}-0.png'))
+    draw(dirn, 0, fault, h, idle=True).save(os.path.join(out, f'idle-{dirn}-1.png'))
     for k in range(N): draw(dirn, k, fault, h).save(os.path.join(out, f'walk-{dirn}-{k}.png'))
+    if '--trans' in sys.argv:   # placeholder transition cels (feet together, like idle): pipeline/geometry tests only
+        names = [f'settle-{dirn}-{x}-{i}' for x in 'LR' for i in (0, 1)] + [f'start-{dirn}-{i}' for i in (0, 1)] + \
+                [f'stop-{dirn}-{x}-{i}' for x in 'LR' for i in (0, 1, 'a', 'b')]
+        for nm in names: draw(dirn, 0, fault, h, idle=True).save(os.path.join(out, nm + '.png'))
 
 
 if __name__ == '__main__':

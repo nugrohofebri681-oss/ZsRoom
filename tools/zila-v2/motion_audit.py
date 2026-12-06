@@ -422,7 +422,7 @@ def gate_r3(out, need_stop=False, need_k4=False):
         lb = (t.get('v2') or {}).get('legBackU'); appr = (t.get('plan') or {}).get('approach')
         if need_k4 and not appr: fails.append(f"{dn}: inserted stop cels stop-{dn}-L/R-a/b missing (K4)")
         if appr or need_k4:
-            if lb and lb['stopMaxU'] > g['legBackU']:
+            if lb and lb.get('measured', True) and lb['stopMaxU'] > g['legBackU']:   # vertical: not measured yet (axis y)
                 fails.append(f"{dn}: leading leg pulled back {lb['stopMaxU']}u between frames (worst release cel {lb['denseWorstAt']['cel']} +{lb['denseWorstAt']['frac']}; max {g['legBackU']}u)")
             for x, u in ((sc.get('approachRearShiftU') or {}).items()):
                 if u > g['approachRearU']: fails.append(f"{dn} stop-{x}: planted rear shoe {u}u off stop-{x[0]}-0's (max {g['approachRearU']}u)")

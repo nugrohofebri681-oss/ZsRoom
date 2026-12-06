@@ -750,3 +750,45 @@ Yang masih menunggu:
 5. bukti 1× di kamar asli, 30/60 fps × 110/165 u/s, untuk keempat arah.
 
 Batasan Shift (§13) tetap dicatat terpisah dan tidak berubah.
+
+## 15. Kanvas bawah/atas 224×312 disetujui: pipeline dan geometri (2026-12-06)
+
+Keputusan pemilik: kanvas **224×312 khusus F1 bawah dan atas**. Kiri dan kanan tetap 224×272 dengan seluruh
+checksum (`f1_freeze --check` utuh). Pivot dunia sama untuk keempat arah, `approved:false` tetap, dan tidak ada
+merge ke `main`.
+
+### Yang diubah (tanpa menyentuh art)
+
+| Bagian | Perubahan |
+|---|---|
+| `check_frames.py` | Dengan `--r3`/`--r31`/`--k4`, cel bawah/atas wajib 224×312. Sol bawah/atas boleh di bawah baris 264, tetapi harus menyisakan margin 4 px di tepi bawah. Kiri/kanan tetap 224×272. |
+| `f1_review_build.py` `sheet()` | Setiap baris memakai tinggi kanvas arahnya sendiri, dan PNG sumber ditempel tanpa diubah. Metadata `frames`, `rowY`, dan `pivot` ditulis bila ada tinggi selain 272. Arah dengan ukuran cel campuran ditolak. Sheet lama tidak berubah. |
+| `f1-preview.html` | `frameRect()` mengambil ukuran dan baris per arah. Gambar tetap berjangkar pada pivot (`x − 112·s`, `y − 264·s`), jadi tinggi kanvas hanya menambah ke bawah. `?rev=<nama>` memuat rev uji. |
+| `kamar/zila-v2.js` (controller kamar) | Aturan yang sama lewat `frameRect()` / `anchor()`, dengan manifest `frames` / `rowY`. Atlas lama yang seragam dipotong persis seperti sebelumnya. |
+| `motion_audit.py` | `gate_r3` melewati `legBackU` pada sumbu Y karena memang belum diukur, bukan lolos diam-diam. |
+| `vfixture.py` | Opsi `--trans` membuat cel transisi pengganti untuk uji pipeline. Ini bukan art. |
+| Brief Codex | Kanvas disetujui. **Produksi dibuka: bawah dulu, lalu atas**, dengan syarat langkah tidak dipendekkan, pivot tidak dipindah, dan proporsi tidak diubah. |
+
+**Hitbox.** Tabrakan kamar memakai `P.x/P.y` (`blocked()`) dan tidak bergantung pada ukuran sprite, jadi
+pergantian arah tidak mengubah hitbox.
+
+### Uji `node tools/zila-v2/test-f1-frames.cjs`: 15/15 lolos
+
+Uji ini memakai art kiri/kanan beku ditambah fixture sintetis bawah/atas 224×312. Hasilnya:
+
+- Validator menerima 312 untuk bawah/atas dan 272 untuk kiri/kanan, dan menolak bawah 224×272.
+- Sheet berbaris 312/272/272/312 dengan `rowY` 0/312/584/856.
+- Preview memotong setiap cel dengan alpha per baris yang identik dengan PNG sumber (selisih 0 px). Sol depan
+  bawah di baris ±303 ikut tergambar, dan baris terakhir tetap kosong.
+- Di layar, untuk titik dunia yang sama, sol idle keempat arah berada di baris 639–640 dan kepala di baris
+  545. **Karakter tidak bergeser saat berganti arah.**
+- Belok antarsemua arah (384 kasus: 12 pasangan × jalan/Shift × jeda 0/3/8/20 frame × 110/165 × 60/30 fps):
+  root tidak melompat, setiap frame memakai sel sheet yang sah dengan tinggi arahnya, dan karakter berakhir
+  berjalan ke arah baru.
+- Kamar: posisi pivot (`dx`, `dy`) identik untuk keempat arah dengan baris campuran.
+- **Kamera Bedroom V2.** Di titik jalan terendah (P.y 846), sol depan berada di y 868 dan dasar kanvas 312
+  di y 871,5. Keduanya masih di dalam bingkai kamar (876), yang juga menjadi batas bawah kamera potret. Di
+  titik tertinggi, kepala di y 212 (batas 6). **Tidak ada yang terpotong.**
+
+Uji ini memeriksa geometri dan controller. Kalibrasi gerak dan balik arah bawah↔atas pada animasi asli di 1×
+menunggu kiriman Codex (urutan pemilik: bawah dulu, lalu atas).

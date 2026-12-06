@@ -19,11 +19,15 @@ passes the completeness check for `left` alone.
 are required (with --r3 they are optional, but once one side is delivered both are needed).
 --k4 (owner 2026-12-05): --r31 plus the inserted cels stop-<dir>-<L|R>-<a|b>.png (two per side;
 optional otherwise, but complete for both sides once any is delivered).
+F1 V2 (owner 2026-12-06): with --r3/--r31/--k4 the down/up stand, walk and transition cels are 224x312 (pivot
+(112,264) like every frame; the front sole of a world-still stride sits ~39 px below the pivot and must stay clear
+of the bottom margin); left/right stay 224x272.
 A failing frame is a revision request for the art, never something to patch with offsets.
 """
 import sys, os, re, json
 from PIL import Image
 W, H, PX, PY = 224, 272, 112, 264
+VH = 312   # down/up canvas height under --r3 (F1 V2), same pivot
 TOP, TOP_TOL, BOT_TOL, MARGIN = 18, 3, 1, 4
 NAME = re.compile(r'^(idle|walk|interact|sitdown|sit|liedown|lie)-(down|left|right|up|desk|bed)-(\d+)\.png$')
 TRANS = re.compile(r'^(settle|stop)-(down|left|right|up)-([LR])-(\d+)\.png$|^(start)-(down|left|right|up)-(\d+)\.png$')
@@ -53,7 +57,10 @@ TSTATES = ('settle-L', 'settle-R', 'start', 'stop-L', 'stop-R', 'stop-L-ab', 'st
 def check(path, state, dirn):
     im = Image.open(path); errs = []
     if im.mode != 'RGBA': errs.append('not RGBA (needs real transparency)'); im = im.convert('RGBA')
-    want = LIE_SIZE if state in ('lie', 'liedown') else (W, H)
+    # F1 V2 (owner 2026-12-06): with --r3 every down/up stand/walk/transition cel is 224x312 (pivot (112,264) as in
+    # every frame: a world-still stride puts the front sole 39 px below the pivot); left/right stay 224x272
+    vert = R3 and dirn in ('down', 'up') and state in ('idle', 'walk') + TSTATES
+    want = LIE_SIZE if state in ('lie', 'liedown') else (W, VH) if vert else (W, H)
     if im.size != want: return {'errors': [f'size {im.size} != {want}']}
     b, a = bbox(im)
     if not b: return {'errors': ['empty frame']}
@@ -64,7 +71,9 @@ def check(path, state, dirn):
     r = {'bbox': b, 'semi_alpha_ratio': round(semi, 4)}
     if state in ('idle', 'walk', 'interact') + TSTATES:
         if MOTION and state in ('walk',) + TSTATES:
-            if b[3] > PY + BOT_TOL: errs.append(f'soles below the ground row (y={b[3]}, max {PY + BOT_TOL})')
+            if dirn in ('down', 'up'):   # the front sole sits up to 15 u below the pivot; it must not touch the edge
+                if b[3] > im.height - MARGIN: errs.append(f'sole at y={b[3]} touches the bottom margin (max {im.height - MARGIN}): canvas clipped')
+            elif b[3] > PY + BOT_TOL: errs.append(f'soles below the ground row (y={b[3]}, max {PY + BOT_TOL})')
             if abs(b[1] - TOP) > TOP_TOL + 6: errs.append(f'top at y={b[1]} (want {TOP}±{TOP_TOL}, hair tufts +6)')
             r['errors'] = errs; r['motion'] = 'planted shoe checked by motion_audit.py --gate'
             return r

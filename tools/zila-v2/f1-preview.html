@@ -62,6 +62,8 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
 'use strict';
 const BASE = '../../docs/bedroom-v2/f1-review/';
 const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1', k4: 'F1 R3.1 + K4', k4r: 'F1 R3.1 + K4 kanan', lr: 'F1 kiri + kanan (K4 R2)' };   // k4 appears once Codex delivers the K4 inserted cels
+// a test rev named in the URL (?rev=syn: synthetic down/up fixture + frozen left/right, built by test-f1-frames.cjs)
+{ const q = new URLSearchParams(location.search).get('rev'); if (q && /^[a-z0-9]+$/.test(q) && !REVS[q]) REVS[q] = q + ' (uji)'; }
 const FW = 224, FH = 272, PX = 112, PY = 264, FIG = 246, U = 95, S = U / FIG;
 const AX = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] }, ROW = { down: 0, left: 1, right: 2, up: 3 };
 const FLOOR = { x0: 250, x1: 1270, y0: 330, y1: 800 };
@@ -314,11 +316,17 @@ function colOf(c) {
   if (c.moving || c.finish > 0 || c.fin) return 2 + (c.disp ?? celOf(c));
   return (c.idleT % 2.4) > 1.8 ? 1 : 0;
 }
+// per-direction frame size and sheet row (down/up 224x312, left/right 224x272, same pivot: f1_review_build.sheet)
+function frameRect(R, d, col) {
+  const [fw, fh] = (R.m.frames && R.m.frames[d]) || [FW, FH];
+  return { sx: col * fw, sy: R.m.rowY && R.m.rowY[d] != null ? R.m.rowY[d] : ROW[d] * FH, fw, fh };
+}
 function drawChar(c) {
   const R = rev(c.r, c.dir), col = colOf(c);
   const s = S; g.save(); g.globalAlpha = .2; g.fillStyle = '#211523'; g.beginPath(); g.ellipse(c.x, c.y - 1, 19, 5, 0, 0, 7); g.fill(); g.restore();
   g.imageSmoothingQuality = 'high';
-  g.drawImage(R.im, col * FW, ROW[c.dir] * FH, FW, FH, c.x - PX * s, c.y - PY * s, FW * s, FH * s);
+  const fr = frameRect(R, c.dir, col);
+  g.drawImage(R.im, fr.sx, fr.sy, fr.fw, fr.fh, c.x - PX * s, c.y - PY * s, fr.fw * s, fr.fh * s);
   if ($('ovl').checked) {
     g.fillStyle = '#ffd65a'; for (const t of c.trail) { g.beginPath(); g.arc(t[0], t[1], 2.2, 0, 7); g.fill(); }
     if (c.moving || c.finish > 0) { const p = planted(c); g.strokeStyle = '#28c8ff'; g.lineWidth = 1.5; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.stroke(); }
@@ -377,7 +385,7 @@ function runTest(name) {
   addEventListener('keydown', e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); });
   addEventListener('keyup', e => { keys[e.code] = false; });
   const q = new URLSearchParams(location.search); if (q.get('speed')) speed = +q.get('speed'); if (q.get('policy')) policy = q.get('policy'); if (q.get('rev') && data[q.get('rev')]) $('rev').value = q.get('rev');
-  mark(); reset(); window.F1 = { get A() { return A; }, get B() { return B; }, runTest, step, colOf, mk, get busy() { return !!script; }, data, reset, set speed(v) { speed = v; mark(); }, set policy(v) { policy = v; mark(); } };
+  mark(); reset(); window.F1 = { frameRect, get A() { return A; }, get B() { return B; }, runTest, step, colOf, mk, get busy() { return !!script; }, data, reset, set speed(v) { speed = v; mark(); }, set policy(v) { policy = v; mark(); } };
   requestAnimationFrame(frame);
 })();
 </script>

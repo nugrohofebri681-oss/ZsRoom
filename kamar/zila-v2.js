@@ -3,7 +3,8 @@
  * One renderer for every outfit. Outfit choice only picks an atlas; frame size, pivot,
  * scale, shadow and timing are identical for all of them (Character Art Bible v2):
  *   atlas  assets/karakter/zila/v2-temp/<outfit>.webp   (rows down,left,right,up;
- *          cols idle0 idle1 walk0..3; 224x272 frames, pivot (112,264), figure 246 px)
+ *          cols idle0 idle1 walk0..3; 224x272 frames, pivot (112,264), figure 246 px;
+ *          F1 V2: down/up frames 224x312 with the same pivot, see frameRect)
  *   Zila   95 world units tall, feet 7 u below P.y (same as every older room renderer)
  *   walk   phase from distance walked (15 u per phase = half a ~30 u step), so the feet do
  *          not slide at walk or run speed
@@ -60,11 +61,23 @@ const ZV2 = (() => {
   }
 
   // -------------------------------------------------------------- drawing
+  // frame geometry per direction (owner 2026-12-06): down/up frames are 224x312, left/right 224x272, the pivot is
+  // (112,264) in every frame, so the extra 40 px only extend BELOW the feet line and the character never shifts when
+  // the direction changes. Sheets list per-direction sizes in manifest.frames and row offsets in manifest.rowY;
+  // older sheets (one man.frame, uniform rows) keep working unchanged.
+  function frameRect(dir, col) {
+    const [fw, fh] = (man.frames && man.frames[dir]) || man.frame, [fw0, fh0] = man.frame;
+    const sy = man.rowY && man.rowY[dir] != null ? man.rowY[dir] : (ROWS[dir] ?? 0) * fh0;
+    return { sx: col * fw, sy, fw, fh };
+  }
+  // screen rect of a frame whose pivot stands on world point (x, y + FEET): independent of the frame height
+  function anchor(dir, col, x, y) {
+    const r = frameRect(dir, col), [px, py] = man.pivot, s = scale();
+    return { ...r, dx: x - px * s, dy: y + FEET - py * s, dw: r.fw * s, dh: r.fh * s };
+  }
   function blit(g, o, dir, col, x, y, clipBottom) {
     const im = atlas[o] || atlas.original; if (!im || !man) return false;
-    const [fw, fh] = man.frame, [px, py] = man.pivot, s = scale();
-    const sx = col * fw, sy = (ROWS[dir] ?? 0) * fh;
-    const dx = x - px * s, dy = y + FEET - py * s;
+    const { sx, sy, fw, fh, dx, dy } = anchor(dir, col, x, y), s = scale();
     g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     if (clipBottom !== undefined) { g.beginPath(); g.rect(dx - 10, dy - 10, fw * s + 20, clipBottom - dy + 10); g.clip(); }
     g.drawImage(im, sx, sy, fw, fh, dx, dy, fw * s, fh * s);
@@ -164,6 +177,6 @@ const ZV2 = (() => {
   return {
     ready, get manifest() { return man; }, outfit, frameOf: () => frameOf(P), sit, standUp, SEATS,
     get seat() { return st.seat; }, get dist() { return st.dist; }, set dist(v) { st.dist = v; st.lx = P.x; st.ly = P.y; }, set clock(v) { st.idleT = v; },
-    debugDraw: (g, o, dir, col, x, y) => blit(g, o, dir, col, x, y),
+    debugDraw: (g, o, dir, col, x, y) => blit(g, o, dir, col, x, y), frameRect, anchor,
   };
 })();

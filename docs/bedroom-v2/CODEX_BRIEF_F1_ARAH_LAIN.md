@@ -34,7 +34,7 @@ Struktur `base/`, `bukti/`, `manifest.json`, `LAPORAN.md` sama dengan R3.1.
 
 Kontrak sama dengan kiri:
 
-- kanvas 224×272, pivot (112, 264), figur 246 px = 95 u;
+- kanvas 224×272 untuk kanan, **224×312 untuk bawah dan atas** (disetujui pemilik 2026-12-06); pivot (112, 264) dan figur 246 px = 95 u di keempat arah;
 - siklus 60 u, 5 u per cel, 110 u/s (Shift 165 u/s);
 - manifest per cel berisi `support` dan `contact`, plus blok `stop` dengan jarak maju yang diukur
   dari art; `approved: false`.
@@ -125,13 +125,26 @@ Sumbu Y diukur berbeda dari arah samping (`F1_R3_REVIEW.md` §13 D):
   mengukur kaki ayun pada kiriman pertama dan baru meminta sisipan kalau memang perlu.
 - **Balik arah bawah↔atas** ditangani Claude di controller. Jangan menambah cel putar tanpa diminta.
 
-**Catatan kanvas (2026-12-06, menunggu keputusan pemilik).** Kaki tumpu yang diam di dunia dengan root di tengah
-kedua kaki menempatkan sol depan saat kontak 15 u (39 px) di bawah pivot, di baris 303. Kanvas 224×272 hanya
-menyisakan 8 px di bawah pivot (`F1_R3_REVIEW.md` §14 A). Jadi **jangan memendekkan langkah supaya muat**
-(itu yang membuat R2 meluncur 2,5 u per cel), dan **jangan memindah pivot**. Usulan Claude adalah kanvas
-bawah/atas **224×312** dengan pivot tetap (112, 264). Sketsa dan pose boleh dikerjakan di ukuran itu. Kirim
-cel final setelah pemilik memutuskan. Audit sudah menangani tinggi kanvas mana pun dan menandai sol yang
-terpotong.
+**Kanvas bawah/atas: 224×312 (disetujui pemilik 2026-12-06). Produksi dibuka: bawah dulu, lalu atas.**
+
+- **Semua** cel bawah dan atas (idle, walk, start, settle, stop) berukuran 224×312. Validator `--r31` menolak
+  224×272 untuk arah ini. Kiri dan kanan tetap 224×272 dan **tidak disentuh** (beku, checksum dijaga).
+- Pivot tetap (112, 264), sama dengan arah samping. Tambahan 40 px hanya ada **di bawah** garis kaki. Idle tetap
+  berdiri dengan sol di baris 264. Kepala, rambut, dan proporsi sama persis dengan kiri/kanan: jangan
+  digeser, diskalakan, atau dipanjangkan untuk mengisi kanvas.
+- Root di tengah kedua kaki. Saat kontak, sol depan sekitar 15 u (39 px) di bawah pivot, yaitu baris
+  ±303, dan sol belakang sekitar 15 u di atasnya. **Jangan memendekkan langkah, jangan memindah pivot, jangan
+  mengorbankan kontak.** Sisakan ≥ 4 px transparan di tepi bawah: validator menolak sol yang menyentuh margin.
+- Kaki tumpu diam di dunia: sol tumpu bergeser 5 u (13 px) per cel melawan root, ±1 u. Angkat kaki ayun
+  maksimal sekitar 6 px.
+- Gerbang: `check_frames.py --r31` dan `motion_audit.py --r31 --gate`. Gerbang sumbu Y meliputi:
+  - kaki tumpu meluncur ≤ 1 u, dan bergeser ke samping ≤ 1 u;
+  - kaki ayun mundur ≤ 6 px;
+  - langkah rata;
+  - tidak ada sol yang terpotong.
+
+  Angkat kaki dan kerataan ayun baru dilaporkan. Claude mengkalibrasinya di 1× pada kiriman pertama.
+- Laporkan hasil kedua gerbang di `LAPORAN.md`, termasuk kegagalan yang menurutmu kesalahan alat.
 
 Gerbang tetap seperti di atas. Kalau audit gagal karena alat belum menangani sumbu Y, tulis di
 `LAPORAN.md`; Claude yang memperbaiki alat, bukan art.

@@ -1,29 +1,34 @@
-# F1 Atas · Paket review
+# F1 UP · Revisi artwork R2
 
-Baseline Claude `2fc35ab`. **24 cel PNG RGBA 224×312** dengan pivot (112,264) dan skala figur 246 px = 95 u. Paket memuat 12 walk, 2 idle, 2 start, 4 settle, dan 4 stop. Siklus 60 u, 5 u per cel, 110 u/s. Shift 165 u/s diuji sebagai mode cepat. Anatomi L di separuh kiri layar. `approved:false`.
+Kontrak R2 9bf6534 dan renderer Claude 7a1aaff. Paket berisi **28 PNG RGBA 224×312** dengan pivot (112,264), 12 walk, 2 idle, 2 start, 4 settle, 4 stop dan 4 K4 (37,5 ms per sisipan). Skala 246 px = 95 u. Animasi 110 u/s dengan siklus 60 u. Status approved:false.
 
-Artwork HD 2D dibuat dengan imagegen bawaan dari turnaround F1, dengan pose penuh dan sumber terpisah di `source/`. Kepala dan ekspresi mengikuti idle kanonik. Idle memakai gambar F1 dengan 40 px transparan tambahan di bawah. Cat pose dilokalisasi ke lengan, paha, dan sepatu agar kontak dapat diregistrasikan tanpa memindahkan pivot. Pada dua cel kontak, telapak belakang diregistrasikan dengan selisih satu piksel agar pencarian tumpuan pada pasangan cel membaca kaki anatomis yang benar. Langkah depan dan siklus mengikuti kontrak.
+Cel 0, 2, 5, 6, 8 dan 11 mendapat lukisan ulang kaki dengan kulit di bawah rok, bentuk lutut dan betis, serta sol berbayang. Pada cel 1 dan 7, batas sol dan area buram diganti dengan cat yang lebih tajam. Settle-L-0 mendapat kontur kaki utuh. Empat cel K4 a/b membagi penarikan kaki ayun menjadi beberapa tahap. Sepatu tumpu tetap di baris stop-0. Stop-0/1 serta cel di luar brief identik dengan commit R1 887234b. Checksum kiri dan kanan cocok.
 
-- [Contact sheet 24 cel](bukti/contact-sheet.png)
-- [Animasi 1× pada 110 u/s](bukti/jalan-berhenti-110-1x.webp) · [Mode cepat 165 u/s](bukti/jalan-berhenti-165-1x.webp)
-- [Validator struktur](bukti/structure.txt) · [Audit gerak](bukti/motion.txt) · [Data detail](bukti/motion.json)
-- [Uji preview Chromium](bukti/browser.json) · [Checksum F1 horizontal](bukti/freeze.txt)
+Sumber ilustrasi R1 tersedia di source/. Dua lembar imagegen R2 disimpan apa adanya di source/r2/. Cat kedua kaki diregistrasikan secara lokal untuk mempertahankan kontak dan membersihkan sambungan di bawah rok. Pergeseran terbesar posisi telapak dalam 9 cel yang direvisi adalah 0.5 px.
 
-## Hasil
+## Bukti review
+
+- [Contact sheet 28 cel](bukti/contact-sheet.png)
+- [Perbandingan setiap cel yang diubah](bukti/avant-apres.png) · [Skala 1× dengan lantai kamar](bukti/avant-apres-1x.png). Cel K4 baru dibandingkan dengan stop-0 asli.
+- [Animasi kamar 1×](bukti/jalan-berhenti-110-1x.webp). Keempat kolom melepas input pada fase yang tercantum.
+- [Struktur](bukti/structure.txt) · [Audit gerak](bukti/motion.txt) · [Data audit](bukti/motion.json) · [Tarikan K4 per cel](bukti/k4-per-cel.json)
+- [Kontak sebelum/sesudah](bukti/registrasi-telapak.json) · [Checksum PNG, sumber, dan manifest](bukti/checksums.sha256) · [Freeze kiri/kanan](bukti/freeze.txt)
+- [Matriks pelepasan di kamar](bukti/browser.json) · [Regresi renderer kamar](bukti/regresi-kamar.txt)
+
+## Hasil pengujian
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| Struktur resmi | 24/24 |
-| Audit resmi `--r31 --gate 110` | Lulus |
-| Pergeseran tumpuan di dunia / lateral | 0.37 u / 0.58 u |
-| Panjang langkah dan telapak terbawah | 30.00 / 30.00 u. Baris 303. |
-| Pergeseran mundur kaki ayun di siklus jalan | 0.00 u |
-| Perkiraan angkatan kaki | L 3.0 px / R 3.0 px |
-| Pop saat stop / jarak penuh / lepas → idle | 1.96 u / 14.54 u / 0.294 s |
-| Renderer preview Claude | 24 pelepasan pada dua kecepatan dan 12 fase, dari mulai hingga idle. Canvas diambil dari atlas per arah, ukuran 224×312. |
+| Struktur PNG --k4 | 28/28 lulus |
+| Selip longitudinal / lateral kaki tumpu | 0.37 u / 0.39 u |
+| Langkah L/R | 30 / 30 u |
+| Tarikan kaki ayun saat berhenti, 1.200 titik simulasi | 6.57 u dari batas 9 u |
+| Selisih Y telapak K4 terhadap stop-0 | 0.00 u |
+| Pergeseran tapak tampak saat berhenti | 1.57 u |
+| Jarak berhenti maksimum dalam simulasi | 14.54 u dari batas 15 u |
+| Maksimum waktu lepas → idle pada 110 u/s dalam simulasi | 0.334 s |
+| Renderer kamar Chromium | 20/20 lolos. Matriks tambahan mencakup 24 pelepasan pada 110 dan 165 u/s dan semuanya kembali ke idle. Cel K4 tampil pada 6 pelepasan pada 110 u/s. Kasus sampel terlama pada kecepatan ini 0.333 s. |
 
-Uji vertikal resmi mengukur kontak dan melaporkan estimasi angkatan, tetapi belum mengukur tarikan kaki ayun saat masuk stop seperti gerbang K4 samping. Cel K4 vertikal menunggu kalibrasi Claude. Review visual perlu memeriksa apakah perspektif paha dan betis pada langkah terpanjang serta gerak lengan saat berhenti terbaca natural di 1×. Uji perangkat fisik dan controller kamar masih menjadi bagian dari integrasi Claude.
+Gerbang resmi **lulus**, termasuk pullback K4, waktu henti, dan total perjalanan.
 
-Audit gabungan DOWN↔UP lulus. Pergeseran telapak saat berbalik mencapai 1,35 u dengan aturan pencocokan sol layar ([log](bukti/down-up-audit.txt)). Pada preview 1×, paha dan betis pada beberapa pose rentang terpanjang masih tampak lebih lurus daripada saat idle. Periksa foreshortening dan perpindahan bobot dari belakang saat review.
-
-Preview resmi bisa dimuat dengan membangun sheet dari `python3 tools/zila-v2/f1_review_build.py --r31 art/submissions/bedroom-v2-f1-up/base --tag f1up`, lalu membuka `tools/zila-v2/f1-preview.html?rev=f1up` lewat server repo. Tekan panah atas.
+Kontras ukuran sepatu dekat dan jauh masih terlihat pada pose paling panjang. Review visual perlu memeriksa perpindahan bobot dan ayunan lengan saat K4. Pengujian ini memakai renderer kamar pada fixture lokal. Pengujian Android fisik dan persetujuan visual masih terbuka.

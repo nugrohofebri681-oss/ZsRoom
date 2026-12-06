@@ -4,7 +4,7 @@
 // 60 fps with the keys held, render() draws the real frame, and a 150x150 u window around Zila is cropped per frame.
 //   node tools/zila-v2/f1_room_evidence.cjs <frames-out-dir> [rev]   (then f1_room_evidence.py builds strips and GIFs)
 // Sequences: per direction idle -> start -> walk -> release -> stop -> idle (normal and Shift), and the 12 turns
-// (walking a, press b). Portrait phone screenshots of the bottom of the room check camera clipping.
+// (walking a, press b), and <dir>-k4: release in walk cel 3 + 0.3 (rear-anchored stop, K4 cels). Portrait phone screenshots of the bottom of the room check camera clipping.
 const fs = require('fs'), path = require('path');
 const serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const OUT = path.resolve(process.argv[2] || 'f1-room-frames'), REV = process.argv[3] || 'f4';
@@ -22,9 +22,11 @@ const OUT = path.resolve(process.argv[2] || 'f1-room-frames'), REV = process.arg
   const seqs = [];
   for (const d of ['down', 'left', 'right', 'up']) for (const shift of [false, true]) seqs.push({ name: `${d}${shift ? '-shift' : ''}`, a: d, b: null, shift });
   for (const a of ['down', 'left', 'right', 'up']) for (const b of ['down', 'left', 'right', 'up']) if (a !== b) seqs.push({ name: `turn-${a}-${b}`, a, b, shift: false });
+  // rear-anchored stop (release in walk cel 3 at 0.3 of the cel: the K4 path and the longest stop)
+  for (const d of ['down', 'left', 'right', 'up']) seqs.push({ name: `${d}-k4`, a: d, b: null, shift: false, release: 60 + 3 * 5 + 1.5 });
   const meta = [];
   for (const s of seqs) {
-    const fr = await p.evaluate(({ a, b, shift }) => {
+    const fr = await p.evaluate(({ a, b, shift, release }) => {
       const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' }, AXK = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] };
       const clear = () => { for (const k of Object.values(KEYS)) keys[k] = false; keys.ShiftLeft = false; };
       const line = (x, y, d, n) => { for (let u = 0; u <= n; u += 3) if (blocked(x + AXK[d][0] * u, y + AXK[d][1] * u)) return false; return true; };
@@ -43,7 +45,8 @@ const OUT = path.resolve(process.argv[2] || 'f1-room-frames'), REV = process.arg
       for (let i = 0; i < 6; i++) { update(1 / 60); grab('idle'); }
       keys[KEYS[a]] = true; keys.ShiftLeft = shift;
       const walkF = b ? 50 : 70;
-      for (let i = 0; i < walkF; i++) { update(1 / 60); grab('jalan'); }
+      if (release) { let n = 0; while (n++ < 300) { update(1 / 60); grab('jalan'); const c = ZF1.state; if (c.moving && !c.trans && c.dist >= release) break; } }
+      else for (let i = 0; i < walkF; i++) { update(1 / 60); grab('jalan'); }
       if (b) { keys[KEYS[a]] = false; keys[KEYS[b]] = true; for (let i = 0; i < 30; i++) { update(1 / 60); grab('belok'); } keys[KEYS[b]] = false; }
       else { keys[KEYS[a]] = false; }
       for (let i = 0; i < 40; i++) { update(1 / 60); grab('berhenti'); }

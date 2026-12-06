@@ -76,7 +76,22 @@ const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass
         const m = Math.round(.5 * fps), A = xs[xs.length - 1 - m], B = xs[xs.length - 1];
         speed.push({ v, fps, a, us: +(Math.hypot(B[0] - A[0], B[1] - A[1]) / (m * dt)).toFixed(1) }); clear();
       }
-      clear(); return { O, miss, rows, base, speed };
+      // variable frame timing: seeded random dt 8-50 ms (120 Hz to 20 fps drops), walk, release at any cel, press another way
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const jit = [];
+      for (const v of [110, 165]) for (const a of dirs) for (const b of [null, ...dirs.filter(q => q !== a)]) for (let k = 0; k < 12; k += 1) {
+        place(a, b ? a + b : a); hold(a); keys.ShiftLeft = v > 110; let n = 0, root = 0, skipped = 0, seen = new Map(), px = P.x, py = P.y;
+        const tick = () => { const dt = .008 + rnd() * .042; update(dt); const c = ZF1.state;
+          root = Math.max(root, Math.hypot(P.x - px, P.y - py) - v * dt); px = P.x; py = P.y;
+          if (c.trans && c.trans.dur) { const id = c.trans; if (!seen.has(id)) seen.set(id, new Set()); seen.get(id).add(c.trans.ci); } };
+        while (n++ < 400) { tick(); const c = ZF1.state; if (c.moving && !c.trans && c.dist >= 60 + 5 * k) break; }
+        hold(null); keys.ShiftLeft = v > 110; for (let i = 0; i < 4 + (k % 5); i++) tick();
+        if (b) { hold(b); keys.ShiftLeft = v > 110; for (let i = 0; i < 25; i++) tick(); hold(null); }
+        for (let i = 0; i < 40; i++) tick();
+        for (const [T, cs] of seen) for (let i = 0; i < T.dur.length; i++) if (!cs.has(i) && T.ci >= i) skipped++;
+        jit.push({ v, a, b, k, root: +root.toFixed(2), skipped, end: P.dir, idle: !P.moving && ZF1.col() <= 1 });
+      }
+      clear(); return { O, miss, rows, base, speed, jit };
     }, { SH });
     const turns = JSON.parse(require('fs').readFileSync(path.join(ROOT, `docs/bedroom-v2/f1-review/motion-${REV}.json`))).transitions.turns;
     ok('titik awal dengan jalur bebas untuk tiap arah dan pasangan', !R.miss.length, { tidakAda: R.miss, contoh: [R.O.up, R.O.left] });
@@ -98,6 +113,9 @@ const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass
     ok('reaksi ≤ 150 ms + 2 frame', !slow.length, { maks: Math.max(...M.map(r => r.react || 9)), contoh: slow.slice(0, 3).map(r => [r.a, r.b, r.k, r.delay, r.v, r.fps, r.react]) });
     ok('berakhir berjalan ke arah baru; kolom sheet selalu valid', M.every(r => r.endDir === r.b && r.endMv && !r.badCol), M.filter(r => !(r.endDir === r.b && r.endMv)).slice(0, 3));
     const sBad = R.speed.filter(s => Math.abs(s.us - s.v) > s.v * .03);
+    const J = R.jit, jb = J.filter(r => r.root > 5.5 + 1e-6 || r.skipped || r.end !== (r.b || r.a) || !r.idle);
+    ok(`waktu frame acak 8–50 ms (${J.length} kasus: berhenti dan belok, 110/165): root ≤ 1 frame + 5,5u, tidak ada cel transisi/K4 terlewat, berakhir idle ke arah benar`, !jb.length,
+       { maxRootLebihU: Math.max(...J.map(r => r.root)), gagal: jb.length, contoh: jb.slice(0, 3) });
     ok('kecepatan 110/165 u/s ±3% di 60/30 fps, empat arah', !sBad.length, { contoh: R.speed.filter((s, i) => i % 4 === 0), gagal: sBad });
 
     // ---------------------------------------------------------------- walls, busy, head height

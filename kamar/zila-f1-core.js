@@ -129,7 +129,8 @@ function ZilaF1Core(env) {
         log(`${c.r.toUpperCase()} lepas di cel ${c.fin.k0}: jalan ${ne.to.toFixed(1)}u ke cel ${ne.e} lalu ${ne.kind}-${ne.x}` + (row ? ` (pop terlihat ${row.visiblePopU}u)` : ''));
         c.pops.push({ type: 'stop', cel: c.fin.k0, u: row ? row.visiblePopU : null, overshootU: +ne.to.toFixed(2), kind: 'visible' }); }
       const f = c.fin, shown0 = c.disp;   // walk cel on screen in the previous frame
-      if (f.to > 1e-6) { const d = Math.min(f.to, ease(v, f.to, f.total) * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; f.to -= d; track(c, false); if (f.to > 1e-6) return; }
+      let spare = dt;   // part of this frame not needed to reach the entry: credited to the first transition cel below
+      if (f.to > 1e-6) { const sv = ease(v, f.to, f.total), d = Math.min(f.to, sv * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; f.to -= d; spare = dt - d / sv; track(c, false); if (f.to > 1e-6) return; }
       // contact-based entry: the walk cel the plan shows last (the one whose span holds the entry root) must be on screen
       // for at least one frame before the first transition cel. A long frame can carry the root from an earlier cel straight
       // to the entry; then show that walk cel at the entry root for one frame (its planted shoe is where the plan puts it).
@@ -141,6 +142,10 @@ function ZilaF1Core(env) {
       if (f.kind === 'settle' && f.total > 1e-6) c.dist = Math.round(c.dist / per(c)) * per(c);   // settle: exactly on the cel onset (float residue)
       if (f.kind === 'stop') { startStop(c, f.x, f.e, f.rear); log(`${c.r.toUpperCase()} stop-${f.x} di cel ${f.e} (akar maju ${simOf(c).stopCels.rootAdvanceU[f.x][1]}u)`); }
       else { startSettle(c, f.x, f.e); log(`${c.r.toUpperCase()} settle-${f.x} dari cel ${f.e} (akar tetap)`); }
+      // the transition started part-way through this frame (the walk-out reached the entry early in it): its clock starts
+      // there, not at the next frame. The first cel is still on screen this frame and cels never skip (advanceCel), so
+      // this only removes up to one frame of dead time (release -> idle now tracks the simulation instead of +1 frame)
+      if (env.policy === 'new' && c.trans && f.total > 1e-6) c.trans.t = Math.max(0, Math.min(spare, c.trans.dur[0] - 1e-6));
       c.fin = null; return;
     }
     if (want) { c.fin = null; }

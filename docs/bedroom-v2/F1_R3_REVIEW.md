@@ -958,3 +958,146 @@ terbit, tidak disentuh), dan cabang `preview-f1-r3-left-review` tidak punya host
 2. Uji di HP fisik oleh pemilik.
 3. Persetujuan art (`approved:false`) dan merge tetap keputusan pemilik. Tidak ada yang di-merge ke `main`.
 4. Utang teknis lama: Shift masih memakai siklus jalan, karena siklus lari belum ada (F2).
+
+## 17. F1 vertikal R2 (DOWN `46acb98`, UP `a0206b9`): tinjauan akhir (2026-12-06)
+
+R2 diambil langsung dari kedua commit itu (merge `81534dd`, `780eb7a`). Masing-masing hanya mengubah folder
+kirimannya sendiri. Freeze kiri/kanan tetap utuh.
+
+Rev `f4` dibangun ulang dari R2 dengan kolom K4 di keempat arah (`--k4`). Rev R1 disimpan sebagai `f4r1`
+(`?f1rev=f4r1`) untuk pembanding.
+
+### A. Kualitas artwork
+
+**Atas: lolos, dengan satu sisa kecil.**
+- Kaki tumpu walk 2/5/8/11 sekarang punya kulit, lutut, dan kaus kaki bergaris. Di strip kamar 1×
+  (`kamar-1x/up.webp`) tidak ada lagi kaki tongkat atau kedip warna.
+- Kaki depan walk 0/6 masih cukup lurus, tetapi lututnya terbaca.
+- Sisa: **walk-up-3, kaki kanan, masih berupa tabung polos dengan sepatu buram.** Tidak tercantum di brief R1,
+  jadi saya catat sebagai perbaikan yang disarankan.
+- K4 atas bersih. Ayunan lengan mereda dari a ke b, dan berat badan bergeser ke tengah.
+
+**Bawah: hampir lolos, tetapi masih ada sambungan persegi.**
+- Yang sudah benar:
+  - start-down-1 utuh;
+  - kaki belakang tidak lagi terangkat seperti berbaris;
+  - walk-10 dan settle-L/R-0 bersih;
+  - stop-R-a/b bersih.
+- **Gigitan transparan persegi di sepatu depan dan takik di lutut atau sepatu belakang** masih ada di
+  **walk-down-11, stop-down-L-a, dan stop-down-L-b**. Di 1× ukurannya sekitar 2×2 px dan lantai terlihat
+  menembus.
+- Ini ditemukan lewat pemindaian tepi alfa lurus (≥ 6 px tanpa antialias) pada semua cel R1/R2, lalu
+  dikonfirmasi dengan zoom.
+- Kontras ukuran sepatu dekat dan jauh, yang disebut Codex, masih wajar untuk perspektif depan.
+
+### B. Waktu berhenti bawah 0,363 s, batas 0,350 s: penyebab pasti
+
+Waktu ini dihitung dari dua bagian: jalan keluar setelah tombol dilepas (melambat dari v ke 0,45 v, sesuai
+kontrak renderer) ditambah 75 ms per cel transisi (cel K4 masing-masing 37,5 ms). Jalur terburuk adalah lepas di
+walk cel 3 pada 0,3 cel, lalu berhenti dengan tumpu belakang.
+
+| | Bawah | Atas | Kiri / kanan |
+|---|---|---|---|
+| Entri stop | walk cel **5** | walk cel 4 | walk cel 4 |
+| Jalan keluar | 10,82 u | 8,50 u | 8,50 u |
+| Waktu (simulasi) | **0,363 s** | 0,334 s | 0,334 s |
+| R1 tanpa K4 | 0,288 s | — | 0,259 s |
+
+- **K4 menambah 75 ms di semua arah.** Bawah gagal karena entrinya jatuh satu cel lebih jauh.
+- **Entri di cel 4 butuh sol belakang stop-X-0 dalam toleransi pop 2,0 u di ujung cel itu.**
+
+| Arah | Sol belakang stop-0 | Pop di ujung cel 4 |
+|---|---|---|
+| Atas | −11,59 u (−30 px) | 1,57 u |
+| Kiri | −11,97 u (−31 px) | 1,95 u |
+| **Bawah** | **−12,36 u (−32 px)** | **2,34 u: meleset 0,34 u, kurang dari 1 px** |
+
+**Controller.** Perencana sudah memilih entri paling awal yang sah. Fase, kuantisasi, maupun jeda idle tidak bisa
+menurunkan angka simulasi tanpa mengubah kontrak. Tuas yang tersedia semuanya bagian kontrak:
+- toleransi pop 2,0 u;
+- perlambatan 0,45 v (brief renderer Codex);
+- durasi K4 37,5 ms;
+- melewati K4 (tarikan kaki kembali 11,59 u, lebih dari 9 u).
+
+Tidak ada yang saya ubah.
+
+**Yang saya perbaiki di renderer** (tanpa mengubah kecepatan, geometri, pivot, art, atau ambang):
+- Sisa frame saat jalan keluar mencapai entri dulu dibuang. Sekarang sisa itu dikreditkan ke cel transisi
+  pertama.
+- Cel pertama tetap tampil di frame itu, dan cel tidak pernah terlewat.
+- Hasil di kamar (lepas → idle):
+
+| | 60 fps sebelum → sesudah | 30 fps | 120 fps |
+|---|---|---|---|
+| Atas / kiri / kanan | 0,350 → 0,333 s | 0,333 s | 0,342 s |
+| Bawah | 0,383 → 0,367 s | 0,367 s | 0,367 s |
+
+Renderer sekarang mengikuti simulasi dalam satu frame.
+
+**Solusi tanpa mengubah kontrak: geser sol belakang bawah 1 px ke depan** di stop-down-L/R-0/a/b. Uji pada
+salinan sementara, yang bukan art dan tidak di-commit:
+
+| Pergeseran | Waktu | Jarak berhenti | Tarikan K4 | Pop | Gerbang |
+|---|---|---|---|---|---|
+| 1 px | 0,334 s | 14,91 u | 6,57 u | 1,96 u | Semua lolos |
+| 2 px | — | 15,31 u (batas 15) | — | — | Gagal, karena maju stop-1 bawah 3,86 u lebih panjang dari atas 3,09 u |
+
+Jadi **tepat 1 px**. Permintaan ke Codex ada di
+[`CODEX_BRIEF_F1_VERTIKAL_R3.md`](CODEX_BRIEF_F1_VERTIKAL_R3.md), bersama perbaikan sambungan di bagian A.
+
+### C. Kualitas gerak (1×, kamar asli)
+
+- **Bawah dan atas.** Jalan, mulai, dan berhenti utuh, tanpa kedip.
+- **K4 di kamar.** Kaki ayun turun bertahap melalui a lalu b, lalu stop-0 dan stop-1. R1 langsung lompat ke stop-0.
+  Pembanding ada di `kamar-1x/banding-r1-r2-{down,up}{,-k4}.webp`.
+- **Belok tegak lurus.** Terbaca sebagai belok seketika: tinggi badan dan kepala tetap.
+- **Kamera potret.** Kaki dan kepala tidak terpotong di batas bawah kamar.
+
+### D. Kepatuhan teknis
+
+| Gerbang resmi (`--k4`, 110 u/s) | Bawah | Atas |
+|---|---|---|
+| Struktur 28 PNG 224×312 | Lolos | Lolos |
+| Selip / lateral tapak | 0,37 / 0,77 u | Lolos |
+| Langkah | 30/30 | 30/30 |
+| Tarikan K4 (≤ 9 u) | 6,57 u | 6,57 u |
+| Jarak berhenti (≤ 15 u) | 14,88 u | Lolos |
+| Waktu lepas → idle (≤ 0,350 s) | **0,363 s, GAGAL** | 0,334 s |
+
+Kegagalan `manifest ... metadata missing` pada rev gabungan `f4` muncul karena rev itu dibangun dari folder
+symlink tanpa manifest. Setiap kiriman tetap punya manifest sendiri.
+
+**Regresi dengan art R2 dan perubahan renderer, semua lolos:**
+
+| Uji | Hasil |
+|---|---|
+| `test-f1-room` | **21/21**. Uji baru: waktu frame acak 8–50 ms, 384 kasus berhenti dan belok, tanpa cel K4 terlewat |
+| `test-f1-turns` | f4 12/12, lr 12/12 |
+| `test-r31` | 44/44 |
+| `test-f1-reverse` | 8/8 |
+| `test-f1-preview` | 31/31 |
+| `test-f1-frames` | 15/15 |
+| `test_vertical_audit` | 27/27 |
+| `test-bedroom` | 130/130 |
+| `og-room-smoke`, `og-album` | Lolos |
+| `f1_freeze --check` | Utuh |
+
+### E. Android
+
+- Kontrol sentuh (joystick, RUN, A, ketuk lantai) dan kamera potret sudah diuji di emulasi (`test-f1-room`).
+- **Belum diuji di HP fisik.** Belum ada URL pratinjau yang terverifikasi, jadi caranya tetap build lokal (§16 F).
+  Bandingkan `?f1rev=f4` (R2) dengan `?f1rev=f4r1` (R1).
+
+### F. Keputusan pembekuan
+
+**Belum diusulkan untuk keempat arah.** Bawah masih gagal satu gerbang resmi (0,363 s) dan masih punya tiga cel
+dengan sambungan persegi.
+
+Usulan:
+1. Codex mengirim R3 (brief di atas, kecil): 3 cel sambungan, ditambah geser 1 px di 6 cel bawah, ditambah
+   walk-up-3 yang disarankan.
+2. Bila R3 lolos semua gerbang resmi dan tinjauan visual, saya usulkan **pembekuan F1 empat arah**.
+3. Atas sudah lolos semua gerbang resmi. Membekukannya sekarang adalah keputusan pemilik: bisa menerima walk-up-3
+   apa adanya, atau menunggu R3.
+
+`approved:true` dan merge ke `main` tetap menunggu persetujuan pemilik.

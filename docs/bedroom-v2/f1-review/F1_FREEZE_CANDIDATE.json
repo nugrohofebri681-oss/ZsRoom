@@ -1,0 +1,222 @@
+{
+ "status": "READY_FOR_OWNER_APPROVAL",
+ "approved": false,
+ "note": "Candidate record only. Freezing down/up (f1_freeze.py --write) and approved:true are owner decisions.",
+ "contract": {
+  "walkCels": 12,
+  "cycleU": 60,
+  "speeds": [
+   110,
+   165
+  ],
+  "pivot": [
+   112,
+   264
+  ],
+  "frames": {
+   "left": [
+    224,
+    272
+   ],
+   "right": [
+    224,
+    272
+   ],
+   "down": [
+    224,
+    312
+   ],
+   "up": [
+    224,
+    312
+   ]
+  },
+  "gates": {
+   "timeToIdleMaxS@110": 0.35,
+   "stopTotalU": 15,
+   "k4LegBackU": 9
+  }
+ },
+ "directions": {
+  "left": {
+   "package": "art/submissions/bedroom-v2-f1-r3-1-k4",
+   "artCommit": "ed277d8863c9f6d6e848c446783ce74dcc3c90af",
+   "manifestSha256": "5fa16461d48ff256c785d7c74b7f14fe71a395f9cfc830f81e73bf4b7c5b0907",
+   "manifestApproved": false,
+   "cels": {
+    "idle-left-0.png": "a0934ea54508647b473c4393ec82bba18703464a1af3e1ce147892201b73af4d",
+    "idle-left-1.png": "6b739dde06262c3c3fce102f674f7eed59d701e6738f7bd15e5177dfe6752ccc",
+    "settle-left-L-0.png": "2f14d3241aa95bcf69f026e610a5ebeefb741c866a20a7bbcbfcc0e8b0a9d9e7",
+    "settle-left-L-1.png": "a0934ea54508647b473c4393ec82bba18703464a1af3e1ce147892201b73af4d",
+    "settle-left-R-0.png": "bac9f985ee50dbc5a44ab2adb5302e06039a711fe3e7b6ee430418f453e48610",
+    "settle-left-R-1.png": "a0934ea54508647b473c4393ec82bba18703464a1af3e1ce147892201b73af4d",
+    "start-left-0.png": "2baa0a8ea47a55b83bccf03a17774f0a0f2e0b59e122b77cea7fa8780ea5df6b",
+    "start-left-1.png": "1ca99d2b83b6ddd3953c870617af5b4780910ef926d585ba32b73a35c4d1f710",
+    "stop-left-L-0.png": "717755d3c1bbdb097c5ed5747dab3613f6acdd176f123716e59cc65d238e31c7",
+    "stop-left-L-1.png": "a0934ea54508647b473c4393ec82bba18703464a1af3e1ce147892201b73af4d",
+    "stop-left-L-a.png": "54486d40e94c68750ff4a645fcc3d8d6ca48affdd4f63b1451303146b550ab67",
+    "stop-left-L-b.png": "630294ed548d7becbdcc499e60622781d807ebeaa1fe9dd2390e845ee465bd9d",
+    "stop-left-R-0.png": "ebf56c5d0ee84392403eaff4e59500f63a1c7eda44cb9d019ea633ef5b47c675",
+    "stop-left-R-1.png": "a0934ea54508647b473c4393ec82bba18703464a1af3e1ce147892201b73af4d",
+    "stop-left-R-a.png": "203539d22fd3730d44a00f6964a1b791bba7b99c5685db65b0d98913bd97ece6",
+    "stop-left-R-b.png": "64508c24afa817f4ae274bf64c2faf3046192c41a31e7920c8f2b55dfb74a800",
+    "walk-left-0.png": "6be8c3ccc0d5949cb68ef01998776aed4a4d79cc74d487350dd97048b01f52f3",
+    "walk-left-1.png": "90128da600deec48387f74833e03a5a9d929621c2506a822880f5ccfdda1f362",
+    "walk-left-10.png": "77c9c636cf972064e6ac522988a8882a59ab576de99e266dd2a9706df24af1be",
+    "walk-left-11.png": "751665f86da5926f6eb92a7a3403c3fff90353b294c74a62b5fb7836f4b0fb7e",
+    "walk-left-2.png": "b532b41904d680514e640d6f0762d4a524f916868553f3f93e27b90cdeb18131",
+    "walk-left-3.png": "1e28c8bc4e16a2e24f9105c3f586637ac9075305a6490443ccc4be0d6d189d62",
+    "walk-left-4.png": "45097359d3c9974d6746fc6442752204a52034d9d2d0546488a323c5d23ef7d6",
+    "walk-left-5.png": "771f03d238155e709bdc5fe6b2cfcfc44a16448cae5cb740171e584cc623ac3c",
+    "walk-left-6.png": "2779323801e25c9ef23b0b6916783828db3ddfa87e0946761823f2f7cc9a271a",
+    "walk-left-7.png": "ed0613f1ad470f5724f5c3add0712a0ce25ca1135083d1a5e20b71de97497a6c",
+    "walk-left-8.png": "4637d46917df75a4c6b0ce717207129eb0c3a8d1e5b1ab1c59888348385a4102",
+    "walk-left-9.png": "b3e2dc93676bbfebde53413d300bbfac144a1fcd3f9aa383ca3e1e44c8a15033"
+   },
+   "structure": "28 checks, 0 failing",
+   "motionGate": "PASS",
+   "stop": {
+    "timeToIdleMaxS@110": 0.334,
+    "timeToIdleMaxS@165": 0.298,
+    "travelMaxU": 14.36,
+    "k4LegBackMaxU": 8.88,
+    "visiblePopMaxU": 2.0
+   }
+  },
+  "right": {
+   "package": "art/submissions/bedroom-v2-f1-right",
+   "artCommit": "480ee21924926871f358278d3019b090f3b1ac9f",
+   "manifestSha256": "e5406d5485858c899aa4ab5338e9537f53529222631a943eac9b53518693d71c",
+   "manifestApproved": false,
+   "cels": {
+    "idle-right-0.png": "5bca902350d5e11e8228d221e911dd5e00ca18337d5c0870c79aed968e2a42b1",
+    "idle-right-1.png": "e720b29f6aa1d6c1c2c510589077557feeda5dccdd06d8a6f21173b36520a47f",
+    "settle-right-L-0.png": "f47d70478978294447dcc5fed7fc8a9fe732a0fe1a95692e7b04a1637882a964",
+    "settle-right-L-1.png": "960e8dfe06f850fe300088f8ea0377331975f40c6f2e14dc13b2c609e0322f21",
+    "settle-right-R-0.png": "8ba5ca751df2792de18c7efbe2f2e8358c3fe891bb1d443029af61fedb09e01c",
+    "settle-right-R-1.png": "7acb5ab0de5df751c17f8694736c5bf9c94109d9162da51973bf6e799d0dd8c5",
+    "start-right-0.png": "252620202893cd71afe67782c6c947fa901e6d017e6bf088edbb8045261e5352",
+    "start-right-1.png": "181763105c1e3f9c547b9c496e130ae5a9ec1af8d61aa889ee6e71f71c473b03",
+    "stop-right-L-0.png": "4bcda22ad19c0e88ab7bedcbbd999e7445823c2a4713e741f52827f1e4bc29c0",
+    "stop-right-L-1.png": "bbe0854a40f6963383e62c8b103b4b9417ba63ef6184029eec160bdd555bd1a3",
+    "stop-right-L-a.png": "5ab4a23fa8f2903aa078579aba90de04b70cb40dd5aef19e4494f8c6d896a698",
+    "stop-right-L-b.png": "ff33a8efe6f644e595922276fc486910546f2f56ab863e68e6b1908c4efe8c2b",
+    "stop-right-R-0.png": "de8bcd043f09ec1656b0611670c34b7c46a960f7fdc3e28ddc17abd67fd0a962",
+    "stop-right-R-1.png": "2dbc0aaa25692a8e59996a2983a004bda24fde7e2f725b9d909194ae116a2cf6",
+    "stop-right-R-a.png": "5358ec720eedac8ed1cd5623b75b2a8cc815ac09ba0c930510fd62102c5abace",
+    "stop-right-R-b.png": "2c6a26613d022c8e7e6b9e9dcf3eb91335853c72e07a92c7ba68653be8212e0d",
+    "walk-right-0.png": "5a45c6e61f4e9b69ea8ae605ca2974a08c2639025c6a427b3df08d1ad4974acc",
+    "walk-right-1.png": "bc2a13016c8e605112b6c786759632c932b4d39105bc2008ce73ff8b282f5d59",
+    "walk-right-10.png": "ff4182e71fd7b027eba61b955f9be66d346297d8f03f2c02532c4a903302b0fb",
+    "walk-right-11.png": "87941d0637bf0f4467d3f7530c64191f24b828c8775afd621235a518a6156ce4",
+    "walk-right-2.png": "c570edac17754a375b7ed7265290f254eb8407b31fe9528c9a24b257725846cc",
+    "walk-right-3.png": "fbad721df5f152bbb5a2de20d5426c4e10424074c87b26e11c03d450d1a158e8",
+    "walk-right-4.png": "339d137c3a03fae659c07e52700b002d49cd191f2112d711410f3d43df9bcf75",
+    "walk-right-5.png": "ecbd5a63935095ee2b8aafc84dfbe703eab5580592b669d7ea828755877903ad",
+    "walk-right-6.png": "a616ec5e5ae963096f6a5d4dcef9421964e07763a16f0b6029929de434d3b596",
+    "walk-right-7.png": "c94bc42a553a2e5e898745fbe73a16876ab2caa5b026e766ee031a8064b5aeae",
+    "walk-right-8.png": "b8ec517b11debaa64a348ada2b2542e793753a884bcff61816551656e3aeb793",
+    "walk-right-9.png": "fcb0c6a31ac18c553dc8eb05c15e21eee8cfa9698d84f06c0c5a2757b3378ac2"
+   },
+   "structure": "28 checks, 0 failing",
+   "motionGate": "PASS",
+   "stop": {
+    "timeToIdleMaxS@110": 0.334,
+    "timeToIdleMaxS@165": 0.298,
+    "travelMaxU": 14.36,
+    "k4LegBackMaxU": 8.88,
+    "visiblePopMaxU": 2.0
+   }
+  },
+  "down": {
+   "package": "art/submissions/bedroom-v2-f1-down",
+   "artCommit": "8a74f82ce6f97d47ec4bf5dc2070fae417d0c9d9",
+   "manifestSha256": "dc4191f6ed4ce43f193c260c3717e15288c62f7c64028ccebfc0ef25b5e2e5b0",
+   "manifestApproved": false,
+   "cels": {
+    "idle-down-0.png": "aa002660d381a7ddb955e4b81a2b13e1ca27a15f86bd49d034d5f7a999f29132",
+    "idle-down-1.png": "5625e1755f39b53ada1cc71174a8a4777df6f5c3a2e4497585634d9d9dff951f",
+    "settle-down-L-0.png": "73daae6f6f338906cdd2ad7af2b42068dcf50a2c529cd9477db6e85c7ae0cb22",
+    "settle-down-L-1.png": "aa002660d381a7ddb955e4b81a2b13e1ca27a15f86bd49d034d5f7a999f29132",
+    "settle-down-R-0.png": "72206039a092f33c26731b19bf9678a357e7363ee395396a0ff9b6e40b351818",
+    "settle-down-R-1.png": "aa002660d381a7ddb955e4b81a2b13e1ca27a15f86bd49d034d5f7a999f29132",
+    "start-down-0.png": "52d1dd82aa303634c0296c1663b8371cb943e05400d909989f981e8282e67148",
+    "start-down-1.png": "76aa99165f170a5d7eda6926b6d10497d15fd7f1eea9f76fc32e7c21be39d1ae",
+    "stop-down-L-0.png": "cb1ac87cba00bfde7cd73032139e832751fc376d5c4067c8029e3add40a647f2",
+    "stop-down-L-1.png": "aa002660d381a7ddb955e4b81a2b13e1ca27a15f86bd49d034d5f7a999f29132",
+    "stop-down-L-a.png": "c0913834daf5c840a779c84b062c66fdbabcac4def83201407a6a2d902fb084a",
+    "stop-down-L-b.png": "e4eda7163a324f76bf14e32f4e1dbb66b909d44234397a7ffc1cf72611c57caa",
+    "stop-down-R-0.png": "be100fae5974ba4c94c4088dd2e93e80f7d7d98903bbf8581aadcf2de15b42e7",
+    "stop-down-R-1.png": "aa002660d381a7ddb955e4b81a2b13e1ca27a15f86bd49d034d5f7a999f29132",
+    "stop-down-R-a.png": "28c9f03582e05561130b0db455084fd51b49af5e0d7c01910b0e019fa2e715ec",
+    "stop-down-R-b.png": "654af4d947d4e04de63750a2c05ddc094f9868731fc79cddd3218d08b5ee640c",
+    "walk-down-0.png": "27be4bad8c685b459d1d216f1ecebe74bb1bffc1a9f8d61f11f50947be26f3fd",
+    "walk-down-1.png": "20434ee4f981a9f90397e93d5a68171f2978a0e22813727c2725e3827d38e697",
+    "walk-down-10.png": "d01e88cef6167e260e20d3b2a3195f9f5cbdd52063933460e663720ecd0556f0",
+    "walk-down-11.png": "7d1829b25067d50f9a278a75506f03ed3ec2267e5328ea6a8f99e9e00a3d976d",
+    "walk-down-2.png": "65ec8cdd4dfed91eef7ab4bc0fd503457b3cb1e58fa29b8706eb86eaf5fc13e0",
+    "walk-down-3.png": "98c59c6dc64c9ffb9a7fdba9acd5a41c6bda4342b46ff57f7b04741c01d96da2",
+    "walk-down-4.png": "db109e7fc889b8fcf956469dd99940b70e44170c8e48016878eee35c463cc405",
+    "walk-down-5.png": "68a4216b25cca269653bffc4e5f410ee1e8f4c069b09794b57e2873d084b260e",
+    "walk-down-6.png": "6f497795613eff818fe9a19101b13faae8c2601254aa1545343db468d2beb50b",
+    "walk-down-7.png": "999e81c3cf517b7cec70925ba286758e18472a4c65f770ff8e35286097d1a423",
+    "walk-down-8.png": "f732dfab6287d97c1ad23f52681e40bbaf8324f020fd082bdbb90a8d7c4bd59b",
+    "walk-down-9.png": "f259838d6277f4aa17d7330ebd521476188aa9f7c290d60a7c89a481cf1d6044"
+   },
+   "structure": "28 checks, 0 failing",
+   "motionGate": "PASS",
+   "stop": {
+    "timeToIdleMaxS@110": 0.334,
+    "timeToIdleMaxS@165": 0.298,
+    "travelMaxU": 14.91,
+    "k4LegBackMaxU": 6.57,
+    "visiblePopMaxU": 1.96
+   }
+  },
+  "up": {
+   "package": "art/submissions/bedroom-v2-f1-up",
+   "artCommit": "869e5c6d737c0eb0fa23102e651ced5f5f70cbc1",
+   "manifestSha256": "043fa3341b79da6ca75b94160fffa42daf8d1e0adaee3b84fa33fadb25c20e1e",
+   "manifestApproved": false,
+   "cels": {
+    "idle-up-0.png": "9e496ea39b37169daea2e37d852e534f360f2a247771d2c652fe3c40f022cf5e",
+    "idle-up-1.png": "4f58ee11f8e47e1de5d7b2c6a671578e801c80c035ca75d211ce7af182d7e11d",
+    "settle-up-L-0.png": "08f5ac75b802eb173ce59ca8d579fceadb42e61b4611f073432bafdb2484e587",
+    "settle-up-L-1.png": "9e496ea39b37169daea2e37d852e534f360f2a247771d2c652fe3c40f022cf5e",
+    "settle-up-R-0.png": "fde21f9a234aa0d1821bac72c7d27fb8c6053425259e82c4af4344ac89c638f4",
+    "settle-up-R-1.png": "9e496ea39b37169daea2e37d852e534f360f2a247771d2c652fe3c40f022cf5e",
+    "start-up-0.png": "6389a98059cdfd58e6d409704818941eceb8d1bcc8f94a3d9ed3a91c1a87762e",
+    "start-up-1.png": "56ba9dce1acf69dda3e00257eae6995c009c7a16e694278ac8a598e7e332fd41",
+    "stop-up-L-0.png": "3d732f55d953c4548d630759b4633462f45a4a9479c982348245b1073a62036a",
+    "stop-up-L-1.png": "9e496ea39b37169daea2e37d852e534f360f2a247771d2c652fe3c40f022cf5e",
+    "stop-up-L-a.png": "ef3d584031a3f6e9af5431702d03609624ef0e384122d7e2a589298f88edf4de",
+    "stop-up-L-b.png": "3993620fe4159c45b35de3cb7f12be6ea0affb4d4b388f1b3483fdd26b9a3930",
+    "stop-up-R-0.png": "36829eab2ff83c34dd6515c2ab1e89fcda313d7e890b870296395066ea59467d",
+    "stop-up-R-1.png": "9e496ea39b37169daea2e37d852e534f360f2a247771d2c652fe3c40f022cf5e",
+    "stop-up-R-a.png": "a566eb7aad7cf76e1077afafe9094953d3f12b044c40b3e3a1ce1a022ef9c20c",
+    "stop-up-R-b.png": "5faa1f32543b099089f406b153fc359d2d38fee8c6098275853b002daa76022f",
+    "walk-up-0.png": "792802b8d7f703342e8cc475813262d572a2aefe46e8bdc9e47477b72156c34e",
+    "walk-up-1.png": "941a2d5079e3969011b328191726ffb3bbe2e26fa532af5848e52e3f38587b9c",
+    "walk-up-10.png": "f15d7f4ff22c740ab450bd47fee956630a209bd9b601b189046eb35233f03070",
+    "walk-up-11.png": "5b0d30c95db7304c44b8e0e16dd36c8268e49751af539d50c1de28a12dbb439f",
+    "walk-up-2.png": "89607cef46e840a5aa54d0ab40afc899d32546c3b4f24586597425804a694644",
+    "walk-up-3.png": "390e924303866ac79947ccf2ce3d298ea07dd051a4ef4c650783ce60f2074025",
+    "walk-up-4.png": "b34e85b876fab9d9aa01c15df3a0ac3862b0ada10364d3a83a985ce8c49bd2f7",
+    "walk-up-5.png": "c66cb2ee7fbcdb88bd9d580b73edaf719b8f4cbd51c6dc01d2cc9e32c46b0e32",
+    "walk-up-6.png": "b867b10a1d621149ba6fbcd7dd2a8c9ac592ad1735d039a7767e12282e208f6c",
+    "walk-up-7.png": "68317a7b56666521f039a5e051681c245efbb85a3841e54c2402bb30991cce74",
+    "walk-up-8.png": "afa20039d805e57a95e75f25c65b50a30e9e65e4a2275135c64a527386a8334e",
+    "walk-up-9.png": "95778db5ff7f3729765b632db1c1aaf7426b9d186829c09a16ac4a92b17db2a8"
+   },
+   "structure": "28 checks, 0 failing",
+   "motionGate": "PASS",
+   "stop": {
+    "timeToIdleMaxS@110": 0.334,
+    "timeToIdleMaxS@165": 0.298,
+    "travelMaxU": 14.54,
+    "k4LegBackMaxU": 6.57,
+    "visiblePopMaxU": 1.57
+   }
+  }
+ }
+}

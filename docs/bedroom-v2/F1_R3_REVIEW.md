@@ -1101,3 +1101,100 @@ Usulan:
    apa adanya, atau menunggu R3.
 
 `approved:true` dan merge ke `main` tetap menunggu persetujuan pemilik.
+
+## 18. F1 R3 (DOWN `8a74f82`, UP `869e5c6`): penerimaan akhir (2026-12-06)
+
+**Status: READY FOR OWNER APPROVAL.** `approved:false` tetap di keempat manifest. Tidak ada yang di-merge ke
+`main`, dan tidak ada revisi art baru yang diminta.
+
+### A. Integrasi
+
+- Kedua commit R3 di-fetch langsung dari hash-nya, lalu di-merge ke `claude/f1-r3-left-review`: `d3fed9e` (DOWN
+  `8a74f82`) dan `f8b97c3` (UP `869e5c6`). Isinya tidak diandaikan sudah ada di PR R1 yang lama.
+- `motion-f4.json` dan `sheet-f4.webp` dibangun ulang dari R3 dengan K4 di keempat arah. Rev lama tetap bisa
+  dibandingkan: `?f1rev=f4r1` untuk R1, `?f1rev=f4r2` untuk R2 (salinan baru), dan `?f1rev=lr`.
+- Kiri dan kanan tidak berubah. Pembekuan lama tetap utuh (`f1_freeze.py --check`).
+
+### B. Tinjauan visual di renderer kamar asli, 1×
+
+Bukti ada di `docs/bedroom-v2/f1-review/kamar-1x/`. Setiap arah punya strip normal, Shift, dan K4, ditambah 12
+belokan, perbandingan `banding-r1-r3-{down,up}{,-k4}.webp`, dan `potret-bawah-kamera.webp`.
+
+| Cel / hal | R2 | R3 |
+|---|---|---|
+| walk-down-11, stop-down-L-a/b: gigitan transparan di sepatu depan | ada | **hilang**, kontur sepatu bulat |
+| stop-down-L-a/b: takik di lutut kaki tumpu | ada | **hilang** |
+| Sol belakang stop-down-X-0 | baris 232 | baris 233 (tepat 1 px, sesuai brief) |
+| walk-up-3: kaki tabung polos | ada | **konsisten** dengan walk-up-2/4/9: lutut, kaus kaki bergaris, sepatu tajam |
+| Pecahan lepas, kontur lutut janggal | — | tidak ditemukan (pindai tepi alfa di 28 cel per arah) |
+
+Catatan kecil, **bukan pemblokir**: di walk-down-11 masih ada tambalan warna persegi sekitar 8×12 px di paha
+dalam kaki belakang (sheet, sekitar x 116, y 185). Pada skala kamar (1 u = 2,589 px sheet) ukurannya sekitar
+3×5 px layar dan warnanya menyatu, jadi tidak terlihat di 1×. Ini dicatat untuk putaran polish berikutnya. Karena
+tidak terlihat, ini tidak memenuhi syarat "cacat yang benar-benar terlihat", sehingga tidak ada revisi baru.
+
+### C. Validator resmi (dijalankan ulang secara independen)
+
+| Arah | check_frames `--k4` | motion_audit `--k4 --gate 110` | Lepas→idle @110 | @165 | Jarak berhenti | Tarikan K4 | Pop |
+|---|---|---|---|---|---|---|---|
+| Kiri | 28/28 | PASS | 0,334 s | 0,298 s | 14,36 u | 8,88 u | 2,00 u |
+| Kanan | 28/28 | PASS | 0,334 s | 0,298 s | 14,36 u | 8,88 u | 2,00 u |
+| **Bawah** | 28/28 | PASS | **0,334 s** (R2: 0,363) | 0,298 s | **14,91 u** | 6,57 u | 1,96 u |
+| Atas | 28/28 | PASS | 0,334 s | 0,298 s | 14,54 u | 6,57 u | 1,57 u |
+| Batas | — | — | 0,350 s | — | 15 u | 9 u | 2 u |
+
+- Checksum manifest: 0 mismatch di keempat paket. `approved:false` di keempatnya.
+- Waktu lepas→idle di renderer kamar (dengan kredit sisa frame) maksimal 0,342 s pada 30, 60, dan 120 fps untuk
+  semua arah.
+
+### D. Regresi
+
+| Suite | Hasil |
+|---|---|
+| test-r31 | 44/44 |
+| reverse | 8/8 |
+| preview | 31/31 |
+| frames | 15/15 |
+| belokan lr / f4 | 12/12, 12/12 |
+| test-f1-room | 21/21 (matriks 2.880 kasus: 12 pasang arah × 12 cel × lepas/belok × 110/165 u/s × 30/60 fps, jitter dt 8–50 ms, dinding, busy, kamera potret, joystick, ketuk lantai) |
+| vaudit | 27/27 |
+| test-bedroom (semua interaksi Bedroom V2) | 130/130 |
+| og-room-smoke, og-album | lulus |
+| cek-karakter | 10/10 |
+| f1_freeze `--check` | utuh |
+
+### E. Kandidat pembekuan empat arah
+
+- File: `docs/bedroom-v2/f1-review/F1_FREEZE_CANDIDATE.json`, dibuat dengan
+  `python3 tools/zila-v2/f1_freeze.py --candidate`.
+- Isinya, untuk tiap arah:
+  - sha256 dari 28 cel;
+  - sha256 manifest;
+  - commit art;
+  - hasil struktur dan gerbang gerak;
+  - metrik berhenti.
+- Statusnya `READY_FOR_OWNER_APPROVAL`, dengan `approved:false`.
+- Verifikasi: `python3 tools/zila-v2/f1_freeze.py --check-candidate`.
+- `F1_FREEZE.json` yang aktif sengaja tidak diubah: isinya tetap kiri dan kanan. Membekukan bawah dan atas adalah
+  keputusan pemilik:
+  ```
+  python3 tools/zila-v2/f1_freeze.py --write art/submissions/bedroom-v2-f1-r3-1-k4 art/submissions/bedroom-v2-f1-right art/submissions/bedroom-v2-f1-down art/submissions/bedroom-v2-f1-up
+  ```
+
+### F. Android
+
+- **Tidak ada URL pratinjau yang terverifikasi.** GitHub Pages hanya menerbitkan `main`, dan `main` tidak
+  disentuh.
+- Prosedur lokal ada di §16 F, memakai cabang `preview-f1-r3-left-review`. Cabang ini sekarang berisi R3:
+  - lewat komputer di Wi-Fi yang sama dengan `python3 -m http.server 8080 --bind 0.0.0.0`; atau
+  - langsung di HP dengan Termux.
+- Bandingkan `?f1rev=f4` (R3) dengan `?f1rev=f4r2` dan `?f1=0`.
+- **Belum diuji di HP fisik.** Kamera potret, joystick, dan ketuk lantai hanya diverifikasi lewat emulasi
+  Playwright (390×844, DPR 2, touch).
+
+### G. Yang tersisa (keputusan pemilik)
+
+1. Persetujuan art F1 empat arah (`approved:true`) dan pembekuan bawah/atas (perintah di E).
+2. Uji di HP Android fisik.
+3. Merge ke `main`.
+4. Opsional, putaran polish: tambalan sub-piksel di walk-down-11.

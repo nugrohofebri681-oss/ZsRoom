@@ -1599,3 +1599,12 @@ Permintaan pemilik (baseline `af79893`): beberapa outfit, terutama `black`, `mar
 - `tools/zila-v2/test-f1-frames.cjs`
 - baru: `tools/zila-v2/atlas_seams.py`, `tools/bedroom-v2/seam-evidence.py`
 - `tools/bedroom-v2/zila-abc-evidence.cjs` (varian dan metrik kepala/kaki/serpihan)
+
+## 25. Bedroom V2 1.0 RC1: penerimaan akhir dan persiapan rilis (2026-12-08)
+
+Pemilik menerima `74ac920` sebagai kandidat final. RC1 menambahkan tiga hal:
+- kecepatan jalan v2 dibatasi ke kamar; peta lain kembali seperti `main`;
+- atlas aman dari cache, dengan kunci isi `?v=` dan manifest yang selalu divalidasi ulang;
+- identitas rilis, ditampilkan lewat `?versi=1`.
+
+Tes baru `test-rc1.cjs` lolos 10/10 dan semua regresi lolos. Cabang integrasi `claude/bedroom-v2-1.0-integration` (tag `bedroom-v2-1.0-rc1`) membawa 86 file ke `main` lewat Draft PR, tanpa merge. Rincian, checklist HP, dan audit selisih terhadap `main` ada di `RELEASE_RC1.md`.

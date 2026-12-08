@@ -59,7 +59,7 @@ lines = ['# Metrik A / B / C (renderer kamar asli, 1×, 60 fps)', '',
          f"A (?zila=f1) identik dengan A0 (worktree commit c690f81) di semua {len(R.get('A0', {}))} sekuens: **{same}**.", '',
          'Kolom per sekuens: pose berbeda saat jalan stabil · rata-rata perubahan siluet tiap ganti gambar (1 − IoU; kecil = halus) · perubahan maks (termasuk berhenti) · lompatan pusat maks (u) · rentang tinggi (u) · rentang puncak kepala (u).', '',
          '| Sekuens | ' + ' | '.join(LABEL[v] for v in VS) + ' |', '|---|' + '---|' * len(VS)]
-for n in R['A']:
+for n in R[VS[0]]:
     if '-' in n and n.count('-') == 2:
         lines.append(f'| {n} | ' + ' | '.join(f"{met[v][n]['poses']} · {met[v][n]['stepChangeMean']} · {met[v][n]['maxChange']} · {met[v][n]['centreJumpU']} · {met[v][n]['heightRangeU']} · {met[v][n]['headTopRangeU']}" for v in VS) + ' |')
 open(os.path.join(out, 'metrik.md'), 'w').write('\n'.join(lines) + '\n')

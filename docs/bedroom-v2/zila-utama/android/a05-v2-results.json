@@ -7,7 +7,7 @@
   "name": "joystick down: jalan ke down dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 96.4,
+   "along": 105.6,
    "cels": 4,
    "end": {
     "dir": "down",
@@ -23,7 +23,7 @@
     "down"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 2,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -31,14 +31,14 @@
   "name": "joystick up: jalan ke up dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.5,
+   "along": 99.9,
    "cels": 4,
    "end": {
     "dir": "up",
     "col": 2,
     "mv": false
    },
-   "frames": 72,
+   "frames": 62,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -47,7 +47,7 @@
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -55,16 +55,16 @@
   "name": "joystick left: jalan ke left dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 103.8,
+   "along": 105.4,
    "cels": 4,
    "end": {
     "dir": "left",
     "col": 2,
     "mv": false
    },
-   "frames": 73,
+   "frames": 64,
    "extraJumpU": 0,
-   "camStepU": 2.75,
+   "camStepU": 3.3,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -79,23 +79,23 @@
   "name": "joystick right: jalan ke right dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 90.8,
+   "along": 105.6,
    "cels": 4,
    "end": {
     "dir": "right",
-    "col": 0,
+    "col": 2,
     "mv": false
    },
-   "frames": 54,
+   "frames": 76,
    "extraJumpU": 0,
-   "camStepU": 3.48,
+   "camStepU": 2.99,
    "offscreen": 0,
    "dirs": [
     "down",
     "right"
    ],
-   "medianFrameMs": 33.4,
-   "longFrames": 5,
+   "medianFrameMs": 33.3,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -113,9 +113,9 @@
     "left",
     "right"
    ],
-   "frames": 181,
+   "frames": 206,
    "extraJumpU": 0,
-   "camStepU": 2.96,
+   "camStepU": 2.65,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -123,8 +123,8 @@
     "up",
     "right"
    ],
-   "medianFrameMs": 33.3,
-   "longFrames": 2,
+   "medianFrameMs": 16.7,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -133,16 +133,16 @@
   "pass": true,
   "info": {
    "flips": 1,
-   "frames": 109,
+   "frames": 108,
    "extraJumpU": 0,
-   "camStepU": 2.35,
+   "camStepU": 2.46,
    "offscreen": 0,
    "dirs": [
     "down",
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 1,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -152,15 +152,15 @@
   "info": {
    "vRun": 165,
    "vWalk": 110,
-   "frames": 125,
+   "frames": 91,
    "extraJumpU": 0,
-   "camStepU": 4.48,
+   "camStepU": 5.13,
    "offscreen": 0,
    "dirs": [
     "right"
    ],
-   "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "medianFrameMs": 33.4,
+   "longFrames": 8,
    "worst": null
   }
  },
@@ -170,15 +170,15 @@
   "info": {
    "x": 1290,
    "end": {
-    "t": 34954.9,
-    "gt": 32.902000000000264,
+    "t": 35332.5,
+    "gt": 32.90010000000038,
     "x": 1290,
     "y": 600,
     "dir": "right",
     "f1": false,
     "col": 1,
     "mv": false,
-    "cx": 793.2499987687829,
+    "cx": 793.2499955346705,
     "cy": 6,
     "vw": 543.75,
     "vh": 870
@@ -206,9 +206,9 @@
   "info": {
    "moved": 181.1,
    "cels": 4,
-   "frames": 106,
+   "frames": 101,
    "extraJumpU": 0,
-   "camStepU": 3.11,
+   "camStepU": 3.28,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -216,7 +216,7 @@
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 4,
    "worst": null
   }
  },
@@ -225,15 +225,15 @@
   "pass": true,
   "info": {
    "mapNow": "room",
-   "frames": 96,
+   "frames": 73,
    "extraJumpU": 0,
-   "camStepU": 0.01,
+   "camStepU": 0,
    "offscreen": 0,
    "dirs": [
     "down"
    ],
-   "medianFrameMs": 33.3,
-   "longFrames": 1,
+   "medianFrameMs": 33.4,
+   "longFrames": 10,
    "worst": null
   }
  },
@@ -241,7 +241,7 @@
   "name": "lanskap 800×360: joystick jalan kiri lalu berhenti, tanpa lompatan, tidak keluar layar",
   "pass": true,
   "info": {
-   "frames": 103,
+   "frames": 105,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,

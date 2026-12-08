@@ -55,6 +55,10 @@ const ZV2 = (() => {
   }
   function tick() {
     const now = performance.now(), dt = Math.min(.1, (now - st.last) / 1000); st.last = now;
+    // §23: a walk that starts again after a stop begins on a stride drawing (walk0 or the opposite stride), never on
+    // the passing/idle drawing, so Zila never glides up to 15 u in a standing pose before the first step
+    if (P.moving && !st.wasMoving && man) { const half = (man.walk?.cycleUnits || PHASE_U * 4) / 2; st.dist = Math.floor(st.dist / half) * half; }
+    st.wasMoving = !!P.moving;
     if (st.lx !== null) { const d = Math.hypot(P.x - st.lx, P.y - st.ly); if (d < 40) st.dist += d; }
     st.lx = P.x; st.ly = P.y;
     if (P.moving) st.idleT = 0; else st.idleT += dt;
@@ -108,19 +112,35 @@ const ZV2 = (() => {
     g.drawImage(bg, 0, 0, bg.naturalWidth, bg.naturalHeight, 0, 0, W, H);
     g.restore();
   }
+  // §23 transitions (rendering only, same drawings): when Zila sits down from a spot away from the chair / bed side
+  // (e.g. E pressed on the far side of the desk) she first fades out where she stands instead of jumping there; the
+  // bed is a crossfade standing <-> lying (she never floats over the blanket half transparent); the desk keeps the
+  // short slide into the chair.
+  const FADE = 160, SLIDE = 260;
+  const smooth = e => e * e * (3 - 2 * e);
+  function standing(g, x, y, dir, alpha) {
+    if (alpha <= 0) return;
+    g.save(); g.globalAlpha = alpha; shadow(g, x, y); blit(g, outfit(), dir, 0, Math.round(x), Math.round(y)); g.restore();
+  }
   function drawSeated(g) {
     const seat = SEATS[st.seat]; if (!seat) return false;
-    const k = Math.min(1, (performance.now() - st.t0) / (reduced.matches ? 1 : 260));
-    const e = st.standing ? 1 - k : k, ease = e * e * (3 - 2 * e);
-    const x = seat.from.x + (seat.at.x - seat.from.x) * ease, y = seat.from.y + (seat.at.y - seat.from.y) * ease;
+    const pre = !st.standing && st.pre && Math.hypot(st.pre.x - seat.from.x, st.pre.y - seat.from.y) > 30 ? st.pre : null;
+    const t = performance.now() - st.t0, fade = pre && !reduced.matches ? FADE : 0;
+    if (fade && t < fade) { standing(g, pre.x, pre.y, pre.dir, 1 - smooth(t / fade)); return true; }   // fade out where she stood
+    const k = Math.min(1, (t - fade) / (reduced.matches ? 1 : SLIDE));
+    const e = st.standing ? 1 - k : k, ease = smooth(e);
     if (st.seat === 'bed') {
-      g.save(); g.globalAlpha = Math.min(1, ease * 1.4 + .05);
-      blit(g, outfit(), ease > .5 ? seat.dir : 'left', 0, x, y, ease > .5 ? seat.clip : undefined); g.restore();
+      // crossfade: standing by the bed (seat.from, facing the bed) <-> lying under the blanket
+      if (!fade) standing(g, seat.from.x, seat.from.y, 'left', 1 - ease);
+      g.save(); g.globalAlpha = ease; blit(g, outfit(), seat.dir, 0, seat.at.x, seat.at.y, seat.clip); g.restore();
+      if (!st.noOcc) occluder(seat, g);
     } else {
+      const x = seat.from.x + (seat.at.x - seat.from.x) * ease, y = seat.from.y + (seat.at.y - seat.from.y) * ease;
+      g.save(); if (fade) g.globalAlpha = Math.min(1, k * 2.5);
       if (ease < .5) shadow(g, x, y);
-      blit(g, outfit(), seat.dir, 0, x, y, ease > .5 ? seat.clip : undefined);
+      blit(g, outfit(), seat.dir, 0, x, y, ease > .5 ? seat.clip : undefined); g.restore();
+      if (ease > .5 && !st.noOcc) occluder(seat, g);
     }
-    if (ease > .5) occluder(seat, g);
     if (st.standing && k >= 1) finishStand();
     return true;
   }
@@ -141,6 +161,7 @@ const ZV2 = (() => {
   // -------------------------------------------------------------- seats
   function sit(where) {
     const seat = SEATS[where]; if (!seat || currentMap !== 'room') return false;
+    st.pre = P.pose === 'stand' ? { x: P.x, y: P.y, dir: P.dir || 'down' } : null;
     st.seat = where; st.standing = null; st.t0 = performance.now();
     Object.assign(P, { x: seat.at.x, y: seat.at.y, dir: seat.dir, moving: false, pose: where === 'bed' ? 'lie' : 'sit' });
     return true;
@@ -178,6 +199,7 @@ const ZV2 = (() => {
   return {
     ready, get manifest() { return man; }, outfit, frameOf: () => frameOf(P), sit, standUp, SEATS,
     get seat() { return st.seat; }, get dist() { return st.dist; }, set dist(v) { st.dist = v; st.lx = P.x; st.ly = P.y; }, set clock(v) { st.idleT = v; },
+    set noOccluder(v) { st.noOcc = !!v; },   // tests only: measure the character without the room-art occluder
     debugDraw: (g, o, dir, col, x, y) => blit(g, o, dir, col, x, y), frameRect, anchor,
   };
 })();

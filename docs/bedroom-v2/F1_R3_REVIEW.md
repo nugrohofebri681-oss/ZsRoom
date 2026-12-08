@@ -1532,3 +1532,13 @@ Keputusan pemilik: sistem gerak mode F1 dan outfit lemari (mulus) sudah disukai;
 **Regresi:** test-bedroom 130/130 · A05 v2 14/14 · A05 f1 14/14 · f1-room 21/21 · f1-frames 15/15 · freeze intact.
 
 **Preview:** cabang `preview-f1-r3-left-review`, `index.html` (default = perbaikan). Pembanding: `index.html?zila=f1`.
+
+## 23. OWNER DECISION — FINAL: sprite D dikunci; Bedroom V2 1.0 (2026-12-08)
+
+Pemilik menyetujui **sprite D** (aset karakter utama era Bromo/Bali, `bersama/zila-jalan`, lewat renderer ZV2) sebagai tampilan utama Zila. Ini keputusan desain final untuk Bedroom V2.
+
+- **Kunci:** `docs/bedroom-v2/ZILA_LOCK.json` mencatat sha256 dari 63 file. Isinya delapan atlas + manifest ZV2, serta gambar OG sumbernya (`zila-jalan`, `zila-pantai`, foto lemari, sheet `walk-room`). Kunci juga mencatat `v2` sebagai mode bawaan.
+- `python3 tools/zila-v2/zila_lock.py --check` gagal bila ada file yang berubah atau mode bawaan bukan `v2`. Pemeriksaan ini dijalankan otomatis oleh `test-bedroom.cjs`. `--write` hanya boleh dipakai atas keputusan pemilik.
+- F1 tetap beku dan tersedia lewat `?zila=f1`. Tidak ada cel baru; brief 112 cel tetap dihentikan.
+
+Laporan lengkap: `docs/bedroom-v2/BEDROOM_V2_1.0_LAPORAN.md`.

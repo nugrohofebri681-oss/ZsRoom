@@ -1,0 +1,608 @@
+[
+ {
+  "name": "mode bawaan v2 (sprite D)",
+  "pass": true
+ },
+ {
+  "name": "13 objek kamar terdaftar (lemari, meja, kasur, meja rias, cermin, Oyen, lampu, pintu, ...)",
+  "pass": true,
+  "info": [
+   "bed",
+   "nightstand",
+   "window",
+   "vanity",
+   "wardrobe",
+   "mirror",
+   "desk",
+   "bookshelf",
+   "cat",
+   "catbed",
+   "table",
+   "door",
+   "photowall"
+  ]
+ },
+ {
+  "name": "bed: E membuka yang benar (zsScene), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 484,
+    "y": 364,
+    "d": "left"
+   },
+   "opened": [
+    "zsScene"
+   ],
+   "pose": "lie",
+   "seat": "bed",
+   "hBefore": 94,
+   "hAfter": null
+  }
+ },
+ {
+  "name": "bed: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    492,
+    470
+   ],
+   "h": [
+    94,
+    95
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "nightstand: E membuka yang benar (lamp), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 552,
+    "y": 300,
+    "d": "left"
+   },
+   "opened": [],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "nightstand: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    552,
+    300
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "window: E membuka yang benar (zsScene), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 552,
+    "y": 300,
+    "d": "up"
+   },
+   "opened": [
+    "zsScene"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "window: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    552,
+    300
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "vanity: E membuka yang benar (lBubble), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 600,
+    "y": 300,
+    "d": "right"
+   },
+   "opened": [
+    "lBubble",
+    "mTargets"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "vanity: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    600,
+    300
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "wardrobe: E membuka yang benar (lBubble), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 952,
+    "y": 300,
+    "d": "right"
+   },
+   "opened": [
+    "lBubble"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "wardrobe: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    952,
+    300
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "mirror: E membuka yang benar (lBubble), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 1140,
+    "y": 404,
+    "d": "right"
+   },
+   "opened": [
+    "lBubble"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "mirror: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    1140,
+    404
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "desk: E membuka yang benar (zuSheet), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 484,
+    "y": 496,
+    "d": "down"
+   },
+   "opened": [
+    "zuSheet"
+   ],
+   "pose": "sit",
+   "seat": "desk",
+   "hBefore": 95,
+   "hAfter": null
+  }
+ },
+ {
+  "name": "desk: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    432,
+    752
+   ],
+   "h": [
+    95,
+    95
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "bookshelf: E membuka yang benar (zsScene), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 352,
+    "y": 524,
+    "d": "left"
+   },
+   "opened": [
+    "zsScene"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "bookshelf: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    352,
+    524
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "cat: E membuka yang benar (lBubble), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 880,
+    "y": 464,
+    "d": "down"
+   },
+   "opened": [
+    "lBubble"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "cat: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    880,
+    464
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "catbed: E membuka yang benar (lBubble), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 1044,
+    "y": 532,
+    "d": "down"
+   },
+   "opened": [
+    "lBubble"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "catbed: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    1044,
+    532
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "table: E membuka yang benar (zsScene), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 936,
+    "y": 652,
+    "d": "down"
+   },
+   "opened": [
+    "zsScene"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "table: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    936,
+    652
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "door: E membuka yang benar (travelMenu), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 676,
+    "y": 652,
+    "d": "down"
+   },
+   "opened": [
+    "travelMenu"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "door: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    676,
+    652
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "photowall: E membuka yang benar (zsScene), popup di tengah, Zila tidak bergeser / berubah ukuran",
+  "pass": true,
+  "info": {
+   "at": {
+    "x": 952,
+    "y": 300,
+    "d": "up"
+   },
+   "opened": [
+    "zsScene"
+   ],
+   "pose": "stand",
+   "seat": null,
+   "hBefore": 95,
+   "hAfter": 95
+  }
+ },
+ {
+  "name": "photowall: tutup → berdiri lagi di lantai bebas, ukuran Zila sama, panel bersih, bisa jalan",
+  "pass": true,
+  "info": {
+   "moved": true,
+   "pose": "stand",
+   "at": [
+    952,
+    300
+   ],
+   "h": [
+    95,
+    94
+   ],
+   "leftOpen": []
+  }
+ },
+ {
+  "name": "transisi desk (original): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
+  "pass": true,
+  "info": {
+   "maxChangePerFrame": 0.33,
+   "frames": 101
+  }
+ },
+ {
+  "name": "transisi desk (original): duduk → tutup → berdiri di tempat bebas, ukuran sama sebelum/sesudah",
+  "pass": true,
+  "info": {
+   "from": {
+    "x": 484,
+    "y": 496,
+    "d": "down"
+   },
+   "seated": "sit",
+   "end": {
+    "pose": "stand",
+    "x": 432,
+    "y": 752,
+    "blocked": false
+   },
+   "h": [
+    95,
+    94
+   ],
+   "frames": 101
+  }
+ },
+ {
+  "name": "transisi bed (original): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
+  "pass": true,
+  "info": {
+   "maxChangePerFrame": 0.23,
+   "frames": 88
+  }
+ },
+ {
+  "name": "transisi bed (original): rebahan → tutup → berdiri di tempat bebas, ukuran sama sebelum/sesudah",
+  "pass": true,
+  "info": {
+   "from": {
+    "x": 484,
+    "y": 364,
+    "d": "left"
+   },
+   "seated": "lie",
+   "end": {
+    "pose": "stand",
+    "x": 492,
+    "y": 470,
+    "blocked": false
+   },
+   "h": [
+    95,
+    95
+   ],
+   "frames": 88
+  }
+ },
+ {
+  "name": "transisi desk (maroon): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
+  "pass": true,
+  "info": {
+   "maxChangePerFrame": 0.32,
+   "frames": 102
+  }
+ },
+ {
+  "name": "transisi desk (maroon): duduk → tutup → berdiri di tempat bebas, ukuran sama sebelum/sesudah",
+  "pass": true,
+  "info": {
+   "from": {
+    "x": 484,
+    "y": 496,
+    "d": "down"
+   },
+   "seated": "sit",
+   "end": {
+    "pose": "stand",
+    "x": 432,
+    "y": 752,
+    "blocked": false
+   },
+   "h": [
+    95,
+    95
+   ],
+   "frames": 102
+  }
+ },
+ {
+  "name": "transisi bed (maroon): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
+  "pass": true,
+  "info": {
+   "maxChangePerFrame": 0.21,
+   "frames": 86
+  }
+ },
+ {
+  "name": "transisi bed (maroon): rebahan → tutup → berdiri di tempat bebas, ukuran sama sebelum/sesudah",
+  "pass": true,
+  "info": {
+   "from": {
+    "x": 484,
+    "y": 364,
+    "d": "left"
+   },
+   "seated": "lie",
+   "end": {
+    "pose": "stand",
+    "x": 492,
+    "y": 470,
+    "blocked": false
+   },
+   "h": [
+    94,
+    95
+   ],
+   "frames": 86
+  }
+ },
+ {
+  "name": "tanpa error JavaScript",
+  "pass": true,
+  "info": []
+ }
+]

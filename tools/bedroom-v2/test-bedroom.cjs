@@ -18,6 +18,10 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  { // §23 owner lock: approved Zila assets byte-identical, v2 default
+    const r = require('child_process').spawnSync('python3', [path.join(__dirname, '../zila-v2/zila_lock.py'), '--check'], { encoding: 'utf8' });
+    ok('repo', 'karakter Zila terkunci (sprite D + 7 outfit, mode v2 default) tidak berubah', r.status === 0, r.stdout.trim().split('\n')[0]);
+  }
   const srv = await serve(), browser = await chromium.launch();
   for (const [view, opt] of VIEWS) {
     const p = await browser.newPage(opt), errs = [];

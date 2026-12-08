@@ -7,14 +7,14 @@
   "name": "joystick down: jalan ke down dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.6,
+   "along": 105.5,
    "cels": 4,
    "end": {
     "dir": "down",
     "col": 3,
     "mv": false
    },
-   "frames": 69,
+   "frames": 77,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -23,7 +23,7 @@
     "down"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 1,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -31,14 +31,14 @@
   "name": "joystick up: jalan ke up dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 99.9,
+   "along": 103.6,
    "cels": 4,
    "end": {
     "dir": "up",
-    "col": 2,
+    "col": 3,
     "mv": false
    },
-   "frames": 62,
+   "frames": 69,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -55,23 +55,23 @@
   "name": "joystick left: jalan ke left dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.4,
+   "along": 109.1,
    "cels": 4,
    "end": {
     "dir": "left",
-    "col": 2,
+    "col": 3,
     "mv": false
    },
-   "frames": 64,
+   "frames": 75,
    "extraJumpU": 0,
-   "camStepU": 3.3,
+   "camStepU": 3.21,
    "offscreen": 0,
    "dirs": [
     "down",
     "left"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -79,16 +79,16 @@
   "name": "joystick right: jalan ke right dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.6,
+   "along": 105.5,
    "cels": 4,
    "end": {
     "dir": "right",
     "col": 2,
     "mv": false
    },
-   "frames": 76,
+   "frames": 71,
    "extraJumpU": 0,
-   "camStepU": 2.99,
+   "camStepU": 3.19,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -113,9 +113,9 @@
     "left",
     "right"
    ],
-   "frames": 206,
+   "frames": 143,
    "extraJumpU": 0,
-   "camStepU": 2.65,
+   "camStepU": 3.12,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -123,8 +123,8 @@
     "up",
     "right"
    ],
-   "medianFrameMs": 16.7,
-   "longFrames": 0,
+   "medianFrameMs": 33.4,
+   "longFrames": 6,
    "worst": null
   }
  },
@@ -133,16 +133,16 @@
   "pass": true,
   "info": {
    "flips": 1,
-   "frames": 108,
+   "frames": 98,
    "extraJumpU": 0,
-   "camStepU": 2.46,
+   "camStepU": 2.1,
    "offscreen": 0,
    "dirs": [
     "down",
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 2,
    "worst": null
   }
  },
@@ -152,15 +152,15 @@
   "info": {
    "vRun": 165,
    "vWalk": 110,
-   "frames": 91,
+   "frames": 117,
    "extraJumpU": 0,
-   "camStepU": 5.13,
+   "camStepU": 4.14,
    "offscreen": 0,
    "dirs": [
     "right"
    ],
-   "medianFrameMs": 33.4,
-   "longFrames": 8,
+   "medianFrameMs": 33.3,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -170,15 +170,15 @@
   "info": {
    "x": 1290,
    "end": {
-    "t": 35332.5,
-    "gt": 32.90010000000038,
+    "t": 35402,
+    "gt": 32.54120000000026,
     "x": 1290,
     "y": 600,
     "dir": "right",
     "f1": false,
-    "col": 1,
+    "col": 2,
     "mv": false,
-    "cx": 793.2499955346705,
+    "cx": 793.249999411778,
     "cy": 6,
     "vw": 543.75,
     "vh": 870
@@ -206,9 +206,9 @@
   "info": {
    "moved": 181.1,
    "cels": 4,
-   "frames": 101,
+   "frames": 106,
    "extraJumpU": 0,
-   "camStepU": 3.28,
+   "camStepU": 3.14,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -216,7 +216,7 @@
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 4,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -225,15 +225,15 @@
   "pass": true,
   "info": {
    "mapNow": "room",
-   "frames": 73,
+   "frames": 101,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
    "dirs": [
     "down"
    ],
-   "medianFrameMs": 33.4,
-   "longFrames": 10,
+   "medianFrameMs": 33.3,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -241,7 +241,7 @@
   "name": "lanskap 800×360: joystick jalan kiri lalu berhenti, tanpa lompatan, tidak keluar layar",
   "pass": true,
   "info": {
-   "frames": 105,
+   "frames": 92,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,

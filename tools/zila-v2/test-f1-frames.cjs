@@ -110,9 +110,10 @@ print(json.dumps(out))`, syn]));
       m.frames = { down: [224, 312], left: [224, 272], right: [224, 272], up: [224, 312] }; m.rowY = { down: 0, left: 312, right: 584, up: 856 };
       const nw = ['down', 'left', 'right', 'up'].map(d => ZV2.anchor(d, 3, 500, 600));
       delete m.frames; delete m.rowY;
-      return { old, a0, nw };
+      return { old, a0, nw, fr: m.frame };
     });
-    ok('kamar: atlas lama (seragam 224×272) dipotong persis seperti sebelumnya', room.old.every((r, i) => r.sx === 3 * 224 && r.sy === i * 272 && r.fw === 224 && r.fh === 272), room.old);
+    // §24: the uniform ZV2 atlas is 256x272 now; the rule (cut exactly by the manifest's uniform frame) is unchanged
+    ok(`kamar: atlas seragam (${room.fr.join('×')}, dari manifest) dipotong persis seperti sebelumnya`, room.fr[1] === 272 && room.old.every((r, i) => r.sx === 3 * room.fr[0] && r.sy === i * room.fr[1] && r.fw === room.fr[0] && r.fh === room.fr[1]), room.old);
     ok('kamar: dengan baris 312/272 titik pivot tetap sama untuk keempat arah (dx, dy identik; tinggi hanya menambah ke bawah)',
        room.nw.every(r => r.dx === room.a0[0].dx && r.dy === room.a0[0].dy) && room.nw[0].fh === 312 && room.nw[1].fh === 272 && room.nw[3].sy === 856, room.nw);
     ok('hitbox kamar tidak bergantung pada sprite: tabrakan memakai P.x/P.y (blocked), bukan ukuran frame', await p.evaluate(() => typeof blocked === 'function' && !/frame|fh|fw/.test(blocked.toString())));

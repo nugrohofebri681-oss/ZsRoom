@@ -1542,3 +1542,60 @@ Pemilik menyetujui **sprite D** (aset karakter utama era Bromo/Bali, `bersama/zi
 - F1 tetap beku dan tersedia lewat `?zila=f1`. Tidak ada cel baru; brief 112 cel tetap dihentikan.
 
 Laporan lengkap: `docs/bedroom-v2/BEDROOM_V2_1.0_LAPORAN.md`.
+
+## 24. Audit sisa artefak potong/sambungan outfit saat jalan kiri/kanan (2026-12-08)
+
+Permintaan pemilik (baseline `af79893`): beberapa outfit, terutama `black`, `maroon` dan `original` (Pink Kesayangan), terlihat terpotong, bersambung, atau ada serpihan saat jalan ke kiri/kanan. Hanya isu yang terkonfirmasi yang diperbaiki. Tidak ada desain ulang, tidak ada art baru, sprite D tidak diubah, F1 tetap beku.
+
+**Cara mereproduksi:** renderer kamar asli, 1×, 60 fps, jalan kiri/kanan pada 110 dan 165 u/s (mulai, jalan stabil, lepas tombol, berhenti), ditambah audit sel atlas (`tools/zila-v2/atlas_seams.py`).
+
+**Akar masalah.** Semuanya ada di tahap build atlas (`build_atlas.py`). Renderer, controller, pembulatan subpiksel, smoothing, dan pemotongan sheet sudah benar: rect sheet memotong figur ≤1 px, dan itu tidak terlihat.
+
+| Outfit | Frame | Sumber | Gejala di layar | Penyebab |
+|---|---|---|---|---|
+| `original` kanan | langkah A (`walk0`) | `assets/bersama/zila-jalan-right-2.webp` | kepala melompat ~4 u ke depan-belakang setiap siklus; ada sisa piksel di tepi sel | Gambar sumber membawa potongan rambut figur tetangga di tepi kanan (x 300–310 dari 311 px). Bbox melebar, sehingga penempatan figur bergeser. |
+| `maroon` (juga `brown`, `white`, `blue`) | idle kiri/kanan (dan bawah/atas) | `assets/kamar/lemari-aktivitas-<o>-<arah>.webp` | serpihan di bawah sepatu; kaki "melayang" 3–4 u saat berhenti; figur idle ~4% lebih kecil, jadi saat mulai/berhenti kaki meloncat | Foto lemari membawa ujung kepala figur berikutnya di bawah kaki, plus irisan tepi. Bbox ikut menghitung serpihan itu. |
+| `black` (juga `maroon`, `cream`, `white`, `casual`) | idle ↔ langkah kiri/kanan | idle dari foto lemari, langkah dari sheet `walk-room-<o>` | kepala bergeser 2–3 u setiap kali mulai atau berhenti | Dua set gambar berbeda diregistrasi menurut kaki/bbox, bukan menurut kepala. |
+| `casual` | langkah kiri/kanan | `sabang/zila-pantai` | rambut menyentuh tepi sel 224 px | Penempatan saja; lebar figur ≤209 px. |
+
+**Perbaikan** (hanya build atlas; gambar sumber tidak diubah, sudah dicek dengan sha256 di `ZILA_LOCK.json`):
+
+1. `main_figure()` menyimpan hanya region terbesar (8-connected) dari setiap gambar sumber. Serpihan figur tetangga dan tepinya (2 px) dihapus. Sumber yang sudah bersih tidak berubah sama sekali.
+2. Untuk baris kiri/kanan, langkah digeser agar pusat ubun-ubun (`crown_x`, rata-rata tengah tengkorak 40 baris di bawah puncak) sama dengan frame idle. Akibatnya mulai/berhenti tidak lagi menggeser kepala, sementara kaki tetap di garis lantai.
+3. Frame menjadi 256×272, pivot (128,264), dengan margin 2 px dari tepi sel, supaya figur yang sudah diregistrasi tidak pernah menyentuh atau terpotong tepi sel. Renderer membaca ukuran dari manifest, jadi tidak ada perubahan kode game.
+
+**Hasil.** Diukur di renderer kamar asli, 1×, 60 fps. Fase berbasis jarak, sehingga 165 u/s memberi hasil yang sama dengan 110.
+
+| Sekuens | lompatan kepala (u) | garis kaki (u) | serpihan (px) |
+|---|---|---|---|
+| original kanan | 4.0 → **0.1** | 0 → 0 | 0 → 0 |
+| original kiri | 1.2 → **0.1** | 0 → 0 | 0 → 0 |
+| black kanan | 2.8 → **0.3** | 0 → 0 | 0 → 0 |
+| black kiri | 2.2 → **0.2** | 0 → 0 | 0 → 0 |
+| maroon kanan | 1.8 → **0.2** | 4 → **0** | 8 → **0** |
+| maroon kiri | 1.6 → **0.4** | 4 → **0** | 6 → **0** |
+
+- **Atlas:** audit 32 baris × 6 frame menunjukkan offset kepala ≤0,5 px, kaki di 263 px pada semua frame, 0 serpihan, dan 0 piksel di tepi sel. Sebelumnya: original kanan −10,1 px; black ±6–10; maroon ±2–5; white 2,8–4,8; cream ≤3,5; casual 2,3–3,7. Rinciannya ada di `seam/atlas-sebelum.json` dan `seam/atlas-sesudah.json`.
+- **Outfit lain:** tidak ada yang memburuk. Kaki bawah/atas `maroon`, `brown`, `white`, dan `blue` juga berhenti melompat (4 → 0 u).
+
+**Bukti** (`docs/bedroom-v2/zila-utama/seam/`):
+- `<outfit>-<kiri|kanan>-110.webp`: baris SEBELUM/SESUDAH frame demi frame di 1×, ditambah pembesaran ×3 untuk awal langkah dan berhenti;
+- `<outfit>-<arah>-110-anim.webp`: animasi berdampingan;
+- `metrik.md` dan `metrik.json`.
+
+**Belum ditangani, tidak menghalangi:**
+- Pada jalan **bawah/atas**, outfit lemari punya ayunan kepala 3–8 u. Ini sifat gambar 2-pose di sheet `walk-room`, sudah ada sejak awal, dan di luar permintaan (kiri/kanan). Mengubahnya berarti mengubah gerak, bukan membersihkan sambungan.
+- Untuk outfit lemari, saat mulai/berhenti gambar berganti dari foto lemari ke sheet jalan (1 − IoU sekitar 0,23–0,31, tidak berubah). Ini dua gambar berbeda dari sumber yang disetujui. Kepala dan kaki kini tetap di tempat, tetapi lipatan baju bisa berbeda. Menyamakannya sepenuhnya butuh art baru.
+- `casual` kiri: crop runtime mencatat 8 px "serpihan", sama sebelum dan sesudah. Atlasnya bersih (0), jadi itu objek kamar di dalam crop, bukan sprite.
+
+**Regresi:** test-bedroom 131/131 · test-interactions 37/37 · zila-d-audit 40/40 · A05 v2 14/14 · A05 f1 14/14 · f1-room 21/21 · f1-frames 15/15 · f1-turns 12/12 · og-room-smoke dan og-album lolos · cek-karakter 10/10 · F1 freeze utuh · Zila lock utuh.
+- Kunci ditulis ulang dengan catatan `history` §24; hanya hash atlas dan manifest yang berubah.
+- Satu cek f1-frames sebelumnya mematok angka 224. Cek itu sekarang membaca ukuran seragam dari manifest; aturannya tetap sama.
+
+**File yang diubah:**
+- `tools/zila-v2/build_atlas.py`
+- `assets/karakter/zila/v2-temp/*.webp` dan `manifest.json` (hasil build)
+- `tools/zila-v2/zila_lock.py`, `docs/bedroom-v2/ZILA_LOCK.json`
+- `tools/zila-v2/test-f1-frames.cjs`
+- baru: `tools/zila-v2/atlas_seams.py`, `tools/bedroom-v2/seam-evidence.py`
+- `tools/bedroom-v2/zila-abc-evidence.cjs` (varian dan metrik kepala/kaki/serpihan)

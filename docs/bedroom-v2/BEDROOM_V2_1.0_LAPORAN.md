@@ -8,7 +8,7 @@ Belum di-merge ke `main`. Menunggu tes di HP dan persetujuan pemilik.
 | | |
 |---|---|
 | Outfit `original` / Pink Kesayangan | sprite D: `assets/karakter/zila/v2-temp/original.webp`, dari `assets/bersama/zila-jalan-*` (identik byte dengan `main` f9785bf) |
-| Tujuh outfit lain | atlas ZV2 yang sudah ada, tidak diubah |
+| Tujuh outfit lain | atlas ZV2 yang sudah ada (gambar sama; §24: atlas dibangun ulang tanpa serpihan dan dengan registrasi kepala, lihat bagian 8) |
 | Mode bawaan | `v2` (`kamar/zila-mode.js`). F1 lama: `?zila=f1`, beku (`f1_freeze.py --check`) |
 | Penjaga | `tools/zila-v2/zila_lock.py --check` (63 file + mode bawaan), dijalankan otomatis di `test-bedroom.cjs` |
 
@@ -124,3 +124,19 @@ Checklist HP:
 
 **Tidak menghalangi (catatan):**
 - Gambar Zila di popup **Aktivitas** (regangkan badan, rapikan meja, tarik napas) dan beberapa ilustrasi popup masih memakai art aksi pink lama (`V_ACTIONS`), apa pun outfitnya. Itu ilustrasi di dalam panel, bukan karakter di kamar. Menyamakannya dengan outfit butuh art baru, jadi tidak dikerjakan sesuai instruksi.
+
+## 8. §24: sisa artefak potong/sambungan saat jalan kiri/kanan
+
+Perbaikan dilakukan di build atlas saja; gambar sumber dan desain tidak berubah. Rincian: `F1_R3_REVIEW.md` §24. Bukti: `zila-utama/seam/`.
+
+| Outfit | Penyebab | Lompatan kepala (u) | Kaki / serpihan |
+|---|---|---|---|
+| original kanan | `zila-jalan-right-2` membawa potongan rambut figur tetangga | 4.0 → 0.1 | 0 / 0 |
+| black | gambar idle dan langkah diregistrasi menurut kaki, bukan kepala | 2.8 → 0.3 | 0 / 0 |
+| maroon | foto lemari membawa ujung kepala figur lain di bawah kaki | 1.8 → 0.2 | 4 → 0 u / 8 → 0 px |
+
+Regresi tetap hijau, termasuk kunci karakter yang ditulis ulang dengan catatan §24.
+
+**Status:** dari sisi build, Bedroom V2 siap untuk tes di HP. Sisa yang tidak menghalangi:
+- ayunan kepala saat jalan bawah/atas pada outfit lemari (sifat gambar 2-pose);
+- pergantian gambar foto lemari ↔ sheet jalan saat mulai/berhenti (kepala dan kaki tetap, lipatan baju bisa berbeda).

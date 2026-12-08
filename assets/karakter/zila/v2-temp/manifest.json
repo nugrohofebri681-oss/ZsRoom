@@ -5,11 +5,11 @@
  "units": 95,
  "pxPerUnit": 2.5894736842105264,
  "frame": [
-  224,
+  256,
   272
  ],
  "pivot": [
-  112,
+  128,
   264
  ],
  "figure": 246,
@@ -40,6 +40,10 @@
       249,
       247
      ],
+     "headAlignDx": [
+      0,
+      0
+     ],
      "walk": "4-phase",
      "source": "bersama/zila-jalan"
     },
@@ -48,13 +52,21 @@
       251,
       247
      ],
+     "headAlignDx": [
+      2,
+      3
+     ],
      "walk": "4-phase",
      "source": "bersama/zila-jalan"
     },
     "right": {
      "headMatchHeight": [
-      253,
+      249,
       247
+     ],
+     "headAlignDx": [
+      -1,
+      1
      ],
      "walk": "4-phase",
      "source": "bersama/zila-jalan"
@@ -63,6 +75,10 @@
      "headMatchHeight": [
       251,
       249
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "4-phase",
      "source": "bersama/zila-jalan"
@@ -74,32 +90,48 @@
    "rows": {
     "down": {
      "headMatchHeight": [
-      263,
-      267
+      275,
+      279
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-maroon"
     },
     "left": {
      "headMatchHeight": [
-      267,
-      245
+      281,
+      259
+     ],
+     "headAlignDx": [
+      5,
+      2
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-maroon"
     },
     "right": {
      "headMatchHeight": [
-      249,
-      249
+      259,
+      259
+     ],
+     "headAlignDx": [
+      -5,
+      -4
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-maroon"
     },
     "up": {
      "headMatchHeight": [
-      211,
-      211
+      217,
+      217
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-maroon"
@@ -111,32 +143,48 @@
    "rows": {
     "down": {
      "headMatchHeight": [
-      269,
-      269
+      279,
+      277
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-brown"
     },
     "left": {
      "headMatchHeight": [
-      259,
-      263
+      265,
+      251
+     ],
+     "headAlignDx": [
+      1,
+      1
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-brown"
     },
     "right": {
      "headMatchHeight": [
-      253,
-      261
+      261,
+      257
+     ],
+     "headAlignDx": [
+      -3,
+      -1
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-brown"
     },
     "up": {
      "headMatchHeight": [
-      215,
+      213,
       211
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-brown"
@@ -151,6 +199,10 @@
       281,
       281
      ],
+     "headAlignDx": [
+      0,
+      0
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-black"
     },
@@ -158,6 +210,10 @@
      "headMatchHeight": [
       277,
       279
+     ],
+     "headAlignDx": [
+      6,
+      10
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-black"
@@ -167,6 +223,10 @@
       281,
       281
      ],
+     "headAlignDx": [
+      -8,
+      -9
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-black"
     },
@@ -174,6 +234,10 @@
      "headMatchHeight": [
       213,
       213
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-black"
@@ -185,8 +249,12 @@
    "rows": {
     "down": {
      "headMatchHeight": [
-      271,
-      271
+      279,
+      281
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-white"
@@ -196,6 +264,10 @@
       279,
       271
      ],
+     "headAlignDx": [
+      -5,
+      -3
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-white"
     },
@@ -204,6 +276,10 @@
       281,
       281
      ],
+     "headAlignDx": [
+      -3,
+      -3
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-white"
     },
@@ -211,6 +287,10 @@
      "headMatchHeight": [
       211,
       211
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-white"
@@ -222,24 +302,36 @@
    "rows": {
     "down": {
      "headMatchHeight": [
-      267,
-      263
+      275,
+      277
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-blue"
     },
     "left": {
      "headMatchHeight": [
-      259,
-      255
+      267,
+      269
+     ],
+     "headAlignDx": [
+      2,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-blue"
     },
     "right": {
      "headMatchHeight": [
-      245,
-      249
+      253,
+      265
+     ],
+     "headAlignDx": [
+      -1,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-blue"
@@ -248,6 +340,10 @@
      "headMatchHeight": [
       211,
       213
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-blue"
@@ -262,6 +358,10 @@
       279,
       281
      ],
+     "headAlignDx": [
+      0,
+      0
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-cream"
     },
@@ -269,6 +369,10 @@
      "headMatchHeight": [
       263,
       267
+     ],
+     "headAlignDx": [
+      -1,
+      1
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-cream"
@@ -278,6 +382,10 @@
       267,
       263
      ],
+     "headAlignDx": [
+      -4,
+      -3
+     ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-cream"
     },
@@ -285,6 +393,10 @@
      "headMatchHeight": [
       211,
       213
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "2-pose",
      "source": "kamar/lemari-aktivitas + walk-room-cream"
@@ -299,6 +411,10 @@
       253,
       255
      ],
+     "headAlignDx": [
+      0,
+      0
+     ],
      "walk": "4-phase",
      "source": "sabang/zila-pantai"
     },
@@ -306,6 +422,10 @@
      "headMatchHeight": [
       251,
       243
+     ],
+     "headAlignDx": [
+      3,
+      2
      ],
      "walk": "4-phase",
      "source": "sabang/zila-pantai"
@@ -315,6 +435,10 @@
       249,
       249
      ],
+     "headAlignDx": [
+      -4,
+      -3
+     ],
      "walk": "4-phase",
      "source": "sabang/zila-pantai"
     },
@@ -322,6 +446,10 @@
      "headMatchHeight": [
       247,
       243
+     ],
+     "headAlignDx": [
+      0,
+      0
      ],
      "walk": "4-phase",
      "source": "sabang/zila-pantai"

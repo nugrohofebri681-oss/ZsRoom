@@ -28,7 +28,7 @@ const VARIANTS = [['A0', A0, ''], ...(process.argv[4] ? process.argv[4].split(',
     await p.waitForFunction(() => typeof L === 'object' && L.ready && typeof ZR === 'object' && typeof ZF1 === 'object' && typeof ZV2 === 'object', null, { timeout: 30000 });
     await p.evaluate(() => Promise.all([ZF1.loaded, ZV2.ready, Motion.ready])); await p.waitForTimeout(1500);
     const seqs = [];
-    for (const o of OUTFITS) for (const d of DIRS) for (const v of [110, 165]) seqs.push({ o, a: d, b: null, v, crops: o === 'original' || (d === 'right' && v === 110) });
+    for (const o of OUTFITS) for (const d of DIRS) for (const v of [110, 165]) seqs.push({ o, a: d, b: null, v, crops: o === 'original' || (d === 'right' && v === 110) || ((process.env.ZCROP || '').split(',').includes(o) && ['left', 'right'].includes(d)) });
     for (const a of DIRS) for (const b of DIRS) if (a !== b) seqs.push({ o: 'original', a, b, v: 110, crops: true });
     result[V] = {};
     for (const s of seqs) {
@@ -51,8 +51,16 @@ const VARIANTS = [['A0', A0, ''], ...(process.argv[4] ? process.argv[4].split(',
           const a = X.getImageData(px - CW / 2, py - 110, CW, CH).data, m = new Uint8Array(CW * CH);
           let top = CH, bot = -1, sx = 0, n = 0, h = 0;
           for (let i = 0; i < CW * CH; i++) if (a[i * 4 + 3] > 128) { m[i] = 1; const y = (i / CW) | 0, x = i % CW; top = Math.min(top, y); bot = Math.max(bot, y); sx += x; n++; h = (h * 31 + i) >>> 0; }
+          // §24: the figure itself = largest 8-connected region: its feet line, head centre (top 30 rows), stray pixels
+          const lab = new Int32Array(CW * CH); let best = 0, bestK = 0, k = 0;
+          for (let i = 0; i < m.length; i++) if (m[i] && !lab[i]) { k++; let cnt = 0; const st = [i]; lab[i] = k;
+            while (st.length) { const j = st.pop(); cnt++; const jy = (j / CW) | 0, jx = j % CW;
+              for (let yy = jy - 1; yy <= jy + 1; yy++) for (let xx = jx - 1; xx <= jx + 1; xx++) { if (yy < 0 || yy >= CH || xx < 0 || xx >= CW) continue; const q = yy * CW + xx; if (m[q] && !lab[q]) { lab[q] = k; st.push(q); } } }
+            if (cnt > best) { best = cnt; bestK = k; } }
+          let ftop = CH, fbot = -1; for (let i = 0; i < m.length; i++) if (lab[i] === bestK) { const yy = (i / CW) | 0; if (yy < ftop) ftop = yy; if (yy > fbot) fbot = yy; }
+          let hs = 0, hn = 0; for (let i = ftop * CW; i < Math.min(CH, ftop + 30) * CW; i++) if (lab[i] === bestK) { hs += i % CW; hn++; }
           let inter = 0, uni = 0; if (prev) for (let i = 0; i < m.length; i++) { inter += m[i] & prev[i]; uni += m[i] | prev[i]; }
-          const f = { tag, dir: P.dir, mv: !!P.moving, x: +P.x.toFixed(2), y: +P.y.toFixed(2), top: top - 110, h: bot - top + 1, cx: n ? +(sx / n - CW / 2).toFixed(2) : 0, n, hash: h, chg: prev ? +(1 - inter / Math.max(1, uni)).toFixed(4) : 0 };
+          const f = { tag, dir: P.dir, mv: !!P.moving, x: +P.x.toFixed(2), y: +P.y.toFixed(2), top: top - 110, h: bot - top + 1, cx: n ? +(sx / n - CW / 2).toFixed(2) : 0, n, hash: h, feet: fbot - 110, headX: hn ? +(hs / hn - CW / 2).toFixed(2) : 0, frag: n - best, chg: prev ? +(1 - inter / Math.max(1, uni)).toFixed(4) : 0 };
           prev = m;
           if (crop) { render(); const c = document.createElement('canvas'); c.width = 110; c.height = 120; c.getContext('2d').drawImage(C, px - 55, py - 105, 110, 120, 0, 0, 110, 120); f.url = c.toDataURL('image/png'); }
           out.push(f);

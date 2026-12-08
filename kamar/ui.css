@@ -1,0 +1,206 @@
+/* ZUI — one visual grammar for every talking / acting surface in the bedroom.
+   Tokens follow the room art: plum night walls, rose fabric, warm lamp gold,
+   paper-white speech. Scoped to the components below; other maps are untouched. */
+
+:root{
+  --zu-bg1:#2f1c35; --zu-bg2:#1c1121; --zu-well:#22152a; --zu-edge:#0b0710;
+  --zu-line:#a46b89; --zu-line2:#6b465f; --zu-ink:#fdeef4; --zu-soft:#e6c7d7; --zu-dim:#b693a8;
+  --zu-rose:#e58bb0; --zu-rose2:#ffc2d9; --zu-rose3:#c76a93; --zu-gold:#f4c56f; --zu-sky:#8db4f0; --zu-mint:#9fd8b8;
+  --zu-paper:#fff5f9; --zu-paper-ink:#3a1f2f; --zu-paper-acc:#b44f7f;
+  --zu-sans:ui-rounded,"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --zu-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --zu-r:10px;
+}
+
+/* ---------- portrait crest ---------- */
+.zuPortrait{--s:52px;--ring:var(--zu-rose);position:relative;flex:0 0 auto;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#5a3150,#2a1730 70%);box-shadow:0 0 0 2px var(--zu-edge),0 0 0 4px var(--ring),0 3px 0 5px #0007;
+  display:grid;place-items:center;overflow:visible;transition:box-shadow .3s}
+.zuPortrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.zuPortrait .mono{font:800 calc(var(--s)*.46)/1 Georgia,"Times New Roman",serif;color:var(--zu-rose2);letter-spacing:-.02em;text-shadow:0 2px 0 #1a0d1c;transform:translateY(-1px)}
+.zuPortrait .clip{position:absolute;right:-1px;top:-1px;width:calc(var(--s)*.36);height:calc(var(--s)*.36)}
+.zuPortrait .expr{position:absolute;left:50%;bottom:calc(var(--s)*-.2);transform:translateX(-50%);padding:1px 6px;border-radius:9px;background:var(--ring);color:#2a1222;
+  font:800 calc(max(9px,var(--s)*.17))/1.3 var(--zu-sans);white-space:nowrap;box-shadow:0 0 0 2px var(--zu-edge)}
+.zuPortrait.sm{--s:26px}.zuPortrait.sm .expr,.zuPortrait.xs .expr{display:none}
+.zuPortrait.xs{--s:20px}.zuPortrait.xs .clip{display:none}
+.zuPortrait.lg{--s:76px}
+.zuPortrait[data-expr="senang"]{--ring:var(--zu-rose2)}
+.zuPortrait[data-expr="malu"]{--ring:#ff9cc0}
+.zuPortrait[data-expr="fokus"]{--ring:var(--zu-sky)}
+.zuPortrait[data-expr="capek"]{--ring:#b7a3c9}
+.zuPortrait[data-expr="sedih"]{--ring:#8aa0c8}
+.zuPortrait[data-expr="kaget"]{--ring:var(--zu-gold)}
+.zuPortrait[data-who="febri"]{--ring:var(--zu-sky)}
+.zuPortrait[data-who="febri"] .mono{color:#cfe0ff}
+
+/* ---------- icons ---------- */
+.zuI{width:1.25em;height:1.25em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- activity sheet ---------- */
+#zuSheet{position:absolute;inset:0;z-index:16450;display:none;align-items:center;justify-content:center;padding:14px;
+  background:radial-gradient(ellipse at 50% 60%,#3b1c3a66,#0c0710c9 75%);font-family:var(--zu-sans);color:var(--zu-ink)}
+#zuSheet.on{display:flex}
+.zuCard{position:relative;width:min(100%,660px);max-height:100%;display:flex;flex-direction:column;border-radius:var(--zu-r);
+  background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));border:2px solid var(--zu-edge);
+  box-shadow:0 0 0 1px var(--zu-line),inset 0 1px 0 #ffffff1a,0 22px 50px #000b;animation:zuRise .22s cubic-bezier(.2,.9,.3,1)}
+.zuCard:before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--zu-gold),transparent);opacity:.55}
+@keyframes zuRise{from{transform:translateY(16px) scale(.985);opacity:0}}
+.zuHead{display:flex;align-items:center;gap:14px;padding:14px 14px 12px 16px}
+.zuHead .txt{flex:1;min-width:0}
+.zuKicker{font:700 10px/1.2 var(--zu-mono);letter-spacing:.14em;color:var(--zu-rose);text-transform:uppercase}
+.zuTitle{font:800 18px/1.2 var(--zu-sans);color:#fff;margin-top:3px}
+.zuClose{appearance:none;border:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff0d;color:var(--zu-soft);cursor:pointer;font-size:18px}
+.zuClose:hover{background:#ffffff1c;color:#fff}
+.zuMain{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;padding:0 16px 16px;overflow:auto;min-height:0}
+.zuMain.noart{grid-template-columns:1fr}
+.zuArt{position:relative;align-self:start;border-radius:8px;overflow:hidden;background:var(--zu-well);box-shadow:0 0 0 2px var(--zu-edge),0 0 0 3px var(--zu-line2);aspect-ratio:5/4}
+.zuArt canvas,.zuArt img{display:block;width:100%;height:100%;object-fit:cover}
+.zuArt.free{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;padding:4px 6px 8px}
+.zuArt .tag{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:9px;background:#1b1020d9;color:var(--zu-rose2);font:700 10px/1.4 var(--zu-mono);letter-spacing:.06em}
+.zuCol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.zuLine{position:relative;margin:0;padding:11px 14px;border-radius:8px;background:var(--zu-paper);color:var(--zu-paper-ink);font:600 15px/1.45 var(--zu-sans);box-shadow:0 2px 0 #0006}
+.zuLine:before{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-left:0;border-right-color:var(--zu-paper)}
+.zuLine b{display:block;font:800 10px/1.4 var(--zu-mono);letter-spacing:.12em;color:var(--zu-paper-acc)}
+.zuBody:empty{display:none}
+.zuBody{font-size:13px;color:var(--zu-soft);line-height:1.5}
+.zuActs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zuAct{appearance:none;position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 12px;text-align:left;cursor:pointer;
+  border-radius:8px;border:1px solid #ffffff14;background:linear-gradient(180deg,#432841,#341f37);color:#fff;font:800 14px/1.2 var(--zu-sans);
+  box-shadow:0 0 0 1px var(--zu-edge),0 3px 0 #0b0710;touch-action:manipulation;transition:transform .08s,background .15s}
+.zuAct .zuI{color:var(--zu-rose2);width:22px;height:22px}
+.zuAct small{display:block;margin-top:2px;font:600 11px/1.25 var(--zu-sans);color:var(--zu-dim)}
+.zuAct:hover{background:linear-gradient(180deg,#53304f,#3e2440)}
+.zuAct:active{transform:translateY(2px);box-shadow:0 0 0 1px var(--zu-edge),0 1px 0 #0b0710}
+.zuAct.primary{background:linear-gradient(180deg,#e899bb,#c76a93);color:#2a1222;border-color:#ffd6e6}
+.zuAct.primary .zuI{color:#2a1222}.zuAct.primary small{color:#5a2440}
+.zuAct.done:after{content:"✓";position:absolute;right:10px;top:8px;color:var(--zu-mint);font-weight:900}
+.zuAct.ghost{background:transparent;border-color:#ffffff1f;box-shadow:none;font-weight:700;color:var(--zu-soft);min-height:44px}
+.zuAct[disabled]{opacity:.45;cursor:default}
+.zuAct:focus-visible,.zuClose:focus-visible,.zuChip:focus-visible{outline:2px solid var(--zu-gold);outline-offset:2px}
+.zuActs .wide{grid-column:1/-1}
+
+/* chips, progress, polaroid: building blocks for activity bodies */
+.zuChips{display:flex;flex-wrap:wrap;gap:6px}
+.zuChip{appearance:none;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--zu-line2);background:#2a1830;color:var(--zu-soft);font:700 13px var(--zu-sans);cursor:pointer}
+.zuChip[aria-pressed="true"]{background:var(--zu-rose2);color:#2a1222;border-color:#fff}
+.zuProg{height:8px;border-radius:5px;background:#120a16;box-shadow:inset 0 0 0 1px #ffffff12;overflow:hidden}
+.zuProg i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--zu-sky),#c7dcff);transition:width .5s ease}
+.zuMeta{display:flex;justify-content:space-between;font:700 11px/1.3 var(--zu-mono);color:var(--zu-dim);letter-spacing:.04em}
+.zuPolaroid{margin:0;padding:8px 8px 10px;background:#fbf3ea;border-radius:3px;box-shadow:0 8px 18px #0008;transform:rotate(-1.4deg);color:#3a2730;text-align:center}
+.zuPolaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1px}
+.zuPolaroid figcaption{font:700 13px/1.3 var(--zu-sans);margin-top:7px}
+.zuPolaroid figcaption small{display:block;font-weight:600;font-size:11px;color:#8b6a78}
+.zuPager{display:flex;align-items:center;justify-content:center;gap:6px}
+.zuPager i{width:7px;height:7px;border-radius:50%;background:#ffffff2b}.zuPager i.on{background:var(--zu-rose2)}
+
+/* ---------- moment card ---------- */
+#zuMoment{position:absolute;inset:0;z-index:16600;display:none;align-items:center;justify-content:center;padding:16px;cursor:pointer;
+  background:radial-gradient(circle at 50% 42%,#6a2f5788,#0c0710ee 72%);font-family:var(--zu-sans)}
+#zuMoment.on{display:flex}
+.zuMCard{position:relative;width:min(100%,390px);max-height:100%;overflow:auto;padding:16px 16px 14px;border-radius:6px;background:var(--zu-paper);color:var(--zu-paper-ink);
+  box-shadow:0 0 0 2px var(--zu-edge),0 0 0 5px var(--zu-rose),0 24px 60px #000c;animation:zuMIn .45s cubic-bezier(.2,1.3,.4,1);text-align:center}
+@keyframes zuMIn{from{transform:scale(.82) rotate(-2deg);opacity:0}}
+.zuMCard .mHead{display:flex;align-items:center;gap:12px;text-align:left}
+.zuMCard .mHead .zuKicker{color:var(--zu-paper-acc)}
+.zuMCard h3{margin:2px 0 0;font:900 19px/1.2 var(--zu-sans);color:#7d2b55}
+.zuMCard .mArt{margin:14px 0 4px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px #e9c9d6}
+.zuMCard .mArt img,.zuMCard .mArt canvas{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.zuMCard p{margin:12px 0 0;font:600 15px/1.5 var(--zu-sans)}
+.zuMCard ul{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:2px dashed #e7bccd;text-align:left;font:600 13px/1.8 var(--zu-sans)}
+.zuMCard ul li.done{color:#9a7a88;text-decoration:line-through}
+.zuMCard .stamp{position:absolute;right:12px;top:12px;padding:3px 8px;border:2px solid var(--zu-paper-acc);border-radius:4px;color:var(--zu-paper-acc);font:800 10px/1.2 var(--zu-mono);letter-spacing:.1em;transform:rotate(6deg);opacity:.85}
+.zuMCard small{display:block;margin-top:12px;font:600 11px var(--zu-sans);color:#9b6f86}
+.zuMCard .sp{position:absolute;color:var(--zu-gold);font-size:18px;animation:zuSpark 1.8s ease-in-out infinite}
+@keyframes zuSpark{50%{transform:scale(1.4) rotate(20deg);opacity:.4}}
+
+/* ---------- landscape phones: short height ---------- */
+@media (max-height:500px){
+  #zuSheet{padding:6px}
+  .zuCard{width:min(100%,720px)}
+  .zuHead{padding:8px 10px 6px 12px;gap:10px}
+  .zuHead .zuPortrait{--s:36px}.zuHead .zuPortrait .expr{display:none}
+  .zuTitle{font-size:15px}
+  .zuMain{grid-template-columns:minmax(0,190px) minmax(0,1fr);padding:0 10px 10px;gap:10px}
+  .zuCol{gap:8px}
+  .zuLine{padding:7px 11px;font-size:13px}
+  .zuAct{min-height:44px;padding:6px 10px;font-size:13px}
+  .zuAct small{display:none}
+  .zuMCard{padding:10px 12px}.zuMCard .mArt{display:none}
+}
+/* ---------- portrait phones: bottom sheet ---------- */
+body.zr-portrait #zuSheet{align-items:flex-end;padding:0}
+body.zr-portrait .zuCard{width:100%;max-height:86%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+body.zr-portrait .zuCard:after{content:"";position:absolute;left:50%;top:6px;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:#ffffff2e}
+body.zr-portrait .zuHead{padding-top:18px}
+body.zr-portrait .zuMain{grid-template-columns:1fr}
+body.zr-portrait .zuArt{aspect-ratio:16/8}
+body.zr-portrait .zuMain.hasBody .zuArt:not(.free){aspect-ratio:16/5}
+body.zr-portrait .zuArt.free{width:min(100%,300px);justify-self:center}
+body.zr-portrait .zuLine:before{left:22px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--zu-paper)}
+
+@media (prefers-reduced-motion:reduce){
+  .zuCard,.zuMCard,.zuMCard .sp{animation:none}
+  .zuProg i{transition:none}
+}
+
+/* =====================================================================
+   Skin: existing room surfaces adopt the same grammar (HUD, bubble, cue,
+   toast, portrait deck, wardrobe / mirror / cat / makeup panel, sleep menu).
+   `body` prefixes win over room.css, lemari.css and makeup.css.
+   ===================================================================== */
+body .zrPanelBox{border-radius:8px;background:linear-gradient(180deg,#2c1a31f2,#1c1121f2);border:1px solid var(--zu-edge);
+  box-shadow:0 0 0 1px #a46b89b3,inset 0 1px 0 #ffffff14,0 6px 16px #0008}
+body .zrTitle{font-family:var(--zu-mono);border-bottom:1px solid #a46b8966;letter-spacing:.12em}
+body .zrBar{border-radius:4px;border:0;box-shadow:inset 0 0 0 1px #ffffff14;background:#120a16}
+body .zrBar i{border-radius:4px}
+body .zrProfile{gap:calc(var(--u)*12px);padding:calc(var(--u)*3px) 0 calc(var(--u)*6px) calc(var(--u)*3px)}
+body .zuPortrait.zrAvatar{--s:calc(var(--u)*48px);width:var(--s);height:var(--s);border:0;background:radial-gradient(circle at 35% 30%,#5a3150,#2a1730 70%);place-items:center;overflow:visible}
+body .zrName{font-family:var(--zu-sans);letter-spacing:.08em}
+body .zrMoodWord{font-family:var(--zu-sans);font-weight:600}
+body .zrGoal{font-family:var(--zu-sans);font-weight:600}
+body .zrGoal i{border-radius:3px}
+body .zrClock{font-family:var(--zu-sans)}
+body .zrDay,body .zrLoc{font-family:var(--zu-sans);font-weight:600}
+body .zrMini{border-radius:5px;border:1px solid #684056}
+body #zrTopbar .zrPanelBox{border-radius:10px}
+body #zrTopbar .time b{font-family:var(--zu-sans)}
+
+body #zrBubble{border-radius:12px;border:2px solid var(--zu-paper-ink);background:var(--zu-paper);box-shadow:0 4px 0 #0b071099,0 10px 24px #0007;
+  font:600 15px/1.42 var(--zu-sans);padding:9px 13px 10px}
+body #zrBubble:after{bottom:-10px;border-width:8px 8px 0;border-top-color:var(--zu-paper-ink)}
+body #zrBubble:before{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--zu-paper);z-index:1}
+body #zrBubble.micro{display:none}
+body #zrBubble.micro.on{display:flex;align-items:center;gap:9px;padding:7px 13px 7px 8px}
+body #zrBubble .who{display:flex;align-items:center;gap:6px;font-family:var(--zu-mono)}
+body #zrBubble .next{font-family:var(--zu-sans);font-weight:700}
+body #zrCue{border-radius:16px;border:1px solid var(--zu-edge);box-shadow:0 0 0 1px var(--zu-line),0 4px 10px #0008;padding:5px 11px;font:600 13px var(--zu-sans);background:#1c1121eb}
+body #zrCue kbd{border-radius:4px;font-family:var(--zu-mono)}
+body #zrToast{border-radius:18px;font:600 13px var(--zu-sans);padding:8px 16px}
+body .zrDeckInfo{border-radius:10px;border:1px solid #6b465f;font:600 14px/1.42 var(--zu-sans)}
+body .zrDeckInfo .who{display:flex;align-items:center;gap:6px;font-family:var(--zu-mono)}
+body .zrDeckInfo.dialog{border:2px solid var(--zu-rose)}
+body .zrDeckCtx{font-family:var(--zu-sans)}
+
+/* wardrobe / mirror / cat / makeup */
+body #lBubble{background:radial-gradient(ellipse at 50% 60%,#3b1c3a66,#0c0710c9 75%);font-family:var(--zu-sans)}
+body #lBubble .lBox{border-radius:var(--zu-r);border:2px solid var(--zu-edge);background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));
+  box-shadow:0 0 0 1px var(--zu-line),inset 0 1px 0 #ffffff1a,0 22px 50px #000b}
+body #lBubble .lTop{justify-content:flex-start;gap:12px;font:800 17px/1.2 var(--zu-sans);color:#fff;letter-spacing:.01em}
+body #lBubble .lTop .zuPortrait{--s:44px}
+body #lBubble .lTop .zuPortrait .expr{display:none}
+body #lBubble #lClose{margin-left:auto;border:0;border-radius:20px;background:#ffffff0d;box-shadow:none;color:var(--zu-soft);font:700 13px var(--zu-sans);min-height:40px;padding:8px 14px}
+body #lBubble #lSpeech{position:relative;border:0;border-radius:8px;background:var(--zu-paper);color:var(--zu-paper-ink);font:600 15px/1.45 var(--zu-sans);box-shadow:0 2px 0 #0006;padding:10px 14px}
+body #lBubble .lBox button{border-radius:8px;border:1px solid #ffffff14;background:linear-gradient(180deg,#432841,#341f37);box-shadow:0 0 0 1px var(--zu-edge),0 3px 0 #0b0710;font-family:var(--zu-sans);font-weight:800}
+body #lBubble .lBox button:hover,body #lBubble .lBox button.selected{background:linear-gradient(180deg,#5c3657,#45284a)}
+body #lBubble #lChoices{background:linear-gradient(180deg,#1c112100,#1c1121 30%)}
+body #lBubble #lChoices button{font-size:13px;min-height:44px;padding:8px 14px}
+body #lBubble #lChoices button:first-child{background:linear-gradient(180deg,#e899bb,#c76a93);color:#2a1222;border-color:#ffd6e6}
+body #lBubble .lTry,body #lBubble .lAnimation,body #lBubble .lMirrorScene{border-radius:8px;border:0;box-shadow:0 0 0 2px var(--zu-edge),0 0 0 3px var(--zu-line2)}
+body #lBubble #lClose{order:9}
+
+/* sleep menu (old flow, same grammar) */
+body #sleepMenu{font-family:var(--zu-sans)}
+body #sleepMenu .sleepBox{border-radius:var(--zu-r);border:2px solid var(--zu-edge);background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));box-shadow:0 0 0 1px var(--zu-line),0 22px 50px #000b}
+body #sleepMenu .sleepChoice,body #sleepMenu .callBtn{border-radius:8px;border:1px solid #ffffff14;background:linear-gradient(180deg,#432841,#341f37);box-shadow:0 0 0 1px var(--zu-edge),0 3px 0 #0b0710;font:800 14px var(--zu-sans);min-height:48px}
+body #sleepMenu .sleepQ,body #sleepMenu .callTitle{font-family:var(--zu-sans)}
+@media (max-height:500px){ body #lBubble .lTop{font-size:14px} body #lBubble .lTop .zuPortrait{--s:32px} body #lBubble #lSpeech{font-size:13px;padding:7px 11px} }

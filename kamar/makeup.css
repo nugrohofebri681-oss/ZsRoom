@@ -1,0 +1,27 @@
+#lBubble.mOpen .lBox{width:min(90%,790px)}.mLayout{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}.mMirror{background:#211624;border:3px ridge #a56a8c;padding:5px}.mFace{position:relative;width:100%;aspect-ratio:320/270;overflow:hidden;background:linear-gradient(125deg,#50415e,#483249 50%,#211624)}#mCanvas{width:100%;height:100%;display:block}#mTargets{position:absolute;inset:0}.lBox .mTarget{position:absolute;transform:translate(-50%,-50%);height:27px;width:27px;padding:0;border:2px solid #f5cfdf;background:#5e385c99;box-shadow:0 0 0 2px #2a172655;border-radius:50%;font:16px monospace;color:#fff;cursor:pointer}.lBox .mTarget.used{opacity:.3;background:#967087}#mHand{position:absolute;width:65px;height:65px;object-fit:contain;pointer-events:none;opacity:0;filter:drop-shadow(2px 2px 1px #21162499);z-index:3}.mSwipe{animation:mSwipe .7s ease-in-out}#mTools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#mTools button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;min-width:0;height:90px;font-size:10px;gap:4px}#mTools img{width:49px;height:54px;object-fit:contain}#mTools i{position:absolute;right:5px;top:2px;color:#ffe3bf;font-style:normal}#mCount{font:10px/1.5 monospace;color:#e8bfd2;margin:7px 3px;text-align:center}#mColors{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}#mColors button{font-size:10px;padding:6px}.mOpen #lSpeech{min-height:2em;margin:10px 0}.mOpen .lTop{margin-bottom:6px}@keyframes mSwipe{0%{transform:translate(10px,8px) rotate(-12deg)}40%{transform:translate(-4px,-3px) rotate(8deg)}70%{transform:translate(3px,3px) rotate(-4deg)}100%{transform:translate(0,0)}}@media(max-width:600px){.mLayout{grid-template-columns:1fr;gap:9px}.mMirror{width:210px;justify-self:center}#mTools{grid-template-columns:repeat(4,1fr);gap:5px}#mTools button{height:68px;font-size:9px}#mTools img{width:37px;height:37px}.mOpen .lBox{max-height:90%;padding:10px}#mColors button{font-size:9px;padding:5px}.mOpen #lSpeech{font-size:11px}.lBox .mTarget{width:26px;height:26px}#mHand{width:47px;height:47px}}@media(max-height:500px){.mLayout{grid-template-columns:210px 1fr;gap:10px}.mMirror{width:auto}#mTools{grid-template-columns:repeat(6,1fr)}#mTools button{height:77px;font-size:9px}#mTools img{width:40px;height:45px}.mOpen .lBox{max-height:92%;padding:8px}.mOpen #lSpeech{margin:6px 0;padding:5px;font-size:10px}.mOpen #lChoices button{padding:6px}.mOpen .lTop{margin-bottom:0}#mCount{font-size:9px;margin:3px 0}}@media(prefers-reduced-motion:reduce){.mSwipe{animation:none}}
+
+/* ---- room layer 2 ---- */
+/* 44 px hit area with a small ring, so the eyes stay visible under the targets */
+.lBox .mTarget{width:44px;height:44px;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;font:700 13px monospace;color:#fff}
+.lBox .mTarget span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff3f8;background:#5e385c80;box-shadow:0 0 0 2px #2a172666,0 0 8px #ffc2d9aa;animation:mPulse 1.4s ease-in-out infinite}
+.lBox .mTarget.used span{opacity:.35;background:#96708788;animation:none}
+.lBox .mTarget:focus-visible span{outline:2px solid #f4c56f;outline-offset:2px}
+@keyframes mPulse{50%{transform:scale(1.15)}}
+#mTools .mOrder{position:absolute;left:5px;top:3px;font:700 9px monospace;color:#d8a9bf;opacity:.85}
+#mTools button.selected{box-shadow:inset 0 0 0 2px #ffc2d9,3px 3px 0 #09060d}
+.mResult{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px}
+.mResult figure{margin:0;flex:1;max-width:260px;background:#211624;border:3px ridge #a56a8c;padding:4px}
+.mResult canvas{display:block;width:100%;height:auto;background:linear-gradient(125deg,#50415e,#483249 50%,#211624)}
+.mResult figcaption{font:10px monospace;color:#e8bfd2;text-align:center;margin-top:4px}
+.mResult>span{color:#ffc2d9;font-size:20px}
+/* portrait phones: bigger mirror */
+@media(max-width:600px){.mMirror{width:min(300px,84vw)}.lBox .mTarget{width:44px;height:44px}}
+/* short landscape screens: keep the action row in view */
+@media(max-height:500px){
+  .mOpen .lBox{max-height:96%}
+  .mResult figure{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){.lBox .mTarget span{animation:none}}
+.mLayout[hidden]{display:none}
+@media(max-height:500px){#mTools button{height:62px}#mTools img{width:34px;height:34px}.mResult figure{max-width:150px}}
+@media(max-height:500px){.mLayout{grid-template-columns:172px 1fr}#mCount{font-size:8px;margin:2px 0;line-height:1.3}}

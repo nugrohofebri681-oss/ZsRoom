@@ -2,7 +2,7 @@
 
 Kandidat rilis berdasarkan keputusan pemilik: atlas `74ac920` diterima sebagai kandidat final. Sprite D adalah karakter utama.
 
-- Tag `bedroom-v2-1.0-rc1`, pada cabang integrasi `claude/bedroom-v2-1.0-integration` (dari `main` f9785bf).
+- Cabang integrasi `claude/bedroom-v2-1.0-integration` (dari `main` f9785bf). Preview RC1: cabang `preview-bedroom-v2-1.0-rc1`, sama dengan kepala cabang integrasi. Tag git belum dibuat (push tag ditolak dari lingkungan ini); bisa dibuat pemilik lewat GitHub Releases pada commit yang sama.
 - Cabang pengembangan: `claude/f1-r3-left-review` (commit kode RC1 `8da0702`).
 - Identitas di game: `ZCHAR.build` = "Bedroom V2 1.0 RC1", atlas build `88c0e802`. Buka dengan `?versi=1` untuk menampilkannya di layar.
 - **Belum di-merge ke `main`. GitHub Pages produksi tidak diubah.** Menunggu tes HP fisik dan persetujuan pemilik.

@@ -20,5 +20,5 @@ const ZCHAR = (() => {
   const q = new URLSearchParams(location.search), MODES = ['f1', 'hybrid', 'lemari', 'v2'];
   let mode = q.get('zila');
   if (!MODES.includes(mode)) mode = q.get('f1') === '1' ? 'f1' : 'v2';
-  return { mode, MODES };
+  return { mode, MODES, build: 'Bedroom V2 1.0 RC1' };
 })();

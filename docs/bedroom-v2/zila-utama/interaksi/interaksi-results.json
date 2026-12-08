@@ -52,7 +52,7 @@
    ],
    "h": [
     94,
-    95
+    94
    ],
    "leftOpen": []
   }
@@ -480,8 +480,8 @@
   "name": "transisi desk (original): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
   "pass": true,
   "info": {
-   "maxChangePerFrame": 0.31,
-   "frames": 102
+   "maxChangePerFrame": 0.32,
+   "frames": 100
   }
  },
  {
@@ -504,14 +504,14 @@
     95,
     94
    ],
-   "frames": 102
+   "frames": 100
   }
  },
  {
   "name": "transisi bed (original): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
   "pass": true,
   "info": {
-   "maxChangePerFrame": 0.33,
+   "maxChangePerFrame": 0.36,
    "frames": 87
   }
  },
@@ -542,7 +542,7 @@
   "name": "transisi desk (maroon): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
   "pass": true,
   "info": {
-   "maxChangePerFrame": 0.31,
+   "maxChangePerFrame": 0.32,
    "frames": 101
   }
  },
@@ -573,8 +573,8 @@
   "name": "transisi bed (maroon): tanpa kedip dan tanpa lompatan (crossfade / geser halus)",
   "pass": true,
   "info": {
-   "maxChangePerFrame": 0.23,
-   "frames": 89
+   "maxChangePerFrame": 0.24,
+   "frames": 86
   }
  },
  {
@@ -597,7 +597,7 @@
     94,
     95
    ],
-   "frames": 89
+   "frames": 86
   }
  },
  {

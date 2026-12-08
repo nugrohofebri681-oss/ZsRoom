@@ -28,7 +28,7 @@ head_scale() is kept to report the mismatch (manifest 'headMatchHeight').
 When Codex delivers real V2 frames (assets/karakter/zila/body/<outfit>/...), they replace
 these atlases 1:1; the renderer does not change.
 """
-import json, os
+import hashlib, json, os
 import numpy as np
 from PIL import Image
 
@@ -212,6 +212,8 @@ for o in OUTFITS:
         info[d] = {'headMatchHeight': [h0, h1], 'headAlignDx': dxs, 'walk': '4-phase' if same_set else '2-pose', 'source': src}
         print(o, d, 'head-match figure heights', h0, h1, '(idle', ZH, ')', info[d]['walk'])
     atlas.save(os.path.join(OUT, o + '.webp'), lossless=True, quality=100, method=6)
-    manifest['outfits'][o] = {'src': 'assets/karakter/zila/v2-temp/' + o + '.webp', 'rows': info}
+    v = hashlib.sha256(open(os.path.join(OUT, o + '.webp'), 'rb').read()).hexdigest()[:10]   # cache key (RC1): the page loads src?v=
+    manifest['outfits'][o] = {'src': 'assets/karakter/zila/v2-temp/' + o + '.webp', 'v': v, 'rows': info}
+manifest['build'] = hashlib.sha256(''.join(manifest['outfits'][o]['v'] for o in manifest['outfits']).encode()).hexdigest()[:8]
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
 print('ok')

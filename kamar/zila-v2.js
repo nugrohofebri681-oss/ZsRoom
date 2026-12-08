@@ -29,14 +29,23 @@ const ZV2 = (() => {
   let man = null; const atlas = {};
   const st = { dist: 0, lx: null, ly: null, idleT: 0, last: performance.now(), seat: null, t0: 0, standing: null };
 
-  const ready = fetch(BASE + 'manifest.json').then(r => r.json()).then(async m => {
+  const ready = fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.json()).then(async m => {
     man = m;
-    const load = o => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = m.outfits[o].src; });
+    const load = o => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = m.outfits[o].src + (m.outfits[o].v ? '?v=' + m.outfits[o].v : ''); });
     const first = outfit();
     atlas[first] = await load(first);
     for (const o of Object.keys(m.outfits)) if (!atlas[o]) atlas[o] = await load(o);   // the rest, one by one
     return true;
   }).catch(() => false);
+  // release identity (RC1): build label + atlas cache key; ?versi=1 shows it on screen (phone check that the new atlas loaded)
+  ready.then(() => {
+    const t = ((typeof ZCHAR === 'object' && ZCHAR.build) || 'Bedroom V2') + ' · atlas ' + ((man && man.build) || '?') + ' · ' + (typeof ZCHAR === 'object' ? ZCHAR.mode : '?');
+    console.info('[ZsRoom]', t);
+    if (!new URLSearchParams(location.search).has('versi')) return;
+    const e = document.createElement('div'); e.id = 'zBuild'; e.textContent = t;
+    e.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;font:11px/1.3 monospace;background:#000b;color:#fff;padding:3px 6px;border-radius:4px;pointer-events:none';
+    document.body.append(e);
+  });
 
   const outfit = () => (typeof L === 'object' && man && man.outfits[L.outfit]) ? L.outfit : (typeof L === 'object' && L.outfit) || 'original';
   const scale = () => UNITS / (man ? man.figure : 246);

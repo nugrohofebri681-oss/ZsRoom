@@ -190,7 +190,7 @@
   const toScreen = (x, y) => ({ x: view.ox + (x - view.camX) * view.k, y: view.oy + (y - view.camY) * view.k });
   // used by navigation.js (tap-to-walk) so taps land correctly with the camera
   window.zrToWorld = (cx, cy) => {
-    if (!view.sr) return null;
+    if (!view.sr || currentMap !== 'room') return null;   // other maps keep navigation.js's own mapping
     return { x: (cx - view.sr.left - view.ox) / view.k + view.camX, y: (cy - view.sr.top - view.oy) / view.k + view.camY };
   };
 
@@ -548,6 +548,7 @@
   let lowWarned = false;
   const prevUpdate = update;
   update = function (dt) {
+    P.speed = currentMap === 'room' ? 110 : 165;   // walk contract v2 only in the bedroom; every other map keeps main's 165
     const f0 = P.frame;
     prevUpdate(dt);
     if (currentMap !== 'room') return;

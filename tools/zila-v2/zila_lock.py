@@ -28,7 +28,8 @@ if '--write' in sys.argv:
     json.dump({'decision': 'OWNER DECISION 2026-12-08: sprite D (ZV2 path, bersama/zila-jalan from the Bromo/Bali update) is the final look of the original outfit; v2 is the default mode',
                'reviewedCommit': 'f06bdc2', 'defaultMode': 'v2',
                'history': ['§24 (owner seam/cut audit request, baseline af79893): runtime atlases rebuilt with source-fragment cleaning, '
-                           'skull-centre registration of side strides and 256x272 frames; source drawings unchanged, no new artwork'],
+                           'skull-centre registration of side strides and 256x272 frames; source drawings unchanged, no new artwork',
+                           'RC1 (owner acceptance of 74ac920): manifest gains per-atlas cache keys (v) and a build id; atlas images byte-identical to 74ac920'],
                'files': {f: sha(f) for f in files()}}, open(REC, 'w'), indent=1)
     print('locked', len(files()), 'files')
 elif '--check' in sys.argv:

@@ -3,7 +3,8 @@
  "reviewedCommit": "f06bdc2",
  "defaultMode": "v2",
  "history": [
-  "\u00a724 (owner seam/cut audit request, baseline af79893): runtime atlases rebuilt with source-fragment cleaning, skull-centre registration of side strides and 256x272 frames; source drawings unchanged, no new artwork"
+  "\u00a724 (owner seam/cut audit request, baseline af79893): runtime atlases rebuilt with source-fragment cleaning, skull-centre registration of side strides and 256x272 frames; source drawings unchanged, no new artwork",
+  "RC1 (owner acceptance of 74ac920): manifest gains per-atlas cache keys (v) and a build id; atlas images byte-identical to 74ac920"
  ],
  "files": {
   "assets/bersama/zila-jalan-down-1.webp": "6e3c021dddebe21efdc00d246715bfc190aa61aa26e5885afefcf6eeeb57fe94",
@@ -53,7 +54,7 @@
   "assets/karakter/zila/v2-temp/brown.webp": "57b0e25289931fc685e888349c4ba73ff47392c0ac4893ed2e3afb03c524bfe3",
   "assets/karakter/zila/v2-temp/casual.webp": "b898c82bd917ac034d81db1771c5c7a6068bcc2e51b4879bce339831aa8dc94d",
   "assets/karakter/zila/v2-temp/cream.webp": "402de5135ecf6ae322bf9b0c7583de3e4cdb25a1f092ad73d411422929bb1418",
-  "assets/karakter/zila/v2-temp/manifest.json": "e3b07390c5d1e98ce6617db6d3a7b0eb4d01b79476710d2db60ee7c2a66439c7",
+  "assets/karakter/zila/v2-temp/manifest.json": "c6858bd219d2b6e5176c9a34dd6a8f1cea618474862e617d4e575af2bc8ed29a",
   "assets/karakter/zila/v2-temp/maroon.webp": "7e8f5a6a68f5755de9154a268a65915dde19b4219540f4449378a4c7b068bf08",
   "assets/karakter/zila/v2-temp/original.webp": "232062f9284937cd24201175799191871399806d0c4efd6898d767d65773fb94",
   "assets/karakter/zila/v2-temp/white.webp": "6276fe4297debae8bdf410943956ba385e34e6ff530b8cbd7779f02bdbaf32c1",

@@ -7,23 +7,23 @@
   "name": "joystick down: jalan ke down dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.5,
+   "along": 90.8,
    "cels": 4,
    "end": {
     "dir": "down",
-    "col": 3,
+    "col": 2,
     "mv": false
    },
-   "frames": 77,
+   "frames": 55,
    "extraJumpU": 0,
-   "camStepU": 0,
+   "camStepU": 0.01,
    "offscreen": 0,
    "dirs": [
     "up",
     "down"
    ],
-   "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "medianFrameMs": 33.4,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -31,14 +31,14 @@
   "name": "joystick up: jalan ke up dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 103.6,
+   "along": 94.4,
    "cels": 4,
    "end": {
     "dir": "up",
-    "col": 3,
+    "col": 1,
     "mv": false
    },
-   "frames": 69,
+   "frames": 67,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,
@@ -55,23 +55,23 @@
   "name": "joystick left: jalan ke left dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 109.1,
+   "along": 105.6,
    "cels": 4,
    "end": {
     "dir": "left",
-    "col": 3,
+    "col": 1,
     "mv": false
    },
-   "frames": 75,
+   "frames": 73,
    "extraJumpU": 0,
-   "camStepU": 3.21,
+   "camStepU": 3.13,
    "offscreen": 0,
    "dirs": [
     "down",
     "left"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 1,
+   "longFrames": 0,
    "worst": null
   }
  },
@@ -79,23 +79,23 @@
   "name": "joystick right: jalan ke right dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
   "pass": true,
   "info": {
-   "along": 105.5,
+   "along": 107.2,
    "cels": 4,
    "end": {
     "dir": "right",
-    "col": 2,
+    "col": 0,
     "mv": false
    },
-   "frames": 71,
+   "frames": 72,
    "extraJumpU": 0,
-   "camStepU": 3.19,
+   "camStepU": 3.39,
    "offscreen": 0,
    "dirs": [
     "down",
     "right"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -113,9 +113,9 @@
     "left",
     "right"
    ],
-   "frames": 143,
+   "frames": 200,
    "extraJumpU": 0,
-   "camStepU": 3.12,
+   "camStepU": 2.7,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -123,8 +123,8 @@
     "up",
     "right"
    ],
-   "medianFrameMs": 33.4,
-   "longFrames": 6,
+   "medianFrameMs": 16.8,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -133,16 +133,16 @@
   "pass": true,
   "info": {
    "flips": 1,
-   "frames": 98,
+   "frames": 102,
    "extraJumpU": 0,
-   "camStepU": 2.1,
+   "camStepU": 2.46,
    "offscreen": 0,
    "dirs": [
     "down",
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 2,
+   "longFrames": 5,
    "worst": null
   }
  },
@@ -152,15 +152,15 @@
   "info": {
    "vRun": 165,
    "vWalk": 110,
-   "frames": 117,
+   "frames": 106,
    "extraJumpU": 0,
-   "camStepU": 4.14,
+   "camStepU": 4.72,
    "offscreen": 0,
    "dirs": [
     "right"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 3,
    "worst": null
   }
  },
@@ -170,15 +170,15 @@
   "info": {
    "x": 1290,
    "end": {
-    "t": 35402,
-    "gt": 32.54120000000026,
+    "t": 36134,
+    "gt": 33.45740000000044,
     "x": 1290,
     "y": 600,
     "dir": "right",
     "f1": false,
     "col": 2,
     "mv": false,
-    "cx": 793.249999411778,
+    "cx": 793.2499990824649,
     "cy": 6,
     "vw": 543.75,
     "vh": 870
@@ -206,9 +206,9 @@
   "info": {
    "moved": 181.1,
    "cels": 4,
-   "frames": 106,
+   "frames": 102,
    "extraJumpU": 0,
-   "camStepU": 3.14,
+   "camStepU": 3.16,
    "offscreen": 0,
    "dirs": [
     "down",
@@ -216,7 +216,7 @@
     "up"
    ],
    "medianFrameMs": 33.3,
-   "longFrames": 0,
+   "longFrames": 1,
    "worst": null
   }
  },
@@ -241,7 +241,7 @@
   "name": "lanskap 800×360: joystick jalan kiri lalu berhenti, tanpa lompatan, tidak keluar layar",
   "pass": true,
   "info": {
-   "frames": 92,
+   "frames": 103,
    "extraJumpU": 0,
    "camStepU": 0,
    "offscreen": 0,

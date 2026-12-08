@@ -34,6 +34,7 @@
  "outfits": {
   "original": {
    "src": "assets/karakter/zila/v2-temp/original.webp",
+   "v": "232062f928",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -87,6 +88,7 @@
   },
   "maroon": {
    "src": "assets/karakter/zila/v2-temp/maroon.webp",
+   "v": "7e8f5a6a68",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -140,6 +142,7 @@
   },
   "brown": {
    "src": "assets/karakter/zila/v2-temp/brown.webp",
+   "v": "57b0e25289",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -193,6 +196,7 @@
   },
   "black": {
    "src": "assets/karakter/zila/v2-temp/black.webp",
+   "v": "f04e2abff8",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -246,6 +250,7 @@
   },
   "white": {
    "src": "assets/karakter/zila/v2-temp/white.webp",
+   "v": "6276fe4297",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -299,6 +304,7 @@
   },
   "blue": {
    "src": "assets/karakter/zila/v2-temp/blue.webp",
+   "v": "7d271624b4",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -352,6 +358,7 @@
   },
   "cream": {
    "src": "assets/karakter/zila/v2-temp/cream.webp",
+   "v": "402de5135e",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -405,6 +412,7 @@
   },
   "casual": {
    "src": "assets/karakter/zila/v2-temp/casual.webp",
+   "v": "b898c82bd9",
    "rows": {
     "down": {
      "headMatchHeight": [
@@ -456,5 +464,6 @@
     }
    }
   }
- }
+ },
+ "build": "88c0e802"
 }

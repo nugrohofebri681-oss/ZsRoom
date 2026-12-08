@@ -1607,4 +1607,4 @@ Pemilik menerima `74ac920` sebagai kandidat final. RC1 menambahkan tiga hal:
 - atlas aman dari cache, dengan kunci isi `?v=` dan manifest yang selalu divalidasi ulang;
 - identitas rilis, ditampilkan lewat `?versi=1`.
 
-Tes baru `test-rc1.cjs` lolos 10/10 dan semua regresi lolos. Cabang integrasi `claude/bedroom-v2-1.0-integration` (tag `bedroom-v2-1.0-rc1`) membawa 86 file ke `main` lewat Draft PR, tanpa merge. Rincian, checklist HP, dan audit selisih terhadap `main` ada di `RELEASE_RC1.md`.
+Tes baru `test-rc1.cjs` lolos 10/10 dan semua regresi lolos. Cabang integrasi `claude/bedroom-v2-1.0-integration` (preview `preview-bedroom-v2-1.0-rc1`) membawa 86 file ke `main` lewat Draft PR, tanpa merge. Rincian, checklist HP, dan audit selisih terhadap `main` ada di `RELEASE_RC1.md`.

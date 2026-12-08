@@ -6,8 +6,9 @@
  * down/up R3), owner-approved and frozen 2026-12-06 (F1_FREEZE.json, F1_R3_REVIEW.md §19).
  *
  * Scope: room map, outfit 'original', standing pose. Seated/lying poses, gestures, other outfits and other maps fall
- * through to the existing renderers (ZV2 / Motion / OG). Inactive unless ?zila=f1 (kamar/zila-mode.js, owner decision
- * 2026-12-06: the wardrobe sprites are the room character); ?f1rev=lr picks another review rev, ?f1=0 turns it off.
+ * through to the existing renderers (ZV2 / Motion / OG). Default (kamar/zila-mode.js); ?zila=hybrid keeps this controller
+ * but draws the wardrobe drawings of the original outfit (ZV2 atlas, see hybridCol); ?f1rev=lr picks another review rev,
+ * ?f1=0 turns it off.
  *
  * Movement keeps the room rules: every busy/dialog wrapper in the update chain still decides whether Zila may move
  * (detected from whether the base update moved P; that movement is then undone), collision is blocked() per axis, tap-to-walk routes
@@ -18,7 +19,8 @@
 const ZF1 = (() => {
   'use strict';
   const q = new URLSearchParams(location.search);
-  const REV = q.get('f1rev') || 'f4', OFF = q.get('f1') === '0' || (typeof ZCHAR === 'object' && ZCHAR.mode !== 'f1'), BASE = 'docs/bedroom-v2/f1-review/';
+  const REV = q.get('f1rev') || 'f4', MODE = typeof ZCHAR === 'object' ? ZCHAR.mode : 'f1',
+        OFF = q.get('f1') === '0' || !['f1', 'hybrid'].includes(MODE), HYB = MODE === 'hybrid', BASE = 'docs/bedroom-v2/f1-review/';
   const UNITS = 95, FEET = 7, SPEED = 110;
   const data = {}; let core = null, c = null, ready = false, navWas = false, mine = null;
   const st = { frames: 0, resets: 0, blockedStops: 0 };
@@ -92,8 +94,22 @@ const ZF1 = (() => {
     mine = { x: P.x, y: P.y, dir: P.dir };
   };
 
+  // candidate C (F1_R3_REVIEW.md §21): F1 sheet column -> ZV2 atlas column of the wardrobe drawings
+  // (0/1 idle, 2..5 = contact A, pass, contact B, pass). F1 walk cel k (0..11): contacts at 0 and 6, passing at 3 and 9,
+  // so the nearest of the 4 phases is round(k/3). Start/stop/settle/K4 columns have no wardrobe drawing: idle.
+  function hybridCol(col) {
+    if (col <= 1) return col;
+    if (col <= 13) return 2 + Math.round((col - 2) / 3) % 4;
+    return 0;
+  }
   function draw() {
     if (!active() || !c) return false;
+    if (HYB) {
+      if (typeof ZV2 !== 'object' || !ZV2.manifest) return false;
+      const x = Math.round(c.x), y = Math.round(c.y);
+      X.save(); X.globalAlpha = .2; X.fillStyle = '#211523'; X.beginPath(); X.ellipse(x, y - 1, 19, 5, 0, 0, 7); X.fill(); X.restore();
+      return ZV2.debugDraw(X, 'original', c.dir, hybridCol(core.colOf(c)), x, y);
+    }
     const R = data[REV], col = core.colOf(c), r = core.frameRect(R, c.dir, col), [px, py] = R.m.pivot || [112, 264];
     const s = UNITS / 246, x = Math.round(c.x), y = Math.round(c.y);
     X.save(); X.globalAlpha = .2; X.fillStyle = '#211523'; X.beginPath(); X.ellipse(x, y - 1, 19, 5, 0, 0, 7); X.fill(); X.restore();
@@ -106,6 +122,6 @@ const ZF1 = (() => {
 
   return {
     loaded, rev: REV, get on() { return active(); }, get state() { return c; }, get core() { return core; }, stats: st,
-    col: () => c && core.colOf(c), reset: () => { if (ready) reset(); },
+    col: () => c && core.colOf(c), hybridCol, mode: MODE, reset: () => { if (ready) reset(); },
   };
 })();

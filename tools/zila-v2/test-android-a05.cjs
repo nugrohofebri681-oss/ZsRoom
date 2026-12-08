@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 // Android playable check of Bedroom V2, emulating a Samsung A05 class phone, for a character mode (kamar/zila-mode.js):
-// lemari (default: wardrobe sprites + the room's own walk) or f1 (F1 four-direction locomotion). Phone:
+// f1 (default, F1 locomotion), hybrid (F1 controller + wardrobe drawings) or lemari (wardrobe chain). Phone:
 // portrait 360x800 CSS px at DPR 2, touch, CPU throttled 4x, REAL time (requestAnimationFrame, not stepped).
 // All input is real multi-touch through CDP (Input.dispatchTouchEvent) on the on-screen controls: joystick, RUN, A.
 // Every animation frame is sampled (P, facing, F1 cel, camera) to check: four directions, direction changes on the
 // joystick, release -> stop -> idle, RUN 165 u/s, no position jumps, smooth camera, character never clipped by the
 // camera, A opens an interaction and Zila stays put, tap on the floor walks, landscape, no JS errors.
 // 'frame' is the F1 sheet cel in f1 mode and the walk frame index (P.frame) in lemari mode. Not a physical phone test.
-//   node tools/zila-v2/test-android-a05.cjs [outdir|- (lemari: docs/bedroom-v2/zila-lemari/android, f1: docs/bedroom-v2/f1-review/android)] [mode=lemari|f1]
+//   node tools/zila-v2/test-android-a05.cjs [outdir|-] [mode=f1 (default)|hybrid|lemari]
 const fs = require('fs'), path = require('path');
 const serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
-const MODE = process.argv[3] || 'lemari', F1 = MODE === 'f1', TAG = F1 ? 'a05-f1' : 'a05';
-const OUT = path.resolve(process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : path.join(__dirname, F1 ? '../../docs/bedroom-v2/f1-review/android' : '../../docs/bedroom-v2/zila-lemari/android'));
+const MODE = process.argv[3] || 'f1', F1 = ['f1', 'hybrid'].includes(MODE), TAG = MODE === 'lemari' ? 'a05' : 'a05-' + MODE;   // f1 and hybrid share the F1 controller
+const OUT = path.resolve(process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : path.join(__dirname, { f1: '../../docs/bedroom-v2/f1-review/android', hybrid: '../../docs/bedroom-v2/zila-abc/android', lemari: '../../docs/bedroom-v2/zila-lemari/android' }[MODE]));
 const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + n + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
 
 (async () => {
@@ -71,7 +71,7 @@ const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass
 
   const ph = await open(360, 800);
   const { p, T, rect } = ph;
-  ok(F1 ? 'A05 potret: mode potret, F1 aktif' : 'A05 potret: mode potret, karakter versi lemari (F1 tidak aktif)', await p.evaluate(F1 => ZR.mode.portrait && ZCHAR.mode === (F1 ? 'f1' : 'lemari') && ZF1.on === F1, F1));
+  ok(`A05 potret: mode potret, karakter mode ${MODE}`, await p.evaluate(([M, F1]) => ZR.mode.portrait && ZCHAR.mode === M && ZF1.on === F1, [MODE, F1]));
   const joy = await rect('#joystickZone'), run = await rect('#runBtn'), act = await rect('#interactBtn');
   const ROOT = 5.5, R = 34, AXJ = { left: [-R, 0], right: [R, 0], up: [0, -R], down: [0, R] }, AX = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 

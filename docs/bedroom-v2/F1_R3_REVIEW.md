@@ -1401,3 +1401,103 @@ Dibuat dengan `tools/bedroom-v2/zila-lemari-evidence.cjs` dan `.py`. Viewport 15
   untuk F1.
 - Prosedur lokal ada di §16 F. URL githack (§19 D) masih belum terverifikasi dari lingkungan ini.
 - **Belum diuji di HP fisik.** `main` tidak diubah.
+
+## 21. Koreksi pemilik: kembalikan versi halus, sesuaikan hanya tampilan karakter utama (2026-12-08)
+
+> "Versi sebelum seluruh renderer diganti ke mode lemari sebenarnya sudah lebih bagus dan lebih smooth. Yang saya
+> tidak suka hanya tampilan sprite utama Zila."
+
+### A. Dipulihkan: versi halus kembali menjadi bawaan
+
+`kamar/zila-mode.js`: bawaan kembali ke `f1`, yaitu perilaku commit `c690f81`:
+- **`original`:** F1 (12 cel jalan, start/stop/settle/K4, controller empat arah).
+- **Outfit lain:** ZV2.
+
+Perbaikan dari §20: gate ZV2 di mode `f1` dulu salah. Outfit lain ikut jatuh ke rantai lemari. Sekarang ZV2
+menggambar mereka lagi.
+
+**Bukti identik:** `tools/bedroom-v2/zila-abc-evidence.cjs` menjalankan worktree `c690f81` (A0) dan checkout ini
+(A) di renderer kamar asli. Cakupannya 8 outfit × 4 arah × 110/165 u/s, ditambah 12 belokan. Hash siluet dan
+posisi **identik di 76/76 sekuens**.
+
+Mode lain tetap tersedia untuk perbandingan: `?zila=hybrid` (C), `?zila=lemari` (B), dan `?zila=v2`.
+
+### B. Penyebab kurang halus dan potongan gambar di mode lemari (B)
+
+Diukur per frame dari siluet pemain di renderer asli (`docs/bedroom-v2/zila-abc/metrik.md`):
+
+1. **Tidak ada registrasi bersama.**
+   - Gambar diam lemari dan gambar langkah `walk-room-<o>` masing-masing diletakkan di tengah kanvasnya sendiri,
+     tanpa pivot bersama.
+   - Akibatnya, dalam satu langkah ke samping, maroon, coklat, hitam, dan biru melompat **10–12 u** ke samping.
+   - Pink ke kanan melompat **7,8 u**, karena kanvas `zila-jalan-right-1..3` lebarnya berbeda (245, 311, 237 px).
+2. **Sumber gambar dicampur dengan proporsi berbeda** (AUDIT.md §2): rasio kepala:badan gambar diam dan gambar
+   langkah berbeda 7–14 %. Akibatnya tinggi figur berdenyut sampai 4–5 u, dan puncak kepala bergeser sampai 4 u.
+   Inilah "sambungan" yang terlihat.
+3. **Posisi subpiksel tanpa pembulatan.**
+   - `lemari.js` dan `Motion.draw` menggambar di `P.x` mentah dengan smoothing, sehingga gambar di-resample setiap
+     frame.
+   - Akibatnya set yang hanya 2–3 gambar muncul sebagai 26–48 raster berbeda, dan tepinya berkilau.
+4. **Bukan penyebab:** rect lembar langkah tidak memotong figur. Figur tidak berlanjut ke luar rect, jadi tidak ada
+   crop yang memotong gambar.
+5. **Langkah berbasis waktu** (`P.frame += dt·8`), bukan jarak. Pada 165 u/s, kaki meluncur relatif terhadap lantai.
+
+A dan C tidak punya masalah 1–3. ZV2 dan F1 memakai satu pivot (112, 264), satu tinggi figur, dan posisi yang
+dibulatkan.
+
+### C. Kandidat hybrid (C, `?zila=hybrid`)
+
+- Untuk `original`, C memakai **controller dan timing F1** (start/stop/K4, empat arah, belok, dinding), tetapi
+  menggambar **gambar lemari** dari atlas ZV2. Atlas itu teregistrasi: satu pivot, satu tinggi figur.
+- Pemetaan kolom (`hybridCol` di `kamar/zila-f1.js`):
+  - cel jalan k → fase terdekat `round(k/3)`: kontak A, melintas, kontak B, melintas;
+  - transisi → idle.
+- Outfit lain sama dengan A.
+
+| Ukuran (`original`, jalan stabil) | A (F1) | C (hybrid) |
+|---|---|---|
+| Pose berbeda per siklus | 12–14 | **3** |
+| Perubahan siluet per ganti gambar, kiri/kanan | 0,18 | 0,16–0,22 |
+| Perubahan siluet per ganti gambar, bawah/atas | 0,07–0,09 | 0,08–0,15 |
+| Gambar transisi mulai/berhenti | 2 + 4 + 4 per arah | 0 (langsung idle) |
+
+**Kesimpulan:**
+- **C belum bisa mempertahankan kehalusan A tanpa pose tambahan.**
+- Gambar lemari karakter utama hanya punya 3 gambar per arah (1 idle, 2 langkah).
+- **Perbaikannya belum selesai.** Bawaan tetap A, dan C tidak dijadikan bawaan.
+- Kebutuhan artwork ada di `docs/bedroom-v2/CODEX_BRIEF_F1_LEMARI_DRAFT.md` (draf, menunggu persetujuan):
+  - 112 cel, hanya untuk karakter utama;
+  - identitas lemari;
+  - posisi sol per cel sama dengan F1 beku, supaya controller, gerak, dan gerbang dipakai ulang.
+
+### D. Bukti 1× (`docs/bedroom-v2/zila-abc/`)
+
+| File | Isi |
+|---|---|
+| `original-<arah>-<110\|165>.webp` | baris A / B / C: idle, jalan, lepas, dan berhenti |
+| `original-<arah>-110-anim.webp` | A, B, dan C berdampingan, kecepatan asli |
+| `belok-<arah>.webp` | 12 belokan (A / B / C) |
+| `outfit-right-110.webp` | 8 outfit (A / B / C) |
+| `metrik.md`, `metrik.json` | tabel lengkap per sekuens |
+| `android/a05-hybrid-*` | uji Android C |
+
+### E. Uji
+
+| Uji | Hasil |
+|---|---|
+| test-bedroom | 130/130 |
+| A05 f1 / hybrid / lemari | 14/14, 14/14, 14/14 |
+| f1-room | 21/21 |
+| f1-frames | 15/15 |
+| turns f4 | 12/12 |
+| og-room-smoke, og-album | lulus |
+| f1_freeze | utuh (art F1 beku tidak diubah) |
+
+### F. Cara membandingkan di HP
+
+Cabang `preview-f1-r3-left-review`:
+- `index.html` → A (halus, bawaan);
+- `index.html?zila=hybrid` → C;
+- `index.html?zila=lemari` → B.
+
+Prosedur lokal ada di §16 F. **Belum diuji di HP fisik.** `main` tidak diubah.

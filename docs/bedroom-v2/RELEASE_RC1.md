@@ -109,7 +109,7 @@ Emulasi A05 bukan tes HP fisik. Tes HP fisik dilakukan pemilik.
 
 ## Yang masuk ke `main` (PR integrasi)
 
-**86 file**, semuanya untuk kamar.
+**87 file** (86 file kamar + dokumen ini), semuanya untuk kamar.
 
 | Kelompok | File |
 |---|---|
@@ -124,7 +124,7 @@ Semua 63 gambar sumber yang dikunci sudah ada di `main` dan tidak diubah.
 
 ## Yang tetap di cabang pengembangan (tidak masuk `main`)
 
-Total selisih cabang pengembangan terhadap `main` adalah 1060 file. Selain 86 file di atas, yang tetap di cabang pengembangan:
+Saat audit, selisih cabang pengembangan terhadap `main` adalah 1060 file. Selain file di atas, yang tetap di cabang pengembangan:
 
 | Jumlah | Isi | Alasan |
 |---|---|---|

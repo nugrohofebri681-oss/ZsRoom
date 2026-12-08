@@ -1501,3 +1501,34 @@ Cabang `preview-f1-r3-left-review`:
 - `index.html?zila=lemari` → B.
 
 Prosedur lokal ada di §16 F. **Belum diuji di HP fisik.** `main` tidak diubah.
+
+## 22. Koreksi arah pemilik: pakai yang mulus, ganti hanya sprite utama ke versi update Bromo/Bali (2026-12-08)
+
+Keputusan pemilik: sistem gerak mode F1 dan outfit lemari (mulus) sudah disukai; yang tidak disukai hanya sprite utama
+(outfit `original`). Brief 112 cel (`CODEX_BRIEF_F1_LEMARI_DRAFT.md`) **dihentikan dan tidak dikirim**.
+
+**Tiga hal yang diidentifikasi**
+
+| Yang dimaksud | Isinya |
+|---|---|
+| Setup mulus | commit `c690f81` (= default sampai §22, `?zila=f1`). Outfit selain `original` digambar ZV2 (`kamar/zila-v2.js`): atlas teregistrasi satu pivot, satu tinggi figur, fase jalan berbasis jarak. Controller, kamera, collision, joystick, RUN, interaksi: inti kamar yang sama. |
+| Sprite lemari | `assets/karakter/zila/v2-temp/<outfit>.webp`, dibangun `tools/zila-v2/build_atlas.py` dari `kamar/lemari-aktivitas-<o>-<arah>.webp` + `walk-room-<o>.webp` (casual: `sabang/zila-pantai`). Tidak diubah. |
+| Sprite utama era Bromo/Bali | Update Bromo/Bali = satu-satunya commit di `main` (`f9785bf`, 2026-11-04). Di versi itu kamar menggambar outfit `original` dengan `V_ZILA` = `assets/bersama/zila-jalan-<arah>-<1..3>.webp` (`index.html` layer V). File itu **identik byte** dengan `main`. Sprite Zila di peta Bromo (`assets/bromo/<blue/cocoa/maroon>-z-*`) dan Bali (`assets/bali/<sanur/ubud/uluwatu>-z-*`) adalah outfit perjalanan, bukan outfit utama pink, jadi tidak dipakai di kamar. |
+
+**Yang diterapkan**
+
+- `kamar/zila-mode.js`: default menjadi `v2`. Outfit `original` kini lewat jalur ZV2 yang sama mulusnya dengan outfit lain, memakai atlas `original.webp` yang sudah ada (dibangun dari `bersama/zila-jalan`, 4 fase: langkah A, idle, langkah B, idle; tidak ada aset baru).
+- Tidak ada perubahan pada sistem gerak, controller, kamera, collision, joystick, RUN, interaksi, atau outfit lain. F1 tetap utuh dan beku (`f1_freeze.py --check` intact), tetap bisa dibuka dengan `?zila=f1`.
+- Mode lain tetap: `?zila=f1` (sprite F1), `?zila=hybrid`, `?zila=lemari`.
+
+**Perbandingan** (`docs/bedroom-v2/zila-utama/`, renderer kamar asli, 1×, 60 fps, 76 sekuens per varian)
+
+- A0 = worktree `c690f81` (versi mulus yang dimaksud pemilik); A = versi sekarang sebelum §22 (`?zila=f1`); D = perbaikan (default baru).
+- A0 identik dengan A di 76/76 sekuens. Versi "sekarang" dan "mulus" memang sama; bedanya dengan D hanya sprite utama.
+- D identik dengan A untuk semua outfit selain `original` (metrik sama persis).
+- Outfit `original` di D: rentang tinggi dan puncak kepala saat jalan **0 u** (A: 2–9 u). Jumlah pose 3–4 per arah (sama dengan outfit lemari lain); A punya 13 cel F1.
+- File: `original-<arah>-<110|165>.webp`, `original-<arah>-110-anim.webp` (A0 | A | D berdampingan), `belok-<arah>.webp`, `outfit-right-110.webp`, `metrik.md/json`, `referensi-main-zila-jalan.webp` (sprite dari `main`), `android/a05-v2-*` (emulasi A05, 14/14; bukan tes ponsel fisik).
+
+**Regresi:** test-bedroom 130/130 · A05 v2 14/14 · A05 f1 14/14 · f1-room 21/21 · f1-frames 15/15 · freeze intact.
+
+**Preview:** cabang `preview-f1-r3-left-review`, `index.html` (default = perbaikan). Pembanding: `index.html?zila=f1`.

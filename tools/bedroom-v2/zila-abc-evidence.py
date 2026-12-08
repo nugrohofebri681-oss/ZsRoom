@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 M = json.load(open(os.path.join(src, 'frames.json'))); R = M['result']
-VS = [v for v in ('A', 'B', 'C') if v in R]
-LABEL = {'A': 'A halus', 'B': 'B lemari', 'C': 'C hybrid'}
+LABEL = {'A0': 'A0 c690f81', 'A': 'A halus', 'B': 'B lemari', 'C': 'C hybrid', 'D': 'D baru'}
+VS = [v for v in (os.environ.get('ZVS') or 'A,B,C').split(',') if v in R]
 W, H, LAB, LW = 110, 120, 12, 64
 load = lambda v, n: [Image.open(os.path.join(src, v, n, f)).convert('RGB') for f in sorted(os.listdir(os.path.join(src, v, n)))]
 
@@ -56,7 +56,7 @@ met = {v: {n: summ(fr) for n, fr in R[v].items()} for v in R}
 same = 'A0' in R and all([(f['hash'], f['x'], f['y']) for f in R['A0'][n]] == [(f['hash'], f['x'], f['y']) for f in R['A'][n]] for n in R['A0'])
 json.dump({'A0_equals_A': same, 'metrics': met}, open(os.path.join(out, 'metrik.json'), 'w'), indent=1)
 lines = ['# Metrik A / B / C (renderer kamar asli, 1×, 60 fps)', '',
-         f"A (default sekarang) identik dengan A0 (worktree commit c690f81) di semua {len(R.get('A0', {}))} sekuens: **{same}**.", '',
+         f"A (?zila=f1) identik dengan A0 (worktree commit c690f81) di semua {len(R.get('A0', {}))} sekuens: **{same}**.", '',
          'Kolom per sekuens: pose berbeda saat jalan stabil · rata-rata perubahan siluet tiap ganti gambar (1 − IoU; kecil = halus) · perubahan maks (termasuk berhenti) · lompatan pusat maks (u) · rentang tinggi (u) · rentang puncak kepala (u).', '',
          '| Sekuens | ' + ' | '.join(LABEL[v] for v in VS) + ' |', '|---|' + '---|' * len(VS)]
 for n in R['A']:

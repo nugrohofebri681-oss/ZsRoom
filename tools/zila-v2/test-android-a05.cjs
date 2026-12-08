@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path');
 const serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const MODE = process.argv[3] || 'f1', F1 = ['f1', 'hybrid'].includes(MODE), TAG = MODE === 'lemari' ? 'a05' : 'a05-' + MODE;   // f1 and hybrid share the F1 controller
-const OUT = path.resolve(process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : path.join(__dirname, { f1: '../../docs/bedroom-v2/f1-review/android', hybrid: '../../docs/bedroom-v2/zila-abc/android', lemari: '../../docs/bedroom-v2/zila-lemari/android' }[MODE]));
+const OUT = path.resolve(process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : path.join(__dirname, { f1: '../../docs/bedroom-v2/f1-review/android', hybrid: '../../docs/bedroom-v2/zila-abc/android', v2: '../../docs/bedroom-v2/zila-utama/android', lemari: '../../docs/bedroom-v2/zila-lemari/android' }[MODE]));
 const res = []; const ok = (n, pass, info) => { res.push({ name: n, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + n + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
 
 (async () => {

@@ -8,12 +8,14 @@
 // Per frame the player alone is drawn on a cleared canvas (drawPlayer, no room) and its alpha silhouette is measured
 // relative to P: frame-to-frame change (1 - IoU), head top, height, centre, a pose hash. render() crops (with the room)
 // are saved for the original outfit and for every outfit walking right, for the sheets.
-//   node tools/bedroom-v2/zila-abc-evidence.cjs <out-dir> <a0-worktree>
+//   node tools/bedroom-v2/zila-abc-evidence.cjs <out-dir> <a0-worktree> [variants]
+// variants (optional, §22): comma list NAME=querystring for this checkout, e.g. "A=?zila=f1,D=" (A0 is always the worktree)
 const fs = require('fs'), path = require('path');
 const serve = require('./serve.cjs'), { chromium } = require('playwright');
 const OUT = path.resolve(process.argv[2] || 'zila-abc'), A0 = process.argv[3];
 const OUTFITS = ['original', 'maroon', 'brown', 'black', 'white', 'blue', 'cream', 'casual'], DIRS = ['down', 'left', 'right', 'up'];
-const VARIANTS = [['A0', A0, ''], ['A', null, ''], ['B', null, '?zila=lemari'], ['C', null, '?zila=hybrid']].filter(v => v[0] !== 'A0' || A0);
+const VARIANTS = [['A0', A0, ''], ...(process.argv[4] ? process.argv[4].split(',').map(v => [v.split('=')[0], null, v.slice(v.indexOf('=') + 1)])
+  : [['A', null, '?zila=f1'], ['B', null, '?zila=lemari'], ['C', null, '?zila=hybrid']])].filter(v => v[0] !== 'A0' || A0);
 
 (async () => {
   const browser = await chromium.launch(); fs.mkdirSync(OUT, { recursive: true });

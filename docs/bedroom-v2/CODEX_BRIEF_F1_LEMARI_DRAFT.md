@@ -1,6 +1,6 @@
 # DRAF (belum dikirim): F1 karakter utama dengan identitas sprite lemari
 
-Status: **draf, menunggu persetujuan pemilik.** Dasarnya F1_R3_REVIEW.md §21.
+Status: **DIHENTIKAN oleh pemilik (2026-12-08, §22). Tidak dikirim ke Codex; jangan dipakai.** Dasarnya F1_R3_REVIEW.md §21; disimpan hanya sebagai arsip.
 
 Ini bukan revisi massal. Yang diminta hanya karakter utama (`original` / Pink kesayangan). Outfit lain tidak
 disentuh.

@@ -1,0 +1,240 @@
+{
+  "stop-down-L-0.png": {
+    "r2": [
+      [
+        232,
+        96.5
+      ],
+      [
+        273,
+        126.0
+      ]
+    ],
+    "r3": [
+      [
+        233,
+        96.5
+      ],
+      [
+        273,
+        126.0
+      ]
+    ],
+    "deltaPixels": [
+      [
+        1,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "stop-down-L-a.png": {
+    "r2": [
+      [
+        232,
+        96.5
+      ],
+      [
+        292,
+        126.5
+      ]
+    ],
+    "r3": [
+      [
+        233,
+        96.5
+      ],
+      [
+        292,
+        127.0
+      ]
+    ],
+    "deltaPixels": [
+      [
+        1,
+        0.0
+      ],
+      [
+        0,
+        0.5
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "stop-down-L-b.png": {
+    "r2": [
+      [
+        232,
+        96.5
+      ],
+      [
+        282,
+        126.5
+      ]
+    ],
+    "r3": [
+      [
+        233,
+        96.5
+      ],
+      [
+        282,
+        127.0
+      ]
+    ],
+    "deltaPixels": [
+      [
+        1,
+        0.0
+      ],
+      [
+        0,
+        0.5
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "stop-down-R-0.png": {
+    "r2": [
+      [
+        273,
+        95.5
+      ],
+      [
+        232,
+        126.0
+      ]
+    ],
+    "r3": [
+      [
+        273,
+        95.5
+      ],
+      [
+        233,
+        126.0
+      ]
+    ],
+    "deltaPixels": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "stop-down-R-a.png": {
+    "r2": [
+      [
+        293,
+        95.5
+      ],
+      [
+        232,
+        125.5
+      ]
+    ],
+    "r3": [
+      [
+        293,
+        95.5
+      ],
+      [
+        233,
+        125.5
+      ]
+    ],
+    "deltaPixels": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "stop-down-R-b.png": {
+    "r2": [
+      [
+        283,
+        95.5
+      ],
+      [
+        232,
+        126.0
+      ]
+    ],
+    "r3": [
+      [
+        283,
+        95.5
+      ],
+      [
+        233,
+        126.0
+      ]
+    ],
+    "deltaPixels": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  },
+  "walk-down-11.png": {
+    "r2": [
+      [
+        238,
+        97.0
+      ],
+      [
+        303,
+        126.5
+      ]
+    ],
+    "r3": [
+      [
+        238,
+        97.0
+      ],
+      [
+        303,
+        126.5
+      ]
+    ],
+    "deltaPixels": [
+      [
+        0,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    "opaqueComponents": 1,
+    "enclosedAlphaLegHoles": 0
+  }
+}

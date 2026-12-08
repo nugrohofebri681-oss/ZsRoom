@@ -18,6 +18,10 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  { // §23 owner lock: approved Zila assets byte-identical, v2 default
+    const r = require('child_process').spawnSync('python3', [path.join(__dirname, '../zila-v2/zila_lock.py'), '--check'], { encoding: 'utf8' });
+    ok('repo', 'karakter Zila terkunci (sprite D + 7 outfit, mode v2 default) tidak berubah', r.status === 0, r.stdout.trim().split('\n')[0]);
+  }
   const srv = await serve(), browser = await chromium.launch();
   for (const [view, opt] of VIEWS) {
     const p = await browser.newPage(opt), errs = [];
@@ -77,21 +81,22 @@ const results = []; const ok = (view, name, pass, info) => { results.push({ view
         for (const d of D) {
           Object.assign(P, { x: 720, y: 560, dir: 'down', pose: 'stand' }); const x0 = P.x, y0 = P.y, seen = new Set();
           keys[KEY[d]] = true;
-          for (let i = 0; i < 24; i++) { await new Promise(r => requestAnimationFrame(r)); seen.add(ZV2.frameOf()); }
+          for (let i = 0; i < 24; i++) { await new Promise(r => requestAnimationFrame(r)); seen.add(typeof ZF1 === 'object' && ZF1.on ? 'f1:' + ZF1.col() : ZCHAR.mode === 'lemari' ? 'l:' + Math.floor(P.frame) % 4 : ZV2.frameOf()); }
           keys[KEY[d]] = false; await new Promise(r => requestAnimationFrame(r));
           res[o + '/' + d] = { moved: Math.round(Math.hypot(P.x - x0, P.y - y0)), dir: P.dir, frames: seen.size };
         }
       }
       L.outfit = 'original'; return res;
     }, { O: OUTFITS, D: DIRS });
-    ok(view, 'jalan 8 outfit × 4 arah: bergerak, menghadap benar, frame berganti', Object.entries(walk).every(([k, v]) => v.moved > 20 && v.dir === k.split('/')[1] && v.frames >= 3), walk['maroon/left']);
+    ok(view, "jalan 8 outfit × 4 arah: bergerak, menghadap benar, frame berganti", Object.entries(walk).every(([k, v]) => v.moved > 20 && v.dir === k.split('/')[1] && v.frames >= 3), Object.fromEntries(Object.entries(walk).filter(([k, v]) => !(v.moved > 20 && v.dir === k.split("/")[1] && v.frames >= 3))));
 
     // switch outfit mid-walk: no position jump, walk phase continues
     const sw = await p.evaluate(async O => {
       Object.assign(P, { x: 600, y: 560, pose: 'stand' }); keys.ArrowRight = true; const jumps = [];
       for (const o of O) {
-        await new Promise(r => requestAnimationFrame(r)); const x = P.x, f = ZV2.frameOf(), d = ZV2.dist;
-        L.outfit = o; const f2 = ZV2.frameOf();
+        await new Promise(r => requestAnimationFrame(r)); const fr = () => ZCHAR.mode === 'lemari' ? Math.floor(P.frame) % 4 : ZV2.frameOf();
+        const x = P.x, f = fr(), d = ZV2.dist;
+        L.outfit = o; const f2 = fr();
         await new Promise(r => requestAnimationFrame(r)); jumps.push({ o, dx: Math.round(P.x - x), sameFrame: f === f2, distOk: ZV2.dist >= d });
         if (P.x > 900) P.x = 600;
       }

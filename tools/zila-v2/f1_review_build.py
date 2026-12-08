@@ -57,23 +57,46 @@ def frames(d, dirn, state):
 
 
 TRANS = [('settle-L', 'settle-{d}-L-{i}.png'), ('settle-R', 'settle-{d}-R-{i}.png'), ('start', 'start-{d}-{i}.png')]
+STOP = [('stop-L', 'stop-{d}-L-{i}.png'), ('stop-R', 'stop-{d}-R-{i}.png')]   # R3.1 contact-to-stop (K2)
+APPROACH = [(f'stop-{x}-{i}', f'stop-{{d}}-{x}-{i}.png') for x in 'LR' for i in 'ab']  # K4: two inserted cels per side
 
 
 def sheet(d, out, meta=None):
     """rows down,left,right,up (empty row for a direction not delivered yet); cols idle0 idle1
     walk0..N-1, then the R3 transition cels when present: settle-L 0/1, settle-R 0/1, start 0/1"""
     dirs = MA.present_dirs(d); n = len(frames(d, dirs[0], 'walk'))
-    has_t = all(os.path.exists(os.path.join(d, f.format(d=dn, i=i))) for dn in dirs for _, f in TRANS for i in (0, 1))
-    cols = 2 + n + (6 if has_t else 0)
-    sh = Image.new('RGBA', (cols * FW, 4 * FH), (0, 0, 0, 0))
-    for r, dn in enumerate(DIRS):
+    ex = lambda f, dn, i=None: os.path.exists(os.path.join(d, f.format(d=dn, i=i)))
+    # transition columns PER DIRECTION (a four-direction sheet may have K4 cels for left/right only)
+    TD, AD = {}, {}
+    for dn in dirs:
+        if not all(ex(f, dn, i) for _, f in TRANS for i in (0, 1)): TD[dn] = []; AD[dn] = []; continue
+        TD[dn] = TRANS + (STOP if all(ex(f, dn, i) for _, f in STOP for i in (0, 1)) else [])
+        AD[dn] = APPROACH if len(TD[dn]) > len(TRANS) and all(ex(f, dn) for _, f in APPROACH) else []
+    has_t = any(TD.values())
+    cols = 2 + n + max(2 * len(TD[dn]) + len(AD[dn]) for dn in dirs)
+    # rows keep each direction's own canvas height (F1 V2: down/up 224x312, left/right 224x272, pivot (112,264) in
+    # all of them); the source PNGs are pasted unchanged, a missing direction keeps an empty 272 px row
+    rows = {}
+    for dn in DIRS:
         if dn not in dirs: continue
         ims = frames(d, dn, 'idle')[:2] + frames(d, dn, 'walk')
-        if has_t: ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in TRANS for i in (0, 1)]
-        for c, im in enumerate(ims): sh.paste(im, (c * FW, r * FH))
+        ims += [Image.open(os.path.join(d, f.format(d=dn, i=i))).convert('RGBA') for _, f in TD[dn] for i in (0, 1)]
+        ims += [Image.open(os.path.join(d, f.format(d=dn))).convert('RGBA') for _, f in AD[dn]]
+        sizes = {im.size for im in ims}
+        if len(sizes) != 1 or next(iter(sizes))[0] != FW: raise SystemExit(f'{dn}: mixed frame sizes {sorted(sizes)} (one canvas per direction)')
+        rows[dn] = ims
+    hts = {dn: (rows[dn][0].size[1] if dn in rows else FH) for dn in DIRS}
+    rowY, y = {}, 0
+    for dn in DIRS: rowY[dn] = y; y += hts[dn]
+    sh = Image.new('RGBA', (cols * FW, y), (0, 0, 0, 0))
+    for dn, ims in rows.items():
+        for c, im in enumerate(ims): sh.paste(im, (c * FW, rowY[dn]))
     sh.save(out, quality=92, alpha_quality=100, method=6)
+    if meta is not None and any(h != FH for h in hts.values()):
+        meta['frames'] = {dn: [FW, hts[dn]] for dn in DIRS}; meta['rowY'] = rowY; meta['pivot'] = [PX, PY]
     if meta is not None and has_t:
-        meta['transCols'] = {dn: {k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(TRANS)} for dn in dirs}
+        meta['transCols'] = {dn: {**{k: [2 + n + 2 * j, 3 + n + 2 * j] for j, (k, _) in enumerate(TD[dn])},
+                                  **{k: [2 + n + 2 * len(TD[dn]) + j] for j, (k, _) in enumerate(AD[dn])}} for dn in dirs if TD[dn]}
     return n
 
 
@@ -171,19 +194,25 @@ def legs(dirs, out):
     o.save(out, quality=82)
 
 
-def build_r3(src):
-    """python3 tools/zila-v2/f1_review_build.py --r3 <cel-dir>: sheet-r3.webp + motion-r3.json for the
-    preview (only the directions delivered so far; the preview falls back to OG for the others)"""
-    res = MA.run(src, 60, 'R3'); res['label'] = 'F1 R3'
+def build_r3(src, tag='r3', need_stop=False, need_k4=False):
+    """python3 tools/zila-v2/f1_review_build.py --r3 <cel-dir>            -> sheet-r3.webp + motion-r3.json
+       python3 tools/zila-v2/f1_review_build.py --r31 <cel-dir> [--tag t] -> sheet-r31.webp + motion-r31.json
+    for the preview (only the directions delivered so far; the preview falls back to OG for the others).
+       python3 tools/zila-v2/f1_review_build.py --k4 <cel-dir>             -> sheet-k4.webp + motion-k4.json
+    --r31 also requires the contact-to-stop cels in the gate (R3.1, K2); --k4 also the inserted stop-X-a/b cels."""
+    res = MA.run(src, 60, tag.upper()); res['label'] = {'r3': 'F1 R3', 'r31': 'F1 R3.1', 'k4': 'F1 R3.1 + K4', 'lr': 'F1 kiri + kanan (K4 R2)', 'k4r': 'F1 R3.1 + K4 kanan'}.get(tag, 'F1 ' + tag)
     res['manifestCheck'] = MA.manifest_check(os.path.join(src, '..', 'manifest.json'), res['dirs'], list(res['dirs']))
-    n = sheet(src, os.path.join(OUT, 'sheet-r3.webp'), res); res['walkCels'] = n
-    res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res)}
-    json.dump(res, open(os.path.join(OUT, 'motion-r3.json'), 'w'), indent=1)
-    print('sheet + motion r3', n, 'walk cels, dirs', ','.join(res['dirs']), '| gate fails', len(res['gate']['fails']))
+    n = sheet(src, os.path.join(OUT, f'sheet-{tag}.webp'), res); res['walkCels'] = n
+    res['gate'] = {'speed': 110, 'thresholds': MA.GATE, 'fails': MA.gate(res, 110) + MA.gate_r3(res, need_stop, need_k4)}
+    json.dump(res, open(os.path.join(OUT, f'motion-{tag}.json'), 'w'), indent=1)
+    print(f'sheet + motion {tag}', n, 'walk cels, dirs', ','.join(res['dirs']), '| gate fails', len(res['gate']['fails']))
 
 
 def main():
     if '--r3' in sys.argv: return build_r3(sys.argv[sys.argv.index('--r3') + 1])
+    if '--k4' in sys.argv: return build_r3(sys.argv[sys.argv.index('--k4') + 1], sys.argv[sys.argv.index('--tag') + 1] if '--tag' in sys.argv else 'k4', True, True)
+    if '--r31' in sys.argv:
+        return build_r3(sys.argv[sys.argv.index('--r31') + 1], sys.argv[sys.argv.index('--tag') + 1] if '--tag' in sys.argv else 'r31', True)
     os.makedirs(TMP, exist_ok=True); dirs = {}
     for r in REVS:
         d = os.path.join(TMP, r); os.makedirs(d, exist_ok=True); dirs[r] = d

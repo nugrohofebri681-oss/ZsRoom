@@ -1,0 +1,416 @@
+{
+  "foot": {
+    "idle-left-0": [
+      1.7378048780487805
+    ],
+    "idle-left-1": [
+      1.7378048780487805
+    ],
+    "settle-left-L-0": [
+      0.0
+    ],
+    "settle-left-L-1": [
+      1.7378048780487805
+    ],
+    "settle-left-R-0": [
+      0.0
+    ],
+    "settle-left-R-1": [
+      1.7378048780487805
+    ],
+    "start-left-0": [
+      0.0
+    ],
+    "start-left-1": [
+      13.902439024390244,
+      -4.634146341463414
+    ],
+    "stop-left-L-0": [
+      7.144308943089431,
+      -11.971544715447154
+    ],
+    "stop-left-L-1": [
+      1.7378048780487805
+    ],
+    "stop-left-R-0": [
+      7.144308943089431,
+      -11.971544715447154
+    ],
+    "stop-left-R-1": [
+      1.7378048780487805
+    ],
+    "walk-left-0": [
+      15.060975609756097,
+      -14.674796747967479
+    ],
+    "walk-left-1": [
+      9.847560975609756
+    ],
+    "walk-left-10": [
+      -5.020325203252033
+    ],
+    "walk-left-11": [
+      -9.847560975609756
+    ],
+    "walk-left-2": [
+      5.020325203252033
+    ],
+    "walk-left-3": [
+      0.19308943089430894
+    ],
+    "walk-left-4": [
+      -5.020325203252033
+    ],
+    "walk-left-5": [
+      -10.040650406504065
+    ],
+    "walk-left-6": [
+      14.867886178861788,
+      -14.288617886178862
+    ],
+    "walk-left-7": [
+      10.040650406504065
+    ],
+    "walk-left-8": [
+      5.020325203252033
+    ],
+    "walk-left-9": [
+      -0.19308943089430894
+    ]
+  },
+  "walk": [
+    {
+      "cel": 0,
+      "p": [
+        -15.06,
+        -0.39
+      ],
+      "x": 73.0,
+      "row": 263,
+      "switch": true,
+      "along": 15.06,
+      "stance": 1
+    },
+    {
+      "cel": 1,
+      "p": [
+        -9.85,
+        0.0
+      ],
+      "x": 86.5,
+      "row": 264,
+      "switch": false,
+      "along": 9.85,
+      "stance": 1
+    },
+    {
+      "cel": 2,
+      "p": [
+        -5.02,
+        0.0
+      ],
+      "x": 99.0,
+      "row": 264,
+      "switch": false,
+      "along": 5.02,
+      "stance": 1
+    },
+    {
+      "cel": 3,
+      "p": [
+        -0.19,
+        -0.39
+      ],
+      "x": 111.5,
+      "row": 263,
+      "switch": false,
+      "along": 0.19,
+      "stance": 1
+    },
+    {
+      "cel": 4,
+      "p": [
+        5.02,
+        -0.39
+      ],
+      "x": 125.0,
+      "row": 263,
+      "switch": false,
+      "along": -5.02,
+      "stance": 1
+    },
+    {
+      "cel": 5,
+      "p": [
+        10.04,
+        -0.39
+      ],
+      "x": 138.0,
+      "row": 263,
+      "switch": false,
+      "along": -10.04,
+      "stance": 1
+    },
+    {
+      "cel": 6,
+      "p": [
+        -14.87,
+        -0.39
+      ],
+      "x": 73.5,
+      "row": 263,
+      "switch": true,
+      "along": 14.87,
+      "stance": 0
+    },
+    {
+      "cel": 7,
+      "p": [
+        -10.04,
+        0.0
+      ],
+      "x": 86.0,
+      "row": 264,
+      "switch": false,
+      "along": 10.04,
+      "stance": 0
+    },
+    {
+      "cel": 8,
+      "p": [
+        -5.02,
+        0.0
+      ],
+      "x": 99.0,
+      "row": 264,
+      "switch": false,
+      "along": 5.02,
+      "stance": 0
+    },
+    {
+      "cel": 9,
+      "p": [
+        0.19,
+        -0.39
+      ],
+      "x": 112.5,
+      "row": 263,
+      "switch": false,
+      "along": -0.19,
+      "stance": 0
+    },
+    {
+      "cel": 10,
+      "p": [
+        5.02,
+        0.0
+      ],
+      "x": 125.0,
+      "row": 264,
+      "switch": false,
+      "along": -5.02,
+      "stance": 0
+    },
+    {
+      "cel": 11,
+      "p": [
+        9.85,
+        -0.39
+      ],
+      "x": 137.5,
+      "row": 263,
+      "switch": false,
+      "along": -9.85,
+      "stance": 0
+    }
+  ],
+  "offsets": {
+    "L": [
+      7.917,
+      13.323
+    ],
+    "R": [
+      7.724,
+      13.13
+    ]
+  },
+  "transitionMs": 75,
+  "officialLanding": {
+    "boundaries": [
+      {
+        "from": 0,
+        "to": 1,
+        "u": 0.21
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "u": 0.17
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "u": 0.17
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "u": 0.21
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "u": 0.02
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "u": 0.75
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "u": 0.17
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "u": 0.02
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "u": 0.21
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "u": 0.17
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "u": 0.17
+      },
+      {
+        "from": 11,
+        "to": 0,
+        "u": 0.17
+      }
+    ],
+    "landingMaxU": 0.75
+  },
+  "start": {
+    "distanceDrivenVisiblePopU": 1.74,
+    "rootFixedVisiblePopU": 4.63,
+    "pairsDistanceDriven": [
+      1.74,
+      0.0,
+      0.0,
+      0.21
+    ],
+    "pairsRootFixed": [
+      1.74,
+      4.63,
+      1.16
+    ]
+  },
+  "startUnits": 14.67,
+  "startCel1Units": 4.63,
+  "structuralStops": {
+    "stop-left-L-0.png": {
+      "shape": [],
+      "headIoU": 1.0,
+      "contactErrorU": 0.001
+    },
+    "stop-left-L-1.png": {
+      "shape": [],
+      "headIoU": 1.0,
+      "contactErrorU": 0.001
+    },
+    "stop-left-R-0.png": {
+      "shape": [],
+      "headIoU": 1.0,
+      "contactErrorU": 0.002
+    },
+    "stop-left-R-1.png": {
+      "shape": [],
+      "headIoU": 1.0,
+      "contactErrorU": 0.002
+    }
+  },
+  "semiAlpha1To229PixelsR3AndR31": {
+    "settle-left-L-0": [
+      1979,
+      1838
+    ],
+    "settle-left-L-1": [
+      1717,
+      1717
+    ],
+    "settle-left-R-0": [
+      2162,
+      1758
+    ],
+    "settle-left-R-1": [
+      1717,
+      1717
+    ],
+    "start-left-0": [
+      2185,
+      1781
+    ],
+    "start-left-1": [
+      2419,
+      2240
+    ],
+    "walk-left-0": [
+      2236,
+      2080
+    ],
+    "walk-left-1": [
+      2057,
+      1958
+    ],
+    "walk-left-10": [
+      2214,
+      2015
+    ],
+    "walk-left-11": [
+      2230,
+      2049
+    ],
+    "walk-left-2": [
+      2082,
+      1859
+    ],
+    "walk-left-3": [
+      2131,
+      1733
+    ],
+    "walk-left-4": [
+      2177,
+      1992
+    ],
+    "walk-left-5": [
+      2302,
+      2047
+    ],
+    "walk-left-6": [
+      2268,
+      2036
+    ],
+    "walk-left-7": [
+      2281,
+      2064
+    ],
+    "walk-left-8": [
+      1985,
+      1915
+    ],
+    "walk-left-9": [
+      2172,
+      1860
+    ]
+  }
+}

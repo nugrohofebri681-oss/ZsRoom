@@ -1,0 +1,262 @@
+[
+ {
+  "name": "A05 potret: mode potret, karakter mode v2",
+  "pass": true
+ },
+ {
+  "name": "joystick down: jalan ke down dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
+  "pass": true,
+  "info": {
+   "along": 90.8,
+   "cels": 4,
+   "end": {
+    "dir": "down",
+    "col": 2,
+    "mv": false
+   },
+   "frames": 55,
+   "extraJumpU": 0,
+   "camStepU": 0.01,
+   "offscreen": 0,
+   "dirs": [
+    "up",
+    "down"
+   ],
+   "medianFrameMs": 33.4,
+   "longFrames": 1,
+   "worst": null
+  }
+ },
+ {
+  "name": "joystick up: jalan ke up dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
+  "pass": true,
+  "info": {
+   "along": 94.4,
+   "cels": 4,
+   "end": {
+    "dir": "up",
+    "col": 1,
+    "mv": false
+   },
+   "frames": 67,
+   "extraJumpU": 0,
+   "camStepU": 0,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "up"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 1,
+   "worst": null
+  }
+ },
+ {
+  "name": "joystick left: jalan ke left dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
+  "pass": true,
+  "info": {
+   "along": 105.6,
+   "cels": 4,
+   "end": {
+    "dir": "left",
+    "col": 1,
+    "mv": false
+   },
+   "frames": 73,
+   "extraJumpU": 0,
+   "camStepU": 3.13,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "left"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 0,
+   "worst": null
+  }
+ },
+ {
+  "name": "joystick right: jalan ke right dengan frame jalan, lepas → idle, tanpa lompatan, kamera halus",
+  "pass": true,
+  "info": {
+   "along": 107.2,
+   "cels": 4,
+   "end": {
+    "dir": "right",
+    "col": 0,
+    "mv": false
+   },
+   "frames": 72,
+   "extraJumpU": 0,
+   "camStepU": 3.39,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "right"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 1,
+   "worst": null
+  }
+ },
+ {
+  "name": "joystick berputar tanpa diangkat (8 belokan termasuk berbalik): urutan arah benar, tanpa lompatan posisi, kamera halus, tidak keluar layar",
+  "pass": true,
+  "info": {
+   "order": [
+    "down",
+    "left",
+    "up",
+    "right",
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "frames": 200,
+   "extraJumpU": 0,
+   "camStepU": 2.7,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "left",
+    "up",
+    "right"
+   ],
+   "medianFrameMs": 16.8,
+   "longFrames": 1,
+   "worst": null
+  }
+ },
+ {
+  "name": "joystick diagonal bergoyang: arah hadap tidak berkedip",
+  "pass": true,
+  "info": {
+   "flips": 1,
+   "frames": 102,
+   "extraJumpU": 0,
+   "camStepU": 2.46,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "up"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 5,
+   "worst": null
+  }
+ },
+ {
+  "name": "RUN (sentuhan kedua) saat joystick ditahan: ±165 u/s, lepas RUN → kembali ±110 u/s, berhenti normal",
+  "pass": true,
+  "info": {
+   "vRun": 165,
+   "vWalk": 110,
+   "frames": 106,
+   "extraJumpU": 0,
+   "camStepU": 4.72,
+   "offscreen": 0,
+   "dirs": [
+    "right"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 3,
+   "worst": null
+  }
+ },
+ {
+  "name": "dinding: ditahan ke dinding → menghadap dinding, berdiri, tanpa jalan di tempat",
+  "pass": true,
+  "info": {
+   "x": 1290,
+   "end": {
+    "t": 36134,
+    "gt": 33.45740000000044,
+    "x": 1290,
+    "y": 600,
+    "dir": "right",
+    "f1": false,
+    "col": 2,
+    "mv": false,
+    "cx": 793.2499990824649,
+    "cy": 6,
+    "vw": 543.75,
+    "vh": 870
+   }
+  }
+ },
+ {
+  "name": "tombol A (sentuh) di depan lemari: lemari terbuka, joystick tidak menggerakkan Zila, tutup berfungsi",
+  "pass": true,
+  "info": {
+   "opened": true,
+   "before": [
+    1120,
+    420
+   ],
+   "after": [
+    1120,
+    420
+   ]
+  }
+ },
+ {
+  "name": "ketuk lantai (sentuh): Zila berjalan dengan frame jalan lalu berhenti idle, tanpa lompatan",
+  "pass": true,
+  "info": {
+   "moved": 181.1,
+   "cels": 4,
+   "frames": 102,
+   "extraJumpU": 0,
+   "camStepU": 3.16,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "right",
+    "up"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 1,
+   "worst": null
+  }
+ },
+ {
+  "name": "potret, jalan ke bawah kamar: kamera mengikuti, kaki dan kepala tidak terpotong",
+  "pass": true,
+  "info": {
+   "mapNow": "room",
+   "frames": 101,
+   "extraJumpU": 0,
+   "camStepU": 0,
+   "offscreen": 0,
+   "dirs": [
+    "down"
+   ],
+   "medianFrameMs": 33.3,
+   "longFrames": 0,
+   "worst": null
+  }
+ },
+ {
+  "name": "lanskap 800×360: joystick jalan kiri lalu berhenti, tanpa lompatan, tidak keluar layar",
+  "pass": true,
+  "info": {
+   "frames": 103,
+   "extraJumpU": 0,
+   "camStepU": 0,
+   "offscreen": 0,
+   "dirs": [
+    "down",
+    "left"
+   ],
+   "medianFrameMs": 16.7,
+   "longFrames": 0,
+   "worst": null
+  }
+ },
+ {
+  "name": "tidak ada error JS",
+  "pass": true,
+  "info": []
+ }
+]

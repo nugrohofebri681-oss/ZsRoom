@@ -1,0 +1,29 @@
+ok   base/idle-left-0.png
+ok   base/idle-left-1.png
+ok   base/settle-left-L-0.png
+ok   base/settle-left-L-1.png
+ok   base/settle-left-R-0.png
+ok   base/settle-left-R-1.png
+ok   base/start-left-0.png
+ok   base/start-left-1.png
+ok   base/walk-left-0.png
+ok   base/walk-left-1.png
+ok   base/walk-left-10.png
+ok   base/walk-left-11.png
+ok   base/walk-left-2.png
+ok   base/walk-left-3.png
+ok   base/walk-left-4.png
+ok   base/walk-left-5.png
+ok   base/walk-left-6.png
+ok   base/walk-left-7.png
+ok   base/walk-left-8.png
+ok   base/walk-left-9.png
+
+20 checks, 0 failing
+base left  cel 5.0u | drift boundary  0.21u continuous  5.03u | steps [30.19, 29.81, 30.19, 29.81] ratio 1.01 | bob 4px | upper IoU 0.94 | stop pop max 13.32u | start pop worst 13.32u, contact 13.13u
+      {'speed': 72, 'stepsPerSecond': 2.4, 'celsPerSecond': 14.4, 'msPerCel': 69.4, 'holdSlipU': 5.0}
+      {'speed': 90, 'stepsPerSecond': 3.0, 'celsPerSecond': 18.0, 'msPerCel': 55.6, 'holdSlipU': 5.0}
+      {'speed': 110, 'stepsPerSecond': 3.67, 'celsPerSecond': 22.0, 'msPerCel': 45.5, 'holdSlipU': 5.0}
+      {'speed': 165, 'stepsPerSecond': 5.5, 'celsPerSecond': 33.0, 'msPerCel': 30.3, 'holdSlipU': 5.0}
+
+GATE (walk contract v2 + R3 transitions/metadata, 110.0 u/s, dirs left): PASS

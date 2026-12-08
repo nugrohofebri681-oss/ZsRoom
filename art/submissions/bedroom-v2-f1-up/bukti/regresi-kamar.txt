@@ -1,0 +1,27 @@
+PASS ZF1 aktif di kamar (outfit original, berdiri) dengan rev f4
+PASS titik awal dengan jalur bebas untuk tiap arah dan pasangan  {"tidakAda":[],"contoh":[{"x":550,"y":500},{"x":1158,"y":404}]}
+INFO baseline berhenti biasa di kamar (pop terburuk per frame, u): {"110@60":6.95,"110@30":6.93,"165@60":6.63,"165@30":5.56}
+PASS kamar: 2880 kasus (12 pasangan arah × 12 cel × belok saat jalan + lepas 0/0,07/0,17/0,33 s × 110/165 × 60/30 fps)
+PASS kaki tumpu tidak bergeser lebih dari berhenti biasa terburuk (dalam satu arah, 6.95 u)  {"maxU":6.96,"terburuk":["right","down",9,2,165,30,["right:12","right:24"]],"gagal":0}
+INFO lompatan kaki di frame ganti arah, kamar (maks, u): {"down->left":14.95,"down->right":15.03,"down->up":4.1,"left->down":9.42,"left->right":4.25,"left->up":10.19,"right->down":9.58,"right->left":4.25,"right->up":10.01,"up->down":4.1,"up->left":15.12,"up->right":15.17}
+PASS frame ganti arah: ≤ pencocokan terbaik audit + satu frame jalan  {"gagal":0,"contoh":[]}
+PASS root tidak melompat (≤ satu frame jalan + maju cel stop 5,5u)  {"maxRootU":5.5,"contoh":[]}
+PASS tidak berkedip arah: tepat satu ganti arah per kasus  []
+PASS reaksi ≤ 150 ms + 2 frame  {"maks":0.2,"contoh":[]}
+PASS berakhir berjalan ke arah baru; kolom sheet selalu valid  []
+PASS waktu frame acak 8–50 ms (384 kasus: berhenti dan belok, 110/165): root ≤ 1 frame + 5,5u, tidak ada cel transisi/K4 terlewat, berakhir idle ke arah benar  {"maxRootLebihU":4.5,"gagal":0,"contoh":[]}
+PASS kecepatan 110/165 u/s ±3% di 60/30 fps, empat arah  {"contoh":[{"v":110,"fps":60,"a":"down","us":110},{"v":110,"fps":30,"a":"down","us":110},{"v":165,"fps":60,"a":"down","us":165},{"v":165,"fps":30,"a":"down","us":165}],"gagal":[]}
+PASS jalan ke dinding: berhenti dengan cel F1, tidak jalan di tempat  {"x":260,"blocked":true,"idleTail":true,"moving":false}
+PASS menekan arah ke dinding dari diam: menghadap tanpa bergeser  {"dir":"left","dx":0,"col":0}
+PASS saat panel aktivitas sibuk (V.busy): tombol diabaikan  {"dx":0,"dir":"down"}
+PASS outfit lain: ZF1 tidak aktif (renderer lama tetap)
+INFO kepala di atas P.y / sol terendah di bawah P.y per arah (u): {"down":{"idleHead":[88,87.6],"headRange":[86.5,88],"lowestSole":22.4},"left":{"idleHead":[88,87.6],"headRange":[86.5,88],"lowestSole":7},"right":{"idleHead":[88,87.6],"headRange":[86.5,88],"lowestSole":7},"up":{"idleHead":[88,87.6],"headRange":[86.5,88],"lowestSole":22.4}}
+PASS tinggi kepala idle konsisten antararah (selisih ≤ 3 u = 3 px di 1×)  {"idle":{"down":[88,87.6],"left":[88,87.6],"right":[88,87.6],"up":[88,87.6]}}
+PASS kamera potret: kaki (sol terendah semua frame) dan kepala tidak terpotong di batas bawah kamar  {"contoh":[{"d":"down","x":400,"y":846,"portrait":true,"viewBottom":876,"sole":868.4,"head":758,"viewTop":6},{"d":"down","x":753,"y":846,"portrait":true,"viewBottom":876,"sole":868.4,"head":758,"viewTop":6}],"terpotong":[]}
+INFO pintu bawah: y terdalam di kamar 845.9 peta sesudah: room
+PASS joystick (pointer emulasi): jalan kiri dengan cel F1, lepas → berhenti ke idle  {"dx":113.6,"cels":14,"end":{"x":640.975,"dir":"left","col":0,"moving":false}}
+PASS joystick diagonal bergoyang: arah hadap tidak berkedip (≤ 1 ganti)  {"dirs":["left"],"flips":0}
+PASS ketuk-untuk-jalan: rute berjalan dengan cel jalan F1, berhenti dengan cel stop/settle F1 lalu idle  {"maju":235.1,"walkCels":12,"transCels":4,"tend":{"x":835.1155921350012,"col":0,"moving":false,"dir":"right"}}
+PASS tanpa error JavaScript  []
+
+21/21 lolos

@@ -1,0 +1,56 @@
+R3.1 delivery: art/submissions/bedroom-v2-f1-r3-1-k4 (dengan cel sisipan K4)
+PASS check_frames --k4: 28 cel lolos (12 jalan, idle, start, settle, stop, stop-a/b)  "28 checks, 0 failing"
+PASS check_frames --r31: kiriman R3 lama tanpa cel stop ditolak
+PASS motion_audit --k4 --gate 110: PASS  ["GATE (walk contract v2 + R3.1 stop cels + K4 inserted cels, 110.0 u/s, dirs left): PASS"]
+PASS pendaratan antarcel ≤ 2u (termasuk 11 → 0, K1)  0.75
+PASS jarak berhenti TOTAL (lepas → idle, termasuk cel stop) ≤ 15u, 12 fase × 100 posisi  {"travelMaxU":14.36,"at":{"cel":5,"frac":0.79},"walkMaxU":8.95}
+PASS lompatan kaki saat berhenti ≤ 2u di semua posisi lepas  2
+PASS lepas → idle ≤ 0,35 s di 110 dan 165 u/s  [0.334,0.298]
+PASS mulai ≤ 2u; tekan lagi ≤ 2u  [1.74,1.95]
+PASS kedua pasang stop dipakai (L dan R), dari kaki depan maupun kaki belakang  ["L@1","R@4","R@5","R@7","L@10","L@11"]
+PASS perpindahan berat: badan bergerak maju ke kaki depan, tidak mundur, berakhir seperti idle  {"L":[-15.42,-4.71,-4.71],"R":[-15.25,-4.71,-4.71]}
+PASS K4: kaki ayun mundur ≤ 9u antar frame di semua posisi lepas (12 × 100 + grid)  {"walkLoopMaxU":8.88,"stopMaxU":8.88,"denseMaxU":8.88,"denseWorstAt":{"cel":11,"frac":0.83},"approachCels":true,"releasesOverWalk":0,"releases":60,"onsetModel":{"walkLoopMaxU":3.88,"stopMaxU":8.5},"note":"leading leg (canvas rows 215-266) moving backward between shown frames, as rendered (a walk cel slides with the root until the next frame); airborne, so not foot sliding. onsetModel: walk cels at their onset"}
+PASS K4: sepatu tumpu stop-X-a/b = sepatu belakang stop-X-0 (≤ 0,5u), kaki tumpu diam  {"L-a":0,"L-b":0,"R-a":0,"R-b":0}
+PASS @110: lepas di 12 fase × 5 posisi → bingkai renderer = simulasi audit  []
+PASS @110: akar setiap cel transisi = simulasi (±0,06u), jadi kaki tumpu tidak bergeser  []
+PASS @110: jarak berhenti total di renderer = simulasi (±0,05u) dan ≤ 15u  13.91
+PASS @110: akar tidak pernah mundur saat berhenti
+PASS @110: lepas → idle ≤ 0,35 s di renderer  0.338
+PASS @110: mulai = start-0 > start-1 > walk0, akar ikut jarak art  [{"f":"start-0","u":0},{"f":"start-1","u":4.87},{"f":"walk0","u":14.67}]
+PASS @110: tekan lagi saat stop-a → lanjut jalan dari akar yang sama; saat stop-1 → start  [{"v":110,"when":0.02,"kind":"stop-R","cel":-2,"moving":true,"trans":null,"jumpU":0.46},{"v":110,"when":0.175,"kind":"stop-R","cel":1,"moving":false,"trans":"start","jumpU":0}]
+PASS @165: lepas di 12 fase × 5 posisi → bingkai renderer = simulasi audit  []
+PASS @165: akar setiap cel transisi = simulasi (±0,06u), jadi kaki tumpu tidak bergeser  []
+PASS @165: jarak berhenti total di renderer = simulasi (±0,05u) dan ≤ 15u  13.91
+PASS @165: akar tidak pernah mundur saat berhenti
+PASS @165: lepas → idle ≤ 0,35 s di renderer  0.3
+PASS @165: mulai = start-0 > start-1 > walk0, akar ikut jarak art  [{"f":"start-0","u":0},{"f":"start-1","u":4.71},{"f":"walk0","u":14.67}]
+PASS @165: tekan lagi saat stop-a → lanjut jalan dari akar yang sama; saat stop-1 → start  [{"v":165,"when":0.02,"kind":"stop-R","cel":-2,"moving":true,"trans":null,"jumpU":0.69},{"v":165,"when":0.175,"kind":"stop-R","cel":1,"moving":false,"trans":"start","jumpU":0}]
+PASS balik arah kiri → kanan → kiri (kanan memakai OG): bergerak ke arah yang ditekan  {"xs":[790.9966666666625,900.9966666666647,790.9966666666625],"dirs":"left","duringStop":"stop-L","movedRight":true,"dir2":"right"}
+PASS balik arah saat cel stop: transisi batal, Zila jalan ke kanan  {"xs":[790.9966666666625,900.9966666666647,790.9966666666625],"dirs":"left","duringStop":"stop-L","movedRight":true,"dir2":"right"}
+PASS dt 60fps: tidak ada cel transisi terlewat (urutan = rencana audit, 240 lepas)  []
+PASS dt 60fps: akar tiap cel transisi = rencana (±0,06u) dan diam selama cel tampil → kaki tumpu tidak meluncur  {"rootBad":[],"maxDrift":0}
+PASS dt 60fps: jarak total = rencana (±0,05u) dan ≤ 15u; akar tidak mundur  14.31
+INFO K4-only frame pairs @ 60fps  [{"speed":110,"maxU":8.5},{"speed":165,"maxU":8.5}]
+PASS dt 60fps: kaki ayun mundur ≤ 9u antar frame yang tampil  {"lb":8.5,"audit":8.88,"jalanBiasa":7.05,"worst":[{"v":110,"k":3,"frac":0.3,"peak":{"a":{"f":"stop-R-b","u":8.499999000000116},"b":{"f":"stop-R-0","u":8.499999000000116},"aLead":22.398,"bLead":13.902}},{"v":110,"k":3,"frac":0.4,"peak":{"a":{"f":"stop-R-b","u":7.9999990000000025},"b":{"f":"stop-R-0","u":7.9999990000000025},"aLead":22.398,"bLead":13.902}}]}
+PASS dt 60fps: lepas → idle ≤ 0,35 s (+ 1 frame tampilan 17 ms)  0.35
+PASS dt 30fps: tidak ada cel transisi terlewat (urutan = rencana audit, 240 lepas)  []
+PASS dt 30fps: akar tiap cel transisi = rencana (±0,06u) dan diam selama cel tampil → kaki tumpu tidak meluncur  {"rootBad":[],"maxDrift":0}
+PASS dt 30fps: jarak total = rencana (±0,05u) dan ≤ 15u; akar tidak mundur  14.31
+INFO K4-only frame pairs @ 30fps  [{"speed":110,"maxU":8.5},{"speed":165,"maxU":8.5}]
+FAIL dt 30fps: kaki ayun mundur ≤ 9u antar frame yang tampil  {"lb":10.72,"audit":8.88,"jalanBiasa":5.22,"worst":[{"v":165,"k":11,"frac":0.9,"peak":{"a":{"f":"walk11","u":0},"b":{"f":"walk1","u":5.5},"aLead":33.598,"bLead":17.378}}]}
+PASS dt 30fps: lepas → idle ≤ 0,35 s (+ 1 frame tampilan 33 ms)  0.333
+PASS dt jitter: tidak ada cel transisi terlewat (urutan = rencana audit, 240 lepas)  []
+PASS dt jitter: akar tiap cel transisi = rencana (±0,06u) dan diam selama cel tampil → kaki tumpu tidak meluncur  {"rootBad":[],"maxDrift":0}
+PASS dt jitter: jarak total = rencana (±0,05u) dan ≤ 15u; akar tidak mundur  14.31
+INFO K4-only frame pairs @ jitter  [{"speed":110,"maxU":8.5},{"speed":165,"maxU":8.5}]
+FAIL dt jitter: kaki ayun mundur ≤ 9u antar frame yang tampil  {"lb":9.38,"audit":8.88,"jalanBiasa":6.79,"worst":[{"v":165,"k":5,"frac":0.9,"peak":{"a":{"f":"walk5","u":0},"b":{"f":"walk7","u":6.070987306878692},"aLead":32.825,"bLead":17.378}}]}
+INFO dt jitter: lepas → idle maks (termasuk waktu frame drop)  0.376
+PASS dt drop: tidak ada cel transisi terlewat (urutan = rencana audit, 240 lepas)  []
+PASS dt drop: akar tiap cel transisi = rencana (±0,06u) dan diam selama cel tampil → kaki tumpu tidak meluncur  {"rootBad":[],"maxDrift":0}
+PASS dt drop: jarak total = rencana (±0,05u) dan ≤ 15u; akar tidak mundur  14.31
+INFO K4-only frame pairs @ drop  [{"speed":110,"maxU":8.5},{"speed":165,"maxU":8.5}]
+PASS dt drop: kaki ayun mundur ≤ 9u antar frame yang tampil  {"lb":8.52,"audit":8.88,"jalanBiasa":7.05,"worst":[{"v":110,"k":6,"frac":0,"peak":{"a":{"f":"walk6","u":4.827537691799762},"b":{"f":"stop-R-0","u":7.895999999999958},"aLead":25.488,"bLead":13.902}}]}
+INFO dt drop: lepas → idle maks (termasuk waktu frame drop)  0.467
+PASS tanpa error JavaScript  []
+
+45/47 lolos

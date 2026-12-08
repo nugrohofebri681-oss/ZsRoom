@@ -1,0 +1,38 @@
+[
+  {
+    "from": "walk-up-11",
+    "to": "stop-up-L-a",
+    "leadU": 12.36,
+    "pullbackU": 4.25
+  },
+  {
+    "from": "stop-up-L-a",
+    "to": "stop-up-L-b",
+    "leadU": 7.72,
+    "pullbackU": 4.63
+  },
+  {
+    "from": "stop-up-L-b",
+    "to": "stop-up-L-0",
+    "leadU": 3.48,
+    "pullbackU": 4.25
+  },
+  {
+    "from": "walk-up-5",
+    "to": "stop-up-R-a",
+    "leadU": 12.36,
+    "pullbackU": 4.25
+  },
+  {
+    "from": "stop-up-R-a",
+    "to": "stop-up-R-b",
+    "leadU": 7.72,
+    "pullbackU": 4.63
+  },
+  {
+    "from": "stop-up-R-b",
+    "to": "stop-up-R-0",
+    "leadU": 3.48,
+    "pullbackU": 4.25
+  }
+]

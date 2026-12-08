@@ -1,0 +1,130 @@
+{
+  "contract": "walk-v2",
+  "dirs": [
+    "left"
+  ],
+  "frame": [
+    224,
+    272
+  ],
+  "figurePx": 246,
+  "heightUnits": 95,
+  "pivot": [
+    112,
+    264
+  ],
+  "states": {
+    "idle": 2,
+    "walk": 12,
+    "start": 2,
+    "settle": 4,
+    "stop": 4
+  },
+  "walk": {
+    "cycleUnits": 60,
+    "speed": 110,
+    "cels": {
+      "left": [
+        {
+          "support": "L",
+          "contact": [
+            73,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            86,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            138,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            73,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            86,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            138,
+            264
+          ]
+        }
+      ]
+    }
+  },
+  "transitionMs": 75,
+  "approved": false,
+  "stop": {
+    "left": {
+      "L": [
+        7.917,
+        13.323
+      ],
+      "R": [
+        7.724,
+        13.13
+      ]
+    }
+  },
+  "revision": "R3.1"
+}

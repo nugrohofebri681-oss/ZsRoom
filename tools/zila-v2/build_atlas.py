@@ -6,7 +6,12 @@
 STATUS: TEMPORARY. This does not paint new art. It normalises the existing, approved OG
 drawings into the V2 frame contract so the game has one renderer for every outfit:
 
-  frame 224x272, pivot (112,264) = midpoint between the soles, on the floor line
+  frame 256x272, pivot (128,264) = midpoint between the soles, on the floor line
+  (§24: 256 wide, was 224, so head-registered side strides never touch the cell edge)
+  §24 source cleaning: main_figure() keeps only the largest 8-connected region of each
+  source drawing (drops neighbour-figure fragments baked into some OG stills/strips);
+  side rows: strides are shifted so their skull centre (crown_x) matches the idle frame,
+  so start/stop never jumps the head. Source drawings are never modified.
   Zila figure 246 px tall (top y 18), idle 2 frames, walk 4 frames
   rows: down, left, right, up   cols: idle0 idle1 walk0 walk1 walk2 walk3
 
@@ -23,21 +28,49 @@ head_scale() is kept to report the mismatch (manifest 'headMatchHeight').
 When Codex delivers real V2 frames (assets/karakter/zila/body/<outfit>/...), they replace
 these atlases 1:1; the renderer does not change.
 """
-import json, os
+import hashlib, json, os
 import numpy as np
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OUT = os.path.join(ROOT, 'assets', 'karakter', 'zila', 'v2-temp')
+OUT = os.environ.get('ZV2_OUT') or os.path.join(ROOT, 'assets', 'karakter', 'zila', 'v2-temp')   # ZV2_OUT: build elsewhere to compare
 os.makedirs(OUT, exist_ok=True)
-FW, FH, PX, PY, ZH = 224, 272, 112, 264, 246
+FW, FH, PX, PY, ZH = 256, 272, 128, 264, 246   # §24: 256 wide (was 224) so head-aligned side strides fit
 DIRS = ['down', 'left', 'right', 'up']
 motion = json.load(open(os.path.join(ROOT, 'motion.json')))
 A = lambda *p: os.path.join(ROOT, 'assets', *p)
 
 
+def main_figure(im):
+    """§24: keep only the figure. Some approved source canvases carry pieces of a NEIGHBOURING figure from the sheet
+    they were cut from: zila-jalan-right-2 a strip of hair at its right edge, the side wardrobe stills strips at the
+    edge and the top of the next figure's head under the feet (maroon/brown/white/blue). Those pieces widened or
+    lengthened the bounding box, so the figure was placed off-centre (pink walk right: 10 px head jump) or scaled
+    down and lifted (wardrobe idle), and showed up as cut fragments. The figure = the largest 8-connected opaque
+    region (alpha > 96); every other opaque region and its 2 px rim is cleared. Clean sources are returned unchanged."""
+    im = im.convert('RGBA'); a = np.asarray(im).copy(); solid = a[..., 3] > 96
+    h, w = solid.shape; lab = np.zeros((h, w), np.int32); best = (0, 0); k = 0
+    for y0, x0 in zip(*np.nonzero(solid)):
+        if lab[y0, x0]: continue
+        k += 1; lab[y0, x0] = k; stack = [(y0, x0)]; n = 0
+        while stack:
+            y, x = stack.pop(); n += 1
+            for ny in (y - 1, y, y + 1):
+                if 0 <= ny < h:
+                    for nx in (x - 1, x, x + 1):
+                        if 0 <= nx < w and solid[ny, nx] and not lab[ny, nx]: lab[ny, nx] = k; stack.append((ny, nx))
+        if n > best[0]: best = (n, k)
+    other = (lab > 0) & (lab != best[1])
+    if not other.any(): return im                     # clean source: untouched
+    fig = lab == best[1]
+    for _ in range(2):   # the stray pieces and their anti-aliased rim (2 px), never a pixel of the figure
+        g = other.copy(); g[1:] |= other[:-1]; g[:-1] |= other[1:]; g[:, 1:] |= other[:, :-1]; g[:, :-1] |= other[:, 1:]; other = g & ~fig
+    a[..., 3] = np.where(other, 0, a[..., 3])
+    return Image.fromarray(a)
+
+
 def opaque(im):
-    im = im.convert('RGBA'); bb = im.split()[3].point(lambda v: 255 if v > 96 else 0).getbbox()
+    im = main_figure(im); bb = im.split()[3].point(lambda v: 255 if v > 96 else 0).getbbox()
     return im.crop(bb)
 
 
@@ -106,12 +139,44 @@ def foot_x(im):
     return (xs.min() + xs.max()) / 2 if len(xs) else im.width / 2
 
 
-def place(im, h, side):
-    s = at_height(im, h); fr = Image.new('RGBA', (FW, FH))
+def layout(im, h, side):
+    """scaled drawing and its unclamped top-left in the frame (pivot rule as before)"""
+    s = at_height(im, h)
     fx = foot_x(s) if not side else s.width / 2 + (foot_x(s) - s.width / 2) * .5
-    x = round(PX - fx); y = PY - s.height
-    fr.alpha_composite(s, (max(-s.width, x), y)) if x >= 0 else fr.paste(s, (x, y), s)
-    return fr
+    return s, round(PX - fx), PY - s.height
+
+
+def put(s, x, y, W=FW):
+    """§24: a drawing that fits the frame is never cut by it nor touches its border (moved inside instead, 2 px clear,
+    so smoothing never samples the next atlas cell); returns frame and x used"""
+    if s.width <= W - 4: x = min(max(x, 2), W - 2 - s.width)   # 2 px clear: no bleed from the next atlas cell
+    fr = Image.new('RGBA', (W, FH))
+    fr.alpha_composite(s, (x, y)) if x >= 0 else fr.paste(s, (x, y), s)
+    return fr, x
+
+
+def place(im, h, side):
+    return put(*layout(im, h, side))[0]
+
+
+PAD = 64
+def wide(s, x, y):   # the drawing on a frame with room on both sides (for measuring only)
+    return put(s, x + PAD, y, FW + 2 * PAD)[0]
+
+
+def crown_x(im, skip=8, band=40):
+    """x centre of the skull: mean of (leftmost + rightmost) / 2 over the crown rows (below a hair tuft / flower,
+    above the face and the flowing hair). Robust when the two drawings' heads differ a few % in size."""
+    a = np.asarray(im)[..., 3] > 96; ys = np.where(a.any(1))[0]; top = ys[0] + skip; c = []
+    for y in range(top, top + band):
+        xs = np.where(a[y])[0]
+        if len(xs): c.append((xs[0] + xs[-1]) / 2)
+    return float(np.mean(c))
+
+
+def head_dx(ref, fr):   # ref / fr: wide() frames
+    """§24 side views: horizontal offset that puts the skull of frame `fr` over the skull of `ref`"""
+    return int(round(crown_x(ref) - crown_x(fr)))
 
 
 def breathe(fr):
@@ -133,14 +198,22 @@ for o in OUTFITS:
         idle, s0, s1, src = sources(o, d)
         side = d in ('left', 'right')
         h0, h1 = head_scale(idle, s0), head_scale(idle, s1)
-        fi = place(idle, ZH, side); f0 = place(s0, ZH, side); f1 = place(s1, ZH, side)
+        L = [layout(im, ZH, side) for im in (idle, s0, s1)]
+        dxs = [0, 0]
+        if side:   # §24: one head position for idle and both strides (the body under it carries the step)
+            W0 = wide(*L[0]); dxs = [head_dx(W0, wide(*l)) if l[0].width <= FW else 0 for l in L[1:]]   # a drawing wider
+            # than the frame (casual side strides) keeps its old place: moving it would cut it more
+        fi, xi = put(*L[0]); moved = xi - L[0][1]          # idle moved inside the frame: strides follow it
+        f0 = put(L[1][0], L[1][1] + dxs[0] + moved, L[1][2])[0]; f1 = put(L[2][0], L[2][1] + dxs[1] + moved, L[2][2])[0]
         same_set = o in ('original', 'casual')
         walk = [f0, fi, f1, fi] if same_set else [f0, f1, f0, f1]
         for c, fr in enumerate([fi, breathe(fi)] + walk):
             atlas.alpha_composite(fr, (c * FW, r * FH))
-        info[d] = {'headMatchHeight': [h0, h1], 'walk': '4-phase' if same_set else '2-pose', 'source': src}
+        info[d] = {'headMatchHeight': [h0, h1], 'headAlignDx': dxs, 'walk': '4-phase' if same_set else '2-pose', 'source': src}
         print(o, d, 'head-match figure heights', h0, h1, '(idle', ZH, ')', info[d]['walk'])
     atlas.save(os.path.join(OUT, o + '.webp'), lossless=True, quality=100, method=6)
-    manifest['outfits'][o] = {'src': 'assets/karakter/zila/v2-temp/' + o + '.webp', 'rows': info}
+    v = hashlib.sha256(open(os.path.join(OUT, o + '.webp'), 'rb').read()).hexdigest()[:10]   # cache key (RC1): the page loads src?v=
+    manifest['outfits'][o] = {'src': 'assets/karakter/zila/v2-temp/' + o + '.webp', 'v': v, 'rows': info}
+manifest['build'] = hashlib.sha256(''.join(manifest['outfits'][o]['v'] for o in manifest['outfits']).encode()).hexdigest()[:8]
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
 print('ok')

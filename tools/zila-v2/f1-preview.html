@@ -43,7 +43,7 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
   <div class="grp"><b>Karakter</b><select id="rev"></select><label><input type="checkbox" id="cmp"> banding dengan</label><select id="rev2"></select></div>
   <div class="grp"><b>Kecepatan</b><span id="speeds"></span></div>
   <div class="grp"><b>Siklus</b><input type="number" id="cyc" min="20" max="120" step="2"><span class="note">u</span></div>
-  <div class="grp"><b>Aturan</b><button id="polCur">Game sekarang</button><button id="polNew">Usulan</button></div>
+  <div class="grp"><b>Aturan</b><button id="polCur">Game sekarang</button><button id="polOld">PR #75</button><button id="polNew">Usulan v2</button></div>
   <div class="grp"><b>Uji</b><button data-test="startstop">Mulai/berhenti</button><button data-test="reverse">Balik arah</button><button data-test="turn">Belok</button><button data-test="square">Kotak</button></div>
   <div class="grp"><label><input type="checkbox" id="zoom" checked> zoom 2×</label><label><input type="checkbox" id="ovl" checked> penanda</label></div>
 </header>
@@ -58,10 +58,13 @@ aside table{width:100%;border-collapse:collapse}aside td{padding:1px 4px;border-
     <p class="note"><b>Game sekarang</b>: fase dari jarak total, tetap terbawa saat berhenti/belok, berhenti langsung ke idle (sama dengan <code>kamar/zila-v2.js</code>). <b>Usulan</b>: mulai di cel yang kaki tumpunya paling dekat dengan kaki idle, belok ke cel yang kaki tumpunya paling dekat, berhenti dengan menyelesaikan langkah sampai cel itu lagi (≤ ½ langkah).</p>
   </aside>
 </main>
+<script src="../../kamar/zila-f1-core.js"></script>
 <script>
 'use strict';
 const BASE = '../../docs/bedroom-v2/f1-review/';
-const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3' };   // r3 appears once Codex delivers (sheet-r3 / motion-r3)
+const REVS = { og: 'Renderer sekarang (OG sementara)', r1: 'F1 R1', r2: 'F1 R2', r3: 'F1 R3', r31: 'F1 R3.1', k4: 'F1 R3.1 + K4', k4r: 'F1 R3.1 + K4 kanan', lr: 'F1 kiri + kanan (K4 R2)' };   // k4 appears once Codex delivers the K4 inserted cels
+// a test rev named in the URL (?rev=syn: synthetic down/up fixture + frozen left/right, built by test-f1-frames.cjs)
+{ const q = new URLSearchParams(location.search).get('rev'); if (q && /^[a-z0-9]+$/.test(q) && !REVS[q]) REVS[q] = q + ' (uji)'; }
 const FW = 224, FH = 272, PX = 112, PY = 264, FIG = 246, U = 95, S = U / FIG;
 const AX = { left: [-1, 0], right: [1, 0], down: [0, 1], up: [0, -1] }, ROW = { down: 0, left: 1, right: 2, up: 3 };
 const FLOOR = { x0: 250, x1: 1270, y0: 330, y1: 800 };
@@ -77,23 +80,15 @@ async function loadRev(r) {
     data[r] = { m, im, n: m.walkCels };
   } catch (e) { data[r] = null; }
 }
-// fallback: current renderer art, per direction (R3 is delivered one direction at a time)
-function rev(r, d) { const x = data[r]; return x && (!d || x.m.dirs[d]) ? x : data.og; }
-
-function mk(r, ox) { return { r, x: 760 + ox, y: 560, ox, dir: 'down', moving: false, dist: 0, cyc: rev(r).m.cycleUnits, idleT: 0, stance: null, slipMax: 0, slip: 0, prev: null, finish: 0, trail: [], pops: [] }; }
 let A, B;
 function reset() {
   const r = $('rev').value, r2 = $('rev2').value; A = mk(r, 0); B = $('cmp').checked ? mk(r2, 170) : null;
   $('cyc').value = A.cyc; $('msg').textContent = (!data[r] ? 'Sheet ' + r + ' gagal dimuat: memakai renderer sekarang (OG). ' : '') + (B && !data[r2] ? 'Sheet ' + r2 + ' gagal dimuat.' : '');
 }
-const cels = (c, d) => rev(c.r, d).m.dirs[d].cels;
-const per = c => c.cyc / rev(c.r, c.dir).n;
-const celOf = c => Math.floor(c.dist / per(c)) % rev(c.r, c.dir).n;
-const planted = (c, d = c.dir, k = celOf(c)) => { const p = cels(c, d)[k].p; return [c.x + p[0], c.y + p[1]]; };
-const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-// the cel whose planted shoe sits where an idle shoe is (smallest jump between idle and walk)
-function restCel(c, d) { const a = rev(c.r, d).m.transitions[d].stopPopByPhaseU; return a.indexOf(Math.min(...a)); }
 
+// the controller itself lives in kamar/zila-f1-core.js (shared with the bedroom)
+const F1C = ZilaF1Core({ data, get policy() { return policy; }, get speed() { return speed; }, log: s => log(s), move: (c, dx, dy) => move(c, dx, dy) });
+const { rev, mk, cels, per, celOf, planted, dist2, restCel, transOf, simOf, step, colOf, frameRect, TCEL } = F1C;
 function input() {
   if (script) return script.keys();
   let dx = 0, dy = 0, dir = null;
@@ -101,73 +96,13 @@ function input() {
   if (keys.ArrowUp || keys.KeyW) { dy--; dir = 'up'; } if (keys.ArrowDown || keys.KeyS) { dy++; dir = 'down'; }
   return { dx, dy, dir, boost: keys.ShiftLeft || keys.ShiftRight };
 }
-// R3 transition cels (walk contract v2): 2 start cels from idle and 2 settle cels per planted foot,
-// 75 ms each (150 ms per transition), root does not move. Only revs whose sheet carries them.
-const TCEL = .075;
-const transOf = (c, d = c.dir) => { const R = data[c.r]; return policy === 'new' && R && R.m.transCols && R.m.transCols[d] ? R.m.transCols[d] : null; };
-const supportOf = (c, k) => { const cs = cels(c, c.dir), s0 = cs[0].stance; return cs[k].stance === s0 ? 'L' : 'R'; };
-function step(c, inp, dt) {
-  let { dx, dy, dir } = inp; if (dx && dy) { dx *= .707; dy *= .707; }
-  const want = !!(dx || dy), v = speed * (inp.boost ? 1.5 : 1);
-  if (c.trans) {
-    c.trans.t += dt;
-    if (c.trans.kind === 'start') {
-      if (!want) c.trans = null;
-      else if (c.trans.t >= 2 * TCEL) { c.trans = null; c.fromStart = true; }
-      else return;
-    } else if (want) c.trans = null;
-    else { if (c.trans.t >= 2 * TCEL) { c.trans = null; log(`${c.r.toUpperCase()} settle selesai → idle`); } c.idleT += dt; return; }
-  }
-  const before = c.moving ? planted(c) : null, wasDir = c.dir, wasMoving = c.moving, kBefore = c.moving ? celOf(c) : -1;
-  if (policy === 'new' && !want && c.moving) {
-    // finish the step: keep going until the next cel whose planted shoe matches idle, at most half a step
-    const k = celOf(c), n = rev(c.r, c.dir).n, rest = restCel(c, c.dir);
-    const toNext = ((rest - k + n) % n || n) * per(c) - (c.dist % per(c));
-    if (c.finish === 0) c.finish = toNext <= c.cyc / 4 + 1e-6 ? toNext : 0;
-    if (c.finish > 0) { const d = Math.min(c.finish, v * dt); move(c, AX[c.dir][0] * d, AX[c.dir][1] * d); c.dist += d; c.finish -= d; if (c.finish <= 1e-6) c.finish = -1; track(c, false); return; }
-  }
-  if (want) c.finish = 0;
-  if (want && dir && dir !== c.dir) {
-    if (c.moving && policy === 'new') {   // turn onto the cel whose planted shoe is nearest the planted point
-      const pp = planted(c), cs = cels(c, dir); let best = 0, bd = 1e9;
-      cs.forEach((q, i) => { const d = dist2(pp, [c.x + q.p[0], c.y + q.p[1]]); if (d < bd) { bd = d; best = i; } });
-      c.dist = (Math.floor(c.dist / c.cyc) * rev(c.r, c.dir).n + best) * per(c);   // start of the matched cel: no landing on the turn frame
-    }
-    c.dir = dir;
-    if (c.moving) c.turnPop = dist2(before, planted(c));   // measured before this frame's move
-  }
-  if (want && !c.moving) {
-    if (dir) c.dir = dir;
-    if (transOf(c) && !c.fromStart) { c.trans = { kind: 'start', t: 0 }; log(`${c.r.toUpperCase()} mulai: 2 cel transisi`); return; }
-    if (c.fromStart) { c.dist = 0; c.fromStart = false; }            // start-1 leads into walk cel 0
-    else if (policy === 'new') c.dist = restCel(c, c.dir) * per(c);
-    c.stance = null;
-  }
-  c.moving = want;
-  if (want) { const ox = c.x, oy = c.y; move(c, dx * v * dt, dy * v * dt); c.dist += Math.hypot(c.x - ox, c.y - oy); c.idleT = 0; }
-  else c.idleT += dt;
-  // pops: start / stop / turn
-  if (wasMoving && !c.moving) { const k = celOf(c), pop = rev(c.r, c.dir).m.transitions[c.dir].stopPopByPhaseU[k]; log(`${c.r.toUpperCase()} berhenti di cel ${k}: kaki lompat ${pop.toFixed(1)}u`); c.pops.push({ type: 'stop', cel: k, u: pop }); c.stance = null; c.trail = [];
-    if (transOf(c)) { c.trans = { kind: 'settle-' + supportOf(c, k), t: 0 }; log(`${c.r.toUpperCase()} settle dari kaki ${supportOf(c, k)}`); } }
-  if (c.moving && wasMoving && wasDir !== c.dir && before) { const pop = c.turnPop ?? dist2(before, planted(c)); c.turnPop = null; log(`${c.r.toUpperCase()} belok ${wasDir}→${c.dir}: kaki lompat ${pop.toFixed(1)}u`); c.pops.push({ k0: kBefore, k1: celOf(c), type: (AX[wasDir][0] === -AX[c.dir][0] && AX[wasDir][1] === -AX[c.dir][1]) ? 'reverse' : 'turn', from: wasDir, to: c.dir, u: pop }); c.stance = null; }
-  track(c, !wasMoving && c.moving);
-}
 function move(c, dx, dy) { c.x = Math.max(FLOOR.x0 + c.ox, Math.min(FLOOR.x1 + c.ox - 170, c.x + dx)); c.y = Math.max(FLOOR.y0, Math.min(FLOOR.y1, c.y + dy)); }
-function track(c, started) {
-  if (!c.moving && c.finish <= 0) { c.slip = 0; return; }
-  const k = celOf(c), cs = cels(c, c.dir), p = planted(c);
-  if (c.stance === null || (k !== c.prev && cs[k].switch)) { c.stance = p; c.trail.push(p); if (c.trail.length > 12) c.trail.shift(); }
-  c.slip = dist2(p, c.stance); c.slipMax = Math.max(c.slipMax, c.slip); c.prev = k;
-  if (started) { log(`${c.r.toUpperCase()} mulai di cel ${k}${cs[k].switch ? ' (kontak)' : ''}`); c.pops.push({ type: 'start', cel: k, rest: k === restCel(c, c.dir), u: rev(c.r, c.dir).m.transitions[c.dir].stopPopByPhaseU[k] }); }
-}
-
 function drawChar(c) {
-  const R = rev(c.r, c.dir); let col;
-  if (c.trans && transOf(c)) col = transOf(c)[c.trans.kind][Math.min(1, Math.floor(c.trans.t / TCEL))];
-  else if (c.moving || c.finish > 0) col = 2 + celOf(c); else col = (c.idleT % 2.4) > 1.8 ? 1 : 0;
+  const R = rev(c.r, c.dir), col = colOf(c);
   const s = S; g.save(); g.globalAlpha = .2; g.fillStyle = '#211523'; g.beginPath(); g.ellipse(c.x, c.y - 1, 19, 5, 0, 0, 7); g.fill(); g.restore();
   g.imageSmoothingQuality = 'high';
-  g.drawImage(R.im, col * FW, ROW[c.dir] * FH, FW, FH, c.x - PX * s, c.y - PY * s, FW * s, FH * s);
+  const fr = frameRect(R, c.dir, col);
+  g.drawImage(R.im, fr.sx, fr.sy, fr.fw, fr.fh, c.x - PX * s, c.y - PY * s, fr.fw * s, fr.fh * s);
   if ($('ovl').checked) {
     g.fillStyle = '#ffd65a'; for (const t of c.trail) { g.beginPath(); g.arc(t[0], t[1], 2.2, 0, 7); g.fill(); }
     if (c.moving || c.finish > 0) { const p = planted(c); g.strokeStyle = '#28c8ff'; g.lineWidth = 1.5; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.stroke(); }
@@ -204,7 +139,7 @@ const TESTS = {
   square: [['right', 1.2], ['down', .9], ['left', 1.2], ['up', .9], [null, .6]],
 };
 function runTest(name) {
-  const seq = TESTS[name]; let i = 0, t = 0; reset(); log(`— uji ${name}, ${speed} u/s, aturan ${policy === 'new' ? 'usulan' : 'game sekarang'} —`);
+  const seq = TESTS[name]; let i = 0, t = 0; reset(); log(`— uji ${name}, ${speed} u/s, aturan ${({ new: 'usulan v2', pr75: 'PR #75', cur: 'game sekarang' })[policy]} —`);
   script = { keys() { const dt = 1 / 60; t += dt; while (seq[i] && t > seq[i][1]) { t -= seq[i][1]; i++; } if (!seq[i]) { script = null; log(`selesai: geser maks ${A.slipMax.toFixed(1)}u` + (B ? ` / ${B.slipMax.toFixed(1)}u` : '')); return { dx: 0, dy: 0 }; }
     const d = seq[i][0]; return d ? { dx: AX[d][0], dy: AX[d][1], dir: d } : { dx: 0, dy: 0 }; } };
 }
@@ -215,9 +150,9 @@ function runTest(name) {
   for (const id of ['rev', 'rev2']) $(id).innerHTML = Object.entries(REVS).map(([k, v]) => `<option value="${k}">${v}${data[k] ? '' : ' (gagal, pakai OG)'}</option>`).join('');
   $('rev').value = data.r2 ? 'r2' : 'og'; $('rev2').value = 'og'; $('cmp').checked = true;
   $('speeds').innerHTML = [72, 90, 110, 165].map(v => `<button data-v="${v}">${v}</button>`).join('');
-  const mark = () => { document.querySelectorAll('#speeds button').forEach(b => b.classList.toggle('on', +b.dataset.v === speed)); $('polCur').classList.toggle('on', policy === 'cur'); $('polNew').classList.toggle('on', policy === 'new'); };
+  const mark = () => { document.querySelectorAll('#speeds button').forEach(b => b.classList.toggle('on', +b.dataset.v === speed)); $('polCur').classList.toggle('on', policy === 'cur'); $('polNew').classList.toggle('on', policy === 'new'); $('polOld').classList.toggle('on', policy === 'pr75'); };
   $('speeds').onclick = e => { if (e.target.dataset.v) { speed = +e.target.dataset.v; mark(); } };
-  $('polCur').onclick = () => { policy = 'cur'; mark(); reset(); }; $('polNew').onclick = () => { policy = 'new'; mark(); reset(); };
+  $('polCur').onclick = () => { policy = 'cur'; mark(); reset(); }; $('polNew').onclick = () => { policy = 'new'; mark(); reset(); }; $('polOld').onclick = () => { policy = 'pr75'; mark(); reset(); };
   for (const id of ['rev', 'rev2', 'cmp']) $(id).onchange = reset;
   $('cyc').onchange = () => { const v = +$('cyc').value; A.cyc = v; if (B) B.cyc = v; log(`siklus diubah ke ${v}u (cel tetap: pijakan akan tidak cocok kalau berbeda dari art)`); };
   document.querySelectorAll('[data-test]').forEach(b => b.onclick = () => runTest(b.dataset.test));
@@ -226,7 +161,7 @@ function runTest(name) {
   addEventListener('keydown', e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); });
   addEventListener('keyup', e => { keys[e.code] = false; });
   const q = new URLSearchParams(location.search); if (q.get('speed')) speed = +q.get('speed'); if (q.get('policy')) policy = q.get('policy'); if (q.get('rev') && data[q.get('rev')]) $('rev').value = q.get('rev');
-  mark(); reset(); window.F1 = { get A() { return A; }, get B() { return B; }, runTest, get busy() { return !!script; }, data, reset, set speed(v) { speed = v; mark(); }, set policy(v) { policy = v; mark(); } };
+  mark(); reset(); window.F1 = { frameRect, get A() { return A; }, get B() { return B; }, runTest, step, colOf, mk, get busy() { return !!script; }, data, reset, set speed(v) { speed = v; mark(); }, set policy(v) { policy = v; mark(); } };
   requestAnimationFrame(frame);
 })();
 </script>

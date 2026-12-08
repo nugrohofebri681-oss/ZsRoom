@@ -78,18 +78,46 @@ const res = []; const ok = (v, n, p, info) => { res.push({ view: v, name: n, pas
     ok('desktop', 'R3: sheet dan data gerak termuat', !!dirs, dirs);
     await p.evaluate(() => { document.getElementById('rev').value = 'r3'; document.getElementById('cmp').checked = false; F1.policy = 'new'; F1.speed = 110; F1.reset(); });
     const d = dirs && dirs.includes('left') ? ['ArrowLeft', 'left'] : ['ArrowRight', 'right'];
-    const x0 = await p.evaluate(() => F1.A.x);
-    await p.keyboard.down(d[0]); await p.waitForTimeout(50);
-    const st = await p.evaluate(() => ({ kind: F1.A.trans && F1.A.trans.kind, x: F1.A.x }));
-    await p.waitForTimeout(450);
-    const mv = await p.evaluate(() => ({ moving: F1.A.moving, x: F1.A.x }));
-    await p.keyboard.up(d[0]);
-    let settle = null; for (let i = 0; i < 40 && !settle; i++) { await p.waitForTimeout(10); settle = await p.evaluate(() => F1.A.trans && F1.A.trans.kind); }
-    const xs = await p.evaluate(() => F1.A.x); await p.waitForTimeout(400);
-    const end = await p.evaluate(() => ({ trans: F1.A.trans, moving: F1.A.moving, x: F1.A.x }));
-    ok('desktop', `R3 ${d[1]}: mulai memutar 2 cel transisi di tempat, lalu jalan; berhenti memutar settle di tempat, lalu idle`,
-      st.kind === 'start' && st.x === x0 && mv.moving && mv.x < x0 - 20 === (d[1] === 'left') && /^settle-[LR]$/.test(settle || '') && !end.trans && !end.moving && Math.abs(end.x - xs) < .01,
-      { st, mv, settle, end });
+    // deterministic: drive the real step() at 120 Hz; release exactly on every cel onset, at 110 and 165 u/s,
+    // and check the frames shown are the ones the audit simulated (motion-r3.json transitionSim.v2)
+    const det = await p.evaluate(dn => {
+      const out = [], R = F1.data.r3, sim = R.m.transitionSim[dn], tc = R.m.transCols[dn], n = R.n, dt = 1 / 120;
+      const ax = { left: -1, right: 1 }[dn], key = { dx: ax, dy: 0, dir: dn };
+      const name = col => col <= 1 ? 'idle' : col < 2 + n ? 'walk' + (col - 2) : Object.entries(tc).find(([, v]) => v.includes(col)).map((x, i) => i ? '' : x)[0] + '-' + tc[Object.entries(tc).find(([, v]) => v.includes(col))[0]].indexOf(col);
+      for (const v of [110, 165]) {
+        F1.speed = v;
+        // start: idle -> start-0 -> start-1 -> walk0, root distance-driven
+        let c = F1.mk('r3', 0), seq = [], x0 = c.x;
+        for (let i = 0; i < 60 && !(c.moving && c.dist > 0); i++) { F1.step(c, key, dt); const nm = name(F1.colOf(c)); if (seq[seq.length - 1]?.f !== nm) seq.push({ f: nm, u: +(Math.abs(c.x - x0)).toFixed(2) }); }
+        out.push({ v, kind: 'start', seq });
+        for (let k = 0; k < n; k++) {
+          c = F1.mk('r3', 0); c.dir = dn; c.moving = true; const per = c.cyc / n; c.dist = (n + k) * per; c.x = 900;
+          const xr = c.x, frames = []; let settleX = null, t = 0, moved = false;
+          while (t < 2 && (c.moving || c.trans || c.fin)) {
+            F1.step(c, { dx: 0, dy: 0 }, dt); t += dt; const nm = name(F1.colOf(c));
+            if (frames[frames.length - 1] !== nm) { frames.push(nm); if (nm.startsWith('settle') && settleX === null) settleX = c.x; }
+            if (settleX !== null && Math.abs(c.x - settleX) > 1e-6) moved = true;
+          }
+          const row = sim.v2.stop.find(r => r.cel === k && r.frac === 0);
+          out.push({ v, kind: 'stop', k, frames: ['walk' + k, ...frames.filter((f, i) => !(i === 0 && f === 'walk' + k))], want: row.frames, over: +Math.abs(settleX - xr).toFixed(2), wantOver: row.overshootU, rootMovedInSettle: moved, t: +t.toFixed(3) });
+        }
+        // pressed again during settle-X-0: resumes on the entry cel without a start
+        c = F1.mk('r3', 0); c.dir = dn; c.moving = true; c.dist = (n + sim.entryCels.L[0]) * (c.cyc / n);
+        F1.step(c, { dx: 0, dy: 0 }, dt); const k0 = c.trans && c.trans.kind; F1.step(c, key, dt);
+        out.push({ v, kind: 'repress', settle: k0, moving: c.moving, trans: c.trans && c.trans.kind, cel: Math.floor(c.dist / (c.cyc / n)) % n });
+      }
+      return { out, sim: { startUnits: sim.startUnits, s1: sim.startCel1Units } };
+    }, d[1]);
+    for (const v of [110, 165]) {
+      const st = det.out.find(r => r.v === v && r.kind === 'start'), f = st.seq.map(s => s.f).join('>'), at = Object.fromEntries(st.seq.map(s => [s.f, s.u]));
+      ok('desktop', `R3 ${d[1]} @${v}: mulai = start-0 > start-1 > walk0, akar maju ikut jarak art (${det.sim.s1}u, ${det.sim.startUnits}u)`,
+        /^start-0>start-1>walk0/.test(f) && Math.abs(at['start-1'] - det.sim.s1) <= v / 120 + .01 && Math.abs(at.walk0 - det.sim.startUnits) <= v / 120 + .01, st.seq);
+      const stops = det.out.filter(r => r.v === v && r.kind === 'stop');
+      const bad = stops.filter(r => r.frames.join('>') !== r.want.join('>') || Math.abs(r.over - r.wantOver) > .05 || r.rootMovedInSettle);
+      ok('desktop', `R3 ${d[1]} @${v}: lepas di tiap 12 fase → bingkai sama dengan simulasi audit (v2), akar diam saat settle`, bad.length === 0, bad.slice(0, 3));
+      const rp = det.out.find(r => r.v === v && r.kind === 'repress');
+      ok('desktop', `R3 ${d[1]} @${v}: tekan lagi saat settle-0 → lanjut jalan di cel entri tanpa start`, /^settle-/.test(rp.settle || '') && rp.moving && !rp.trans, rp);
+    }
     const other = await p.evaluate(() => ['down', 'up', 'left', 'right'].find(k => !Object.keys(F1.data.r3.m.dirs).includes(k)));
     if (other) {
       const k = { down: 'ArrowDown', up: 'ArrowUp', left: 'ArrowLeft', right: 'ArrowRight' }[other];
@@ -97,6 +125,9 @@ const res = []; const ok = (v, n, p, info) => { res.push({ view: v, name: n, pas
       const y1 = await p.evaluate(() => [F1.A.x, F1.A.y]);
       ok('desktop', `R3: arah ${other} belum dikirim → memakai renderer sekarang (OG) tanpa error`, (y0[0] !== y1[0] || y0[1] !== y1[1]) && errs.length === 0, { y0, y1, errs });
     }
+    await p.evaluate(() => { F1.policy = 'pr75'; F1.speed = 110; F1.reset(); document.getElementById('rev').value = 'r3'; F1.reset(); F1.runTest('startstop'); });
+    await p.waitForTimeout(600);
+    ok('desktop', 'R3: aturan PR #75 tetap bisa diputar untuk banding (tanpa error)', errs.length === 0, errs.slice(0, 3));
     await p.close();
   }
   // fallback: R2 sheet missing -> current renderer art

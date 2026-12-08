@@ -1,0 +1,23 @@
+PASS balik arah saat berhenti: 12384 kasus (down→left, down→right, down→up, left→down, left→right, left→up, right→down, right→left, right→up, up→down, up→left, up→right; 12 cel lepas × jeda 0–0,45 s × 110/165 × 60/30 fps)
+INFO fase saat tombol arah baru ditekan: {"jalan":576,"jalan-keluar":672,"stop":3090,"idle":6624,"settle":756,"K4":666}
+INFO baseline berhenti tanpa balik (pop terburuk per frame): {"110@60":6.89,"110@30":6.79,"165@60":6.84,"165@30":5.46}
+PASS balik arah dari fase "jalan": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (576 kasus)  {"maxU":4.75,"terburuk":{"v":165,"fps":30,"dari":"down","cel":0,"jeda":0,"frame":["left:9@710.5(jalan)","left:11@705.0(jalan)"]},"gagal":0}
+PASS balik arah dari fase "jalan-keluar": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (672 kasus)  {"maxU":4.75,"terburuk":{"v":165,"fps":30,"dari":"down","cel":11,"jeda":1,"frame":["left:9@710.5(jalan)","left:11@705.0(jalan)"]},"gagal":0}
+PASS balik arah dari fase "stop": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (3090 kasus)  {"maxU":6.89,"terburuk":{"v":110,"fps":60,"dari":"left","cel":3,"jeda":9,"frame":["left:6@752.6(jalan-keluar)","left:26@752.5(K4)"]},"gagal":0}
+PASS balik arah dari fase "idle": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (6624 kasus)  {"maxU":6.89,"terburuk":{"v":110,"fps":60,"dari":"left","cel":3,"jeda":18,"frame":["left:6@752.6(jalan-keluar)","left:26@752.5(K4)"]},"gagal":0}
+PASS balik arah dari fase "settle": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (756 kasus)  {"maxU":5.01,"terburuk":{"v":110,"fps":60,"dari":"down","cel":2,"jeda":1,"frame":["up:18@760.0(start)","up:19@760.0(start)"]},"gagal":0}
+PASS balik arah dari fase "K4": kaki tumpu tidak bergeser lebih dari berhenti biasa (slip tahan cel ≤ 5u) (666 kasus)  {"maxU":6.89,"terburuk":{"v":110,"fps":60,"dari":"left","cel":3,"jeda":5,"frame":["left:6@752.6(jalan-keluar)","left:26@752.5(K4)"]},"gagal":0}
+INFO reaksi (tekan → menghadap arah baru) dari "jalan": maks 0.033 s
+INFO reaksi (tekan → menghadap arah baru) dari "jalan-keluar": maks 0.033 s
+INFO reaksi (tekan → menghadap arah baru) dari "stop": maks 0.133 s
+INFO reaksi (tekan → menghadap arah baru) dari "idle": maks 0.033 s
+INFO reaksi (tekan → menghadap arah baru) dari "settle": maks 0.033 s
+INFO reaksi (tekan → menghadap arah baru) dari "K4": maks 0.200 s
+PASS reaksi balik arah ≤ 150 ms + 2 frame dari fase mana pun (tapak diselesaikan dulu bila sedang split)  {"maks":0.2,"gagal":[]}
+INFO lompatan kaki di frame ganti arah (maks per pasangan, u): {"down->left":14.95,"down->right":15.03,"down->up":4.1,"left->down":9.42,"left->right":4.25,"left->up":10.19,"right->down":9.58,"right->left":4.25,"right->up":10.01,"up->down":4.1,"up->left":15.12,"up->right":15.17}
+PASS frame ganti arah: kaki tidak lompat lebih dari pencocokan terbaik audit untuk pasangan itu + satu frame jalan  {"gagal":0,"contoh":[]}
+PASS root tidak melompat: paling jauh satu frame jalan + maju cel stop (5,41u)  {"maxRootU":5.5,"gagal":[]}
+PASS berakhir berjalan ke arah baru  []
+PASS tanpa error JavaScript  []
+
+12/12 lolos

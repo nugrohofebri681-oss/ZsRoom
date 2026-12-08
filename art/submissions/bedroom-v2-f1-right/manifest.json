@@ -1,0 +1,169 @@
+{
+  "contract": "walk-v2",
+  "dirs": [
+    "right"
+  ],
+  "frame": [
+    224,
+    272
+  ],
+  "figurePx": 246,
+  "heightUnits": 95,
+  "pivot": [
+    112,
+    264
+  ],
+  "states": {
+    "idle": 2,
+    "walk": 12,
+    "start": 2,
+    "settle": 4,
+    "stop": 4,
+    "stopApproach": 4
+  },
+  "walk": {
+    "cycleUnits": 60,
+    "speed": 110,
+    "cels": {
+      "right": [
+        {
+          "support": "L",
+          "contact": [
+            151,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            138,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "L",
+          "contact": [
+            86,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            151,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            138,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            125,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            112,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            99,
+            264
+          ]
+        },
+        {
+          "support": "R",
+          "contact": [
+            86,
+            264
+          ]
+        }
+      ]
+    }
+  },
+  "transitionMs": 75,
+  "approved": true,
+  "stop": {
+    "right": {
+      "L": [
+        7.724,
+        13.13
+      ],
+      "R": [
+        7.917,
+        13.323
+      ]
+    }
+  },
+  "revision": "R3.1 + K4 R2",
+  "stopApproach": {
+    "right": {
+      "L": {
+        "files": [
+          "base/stop-right-L-a.png",
+          "base/stop-right-L-b.png"
+        ],
+        "rearContact": [
+          81,
+          263
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 27.6
+      },
+      "R": {
+        "files": [
+          "base/stop-right-R-a.png",
+          "base/stop-right-R-b.png"
+        ],
+        "rearContact": [
+          81,
+          263
+        ],
+        "rootOffsetU": 0,
+        "celMs": 37.5,
+        "targetLeadU": 28.4
+      }
+    }
+  },
+  "stopApproachMs": 37.5,
+  "approval": {
+    "by": "owner",
+    "date": "2026-12-06",
+    "decision": "F1 FOUR-DIRECTION ART FREEZE APPROVED",
+    "reviewedCommit": "69c33b1",
+    "freezeRecord": "docs/bedroom-v2/f1-review/F1_FREEZE.json"
+  }
+}

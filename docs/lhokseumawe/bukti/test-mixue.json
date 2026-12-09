@@ -1,0 +1,331 @@
+[
+ {
+  "name": "kit loaded, Mixue registered, kit on by default",
+  "pass": true
+ },
+ {
+  "name": "travel room -> Mixue, enters at the door facing in",
+  "pass": true
+ },
+ {
+  "name": "walk 110 u/s, Shift 165 u/s (Bedroom V2 contract)",
+  "pass": true,
+  "info": {
+   "walk": 110,
+   "run": 165
+  }
+ },
+ {
+  "name": "Zila drawn with sprite D (ZV2 atlas)",
+  "pass": true,
+  "info": [
+   "karakter/zila/v2-temp/original.webp?v=232062f928"
+  ]
+ },
+ {
+  "name": "collision: tables / rope / customer / walls solid, floor + doorway free, outside the door solid",
+  "pass": true,
+  "info": {
+   "table": true,
+   "rope": true,
+   "fadil": true,
+   "wallL": true,
+   "wallR": true,
+   "floor": false,
+   "door": false,
+   "outside": true,
+   "sideOfDoor": true
+  }
+ },
+ {
+  "name": "occlusion: table hides Zila behind it, Zila covers the table in front of it",
+  "pass": true,
+  "info": {
+   "behind": 0,
+   "front": 1
+  }
+ },
+ {
+  "name": "kasir: nearest target in front of Zila, A shows the verb, cue shows name + verb",
+  "pass": true,
+  "info": {
+   "id": "kasir",
+   "a": "Pesan",
+   "cue": "Kasir Mixue · pesanE"
+  }
+ },
+ {
+  "name": "kasir greets in the bottom dialogue box with the speaker name",
+  "pass": true,
+  "info": {
+   "open": true,
+   "kind": "say",
+   "who": "Kak Dani",
+   "cvs": "object"
+  }
+ },
+ {
+  "name": "movement locked while the dialogue is open",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "menu opens in the centred sheet (3 items + \"Nanti dulu\")",
+  "pass": true,
+  "info": {
+   "on": true,
+   "acts": [
+    "Twin Topping Milk TeaBob",
+    "O-Choco Lucky SundaeChoc",
+    "Es Krim OriginalOriginal",
+    "Nanti dulu"
+   ]
+  }
+ },
+ {
+  "name": "movement locked while the sheet is open",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "choosing an item closes the sheet, order placed with a queue number",
+  "pass": true,
+  "info": {
+   "sheet": false,
+   "stage": "ordered",
+   "item": "twin",
+   "ticket": "A-01"
+  }
+ },
+ {
+  "name": "control returns after the sheet + dialogue close",
+  "pass": true,
+  "info": 36.66666666666708
+ },
+ {
+  "name": "while waiting: pickup counter says \"Cek\", taking it early is refused",
+  "pass": true,
+  "info": {
+   "wait": {
+    "id": "ambil",
+    "verb": "Cek"
+   },
+   "early": {
+    "stage": "ordered",
+    "line": "Masih dibikin... sabar yaa Zila hehe."
+   }
+  }
+ },
+ {
+  "name": "order ready: the cashier calls the number (bark), pickup verb becomes \"Ambil\"",
+  "pass": true,
+  "info": {
+   "stage": "ready",
+   "bark": "bark",
+   "verb": "Ambil"
+  }
+ },
+ {
+  "name": "pickup: Zila carries the order",
+  "pass": true
+ },
+ {
+  "name": "table with the order in hand: \"Duduk\"",
+  "pass": true,
+  "info": {
+   "id": "meja1",
+   "verb": "Duduk"
+  }
+ },
+ {
+  "name": "first visit: the selfie scene plays",
+  "pass": true
+ },
+ {
+  "name": "eating scene runs (existing activity panel), movement locked during it",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "after eating the order is finished and Zila can order again",
+  "pass": true,
+  "info": {
+   "stage": "none",
+   "ate": 1,
+   "consumed": [
+    "twin"
+   ]
+  }
+ },
+ {
+  "name": "empty-handed at a table: a real answer, not a dead button",
+  "pass": true,
+  "info": {
+   "verb": "Lihat",
+   "line": "Mejanya kosong dan bersih."
+  }
+ },
+ {
+  "name": "customers and Snow King answer with their own lines",
+  "pass": true,
+  "info": {
+   "rara": {
+    "t": "rara",
+    "l": "Hai kakk, sendirian aja?",
+    "ok": true
+   },
+   "fadil": {
+    "t": "fadil",
+    "l": "Bang Fadil: Antrinya lumayan ya sore gini.",
+    "ok": true
+   },
+   "snow": {
+    "t": "snowking",
+    "l": "Lucu kali si Snow King 😭",
+    "ok": true
+   }
+  }
+ },
+ {
+  "name": "all five \"di sini\" steps done",
+  "pass": true,
+  "info": 5
+ },
+ {
+  "name": "door: \"Keluar\" opens the travel menu",
+  "pass": true,
+  "info": {
+   "door": {
+    "id": "pintu",
+    "verb": "Keluar"
+   },
+   "menu": true
+  }
+ },
+ {
+  "name": "back in the bedroom: location layer off, bedroom layer on, speed 110",
+  "pass": true,
+  "info": {
+   "zl": false,
+   "zr": true,
+   "hud": true,
+   "a": "A",
+   "speed": 110
+  }
+ },
+ {
+  "name": "no JavaScript errors (desktop)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "portrait: camera view above the control deck, canvas matches its box",
+  "pass": true,
+  "info": {
+   "cls": "zr-touch zl-on zl-portrait",
+   "cam": true,
+   "cw": 412,
+   "rw": 412,
+   "rh": 659,
+   "ch": 659,
+   "deck": "♡ DEKAT KASIR MIXUEKasir Mixue — tekan tombol untuk pesan",
+   "a": "Pesan"
+  }
+ },
+ {
+  "name": "portrait: deck names the nearby object and the A button its verb",
+  "pass": true,
+  "info": {
+   "deck": "♡ DEKAT KASIR MIXUEKasir Mixue — tekan tombol untuk pesan",
+   "a": "Pesan"
+  }
+ },
+ {
+  "name": "portrait: camera follows Zila",
+  "pass": true,
+  "info": {
+   "c1": 396,
+   "c2": 645
+  }
+ },
+ {
+  "name": "portrait: tap maps to the right world point (camera)",
+  "pass": true,
+  "info": {
+   "wx": 760,
+   "wy": 700,
+   "cx": 82.97501608399885,
+   "cy": 441.61109203296706
+  }
+ },
+ {
+  "name": "portrait: tap-to-walk walks there",
+  "pass": true,
+  "info": {
+   "x": 756,
+   "y": 702
+  }
+ },
+ {
+  "name": "portrait: menu is a bottom sheet across the width",
+  "pass": true,
+  "info": {
+   "on": true,
+   "bottom": 915,
+   "w": 412
+  }
+ },
+ {
+  "name": "no JavaScript errors (portrait)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "landscape: nothing covers the A / RUN buttons",
+  "pass": true,
+  "info": {
+   "a": [
+    837,
+    332,
+    903,
+    398
+   ],
+   "run": [
+    777,
+    348,
+    827,
+    398
+   ],
+   "act": null,
+   "ds": null,
+   "hudR": null
+  }
+ },
+ {
+  "name": "no JavaScript errors (landscape)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "?lok=lama: kit off, the old Mixue counter + menu work as before",
+  "pass": true,
+  "info": {
+   "od": "Karyawan Mixue: Selamat datang di Mixue! Mau pesan apa hari ini? ♡",
+   "om": true
+  }
+ },
+ {
+  "name": "no JavaScript errors (?lok=lama)",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "D'mentai untouched in P1 (165 u/s, old renderer, no location layer)",
+  "pass": true,
+  "info": {
+   "speed": 165,
+   "zl": false,
+   "v2": false
+  }
+ }
+]

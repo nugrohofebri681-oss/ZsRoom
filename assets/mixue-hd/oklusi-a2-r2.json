@@ -1,0 +1,307 @@
+{
+ "source": {
+  "background": "art/submissions/mixue-hd/r2/konsep-A2-r2.webp",
+  "backgroundSha256": "e6557008747a401e5b5c843df3dc05685f5168d7813d57a768ebba70aff9d1b0",
+  "layers": "art/submissions/mixue-hd/r2/oklusi/",
+  "pr": 98,
+  "commit": "246f76f"
+ },
+ "background": "assets/mixue-hd/latar-a2-r2.webp",
+ "atlas": "assets/mixue-hd/oklusi-a2-r2.webp",
+ "atlasSize": [
+  1024,
+  260
+ ],
+ "note": "RGB of every layer = runtime background; alpha = Codex masks. Draw layer n over actors whose feet y < base.",
+ "verify": {
+  "changedPixelsAfterRecomposite": 0
+ },
+ "layers": [
+  {
+   "n": 1,
+   "id": "kasir",
+   "base": 386,
+   "x": 432,
+   "y": 268,
+   "w": 286,
+   "h": 116,
+   "sx": 548,
+   "sy": 0
+  },
+  {
+   "n": 2,
+   "id": "mesin-es-krim",
+   "base": 304,
+   "x": 452,
+   "y": 157,
+   "w": 106,
+   "h": 133,
+   "sx": 62,
+   "sy": 0
+  },
+  {
+   "n": 3,
+   "id": "freezer",
+   "base": 308,
+   "x": 591,
+   "y": 186,
+   "w": 128,
+   "h": 117,
+   "sx": 418,
+   "sy": 0
+  },
+  {
+   "n": 4,
+   "id": "etalase-topping",
+   "base": 386,
+   "x": 731,
+   "y": 265,
+   "w": 38,
+   "h": 120,
+   "sx": 170,
+   "sy": 0
+  },
+  {
+   "n": 5,
+   "id": "meja-ambil",
+   "base": 400,
+   "x": 781,
+   "y": 288,
+   "w": 178,
+   "h": 111,
+   "sx": 836,
+   "sy": 0
+  },
+  {
+   "n": 6,
+   "id": "rak-gelas",
+   "base": 320,
+   "x": 797,
+   "y": 195,
+   "w": 146,
+   "h": 111,
+   "sx": 0,
+   "sy": 149
+  },
+  {
+   "n": 7,
+   "id": "tempat-sampah",
+   "base": 390,
+   "x": 976,
+   "y": 321,
+   "w": 30,
+   "h": 69,
+   "sx": 610,
+   "sy": 149
+  },
+  {
+   "n": 8,
+   "id": "tiang-atas",
+   "base": 456,
+   "x": 610,
+   "y": 406,
+   "w": 12,
+   "h": 50,
+   "sx": 810,
+   "sy": 149
+  },
+  {
+   "n": 9,
+   "id": "meja-t1",
+   "base": 581,
+   "x": 206,
+   "y": 480,
+   "w": 116,
+   "h": 100,
+   "sx": 272,
+   "sy": 149
+  },
+  {
+   "n": 10,
+   "id": "kursi-depan-t1",
+   "base": 621,
+   "x": 244,
+   "y": 561,
+   "w": 40,
+   "h": 60,
+   "sx": 642,
+   "sy": 149
+  },
+  {
+   "n": 11,
+   "id": "kursi-belakang-t1",
+   "base": 513,
+   "x": 244,
+   "y": 459,
+   "w": 39,
+   "h": 36,
+   "sx": 838,
+   "sy": 149
+  },
+  {
+   "n": 12,
+   "id": "meja-t2",
+   "base": 799,
+   "x": 331,
+   "y": 700,
+   "w": 108,
+   "h": 98,
+   "sx": 390,
+   "sy": 149
+  },
+  {
+   "n": 13,
+   "id": "kursi-depan-t2",
+   "base": 839,
+   "x": 365,
+   "y": 779,
+   "w": 40,
+   "h": 60,
+   "sx": 684,
+   "sy": 149
+  },
+  {
+   "n": 14,
+   "id": "kursi-belakang-t2",
+   "base": 733,
+   "x": 365,
+   "y": 679,
+   "w": 39,
+   "h": 35,
+   "sx": 920,
+   "sy": 149
+  },
+  {
+   "n": 15,
+   "id": "meja-t3",
+   "base": 628,
+   "x": 906,
+   "y": 525,
+   "w": 122,
+   "h": 102,
+   "sx": 148,
+   "sy": 149
+  },
+  {
+   "n": 16,
+   "id": "kursi-depan-t3",
+   "base": 668,
+   "x": 947,
+   "y": 608,
+   "w": 40,
+   "h": 60,
+   "sx": 726,
+   "sy": 149
+  },
+  {
+   "n": 17,
+   "id": "kursi-belakang-t3",
+   "base": 558,
+   "x": 947,
+   "y": 504,
+   "w": 39,
+   "h": 36,
+   "sx": 879,
+   "sy": 149
+  },
+  {
+   "n": 18,
+   "id": "meja-t4",
+   "base": 814,
+   "x": 1096,
+   "y": 715,
+   "w": 108,
+   "h": 98,
+   "sx": 500,
+   "sy": 149
+  },
+  {
+   "n": 19,
+   "id": "kursi-depan-t4",
+   "base": 854,
+   "x": 1130,
+   "y": 794,
+   "w": 40,
+   "h": 60,
+   "sx": 768,
+   "sy": 149
+  },
+  {
+   "n": 20,
+   "id": "kursi-belakang-t4",
+   "base": 748,
+   "x": 1130,
+   "y": 694,
+   "w": 39,
+   "h": 35,
+   "sx": 961,
+   "sy": 149
+  },
+  {
+   "n": 21,
+   "id": "snow-king",
+   "base": 635,
+   "x": 1290,
+   "y": 486,
+   "w": 60,
+   "h": 147,
+   "sx": 0,
+   "sy": 0
+  },
+  {
+   "n": 22,
+   "id": "tanaman-kiri-belakang",
+   "base": 412,
+   "x": 170,
+   "y": 293,
+   "w": 50,
+   "h": 118,
+   "sx": 210,
+   "sy": 0
+  },
+  {
+   "n": 23,
+   "id": "tanaman-kanan-depan",
+   "base": 890,
+   "x": 1316,
+   "y": 771,
+   "w": 50,
+   "h": 118,
+   "sx": 262,
+   "sy": 0
+  },
+  {
+   "n": 24,
+   "id": "tanaman-kiri-depan",
+   "base": 886,
+   "x": 172,
+   "y": 767,
+   "w": 50,
+   "h": 118,
+   "sx": 314,
+   "sy": 0
+  },
+  {
+   "n": 25,
+   "id": "tanaman-kanan-belakang",
+   "base": 440,
+   "x": 1200,
+   "y": 321,
+   "w": 50,
+   "h": 118,
+   "sx": 366,
+   "sy": 0
+  },
+  {
+   "n": 26,
+   "id": "tiang-bawah",
+   "base": 628,
+   "x": 610,
+   "y": 580,
+   "w": 12,
+   "h": 47,
+   "sx": 824,
+   "sy": 149
+  }
+ ]
+}

@@ -20,6 +20,7 @@
  *     walk: {l,t,r,b}, openings: [rect],  walkable floor; openings extend it (doorways)
  *     solids: [rect],                     furniture footprints (feet box test)
  *     occ: [{base, rects:[[x,y,w,h]...]}] art cut-outs drawn over actors standing behind (y < base)
+ *          or [{base, sprite:{img,sx,sy,w,h,x,y}}]  per-pixel alpha cut-out from an atlas (no box edges)
  *     spots: [{id, name, verb, x,y,w,h, when(), act()}]   interactable objects / NPCs
  *     actors(): [{y, draw()}]             extra y-sorted drawings (NPCs, carried items)
  *     status(): text, steps(): [[label, done]]   HUD / deck content
@@ -153,6 +154,13 @@ const ZLok = (() => {
 
   // ------------------------------------------------------------ drawing
   function drawOcc(d, o) {
+    if (o.sprite) {                               // per-pixel cut-out (alpha layer, same pixels as the art)
+      const s = o.sprite;
+      if (!s.img.complete || !s.img.naturalWidth) return;
+      if (s.x > P.x + 90 || s.x + s.w < P.x - 90 || s.y > P.y + 24 || s.y + s.h < P.y - 170) return; // not touching Zila
+      X.drawImage(s.img, s.sx, s.sy, s.w, s.h, s.x, s.y, s.w, s.h);
+      return;
+    }
     X.save(); X.beginPath();
     for (const [x, y, w, h] of o.rects) X.rect(x, y, w, h);
     X.clip(); X.drawImage(d.img, 0, 0, W, H); X.restore();

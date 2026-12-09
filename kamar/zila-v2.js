@@ -165,7 +165,7 @@ const ZV2 = (() => {
     return blit(X, outfit(), P.dir || 'down', frameOf(P), Math.round(P.x), Math.round(P.y));
   }
   const prevDraw = drawPlayer;
-  drawPlayer = function () { if (currentMap === 'room' && draw()) return; prevDraw(); };
+  drawPlayer = function () { if (zWalkV2() && draw()) return; prevDraw(); };   // bedroom + Lhokseumawe district locations (kota/zlok.js)
 
   // -------------------------------------------------------------- seats
   function sit(where) {

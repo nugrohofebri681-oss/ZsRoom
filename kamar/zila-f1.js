@@ -41,7 +41,7 @@ const ZF1 = (() => {
 
   const outfitOk = () => !(typeof L === 'object' && L.outfit && L.outfit !== 'original');
   const gesture = () => typeof V === 'object' && V.gesture && performance.now() < V.gesture.until;
-  const active = () => ready && currentMap === 'room' && P.pose === 'stand' && outfitOk() && !gesture();
+  const active = () => ready && zWalkV2() && P.pose === 'stand' && outfitOk() && !gesture();
 
   function reset() {
     c = core.mk(REV, 0); Object.assign(c, { x: P.x, y: P.y, dir: P.dir || 'down', moving: false });

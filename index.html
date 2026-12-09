@@ -118,6 +118,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media(max-height:520px){.spotVNArt{top:4%;height:50%}}
 </style><style>#vActionStage.hasSnackArt{background-repeat:no-repeat;background-position:center;background-size:contain;background-color:#291e2f}#vActionStage.hasSnackArt #vActionZila{visibility:hidden}</style>
 <link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="kota/zlok.css">
 </head>
 <body>
 <div id="shell">
@@ -430,7 +431,7 @@ function update(dt){
   P.moving=!!(dx||dy);
   if(P.moving)P.frame+=dt*8;
 
-  const boost=(keys.ShiftLeft||keys.ShiftRight)?(currentMap==='room'?1.5:1.55):1;   // bedroom: 110 -> 165 u/s; other maps unchanged from main
+  const boost=(keys.ShiftLeft||keys.ShiftRight)?((typeof zWalkV2==='function'?zWalkV2():currentMap==='room')?1.5:1.55):1;   // bedroom: 110 -> 165 u/s; other maps unchanged from main
   let nx=P.x+dx*P.speed*boost*dt;
   if(!blocked(nx,P.y))P.x=nx;
   let ny=P.y+dy*P.speed*boost*dt;
@@ -1980,5 +1981,7 @@ tQuizQuestions.splice(0,tQuizQuestions.length,
 <script src="kamar/zila-v2.js"></script>
 <script src="kamar/zila-f1-core.js"></script>
 <script src="kamar/zila-f1.js"></script>
+<script src="kota/zlok.js"></script>
+<script src="kota/mixue.js"></script>
 </body>
 </html>

@@ -64,6 +64,8 @@ async function probe(browser, root, qs = '') {
   const rc = await probe(browser, null, '?versi=1');
   const main = MAIN ? await probe(browser, MAIN) : null;
   const maps = Object.keys(rc.speed);
+  // Lhokseumawe District V1 (P1): district locations on kota/zlok.js use the bedroom's walk contract too
+  const V2 = ['room', 'mixue'];
   const core = rc.trips.filter((t, i) => ['mixue', 'dimsum'].includes(t.dest) || ['mixue', 'dimsum'].includes((rc.trips[i - 1] || {}).dest));
   ok('pintu: Mixue dan D’mentai lewat menu perjalanan, lalu kembali ke kamar (transisi motor, menu tertutup, kontrol aktif)',
     core.length === 4 && core.every(t => t.map === t.dest && !t.menu && !t.busy) && rc.final.map === 'room' && rc.final.pose === 'stand', core);
@@ -72,12 +74,12 @@ async function probe(browser, root, qs = '') {
     ok('tujuan perjalanan lain (Jogja, Sabang, Bromo, Bali: cutscene sendiri) bereaksi persis seperti main', rc.trips.map(k).join('|') === main.trips.map(k).join('|'),
       { rc: rc.trips.map(k), main: main.trips.map(k) });
   }
-  ok('kamar: walk contract v2 (110 u/s, Shift 165 u/s ±2%)', Math.abs(rc.speed.room.walk - 110) <= 2.2 && Math.abs(rc.speed.room.run - 165) <= 3.3, rc.speed.room);
+  ok('kamar + lokasi distrik (Mixue): walk contract v2 (110 u/s, Shift 165 u/s ±2%)', V2.every(m => Math.abs(rc.speed[m].walk - 110) <= 2.2 && Math.abs(rc.speed[m].run - 165) <= 3.3), V2.map(m => [m, rc.speed[m]]));
   if (main) {
-    const other = maps.filter(m => m !== 'room');
+    const other = maps.filter(m => !V2.includes(m));
     ok('peta lain bergerak persis seperti main (kecepatan jalan dan Shift sama)', other.every(m => main.speed[m] && JSON.stringify(main.speed[m]) === JSON.stringify(rc.speed[m])), { rc: rc.speed, main: main.speed });
     ok('main tanpa error JavaScript (pembanding sah)', !main.errs.length, main.errs.slice(0, 3));
-  } else ok('peta lain: kecepatan main (165 u/s, Shift ×1.55)', maps.filter(m => m !== 'room').every(m => Math.abs(rc.speed[m].walk - 165) <= 3.3 && Math.abs(rc.speed[m].run - 255.75) <= 5.1), rc.speed);
+  } else ok('peta lain: kecepatan main (165 u/s, Shift ×1.55)', maps.filter(m => !V2.includes(m)).every(m => Math.abs(rc.speed[m].walk - 165) <= 3.3 && Math.abs(rc.speed[m].run - 255.75) <= 5.1), rc.speed);
   ok('ketuk-untuk-jalan: pemetaan kamera kamar tidak aktif di peta lain', rc.trips.filter(t => t.map !== 'room').every(t => t.tap === null), rc.trips.map(t => [t.map, t.tap]));
   ok('identitas rilis: ZCHAR.build "Bedroom V2 1.0 RC1", atlas build sama dengan manifest, lencana ?versi=1 tampil',
     rc.final.build === 'Bedroom V2 1.0 RC1' && rc.final.atlas === MAN.build && /Bedroom V2 1\.0 RC1 · atlas [0-9a-f]{8}/.test(rc.final.badge || ''), rc.final);

@@ -1,0 +1,60 @@
+/* ZLok — Lhokseumawe District locations (kota/zlok.js).
+   Scoped to body.zl-on (a district location is the active map). Mirrors the bedroom's portrait
+   shell (room.css body.zr-portrait) so a location looks and handles like Bedroom V2. */
+
+/* old per-map chrome that the kit replaces (kept in index.html for ?lok=lama) */
+body.zl-on #mixueHudLeft,body.zl-on #mixueHudRight,body.zl-on #mapBadge,body.zl-on #mobileHint{display:none!important}
+
+/* ---------- portrait: game on top, control deck below (same as the bedroom) ---------- */
+body.zl-portrait #rotateHint{display:none!important}
+body.zl-portrait #game{position:absolute;left:0;top:0;width:100%!important;height:calc(100% - var(--zr-deck-h))!important;object-fit:fill!important}
+body.zl-portrait #zrDeck{display:block;position:absolute;z-index:6700;left:0;right:0;bottom:0;height:var(--zr-deck-h);background:linear-gradient(#1a1120,#120b16);border-top:3px solid var(--zr-edge);box-shadow:0 -2px 0 var(--zr-line) inset,0 -6px 18px #0009;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+body.zl-portrait #touch{z-index:6750}
+body.zl-portrait #joystickZone{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:116px;height:116px}
+body.zl-portrait #joystickBase{left:12px;top:12px;width:92px;height:92px;border-color:#8c526f88;background:#2a182899}
+body.zl-portrait #joystickStick{left:35px;top:35px;width:46px;height:46px}
+body.zl-portrait #mobileActions{right:max(12px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 6px));gap:10px;align-items:center}
+body.zl-portrait #interactBtn{width:70px;height:70px;font-size:12px}
+body.zl-portrait #runBtn{width:48px;height:48px;min-width:48px;font-size:10px}
+body.zl-on #vActivityBtn{display:none!important}
+body.zl-portrait.vBusy #zrDeck .zrDeckCtx{visibility:hidden}
+body.zl-on.zr-touch #interactBtn{line-height:1.05;padding:0 4px;white-space:normal}
+
+/* landscape phones: compact controls that stay clear of the art edges */
+body.zl-on.zr-touch:not(.zl-portrait) #joystickZone{width:118px;height:118px;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
+body.zl-on.zr-touch:not(.zl-portrait) #joystickBase{left:12px;top:12px;width:94px;height:94px}
+body.zl-on.zr-touch:not(.zl-portrait) #joystickStick{left:36px;top:36px;width:46px;height:46px}
+body.zl-on.zr-touch:not(.zl-portrait) #mobileActions{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));gap:10px}
+body.zl-on.zr-touch:not(.zl-portrait) #interactBtn{width:66px;height:66px;font-size:12px}
+body.zl-on.zr-touch:not(.zl-portrait) #runBtn{width:50px;height:50px;min-width:50px;font-size:10px}
+
+/* ---------- location HUD wings (desktop / landscape), bedroom panel style ---------- */
+#zlHud[hidden]{display:none}
+#zlHud .zlWing{position:absolute;z-index:6600;padding:9px 10px;pointer-events:none;font-size:11px}
+.zlProfile{display:flex;gap:8px;align-items:center;border-bottom:2px solid var(--zr-line);padding-bottom:7px;margin-bottom:7px}
+.zlProfile #zlFace{flex:0 0 auto;width:46px;height:46px}
+.zlName{color:var(--zr-rose2);font-weight:900;letter-spacing:.08em;font-size:12px}
+.zlWhere{color:var(--zr-gold);font-size:11px;margin-top:2px}
+.zlStatus{color:var(--zr-ink);font-size:11px;line-height:1.45;min-height:2.9em}
+#zlHud.compact .zlWing{padding:5px 6px;font-size:9px}
+#zlHud.compact .zlProfile #zlFace{width:30px;height:30px}
+#zlHud.compact .zlName{font-size:9px}
+#zlHud.compact .zlWhere,#zlHud.compact .zlStatus{font-size:9px}
+#zlHud.compact .zrGoals{font-size:9px}
+#zlHud.compact #zlHudR{display:none}
+
+/* order ticket on the sheet art */
+.zlTicket{display:grid;place-items:center;gap:4px;padding:12px;background:#fff4f8;border:2px solid #d9809f;color:#3a1f2f;font:700 12px monospace;text-align:center}
+.zlTicket b{font-size:26px;color:#b44f7f;letter-spacing:.1em}
+.zlArt img{display:block;width:100%;max-height:150px;object-fit:contain}
+
+/* activity sheet as a bottom sheet in portrait (kamar/ui.css body.zr-portrait rules, for locations) */
+body.zl-portrait #zuSheet{align-items:flex-end;padding:0}
+body.zl-portrait .zuCard{width:100%;max-height:86%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+body.zl-portrait .zuCard:after{content:"";position:absolute;left:50%;top:6px;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:#ffffff2e}
+body.zl-portrait .zuHead{padding-top:18px}
+body.zl-portrait .zuMain{grid-template-columns:1fr}
+body.zl-portrait .zuArt{aspect-ratio:16/7}
+body.zl-portrait .zuLine:before{left:22px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--zu-paper)}
+.zuArt .zlArt{width:100%;height:100%;padding:8px 8px 26px;box-sizing:border-box}
+.zuArt .zlArt img{height:100%!important;max-height:none;object-fit:contain!important}

@@ -548,7 +548,7 @@
   let lowWarned = false;
   const prevUpdate = update;
   update = function (dt) {
-    P.speed = currentMap === 'room' ? 110 : 165;   // walk contract v2 only in the bedroom; every other map keeps main's 165
+    P.speed = (typeof zWalkV2 === 'function' ? zWalkV2() : currentMap === 'room') ? 110 : 165;   // walk contract v2: bedroom + district locations; every other map keeps main's 165
     const f0 = P.frame;
     prevUpdate(dt);
     if (currentMap !== 'room') return;
@@ -579,7 +579,9 @@
 
   // test / debug handle (read-only use)
   window.ZR = {
-    state: () => S, view, mode, event, sayLine, moment: () => journalMoment(), journalMoment,
+    state: () => S, view, mode,
+    // layout(): for map layers that replace render (kota/zlok.js)
+    layout() { computeMode(); if (mode.dirty) measure(); }, event, sayLine, moment: () => journalMoment(), journalMoment,
     goals: () => S.goals.map(g => ({ id: g, label: GOALS[g][0], done: !!S.done[g] })),
     moodWord, partOfDay, holdExpr: (expr, ms = 4000) => { exprHold = { expr, until: performance.now() + ms }; },
     save: () => { dirty = true; save(); }, cleanBg: () => cleanBg,

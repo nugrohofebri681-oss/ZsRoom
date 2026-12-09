@@ -122,5 +122,6 @@ const ZDialog = (() => {
     say: o => show('say', o), bark: o => show('bark', o),
     get typing() { return !!st.kind && st.n < st.text.length; },
     get open() { return !!st.kind; }, get kind() { return st.kind; }, el,
+    get config() { return Object.assign({}, cfg); },   // lets a map layer (kota/zlok.js) compose with the bedroom's settings
   };
 })();

@@ -16,6 +16,9 @@
  *
  * Choose with ?zila=f1|hybrid|lemari|v2. ?f1=0 alone means v2 (as before). ?f1=1 alone means f1. ZV2 draws the seated/lying poses in every mode.
  */
+// Maps that use the Bedroom V2 character and walk contract (110 u/s, Shift 165): the bedroom and the
+// Lhokseumawe district locations of kota/zlok.js. Every other map keeps main's 165 u/s and its own renderer.
+function zWalkV2() { return currentMap === 'room' || (typeof ZLok === 'object' && ZLok.has(currentMap)); }
 const ZCHAR = (() => {
   const q = new URLSearchParams(location.search), MODES = ['f1', 'hybrid', 'lemari', 'v2'];
   let mode = q.get('zila');

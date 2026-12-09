@@ -1,0 +1,66 @@
+{
+ "cand": "A2",
+ "bg": "docs/lhokseumawe/p1_1/latar-preview-A2.jpg",
+ "results": [
+  {
+   "name": "every interaction stand point reachable from the door with the game blocked()",
+   "pass": true,
+   "info": {
+    "kasir": true,
+    "ambil": true,
+    "meja2": true,
+    "meja4": true,
+    "rara": true,
+    "fadil": true,
+    "pasangan": true,
+    "snowking": true,
+    "pintu": true
+   }
+  },
+  {
+   "name": "standing at each stand point targets that spot (game resolve())",
+   "pass": true,
+   "info": {
+    "kasir": "kasir",
+    "ambil": "ambil",
+    "meja2": "meja2",
+    "meja4": "meja4",
+    "rara": "rara",
+    "fadil": "fadil",
+    "pasangan": "pasangan",
+    "snowking": "snowking"
+   }
+  },
+  {
+   "name": "portrait: at the kasir AND at the pickup both counters are inside the camera",
+   "pass": true,
+   "info": {
+    "kasir": {
+     "kasir": true,
+     "ambil": true,
+     "view": {
+      "camX": 448,
+      "camY": 90,
+      "viewW": 569,
+      "viewH": 910
+     }
+    },
+    "ambil": {
+     "kasir": true,
+     "ambil": true,
+     "view": {
+      "camX": 501,
+      "camY": 90,
+      "viewW": 569,
+      "viewH": 910
+     }
+    }
+   }
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

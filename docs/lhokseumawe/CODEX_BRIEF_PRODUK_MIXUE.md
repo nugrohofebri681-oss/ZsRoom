@@ -1,7 +1,7 @@
 # Brief Codex — Aset Produk Mixue HD 2D (P1.2)
 
 Status: **DIKIRIM**. Semua aset bertanda `approved:false` sampai owner menyetujuinya sendiri.
-Data produk: `kota/data/mixue-katalog.js` (27 produk). Satu produk = satu aset, digambar individual.
+Data produk: `kota/data/mixue-katalog.js` (40 produk). Satu produk = satu aset, digambar individual.
 
 ## 1. Spesifikasi file
 
@@ -29,9 +29,9 @@ Data produk: `kota/data/mixue-katalog.js` (27 produk). Satu produk = satu aset, 
 Untuk nama dan deskripsi, lihat `products[]`. Ringkasnya:
 
 - cone: king-cone
-- sundae: sundae-original, boba-sundae, strawberry-sundae, mango-sundae, choco-sundae, oreo-sundae, coffee-boba-sundae, berry-bean-sundae
-- shake: strawberry-shake, mocha-shake, creamy-mango-boba
-- tall: lemonade, lemon-jasmine, lemon-black-tea, peach-earl-grey, passion-jasmine, hawaiian, brown-sugar-pearl, supreme-mixed, coconut-jelly-mt, oats-mt, red-bean-mt, ic-jasmine, ic-earl-grey (keduanya dengan es krim di atas), americano, lemon-americano
+- sundae: sundae-original, boba-sundae, strawberry-sundae, mango-sundae, choco-sundae, oreo-sundae, coffee-boba-sundae, berry-bean-sundae, cookies-sundae, taro-cookies-sundae, super-sundae
+- shake: strawberry-shake, mocha-shake, creamy-mango-boba, choco-cookies-smoothie, coffee-smoothie, kiwi-smoothie, creamy-taro-boba
+- tall: original-jasmine, lemonade, lemon-jasmine, lemon-black-tea, peach-earl-grey, peach-jasmine, grape-lemon, grape-jelly, strawberry-peach-jasmine, passion-jasmine, hawaiian, brown-sugar-pearl, pearl-milk-tea, supreme-mixed, coconut-jelly-mt, oats-mt, red-bean-mt, ic-jasmine, ic-earl-grey (keduanya dengan es krim di atas), americano, lemon-americano
 
 ## 4. Batasan
 
@@ -41,6 +41,6 @@ Untuk nama dan deskripsi, lihat `products[]`. Ringkasnya:
 
 ## 5. QA sebelum kirim
 
-1. Montase 27 produk dalam satu lembar 512 px per sel, ditambah satu lembar versi 28 px.
+1. Montase 40 produk dalam satu lembar 512 px per sel, ditambah satu lembar versi 28 px.
 2. Uji di game: tanpa perubahan kode, gambar langsung menggantikan siluet "gambar menyusul". Jalankan `node tools/lokasi/test-mixue-pesan.cjs`, yang harus tetap 39/39.
 3. Periksa halo atau tepi putih di atas lantai dan meja R2.

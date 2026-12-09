@@ -12,43 +12,47 @@ Cabang: `claude/mixue-katalog` (di atas `claude/mixue-r2-runtime`). Tanggal: 202
 | GoFood Mixue Jl. Merdeka Lhokseumawe | Diblokir WAF anti-bot (HTTP 403) | Dilaporkan, **tidak** dibypass |
 | GrabFood Mixue Suzuya Lhokseumawe | HTML tidak memuat menu (menu diambil dari API internal) | Hanya nama produk yang tampak di halaman dipakai; API **tidak** dipanggil |
 
-Keputusan owner: **"Sumber sekunder, ditandai"**. Karena itu seluruh harga berstatus
-`priceStatus: 'referensi'` (harga referensi nasional), **bukan** harga gerai Lhokseumawe yang terverifikasi.
+Keputusan owner:
+- Putaran 1: **"Sumber sekunder, ditandai"**.
+- Putaran 2: **"masukkan menu yang ada, ga harus sama persis, harganya dibuat umum"**.
+
+Karena itu seluruh harga berstatus `priceStatus: 'umum'`, yaitu harga umum nasional yang dibulatkan ke tingkat harga Mixue yang biasa. Ini **bukan** harga gerai Lhokseumawe. Google Maps tidak bisa dibuka dari lingkungan ini, dan menu di Maps umumnya berupa foto.
 
 ### 1.2 Aturan pemilihan produk
 
-- Produk masuk `products` hanya jika disebut **≥ 2 sumber independen**, atau disebut halaman Grab Suzuya Lhokseumawe + 1 sumber lain.
-- Produk dari satu sumber saja masuk `pending` dan **tidak dijual** di game.
+- Putaran 1: produk disebut **≥ 2 sumber independen**, atau disebut Grab Suzuya Lhokseumawe + 1 sumber lain.
+- Putaran 2: produk asli Mixue Indonesia yang disebut minimal 1 situs daftar harga atau berita, termasuk menu baru 2026 (taro, grape). Kepercayaannya ditandai `umum`.
+- Tidak ada produk karangan. Menu kolaborasi terbatas dan produk yang belum jelas dijual di Indonesia masuk `pending`.
 - Bila harga antar sumber berbeda, dipakai angka terbaru yang lebih rendah. Rentangnya disimpan di `priceRange`.
-- Tingkat keyakinan per produk: `tinggi` (≥ 3 sumber, harga konsisten), `sedang` (2 sumber), `rendah` (nama terkonfirmasi, harga lemah).
+- Tingkat keyakinan per produk: `tinggi` (≥ 3 sumber, harga konsisten), `sedang` (2 sumber), `rendah` (nama terkonfirmasi, harga lemah), `umum` (1 sumber, harga umum).
 
-### 1.3 Hasil: 27 produk, 7 kategori, 4 topping
+### 1.3 Hasil: 40 produk, 7 kategori, 4 topping
 
 | Kategori | Produk |
 |---|---|
 | Es Krim | Mixue Ice Cream (King Cone) |
-| Sundae | Sundae Original, Boba, Strawberry, Mango, Lucky Chocolate, Oreo, Coffee Boba, Berry Bean |
-| Mi-Shake & Smoothie | Strawberry Mi-Shake, Mocha Mi-Shake, Creamy Mango Boba |
-| Real Fruit Tea | Lemonade, Lemon Jasmine, Lemon Black Tea, Peach Earl Grey, Passion Fruit Jasmine, Hawaiian |
-| Milk Tea (M/L + topping) | Brown Sugar Pearl, Supreme Mixed, Coconut Jelly, Oats, Red Bean |
+| Sundae | Sundae Original, Boba, Strawberry, Mango, Lucky Chocolate, Oreo, Coffee Boba, Berry Bean, Coffee Cookies, Cookies Sundae Taro, Super Sundae |
+| Mi-Shake & Smoothie | Strawberry Mi-Shake, Mocha Mi-Shake, Creamy Mango Boba, Chocolate Cookies Smoothies, Coffee Smoothies, Kiwi Smoothies, Creamy Taro Boba |
+| Fruit Tea | Original Jasmine, Lemonade, Lemon Jasmine, Lemon Black Tea, Peach Earl Grey, Peach Jasmine, Grape Lemon, Grape Jelly, Strawberry Peach Jasmine, Passion Fruit Jasmine, Hawaiian |
+| Milk Tea (M/L + topping) | Brown Sugar Pearl, Pearl, Supreme Mixed, Coconut Jelly, Oats, Red Bean |
 | Ice Cream Tea | Ice Cream Jasmine Tea, Ice Cream Earl Grey Tea |
 | Coffee | Americano, Lemon Americano |
 
 Topping: Boba, Coconut Jelly, Red Bean, Oats. Masing-masing Rp2.000, sesuai sumber blog Lhokseumawe. Topping hanya tersedia untuk produk yang datanya mengizinkannya.
 
-**Di bawah target 30–40.** Tidak ditambah produk karangan. Ada 4 kandidat di `pending`: Super Sundae, Cookie Sundae, Coffee Smoothies with Ice Cream, dan Pearl Milk Tea. Empat produk ini bisa masuk setelah dicek di gerai atau ada sumber kedua. Itu hanya perubahan data.
+**Target 30–40 tercapai (40).** Ada 2 kandidat di `pending`: Punched Fresh Orange dan Matcha Booyah (kolaborasi terbatas).
 
 ### 1.4 Sumber
 
 Grab Suzuya Lhokseumawe, explorepublic (Lhokseumawe), steemitkorea (Lhokseumawe), pikiran-rakyat (Lhokseumawe),
 menusmixue.com, menumixue.id, themixuemenu.us, mamikos, kumparan, tempo, horego, yummy, hargaalat, orami,
-foodierate, mixuemenus, mixuemenuu, menumakan, Mixue US (hanya untuk `pending`). URL lengkap ada di `MIXUE_KATALOG.sources`.
+foodierate, mixuemenus, mixuemenuu, menumakan, Mixue US, tempo 2024, Tribun Lombok, kumparan 2026, Shopee Inspirasi, majoo. URL lengkap ada di `MIXUE_KATALOG.sources`.
 
 ## 2. Skema data (`kota/data/mixue-katalog.js`)
 
 ```
 MIXUE_KATALOG = {
-  version, updated, currency, priceStatus: 'referensi' | 'gerai', outlet,
+  version, updated, currency, priceStatus: 'umum' | 'referensi' | 'gerai', outlet,
   categories: [{ id, name, note }],
   forms: { <form>: { hold: 'hand', act: 'eat' | 'drink', label } },   // cone, sundae, tall, shake
   toppings: [{ id, name, price, src }],
@@ -82,10 +86,9 @@ Mode lama `?mixue=p1` tidak berubah (sudah diuji).
 
 | Item | Status | Pemilik |
 |---|---|---|
-| Gambar HD 2D 27 produk | Brief (`CODEX_BRIEF_PRODUK_MIXUE.md`) dan issue #101 sudah dikirim | Codex |
+| Gambar HD 2D 40 produk | Brief (`CODEX_BRIEF_PRODUK_MIXUE.md`) dan issue #101 sudah dikirim | Codex |
 | Pose duduk, makan, dan minum (tangan tanpa produk + anchor `hand`) | Issue #99 | Codex |
-| Harga gerai Lhokseumawe | Masih referensi nasional | Cek langsung oleh owner |
-| 3–13 produk tambahan untuk target 30–40 | Hanya jika ada sumber kedua atau dicek di gerai | Owner / riset |
+| Harga gerai Lhokseumawe | Masih harga umum nasional | Cek langsung oleh owner |
 
 Sampai pose duduk tersedia, Zila memakai sprite berdiri yang ditempatkan di kursi. Produk sudah tampil di meja, dan panel aksi menampilkan gambar produk.
 

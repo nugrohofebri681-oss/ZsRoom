@@ -1,12 +1,12 @@
 /* Mixue catalog — DATA ONLY (P1.2). The game reads this; adding, removing or repricing a product is an edit here,
  * not in the gameplay code (kota/mixue-pesan.js). Schema: docs/lhokseumawe/P1_2_KATALOG_MIXUE.md §2.
  *
- * Source policy (owner decision P1.2): the Lhokseumawe outlet pages (GoFood Merdeka: blocked by an anti-bot WAF;
+ * Source policy (owner decisions P1.2): the Lhokseumawe outlet pages (GoFood Merdeka: blocked by an anti-bot WAF;
  * GrabFood Suzuya: menu served only by an internal API) could not be read, so products come from secondary
- * sources: a product is listed only when at least two independent sources name it, or when the Lhokseumawe Grab
- * page names it plus one more source. Prices are NATIONAL REFERENCE prices from those sources (status
- * 'referensi'), not outlet prices; where the sources disagree the lower recent figure is used and the range is
- * kept in priceRange. Nothing is invented: products found in only one source are in `pending`, not in `products`.
+ * sources. Round 1 took products named by >= 2 sources. Round 2 (owner: "masukkan menu yang ada, ga harus sama
+ * persis, harganya dibuat umum") added real Mixue Indonesia products named by price-list sites / news, with
+ * GENERAL prices (status 'umum'): typical national prices rounded to the usual Mixue price steps, not outlet
+ * prices. Every product is a real Mixue Indonesia menu item named by at least one source; none is invented.
  * Product art: assets/mixue-hd/produk/<id>.webp — made by Codex (issue, P1.2); until it lands the UI draws a
  * neutral silhouette of the product's `form` marked "gambar menyusul". That silhouette is not final art.
  */
@@ -16,14 +16,14 @@ const MIXUE_KATALOG = (() => {
   version: 1,
   updated: '2026-12-09',
   currency: 'IDR',
-  priceStatus: 'referensi',            // 'referensi' = national reference, 'gerai' = verified at a Lhokseumawe outlet
+  priceStatus: 'umum',                 // 'umum' = general national price, 'gerai' = verified at a Lhokseumawe outlet
   outlet: 'Mixue Lhokseumawe (Jl. Merdeka / Suzuya) — belum terverifikasi di gerai',
 
   categories: [
     { id: 'eskrim', name: 'Es Krim', note: 'Soft serve' },
     { id: 'sundae', name: 'Sundae', note: 'Es krim dalam cup' },
     { id: 'shake', name: 'Mi-Shake & Smoothie', note: 'Es krim diblender' },
-    { id: 'buah', name: 'Real Fruit Tea', note: 'Teh buah segar' },
+    { id: 'buah', name: 'Fruit Tea', note: 'Teh buah & teh melati' },
     { id: 'tehsusu', name: 'Milk Tea', note: 'Teh susu + topping' },
     { id: 'tehes', name: 'Ice Cream Tea', note: 'Teh dengan es krim di atas' },
     { id: 'kopi', name: 'Coffee', note: 'Kopi dingin' },
@@ -56,16 +56,29 @@ const MIXUE_KATALOG = (() => {
     p('oreo-sundae', 'Oreo Mi-Sundae', 'sundae', 'sundae', 18000, [16000, 18000], null, [], 'Sundae dengan remah biskuit cokelat.', ['orami', 'pikiran'], 'sedang'),
     p('coffee-boba-sundae', 'Coffee Boba Sundae', 'sundae', 'sundae', 18000, null, null, [], 'Sundae dengan saus kopi dan boba.', ['tempo', 'horego'], 'sedang'),
     p('berry-bean-sundae', 'Berry Bean Sundae', 'sundae', 'sundae', 16000, [16000, 24000], null, [], 'Sundae dengan selai berry dan kacang merah.', ['tempo', 'foodierate'], 'rendah'),
+    p('cookies-sundae', 'Coffee Cookies Sundae', 'sundae', 'sundae', 18000, [16000, 18000], null, [], 'Sundae saus kopi dengan remah cookies.', ['tempo2', 'tribun-lombok', 'menusmixue'], 'sedang'),
+    p('taro-cookies-sundae', 'Cookies Sundae Taro', 'sundae', 'sundae', 18000, null, null, [], 'Sundae rasa taro dengan remah cookies (menu baru).', ['kumparan26'], 'umum'),
+    p('super-sundae', 'Super Sundae', 'sundae', 'sundae', 18000, null, null, ['boba', 'kelapa'], 'Sundae besar dengan saus dan topping.', ['grab-suzuya'], 'umum'),
     p('strawberry-shake', 'Strawberry Mi-Shake', 'shake', 'shake', 16000, null, null, [], 'Es krim stroberi diblender lembut.', ['mixuemenus', 'foodierate'], 'sedang'),
     p('mocha-shake', 'Mocha Mi-Shake', 'shake', 'shake', 16000, [16000, 18000], null, [], 'Es krim kopi-cokelat diblender.', ['tempo', 'foodierate'], 'sedang'),
     p('creamy-mango-boba', 'Creamy Mango Boba', 'shake', 'shake', 22000, [22000, 24000], null, [], 'Smoothie mangga kental dengan boba.', ['menusmixue', 'menumixue', 'mamikos'], 'tinggi'),
+    p('choco-cookies-smoothie', 'Chocolate Cookies Smoothies', 'shake', 'shake', 16000, null, null, [], 'Smoothie es krim cokelat dengan remah cookies.', ['menumixue', 'mixuemenuu'], 'sedang'),
+    p('coffee-smoothie', 'Coffee Smoothies with Ice Cream', 'shake', 'shake', 16000, null, null, [], 'Smoothie kopi dengan es krim.', ['tempo'], 'umum'),
+    p('kiwi-smoothie', 'Kiwi Smoothies', 'shake', 'shake', 16000, null, null, [], 'Smoothie kiwi segar dengan es krim.', ['mixuemenuu'], 'umum'),
+    p('creamy-taro-boba', 'Creamy Taro Boba', 'shake', 'shake', 22000, null, null, [], 'Smoothie taro kental dengan boba (menu baru).', ['kumparan26'], 'umum'),
+    p('original-jasmine', 'Original Jasmine Tea', 'buah', 'tall', 12000, [10000, 15000], null, [], 'Teh melati dingin, segar dan ringan.', ['tempo2', 'shopee', 'majoo', 'menusmixue'], 'tinggi'),
     p('lemonade', 'Fresh Squeezed Lemonade', 'buah', 'tall', 10000, [10000, 12000], null, [], 'Lemon peras segar, manis-asam.', ['menusmixue', 'kumparan'], 'tinggi'),
     p('lemon-jasmine', 'Lemon Jasmine Tea', 'buah', 'tall', 12000, null, null, [], 'Teh melati dengan irisan lemon.', ['menusmixue', 'menumixue'], 'tinggi'),
     p('lemon-black-tea', 'Lemon Black Tea', 'buah', 'tall', 14000, null, null, [], 'Teh hitam dengan lemon.', ['grab-suzuya', 'menumakan'], 'sedang'),
     p('peach-earl-grey', 'Peach Earl Grey Tea', 'buah', 'tall', 16000, [16000, 17000], null, [], 'Earl grey dengan potongan persik.', ['menusmixue', 'menumixue'], 'tinggi'),
+    p('peach-jasmine', 'Peach Jasmine Tea', 'buah', 'tall', 16000, null, null, [], 'Teh melati dengan persik.', ['kumparan26'], 'umum'),
+    p('grape-lemon', 'Grape Lemon Tea', 'buah', 'tall', 16000, null, null, [], 'Teh anggur dengan lemon.', ['kumparan26'], 'umum'),
+    p('grape-jelly', 'Grape Jelly Tea', 'buah', 'tall', 18000, null, null, [], 'Teh anggur dengan jeli.', ['kumparan26'], 'umum'),
+    p('strawberry-peach-jasmine', 'Strawberry Peach Jasmine Tea', 'buah', 'tall', 20000, null, null, [], 'Teh melati dengan stroberi dan persik.', ['kumparan26'], 'umum'),
     p('passion-jasmine', 'Passion Fruit Jasmine Tea', 'buah', 'tall', 20000, [20000, 22000], null, [], 'Teh melati dengan markisa.', ['menusmixue', 'menumixue', 'kumparan'], 'tinggi'),
     p('hawaiian', 'Hawaiian Fruit Tea', 'buah', 'tall', 22000, [22000, 24000], null, [], 'Teh buah campur tropis.', ['menusmixue', 'menumixue', 'kumparan'], 'tinggi'),
     p('brown-sugar-pearl', 'Brown Sugar Pearl Milk Tea', 'tehsusu', 'tall', 19000, null, [['M', 19000], ['L', 22000]], ['boba', 'kelapa', 'kacang', 'oat'], 'Teh susu dengan boba gula aren.', ['themixue-id', 'menusmixue'], 'sedang'),
+    p('pearl-milk-tea', 'Pearl Milk Tea', 'tehsusu', 'tall', 19000, null, [['M', 19000], ['L', 22000]], ['boba', 'kelapa', 'kacang', 'oat'], 'Teh susu klasik dengan boba.', ['mixuemenuu', 'mixue-us'], 'sedang'),
     p('supreme-mixed', 'Supreme Mixed Milk Tea', 'tehsusu', 'tall', 19000, null, [['M', 19000], ['L', 22000]], ['boba', 'kelapa', 'kacang', 'oat'], 'Teh susu dengan campuran topping.', ['themixue-id', 'menusmixue'], 'sedang'),
     p('coconut-jelly-mt', 'Coconut Jelly Milk Tea', 'tehsusu', 'tall', 19000, null, [['M', 19000], ['L', 22000]], ['boba', 'kelapa', 'kacang', 'oat'], 'Teh susu dengan jeli kelapa.', ['themixue-id', 'menusmixue'], 'sedang'),
     p('oats-mt', 'Oats Milk Tea', 'tehsusu', 'tall', 19000, null, [['M', 19000], ['L', 22000]], ['boba', 'kelapa', 'kacang', 'oat'], 'Teh susu dengan oat.', ['themixue-id', 'menusmixue'], 'rendah'),
@@ -78,10 +91,8 @@ const MIXUE_KATALOG = (() => {
 
   // named by a single source only — NOT sold in the game until a second source or the outlet confirms them
   pending: [
-    { name: 'Super Sundae', why: 'hanya disebut halaman Grab Suzuya Lhokseumawe, tanpa harga', src: ['grab-suzuya'] },
-    { name: 'Cookie Sundae', why: 'mungkin nama lain Oreo Mi-Sundae; 1 sumber', src: ['menusmixue'] },
-    { name: 'Coffee Smoothies with Ice Cream', why: '1 sumber', src: ['tempo'] },
-    { name: 'Pearl Milk Tea', why: 'harga hanya dari sumber AS', src: ['mixue-us'] },
+    { name: 'Punched Fresh Orange', why: '1 sumber, belum jelas dijual di Indonesia', src: ['menusmixue'] },
+    { name: 'Matcha Booyah', why: 'menu kolaborasi terbatas (Free Fire)', src: ['kumparan26'] },
   ],
 
   sources: {
@@ -104,6 +115,11 @@ const MIXUE_KATALOG = (() => {
     mixuemenuu: 'https://mixuemenuu.com/',
     menumakan: 'https://menumakan.id/mixue/',
     'mixue-us': 'https://join.mixueusfranchise.com/menu',
+    tempo2: 'https://www.tempo.co/gaya-hidup/daftar-menu-mixue-lengkap-2024-beserta-harganya-95157',
+    'tribun-lombok': 'https://lombok.tribunnews.com/2025/01/07/daftar-menu-mixue-terbaru-bulan-januari-2025-coffee-cookies-sundae-dan-boba-sundae-jadi-favorit',
+    kumparan26: 'https://kumparan.com/kabar-harian/menu-mixue-terbaru-2026-beserta-harga-dan-variannya-28aARwCcRFM',
+    shopee: 'https://shopee.co.id/inspirasi-shopee/menu-mixue/',
+    majoo: 'https://majoo.id/solusi/detail/update-menu-mixue-2026-harga-terbaru-dan-favorit-pelanggan',
   },
   };
   function p(id, name, category, form, price, priceRange, sizes, toppings, desc, src, confidence) {

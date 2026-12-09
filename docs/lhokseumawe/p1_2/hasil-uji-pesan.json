@@ -3,7 +3,7 @@
   "name": "catalog data loaded from kota/data/mixue-katalog.js, shop active on R2",
   "pass": true,
   "info": {
-   "n": 27,
+   "n": 40,
    "cats": [
     "eskrim",
     "sundae",
@@ -33,7 +33,7 @@
     "Es Krim",
     "Sundae",
     "Mi-Shake & Smoothie",
-    "Real Fruit Tea",
+    "Fruit Tea",
     "Milk Tea",
     "Ice Cream Tea",
     "Coffee"
@@ -154,7 +154,7 @@
     "Es Krim",
     "Sundae",
     "Mi-Shake & Smoothie",
-    "Real Fruit Tea",
+    "Fruit Tea",
     "Milk Tea",
     "Ice Cream Tea",
     "Coffee"
@@ -275,7 +275,7 @@
     "Es Krim",
     "Sundae",
     "Mi-Shake & Smoothie",
-    "Real Fruit Tea",
+    "Fruit Tea",
     "Milk Tea",
     "Ice Cream Tea",
     "Coffee"

@@ -101,7 +101,7 @@ const ZMixuePesan = (() => {
       const foot = el('div', 'mxCardFoot'); foot.append(el('span', 'mxPrice', (p.sizes ? 'mulai ' : '') + rp(p.price)), el('span', 'mxPlus', '+'));
       info.append(foot); card.append(thumb(p), info); grid.append(card);
     }
-    const ref = el('div', 'mxRef', K.priceStatus === 'gerai' ? 'Harga gerai ' + K.outlet : 'Harga referensi nasional (belum dicek di gerai Lhokseumawe). Pembayaran virtual, bukan uang sungguhan.');
+    const ref = el('div', 'mxRef', K.priceStatus === 'gerai' ? 'Harga gerai ' + K.outlet : 'Harga umum Mixue Indonesia (bisa beda di gerai Lhokseumawe). Pembayaran virtual, bukan uang sungguhan.');
     body.append(tabs, note, grid, ref);
     cartBar();
   }

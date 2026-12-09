@@ -51,7 +51,8 @@ const ZLok = (() => {
   }
   const cur = () => (typeof currentMap === 'string' && defs[currentMap]) || null;
   const has = id => !!defs[id];
-  const panelOpen = () => !!($('zuSheet') && $('zuSheet').classList.contains('on')) || !!($('zuMoment') && $('zuMoment').classList.contains('on'));
+  const panelOpen = () => !!($('zuSheet') && $('zuSheet').classList.contains('on')) || !!($('zuMoment') && $('zuMoment').classList.contains('on')) ||
+    !!document.querySelector('.zl-modal.on');                // a location's own full-screen panel (e.g. the Mixue catalog)
   const overlayBusy = () => (typeof travelMenuOpen !== 'undefined' && (travelMenuOpen || travelBusy)) ||
     (typeof mixueEating !== 'undefined' && mixueEating) || (typeof mixueSelfieBusy !== 'undefined' && mixueSelfieBusy);
 

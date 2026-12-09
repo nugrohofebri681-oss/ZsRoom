@@ -1,0 +1,940 @@
+{
+  "id": "mixue-konsep-A2-r2",
+  "src": "art/submissions/mixue-hd/r2/konsep-A2-r2.webp",
+  "sumber": "codex",
+  "size": [
+    1536,
+    1024
+  ],
+  "format": "WebP RGB opak lossless",
+  "layout": "A2",
+  "layoutBase": "45ee2a39d125982318481c61085c0a4411c95c5c",
+  "unitsPerPixel": 1,
+  "people": false,
+  "approved": false,
+  "pergeseran": [],
+  "layers": [
+    {
+      "n": 1,
+      "id": "kasir",
+      "file": "oklusi/01-kasir.png",
+      "base": 386,
+      "rectA2": [
+        430,
+        266,
+        290,
+        120
+      ],
+      "bbox": [
+        432,
+        268,
+        718,
+        384
+      ],
+      "pixels": 26989,
+      "antialiasPixels": 781,
+      "sha256": "7c3a4d8828b9ea07bce1d3210186570b775f4003dc83451210085bddd6fd9cb8",
+      "bytes": 60580
+    },
+    {
+      "n": 2,
+      "id": "mesin-es-krim",
+      "file": "oklusi/02-mesin-es-krim.png",
+      "base": 304,
+      "rectA2": [
+        450,
+        156,
+        110,
+        148
+      ],
+      "bbox": [
+        452,
+        157,
+        558,
+        290
+      ],
+      "pixels": 13890,
+      "antialiasPixels": 353,
+      "sha256": "5f8d7bd4b9394e640bbc09dce3f3aaa251aa0f0896fe8363e4198d202b3870a5",
+      "bytes": 42303
+    },
+    {
+      "n": 3,
+      "id": "freezer",
+      "file": "oklusi/03-freezer.png",
+      "base": 308,
+      "rectA2": [
+        590,
+        184,
+        130,
+        124
+      ],
+      "bbox": [
+        591,
+        186,
+        719,
+        303
+      ],
+      "pixels": 11757,
+      "antialiasPixels": 314,
+      "sha256": "142a02b581544ed4bb9c53f85ad481c9b7674f9d936514b57dbabed822fedf19",
+      "bytes": 36461
+    },
+    {
+      "n": 4,
+      "id": "etalase-topping",
+      "file": "oklusi/04-etalase-topping.png",
+      "base": 386,
+      "rectA2": [
+        730,
+        264,
+        40,
+        122
+      ],
+      "bbox": [
+        731,
+        265,
+        769,
+        385
+      ],
+      "pixels": 4371,
+      "antialiasPixels": 296,
+      "sha256": "35efcddd317c27637759a7d2fd4ad32e928621a7a692cfcb47393c30b89737d3",
+      "bytes": 19789
+    },
+    {
+      "n": 5,
+      "id": "meja-ambil",
+      "file": "oklusi/05-meja-ambil.png",
+      "base": 400,
+      "rectA2": [
+        780,
+        286,
+        180,
+        114
+      ],
+      "bbox": [
+        781,
+        288,
+        959,
+        399
+      ],
+      "pixels": 16333,
+      "antialiasPixels": 544,
+      "sha256": "a052afff3d71028174e75f0f4830f42c2772432b894b3392862a426d81ab0280",
+      "bytes": 41370
+    },
+    {
+      "n": 6,
+      "id": "rak-gelas",
+      "file": "oklusi/06-rak-gelas.png",
+      "base": 320,
+      "rectA2": [
+        795,
+        194,
+        150,
+        126
+      ],
+      "bbox": [
+        797,
+        195,
+        943,
+        306
+      ],
+      "pixels": 14075,
+      "antialiasPixels": 409,
+      "sha256": "08fd5084432f1768ab1e671d208572bcd8baa602a9440ec7a0880ec8b9689436",
+      "bytes": 43596
+    },
+    {
+      "n": 7,
+      "id": "tempat-sampah",
+      "file": "oklusi/07-tempat-sampah.png",
+      "base": 390,
+      "rectA2": [
+        976,
+        320,
+        30,
+        70
+      ],
+      "bbox": [
+        976,
+        321,
+        1006,
+        390
+      ],
+      "pixels": 1820,
+      "antialiasPixels": 167,
+      "sha256": "bf4ce7ce0709703604342ffe749228a2b7f81a8589f4ba094ad479d77bc6b1c1",
+      "bytes": 11747
+    },
+    {
+      "n": 8,
+      "id": "tiang-atas",
+      "file": "oklusi/08-tiang-atas.png",
+      "base": 456,
+      "rectA2": [
+        610,
+        404,
+        12,
+        52
+      ],
+      "bbox": [
+        610,
+        406,
+        622,
+        456
+      ],
+      "pixels": 318,
+      "antialiasPixels": 105,
+      "sha256": "e154ab42b16e59236d40e3b6e33c5f29ebf82435ced94ca27f5c7e6b0eccf35f",
+      "bytes": 7705
+    },
+    {
+      "n": 9,
+      "id": "meja-t1",
+      "file": "oklusi/09-meja-t1.png",
+      "base": 581,
+      "rectA2": [
+        205,
+        479,
+        118,
+        102
+      ],
+      "bbox": [
+        206,
+        480,
+        322,
+        580
+      ],
+      "pixels": 7015,
+      "antialiasPixels": 464,
+      "sha256": "2a2f61b9d7e91eb2279f417ac5421e83efe7817818c554bf5cfbbb6e96087c12",
+      "bytes": 27854
+    },
+    {
+      "n": 10,
+      "id": "kursi-depan-t1",
+      "file": "oklusi/10-kursi-depan-t1.png",
+      "base": 621,
+      "rectA2": [
+        244,
+        561,
+        40,
+        60
+      ],
+      "bbox": [
+        244,
+        561,
+        284,
+        621
+      ],
+      "pixels": 1630,
+      "antialiasPixels": 192,
+      "sha256": "e59329d38f8b90a291ea766635673666cfe03fa4d718be9a55626fc44d55bdf9",
+      "bytes": 11434
+    },
+    {
+      "n": 11,
+      "id": "kursi-belakang-t1",
+      "file": "oklusi/11-kursi-belakang-t1.png",
+      "base": 513,
+      "rectA2": [
+        244,
+        459,
+        40,
+        54
+      ],
+      "bbox": [
+        244,
+        459,
+        283,
+        495
+      ],
+      "pixels": 921,
+      "antialiasPixels": 94,
+      "sha256": "83b87805a594dcc46c0538656f78956c5acc1a4882060960672f8b09d84e0c48",
+      "bytes": 9706
+    },
+    {
+      "n": 12,
+      "id": "meja-t2",
+      "file": "oklusi/12-meja-t2.png",
+      "base": 799,
+      "rectA2": [
+        330,
+        699,
+        110,
+        100
+      ],
+      "bbox": [
+        331,
+        700,
+        439,
+        798
+      ],
+      "pixels": 6431,
+      "antialiasPixels": 446,
+      "sha256": "5bcbc3d2aa76ba8d496798b85b0bbce1676103668f0a651d423d9ef0a1d95334",
+      "bytes": 26157
+    },
+    {
+      "n": 13,
+      "id": "kursi-depan-t2",
+      "file": "oklusi/13-kursi-depan-t2.png",
+      "base": 839,
+      "rectA2": [
+        365,
+        779,
+        40,
+        60
+      ],
+      "bbox": [
+        365,
+        779,
+        405,
+        839
+      ],
+      "pixels": 1630,
+      "antialiasPixels": 192,
+      "sha256": "cd83e762259f6852dfa842e2cba87120dac98c85d77a5f26227c07c0656e5aa4",
+      "bytes": 11441
+    },
+    {
+      "n": 14,
+      "id": "kursi-belakang-t2",
+      "file": "oklusi/14-kursi-belakang-t2.png",
+      "base": 733,
+      "rectA2": [
+        365,
+        679,
+        40,
+        54
+      ],
+      "bbox": [
+        365,
+        679,
+        404,
+        714
+      ],
+      "pixels": 930,
+      "antialiasPixels": 90,
+      "sha256": "bf8d4db88d430993f22d7ba25aa6ad23e1147c70f022438592f6d354ce2c8060",
+      "bytes": 9709
+    },
+    {
+      "n": 15,
+      "id": "meja-t3",
+      "file": "oklusi/15-meja-t3.png",
+      "base": 628,
+      "rectA2": [
+        905,
+        524,
+        124,
+        104
+      ],
+      "bbox": [
+        906,
+        525,
+        1028,
+        627
+      ],
+      "pixels": 7545,
+      "antialiasPixels": 417,
+      "sha256": "b84d045b93185f15add8ce29e028c89ce4eded2355dc85a0b3d252d8f79d6947",
+      "bytes": 29363
+    },
+    {
+      "n": 16,
+      "id": "kursi-depan-t3",
+      "file": "oklusi/16-kursi-depan-t3.png",
+      "base": 668,
+      "rectA2": [
+        947,
+        608,
+        40,
+        60
+      ],
+      "bbox": [
+        947,
+        608,
+        987,
+        668
+      ],
+      "pixels": 1630,
+      "antialiasPixels": 192,
+      "sha256": "d28390540835492f6bde97ac9d85a566361c15663d4f0cfdd457315ebae72771",
+      "bytes": 11451
+    },
+    {
+      "n": 17,
+      "id": "kursi-belakang-t3",
+      "file": "oklusi/17-kursi-belakang-t3.png",
+      "base": 558,
+      "rectA2": [
+        947,
+        504,
+        40,
+        54
+      ],
+      "bbox": [
+        947,
+        504,
+        986,
+        540
+      ],
+      "pixels": 909,
+      "antialiasPixels": 94,
+      "sha256": "2b3ea5990151af1bb654425b7b094c5c6c5f2db70aa82bcc1de2ccdc62a3c20d",
+      "bytes": 9660
+    },
+    {
+      "n": 18,
+      "id": "meja-t4",
+      "file": "oklusi/18-meja-t4.png",
+      "base": 814,
+      "rectA2": [
+        1095,
+        714,
+        110,
+        100
+      ],
+      "bbox": [
+        1096,
+        715,
+        1204,
+        813
+      ],
+      "pixels": 6431,
+      "antialiasPixels": 446,
+      "sha256": "5b06df42d433ebc894b533c49a366bf6a0b58e728313dfa17ac476a8aead5a7a",
+      "bytes": 26220
+    },
+    {
+      "n": 19,
+      "id": "kursi-depan-t4",
+      "file": "oklusi/19-kursi-depan-t4.png",
+      "base": 854,
+      "rectA2": [
+        1130,
+        794,
+        40,
+        60
+      ],
+      "bbox": [
+        1130,
+        794,
+        1170,
+        854
+      ],
+      "pixels": 1630,
+      "antialiasPixels": 192,
+      "sha256": "f10e58379a07831049496d28ce7fb9242077f825fba6758e3424202dd985f1f6",
+      "bytes": 11431
+    },
+    {
+      "n": 20,
+      "id": "kursi-belakang-t4",
+      "file": "oklusi/20-kursi-belakang-t4.png",
+      "base": 748,
+      "rectA2": [
+        1130,
+        694,
+        40,
+        54
+      ],
+      "bbox": [
+        1130,
+        694,
+        1169,
+        729
+      ],
+      "pixels": 930,
+      "antialiasPixels": 90,
+      "sha256": "363c9a7a88372cc6434d10f2676efcf77822177fb32c3ee14bf7bf4041017e2f",
+      "bytes": 9701
+    },
+    {
+      "n": 21,
+      "id": "snow-king",
+      "file": "oklusi/21-snow-king.png",
+      "base": 635,
+      "rectA2": [
+        1290,
+        485,
+        60,
+        150
+      ],
+      "bbox": [
+        1290,
+        486,
+        1350,
+        633
+      ],
+      "pixels": 6103,
+      "antialiasPixels": 419,
+      "sha256": "066abd85fe3d4c16e9cf694464a30ceb83a8dd8501884e4c06792c6c423ca091",
+      "bytes": 27468
+    },
+    {
+      "n": 22,
+      "id": "tanaman-kiri-belakang",
+      "file": "oklusi/22-tanaman-kiri-belakang.png",
+      "base": 412,
+      "rectA2": [
+        170,
+        292,
+        50,
+        120
+      ],
+      "bbox": [
+        170,
+        293,
+        220,
+        411
+      ],
+      "pixels": 3107,
+      "antialiasPixels": 475,
+      "sha256": "bf087540ac97af05f3b078672d26fa9eaa0a585e31b5bc957b62e0501517999b",
+      "bytes": 18237
+    },
+    {
+      "n": 23,
+      "id": "tanaman-kanan-depan",
+      "file": "oklusi/23-tanaman-kanan-depan.png",
+      "base": 890,
+      "rectA2": [
+        1316,
+        770,
+        50,
+        120
+      ],
+      "bbox": [
+        1316,
+        771,
+        1366,
+        889
+      ],
+      "pixels": 3107,
+      "antialiasPixels": 475,
+      "sha256": "e8cb070614a29909298462c765e30d1afabd5ce85c73707936caac5e0ec866bd",
+      "bytes": 18238
+    },
+    {
+      "n": 24,
+      "id": "tanaman-kiri-depan",
+      "file": "oklusi/24-tanaman-kiri-depan.png",
+      "base": 886,
+      "rectA2": [
+        172,
+        766,
+        50,
+        120
+      ],
+      "bbox": [
+        172,
+        767,
+        222,
+        885
+      ],
+      "pixels": 3107,
+      "antialiasPixels": 475,
+      "sha256": "32132a4b51c11316466ca815770f581bc232fedff97044226ffc539a2c47a098",
+      "bytes": 18247
+    },
+    {
+      "n": 25,
+      "id": "tanaman-kanan-belakang",
+      "file": "oklusi/25-tanaman-kanan-belakang.png",
+      "base": 440,
+      "rectA2": [
+        1200,
+        320,
+        50,
+        120
+      ],
+      "bbox": [
+        1200,
+        321,
+        1250,
+        439
+      ],
+      "pixels": 3107,
+      "antialiasPixels": 475,
+      "sha256": "3593077fbec988f83743511491ad77c6a912e5103f67e114a4e4dfe95f63d557",
+      "bytes": 18228
+    },
+    {
+      "n": 26,
+      "id": "tiang-bawah",
+      "file": "oklusi/26-tiang-bawah.png",
+      "base": 628,
+      "rectA2": [
+        610,
+        580,
+        12,
+        48
+      ],
+      "bbox": [
+        610,
+        580,
+        622,
+        627
+      ],
+      "pixels": 298,
+      "antialiasPixels": 96,
+      "sha256": "999aa7c582b0af912a9042a23f628a391317f7540ff35b0f852bc8b0dd0c7a0f",
+      "bytes": 7614
+    }
+  ],
+  "previews": [
+    {
+      "id": "kasir",
+      "pos": [
+        732,
+        480,
+        "up"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        515,
+        200,
+        1015,
+        610
+      ],
+      "layersOverPink": [],
+      "file": "preview-zila-kasir.png"
+    },
+    {
+      "id": "ambil",
+      "pos": [
+        786,
+        492,
+        "up"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        529,
+        200,
+        1029,
+        610
+      ],
+      "layersOverPink": [],
+      "file": "preview-zila-ambil.png"
+    },
+    {
+      "id": "depan-meja",
+      "pos": [
+        385,
+        862,
+        "up"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        165,
+        545,
+        650,
+        911
+      ],
+      "layersOverPink": [],
+      "file": "preview-zila-depan-meja.png"
+    },
+    {
+      "id": "belakang-meja",
+      "pos": [
+        385,
+        698,
+        "down"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        165,
+        530,
+        650,
+        896
+      ],
+      "layersOverPink": [
+        {
+          "layer": 14,
+          "actorPixelsCovered": 480
+        },
+        {
+          "layer": 12,
+          "actorPixelsCovered": 46
+        }
+      ],
+      "file": "preview-zila-belakang-meja.png"
+    },
+    {
+      "id": "belakang-snowking",
+      "pos": [
+        1322,
+        578,
+        "down"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        1038,
+        357,
+        1458,
+        727
+      ],
+      "layersOverPink": [
+        {
+          "layer": 21,
+          "actorPixelsCovered": 2981
+        }
+      ],
+      "file": "preview-zila-belakang-snowking.png"
+    },
+    {
+      "id": "samping-tali",
+      "pos": [
+        637,
+        560,
+        "left"
+      ],
+      "spriteUnits": 95,
+      "sourceCell": "idle0",
+      "crop": [
+        410,
+        333,
+        860,
+        700
+      ],
+      "layersOverPink": [],
+      "file": "preview-zila-samping-tali.png"
+    }
+  ],
+  "sha256": "e6557008747a401e5b5c843df3dc05685f5168d7813d57a768ebba70aff9d1b0",
+  "files": {
+    "CATATAN.md": {
+      "sha256": "106a0879bb27b56f312635851f4fa0c2bfa60ff2f40ba0258924c032abf5730b",
+      "bytes": 2264
+    },
+    "VALIDASI.md": {
+      "sha256": "9d4aa86c46ebd7def910fc73cfb9f89cda8862ba647705461f20b0219f932244",
+      "bytes": 4989
+    },
+    "konsep-A2-r2.webp": {
+      "sha256": "e6557008747a401e5b5c843df3dc05685f5168d7813d57a768ebba70aff9d1b0",
+      "bytes": 1632808
+    },
+    "oklusi/01-kasir.png": {
+      "sha256": "7c3a4d8828b9ea07bce1d3210186570b775f4003dc83451210085bddd6fd9cb8",
+      "bytes": 60580
+    },
+    "oklusi/02-mesin-es-krim.png": {
+      "sha256": "5f8d7bd4b9394e640bbc09dce3f3aaa251aa0f0896fe8363e4198d202b3870a5",
+      "bytes": 42303
+    },
+    "oklusi/03-freezer.png": {
+      "sha256": "142a02b581544ed4bb9c53f85ad481c9b7674f9d936514b57dbabed822fedf19",
+      "bytes": 36461
+    },
+    "oklusi/04-etalase-topping.png": {
+      "sha256": "35efcddd317c27637759a7d2fd4ad32e928621a7a692cfcb47393c30b89737d3",
+      "bytes": 19789
+    },
+    "oklusi/05-meja-ambil.png": {
+      "sha256": "a052afff3d71028174e75f0f4830f42c2772432b894b3392862a426d81ab0280",
+      "bytes": 41370
+    },
+    "oklusi/06-rak-gelas.png": {
+      "sha256": "08fd5084432f1768ab1e671d208572bcd8baa602a9440ec7a0880ec8b9689436",
+      "bytes": 43596
+    },
+    "oklusi/07-tempat-sampah.png": {
+      "sha256": "bf4ce7ce0709703604342ffe749228a2b7f81a8589f4ba094ad479d77bc6b1c1",
+      "bytes": 11747
+    },
+    "oklusi/08-tiang-atas.png": {
+      "sha256": "e154ab42b16e59236d40e3b6e33c5f29ebf82435ced94ca27f5c7e6b0eccf35f",
+      "bytes": 7705
+    },
+    "oklusi/09-meja-t1.png": {
+      "sha256": "2a2f61b9d7e91eb2279f417ac5421e83efe7817818c554bf5cfbbb6e96087c12",
+      "bytes": 27854
+    },
+    "oklusi/10-kursi-depan-t1.png": {
+      "sha256": "e59329d38f8b90a291ea766635673666cfe03fa4d718be9a55626fc44d55bdf9",
+      "bytes": 11434
+    },
+    "oklusi/11-kursi-belakang-t1.png": {
+      "sha256": "83b87805a594dcc46c0538656f78956c5acc1a4882060960672f8b09d84e0c48",
+      "bytes": 9706
+    },
+    "oklusi/12-meja-t2.png": {
+      "sha256": "5bcbc3d2aa76ba8d496798b85b0bbce1676103668f0a651d423d9ef0a1d95334",
+      "bytes": 26157
+    },
+    "oklusi/13-kursi-depan-t2.png": {
+      "sha256": "cd83e762259f6852dfa842e2cba87120dac98c85d77a5f26227c07c0656e5aa4",
+      "bytes": 11441
+    },
+    "oklusi/14-kursi-belakang-t2.png": {
+      "sha256": "bf8d4db88d430993f22d7ba25aa6ad23e1147c70f022438592f6d354ce2c8060",
+      "bytes": 9709
+    },
+    "oklusi/15-meja-t3.png": {
+      "sha256": "b84d045b93185f15add8ce29e028c89ce4eded2355dc85a0b3d252d8f79d6947",
+      "bytes": 29363
+    },
+    "oklusi/16-kursi-depan-t3.png": {
+      "sha256": "d28390540835492f6bde97ac9d85a566361c15663d4f0cfdd457315ebae72771",
+      "bytes": 11451
+    },
+    "oklusi/17-kursi-belakang-t3.png": {
+      "sha256": "2b3ea5990151af1bb654425b7b094c5c6c5f2db70aa82bcc1de2ccdc62a3c20d",
+      "bytes": 9660
+    },
+    "oklusi/18-meja-t4.png": {
+      "sha256": "5b06df42d433ebc894b533c49a366bf6a0b58e728313dfa17ac476a8aead5a7a",
+      "bytes": 26220
+    },
+    "oklusi/19-kursi-depan-t4.png": {
+      "sha256": "f10e58379a07831049496d28ce7fb9242077f825fba6758e3424202dd985f1f6",
+      "bytes": 11431
+    },
+    "oklusi/20-kursi-belakang-t4.png": {
+      "sha256": "363c9a7a88372cc6434d10f2676efcf77822177fb32c3ee14bf7bf4041017e2f",
+      "bytes": 9701
+    },
+    "oklusi/21-snow-king.png": {
+      "sha256": "066abd85fe3d4c16e9cf694464a30ceb83a8dd8501884e4c06792c6c423ca091",
+      "bytes": 27468
+    },
+    "oklusi/22-tanaman-kiri-belakang.png": {
+      "sha256": "bf087540ac97af05f3b078672d26fa9eaa0a585e31b5bc957b62e0501517999b",
+      "bytes": 18237
+    },
+    "oklusi/23-tanaman-kanan-depan.png": {
+      "sha256": "e8cb070614a29909298462c765e30d1afabd5ce85c73707936caac5e0ec866bd",
+      "bytes": 18238
+    },
+    "oklusi/24-tanaman-kiri-depan.png": {
+      "sha256": "32132a4b51c11316466ca815770f581bc232fedff97044226ffc539a2c47a098",
+      "bytes": 18247
+    },
+    "oklusi/25-tanaman-kanan-belakang.png": {
+      "sha256": "3593077fbec988f83743511491ad77c6a912e5103f67e114a4e4dfe95f63d557",
+      "bytes": 18228
+    },
+    "oklusi/26-tiang-bawah.png": {
+      "sha256": "999aa7c582b0af912a9042a23f628a391317f7540ff35b0f852bc8b0dd0c7a0f",
+      "bytes": 7614
+    },
+    "oklusi-contact-sheet.png": {
+      "sha256": "b5376a0bf4dca1b57ad9a4d2a093825c9fa02152e0c2abd914eb0fb98812f692",
+      "bytes": 297325
+    },
+    "perbandingan-R1-R2-kamar.png": {
+      "sha256": "348a886770488f1503ef04210bde4d1c4e202eebb4bc688b396cfde2323a57dc",
+      "bytes": 1048884
+    },
+    "preview-zila-ambil.png": {
+      "sha256": "23546e4bd66c8380fc38ba92564c4a234959b68ec80669ac2df5782c26e5cd21",
+      "bytes": 307278
+    },
+    "preview-zila-belakang-meja.png": {
+      "sha256": "4d14063b335391c5783323a82febbe27cc26ebd0f871f5648be5de7a0804990f",
+      "bytes": 258725
+    },
+    "preview-zila-belakang-snowking.png": {
+      "sha256": "8fb1b68915a98964885f4207153293ac648bac5dc9487082e8c08338e636deff",
+      "bytes": 211525
+    },
+    "preview-zila-depan-meja.png": {
+      "sha256": "acaf6f5379f32f8d93540d1d3d658662d8eaac28a03a7a081f3196131f7e5ebe",
+      "bytes": 257480
+    },
+    "preview-zila-kasir.png": {
+      "sha256": "8cb3058e905241ac15dfa09e98dfb901e9a8b927e6c6f3c64103794d642e4a2f",
+      "bytes": 307159
+    },
+    "preview-zila-samping-tali.png": {
+      "sha256": "32020a2ec83b3482dd26ea9167a3cb8721f69ecc545083629fec9af8928666b0",
+      "bytes": 222672
+    }
+  },
+  "validation": {
+    "pixelRGBMismatches": 0,
+    "overlapPixels": 0,
+    "interiorSemitransparentPixels": 0,
+    "occlusionPixels": 146014,
+    "officialLowBaseContrast": [
+      6,
+      13,
+      23,
+      24
+    ],
+    "styleSamples": {
+      "ruang": {
+        "rect": [
+          150,
+          30,
+          1386,
+          900
+        ],
+        "R1": {
+          "laplace": 18.8,
+          "hsvS": 0.371,
+          "hsvV": 0.825
+        },
+        "R2": {
+          "laplace": 18.31,
+          "hsvS": 0.465,
+          "hsvV": 0.728
+        }
+      },
+      "lantai-bebas": {
+        "rect": [
+          651,
+          536,
+          868,
+          814
+        ],
+        "R1": {
+          "laplace": 10.4,
+          "hsvS": 0.325,
+          "hsvV": 0.903
+        },
+        "R2": {
+          "laplace": 12.14,
+          "hsvS": 0.454,
+          "hsvV": 0.796
+        }
+      },
+      "meja-T2": {
+        "rect": [
+          330,
+          692,
+          440,
+          839
+        ],
+        "R1": {
+          "laplace": 25.12,
+          "hsvS": 0.359,
+          "hsvV": 0.809
+        },
+        "R2": {
+          "laplace": 27.45,
+          "hsvS": 0.457,
+          "hsvV": 0.713
+        }
+      }
+    },
+    "preservedSources": {
+      "assets/kamar/latar-kamar-bersih.webp": "dd0da0810018c7f01685beba26186727d0333cc3716bd88984def48d7b0f09fc",
+      "assets/karakter/zila/v2-temp/original.webp": "232062f9284937cd24201175799191871399806d0c4efd6898d767d65773fb94",
+      "assets/karakter/zila/v2-temp/manifest.json": "c6858bd219d2b6e5176c9a34dd6a8f1cea618474862e617d4e575af2bc8ed29a",
+      "art/submissions/mixue-hd/konsep-A2.webp": "4665edfcf30dcc5c51721946085933db815a4d51e7f1d1e9833f49bfefa990dc",
+      "docs/lhokseumawe/p1_1/layout-kandidat.json": "2437ced6195234568128a0a912c2c2863ade8bdf165574e1283a2cedabcfec5f"
+    }
+  }
+}

@@ -2,11 +2,12 @@
 // Lhokseumawe District V1 — P1 Mixue on the shared location kit (kota/zlok.js, kota/mixue.js).
 // Real game, real input chain (interact / update / render), Playwright Chromium.
 //   node tools/lokasi/test-mixue.cjs            (evidence screenshots: docs/lhokseumawe/bukti/)
+// Since P1.1f the default Mixue layout is R2; this suite pins the P1 layout with ?mixue=p1.
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const OUT = path.join(__dirname, '../../docs/lhokseumawe/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 
-async function open(browser, srv, vp, mobile, qs = '') {
+async function open(browser, srv, vp, mobile, qs = '?mixue=p1') {   // P1 layout (old art); R2: test-mixue-r2.cjs
   const p = await browser.newPage({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
   p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   await p.goto(srv.url + 'index.html' + qs); await p.evaluate(() => localStorage.clear()); await p.reload();

@@ -14,6 +14,9 @@ const ZMixue = (() => {
   'use strict';
   if (typeof ZLok !== 'object' || ZLok.off) return null;
   const ITEMS = MIXUE_ITEMS, IMG = MIXUE_ITEM_IMAGES;
+  // R2 (layout A2 + painted interior from art PR #98) is the default on this preview branch;
+  // ?mixue=p1 keeps the P1 slice (old art, box occlusion) for comparison, ?lok=lama the pre-kit map.
+  const R2 = !/[?&]mixue=p1\b/.test(location.search);
   const pics = {}; for (const k in IMG) { pics[k] = new Image(); pics[k].src = IMG[k]; }
   const KASIR = 'Kak Dani';
   const st = { stage: 'none', item: null, ticket: 0, readyAt: 0, called: false, talked: {}, photo: false, ate: 0, waitMs: 6500 };
@@ -70,7 +73,7 @@ const ZMixue = (() => {
     else if (st.stage === 'ordered' || st.stage === 'ready') say(['Pesanannya belum diambil...', 'Ambil dulu di meja ambil sebelah kanan.']);
     else say(['Mejanya kosong dan bersih.', 'Pesan dulu di kasir, baru duduk di sini hehe.']);
   } };
-  const spots = [
+  const spotsP1 = [
     { id: 'kasir', name: 'Kasir Mixue', verb: () => st.stage === 'none' ? 'Pesan' : 'Bicara', x: 560, y: 395, w: 180, h: 85, act: () => {
       if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Mmm... pilih yang mana yaa...'], openMenu);
       else if (st.stage === 'ordered') say([KASIR + ': ' + ticket() + ' lagi dibuat yaa, Kak. Sebentar lagi!']);
@@ -94,10 +97,64 @@ const ZMixue = (() => {
       else openTravelMenu();
     } },
   ];
+  const byId = id => spotsP1.find(o => o.id === id);
+  // A2 rects (docs/lhokseumawe/p1_1/layout-kandidat.json, A2.spots); same behaviour as P1.
+  const at = (o, x, y, w, h, extra) => Object.assign({}, o, { x, y, w, h }, extra || {});
+  const spotsR2 = [
+    at(byId('kasir'), 570, 330, 140, 56),
+    at(byId('ambil'), 805, 346, 130, 54),
+    Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'] }, isTable),
+    Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'] }, isTable),
+    at(byId('snowking'), 1290, 535, 60, 100),
+    at(byId('pintu'), 690, 870, 156, 70),               // A2 door [690,860,156,40], extended into the doorway so facing out offers "Keluar"
+  ];
+  // NPC points of A2. Not active in R2: there is no approved Mixue NPC art yet (NPC production is
+  // on hold), so they are only checked for reach / targeting by tools/lokasi/test-mixue-r2.cjs.
+  const npcPoints = [
+    { id: 'rara', name: 'Kak Rara', verb: 'Sapa', x: 234, y: 455, w: 60, h: 70, stand: [318, 618] },
+    { id: 'fadil', name: 'Bang Fadil', verb: 'Sapa', x: 652, y: 470, w: 50, h: 90, stand: [726, 654] },
+    { id: 'pasangan', name: 'Pasangan', verb: 'Sapa', x: 935, y: 500, w: 64, h: 150, stand: [912, 744] },
+  ];
+
+  // ---------------------------------------------------------------- R2 per-pixel occlusion
+  // 26 alpha cut-outs of the R2 painting, packed by tools/lokasi/build_mixue_r2.py into one atlas;
+  // their pixels equal the background, so they only show where Zila stands behind (feet above base).
+  // [n, base, x, y, w, h, sx, sy, id]
+  const OCC_R2 = [
+    [1, 386, 432, 268, 286, 116, 548, 0, 'kasir'],
+    [2, 304, 452, 157, 106, 133, 62, 0, 'mesin-es-krim'],
+    [3, 308, 591, 186, 128, 117, 418, 0, 'freezer'],
+    [4, 386, 731, 265, 38, 120, 170, 0, 'etalase-topping'],
+    [5, 400, 781, 288, 178, 111, 836, 0, 'meja-ambil'],
+    [6, 320, 797, 195, 146, 111, 0, 149, 'rak-gelas'],
+    [7, 390, 976, 321, 30, 69, 610, 149, 'tempat-sampah'],
+    [8, 456, 610, 406, 12, 50, 810, 149, 'tiang-atas'],
+    [9, 581, 206, 480, 116, 100, 272, 149, 'meja-t1'],
+    [10, 621, 244, 561, 40, 60, 642, 149, 'kursi-depan-t1'],
+    [11, 513, 244, 459, 39, 36, 838, 149, 'kursi-belakang-t1'],
+    [12, 799, 331, 700, 108, 98, 390, 149, 'meja-t2'],
+    [13, 839, 365, 779, 40, 60, 684, 149, 'kursi-depan-t2'],
+    [14, 733, 365, 679, 39, 35, 920, 149, 'kursi-belakang-t2'],
+    [15, 628, 906, 525, 122, 102, 148, 149, 'meja-t3'],
+    [16, 668, 947, 608, 40, 60, 726, 149, 'kursi-depan-t3'],
+    [17, 558, 947, 504, 39, 36, 879, 149, 'kursi-belakang-t3'],
+    [18, 814, 1096, 715, 108, 98, 500, 149, 'meja-t4'],
+    [19, 854, 1130, 794, 40, 60, 768, 149, 'kursi-depan-t4'],
+    [20, 748, 1130, 694, 39, 35, 961, 149, 'kursi-belakang-t4'],
+    [21, 635, 1290, 486, 60, 147, 0, 0, 'snow-king'],
+    [22, 412, 170, 293, 50, 118, 210, 0, 'tanaman-kiri-belakang'],
+    [23, 890, 1316, 771, 50, 118, 262, 0, 'tanaman-kanan-depan'],
+    [24, 886, 172, 767, 50, 118, 314, 0, 'tanaman-kiri-depan'],
+    [25, 440, 1200, 321, 50, 118, 366, 0, 'tanaman-kanan-belakang'],
+    [26, 628, 610, 580, 12, 47, 824, 149, 'tiang-bawah'],
+  ];
+  const occAtlas = R2 ? new Image() : null;
+  if (occAtlas) occAtlas.src = 'assets/mixue-hd/oklusi-a2-r2.webp';
+  const occR2 = OCC_R2.map(([n, base, x, y, w, h, sx, sy, id]) => ({ n, id, base, sprite: { img: occAtlas, sx, sy, w, h, x, y } }));
 
   // ---------------------------------------------------------------- location
   const def = ZLok.define({
-    id: 'mixue', name: 'Mixue', bg: MIXUE_BG,
+    id: 'mixue', name: 'Mixue', bg: R2 ? 'assets/mixue-hd/latar-a2-r2.webp' : MIXUE_BG,
     area: { l: 330, t: 90, r: 1215, b: 1000 },
     walk: { l: 405, t: 486, r: 1128, b: 932 },
     openings: [{ x: 665, y: 920, w: 165, h: 40 }],
@@ -119,7 +176,7 @@ const ZMixue = (() => {
       { base: 942, rects: [[376, 838, 70, 105]] },
       { base: 856, rects: [[1148, 768, 66, 88]] },
     ],
-    spots, nav: mixueInteractables,
+    spots: spotsP1, nav: mixueInteractables,
     actors: () => st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
       const s = 34, dx = P.dir === 'left' ? -26 : P.dir === 'right' ? 26 : 20;
       if (P.dir === 'up') return;                       // held in front of her, hidden by her back
@@ -128,9 +185,10 @@ const ZMixue = (() => {
     overlay: () => {
       if (st.stage !== 'ready' || !pics[st.item].complete) return;
       const t = performance.now() / 1000, b = Math.sin(t * 3) * 2;
-      X.drawImage(pics[st.item], 968, 408 + b, 40, 40);
+      const [cx, cy] = R2 ? [870, 318] : [988, 428];          // cup on the pickup counter
+      X.drawImage(pics[st.item], cx - 20, cy - 20 + b, 40, 40);
       X.save(); X.font = '900 18px monospace'; X.textAlign = 'center'; X.lineWidth = 4; X.strokeStyle = '#2a1222'; X.fillStyle = '#ffc2d9';
-      X.strokeText(ticket(), 988, 400 + b); X.fillText(ticket(), 988, 400 + b); X.restore();
+      X.strokeText(ticket(), cx, cy - 28 + b); X.fillText(ticket(), cx, cy - 28 + b); X.restore();
     },
     tick(dt, now) {
       if (st.stage === 'ordered' && now >= st.readyAt) {
@@ -155,11 +213,22 @@ const ZMixue = (() => {
     })[st.stage],
     steps: () => [
       ['Pesan di kasir', st.ticket > 0], ['Ambil pesanan', st.ate > 0 || st.stage === 'carry' || st.stage === 'eating'],
-      ['Makan / minum di meja', st.ate > 0], ['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)], ['Foto Snow King', st.photo],
-    ],
+      ['Makan / minum di meja', st.ate > 0]].concat(R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
     enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; },
     leave() { if (st.stage !== 'eating') { st.stage = 'none'; st.item = null; } mixueSelected = null; },
   });
 
-  return { state: st, def, ticket };
+  if (def && R2) Object.assign(def, {
+    area: { l: 126, t: 40, r: 1412, b: 950 },             // A2 camera: whole room incl. Snow King, portrait scale unchanged
+    walk: { l: 175, t: 400, r: 1365, b: 890 },
+    openings: [{ x: 690, y: 880, w: 156, h: 40 }],
+    solids: [[430, 322, 290, 64], [730, 334, 40, 52], [780, 340, 180, 60], [976, 360, 30, 30], [612, 452, 8, 176],
+      [205, 515, 118, 66], [244, 587, 40, 34], [244, 485, 40, 28], [330, 735, 110, 64], [365, 805, 40, 34], [365, 705, 40, 28],
+      [905, 560, 124, 68], [947, 634, 40, 34], [947, 530, 40, 28], [1095, 750, 110, 64], [1130, 820, 40, 34], [1130, 720, 40, 28],
+      [1290, 585, 60, 50], [170, 372, 50, 40], [1316, 850, 50, 40], [172, 846, 50, 40], [1200, 400, 50, 40], [662, 540, 30, 14]]
+      .map(([x, y, w, h]) => ({ x, y, w, h })),
+    occ: occR2, spots: spotsR2,
+  });
+
+  return { state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2 };
 })();

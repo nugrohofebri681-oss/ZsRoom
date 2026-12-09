@@ -1,0 +1,2446 @@
+{
+ "results": [
+  {
+   "name": "R2 is the default layout; ?mixue=p1 and ?lok=lama remain",
+   "pass": true
+  },
+  {
+   "name": "R2 art at its original size (1536×1024 = world, 1 px = 1 u, no rescale)",
+   "pass": true,
+   "info": {
+    "bg": "mixue-hd/latar-a2-r2.webp",
+    "size": [
+     1536,
+     1024
+    ],
+    "world": [
+     1536,
+     1024
+    ],
+    "canvas": [
+     1536,
+     1024
+    ],
+    "atlas": [
+     1024,
+     260
+    ],
+    "occ": 26,
+    "sprites": 26,
+    "area": {
+     "l": 126,
+     "t": 40,
+     "r": 1412,
+     "b": 950
+    },
+    "walk": {
+     "l": 175,
+     "t": 400,
+     "r": 1365,
+     "b": 890
+    },
+    "solids": 23,
+    "spots": [
+     "kasir",
+     "ambil",
+     "meja2",
+     "meja4",
+     "snowking",
+     "pintu"
+    ],
+    "at": [
+     768,
+     900,
+     "up"
+    ]
+   }
+  },
+  {
+   "name": "26 per-pixel occluders from the atlas, no box occluders",
+   "pass": true,
+   "info": {
+    "occ": 26,
+    "sprites": 26,
+    "atlas": [
+     1024,
+     260
+    ]
+   }
+  },
+  {
+   "name": "A2 camera area 126..1412 × 40..950, A2 walk + 23 solids, six playable spots",
+   "pass": true,
+   "info": {
+    "bg": "mixue-hd/latar-a2-r2.webp",
+    "size": [
+     1536,
+     1024
+    ],
+    "world": [
+     1536,
+     1024
+    ],
+    "canvas": [
+     1536,
+     1024
+    ],
+    "atlas": [
+     1024,
+     260
+    ],
+    "occ": 26,
+    "sprites": 26,
+    "area": {
+     "l": 126,
+     "t": 40,
+     "r": 1412,
+     "b": 950
+    },
+    "walk": {
+     "l": 175,
+     "t": 400,
+     "r": 1365,
+     "b": 890
+    },
+    "solids": 23,
+    "spots": [
+     "kasir",
+     "ambil",
+     "meja2",
+     "meja4",
+     "snowking",
+     "pintu"
+    ],
+    "at": [
+     768,
+     900,
+     "up"
+    ]
+   }
+  },
+  {
+   "name": "entry: travel lands at the A2 door facing in, on a legal floor point",
+   "pass": true,
+   "info": [
+    768,
+    900,
+    "up"
+   ]
+  },
+  {
+   "name": "walk 110 u/s, Shift 165 u/s (unchanged)",
+   "pass": true,
+   "info": {
+    "walk": 110,
+    "run": 165
+   }
+  },
+  {
+   "name": "Zila drawn with sprite D at the approved size (same call as the bedroom)",
+   "pass": true,
+   "info": [
+    [
+     98.86178861788618,
+     105.04065040650406
+    ]
+   ]
+  },
+  {
+   "name": "behind every occluder Zila can reach: hidden exactly under its opaque pixels (0 shown)",
+   "pass": true,
+   "info": [
+    "tiang-atas:0/144",
+    "meja-t1:0/399",
+    "kursi-depan-t1:0/472",
+    "kursi-belakang-t1:0/577",
+    "meja-t2:0/322",
+    "kursi-depan-t2:0/474",
+    "kursi-belakang-t2:0/582",
+    "meja-t3:0/417",
+    "kursi-depan-t3:0/464",
+    "kursi-belakang-t3:0/575",
+    "meja-t4:0/322",
+    "kursi-depan-t4:0/473",
+    "kursi-belakang-t4:0/588",
+    "snow-king:0/483",
+    "tanaman-kanan-depan:0/297",
+    "tanaman-kanan-belakang:0/298",
+    "tiang-bawah:0/52"
+   ]
+  },
+  {
+   "name": "no box: beside an occluder (inside its box, outside its alpha) Zila stays visible",
+   "pass": true,
+   "info": [
+    "tiang-atas:249/249",
+    "meja-t1:235/235",
+    "kursi-depan-t1:112/112",
+    "kursi-belakang-t1:110/110",
+    "meja-t2:186/186",
+    "kursi-depan-t2:107/107",
+    "kursi-belakang-t2:109/109",
+    "meja-t3:241/241",
+    "kursi-depan-t3:114/114",
+    "kursi-belakang-t3:110/110",
+    "meja-t4:187/187",
+    "kursi-depan-t4:107/107",
+    "kursi-belakang-t4:109/109",
+    "snow-king:378/378",
+    "tanaman-kanan-depan:536/536",
+    "tanaman-kanan-belakang:527/527",
+    "tiang-bawah:225/225"
+   ]
+  },
+  {
+   "name": "no halo: where Zila is hidden the canvas equals the bare painting",
+   "pass": true,
+   "info": [
+    "tiang-atas:0",
+    "meja-t1:0",
+    "kursi-depan-t1:0",
+    "kursi-belakang-t1:0",
+    "meja-t2:0",
+    "kursi-depan-t2:0",
+    "kursi-belakang-t2:0",
+    "meja-t3:0",
+    "kursi-depan-t3:0",
+    "kursi-belakang-t3:0",
+    "meja-t4:0",
+    "kursi-depan-t4:0",
+    "kursi-belakang-t4:0",
+    "snow-king:0",
+    "tanaman-kanan-depan:0",
+    "tanaman-kanan-belakang:0",
+    "tiang-bawah:0"
+   ]
+  },
+  {
+   "name": "in front of every occluder Zila covers it (not cut by the layer)",
+   "pass": true,
+   "info": [
+    "kasir:3234/3234",
+    "etalase-topping:2206/2206",
+    "meja-ambil:3314/3314",
+    "tempat-sampah:1596/1596",
+    "tiang-atas:106/106",
+    "meja-t1:1937/1937",
+    "kursi-depan-t1:1453/1453",
+    "meja-t2:1862/1862",
+    "kursi-depan-t2:1453/1453",
+    "meja-t3:2023/2023",
+    "kursi-depan-t3:1453/1453",
+    "meja-t4:1853/1853",
+    "kursi-depan-t4:1454/1454",
+    "snow-king:3131/3131",
+    "tanaman-kiri-belakang:1314/1314",
+    "tanaman-kanan-belakang:1314/1314",
+    "tiang-bawah:204/204"
+   ]
+  },
+  {
+   "name": "layers with no legal standing point behind them: counter / back-wall pieces and corner plants (side contact only, checked on the route)",
+   "pass": true,
+   "info": [
+    "kasir",
+    "mesin-es-krim",
+    "freezer",
+    "etalase-topping",
+    "meja-ambil",
+    "rak-gelas",
+    "tempat-sampah",
+    "tanaman-kiri-belakang",
+    "tanaman-kiri-depan"
+   ]
+  },
+  {
+   "name": "dynamic: Zila walked across the base line of 12 occluders with held keys (both ways)",
+   "pass": true,
+   "info": {
+    "8 tiang-atas": 2,
+    "9 meja-t1": 2,
+    "10 kursi-depan-t1": 2,
+    "12 meja-t2": 2,
+    "13 kursi-depan-t2": 2,
+    "15 meja-t3": 2,
+    "16 kursi-depan-t3": 2,
+    "18 meja-t4": 2,
+    "19 kursi-depan-t4": 2,
+    "21 snow-king": 2,
+    "25 tanaman-kanan-belakang": 2,
+    "26 tiang-bawah": 2
+   }
+  },
+  {
+   "name": "dynamic: every frame matches the depth rule (no wrong frame, no 1–2 frame flicker)",
+   "pass": true,
+   "info": {
+    "8": {
+     "f": 42,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "9": {
+     "f": 48,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "10": {
+     "f": 46,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "12": {
+     "f": 47,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "13": {
+     "f": 47,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "15": {
+     "f": 47,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "16": {
+     "f": 43,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "18": {
+     "f": 40,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "19": {
+     "f": 45,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "21": {
+     "f": 43,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    },
+    "25": {
+     "f": 48,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 4,
+     "cr": 2
+    },
+    "26": {
+     "f": 44,
+     "wrong": 0,
+     "blips": 0,
+     "sw": 2,
+     "cr": 2
+    }
+   }
+  },
+  {
+   "name": "route: door → counters → every table → Snow King → plants → queue posts → door, on foot",
+   "pass": true,
+   "info": [
+    {
+     "name": "tengah",
+     "path": true,
+     "done": true,
+     "end": [
+      768,
+      712
+     ],
+     "miss": 12
+    },
+    {
+     "name": "kasir",
+     "path": true,
+     "done": true,
+     "end": [
+      733,
+      488
+     ],
+     "miss": 8
+    },
+    {
+     "name": "ambil",
+     "path": true,
+     "done": true,
+     "end": [
+      777,
+      491
+     ],
+     "miss": 9
+    },
+    {
+     "name": "tong sampah",
+     "path": true,
+     "done": true,
+     "end": [
+      993,
+      439
+     ],
+     "miss": 7
+    },
+    {
+     "name": "tanaman kanan belakang",
+     "path": true,
+     "done": true,
+     "end": [
+      1221,
+      454
+     ],
+     "miss": 5
+    },
+    {
+     "name": "belakang Snow King",
+     "path": true,
+     "done": true,
+     "end": [
+      1319,
+      566
+     ],
+     "miss": 12
+    },
+    {
+     "name": "depan Snow King",
+     "path": true,
+     "done": true,
+     "end": [
+      1301,
+      693
+     ],
+     "miss": 7
+    },
+    {
+     "name": "tanaman kanan depan",
+     "path": true,
+     "done": true,
+     "end": [
+      1290,
+      855
+     ],
+     "miss": 11
+    },
+    {
+     "name": "kursi T4",
+     "path": true,
+     "done": true,
+     "end": [
+      1161,
+      873
+     ],
+     "miss": 11
+    },
+    {
+     "name": "belakang T4",
+     "path": true,
+     "done": true,
+     "end": [
+      1160,
+      703
+     ],
+     "miss": 10
+    },
+    {
+     "name": "pasangan (T3)",
+     "path": true,
+     "done": true,
+     "end": [
+      921,
+      743
+     ],
+     "miss": 9
+    },
+    {
+     "name": "belakang T3",
+     "path": true,
+     "done": true,
+     "end": [
+      957,
+      499
+     ],
+     "miss": 9
+    },
+    {
+     "name": "tiang antrean",
+     "path": true,
+     "done": true,
+     "end": [
+      639,
+      566
+     ],
+     "miss": 6
+    },
+    {
+     "name": "fadil",
+     "path": true,
+     "done": true,
+     "end": [
+      723,
+      646
+     ],
+     "miss": 9
+    },
+    {
+     "name": "tanaman kiri belakang",
+     "path": true,
+     "done": true,
+     "end": [
+      236,
+      427
+     ],
+     "miss": 9
+    },
+    {
+     "name": "belakang T1",
+     "path": true,
+     "done": true,
+     "end": [
+      262,
+      461
+     ],
+     "miss": 9
+    },
+    {
+     "name": "rara (T1)",
+     "path": true,
+     "done": true,
+     "end": [
+      325,
+      614
+     ],
+     "miss": 8
+    },
+    {
+     "name": "depan T1",
+     "path": true,
+     "done": true,
+     "end": [
+      273,
+      647
+     ],
+     "miss": 9
+    },
+    {
+     "name": "belakang T2",
+     "path": true,
+     "done": true,
+     "end": [
+      375,
+      694
+     ],
+     "miss": 10
+    },
+    {
+     "name": "kursi T2",
+     "path": true,
+     "done": true,
+     "end": [
+      375,
+      863
+     ],
+     "miss": 10
+    },
+    {
+     "name": "tanaman kiri depan",
+     "path": true,
+     "done": true,
+     "end": [
+      241,
+      868
+     ],
+     "miss": 5
+    },
+    {
+     "name": "pintu",
+     "path": true,
+     "done": true,
+     "end": [
+      761,
+      898
+     ],
+     "miss": 8
+    }
+   ]
+  },
+  {
+   "name": "route: 22 occluders met on the way, every frame follows the depth rule, no flicker",
+   "pass": true,
+   "info": {
+    "1 kasir": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "4 etalase-topping": [
+     21,
+     0,
+     0,
+     0
+    ],
+    "5 meja-ambil": [
+     219,
+     0,
+     0,
+     0
+    ],
+    "7 tempat-sampah": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "9 meja-t1": [
+     189,
+     0,
+     0,
+     1
+    ],
+    "10 kursi-depan-t1": [
+     52,
+     0,
+     0,
+     0
+    ],
+    "11 kursi-belakang-t1": [
+     74,
+     0,
+     0,
+     0
+    ],
+    "12 meja-t2": [
+     223,
+     0,
+     0,
+     1
+    ],
+    "13 kursi-depan-t2": [
+     104,
+     0,
+     0,
+     0
+    ],
+    "14 kursi-belakang-t2": [
+     43,
+     0,
+     0,
+     0
+    ],
+    "15 meja-t3": [
+     169,
+     0,
+     0,
+     1
+    ],
+    "16 kursi-depan-t3": [
+     91,
+     0,
+     0,
+     0
+    ],
+    "17 kursi-belakang-t3": [
+     29,
+     0,
+     0,
+     0
+    ],
+    "18 meja-t4": [
+     160,
+     0,
+     0,
+     1
+    ],
+    "19 kursi-depan-t4": [
+     59,
+     0,
+     0,
+     1
+    ],
+    "20 kursi-belakang-t4": [
+     60,
+     0,
+     0,
+     0
+    ],
+    "21 snow-king": [
+     152,
+     0,
+     0,
+     1
+    ],
+    "22 tanaman-kiri-belakang": [
+     25,
+     0,
+     0,
+     0
+    ],
+    "23 tanaman-kanan-depan": [
+     50,
+     0,
+     0,
+     0
+    ],
+    "24 tanaman-kiri-depan": [
+     18,
+     0,
+     0,
+     0
+    ],
+    "25 tanaman-kanan-belakang": [
+     73,
+     0,
+     0,
+     0
+    ],
+    "26 tiang-bawah": [
+     41,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "kasir: walk there, \"Pesan\", menu, order placed",
+   "pass": true,
+   "info": {
+    "walked": true,
+    "id": "kasir",
+    "verb": "Pesan"
+   }
+  },
+  {
+   "name": "pickup counter: \"Cek\" while waiting (refused), \"Ambil\" when called, cup drawn on the A2 counter, Zila carries it",
+   "pass": true,
+   "info": {
+    "walked": true,
+    "id": "ambil",
+    "verb": "Cek",
+    "ready": {
+     "id": "ambil",
+     "verb": "Ambil"
+    },
+    "cup": [
+     [
+      0,
+      0
+     ],
+     [
+      850,
+      296
+     ]
+    ]
+   }
+  },
+  {
+   "name": "both A2 seats (T2, T4) reachable, facing the table offers \"Duduk\" with the order",
+   "pass": true,
+   "info": {
+    "meja2": {
+     "walked": true,
+     "id": "meja2",
+     "verb": "Duduk"
+    },
+    "meja4": {
+     "walked": true,
+     "id": "meja4",
+     "verb": "Duduk"
+    }
+   }
+  },
+  {
+   "name": "order flow end to end on R2: selfie, eating scene, order finished",
+   "pass": true,
+   "info": {
+    "stage": "none",
+    "ate": 1
+   }
+  },
+  {
+   "name": "empty-handed at T4: \"Lihat\" with a real line",
+   "pass": true,
+   "info": {
+    "t4empty": {
+     "id": "meja4",
+     "verb": "Lihat"
+    },
+    "t4line": "Mejanya kosong dan bersih."
+   }
+  },
+  {
+   "name": "Snow King: reachable, \"Foto\", own line",
+   "pass": true,
+   "info": {
+    "walked": true,
+    "id": "snowking",
+    "verb": "Foto",
+    "snowLine": "Lucu kali si Snow King 😭"
+   }
+  },
+  {
+   "name": "three NPC points (inactive, no NPC art): stand point reached on foot, point targeted from it",
+   "pass": true,
+   "info": {
+    "rara": {
+     "walked": true,
+     "targetedFacing": [
+      "up"
+     ]
+    },
+    "fadil": {
+     "walked": true,
+     "targetedFacing": [
+      "up"
+     ]
+    },
+    "pasangan": {
+     "walked": true,
+     "targetedFacing": [
+      "up"
+     ]
+    }
+   }
+  },
+  {
+   "name": "deck steps: no \"Ngobrol\" while there are no NPCs",
+   "pass": true,
+   "info": [
+    "Pesan di kasir",
+    "Ambil pesanan",
+    "Makan / minum di meja",
+    "Foto Snow King"
+   ]
+  },
+  {
+   "name": "exit: door \"Keluar\" → travel menu → bedroom (location layer off, speed 110)",
+   "pass": true,
+   "info": {
+    "door": {
+     "walked": true,
+     "id": "pintu",
+     "verb": "Keluar"
+    },
+    "menu": true,
+    "back": {
+     "zl": false,
+     "zr": true,
+     "speed": 110
+    }
+   }
+  },
+  {
+   "name": "re-entry: back at the door, walks in, state reset for a new order",
+   "pass": true,
+   "info": {
+    "y0": 900,
+    "y1": 827,
+    "stage": "none"
+   }
+  },
+  {
+   "name": "no JavaScript errors (desktop)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "A05 portrait: scale k 0.633 (as P1/A2 preview), both counters in view at the kasir and at the pickup",
+   "pass": true,
+   "info": {
+    "kasir": {
+     "k": 0.633,
+     "camX": 448,
+     "camY": 40,
+     "viewW": 569,
+     "viewH": 910
+    },
+    "ambil": {
+     "k": 0.633,
+     "camX": 501,
+     "camY": 40,
+     "viewW": 569,
+     "viewH": 910
+    }
+   }
+  },
+  {
+   "name": "A05 portrait: Snow King in view when Zila is at it",
+   "pass": true,
+   "info": {
+    "k": 0.633,
+    "camX": 843,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   }
+  },
+  {
+   "name": "A05 portrait: tap-to-walk reaches every playable point and opens it",
+   "pass": true,
+   "info": {
+    "kasir": {
+     "dialog": "Kak Dani: Selamat datang di Mixue! Mau pesan apa hari ini? ♡",
+     "sheet": false,
+     "at": [
+      684,
+      468
+     ]
+    },
+    "ambil": {
+     "dialog": "Staf Mixue: A-01, Twin Topping Milk Tea. Selamat menikmati, Kak!",
+     "sheet": false,
+     "at": [
+      864,
+      486
+     ]
+    },
+    "meja2": {
+     "dialog": "Mejanya kosong dan bersih.",
+     "sheet": false,
+     "at": [
+      378,
+      684
+     ]
+    },
+    "meja4": {
+     "dialog": "Mejanya kosong dan bersih.",
+     "sheet": false,
+     "at": [
+      1152,
+      684
+     ]
+    },
+    "snowking": {
+     "dialog": "Lucu kali si Snow King 😭",
+     "sheet": false,
+     "at": [
+      1278,
+      684
+     ]
+    }
+   }
+  },
+  {
+   "name": "no JavaScript errors (a05-portrait)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "A05 landscape: whole room visible, A button on screen",
+   "pass": true,
+   "info": {
+    "cam": {
+     "k": 0.352,
+     "camX": 0,
+     "camY": 0,
+     "viewW": 1536,
+     "viewH": 1024
+    },
+    "hud": {
+     "a": [
+      722,
+      280,
+      788,
+      346
+     ],
+     "canvas": [
+      0,
+      0,
+      800,
+      360
+     ]
+    }
+   }
+  },
+  {
+   "name": "no JavaScript errors (a05-landscape)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "Bedroom V2 vs Mixue R2 comparison + close-ups written (same 1:1 scale)",
+   "pass": true
+  },
+  {
+   "name": "?mixue=p1: P1 layout (old art, 7 box occluders, 5 steps) unchanged",
+   "pass": true,
+   "info": {
+    "layout": "p1",
+    "bg": "assets/mixue/latar-mixue.webp",
+    "occ": 7,
+    "steps": 5
+   }
+  },
+  {
+   "name": "?lok=lama: kit off, old Mixue",
+   "pass": true
+  },
+  {
+   "name": "no JavaScript errors (?mixue=p1, ?lok=lama)",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "layers": {
+  "1": {
+   "id": "kasir",
+   "base": 386,
+   "behind": null,
+   "front": {
+    "at": [
+     459,
+     401
+    ],
+    "body": 4433,
+    "under": 3234,
+    "shownUnder": 3234,
+    "edge": 88,
+    "shownEdge": 88,
+    "besideBox": 256,
+    "shownBeside": 256,
+    "halo": 0
+   }
+  },
+  "2": {
+   "id": "mesin-es-krim",
+   "base": 304,
+   "behind": null,
+   "front": null
+  },
+  "3": {
+   "id": "freezer",
+   "base": 308,
+   "behind": null,
+   "front": null
+  },
+  "4": {
+   "id": "etalase-topping",
+   "base": 386,
+   "behind": null,
+   "front": {
+    "at": [
+     746,
+     401
+    ],
+    "body": 4378,
+    "under": 2206,
+    "shownUnder": 2206,
+    "edge": 151,
+    "shownEdge": 151,
+    "besideBox": 140,
+    "shownBeside": 140,
+    "halo": 0
+   }
+  },
+  "5": {
+   "id": "meja-ambil",
+   "base": 400,
+   "behind": null,
+   "front": {
+    "at": [
+     808,
+     415
+    ],
+    "body": 4419,
+    "under": 3314,
+    "shownUnder": 3314,
+    "edge": 86,
+    "shownEdge": 86,
+    "besideBox": 210,
+    "shownBeside": 210,
+    "halo": 0
+   }
+  },
+  "6": {
+   "id": "rak-gelas",
+   "base": 320,
+   "behind": null,
+   "front": null
+  },
+  "7": {
+   "id": "tempat-sampah",
+   "base": 390,
+   "behind": null,
+   "front": {
+    "at": [
+     982,
+     407
+    ],
+    "body": 4390,
+    "under": 1596,
+    "shownUnder": 1596,
+    "edge": 132,
+    "shownEdge": 132,
+    "besideBox": 192,
+    "shownBeside": 192,
+    "halo": 0
+   }
+  },
+  "8": {
+   "id": "tiang-atas",
+   "base": 456,
+   "behind": {
+    "at": [
+     604,
+     448
+    ],
+    "body": 4452,
+    "under": 144,
+    "shownUnder": 0,
+    "edge": 76,
+    "shownEdge": 53,
+    "besideBox": 249,
+    "shownBeside": 249,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     595,
+     459
+    ],
+    "body": 4482,
+    "under": 106,
+    "shownUnder": 106,
+    "edge": 64,
+    "shownEdge": 64,
+    "besideBox": 227,
+    "shownBeside": 227,
+    "halo": 0
+   }
+  },
+  "9": {
+   "id": "meja-t1",
+   "base": 581,
+   "behind": {
+    "at": [
+     338,
+     541
+    ],
+    "body": 4597,
+    "under": 399,
+    "shownUnder": 0,
+    "edge": 40,
+    "shownEdge": 14,
+    "besideBox": 235,
+    "shownBeside": 235,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     227,
+     596
+    ],
+    "body": 4483,
+    "under": 1937,
+    "shownUnder": 1937,
+    "edge": 137,
+    "shownEdge": 136,
+    "besideBox": 1117,
+    "shownBeside": 1117,
+    "halo": 0
+   }
+  },
+  "10": {
+   "id": "kursi-depan-t1",
+   "base": 621,
+   "behind": {
+    "at": [
+     229,
+     617
+    ],
+    "body": 4536,
+    "under": 472,
+    "shownUnder": 0,
+    "edge": 38,
+    "shownEdge": 27,
+    "besideBox": 112,
+    "shownBeside": 112,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     262,
+     636
+    ],
+    "body": 4478,
+    "under": 1453,
+    "shownUnder": 1453,
+    "edge": 174,
+    "shownEdge": 174,
+    "besideBox": 706,
+    "shownBeside": 706,
+    "halo": 0
+   }
+  },
+  "11": {
+   "id": "kursi-belakang-t1",
+   "base": 513,
+   "behind": {
+    "at": [
+     259,
+     481
+    ],
+    "body": 4572,
+    "under": 577,
+    "shownUnder": 0,
+    "edge": 36,
+    "shownEdge": 22,
+    "besideBox": 110,
+    "shownBeside": 110,
+    "halo": 0
+   },
+   "front": null
+  },
+  "12": {
+   "id": "meja-t2",
+   "base": 799,
+   "behind": {
+    "at": [
+     313,
+     759
+    ],
+    "body": 4577,
+    "under": 322,
+    "shownUnder": 0,
+    "edge": 34,
+    "shownEdge": 26,
+    "besideBox": 186,
+    "shownBeside": 186,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     349,
+     814
+    ],
+    "body": 4485,
+    "under": 1862,
+    "shownUnder": 1862,
+    "edge": 109,
+    "shownEdge": 109,
+    "besideBox": 1028,
+    "shownBeside": 1028,
+    "halo": 0
+   }
+  },
+  "13": {
+   "id": "kursi-depan-t2",
+   "base": 839,
+   "behind": {
+    "at": [
+     350,
+     835
+    ],
+    "body": 4540,
+    "under": 474,
+    "shownUnder": 0,
+    "edge": 38,
+    "shownEdge": 28,
+    "besideBox": 107,
+    "shownBeside": 107,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     383,
+     854
+    ],
+    "body": 4483,
+    "under": 1453,
+    "shownUnder": 1453,
+    "edge": 175,
+    "shownEdge": 175,
+    "besideBox": 695,
+    "shownBeside": 695,
+    "halo": 0
+   }
+  },
+  "14": {
+   "id": "kursi-belakang-t2",
+   "base": 733,
+   "behind": {
+    "at": [
+     380,
+     701
+    ],
+    "body": 4563,
+    "under": 582,
+    "shownUnder": 0,
+    "edge": 35,
+    "shownEdge": 18,
+    "besideBox": 109,
+    "shownBeside": 109,
+    "halo": 0
+   },
+   "front": null
+  },
+  "15": {
+   "id": "meja-t3",
+   "base": 628,
+   "behind": {
+    "at": [
+     1044,
+     588
+    ],
+    "body": 4571,
+    "under": 417,
+    "shownUnder": 0,
+    "edge": 38,
+    "shownEdge": 14,
+    "besideBox": 241,
+    "shownBeside": 241,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     1002,
+     643
+    ],
+    "body": 4397,
+    "under": 2023,
+    "shownUnder": 2023,
+    "edge": 108,
+    "shownEdge": 108,
+    "besideBox": 1195,
+    "shownBeside": 1195,
+    "halo": 0
+   }
+  },
+  "16": {
+   "id": "kursi-depan-t3",
+   "base": 668,
+   "behind": {
+    "at": [
+     932,
+     664
+    ],
+    "body": 4484,
+    "under": 464,
+    "shownUnder": 0,
+    "edge": 38,
+    "shownEdge": 31,
+    "besideBox": 114,
+    "shownBeside": 114,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     965,
+     683
+    ],
+    "body": 4428,
+    "under": 1453,
+    "shownUnder": 1453,
+    "edge": 175,
+    "shownEdge": 175,
+    "besideBox": 714,
+    "shownBeside": 714,
+    "halo": 0
+   }
+  },
+  "17": {
+   "id": "kursi-belakang-t3",
+   "base": 558,
+   "behind": {
+    "at": [
+     962,
+     526
+    ],
+    "body": 4504,
+    "under": 575,
+    "shownUnder": 0,
+    "edge": 35,
+    "shownEdge": 20,
+    "besideBox": 110,
+    "shownBeside": 110,
+    "halo": 0
+   },
+   "front": null
+  },
+  "18": {
+   "id": "meja-t4",
+   "base": 814,
+   "behind": {
+    "at": [
+     1078,
+     774
+    ],
+    "body": 4583,
+    "under": 322,
+    "shownUnder": 0,
+    "edge": 34,
+    "shownEdge": 25,
+    "besideBox": 187,
+    "shownBeside": 187,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     1114,
+     829
+    ],
+    "body": 4472,
+    "under": 1853,
+    "shownUnder": 1853,
+    "edge": 109,
+    "shownEdge": 109,
+    "besideBox": 1027,
+    "shownBeside": 1027,
+    "halo": 0
+   }
+  },
+  "19": {
+   "id": "kursi-depan-t4",
+   "base": 854,
+   "behind": {
+    "at": [
+     1115,
+     850
+    ],
+    "body": 4531,
+    "under": 473,
+    "shownUnder": 0,
+    "edge": 38,
+    "shownEdge": 27,
+    "besideBox": 107,
+    "shownBeside": 107,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     1148,
+     869
+    ],
+    "body": 4485,
+    "under": 1454,
+    "shownUnder": 1454,
+    "edge": 175,
+    "shownEdge": 175,
+    "besideBox": 700,
+    "shownBeside": 700,
+    "halo": 0
+   }
+  },
+  "20": {
+   "id": "kursi-belakang-t4",
+   "base": 748,
+   "behind": {
+    "at": [
+     1145,
+     716
+    ],
+    "body": 4558,
+    "under": 588,
+    "shownUnder": 0,
+    "edge": 34,
+    "shownEdge": 19,
+    "besideBox": 109,
+    "shownBeside": 109,
+    "halo": 0
+   },
+   "front": null
+  },
+  "21": {
+   "id": "snow-king",
+   "base": 635,
+   "behind": {
+    "at": [
+     1275,
+     603
+    ],
+    "body": 4569,
+    "under": 483,
+    "shownUnder": 0,
+    "edge": 70,
+    "shownEdge": 39,
+    "besideBox": 378,
+    "shownBeside": 378,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     1320,
+     650
+    ],
+    "body": 4486,
+    "under": 3131,
+    "shownUnder": 3131,
+    "edge": 105,
+    "shownEdge": 105,
+    "besideBox": 386,
+    "shownBeside": 386,
+    "halo": 0
+   }
+  },
+  "22": {
+   "id": "tanaman-kiri-belakang",
+   "base": 412,
+   "behind": null,
+   "front": {
+    "at": [
+     188,
+     427
+    ],
+    "body": 4489,
+    "under": 1314,
+    "shownUnder": 1314,
+    "edge": 196,
+    "shownEdge": 196,
+    "besideBox": 1613,
+    "shownBeside": 1613,
+    "halo": 0
+   }
+  },
+  "23": {
+   "id": "tanaman-kanan-depan",
+   "base": 890,
+   "behind": {
+    "at": [
+     1301,
+     852
+    ],
+    "body": 4535,
+    "under": 297,
+    "shownUnder": 0,
+    "edge": 81,
+    "shownEdge": 44,
+    "besideBox": 536,
+    "shownBeside": 536,
+    "halo": 0
+   },
+   "front": null
+  },
+  "24": {
+   "id": "tanaman-kiri-depan",
+   "base": 886,
+   "behind": null,
+   "front": null
+  },
+  "25": {
+   "id": "tanaman-kanan-belakang",
+   "base": 440,
+   "behind": {
+    "at": [
+     1185,
+     402
+    ],
+    "body": 4474,
+    "under": 298,
+    "shownUnder": 0,
+    "edge": 81,
+    "shownEdge": 42,
+    "besideBox": 527,
+    "shownBeside": 527,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     1218,
+     455
+    ],
+    "body": 4479,
+    "under": 1314,
+    "shownUnder": 1314,
+    "edge": 196,
+    "shownEdge": 194,
+    "besideBox": 1606,
+    "shownBeside": 1606,
+    "halo": 0
+   }
+  },
+  "26": {
+   "id": "tiang-bawah",
+   "base": 628,
+   "behind": {
+    "at": [
+     595,
+     624
+    ],
+    "body": 4550,
+    "under": 52,
+    "shownUnder": 0,
+    "edge": 48,
+    "shownEdge": 33,
+    "besideBox": 225,
+    "shownBeside": 225,
+    "halo": 0
+   },
+   "front": {
+    "at": [
+     604,
+     643
+    ],
+    "body": 4460,
+    "under": 204,
+    "shownUnder": 204,
+    "edge": 89,
+    "shownEdge": 89,
+    "besideBox": 266,
+    "shownBeside": 266,
+    "halo": 0
+   }
+  }
+ },
+ "dynamic": {
+  "8": {
+   "x": 596,
+   "id": "tiang-atas",
+   "base": 456,
+   "frames": 42,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "9": {
+   "x": 190,
+   "id": "meja-t1",
+   "base": 581,
+   "frames": 48,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "10": {
+   "x": 228,
+   "id": "kursi-depan-t1",
+   "base": 621,
+   "frames": 46,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "12": {
+   "x": 315,
+   "id": "meja-t2",
+   "base": 799,
+   "frames": 47,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "13": {
+   "x": 349,
+   "id": "kursi-depan-t2",
+   "base": 839,
+   "frames": 47,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "15": {
+   "x": 890,
+   "id": "meja-t3",
+   "base": 628,
+   "frames": 47,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "16": {
+   "x": 931,
+   "id": "kursi-depan-t3",
+   "base": 668,
+   "frames": 43,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "18": {
+   "x": 1080,
+   "id": "meja-t4",
+   "base": 814,
+   "frames": 40,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "19": {
+   "x": 1114,
+   "id": "kursi-depan-t4",
+   "base": 854,
+   "frames": 45,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "21": {
+   "x": 1274,
+   "id": "snow-king",
+   "base": 635,
+   "frames": 43,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "25": {
+   "x": 1182,
+   "id": "tanaman-kanan-belakang",
+   "base": 440,
+   "frames": 48,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 4,
+   "blips": 0,
+   "xDrift": 0
+  },
+  "26": {
+   "x": 596,
+   "id": "tiang-bawah",
+   "base": 628,
+   "frames": 44,
+   "wrong": 0,
+   "maxShownBehind": 0,
+   "crossings": 2,
+   "switches": 2,
+   "blips": 0,
+   "xDrift": 0
+  }
+ },
+ "route": {
+  "legs": [
+   {
+    "name": "tengah",
+    "path": true,
+    "done": true,
+    "end": [
+     768,
+     712
+    ],
+    "miss": 12
+   },
+   {
+    "name": "kasir",
+    "path": true,
+    "done": true,
+    "end": [
+     733,
+     488
+    ],
+    "miss": 8
+   },
+   {
+    "name": "ambil",
+    "path": true,
+    "done": true,
+    "end": [
+     777,
+     491
+    ],
+    "miss": 9
+   },
+   {
+    "name": "tong sampah",
+    "path": true,
+    "done": true,
+    "end": [
+     993,
+     439
+    ],
+    "miss": 7
+   },
+   {
+    "name": "tanaman kanan belakang",
+    "path": true,
+    "done": true,
+    "end": [
+     1221,
+     454
+    ],
+    "miss": 5
+   },
+   {
+    "name": "belakang Snow King",
+    "path": true,
+    "done": true,
+    "end": [
+     1319,
+     566
+    ],
+    "miss": 12
+   },
+   {
+    "name": "depan Snow King",
+    "path": true,
+    "done": true,
+    "end": [
+     1301,
+     693
+    ],
+    "miss": 7
+   },
+   {
+    "name": "tanaman kanan depan",
+    "path": true,
+    "done": true,
+    "end": [
+     1290,
+     855
+    ],
+    "miss": 11
+   },
+   {
+    "name": "kursi T4",
+    "path": true,
+    "done": true,
+    "end": [
+     1161,
+     873
+    ],
+    "miss": 11
+   },
+   {
+    "name": "belakang T4",
+    "path": true,
+    "done": true,
+    "end": [
+     1160,
+     703
+    ],
+    "miss": 10
+   },
+   {
+    "name": "pasangan (T3)",
+    "path": true,
+    "done": true,
+    "end": [
+     921,
+     743
+    ],
+    "miss": 9
+   },
+   {
+    "name": "belakang T3",
+    "path": true,
+    "done": true,
+    "end": [
+     957,
+     499
+    ],
+    "miss": 9
+   },
+   {
+    "name": "tiang antrean",
+    "path": true,
+    "done": true,
+    "end": [
+     639,
+     566
+    ],
+    "miss": 6
+   },
+   {
+    "name": "fadil",
+    "path": true,
+    "done": true,
+    "end": [
+     723,
+     646
+    ],
+    "miss": 9
+   },
+   {
+    "name": "tanaman kiri belakang",
+    "path": true,
+    "done": true,
+    "end": [
+     236,
+     427
+    ],
+    "miss": 9
+   },
+   {
+    "name": "belakang T1",
+    "path": true,
+    "done": true,
+    "end": [
+     262,
+     461
+    ],
+    "miss": 9
+   },
+   {
+    "name": "rara (T1)",
+    "path": true,
+    "done": true,
+    "end": [
+     325,
+     614
+    ],
+    "miss": 8
+   },
+   {
+    "name": "depan T1",
+    "path": true,
+    "done": true,
+    "end": [
+     273,
+     647
+    ],
+    "miss": 9
+   },
+   {
+    "name": "belakang T2",
+    "path": true,
+    "done": true,
+    "end": [
+     375,
+     694
+    ],
+    "miss": 10
+   },
+   {
+    "name": "kursi T2",
+    "path": true,
+    "done": true,
+    "end": [
+     375,
+     863
+    ],
+    "miss": 10
+   },
+   {
+    "name": "tanaman kiri depan",
+    "path": true,
+    "done": true,
+    "end": [
+     241,
+     868
+    ],
+    "miss": 5
+   },
+   {
+    "name": "pintu",
+    "path": true,
+    "done": true,
+    "end": [
+     761,
+     898
+    ],
+    "miss": 8
+   }
+  ],
+  "frames": 2474,
+  "layers": {
+   "1": {
+    "id": "kasir",
+    "base": 386,
+    "frames": 6,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "4": {
+    "id": "etalase-topping",
+    "base": 386,
+    "frames": 21,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "5": {
+    "id": "meja-ambil",
+    "base": 400,
+    "frames": 219,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 2,
+    "blips": 0
+   },
+   "7": {
+    "id": "tempat-sampah",
+    "base": 390,
+    "frames": 60,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 2,
+    "blips": 0
+   },
+   "9": {
+    "id": "meja-t1",
+    "base": 581,
+    "frames": 189,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 2,
+    "blips": 0
+   },
+   "10": {
+    "id": "kursi-depan-t1",
+    "base": 621,
+    "frames": 52,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 2,
+    "blips": 0
+   },
+   "11": {
+    "id": "kursi-belakang-t1",
+    "base": 513,
+    "frames": 74,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "12": {
+    "id": "meja-t2",
+    "base": 799,
+    "frames": 223,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 4,
+    "blips": 0
+   },
+   "13": {
+    "id": "kursi-depan-t2",
+    "base": 839,
+    "frames": 104,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 4,
+    "blips": 0
+   },
+   "14": {
+    "id": "kursi-belakang-t2",
+    "base": 733,
+    "frames": 43,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "15": {
+    "id": "meja-t3",
+    "base": 628,
+    "frames": 169,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 6,
+    "blips": 0
+   },
+   "16": {
+    "id": "kursi-depan-t3",
+    "base": 668,
+    "frames": 91,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 4,
+    "blips": 0
+   },
+   "17": {
+    "id": "kursi-belakang-t3",
+    "base": 558,
+    "frames": 29,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "18": {
+    "id": "meja-t4",
+    "base": 814,
+    "frames": 160,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 2,
+    "blips": 0
+   },
+   "19": {
+    "id": "kursi-depan-t4",
+    "base": 854,
+    "frames": 59,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 1,
+    "blips": 0
+   },
+   "20": {
+    "id": "kursi-belakang-t4",
+    "base": 748,
+    "frames": 60,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "21": {
+    "id": "snow-king",
+    "base": 635,
+    "frames": 152,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 1,
+    "switches": 2,
+    "blips": 0
+   },
+   "22": {
+    "id": "tanaman-kiri-belakang",
+    "base": 412,
+    "frames": 25,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 2,
+    "blips": 0
+   },
+   "23": {
+    "id": "tanaman-kanan-depan",
+    "base": 890,
+    "frames": 50,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "24": {
+    "id": "tanaman-kiri-depan",
+    "base": 886,
+    "frames": 18,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 0,
+    "blips": 0
+   },
+   "25": {
+    "id": "tanaman-kanan-belakang",
+    "base": 440,
+    "frames": 73,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 2,
+    "blips": 0
+   },
+   "26": {
+    "id": "tiang-bawah",
+    "base": 628,
+    "frames": 41,
+    "wrong": 0,
+    "maxShownBehind": 0,
+    "crossings": 0,
+    "switches": 1,
+    "blips": 0
+   }
+  },
+  "fpsWithLogger": 53.7
+ },
+ "points": {
+  "kasir": {
+   "walked": true,
+   "id": "kasir",
+   "verb": "Pesan"
+  },
+  "ambil": {
+   "walked": true,
+   "id": "ambil",
+   "verb": "Cek"
+  },
+  "ambilReady": {
+   "id": "ambil",
+   "verb": "Ambil"
+  },
+  "meja4": {
+   "walked": true,
+   "id": "meja4",
+   "verb": "Duduk"
+  },
+  "meja2": {
+   "walked": true,
+   "id": "meja2",
+   "verb": "Duduk"
+  },
+  "snowking": {
+   "walked": true,
+   "id": "snowking",
+   "verb": "Foto"
+  },
+  "npc": {
+   "rara": {
+    "walked": true,
+    "targetedFacing": [
+     "up"
+    ]
+   },
+   "fadil": {
+    "walked": true,
+    "targetedFacing": [
+     "up"
+    ]
+   },
+   "pasangan": {
+    "walked": true,
+    "targetedFacing": [
+     "up"
+    ]
+   }
+  },
+  "pintu": {
+   "walked": true,
+   "id": "pintu",
+   "verb": "Keluar"
+  },
+  "taps": {
+   "kasir": {
+    "dialog": "Kak Dani: Selamat datang di Mixue! Mau pesan apa hari ini? ♡",
+    "sheet": false,
+    "at": [
+     684,
+     468
+    ]
+   },
+   "ambil": {
+    "dialog": "Staf Mixue: A-01, Twin Topping Milk Tea. Selamat menikmati, Kak!",
+    "sheet": false,
+    "at": [
+     864,
+     486
+    ]
+   },
+   "meja2": {
+    "dialog": "Mejanya kosong dan bersih.",
+    "sheet": false,
+    "at": [
+     378,
+     684
+    ]
+   },
+   "meja4": {
+    "dialog": "Mejanya kosong dan bersih.",
+    "sheet": false,
+    "at": [
+     1152,
+     684
+    ]
+   },
+   "snowking": {
+    "dialog": "Lucu kali si Snow King 😭",
+    "sheet": false,
+    "at": [
+     1278,
+     684
+    ]
+   }
+  }
+ },
+ "camera": {
+  "a05-portrait": {
+   "kasir": {
+    "k": 0.633,
+    "camX": 448,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "ambil": {
+    "k": 0.633,
+    "camX": 501,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "kursi-T2": {
+    "k": 0.633,
+    "camX": 126,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "belakang-T2": {
+    "k": 0.633,
+    "camX": 126,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "kursi-T4": {
+    "k": 0.633,
+    "camX": 843,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "belakang-snowking": {
+    "k": 0.633,
+    "camX": 843,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "depan-snowking": {
+    "k": 0.633,
+    "camX": 843,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "tiang-antrean": {
+    "k": 0.633,
+    "camX": 353,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "tanaman-kiri-depan": {
+    "k": 0.633,
+    "camX": 126,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   },
+   "pintu": {
+    "k": 0.633,
+    "camX": 483,
+    "camY": 40,
+    "viewW": 569,
+    "viewH": 910
+   }
+  },
+  "fpsPortraitHeadless": 60.1,
+  "a05-landscape": {
+   "kasir": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "ambil": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "kursi-T2": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "belakang-T2": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "kursi-T4": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "belakang-snowking": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "depan-snowking": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "tiang-antrean": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "tanaman-kiri-depan": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   },
+   "pintu": {
+    "k": 0.352,
+    "camX": 0,
+    "camY": 0,
+    "viewW": 1536,
+    "viewH": 1024
+   }
+  }
+ }
+}

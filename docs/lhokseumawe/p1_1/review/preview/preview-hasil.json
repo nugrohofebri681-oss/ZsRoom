@@ -1,0 +1,98 @@
+{
+ "cand": "A2",
+ "bg": "art/submissions/mixue-hd/konsep-A2.webp",
+ "results": [
+  {
+   "name": "every interaction stand point reachable from the door with the game blocked()",
+   "pass": true,
+   "info": {
+    "kasir": true,
+    "ambil": true,
+    "meja2": true,
+    "meja4": true,
+    "rara": true,
+    "fadil": true,
+    "pasangan": true,
+    "snowking": true,
+    "pintu": true
+   }
+  },
+  {
+   "name": "standing at each stand point targets that spot (game resolve())",
+   "pass": true,
+   "info": {
+    "kasir": "kasir",
+    "ambil": "ambil",
+    "meja2": "meja2",
+    "meja4": "meja4",
+    "rara": "rara",
+    "fadil": "fadil",
+    "pasangan": "pasangan",
+    "snowking": "snowking"
+   }
+  },
+  {
+   "name": "background is 1536×1024 = world size (1 px = 1 u, no rescale)",
+   "pass": true,
+   "info": {
+    "bg": [
+     1536,
+     1024
+    ],
+    "world": [
+     1536,
+     1024
+    ]
+   }
+  },
+  {
+   "name": "every preview pose is a legal standing point (game blocked())",
+   "pass": true,
+   "info": {
+    "kasir": true,
+    "ambil": true,
+    "depan-meja": true,
+    "belakang-meja": true,
+    "belakang-snowking": true,
+    "samping-tali": true
+   }
+  },
+  {
+   "name": "portrait: at the kasir AND at the pickup both counters are inside the camera",
+   "pass": true,
+   "info": {
+    "kasir": {
+     "kasir": true,
+     "ambil": true,
+     "view": {
+      "k": 0.633,
+      "camX": 448,
+      "camY": 40,
+      "viewW": 569,
+      "viewH": 910
+     }
+    },
+    "ambil": {
+     "kasir": true,
+     "ambil": true,
+     "view": {
+      "k": 0.633,
+      "camX": 501,
+      "camY": 40,
+      "viewW": 569,
+      "viewH": 910
+     }
+    }
+   }
+  },
+  {
+   "name": "?lok=lama still opens the old Mixue with the kit off",
+   "pass": true
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

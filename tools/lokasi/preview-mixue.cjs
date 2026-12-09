@@ -16,8 +16,9 @@ const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/lhokseumawe/p1_1/layo
 const V = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/lhokseumawe/p1_1/validasi-' + CAND + '.json')));
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 
-async function open(browser, srv, vp, mobile) {
-  const p = await browser.newPage({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+const A05_UA = 'Mozilla/5.0 (Linux; Android 14; SM-A055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
+async function open(browser, srv, vp, mobile, dsf = 1) {
+  const p = await browser.newPage({ viewport: vp, deviceScaleFactor: dsf, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA } : {}) });
   p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
   await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object', null, { timeout: 30000 });
@@ -29,6 +30,7 @@ async function open(browser, srv, vp, mobile) {
     img.onload = () => {
       d.img = img;
       d.walk = { l: L.walk[0], t: L.walk[1], r: L.walk[2], b: L.walk[3] };
+      d.area = { l: 126, t: 40, r: 1412, b: 950 };          // camera bounds = the A2 room; height 910 as P1 so the portrait scale (k) is unchanged
       d.openings = L.openings.map(([x, y, w, h]) => ({ x, y, w, h }));
       d.solids = L.solids.map(([x, y, w, h]) => ({ x, y, w, h }));
       d.occ = L.occ.map(o => ({ base: o.base, rects: [o.rect] }));
@@ -42,11 +44,16 @@ async function open(browser, srv, vp, mobile) {
   return p;
 }
 const frames = (p, n = 4) => p.evaluate(n => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
-const place = async (p, [x, y, dir]) => { await p.evaluate(([x, y, dir]) => { P.x = x; P.y = y; P.dir = dir; P.moving = false; dialog = null; }, [x, y, dir]); await frames(p, 30); };
+const place = async (p, [x, y, dir]) => {          // teleport, then wait until the portrait camera has settled on her
+  await p.evaluate(([x, y, dir]) => { P.x = x; P.y = y; P.dir = dir; P.moving = false; dialog = null; }, [x, y, dir]);
+  let last = null; for (let i = 0; i < 40; i++) { await frames(p, 10); const c = await p.evaluate(() => Math.round(ZLok.view.camX) + ',' + Math.round(ZLok.view.camY)); if (c === last) break; last = c; }
+};
 
 (async () => {
   const srv = await serve(), browser = await chromium.launch();
-  const S = V.spots, poses = { kasir: S.kasir.stand, ambil: S.ambil.stand, duduk: S.meja2.seat };
+  // poses: at the kasir, at the pickup, in front of table T2 (front-chair seat, back to camera), behind T2 (back-chair
+  // side, facing camera: table + back chair cover her legs), behind the Snow King statue
+  const S = V.spots, poses = { kasir: S.kasir.stand, ambil: S.ambil.stand, 'depan-meja': S.meja2.seat, 'belakang-meja': [385, 698, 'down'], 'belakang-snowking': [1322, 578, 'down'], 'samping-tali': [637, 560, 'left'] };
 
   // ------------------------------------------------ desktop: reachability with the game's own blocked()
   const p = await open(browser, srv, { width: 1536, height: 900 }, false);
@@ -63,16 +70,19 @@ const place = async (p, [x, y, dir]) => { await p.evaluate(([x, y, dir]) => { P.
     probe[id] = await p.evaluate(() => ZLok.target && ZLok.target.id);
   }
   ok('standing at each stand point targets that spot (game resolve())', Object.entries(probe).every(([k, v]) => v === k), probe);
+  const scale = await p.evaluate(() => ({ bg: [ZLok.defs.mixue.img.naturalWidth, ZLok.defs.mixue.img.naturalHeight], world: [W, H] }));
+  ok('background is 1536×1024 = world size (1 px = 1 u, no rescale)', scale.bg[0] === 1536 && scale.bg[1] === 1024 && scale.world[0] === 1536 && scale.world[1] === 1024, scale);
+  const free = await p.evaluate(P => Object.fromEntries(Object.entries(P).map(([k, [x, y]]) => [k, !blocked(x, y)])), poses);
+  ok('every preview pose is a legal standing point (game blocked())', Object.values(free).every(Boolean), free);
   for (const [n, pos] of Object.entries(poses)) { await place(p, pos); await p.screenshot({ path: path.join(OUT, 'desktop-' + n + '.jpg'), quality: 82 }); }
-  // occlusion: behind the Snow King statue its cut-out covers her (statue base y 635)
-  await place(p, [1322, 578, 'down']); await p.screenshot({ path: path.join(OUT, 'desktop-oklusi-belakang-meja.jpg'), quality: 82 });
 
   // ------------------------------------------------ portrait phone: camera framing
-  const q = await open(browser, srv, { width: 412, height: 915 }, true);
+  const PW = +arg('--pw', 360), PH = +arg('--ph', 800);          // Samsung A05 class (as tools/zila-v2/test-android-a05.cjs)
+  const q = await open(browser, srv, { width: PW, height: PH }, true, 2);
   const frame = {};
   for (const [n, pos] of Object.entries(poses)) {
     await place(q, pos);
-    frame[n] = await q.evaluate(() => { const v = ZLok.view; return { camX: Math.round(v.camX), camY: Math.round(v.camY), viewW: Math.round(v.viewW), viewH: Math.round(v.viewH) }; });
+    frame[n] = await q.evaluate(() => { const v = ZLok.view; return { k: +v.k.toFixed(3), camX: Math.round(v.camX), camY: Math.round(v.camY), viewW: Math.round(v.viewW), viewH: Math.round(v.viewH) }; });
     await q.screenshot({ path: path.join(OUT, 'portrait-' + n + '.jpg'), quality: 82 });
   }
   const kasirC = L.spots.find(s => s.id === 'kasir').rect, ambilC = L.spots.find(s => s.id === 'ambil').rect;
@@ -81,8 +91,17 @@ const place = async (p, [x, y, dir]) => { await p.evaluate(([x, y, dir]) => { P.
   ok('portrait: at the kasir AND at the pickup both counters are inside the camera', both.kasir.kasir && both.kasir.ambil && both.ambil.kasir && both.ambil.ambil, both);
 
   // ------------------------------------------------ landscape phone
-  const r = await open(browser, srv, { width: 915, height: 412 }, true);
+  const r = await open(browser, srv, { width: PH, height: PW }, true, 2);
   for (const [n, pos] of Object.entries(poses)) { await place(r, pos); await r.screenshot({ path: path.join(OUT, 'landscape-' + n + '.jpg'), quality: 82 }); }
+
+  fs.writeFileSync(path.join(OUT, 'kamera-portrait.json'), JSON.stringify(frame, null, 1));
+  // ?lok=lama: the old Mixue (kit off) for comparison, untouched by the preview
+  const o = await browser.newPage({ viewport: { width: 1536, height: 900 } });
+  await o.goto(srv.url + 'index.html?lok=lama'); await o.waitForFunction(() => typeof chooseTravel === 'function', null, { timeout: 30000 }); await o.waitForTimeout(1800);
+  await o.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); });
+  await o.waitForFunction(() => currentMap === 'mixue' && !travelBusy, null, { timeout: 15000 }); await o.waitForTimeout(800);
+  ok('?lok=lama still opens the old Mixue with the kit off', await o.evaluate(() => ZLok.off && !document.body.classList.contains('zl-on')));
+  await o.screenshot({ path: path.join(OUT, 'pembanding-lok-lama.jpg'), quality: 82 });
 
   const errs = [...p.errs, ...q.errs, ...r.errs];
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

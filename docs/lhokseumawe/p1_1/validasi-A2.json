@@ -1,0 +1,115 @@
+{
+ "reachable": 13735,
+ "spots": {
+  "kasir": {
+   "reach": true,
+   "stand": [
+    732,
+    480,
+    "up"
+   ]
+  },
+  "ambil": {
+   "reach": true,
+   "stand": [
+    786,
+    492,
+    "up"
+   ]
+  },
+  "meja2": {
+   "reach": true,
+   "stand": [
+    385,
+    862,
+    "up"
+   ],
+   "seat": [
+    385,
+    862,
+    "up"
+   ],
+   "seatOk": true
+  },
+  "meja4": {
+   "reach": true,
+   "stand": [
+    1150,
+    876,
+    "up"
+   ],
+   "seat": [
+    1150,
+    876,
+    "up"
+   ],
+   "seatOk": true
+  },
+  "rara": {
+   "reach": true,
+   "stand": [
+    318,
+    618,
+    "up"
+   ]
+  },
+  "fadil": {
+   "reach": true,
+   "stand": [
+    726,
+    654,
+    "up"
+   ]
+  },
+  "pasangan": {
+   "reach": true,
+   "stand": [
+    912,
+    744,
+    "up"
+   ]
+  },
+  "snowking": {
+   "reach": true,
+   "stand": [
+    1266,
+    726,
+    "up"
+   ]
+  },
+  "pintu": {
+   "reach": true,
+   "stand": [
+    768,
+    900,
+    "left"
+   ]
+  }
+ },
+ "route": {
+  "kasir": {
+   "bottleneckWidth": 126
+  },
+  "ambil": {
+   "bottleneckWidth": 126
+  },
+  "meja2": {
+   "bottleneckWidth": ">280"
+  },
+  "meja4": {
+   "bottleneckWidth": ">280"
+  },
+  "rara": {
+   "bottleneckWidth": 126
+  },
+  "fadil": {
+   "bottleneckWidth": 126
+  },
+  "pasangan": {
+   "bottleneckWidth": 126
+  },
+  "snowking": {
+   "bottleneckWidth": 126
+  }
+ }
+}

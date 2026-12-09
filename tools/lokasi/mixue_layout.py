@@ -8,7 +8,7 @@ from the chosen layout; nothing here ships in the game.
 
   python3 tools/lokasi/mixue_layout.py      -> docs/lhokseumawe/p1_1/*.jpg + layout-*.json
 """
-import json, math, os
+import copy, json, math, os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
@@ -44,9 +44,11 @@ class Scene:
     def box(s, kind, x, y, w, d, h, top, front, solid=True, label=None, occ=True):
         s.items.append(dict(kind=kind, x=x, y=y, w=w, d=d, h=h, top=top, front=front, label=label))
         if solid: s.solids.append([x, y, w, d])
-        if occ and h >= 40: s.occ.append(dict(base=y + d, rect=[x, y - h, w, d + h]))
+        if occ and h >= 20: s.occ.append(dict(base=y + d, rect=[x, y - h, w, d + h]))
 
-def draw_scene(sc, overlay=False):
+def draw_scene(sc, overlay=False, bare=False):
+    """bare: in-game preview background (no Zila baked in, no title bar)."""
+    if bare: sc = copy.copy(sc); sc.zila = []
     im = Image.new('RGB', (W, H), C['void']); g = ImageDraw.Draw(im, 'RGBA')
     L, T, R, B = sc.room                                     # inner floor rect
     WALL = sc.wallH
@@ -85,6 +87,7 @@ def draw_scene(sc, overlay=False):
             z, px, py = zila(); x, y, _ = a
             im.paste(z, (round(x - px), round(y + 7 - py)), z); g = ImageDraw.Draw(im, 'RGBA')
     if overlay: nav_overlay(im, sc)
+    if bare: return im
     g = ImageDraw.Draw(im, 'RGBA')
     g.rectangle([0, 0, W, 34], fill=(20, 10, 24, 215))
     g.text((14, 17), sc.title + ('  ·  LAYER NAVIGASI' if overlay else '  ·  BLOCKOUT (bukan art final)'), fill=(255, 220, 232), font=font(17), anchor='lm')
@@ -206,13 +209,134 @@ def cand_C():
     sc.paths = [[(1158, 880), (950, 600), (950, 420)], [(880, 430), (370, 430)], [(370, 440), (420, 640)]]
     return sc
 
+def cand_A2():
+    """A revised after the owner review (P1.1b): seats only on the back / front of each table (poses that exist
+    or are approved), organic placement, one-sided queue rope, both counters inside one portrait camera width."""
+    sc = Scene('A2'); sc.title = 'A2 — "Antre lurus" revisi: kursi depan/belakang, tata letak organik, dua konter berdampingan'
+    sc.room = (150, 330, 1386, 900); sc.wallH = 300; sc.door = (690, 846)
+    sc.decor = [lambda g: menuboards(g, 400, 740, 92), lambda g: sign(g, 450, 34, 'MIXUE', 230), lambda g: sign(g, 765, 118, 'AMBIL PESANAN', 210),
+                lambda g: window(g, 178, 350, 118, 140), lambda g: window(g, 1180, 1362, 140, 110),
+                lambda g: g.rectangle([1060, 150, 1150, 330], fill=(226, 198, 196), outline=(170, 120, 120), width=4)]   # staff door
+    sc.box('counter', 430, 322, 290, 64, 56, C['redTop'], C['red'], label='KASIR · ORDER HERE')
+    sc.box('machine', 450, 268, 110, 36, 112, C['steelTop'], C['steel'], solid=False)
+    sc.box('freezer', 590, 272, 130, 36, 88, C['glass'], C['white'], solid=False)
+    sc.box('display', 730, 334, 40, 52, 70, C['glass'], C['white'], label=None)                # topping showcase between the counters
+    sc.box('pickup', 780, 340, 180, 60, 54, C['whiteTop'], C['wood'], label='MEJA AMBIL')       # a step forward: reads as a separate counter
+    sc.box('rack', 795, 290, 150, 30, 96, C['woodTop'], C['wood'], solid=False)                # cup rack behind the pickup
+    sc.box('bin', 976, 360, 30, 30, 40, C['steelTop'], C['steel'])
+    sc.box('rope', 612, 452, 8, 176, 46, C['steelTop'], C['steel'])                           # one rope on the left of the queue lane
+    # tables: chairs on the back (faces camera) and front (back to camera) only
+    table(sc, 205, 515, w=118, d=66, chairs='tb')    # T1 Kak Rara (back seat)
+    table(sc, 330, 735, w=110, d=64, chairs='tb')    # T2 free
+    table(sc, 905, 560, w=124, d=68, chairs='tb')    # T3 couple
+    table(sc, 1095, 750, w=110, d=64, chairs='tb')   # T4 free
+    sc.box('statue', 1290, 585, 60, 50, 100, C['whiteTop'], C['white'], label='SK')
+    plant(sc, 170, 372); plant(sc, 1316, 850); plant(sc, 172, 846); plant(sc, 1200, 400)
+    sc.walk = (175, 400, 1365, 890); sc.openings = [[690, 880, 156, 40]]
+    sc.spots = [dict(id='kasir', name='Kasir (Kak Dani)', verb='Pesan', rect=[570, 330, 140, 56]),
+                dict(id='ambil', name='Meja ambil', verb='Cek / Ambil', rect=[805, 346, 130, 54]),
+                dict(id='meja2', name='Meja kiri bawah (kosong)', verb='Duduk', rect=[330, 735, 110, 64], seat=[385, 862, 'up']),
+                dict(id='meja4', name='Meja kanan bawah (kosong)', verb='Duduk', rect=[1095, 750, 110, 64], seat=[1150, 876, 'up']),
+                dict(id='rara', name='Kak Rara', verb='Sapa', rect=[234, 455, 60, 70]),
+                dict(id='fadil', name='Bang Fadil', verb='Sapa', rect=[652, 470, 50, 90]),
+                dict(id='pasangan', name='Pasangan', verb='Sapa', rect=[935, 500, 64, 150]),
+                dict(id='snowking', name='Snow King', verb='Foto', rect=[1290, 535, 60, 100]),
+                dict(id='pintu', name='Pintu', verb='Keluar', rect=[690, 860, 156, 40])]
+    sc.npcs = [dict(name='Kak Dani', x=640, y=300, pose='stand', col=(214, 38, 54)), dict(name='staf racik', x=870, y=318, pose='stand', col=(214, 38, 54)),
+               dict(name='Kak Rara', x=264, y=503, pose='sit', col=(140, 110, 200)), dict(name='Bang Fadil', x=677, y=548, pose='stand', col=(90, 140, 210)),
+               dict(name='pasangan 1', x=967, y=548, pose='sit', col=(230, 170, 90)), dict(name='pasangan 2', x=967, y=660, pose='sit', col=(110, 170, 150))]
+    sc.solids.append([662, 540, 30, 14])               # Bang Fadil's feet (standing in the queue)
+    sc.zila = [(380, 840, 'up')]
+    sc.paths = [[(768, 880), (740, 640), (720, 450)], [(740, 440), (850, 440)], [(860, 450), (560, 700), (390, 830)]]
+    return sc
+
+# ----------------------------------------------------------------------------------- validation (game rules)
+def blocked(sc, x, y):
+    """kota/zlok.js blocked(): walk rect or an opening, then the feet box (x±15, y-14..y+3) against the solids."""
+    l, t, r, b = sc.walk
+    inside = l < x < r and t < y < b
+    if not inside and not any(o[0] < x < o[0] + o[2] and o[1] < y < o[1] + o[3] for o in sc.openings): return True
+    return any(x + 15 > sx and x - 15 < sx + sw and y + 3 > sy and y - 14 < sy + sh for sx, sy, sw, sh in sc.solids)
+
+def probe_hits(x, y, d, rect):
+    """kota/zlok.js resolve(): a point 52 u in front of the chest (y-18), object rect grown by 25."""
+    fx, fy = x, y - 18
+    fx += {'left': -52, 'right': 52}.get(d, 0); fy += {'up': -52, 'down': 52}.get(d, 0)
+    rx, ry, rw, rh = rect
+    return rx - 25 < fx < rx + rw + 25 and ry - 25 < fy < ry + rh + 25
+
+def validate(sc, step=6):
+    from collections import deque
+    start = (768, 900); seen = {start}; q = deque([start]); parent = {start: None}
+    while q:
+        x, y = q.popleft()
+        for dx, dy in ((step, 0), (-step, 0), (0, step), (0, -step)):
+            n = (x + dx, y + dy)
+            if n in seen or blocked(sc, *n): continue
+            seen.add(n); parent[n] = (x, y); q.append(n)
+    out = {}
+    for sp in sc.spots:
+        best = None
+        for (x, y) in seen:
+            for d in ('up', 'down', 'left', 'right'):
+                if probe_hits(x, y, d, sp['rect']):
+                    dist = abs(x - 768) + abs(y - 900)
+                    if best is None or dist < best[0]: best = (dist, x, y, d)
+        out[sp['id']] = dict(reach=bool(best), stand=best and [best[1], best[2], best[3]])
+        if sp.get('seat'):   # the seat approach (front chair, back to camera) must be reachable and aimed at the table
+            x, y, d = sp['seat']
+            ok = not blocked(sc, x, y) and any(abs(x - a) <= step and abs(y - b) <= step for a, b in seen) and probe_hits(x, y, d, sp['rect'])
+            out[sp['id']].update(seat=sp['seat'], seatOk=ok, stand=[x, y, d])
+    # narrowest point along the door -> kasir -> pickup -> free table route (corridor width for two chibis passing)
+    def span(x, y, dx, dy):
+        n = 0
+        while n < 400 and not blocked(sc, x + dx * (n + 6), y + dy * (n + 6)): n += 6
+        return n
+    def clearance(x, y):       # corridor width at a point: the narrower of the free horizontal / vertical spans (+ body width 30)
+        return min(span(x, y, -1, 0) + span(x, y, 1, 0), span(x, y, 0, -1) + span(x, y, 0, 1)) + 30
+    # widest route (maximin): the best bottleneck from the door to each target, using a clearance disc
+    # (distance to the nearest blocked point, capped) rather than spans that read the wall edge as "narrow"
+    import heapq
+    def disc(x, y):
+        for r in range(6, 126, 6):
+            if any(blocked(sc, x + dx, y + dy) for dx, dy in ((r, 0), (-r, 0), (0, r), (0, -r), (r * .7, r * .7), (-r * .7, r * .7), (r * .7, -r * .7), (-r * .7, -r * .7))):
+                return r
+        return 126
+    cl = {p: disc(*p) for p in seen}
+    def widest(goal):
+        # cells in the doorway and within 40 u of the target are not counted: the doorway is the door, the last
+        # 40 u is the pocket in front of the object itself (it is supposed to be snug)
+        def c(p): return 126 if (p[1] >= 880 or abs(p[0] - goal[0]) + abs(p[1] - goal[1]) <= 40) else cl[p]
+        best = {start: 126}; heap = [(-126, start)]
+        while heap:
+            w, (x, y) = heapq.heappop(heap); w = -w
+            if (x, y) == goal: return w
+            if w < best.get((x, y), -1): continue
+            for dx, dy in ((step, 0), (-step, 0), (0, step), (0, -step)):
+                n = (x + dx, y + dy)
+                if n not in cl: continue
+                nw = min(w, c(n))
+                if nw > best.get(n, -1): best[n] = nw; heapq.heappush(heap, (-nw, n))
+        return 0
+    route = {}
+    for key in ('kasir', 'ambil', 'meja2', 'meja4', 'rara', 'fadil', 'pasangan', 'snowking'):
+        st = out[key]['stand']
+        if not st: route[key] = None; continue
+        n = min(seen, key=lambda q: abs(q[0] - st[0]) + abs(q[1] - st[1]))
+        w = widest(n)
+        route[key] = dict(bottleneckWidth=(2 * w + 30) if w < 126 else '>280')   # free width a body can pass (+ 30 body)
+    return dict(reachable=len(seen), spots=out, route=route)
+
 if __name__ == '__main__':
     summary = {}
-    for f in (cand_A, cand_B, cand_C):
+    for f in (cand_A, cand_B, cand_C, cand_A2):
         sc = f()
         draw_scene(sc).save(os.path.join(OUT, f'kandidat-{sc.name}.jpg'), quality=86)
         draw_scene(sc, overlay=True).save(os.path.join(OUT, f'kandidat-{sc.name}-navigasi.jpg'), quality=86)
         l, t, r, b = sc.walk; floor = (r - l) * (b - t) - sum(w * d for x, y, w, d in sc.solids if t <= y <= b)
+        if sc.name == 'A2': draw_scene(sc, bare=True).save(os.path.join(OUT, 'latar-preview-A2.jpg'), quality=88)
+        val = validate(sc) if sc.name == 'A2' else None
+        if val: json.dump(val, open(os.path.join(OUT, 'validasi-A2.json'), 'w'), indent=1)
         summary[sc.name] = dict(walk=sc.walk, openings=sc.openings, solids=sc.solids, occ=sc.occ, spots=sc.spots, npcs=sc.npcs, floor_free_u2=floor)
     json.dump(summary, open(os.path.join(OUT, 'layout-kandidat.json'), 'w'), indent=1)
     print({k: v['floor_free_u2'] for k, v in summary.items()})

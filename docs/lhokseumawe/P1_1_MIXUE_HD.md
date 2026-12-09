@@ -1,6 +1,6 @@
 # Lhokseumawe District P1.1 — Mixue HD: checkpoint visual
 
-**Status: menunggu persetujuan pemilik.** Belum ada produksi art final. Belum ada brief yang dikirim ke Codex.
+**Status: disetujui pemilik dengan revisi (Layout A → A2, sampel pose Pink 12 frame).** Lanjutan: `P1_1B_MIXUE_A2.md`.
 
 Baseline:
 - `bbf873c` (Draft PR #93);

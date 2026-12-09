@@ -2,9 +2,8 @@
 
 Untuk: **Codex**. Dari: Claude (layout & integrasi).
 
-Status: **siap dikirim** (pemilik mengizinkan brief dan konsep lukis Mixue A dalam
-"P1.1 MIXUE HD: OWNER APPROVAL"). Yang diminta hanya **satu konsep lukis berkualitas tinggi
-untuk ditinjau**. **Jangan memotong layer** dan jangan mengintegrasikan apa pun sebelum
+Status: **DIKIRIM ke Codex** (P1.1c). Pemilik **menyetujui layout A2** (baseline `dc4f8f0`) dan
+mengizinkan produksi **satu konsep lukis berkualitas tinggi untuk ditinjau**. **Jangan memotong layer** dan jangan mengintegrasikan apa pun sebelum
 pemilik menyetujui konsep ini.
 
 ## 1. Referensi wajib
@@ -25,7 +24,7 @@ pemilik menyetujui konsep ini.
 | Gaya | Sama dengan Bedroom V2: HD 2D lukis / HD pixel-art, **top-down oblique** (sudut pandang kamar), garis coklat-plum, cahaya lembut, bayangan lembut di bawah furnitur, furnitur punya volume dan kedalaman. **Bukan** bentuk kotak/blockout sebagai hasil akhir |
 | Warna | Hangat. Merah-pink Mixue sebagai aksen (konter, papan, kursi), **tidak membanjiri** ruangan. Lantai dan dinding netral hangat |
 | Ukuran | **1536×1024 px**, opak, WebP atau PNG. Satu piksel = satu unit dunia |
-| Komposisi | Ikuti blockout A2. Posisi boleh digeser **≤ 12 px** untuk kerapian. Lebih dari itu tulis di `catatan` manifest. **Jangan** memindahkan kasir, meja ambil, tali antre, meja, kursi, atau pintu karena jalurnya sudah divalidasi |
+| Komposisi | Ikuti blockout A2. Posisi boleh digeser **≤ 12 px** untuk kerapian. Pergeseran lebih besar **jangan diterapkan diam-diam**: lukis sesuai A2 dan tulis sebagai *usulan* di `usulan` manifest dan di `CATATAN.md`. **Jangan** memindahkan kasir, meja ambil, tali antre, meja, kursi, atau pintu karena jalurnya sudah divalidasi |
 | Skala | Zila 95 px tinggi (sprite D). Konter 56, meja 36, kursi 26, tanaman 80 (tinggi tampak). Jangan membesarkan furnitur |
 | Kursi | **Hanya di depan dan belakang meja** (tidak ada kursi samping). Sandaran kursi depan cukup tinggi untuk menutupi pinggul orang duduk |
 | Lantai jalan | Area hijau di peta navigasi harus terbaca sebagai lantai kosong: tidak ada karpet bertekstur ramai, kabel, atau benda kecil yang terlihat seperti rintangan |
@@ -33,6 +32,9 @@ pemilik menyetujui konsep ini.
 | Snow King | Patung maskot generik bertema raja salju (mahkota, tongkat es krim). Jangan meniru logo resmi persis |
 | Teks | "MIXUE" di papan dan "AMBIL PESANAN" boleh. Tidak ada teks UI, harga asli, atau QR |
 | Merek | Nuansa toko es krim bertema Mixue, untuk game pribadi. Jangan menyalin logo/maskot resmi piksel demi piksel. Pemilik meninjau branding sebelum rilis publik |
+| Konter & papan | Kasir dan meja ambil harus terbaca sebagai **dua titik berbeda**. Papan menu **tidak padat** dan **tidak tertutup** mesin/freezer: mesin di depan dinding kosong atau di bawah papan, bukan menumpuk di depannya |
+| Lajur antre | Lajur antara tali (x 612) dan etalase (x 730) bebas dekorasi: tidak ada pot, standee, atau tanda lantai yang terlihat seperti rintangan |
+| Tepi benda | Benda di `rancangan-oklusi-A2.jpg` dilukis dengan **tepi bawah dan siluet yang jelas** terhadap lantai (bayangan lembut boleh), supaya nanti bisa dipotong rapi menjadi 25 layer |
 | Privasi | Tanpa wajah orang sungguhan, nama, atau lokasi yang bisa dikenali di poster/jendela |
 
 ## 3. Daftar benda (dari `A2`)
@@ -61,12 +63,18 @@ dimasuki), jendela kanan (x 1180–1362).
 ```text
 art/submissions/mixue-hd/konsep-A2.webp        (1536×1024, satu lukisan utuh)
 art/submissions/mixue-hd/konsep-A2-manifest.json
+art/submissions/mixue-hd/CATATAN.md            (catatan produksi: referensi yang dipakai, pergeseran, usulan, masalah visual yang diketahui)
+art/submissions/mixue-hd/blockout-vs-konsep.png (opsional: blockout A2 dan lukisan berdampingan)
 ```
+
+Kirim lewat branch `codex/art/mixue-a2-konsep` dan **Draft PR**. Tanpa perubahan kode, tanpa menyentuh
+`assets/`, `kota/`, `index.html`, `main`, atau atlas Zila. Berhenti setelah satu konsep.
 
 ```json
 { "id": "mixue-konsep-A2", "src": "art/submissions/mixue-hd/konsep-A2.webp",
   "size": [1536, 1024], "layout": "A2", "people": false,
-  "catatan": "pergeseran > 12 px, kalau ada",
+  "pergeseran": [ { "benda": "tanaman (1200,400)", "dx": 6, "dy": 0 } ],
+  "usulan": [ "pergeseran > 12 px atau perubahan lain, hanya sebagai usulan" ],
   "source": "codex", "approved": false }
 ```
 

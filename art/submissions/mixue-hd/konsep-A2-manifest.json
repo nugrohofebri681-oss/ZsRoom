@@ -1,0 +1,451 @@
+{
+  "id": "mixue-konsep-A2",
+  "src": "art/submissions/mixue-hd/konsep-A2.webp",
+  "size": [
+    1536,
+    1024
+  ],
+  "layout": "A2",
+  "people": false,
+  "pergeseran": [],
+  "usulan": [],
+  "source": "codex",
+  "approved": false,
+  "format": "WebP opak, sRGB",
+  "sha256": "4665edfcf30dcc5c51721946085933db815a4d51e7f1d1e9833f49bfefa990dc",
+  "layoutSource": {
+    "file": "docs/lhokseumawe/p1_1/layout-kandidat.json",
+    "key": "A2",
+    "baseline": "dc4f8f0",
+    "reviewBase": "9d433be",
+    "worldUnitsPerPixel": 1
+  },
+  "penyesuaianVisual": [
+    {
+      "benda": "tiang tali antre",
+      "catatan": "Lebar gambar 12 px pada x 610–622 untuk alas tiang. Sumbu x 616 tetap. Solids A2 tetap 8 u pada x 612."
+    },
+    {
+      "benda": "tiga papan menu",
+      "catatan": "Tinggi gambar 57 px; bagian bawah berhenti di sekitar y 151 agar motif menu tetap di atas mesin. Hanya dekorasi dinding."
+    },
+    {
+      "benda": "jendela, dinding, ambang",
+      "catatan": "Bingkai dan ambang mendapat ketebalan lukis. Ambang pintu tetap pada x 690–846; bidang buka dan lantai A2 tetap."
+    }
+  ],
+  "registrasi": [
+    {
+      "id": "counter-1",
+      "rectA2": [
+        430,
+        266,
+        290,
+        120
+      ],
+      "rectLukis": [
+        430,
+        266,
+        290,
+        120
+      ],
+      "base": 386
+    },
+    {
+      "id": "machine-2",
+      "rectA2": [
+        450,
+        156,
+        110,
+        148
+      ],
+      "rectLukis": [
+        450,
+        156,
+        110,
+        148
+      ],
+      "base": 304
+    },
+    {
+      "id": "freezer-3",
+      "rectA2": [
+        590,
+        184,
+        130,
+        124
+      ],
+      "rectLukis": [
+        590,
+        184,
+        130,
+        124
+      ],
+      "base": 308
+    },
+    {
+      "id": "display-4",
+      "rectA2": [
+        730,
+        264,
+        40,
+        122
+      ],
+      "rectLukis": [
+        730,
+        264,
+        40,
+        122
+      ],
+      "base": 386
+    },
+    {
+      "id": "pickup-5",
+      "rectA2": [
+        780,
+        286,
+        180,
+        114
+      ],
+      "rectLukis": [
+        780,
+        286,
+        180,
+        114
+      ],
+      "base": 400
+    },
+    {
+      "id": "rack-6",
+      "rectA2": [
+        795,
+        194,
+        150,
+        126
+      ],
+      "rectLukis": [
+        795,
+        194,
+        150,
+        126
+      ],
+      "base": 320
+    },
+    {
+      "id": "bin-7",
+      "rectA2": [
+        976,
+        320,
+        30,
+        70
+      ],
+      "rectLukis": [
+        976,
+        320,
+        30,
+        70
+      ],
+      "base": 390
+    },
+    {
+      "id": "queue-8",
+      "rectA2": [
+        612,
+        406,
+        8,
+        222
+      ],
+      "rectLukis": [
+        610,
+        406,
+        12,
+        222
+      ],
+      "base": 628
+    },
+    {
+      "id": "table-9",
+      "rectA2": [
+        205,
+        479,
+        118,
+        102
+      ],
+      "rectLukis": [
+        205,
+        479,
+        118,
+        102
+      ],
+      "base": 581
+    },
+    {
+      "id": "chair-front-10",
+      "rectA2": [
+        244,
+        561,
+        40,
+        60
+      ],
+      "rectLukis": [
+        244,
+        561,
+        40,
+        60
+      ],
+      "base": 621
+    },
+    {
+      "id": "chair-back-11",
+      "rectA2": [
+        244,
+        459,
+        40,
+        54
+      ],
+      "rectLukis": [
+        244,
+        459,
+        40,
+        54
+      ],
+      "base": 513
+    },
+    {
+      "id": "table-12",
+      "rectA2": [
+        330,
+        699,
+        110,
+        100
+      ],
+      "rectLukis": [
+        330,
+        699,
+        110,
+        100
+      ],
+      "base": 799
+    },
+    {
+      "id": "chair-front-13",
+      "rectA2": [
+        365,
+        779,
+        40,
+        60
+      ],
+      "rectLukis": [
+        365,
+        779,
+        40,
+        60
+      ],
+      "base": 839
+    },
+    {
+      "id": "chair-back-14",
+      "rectA2": [
+        365,
+        679,
+        40,
+        54
+      ],
+      "rectLukis": [
+        365,
+        679,
+        40,
+        54
+      ],
+      "base": 733
+    },
+    {
+      "id": "table-15",
+      "rectA2": [
+        905,
+        524,
+        124,
+        104
+      ],
+      "rectLukis": [
+        905,
+        524,
+        124,
+        104
+      ],
+      "base": 628
+    },
+    {
+      "id": "chair-front-16",
+      "rectA2": [
+        947,
+        608,
+        40,
+        60
+      ],
+      "rectLukis": [
+        947,
+        608,
+        40,
+        60
+      ],
+      "base": 668
+    },
+    {
+      "id": "chair-back-17",
+      "rectA2": [
+        947,
+        504,
+        40,
+        54
+      ],
+      "rectLukis": [
+        947,
+        504,
+        40,
+        54
+      ],
+      "base": 558
+    },
+    {
+      "id": "table-18",
+      "rectA2": [
+        1095,
+        714,
+        110,
+        100
+      ],
+      "rectLukis": [
+        1095,
+        714,
+        110,
+        100
+      ],
+      "base": 814
+    },
+    {
+      "id": "chair-front-19",
+      "rectA2": [
+        1130,
+        794,
+        40,
+        60
+      ],
+      "rectLukis": [
+        1130,
+        794,
+        40,
+        60
+      ],
+      "base": 854
+    },
+    {
+      "id": "chair-back-20",
+      "rectA2": [
+        1130,
+        694,
+        40,
+        54
+      ],
+      "rectLukis": [
+        1130,
+        694,
+        40,
+        54
+      ],
+      "base": 748
+    },
+    {
+      "id": "statue-21",
+      "rectA2": [
+        1290,
+        485,
+        60,
+        150
+      ],
+      "rectLukis": [
+        1290,
+        485,
+        60,
+        150
+      ],
+      "base": 635
+    },
+    {
+      "id": "plant-22",
+      "rectA2": [
+        170,
+        292,
+        50,
+        120
+      ],
+      "rectLukis": [
+        170,
+        292,
+        50,
+        120
+      ],
+      "base": 412
+    },
+    {
+      "id": "plant-23",
+      "rectA2": [
+        1316,
+        770,
+        50,
+        120
+      ],
+      "rectLukis": [
+        1316,
+        770,
+        50,
+        120
+      ],
+      "base": 890
+    },
+    {
+      "id": "plant-24",
+      "rectA2": [
+        172,
+        766,
+        50,
+        120
+      ],
+      "rectLukis": [
+        172,
+        766,
+        50,
+        120
+      ],
+      "base": 886
+    },
+    {
+      "id": "plant-25",
+      "rectA2": [
+        1200,
+        320,
+        50,
+        120
+      ],
+      "rectLukis": [
+        1200,
+        320,
+        50,
+        120
+      ],
+      "base": 440
+    }
+  ],
+  "review": {
+    "sizeOk": true,
+    "checkedArtSlots": 25,
+    "edgeContrastFlags": [
+      2,
+      6
+    ],
+    "portraitArtCropWorldWidths": [
+      569
+    ],
+    "comparison": "blockout-vs-konsep.png"
+  }
+}

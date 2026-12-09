@@ -82,7 +82,7 @@ Mode lama `?mixue=p1` tidak berubah (sudah diuji).
 
 | Item | Status | Pemilik |
 |---|---|---|
-| Gambar HD 2D 27 produk | Brief dan issue sudah dikirim (`CODEX_BRIEF_PRODUK_MIXUE.md`) | Codex |
+| Gambar HD 2D 27 produk | Brief (`CODEX_BRIEF_PRODUK_MIXUE.md`) dan issue #101 sudah dikirim | Codex |
 | Pose duduk, makan, dan minum (tangan tanpa produk + anchor `hand`) | Issue #99 | Codex |
 | Harga gerai Lhokseumawe | Masih referensi nasional | Cek langsung oleh owner |
 | 3–13 produk tambahan untuk target 30–40 | Hanya jika ada sumber kedua atau dicek di gerai | Owner / riset |

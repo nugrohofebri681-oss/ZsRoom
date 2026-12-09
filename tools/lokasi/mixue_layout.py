@@ -225,6 +225,11 @@ def cand_A2():
     sc.box('rack', 795, 290, 150, 30, 96, C['woodTop'], C['wood'], solid=False)                # cup rack behind the pickup
     sc.box('bin', 976, 360, 30, 30, 40, C['steelTop'], C['steel'])
     sc.box('rope', 612, 452, 8, 176, 46, C['steelTop'], C['steel'])                           # one rope on the left of the queue lane
+    # P1.1d: the rope runs INTO the screen (176 u deep) and is painted as a thin low line between two posts. A single
+    # cut-out with one base line (628) covered Zila standing beside it. Only the two posts occlude; the low rope line
+    # stays under the characters. Top post keeps cut-out number 8, the bottom post is appended as number 26.
+    sc.occ[-1] = dict(base=456, rect=[610, 404, 12, 52], part='tiang atas')
+    rope_tail = [dict(base=628, rect=[610, 580, 12, 48], part='tiang bawah')]
     # tables: chairs on the back (faces camera) and front (back to camera) only
     table(sc, 205, 515, w=118, d=66, chairs='tb')    # T1 Kak Rara (back seat)
     table(sc, 330, 735, w=110, d=64, chairs='tb')    # T2 free
@@ -232,6 +237,7 @@ def cand_A2():
     table(sc, 1095, 750, w=110, d=64, chairs='tb')   # T4 free
     sc.box('statue', 1290, 585, 60, 50, 100, C['whiteTop'], C['white'], label='SK')
     plant(sc, 170, 372); plant(sc, 1316, 850); plant(sc, 172, 846); plant(sc, 1200, 400)
+    sc.occ.extend(rope_tail)
     sc.walk = (175, 400, 1365, 890); sc.openings = [[690, 880, 156, 40]]
     sc.spots = [dict(id='kasir', name='Kasir (Kak Dani)', verb='Pesan', rect=[570, 330, 140, 56]),
                 dict(id='ambil', name='Meja ambil', verb='Cek / Ambil', rect=[805, 346, 130, 54]),

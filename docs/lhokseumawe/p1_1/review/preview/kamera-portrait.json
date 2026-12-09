@@ -1,0 +1,44 @@
+{
+ "kasir": {
+  "k": 0.633,
+  "camX": 448,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ },
+ "ambil": {
+  "k": 0.633,
+  "camX": 501,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ },
+ "depan-meja": {
+  "k": 0.633,
+  "camX": 126,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ },
+ "belakang-meja": {
+  "k": 0.633,
+  "camX": 126,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ },
+ "belakang-snowking": {
+  "k": 0.633,
+  "camX": 843,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ },
+ "samping-tali": {
+  "k": 0.633,
+  "camX": 353,
+  "camY": 40,
+  "viewW": 569,
+  "viewH": 910
+ }
+}

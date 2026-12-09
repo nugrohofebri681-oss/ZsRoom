@@ -58,7 +58,7 @@ def main():
         below = ImageStat.Stat(im.crop((x, o['base'] + 2, x + w, min(1024, o['base'] + 8)))).mean
         contrast = round(sum(abs(a - b) for a, b in zip(above, below)) / 3, 1)
         occ.append({'n': i, 'base': o['base'], 'rect': o['rect'], 'edgeContrast': contrast})
-        cg.text((6, 6), f'{i}  base {o["base"]}  kontras {contrast}', fill=(255, 220, 232), font=f(13))
+        cg.text((6, 6), f'{i}{" " + o["part"] if o.get("part") else ""}  base {o["base"]}  kontras {contrast}', fill=(255, 220, 232), font=f(13))
         cells.append(cell)
     cols = 5; sheet = Image.new('RGB', (cols * cw, -(-len(cells) // cols) * ch), (20, 12, 20))
     for i, c in enumerate(cells): sheet.paste(c, ((i % cols) * cw, (i // cols) * ch))

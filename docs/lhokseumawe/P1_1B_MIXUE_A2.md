@@ -106,3 +106,25 @@ dari lukisan. Potongan tidak dikerjakan sebelum konsep disetujui.
 2. Claude memasang lukisan itu di preview (`--bg`), mengulang tes §3, dan membandingkan dengan blockout.
 3. Pemilik menilai. Kalau disetujui: potongan layer (§4), lalu brief pose Pink dilepas.
 4. Tidak dikerjakan sekarang: 96 pose, D'Mentai P2, NPC/art toko lain, merge PR #92/#93, `main`.
+
+## 6. P1.1c — A2 disetujui, konsep lukis dikirim ke Codex
+
+- Pemilik **menyetujui layout A2** (baseline `dc4f8f0`). Tidak ada kandidat layout tambahan.
+- Brief `CODEX_BRIEF_MIXUE_KONSEP.md` diperbarui seperlunya: status dikirim, arahan visual pemilik
+  (dua konter jelas, papan menu tidak padat atau tertutup mesin, lajur antre bebas, tepi benda jelas
+  untuk 25 layer), aturan usulan untuk pergeseran > 12 px, `CATATAN.md`, dan branch
+  `codex/art/mixue-a2-konsep`.
+- Tugas Codex: issue #94. Codex hanya membuat `art/submissions/mixue-hd/konsep-A2.webp` + manifest + catatan.
+- Alat review siap dipakai saat kiriman masuk:
+  1. `node tools/lokasi/preview-mixue.cjs --bg art/submissions/mixue-hd/konsep-A2.webp --out docs/lhokseumawe/p1_1/review/preview`
+     untuk Zila sprite D skala asli, desktop/portrait/landscape, jalur dengan `blocked()` game, dan kamera portrait.
+  2. `python3 tools/lokasi/review_konsep.py art/submissions/mixue-hd/konsep-A2.webp` menghasilkan:
+     - `blockout-vs-konsep.jpg`;
+     - `konsep-navigasi.jpg` (lantai jalan, benda solid, dan titik interaksi A2 di atas lukisan);
+     - `oklusi-25.jpg` (lembar 25 potongan dengan garis dasar);
+     - `review-konsep.json` (ukuran + kontras tepi di garis dasar).
+
+     Kontras rendah hanya **petunjuk**: wajar untuk benda yang menempel ke benda lain (kursi belakang
+     ke meja, mesin di belakang konter). Untuk benda yang berdiri di lantai, kontras rendah berarti
+     tepinya perlu dicek.
+- P1.1 **belum selesai**: menunggu konsep lukis dan persetujuan pemilik. Brief pose Pink tetap ditahan.

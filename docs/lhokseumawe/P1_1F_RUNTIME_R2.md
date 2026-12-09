@@ -103,8 +103,35 @@ Semua di bawah ini emulasi Chromium dengan DPR 2 dan UA Android. **Bukan HP fisi
 
 ## 6. Regresi
 
-REGRESI_PLACEHOLDER
+Dijalankan pada cabang ini. Semua lolos:
+
+| Tes | Hasil |
+|---|---|
+| `tools/lokasi/test-mixue-r2.cjs` (baru, R2) | 37/37 |
+| `tools/lokasi/test-mixue.cjs` (P1, kini lewat `?mixue=p1`) | 38/38 |
+| `tools/bedroom-v2/test-bedroom.cjs` | 131/131 |
+| `tools/bedroom-v2/test-interactions.cjs` | 37/37 |
+| `tools/bedroom-v2/zila-d-audit.cjs` | 40/40 |
+| `tools/bedroom-v2/test-rc1.cjs` (dibandingkan dengan worktree `main`; termasuk perjalanan ke semua tujuan dan kecepatan per peta) | 10/10 |
+| `tests/og-room-smoke.cjs`, `tests/og-album.cjs` | lolos |
+| `tools/zila-v2/test-android-a05.cjs` | 14/14 |
+| `python3 tools/zila-v2/zila_lock.py --check` | utuh, 63 file |
+
+Bromo, Bali, Jogja, Sabang, Sanur S02, D'Mentai, dan kamar tidak berubah.
 
 ## 7. Coba di HP
 
-PREVIEW_PLACEHOLDER
+Preview tidak menyentuh `main` atau GitHub Pages produksi. Linknya memakai hash commit, jadi selalu menunjuk versi yang tepat. Link lengkap ada di PR dan di laporan chat.
+
+- Cabang preview: `preview-mixue-r2`, sama dengan kepala `claude/mixue-r2-runtime`.
+- Bentuk link: `https://raw.githack.com/nugrohofebri681-oss/ZsRoom/<hash>/index.html`.
+- Dari kamar, buka pintu lalu pilih **Mixue**.
+- Pembanding: tambahkan `?mixue=p1` (layout P1) atau `?lok=lama` (Mixue lama).
+
+Checklist singkat di HP:
+1. Jalan dari pintu ke kasir, lalu pesan.
+2. Tunggu nomor dipanggil, lalu ambil di meja ambil.
+3. Duduk di T2 atau T4 dan makan.
+4. Jalan di belakang setiap meja, kursi, Snow King, dan tanaman. Zila harus tertutup sesuai bentuk benda, tanpa kotak dan tanpa kedip.
+5. Foto Snow King, lalu keluar lewat pintu.
+6. Putar HP ke landscape, lalu kembali ke portrait.

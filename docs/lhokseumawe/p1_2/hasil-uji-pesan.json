@@ -1,0 +1,390 @@
+[
+ {
+  "name": "catalog data loaded from kota/data/mixue-katalog.js, shop active on R2",
+  "pass": true,
+  "info": {
+   "n": 40,
+   "cats": [
+    "eskrim",
+    "sundae",
+    "shake",
+    "buah",
+    "tehsusu",
+    "tehes",
+    "kopi"
+   ],
+   "shop": true
+  }
+ },
+ {
+  "name": "desktop: kasir opens the catalog after the greeting",
+  "pass": true
+ },
+ {
+  "name": "desktop: movement locked while the catalog is open",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "desktop: category tabs, product cards, panel fits the screen, no sideways scroll",
+  "pass": true,
+  "info": {
+   "tabs": [
+    "Es Krim",
+    "Sundae",
+    "Mi-Shake & Smoothie",
+    "Fruit Tea",
+    "Milk Tea",
+    "Ice Cream Tea",
+    "Coffee"
+   ],
+   "cards": 1,
+   "fits": true,
+   "hscroll": false
+  }
+ },
+ {
+  "name": "desktop: detail: quantity, size and topping change the price (2× Rp16.000; L Rp22.000 + Coconut Jelly Rp2.000)",
+  "pass": true,
+  "info": {
+   "addTxt": "Tambah 2 · Rp32.000",
+   "mtTxt": "Tambah 1 · Rp24.000"
+  }
+ },
+ {
+  "name": "desktop: cart bar shows 3 items, Rp56.000",
+  "pass": true,
+  "info": "3Lihat keranjangRp56.000"
+ },
+ {
+  "name": "desktop: cart lists both lines with options",
+  "pass": true,
+  "info": [
+   "gambar menyusulBoba SundaeRp16.000Rp32.000−2+",
+   "gambar menyusulBrown Sugar Pearl Milk TeaL · +Coconut JellyRp24.000−1+"
+  ]
+ },
+ {
+  "name": "desktop: virtual payment → receipt with queue number → order placed with every item",
+  "pass": true,
+  "info": {
+   "q": "A-01",
+   "ord": {
+    "shop": false,
+    "stage": "ordered",
+    "ticket": "A-01",
+    "tray": [
+     "boba-sundae",
+     "boba-sundae",
+     "brown-sugar-pearl:L+kelapa"
+    ]
+   }
+  }
+ },
+ {
+  "name": "desktop: pickup at the pickup counter, Zila carries the tray",
+  "pass": true
+ },
+ {
+  "name": "desktop: products drawn in Zila's hands while carrying",
+  "pass": true,
+  "info": 3
+ },
+ {
+  "name": "desktop: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "pass": true,
+  "info": {
+   "tv": {
+    "id": "meja2",
+    "verb": "Duduk"
+   },
+   "onTable": {
+    "stage": "eating",
+    "n": 3,
+    "seat": "meja2",
+    "at": [
+     385,
+     862,
+     "up"
+    ],
+    "panel": "Boba Sundae",
+    "img": true
+   }
+  }
+ },
+ {
+  "name": "desktop: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "pass": true,
+  "info": {
+   "acts": [
+    "eat:Boba Sundae",
+    "eat:Boba Sundae",
+    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   ],
+   "end": {
+    "stage": "none",
+    "ate": 1,
+    "table": 0,
+    "consumed": [
+     "boba-sundae",
+     "brown-sugar-pearl"
+    ]
+   }
+  }
+ },
+ {
+  "name": "desktop: no JavaScript errors",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "a05-portrait: kasir opens the catalog after the greeting",
+  "pass": true
+ },
+ {
+  "name": "a05-portrait: movement locked while the catalog is open",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "a05-portrait: category tabs, product cards, panel fits the screen, no sideways scroll",
+  "pass": true,
+  "info": {
+   "tabs": [
+    "Es Krim",
+    "Sundae",
+    "Mi-Shake & Smoothie",
+    "Fruit Tea",
+    "Milk Tea",
+    "Ice Cream Tea",
+    "Coffee"
+   ],
+   "cards": 1,
+   "fits": true,
+   "hscroll": false
+  }
+ },
+ {
+  "name": "a05-portrait: detail: quantity, size and topping change the price (2× Rp16.000; L Rp22.000 + Coconut Jelly Rp2.000)",
+  "pass": true,
+  "info": {
+   "addTxt": "Tambah 2 · Rp32.000",
+   "mtTxt": "Tambah 1 · Rp24.000"
+  }
+ },
+ {
+  "name": "a05-portrait: cart bar shows 3 items, Rp56.000",
+  "pass": true,
+  "info": "3Lihat keranjangRp56.000"
+ },
+ {
+  "name": "a05-portrait: cart lists both lines with options",
+  "pass": true,
+  "info": [
+   "gambar menyusulBoba SundaeRp16.000Rp32.000−2+",
+   "gambar menyusulBrown Sugar Pearl Milk TeaL · +Coconut JellyRp24.000−1+"
+  ]
+ },
+ {
+  "name": "a05-portrait: virtual payment → receipt with queue number → order placed with every item",
+  "pass": true,
+  "info": {
+   "q": "A-01",
+   "ord": {
+    "shop": false,
+    "stage": "ordered",
+    "ticket": "A-01",
+    "tray": [
+     "boba-sundae",
+     "boba-sundae",
+     "brown-sugar-pearl:L+kelapa"
+    ]
+   }
+  }
+ },
+ {
+  "name": "a05-portrait: pickup at the pickup counter, Zila carries the tray",
+  "pass": true
+ },
+ {
+  "name": "a05-portrait: products drawn in Zila's hands while carrying",
+  "pass": true,
+  "info": 3
+ },
+ {
+  "name": "a05-portrait: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "pass": true,
+  "info": {
+   "tv": {
+    "id": "meja2",
+    "verb": "Duduk"
+   },
+   "onTable": {
+    "stage": "eating",
+    "n": 3,
+    "seat": "meja2",
+    "at": [
+     385,
+     862,
+     "up"
+    ],
+    "panel": "Boba Sundae",
+    "img": true
+   }
+  }
+ },
+ {
+  "name": "a05-portrait: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "pass": true,
+  "info": {
+   "acts": [
+    "eat:Boba Sundae",
+    "eat:Boba Sundae",
+    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   ],
+   "end": {
+    "stage": "none",
+    "ate": 1,
+    "table": 0,
+    "consumed": [
+     "boba-sundae",
+     "brown-sugar-pearl"
+    ]
+   }
+  }
+ },
+ {
+  "name": "a05-portrait: no JavaScript errors",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "a05-landscape: kasir opens the catalog after the greeting",
+  "pass": true
+ },
+ {
+  "name": "a05-landscape: movement locked while the catalog is open",
+  "pass": true,
+  "info": 0
+ },
+ {
+  "name": "a05-landscape: category tabs, product cards, panel fits the screen, no sideways scroll",
+  "pass": true,
+  "info": {
+   "tabs": [
+    "Es Krim",
+    "Sundae",
+    "Mi-Shake & Smoothie",
+    "Fruit Tea",
+    "Milk Tea",
+    "Ice Cream Tea",
+    "Coffee"
+   ],
+   "cards": 1,
+   "fits": true,
+   "hscroll": false
+  }
+ },
+ {
+  "name": "a05-landscape: detail: quantity, size and topping change the price (2× Rp16.000; L Rp22.000 + Coconut Jelly Rp2.000)",
+  "pass": true,
+  "info": {
+   "addTxt": "Tambah 2 · Rp32.000",
+   "mtTxt": "Tambah 1 · Rp24.000"
+  }
+ },
+ {
+  "name": "a05-landscape: cart bar shows 3 items, Rp56.000",
+  "pass": true,
+  "info": "3Lihat keranjangRp56.000"
+ },
+ {
+  "name": "a05-landscape: cart lists both lines with options",
+  "pass": true,
+  "info": [
+   "gambar menyusulBoba SundaeRp16.000Rp32.000−2+",
+   "gambar menyusulBrown Sugar Pearl Milk TeaL · +Coconut JellyRp24.000−1+"
+  ]
+ },
+ {
+  "name": "a05-landscape: virtual payment → receipt with queue number → order placed with every item",
+  "pass": true,
+  "info": {
+   "q": "A-01",
+   "ord": {
+    "shop": false,
+    "stage": "ordered",
+    "ticket": "A-01",
+    "tray": [
+     "boba-sundae",
+     "boba-sundae",
+     "brown-sugar-pearl:L+kelapa"
+    ]
+   }
+  }
+ },
+ {
+  "name": "a05-landscape: pickup at the pickup counter, Zila carries the tray",
+  "pass": true
+ },
+ {
+  "name": "a05-landscape: products drawn in Zila's hands while carrying",
+  "pass": true,
+  "info": 3
+ },
+ {
+  "name": "a05-landscape: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "pass": true,
+  "info": {
+   "tv": {
+    "id": "meja2",
+    "verb": "Duduk"
+   },
+   "onTable": {
+    "stage": "eating",
+    "n": 3,
+    "seat": "meja2",
+    "at": [
+     385,
+     862,
+     "up"
+    ],
+    "panel": "Boba Sundae",
+    "img": true
+   }
+  }
+ },
+ {
+  "name": "a05-landscape: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "pass": true,
+  "info": {
+   "acts": [
+    "eat:Boba Sundae",
+    "eat:Boba Sundae",
+    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   ],
+   "end": {
+    "stage": "none",
+    "ate": 1,
+    "table": 0,
+    "consumed": [
+     "boba-sundae",
+     "brown-sugar-pearl"
+    ]
+   }
+  }
+ },
+ {
+  "name": "a05-landscape: no JavaScript errors",
+  "pass": true,
+  "info": []
+ },
+ {
+  "name": "?mixue=p1: no catalog shop (P1 menu kept)",
+  "pass": true
+ },
+ {
+  "name": "extensible: a product added to the data appears in its category with no gameplay change",
+  "pass": true
+ }
+]

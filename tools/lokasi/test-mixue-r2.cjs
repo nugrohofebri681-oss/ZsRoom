@@ -27,7 +27,8 @@ async function open(browser, srv, { vp, mobile = false, dsf = 1, qs = '', video 
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA } : {}),
     ...(video ? { recordVideo: { dir: OUT + 'video/tmp', size: video } } : {}) });
   const p = await ctx.newPage(); p.ctx = ctx;
-  p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
+  p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
+  p.on('response', r => { if (r.status() >= 400 && !/favicon|\/assets\/mixue-hd\/produk\/[a-z0-9-]+\.webp$/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });   // product art: still to come (Codex)
   await p.goto(srv.url + 'index.html' + qs); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(1800);
@@ -288,9 +289,14 @@ function analyse(log, onlyLayers) {
   const pts = report.points;
   pts.kasir = { walked: await go(732, 480, 'up'), ...(await tgt()) };
   await A(p); await finishTalk(p); await p.waitForTimeout(250);
-  const sheetOn = await p.evaluate(() => document.getElementById('zuSheet').classList.contains('on'));
+  // P1.2: the kasir opens the catalog (kota/mixue-pesan.js); order one Boba Sundae through it, paid virtually
+  const sheetOn = await p.evaluate(() => document.getElementById('mxShop').classList.contains('on'));
   await p.screenshot({ path: OUT + 'desktop-kasir-menu.jpg', quality: 84 });
-  await p.evaluate(() => [...document.querySelectorAll('#zuSheet .zuAct')][0].click()); await frames(p, 3); await finishTalk(p);
+  await p.evaluate(() => { ZMixuePesan.add(ZMixuePesan.byId['boba-sundae'], null, [], 1); document.querySelector('.mxTab.on').click(); document.querySelector('.mxBar .mxPrimary').click(); }); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.mxMethod[data-m="qris"]').click()); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await p.waitForSelector('.mxQN', { timeout: 4000 });
+  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await frames(p, 3); await finishTalk(p);
   ok('kasir: walk there, "Pesan", menu, order placed', pts.kasir.walked && pts.kasir.id === 'kasir' && pts.kasir.verb === 'Pesan' && sheetOn && await p.evaluate(() => ZMixue.state.stage === 'ordered'), pts.kasir);
   pts.ambil = { walked: await go(786, 492, 'up'), ...(await tgt()) };
   await A(p); const early = await p.evaluate(() => dialog && dialog[0]); await finishTalk(p);
@@ -298,23 +304,21 @@ function analyse(log, onlyLayers) {
   await p.evaluate(() => { ZDialog.hide && ZDialog.hide(); });
   pts.ambilReady = await tgt();
   await p.screenshot({ path: OUT + 'desktop-ambil-siap.jpg', quality: 84 });
-  const cup = await p.evaluate(() => { const ss = []; const o = X.drawImage; X.drawImage = function (im) { if (im && /mixue/.test(im.src || '') && arguments.length === 5) ss.push([arguments[1], arguments[2]].map(Math.round)); return o.apply(this, arguments); }; try { render(); } finally { X.drawImage = o; } return ss; });
+  const cup = await p.evaluate(() => { const ss = []; const o = X.drawImage; X.drawImage = function (im) { if (im && (im instanceof HTMLCanvasElement || /mixue/.test(im.src || '')) && arguments.length === 5) ss.push([arguments[1], arguments[2]].map(Math.round)); return o.apply(this, arguments); }; try { render(); } finally { X.drawImage = o; } return ss; });
   await A(p); await finishTalk(p);
   ok('pickup counter: "Cek" while waiting (refused), "Ambil" when called, cup drawn on the A2 counter, Zila carries it',
     pts.ambil.id === 'ambil' && /dibikin/.test(early || '') && pts.ambilReady.verb === 'Ambil' && cup.some(([x, y]) => x > 800 && x < 940 && y > 260 && y < 360) && await p.evaluate(() => ZMixue.state.stage === 'carry'), { ...pts.ambil, ready: pts.ambilReady, cup });
   pts.meja4 = { walked: await go(1150, 876, 'up'), ...(await tgt()) };
   pts.meja2 = { walked: await go(385, 862, 'up'), ...(await tgt()) };
   ok('both A2 seats (T2, T4) reachable, facing the table offers "Duduk" with the order', pts.meja2.walked && pts.meja4.walked && pts.meja2.id === 'meja2' && pts.meja4.id === 'meja4' && pts.meja2.verb === 'Duduk' && pts.meja4.verb === 'Duduk', { meja2: pts.meja2, meja4: pts.meja4 });
-  await A(p); await finishTalk(p);
-  await p.waitForFunction(() => mixueSelfieBusy, null, { timeout: 4000 }).catch(() => {});
-  await p.waitForFunction(() => !mixueSelfieBusy && !!dialog, null, { timeout: 8000 }).catch(() => {}); await finishTalk(p);
+  await A(p);   // P1.2: sit, the order goes on the table, the eating panel opens
   await p.waitForFunction(() => mixueEating, null, { timeout: 5000 }).catch(() => {});
   await p.waitForFunction(() => !document.getElementById('vActionNext').disabled, null, { timeout: 9000 }).catch(() => {});
   await p.screenshot({ path: OUT + 'desktop-makan-T2.jpg', quality: 84 });
   await p.click('#vActionNext').catch(() => {});
   await p.waitForFunction(() => !mixueEating && !!dialog, null, { timeout: 9000 }).catch(() => {}); await finishTalk(p); await frames(p, 4);
   const done = await p.evaluate(() => ({ stage: ZMixue.state.stage, ate: ZMixue.state.ate }));
-  ok('order flow end to end on R2: selfie, eating scene, order finished', done.stage === 'none' && done.ate === 1, done);
+  ok('order flow end to end on R2: catalog, virtual payment, pickup, seat, eating scene, order finished', done.stage === 'none' && done.ate === 1, done);
   await go(1150, 876, 'up'); const t4empty = await tgt(); await A(p); const t4line = await p.evaluate(() => dialog && dialog[0]); await finishTalk(p);
   ok('empty-handed at T4: "Lihat" with a real line', t4empty.id === 'meja4' && t4empty.verb === 'Lihat' && /kosong/.test(t4line || ''), { t4empty, t4line });
   pts.snowking = { walked: await go(1266, 726, 'up'), ...(await tgt()) };
@@ -368,7 +372,7 @@ function analyse(log, onlyLayers) {
       // tap-to-walk on every playable point, from the door
       const taps = {};
       for (const [id, x, y] of [['kasir', 640, 358], ['ambil', 870, 373], ['meja2', 385, 767], ['meja4', 1150, 782], ['snowking', 1320, 585]]) {
-        await q.evaluate(id => { if (id === 'ambil') { ZMixue.state.stage = 'ready'; ZMixue.state.item = 'twin'; ZMixue.state.ticket = 1; } }, id);   // the pickup only exists with an order
+        await q.evaluate(id => { if (id === 'ambil') { ZMixue.state.stage = 'ready'; ZMixue.state.tray = [{ product: ZMixuePesan.byId['boba-sundae'], size: null, toppings: [] }]; ZMixue.state.ticket = 1; } }, id);   // the pickup only exists with an order
         await at(q, 768, 900, 'up'); await settle(q);
         const scr = await q.evaluate(([x, y]) => { const v = ZLok.view, r = C.getBoundingClientRect(), sr = shell.getBoundingClientRect(); return { x: sr.left + v.ox + (x - v.camX) * v.k, y: sr.top + v.oy + (y - v.camY) * v.k, top: r.top, bottom: r.bottom }; }, [x, y]);
         let onScreen = scr.y > scr.top && scr.y < scr.bottom && scr.x > 0 && scr.x < 360;
@@ -377,13 +381,13 @@ function analyse(log, onlyLayers) {
           Object.assign(scr, await q.evaluate(([x, y]) => { const v = ZLok.view, sr = shell.getBoundingClientRect(); return { x: sr.left + v.ox + (x - v.camX) * v.k, y: sr.top + v.oy + (y - v.camY) * v.k }; }, [x, y]));
         }
         await q.touchscreen.tap(scr.x, scr.y);
-        await q.waitForFunction(() => !!dialog || document.getElementById('zuSheet').classList.contains('on'), null, { timeout: 9000 }).catch(() => {});
-        taps[id] = await q.evaluate(() => ({ dialog: dialog && dialog[0], sheet: document.getElementById('zuSheet').classList.contains('on'), at: [Math.round(P.x), Math.round(P.y)] }));
-        await q.evaluate(() => { if (document.getElementById('zuSheet').classList.contains('on')) ZUI.sheetApi.close(); });
+        const shopOn = () => document.getElementById('mxShop') && document.getElementById('mxShop').classList.contains('on');
+        await q.waitForFunction(() => !!dialog || document.getElementById('zuSheet').classList.contains('on') || !!document.querySelector('#mxShop.on'), null, { timeout: 9000 }).catch(() => {});
+        taps[id] = await q.evaluate(() => ({ dialog: dialog && dialog[0], sheet: document.getElementById('zuSheet').classList.contains('on') || !!document.querySelector('#mxShop.on'), at: [Math.round(P.x), Math.round(P.y)] }));
         await finishTalk(q); await q.waitForTimeout(300);
-        await q.evaluate(() => { if (document.getElementById('zuSheet').classList.contains('on')) ZUI.sheetApi.close(); });   // kasir: the menu follows the greeting
-        await q.evaluate(() => { ZMixue.state.stage = 'none'; ZMixue.state.item = null; mixueSelected = null; });
-        if (id === 'kasir') await q.screenshot({ path: OUT + tag + '-tap-kasir.jpg', quality: 84 }).catch(() => {});
+        if (id === 'kasir') { await q.waitForFunction(shopOn, null, { timeout: 4000 }).catch(() => {}); taps[id].shop = await q.evaluate(shopOn); await q.screenshot({ path: OUT + tag + '-tap-kasir.jpg', quality: 84 }).catch(() => {}); }
+        await q.evaluate(() => { if (document.querySelector('#mxShop.on')) ZMixuePesan.close(false); });   // kasir: the catalog follows the greeting
+        await q.evaluate(() => { ZMixue.state.stage = 'none'; ZMixue.state.item = null; ZMixue.state.tray = []; mixueSelected = null; });
       }
       ok('A05 portrait: tap-to-walk reaches every playable point and opens it', Object.values(taps).every(t => t.dialog || t.sheet), taps);
       report.points.taps = taps;

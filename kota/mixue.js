@@ -17,10 +17,15 @@ const ZMixue = (() => {
   // R2 (layout A2 + painted interior from art PR #98) is the default on this preview branch;
   // ?mixue=p1 keeps the P1 slice (old art, box occlusion) for comparison, ?lok=lama the pre-kit map.
   const R2 = !/[?&]mixue=p1\b/.test(location.search);
+  // P1.2: with R2 the kasir sells the full catalog (kota/data/mixue-katalog.js via kota/mixue-pesan.js); P1 keeps 3 items
+  const SHOP = R2 && typeof ZMixuePesan === 'object' && ZMixuePesan ? ZMixuePesan : null;
   const pics = {}; for (const k in IMG) { pics[k] = new Image(); pics[k].src = IMG[k]; }
   const KASIR = 'Kak Dani';
   const st = { stage: 'none', item: null, ticket: 0, readyAt: 0, called: false, talked: {}, photo: false, ate: 0, waitMs: 6500 };
   const ticket = () => 'A-' + String(st.ticket).padStart(2, '0');
+  // catalog order: st.tray = one entry per item [{product, size, toppings}], st.table = items standing on the table
+  const orderName = () => SHOP && st.tray.length ? (st.tray.length === 1 ? st.tray[0].product.name : st.tray.length + ' item (' + st.tray[0].product.name + ', …)') : (st.item ? ITEMS[st.item].name : '');
+  Object.assign(st, { tray: [], table: [], seat: null });
   const say = ZLok.say;
 
   // ---------------------------------------------------------------- order flow
@@ -56,26 +61,71 @@ const ZMixue = (() => {
       'Oke kakk, makasihh hehe.',
     ]);
   }
+  function openShop() {
+    SHOP.open({
+      onPaid: placeOrder,
+      onCancel: () => say([KASIR + ': siap, Kak. Kalau udah mau, panggil aja yaa.']),
+    });
+  }
+  function placeOrder(o) {
+    st.ticket = +o.ticket.slice(2); st.called = false; st.item = null;
+    st.tray = []; for (const l of o.lines) for (let i = 0; i < l.qty; i++) st.tray.push({ product: l.product, size: l.size, toppings: l.toppings });
+    st.stage = 'ordered'; st.readyAt = performance.now() + Math.min(12000, 3500 + 1200 * st.tray.length);
+    st.paid = o; mixueSelected = null; mixueOrderCount++;
+    say([
+      KASIR + ': Pembayaran ' + (o.method === 'qris' ? 'QRIS' : 'tunai') + ' diterima, makasih Kak! Nomornya ' + o.ticket + '.',
+      KASIR + ': ditunggu sebentar, nanti dipanggil di meja ambil sebelah kanan ♡',
+      'Oke kakk, makasihh hehe.',
+    ]);
+  }
   function pickUp() {
     if (st.stage === 'ordered') { say(['Masih dibikin... sabar yaa Zila hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
-    st.stage = 'carry'; mixueSelected = st.item;
+    st.stage = 'carry';
+    if (SHOP) {
+      const drinks = st.tray.filter(t => SHOP.catalog.forms[t.product.form].act === 'drink').length;
+      say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yeay, dingin bangett 🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
+      return;
+    }
+    mixueSelected = st.item;
     say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
   }
+  // sit at the table's seat, put the tray on the table, then eat / drink item by item (existing activity panel;
+  // the seated pose sprites come with the Pink pose sample, issue #99)
+  function sit(spot) {
+    const [sx, sy, dir] = spot.seat; P.x = sx; P.y = sy; P.dir = dir; P.moving = false;
+    st.stage = 'eating'; st.seat = spot.id; st.table = st.tray.slice(); st.tray = [];
+    consumeNext();
+  }
+  function consumeNext() {
+    const it = st.table[0];
+    if (!it) { st.stage = 'none'; st.seat = null; st.ate++; say(['Kenyang bangett 😌', '(Pesanannya habis. Masih bisa pesan lagi di kasir.)']); return; }
+    const f = SHOP.catalog.forms[it.product.form], extra = [it.size, ...it.toppings.map(t => '+' + t)].filter(Boolean).join(' ');
+    mixueEating = true;
+    vAction(f.act, f.act === 'drink' ? 'Mmm.. minum dulu yaa' : 'Dimakan dulu ♡', it.product.name + (extra ? ' (' + extra + ')' : ''), () => {
+      mixueEating = false; st.table.shift(); mixueConsumed.add(it.product.id);
+      if (st.table.length) say([f.act === 'drink' ? 'Segerr. Lanjut yang berikutnya ah.' : 'Enak hahaha. Sekarang yang satunya.'], consumeNext); else consumeNext();
+    });
+    const box = document.getElementById('vActionObjects');
+    if (box) { const im = SHOP.image(it.product), img = new Image(); img.className = 'mxActItem'; img.alt = it.product.name;
+      img.src = im instanceof HTMLCanvasElement ? im.toDataURL() : im.src; box.replaceChildren(img); }
+  }
   function eat() {
+    if (SHOP) return;
     const id = st.item; st.stage = 'eating';
     if (!mixueFirstEatDone) { say(['pap dulu dongg'], () => startMixueSelfie(id)); return; }
     startMixueEating(id);
   }
 
   // ---------------------------------------------------------------- spots
-  const isTable = { verb: () => st.stage === 'carry' ? 'Duduk' : 'Lihat', act: () => {
-    if (st.stage === 'carry') eat();
+  const isTable = { verb: () => st.stage === 'carry' ? 'Duduk' : 'Lihat', act: (spot) => {
+    if (st.stage === 'carry' && SHOP && spot && spot.seat) sit(spot);
+    else if (st.stage === 'carry') eat();
     else if (st.stage === 'ordered' || st.stage === 'ready') say(['Pesanannya belum diambil...', 'Ambil dulu di meja ambil sebelah kanan.']);
     else say(['Mejanya kosong dan bersih.', 'Pesan dulu di kasir, baru duduk di sini hehe.']);
   } };
   const spotsP1 = [
     { id: 'kasir', name: 'Kasir Mixue', verb: () => st.stage === 'none' ? 'Pesan' : 'Bicara', x: 560, y: 395, w: 180, h: 85, act: () => {
-      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Mmm... pilih yang mana yaa...'], openMenu);
+      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Mmm... pilih yang mana yaa...'], SHOP ? openShop : openMenu);
       else if (st.stage === 'ordered') say([KASIR + ': ' + ticket() + ' lagi dibuat yaa, Kak. Sebentar lagi!']);
       else if (st.stage === 'ready') say([KASIR + ': ' + ticket() + ' udah siap, ambil di sebelah kanan yaa ♡']);
       else say([KASIR + ': Selamat menikmati, Kak! Mejanya bebas pilih.']);
@@ -152,6 +202,28 @@ const ZMixue = (() => {
   if (occAtlas) occAtlas.src = 'assets/mixue-hd/oklusi-a2-r2.webp';
   const occR2 = OCC_R2.map(([n, base, x, y, w, h, sx, sy, id]) => ({ n, id, base, sprite: { img: occAtlas, sx, sy, w, h, x, y } }));
 
+  // products in Zila's hands (carry) and on the table (eating), drawn from the catalog art
+  const TABLE_TOP = { meja2: { x: 385, y: 752, base: 799 }, meja4: { x: 1150, y: 767, base: 814 } };
+  const itemSize = p => ({ cone: 30, sundae: 28, tall: 34, shake: 34 })[p.form] || 30;
+  function shopActors() {
+    const out = [];
+    if (st.stage === 'carry' && st.tray.length) out.push({ y: P.y + 0.5, draw: () => {
+      if (P.dir === 'up') return;                               // held in front of her, hidden by her back
+      const dx = P.dir === 'left' ? -24 : P.dir === 'right' ? 24 : 18;
+      if (st.tray.length === 1) { const p = st.tray[0].product, s = itemSize(p); X.drawImage(SHOP.image(p), P.x + dx - s / 2, P.y - 32 - s / 2, s, s); return; }
+      const n = st.tray.length, w = 18 + Math.min(n, 3) * 15, tx = P.x + dx * 0.6 - w / 2, ty = P.y - 22;   // a small tray
+      X.save(); X.fillStyle = '#c9506f'; X.strokeStyle = '#5a1f33'; X.lineWidth = 2; X.beginPath(); X.roundRect(tx, ty, w, 7, 3); X.fill(); X.stroke(); X.restore();
+      st.tray.slice(0, 3).forEach((t, i) => { const s = 20; X.drawImage(SHOP.image(t.product), tx + 9 + i * 15 - s / 2 + 7, ty - s + 2, s, s); });
+      if (n > 3) { X.save(); X.font = '900 11px monospace'; X.fillStyle = '#fff'; X.strokeStyle = '#2a1222'; X.lineWidth = 3; X.strokeText('+' + (n - 3), tx + w - 4, ty - 2); X.fillText('+' + (n - 3), tx + w - 4, ty - 2); X.restore(); }
+    } });
+    const T = st.seat && TABLE_TOP[st.seat];
+    if (T && st.table.length) out.push({ y: T.base + 0.5, draw: () => {
+      const n = st.table.length, gap = 26;
+      st.table.forEach((t, i) => { const s = itemSize(t.product) * 0.9, x = T.x + (i - (n - 1) / 2) * gap; X.drawImage(SHOP.image(t.product), x - s / 2, T.y - s, s, s); });
+    } });
+    return out;
+  }
+
   // ---------------------------------------------------------------- location
   const def = ZLok.define({
     id: 'mixue', name: 'Mixue', bg: R2 ? 'assets/mixue-hd/latar-a2-r2.webp' : MIXUE_BG,
@@ -177,25 +249,27 @@ const ZMixue = (() => {
       { base: 856, rects: [[1148, 768, 66, 88]] },
     ],
     spots: spotsP1, nav: mixueInteractables,
-    actors: () => st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
+    actors: () => SHOP ? shopActors() : st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
       const s = 34, dx = P.dir === 'left' ? -26 : P.dir === 'right' ? 26 : 20;
       if (P.dir === 'up') return;                       // held in front of her, hidden by her back
       X.drawImage(pics[st.item], P.x + dx - s / 2, P.y - 50, s, s);
     } }] : [],
     overlay: () => {
-      if (st.stage !== 'ready' || !pics[st.item].complete) return;
+      if (st.stage !== 'ready') return;
+      const readyImg = SHOP ? (st.tray[0] && SHOP.image(st.tray[0].product)) : pics[st.item].complete && pics[st.item];
+      if (!readyImg) return;
       const t = performance.now() / 1000, b = Math.sin(t * 3) * 2;
       const [cx, cy] = R2 ? [870, 318] : [988, 428];          // cup on the pickup counter
-      X.drawImage(pics[st.item], cx - 20, cy - 20 + b, 40, 40);
+      X.drawImage(readyImg, cx - 20, cy - 20 + b, 40, 40);
       X.save(); X.font = '900 18px monospace'; X.textAlign = 'center'; X.lineWidth = 4; X.strokeStyle = '#2a1222'; X.fillStyle = '#ffc2d9';
       X.strokeText(ticket(), cx, cy - 28 + b); X.fillText(ticket(), cx, cy - 28 + b); X.restore();
     },
     tick(dt, now) {
       if (st.stage === 'ordered' && now >= st.readyAt) {
         st.stage = 'ready';
-        ZLok.bark('Nomor ' + ticket() + ', ' + ITEMS[st.item].name + ' sudah siap! ♡', KASIR, 3600);
+        ZLok.bark('Nomor ' + ticket() + ', ' + orderName() + ' sudah siap! ♡', KASIR, 3600);
       }
-      if (st.stage === 'eating' && !mixueEating && !mixueSelfieBusy && mixueSelected === null && mixueConsumed.has(st.item)) {
+      if (!SHOP && st.stage === 'eating' && !mixueEating && !mixueSelfieBusy && mixueSelected === null && mixueConsumed.has(st.item)) {
         st.stage = 'none'; st.ate++; st.item = null;
       }
       // the existing selfie scene ends with a line and a follow-up ("eat:<id>") for the old handler
@@ -208,14 +282,14 @@ const ZMixue = (() => {
       none: st.ate ? 'Udah kenyang, tapi masih bisa pesan lagi hehe.' : 'Mau yang manis-manis. Pesan di kasir dulu.',
       ordered: 'Nunggu dipanggil · nomor ' + ticket(),
       ready: 'Nomor ' + ticket() + ' dipanggil! Ambil di meja kanan.',
-      carry: 'Bawa ' + (st.item ? ITEMS[st.item].name : '') + ' · cari meja.',
-      eating: 'Lagi menikmati ' + (st.item ? ITEMS[st.item].name : '') + '.',
+      carry: 'Bawa ' + orderName() + ' · cari meja.',
+      eating: 'Lagi menikmati ' + (SHOP ? (st.table[0] ? st.table[0].product.name : '') : st.item ? ITEMS[st.item].name : '') + '.',
     })[st.stage],
     steps: () => [
       ['Pesan di kasir', st.ticket > 0], ['Ambil pesanan', st.ate > 0 || st.stage === 'carry' || st.stage === 'eating'],
       ['Makan / minum di meja', st.ate > 0]].concat(R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
     enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; },
-    leave() { if (st.stage !== 'eating') { st.stage = 'none'; st.item = null; } mixueSelected = null; },
+    leave() { if (st.stage !== 'eating') { st.stage = 'none'; st.item = null; st.tray = []; } mixueSelected = null; },
   });
 
   if (def && R2) Object.assign(def, {
@@ -230,5 +304,5 @@ const ZMixue = (() => {
     occ: occR2, spots: spotsR2,
   });
 
-  return { state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2 };
+  return { state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP };
 })();

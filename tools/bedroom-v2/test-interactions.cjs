@@ -18,10 +18,18 @@ const EXPECT = {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = await serve(), browser = await chromium.launch(), errs = [];
   const p = await browser.newPage({ viewport: { width: 1536, height: 1024 }, deviceScaleFactor: 1 });
+  // Deterministic date (P1.4 N1): the three daily goals are picked from the date (room.js pickGoals). On days where
+  // opening the objects in this order completes the third goal at the desk, the "Hari yang manis" moment (a real
+  // feature, kept) opens instead of the desk sheet and the desk check failed depending on the calendar day.
+  // 7 Dec 2026, 10:00 -> goals wardrobe, lamp, tea; tea needs the drink action, so the moment cannot fire mid-run.
+  // Only Date is fixed (timers and performance.now run normally). Override: ZS_TEST_DATE=2026-12-03T10:00:00
+  const DATE = process.env.ZS_TEST_DATE || '2026-12-07T10:00:00';
+  await p.clock.setFixedTime(new Date(DATE));
   p.on('pageerror', e => errs.push(e.message));
   await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof L === 'object' && L.ready && typeof ZV2 === 'object' && ZV2.manifest && typeof ZR === 'object', null, { timeout: 30000 });
   await p.evaluate(() => ZV2.ready); await p.waitForTimeout(1500);
+  console.log('tanggal uji ' + DATE + ' · target harian ' + JSON.stringify(await p.evaluate(() => ZR.goals().map(g => g.id))));
   ok('mode bawaan v2 (sprite D)', await p.evaluate(() => ZCHAR.mode === 'v2' && !(typeof ZF1 === 'object' && ZF1.on)));
   // helpers in page
   await p.evaluate(() => {

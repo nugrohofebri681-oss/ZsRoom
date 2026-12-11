@@ -22,16 +22,18 @@ const ZAksi = (() => {
   }
   const kons = i => (ZItem.def(i.type) || {}).konsumsi;
   function konsumsi(i, ctx, done) {
+    const asal = i.at && i.at.w === 'tangan' ? 'tangan' : 'tas';      // the short form (no reviewed art) puts it back here
     const one = i.qty > 1 ? ZTas.ambilSatu(i) : i;
     ZTas.pindah(one, { w: 'pakai' });
+    const back = it => (asal === 'tangan' ? ZTas.pindah(it, { w: 'tangan' }) : ZTas.simpan(it));
     const s = ctx.permukaan && ZTempat.muat(one, ctx.permukaan.id, ctx.map) ? ctx.permukaan : null;
     return ZKonsumsi.buka(one, {
       kicker: ctx.map === 'room' ? 'Di kamar' : 'Bawaan',
       taruh: s ? 'Taruh di ' + s.name.toLowerCase() : 'Simpan dulu',
-      onTaruh: it => { if (s && ZTempat.taruh(it, s.id, ctx.map)) ZSuara.main('taruh'); else ZTas.simpan(it); done && done(it); },
-      onSelesai: it => {
+      onTaruh: (it, info) => { if (info && info.ringkas) back(it); else if (s && ZTempat.taruh(it, s.id, ctx.map)) ZSuara.main('taruh'); else ZTas.simpan(it); done && done(it); },
+      onSelesai: (it, info) => {
         const k = kons(it);
-        if (k && k.empty === 'cup') { if (s && ZTempat.taruh(it, s.id, ctx.map)) ZSuara.main('taruh'); else ZTas.simpan(it); }
+        if (k && k.empty === 'cup') { if (info && info.ringkas) back(it); else if (s && ZTempat.taruh(it, s.id, ctx.map)) ZSuara.main('taruh'); else ZTas.simpan(it); }
         else ZTas.hapus(it);                                 // a cone is eaten with the ice cream: nothing left
         done && done(it);
       },

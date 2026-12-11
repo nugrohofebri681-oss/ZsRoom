@@ -1,9 +1,12 @@
 # P1.4 — Hasil uji, PoC dan status
 
 Branch `claude/p1_4-inventory` (dari `claude/mixue-integrasi`, PR #104). Status: **Draft, belum di-approve, tidak di-merge.**
-Semua seni close-up di popup masih **ART SEMENTARA** (ditandai di layar): diambil dari frame idle depan sprite Zila V2 yang
-sudah disetujui, sesuai outfit aktif. Ini bukan pose final. Seni final dari Codex menunggu kontrak
-`CODEX_KONTRAK_P1_4.md` disetujui.
+**Aturan Q (workflow seni wajib, `docs/WORKFLOW_SENI.md`).** Pemain hanya melihat popup animasi yang seninya dibuat Codex untuk aktivitas itu dan lolos review Claude. Sampai seni itu ada, setiap aksi berjalan dalam **bentuk ringkas**:
+- state tetap berubah persis sama;
+- satu baris muncul di bar dialog dan ada suara pelan;
+- tidak ada gambar dipaksakan.
+
+Close-up stand-in (frame idle V2 dan item yang digeser) **hanya untuk uji engine internal** (`?seni=sementara`), berlabel "ART SEMENTARA · uji internal". Video dan lembar kontak di bawah adalah bukti **engine**, bukan visual final.
 
 ## 1. Status per fase
 
@@ -21,7 +24,7 @@ sudah disetujui, sesuai outfit aktif. Ini bukan pose final. Seni final dari Code
 
 | Suite | Hasil |
 |---|---|
-| `tools/inti/test-inventory.cjs` (baru) | **27/27** |
+| `tools/inti/test-inventory.cjs` (baru) | **33/33** (A–H engine dengan stand-in, Q1–Q6 yang dilihat pemain) |
 | `tools/lokasi/test-mixue.cjs` | 38/38 |
 | `tools/lokasi/test-mixue-r2.cjs` | 37/37 |
 | `tools/lokasi/test-mixue-pesan.cjs` | 42/42 |
@@ -68,6 +71,14 @@ Isi test-inventory, per bagian:
   - Panel muat di layar, tanpa scroll horizontal.
   - Target sentuh minimal 36 px di tas dan minimal 40 px di popup; tombol tutup 44 px.
 
+- **Q. Apa yang dilihat pemain** (tanpa `?seni=`).
+  - Belum ada adegan yang lolos review, jadi minum dari tas berjalan ringkas: satu sedotan (100% → 80%), lalu baris "Segerr (sisa 80%)", suara sedotan, dan barang kembali ke tas. Popup tidak terbuka.
+  - Kado, lipstik, camilan Oyen dan bunga mengubah state yang sama tanpa popup, dan stand-in tidak pernah digambar.
+  - Meja Mixue memakai bentuk ringkas lewat adaptor P1.3.
+  - Dengan manifest fixture berstatus `lolos`, pemutar memainkan frame berurutan idle → angkat → minum → turun. Item digambar di anchor tangan dan jari di atasnya, lalu level turun.
+  - Adegan berstatus `review` hanya muncul di `?seni=review`.
+  - Outfit tanpa frame mendapat bentuk ringkas, tidak pernah dipinjami outfit lain.
+
 ## 3. Performa
 
 | Kondisi | FPS |
@@ -82,10 +93,11 @@ Angka FPS tiap kali jalan sedikit berbeda (run sebelumnya: popup landscape 53).
 
 ## 4. Bukti visual
 
-- Video PoC (desktop 1280×720, gameplay asli): `docs/p1_4/video/p1_4-poc.mp4`.
+- Video PoC engine (desktop 1280×720, `?seni=sementara`): `docs/p1_4/video/p1_4-poc.mp4`.
   Dibuat ulang dengan `node tools/inti/demo-p1_4.cjs`.
 - Lembar kontak: `docs/p1_4/bukti/kontak-p1_4.jpg`.
-- Bukti per uji: `docs/p1_4/bukti/*.jpg`, `hasil-uji-inventory.json`.
+- Bukti per uji: `docs/p1_4/bukti/*.jpg`, `hasil-uji-inventory.json`. Untuk mode pemain: `q-pemain-minum.jpg` dan `q-pemutar-frame.jpg`.
+- Audit seni semua interaksi semua peta: `docs/p1_4/AUDIT_SENI_INTERAKSI.md`. Workflow: `docs/WORKFLOW_SENI.md`.
 
 ## 5. Regresi lama (paket terpisah, tanpa seni)
 

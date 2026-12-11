@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // P1.4 PoC demo recording (desktop 1280x720, Playwright Chromium, real game page). Not a test: a walkthrough video.
 //   node tools/inti/demo-p1_4.cjs     -> docs/p1_4/video/p1_4-poc.mp4  + docs/p1_4/bukti/kontak-p1_4.jpg (contact sheet)
+//   default ?seni=sementara: an ENGINE walkthrough, stand-ins marked "ART SEMENTARA · uji internal" (players never see them).
+//   SENI=review node tools/inti/demo-p1_4.cjs  records the same flow with the Codex frames under review (visual review).
 // Flow: bag in the bedroom -> Mixue: pick up a paid order -> door "bawa pulang" -> home -> bag shows the Mixue items with
 // source -> drink the L milk tea a few sips (popup) -> "Simpan dulu" (40 %) -> gift -> lipstick -> cat treat -> put things
 // on the tea table -> cone (jilat) -> sundae (sendok).
@@ -17,7 +19,8 @@ const snap = async (p, label) => { const f = VID + 'tmp/k' + String(shots.length
   const srv = await serve(ROOT), browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: VID + 'tmp', size: { width: 1280, height: 720 } } });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
+  // SENI=review: record a Codex delivery under review in the game
+  await p.goto(srv.url + 'index.html?seni=' + (process.env.SENI || 'sementara')); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof ZTasUI === 'object' && typeof ZMixueToko === 'object' && ZV2.manifest && typeof chooseTravel === 'function', null, { timeout: 30000 });
   await p.waitForTimeout(1500);
   const travel = async to => { await p.evaluate(to => { if (typeof vEnd === 'function') vEnd(); openTravelMenu(); chooseTravel(to); }, to); await p.waitForFunction(to => currentMap === to && !travelBusy, to, { timeout: 20000 }); await p.waitForTimeout(700); };

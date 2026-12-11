@@ -162,8 +162,8 @@ const ZMixue = (() => {
     const id = st.seat, i = T.meja.items(id).indexOf(it); if (i >= 0) it = T.meja.take(id, i);
     st.hand = it; st.stage = 'eating'; mixueSelected = null;
     T.makan.open(it, {
-      onPut: () => { st.hand = null; T.meja.put(id, [it]); st.stage = 'seated'; tableSheet('Taruh dulu, nanti dilanjut.'); },
-      onDone: () => {
+      onPut: (_, info) => { st.hand = null; T.meja.put(id, [it]); st.stage = 'seated'; if (info) info.shown = true; tableSheet(info && info.ringkas ? info.line : 'Taruh dulu, nanti dilanjut.'); },
+      onDone: (_, info) => { if (info) info.shown = true;
         st.hand = null; st.stage = 'seated'; mixueConsumed.add(it.product.id); st.ate++;
         const f = FORMS[it.product.form];
         if (f.empty === 'cup') { ZTas.ubah(it, { level: 0 }); T.meja.put(id, [it]); } else ZTas.hapus(it);   // a cone is eaten whole

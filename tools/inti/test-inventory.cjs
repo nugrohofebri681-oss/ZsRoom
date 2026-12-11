@@ -15,21 +15,25 @@
 //   G. inventory UI: desktop, A05 portrait 360x800 and landscape 800x360 (emulated, not a physical phone): fits, touch
 //      targets, category filter, detail, actions; screenshots
 //   H. performance: FPS in the room with placed items and with the popup open (desktop, and A05 emulation CPU x4)
+//   Q. owner rule Q: sections A-H test the popup ENGINE with stand-ins (?seni=sementara). Q tests what players get: no
+//      reviewed art -> short form, no popup, no stand-in; reviewed frames (fixture) play frame by frame with item + finger
+//      layers; a delivery under review only in ?seni=review; an outfit without frames never borrows another
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/p1_4/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 400) : '')); };
 const A05_UA = 'Mozilla/5.0 (Linux; Android 14; SM-A055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
 const report = {};
 const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
-async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, clear = true } = {}) {
+async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, clear = true, seni = 'sementara', manifest = null } = {}) {
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA } : {}) });
+  if (manifest) await ctx.route('**/assets/popup/manifest.json', r => r.fulfill({ json: manifest }));   // test fixture only, never committed
   // a save written before the page runs (a reload would otherwise save the live inventory over it on pagehide)
   await ctx.addInitScript(() => { const d = sessionStorage.getItem('__inject'); if (d) { sessionStorage.removeItem('__inject'); localStorage.setItem('zsroom-tas-v1', d); } });
   const p = await ctx.newPage(); p.ctx = ctx; p.errs = [];
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
-  await p.goto(srv.url + 'index.html'); if (clear) { await p.evaluate(() => localStorage.clear()); await p.reload(); }
+  await p.goto(srv.url + 'index.html' + (seni ? '?seni=' + seni : '')); if (clear) { await p.evaluate(() => localStorage.clear()); await p.reload(); }
   await ready(p); return p;
 }
 async function ready(p) {
@@ -285,6 +289,74 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
   await p.screenshot({ path: OUT + 'h-kamar-barang.jpg', quality: 86 });
   report.fpsDesktop = { room10placed: +fps.toFixed(1), popup: +fpsPop.toFixed(1), heapMB: heap };
   ok('H performance: desktop room with 10+ placed items and with the popup open >= 55 fps; A05 emulation (CPU x4) room / popup measured', fps >= 55 && fpsPop >= 55, report);
+
+  // ------------------------------------------------------------- Q. owner rule Q: what PLAYERS see (no ?seni=)
+  // no reviewed art yet -> no popup, no stand-in drawing; every verb still works in its short form
+  const pl = await page(browser, srv, { seni: null });
+  await pl.evaluate(() => { window.__bust = 0; const b = ZDekat.bust; ZDekat.bust = function () { window.__bust++; return b.apply(this, arguments); }; });
+  await travel(pl, 'mixue'); await travel(pl, 'room');
+  const q0 = await pl.evaluate(() => { const t = ZTas.buat('mixue.brown-sugar-pearl', { size: 'L', src: { map: 'mixue', ticket: 'A-07' } }); return { mode: ZSeni.mode, scenes: ['konsumsi-sedotan', 'konsumsi-jilat', 'konsumsi-sendok', 'buka-kado', 'makeup-lipstik', 'kucing-camilan', 'bunga-cium'].map(id => ZSeni.boleh(id)), uid: t.uid }; });
+  // through the real bag UI
+  await pl.click('#tasBtn'); await pl.waitForTimeout(400);
+  await pl.evaluate(u => ZTasUI.el.querySelector('.tasItem[data-uid="' + u + '"]').click(), q0.uid); await frames(pl, 2);
+  await pl.evaluate(() => ZTasUI.el.querySelector('.tasActs [data-act="minum"]').click()); await frames(pl, 4);
+  const q1 = await pl.evaluate(u => { const i = ZTas.cari(u); return { lvl: i.level, at: i.at.w, popup: ZPopup.isOpen, opened: ZPopup.stats.opened, dialog: dialog && dialog[0], sfx: ZSuara.log.slice(-3) }; }, q0.uid);
+  await pl.screenshot({ path: OUT + 'q-pemain-minum.jpg', quality: 86 });
+  while (await pl.evaluate(() => !!dialog)) { await pl.keyboard.press('KeyE'); await frames(pl, 2); }
+  ok('Q1 player mode: no scene has reviewed art yet, so the drink runs in the short form: one sip (100 -> 80 %), a line in the dialog bar, the straw sound, back in the bag; no popup opens',
+    q0.mode === 'pemain' && q0.scenes.every(b => !b) && Math.abs(q1.lvl - 0.8) < 1e-6 && q1.at === 'tas' && !q1.popup && q1.opened === 0 && /sisa 80%/.test(q1.dialog || '') && q1.sfx.includes('sedot'), { q0, q1 });
+  const q2 = await pl.evaluate(() => {
+    const say = () => { const d = dialog && dialog[0]; dialog = null; di = 0; return d; }, r = {};
+    const gift = ZTas.tas(i => i.type === 'hadiah.kado-kecil')[0]; r.gift = ZAksi.jalankan(gift, 'buka'); r.giftCond = ZTas.cari(gift.uid).cond; r.clip = ZTas.tas(i => i.type === 'koleksi.jepit-pita').length; r.l1 = say();
+    M.done.lip = false; r.lip = ZAksi.jalankan(ZTas.tas(i => i.type === 'makeup.lipstik')[0], 'pakai'); r.lipOn = M.done.lip; r.l2 = say();
+    P.x = 948; P.y = 640; return r; });
+  await frames(pl, 4);
+  const q3 = await pl.evaluate(() => {
+    const say = () => { const d = dialog && dialog[0]; dialog = null; di = 0; return d; }, t = ZTas.tas(i => i.type === 'alat.camilan-oyen')[0], n = t.qty, r = {};
+    r.cat = ZAksi.jalankan(t, 'berikan'); r.qty = [n, (ZTas.cari(t.uid) || { qty: 0 }).qty]; r.l3 = say();
+    r.flower = ZAksi.jalankan(ZTas.tas(i => i.type === 'bunga.buket-mawar')[0], 'cium'); r.l4 = say();
+    return Object.assign(r, { opened: ZPopup.stats.opened, bust: window.__bust, busy: vBusy() }); });
+  ok('Q2 player mode: gift opens (clip added), lipstick saved, Oyen gets a treat (one less), flowers smell: same state changes in the short form, still no popup and the stand-in close-up is never drawn',
+    q2.gift && q2.giftCond === 'dibuka' && q2.clip === 1 && q2.lip && q2.lipOn && q3.cat && q3.qty[1] === q3.qty[0] - 1 && q3.flower && q3.opened === 0 && q3.bust === 0 && !q3.busy && [q2.l1, q2.l2, q3.l3, q3.l4].every(Boolean), { q2, q3 });
+  // the Mixue table in player mode (P1.3 adapter): one spoonful in the short form, the cup back on the table, a line on the sheet
+  const q4 = await pl.evaluate(() => { const it = ZTas.buat('mixue.oreo-sundae', { size: 'M' }); let put = null; const ok = ZMixueToko.makan.open(it, { onPut: (x, info) => { put = info; if (info) info.shown = true; } }); return { ok, lvl: it.level, put, popup: ZPopup.isOpen, opened: ZPopup.stats.opened }; });
+  ok('Q3 player mode at a shop table: the P1.3 consume adapter runs the short form (one spoonful, onPut with the line), no popup', q4.ok && Math.abs(q4.lvl - 0.8) < 1e-6 && q4.put && q4.put.ringkas && /sisa 80%/.test(q4.put.line) && !q4.popup && q4.opened === 0, q4);
+  report.pemainErrs = pl.errs;
+  ok('Q4 player mode: no page errors / 404s', pl.errs.length === 0, pl.errs.slice(0, 3));
+  await pl.ctx.close();
+
+  // reviewed art plays, frame by frame, with the item layer and the finger layer over it (fixture manifest, test only)
+  const D = 'assets/kamar/', fx = { approved: false, scenes: { 'konsumsi-sedotan': { status: 'lolos', kanvas: [480, 360], fps: 12, item: 'layer', itemUkuran: 120,
+    fase: { angkat: [0, 525], minum: [525, 1510], turun: [1510, 2100] },
+    outfits: { original: { dir: D, frames: { idle: ['makeup-blush.webp'], angkat: ['makeup-brush.webp', 'makeup-brush.webp'], minum: ['makeup-concealer.webp', 'makeup-concealer.webp'], turun: ['makeup-cushion.webp'] },
+      jari: { angkat: ['makeup-liner.webp', 'makeup-liner.webp'], minum: ['makeup-liner.webp', 'makeup-liner.webp'], turun: ['makeup-liner.webp'] },
+      tangan: { angkat: [[200, 250], [210, 200]], minum: [[220, 140], [220, 140]], turun: [[200, 250]] } } } },
+    'buka-kado': { status: 'review', kanvas: [480, 360], fps: 12, item: 'dalam-frame', fase: { buka: [0, 2600] }, outfits: { original: { dir: D, frames: { idle: ['makeup-blush.webp'], buka: ['makeup-powder.webp'] } } } } } };
+  const fr = {};
+  for (const mode of [null, 'review']) {
+    const f = await page(browser, srv, { seni: mode, manifest: fx });
+    await f.evaluate(() => { window.__bust = 0; const b = ZDekat.bust; ZDekat.bust = function () { window.__bust++; return b.apply(this, arguments); };
+      window.__drawn = []; const d = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (this.canvas.closest && this.canvas.closest('#zpPopup') && im && im.src) window.__drawn.push(im.src.split('/').pop()); return d.apply(this, arguments); };
+      const gi = ZItem.gambar; ZItem.gambar = function () { if (ZPopup.isOpen) window.__drawn.push('ITEM'); return gi.apply(this, arguments); }; });
+    await f.waitForFunction(() => ZSeni.manifest && ZSeni.manifest.scenes, null, { timeout: 5000 });
+    const r = await f.evaluate(() => ({ sedotan: ZSeni.boleh('konsumsi-sedotan'), kado: ZSeni.boleh('buka-kado') }));
+    const t = await f.evaluate(() => ZTas.buat('mixue.lemonade', { size: 'M' }).uid);
+    await f.evaluate(u => ZAksi.jalankan(ZTas.cari(u), 'minum'), t); await f.waitForTimeout(400);
+    await f.evaluate(() => { window.__drawn.length = 0; ZKonsumsi.langkah(); }); await f.waitForTimeout(2300);
+    r.seq = await f.evaluate(() => { const s = []; for (const x of window.__drawn) if (s[s.length - 1] !== x) s.push(x); return s; });
+    r.lvl = await f.evaluate(u => ZTas.cari(u).level, t); r.bust = await f.evaluate(() => window.__bust);
+    if (!mode) await f.screenshot({ path: OUT + 'q-pemutar-frame.jpg', quality: 86 });
+    await f.evaluate(() => ZPopup.tutup());
+    // outfit she wears without delivered frames: never shown in another outfit -> short form
+    r.black = await f.evaluate(u => { L.outfit = 'black'; const o = ZPopup.stats.opened; ZAksi.jalankan(ZTas.cari(u) || ZTas.buat('mixue.lemonade', { size: 'M' }), 'minum'); const out = { boleh: ZSeni.boleh('konsumsi-sedotan'), popup: ZPopup.isOpen, opened: ZPopup.stats.opened - o }; L.outfit = 'original'; dialog = null; return out; }, t);
+    r.errs = f.errs; fr[mode || 'pemain'] = r; await f.ctx.close();
+  }
+  const sq = fr.pemain.seq.join(' ');
+  ok('Q5 reviewed scene (status "lolos") plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn',
+    fr.pemain.sedotan && /makeup-brush\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-concealer\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-cushion\.webp/.test(sq) && sq.indexOf('makeup-brush') < sq.indexOf('makeup-concealer') && sq.indexOf('makeup-concealer') < sq.indexOf('makeup-cushion') && Math.abs(fr.pemain.lvl - 0.8) < 1e-6 && fr.pemain.bust === 0 && !fr.pemain.errs.length, fr.pemain);
+  ok('Q6 a delivery under review (status "review") is hidden from players and plays only in ?seni=review; an outfit without delivered frames gets the short form, never another outfit',
+    !fr.pemain.kado && fr.review.kado && fr.review.sedotan && !fr.pemain.black.boleh && !fr.pemain.black.popup && fr.pemain.black.opened === 0, { pemain: { kado: fr.pemain.kado, black: fr.pemain.black }, review: { kado: fr.review.kado } });
 
   fs.writeFileSync(OUT + 'hasil-uji-inventory.json', JSON.stringify({ when: new Date().toISOString(), note: 'A05 = Chromium emulation (360x800 / 800x360, touch, Android UA, CPU x4). Not a physical phone.', results, report }, null, 1));
   const fail = results.filter(r => !r.pass).length;

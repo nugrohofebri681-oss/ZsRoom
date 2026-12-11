@@ -14,7 +14,8 @@ async function open(browser, srv, vp, mobile, dsf = 1, qs = '') {
   p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
   // a failed load counts as an error (P1.3: all 40 products have art, PR #103)
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
-  await p.goto(srv.url + 'index.html' + qs); await p.evaluate(() => localStorage.clear()); await p.reload();
+  // popup engine test: stand-ins allowed (owner rule Q)
+  await p.goto(srv.url + 'index.html' + (qs ? qs + '&' : '?') + 'seni=sementara'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object', null, { timeout: 30000 }); await p.waitForTimeout(1600);
   await p.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); });
   await p.waitForFunction(() => currentMap === 'mixue' && !travelBusy, null, { timeout: 15000 }); await p.waitForTimeout(500);

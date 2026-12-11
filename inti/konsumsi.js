@@ -9,8 +9,9 @@
  *   ZKonsumsi.buka(inst, { onLangkah(level, inst), onTaruh(inst), onSelesai(inst), taruh: 'Taruh di meja', kicker })
  *   ZKonsumsi.langkah()  .taruh()  .tutup()  .item  .sibuk  .isOpen
  *
- * Art: the item art at its current stage (state art when delivered, stand-in otherwise) and Zila's close-up
- * (inti/dekat.js). Delivered popup frames replace the stand-in per scene id 'konsumsi-<tool>'.
+ * Art (owner rule Q): the popup plays only with reviewed Codex frames for scene 'konsumsi-<tool>' and the outfit she
+ * wears (inti/seni.js), the item drawn by the engine at the frame's hand anchor. Without them players get the short
+ * form (ringkas: one step, a line, a sound). The stand-in close-up (inti/dekat.js) plays only in ?seni=sementara.
  */
 const ZKonsumsi = (() => {
   'use strict';
@@ -34,6 +35,14 @@ const ZKonsumsi = (() => {
     bg(g);
     const i = cur; if (!i) return;
     const k = kons(i), p = a.p == null ? 0 : a.p, T = tool(i);
+    if (ZSeni.siap('konsumsi-' + k.tool)) {                    // reviewed Codex frames: the hand holds the item layer
+      const lvl = a.s.lvl != null ? a.s.lvl : i.level, bb = ZItem.bbox(i), sc = ZSeni.scene('konsumsi-' + k.tool);
+      ZSeni.gambar(g, 'konsumsi-' + k.tool, now, a, { w: W, h: H, ms: T.ms, item: (g2, x, y, kk) => {
+        const size = (sc.itemUkuran || 512) * kk;
+        ZItem.gambar(g2, i, x - ((bb[0] + bb[2]) / 2) * size, y - bb[3] * size, size, 'detail', { level: lvl });
+      } });
+      return;
+    }
     // phase curve: 0 rest -> 1 at the mouth, over the timeline (up 0..0.25, hold 0.25..0.72, down 0.72..1)
     const up = a.p == null ? 0 : p < 0.25 ? ease(p / 0.25) : p < 0.72 ? 1 : 1 - ease((p - 0.72) / 0.28);
     const breathe = 1 + Math.sin(now / 900) * 0.004, lean = up * 4;
@@ -55,7 +64,7 @@ const ZKonsumsi = (() => {
     if (!ZItem.gambar(g, i, bx, by, size, 'detail', { level: lvl })) { g.fillStyle = '#f0c9d4'; g.fillRect(bx + 40, by + 30, 48, 90); }
     g.restore();
     if (k.tool === 'sendok') spoon(g, a, p, pt, ix, iy, size, bb, lvl);
-    if (!ZDekat.seni('konsumsi-' + k.tool)) ZDekat.label(g, W, 'ART SEMENTARA · pose & tangan dari Codex');
+    if (!ZDekat.seni('konsumsi-' + k.tool)) ZDekat.label(g, W, 'ART SEMENTARA · uji internal');
   }
   function spoon(g, a, p, pt, ix, iy, size, bb, lvl) {
     const cupTop = [ix, iy - (bb[3] - bb[1]) * size * 0.75], mouth = [pt.mulut[0] + 2, pt.mulut[1] + 4];
@@ -106,8 +115,23 @@ const ZKonsumsi = (() => {
   }
   function taruh() { if (!cur || (api && api.sibuk)) return; const it = cur; tutup('taruh'); cb.onTaruh && cb.onTaruh(it); }
   function tutup(why) { if (!cur) return; const a = cur; cur = null; ZPopup.tutup(why === 'taruh' || why === 'selesai' ? 'selesai' : 'batal'); return a; }
+  // the short form for players while the scene has no reviewed art: one step, a line, a sound, no picture
+  function ringkas(i, c) {
+    const k = kons(i), T = tool(i), n = k.steps || 5;
+    if (i.level == null) i.level = 1;
+    const from = i.level, to = Math.max(0, Math.round((from - 1 / n) * n) / n), idx = n - Math.round(from * n), last = to <= 0;
+    ZTas.ubah(i, { level: to }); c.onLangkah && c.onLangkah(to, i);
+    ZSuara.main(last && k.tool === 'jilat' ? 'gigit' : T.sfx);
+    const info = { ringkas: true, shown: false, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋')
+      : T.line[Math.min(T.line.length - 1, idx)] + ' (sisa ' + Math.round(to * 100) + '%)' };
+    if (last) c.onSelesai && c.onSelesai(i, info); else c.onTaruh && c.onTaruh(i, info);
+    if (!info.shown) ZSeni.ucap(info.line);
+    return true;
+  }
   function buka(inst, callbacks = {}) {
     if (!inst) return false;
+    if (!ZSeni.boleh('konsumsi-' + kons(inst).tool)) return ringkas(inst, callbacks);
+    ZSeni.muat('konsumsi-' + kons(inst).tool);
     cur = inst; cb = callbacks;
     if (cur.level == null) cur.level = 1;
     const T = tool(inst);

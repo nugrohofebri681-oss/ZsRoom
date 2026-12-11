@@ -68,7 +68,21 @@ assets/popup/<sceneId>/<outfit>/
 Badan/kepala per outfit, tangan + item dipakai bersama:
 - Frame terdiri dari layer `badan` (per outfit) ditambah layer `lengan` (per outfit, karena lengan baju) ditambah `jari` (bersama).
 - Bila sebuah adegan tidak bisa dipisah dengan rapi, kirim satu outfit dulu.
-- Mesin memilih folder `<outfit>` sesuai `L.outfit`. Bila outfit itu belum ada, adegan memakai stand-in dan menampilkan label "ART SEMENTARA". **Outfit tidak pernah diganti diam-diam.**
+- Mesin memilih folder `<outfit>` sesuai `L.outfit`. Bila outfit itu belum ada, **pemain mendapat bentuk ringkas** (state berubah, satu baris dialog, suara pelan, tanpa gambar). Stand-in hanya tampil di uji internal `?seni=sementara`. **Outfit tidak pernah diganti diam-diam.**
+
+### 3.5 Review dan status (workflow wajib, `docs/WORKFLOW_SENI.md`)
+- Setiap adegan di manifest punya `status`. Kiriman Codex selalu `review`; Claude mengubahnya menjadi `lolos` atau `revisi` setelah review.
+- Sertakan per adegan: `kanvas`, `fps`, `item`, `fase` (ms, sama dengan tabel §3.4), `itemUkuran` (tinggi item dalam px kanvas, untuk `item:"layer"`), dan per outfit `dir`, `frames`, `jari`, `tangan` (satu titik per frame, **termasuk `idle`**).
+- Gerbang teknis: `python3 tools/inti/review_seni.py <sceneId>` harus 0 FAIL. Yang diperiksa:
+  - ukuran;
+  - alpha;
+  - tepi kiri, atas dan kanan tidak terpotong (bawah boleh terpotong untuk close-up dada);
+  - 6–12 frame per fase;
+  - timing sama dengan engine;
+  - anchor dan jari.
+  Catatan "kepala meloncat" wajib dijelaskan atau diperbaiki.
+- Review visual di game dengan `?seni=review` mengikuti daftar periksa `docs/WORKFLOW_SENI.md` §4. Revisi diminta di PR atau issue batch, dengan frame dan alasannya.
+- `approved` tetap `false`; hanya pemilik yang mengubahnya.
 
 ### 3.4 Adegan PoC dan timing (ms, dari mesin)
 | sceneId | Fase | Cue state (mesin) |

@@ -5,6 +5,7 @@
  *   ZDekat.titik(cx, top, k) -> { mulut, tanganKanan, tanganKiri, dagu }   points in stage coordinates
  *   ZDekat.seni(sceneId) -> delivered close-up art for that scene + the current outfit, or null
  *
+ * Players never see this stand-in: inti/seni.js only lets it play in the internal test mode (?seni=sementara).
  * ART SEMENTARA: until Codex delivers the close-up popup art (docs/p1_4/CODEX_KONTRAK_P1_4.md §3), the stand-in is
  * her own approved front idle frame from the V2 atlas (kamar/zila-v2.js), unchanged: same face, hair, clips,
  * proportions, outfit. It is only scaled and moves as a whole (a lean of a few px, a slow breath), never redrawn.
@@ -15,8 +16,6 @@ const ZDekat = (() => {
   const CROP = [0, 8, 256, 226];                 // x, y, w, h in the 256 x 272 front frame: hair top .. below the hands
   const PT = { mulut: [128, 135], dagu: [128, 146], tanganKanan: [86, 200], tanganKiri: [170, 200] };   // measured on the front idle frame
   const cache = new Map();
-  let manifest = null;
-  fetch('assets/popup/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { manifest = m; }).catch(() => {});
   const outfit = () => (typeof L === 'object' && L.outfit) || 'original';
   function frame(o) {
     let c = cache.get(o); if (c) return c.ok ? c.cv : null;
@@ -47,6 +46,6 @@ const ZDekat = (() => {
     g.fillStyle = 'rgba(255,250,243,0.9)'; g.beginPath(); g.roundRect(w - tw - 18, 8, tw + 10, 15, 7); g.fill();
     g.fillStyle = '#8f3558'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(text, w - tw - 13, 16); g.restore();
   }
-  const seni = id => (manifest && manifest.scenes && manifest.scenes[id] && (manifest.scenes[id].outfits || {})[outfit()]) || null;
-  return { bust, titik, seni, label, CROP, PT, outfit, get delivered() { return manifest; } };
+  const seni = id => (ZSeni.siap(id) ? ZSeni.art(id) : null);      // reviewed art for this outfit, else null (stand-in, tests only)
+  return { bust, titik, seni, label, CROP, PT, outfit };
 })();

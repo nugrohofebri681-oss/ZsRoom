@@ -31,7 +31,8 @@ async function open(browser, srv, { vp, mobile = false, dsf = 1, video = null })
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
-  await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
+  // popup engine test: stand-ins allowed (owner rule Q)
+  await p.goto(srv.url + 'index.html?seni=sementara'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object' && typeof ZMixueToko === 'object' && ZV2.manifest, null, { timeout: 30000 });
   await p.waitForTimeout(1200);
   await p.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); });

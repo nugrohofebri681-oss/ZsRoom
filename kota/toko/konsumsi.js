@@ -14,7 +14,7 @@ ZToko.Konsumsi = function (cfg) {
     const inst = ZTas.adopsi(item);
     ZTas.pindah(inst, { w: 'pakai' });
     return ZKonsumsi.buka(inst, { kicker: cfg.kicker || 'Di meja', taruh: 'Taruh di meja',
-      onLangkah: l => cb.onStep && cb.onStep(l, inst), onTaruh: it => cb.onPut && cb.onPut(it), onSelesai: it => cb.onDone && cb.onDone(it) });
+      onLangkah: l => cb.onStep && cb.onStep(l, inst), onTaruh: (it, info) => cb.onPut && cb.onPut(it, info), onSelesai: (it, info) => cb.onDone && cb.onDone(it, info) });
   }
   return { open, close: () => ZKonsumsi.tutup(), step: () => ZKonsumsi.langkah(), put: () => ZKonsumsi.taruh(),
     get item() { return ZKonsumsi.item; }, get busy() { return ZKonsumsi.sibuk; }, get isOpen() { return ZKonsumsi.isOpen; } };

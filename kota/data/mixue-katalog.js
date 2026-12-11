@@ -29,12 +29,14 @@ const MIXUE_KATALOG = (() => {
     { id: 'kopi', name: 'Coffee', note: 'Kopi dingin' },
   ],
 
-  // forms drive what Zila holds / what stands on the table and which action plays (eat / drink)
+  // forms drive what Zila holds / what stands on the table and how it is consumed (P1.3, kota/toko/konsumsi.js):
+  // tool jilat = lick, sendok = spoon, sedotan = straw; steps = how many licks / spoonfuls / sips;
+  // empty: 'cup' leaves packaging for the bin, 'habis' = nothing left (the cone is eaten too)
   forms: {
-    cone: { hold: 'hand', act: 'eat', label: 'cone' },
-    sundae: { hold: 'hand', act: 'eat', label: 'cup sundae + sendok' },
-    tall: { hold: 'hand', act: 'drink', label: 'gelas tinggi + sedotan' },
-    shake: { hold: 'hand', act: 'drink', label: 'gelas shake + sedotan lebar' },
+    cone: { hold: 'hand', act: 'eat', label: 'cone', tool: 'jilat', steps: 4, empty: 'habis' },
+    sundae: { hold: 'hand', act: 'eat', label: 'cup sundae + sendok', tool: 'sendok', steps: 5, empty: 'cup' },
+    tall: { hold: 'hand', act: 'drink', label: 'gelas tinggi + sedotan', tool: 'sedotan', steps: 5, empty: 'cup' },
+    shake: { hold: 'hand', act: 'drink', label: 'gelas shake + sedotan lebar', tool: 'sedotan', steps: 5, empty: 'cup' },
   },
 
   toppings: [

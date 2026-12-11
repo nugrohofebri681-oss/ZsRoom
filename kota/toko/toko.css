@@ -1,0 +1,129 @@
+/* ZToko shop UI: catalog / cart / payment (kota/toko/katalog.js) and the eat / drink panel (kota/toko/konsumsi.js).
+   Shared by every shop. Tokens from kamar/ui.css (--zu-*). Mobile first. */
+.tkShop{position:absolute;inset:0;z-index:8800;display:none;align-items:center;justify-content:center;font-family:var(--zu-sans);color:var(--zu-ink)}
+.tkShop.on{display:flex}
+.tkShop:before{content:"";position:absolute;inset:0;background:#120a16c4;backdrop-filter:blur(2px)}
+.tkPanel{position:relative;display:flex;flex-direction:column;width:min(96%,760px);height:min(94%,860px);background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));
+  border:3px solid var(--zu-edge);box-shadow:0 0 0 2px var(--zu-line),0 18px 60px #000a;border-radius:16px;overflow:hidden}
+body.zl-portrait .tkPanel,body.zr-touch .tkPanel{width:100%;height:100%;border-radius:0;border-width:0;box-shadow:none}
+
+.tkHead{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid var(--zu-line2);background:#1f1226cc}
+.tkHeadT{flex:1;min-width:0}
+.tkKicker{font:700 10px/1 var(--zu-mono);letter-spacing:.16em;color:var(--zu-rose2)}
+.tkTitle{font-size:19px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkBack,.tkX{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--zu-line2);background:var(--zu-well);color:var(--zu-ink);font:700 22px/1 var(--zu-sans);cursor:pointer}
+.tkBack[hidden]{display:none}
+.tkBack:focus-visible,.tkX:focus-visible,.tkShop button:focus-visible{outline:3px solid var(--zu-gold);outline-offset:2px}
+
+.tkBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 16px;-webkit-overflow-scrolling:touch}
+.tkBar{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--zu-line2);background:#1a0f20f2}
+.tkBarHint{font-size:12px;color:var(--zu-dim);text-align:center;padding:10px 0}
+
+.tkTabs{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:12px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px;
+  background:linear-gradient(180deg,var(--zu-bg1) 80%,#0000);scrollbar-width:none}
+.tkTabs::-webkit-scrollbar{display:none}
+.tkTab{flex:none;padding:9px 14px;border-radius:999px;border:2px solid var(--zu-line2);background:var(--zu-well);color:var(--zu-soft);font:700 13px var(--zu-sans);cursor:pointer;white-space:nowrap}
+.tkTab.on{background:var(--zu-rose);border-color:var(--zu-rose2);color:#2a1222}
+.tkNote{font-size:12px;color:var(--zu-dim);margin:2px 2px 10px}
+.tkNote b{color:var(--zu-soft)}
+
+.tkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:620px){.tkGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tkCard{display:flex;flex-direction:column;text-align:left;padding:0;border:2px solid var(--zu-line2);border-radius:14px;background:var(--zu-well);color:inherit;cursor:pointer;overflow:hidden;font:inherit}
+.tkCard:active{transform:scale(.98)}
+.tkCardInfo{display:flex;flex-direction:column;gap:4px;padding:8px 10px 10px;flex:1}
+.tkName{font-weight:800;font-size:14px;line-height:1.2}
+.tkDesc{font-size:12px;line-height:1.3;color:var(--zu-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tkCardFoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+.tkPrice{font-weight:800;color:var(--zu-rose2);font-size:14px}
+.tkPlus{width:28px;height:28px;border-radius:9px;background:var(--zu-rose);color:#2a1222;font:900 20px/28px var(--zu-sans);text-align:center}
+
+.tkThumb{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 60%,#fff5f9 0,#f6dce7 60%,#e9c3d4 100%);display:flex;align-items:center;justify-content:center}
+.tkThumb img{width:86%;height:86%;object-fit:contain}
+.tkThumb.big{width:min(62vw,240px);margin:12px auto 0;border-radius:18px;border:2px solid var(--zu-line2)}
+.tkThumb.sm{width:56px;flex:none;border-radius:10px}
+.tkStubTag{display:none;position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:6px;background:#3a1f2fcc;color:#fff;font:700 9px var(--zu-mono);letter-spacing:.04em}
+.tkThumb.stub .tkStubTag{display:block}
+.tkThumb.sm .tkStubTag{display:none}
+.tkThumb.stub img{opacity:.75}
+
+.tkRef{font-size:11px;color:var(--zu-dim);margin:14px 2px 0;line-height:1.4}
+
+.tkDetail{display:flex;flex-direction:column;gap:12px}
+.tkDInfo{text-align:center}
+.tkDName{font-size:20px;font-weight:900}
+.tkDDesc{font-size:14px;color:var(--zu-soft);margin-top:4px}
+.tkDMeta{font-size:11px;color:var(--zu-dim);margin-top:6px}
+.tkOpts{display:flex;flex-direction:column;gap:12px}
+.tkOptL{font:700 11px var(--zu-mono);letter-spacing:.1em;color:var(--zu-rose2);text-transform:uppercase;margin-bottom:6px}
+.tkSeg,.tkChips{display:flex;flex-wrap:wrap;gap:8px}
+.tkSegB,.tkChip{min-height:40px;padding:8px 12px;border-radius:12px;border:2px solid var(--zu-line2);background:var(--zu-well);color:var(--zu-soft);font:700 13px var(--zu-sans);cursor:pointer}
+.tkSegB.on,.tkChip.on{border-color:var(--zu-rose2);background:#5a2b47;color:#fff}
+.tkStep{display:inline-flex;align-items:center;gap:6px;background:var(--zu-well);border:2px solid var(--zu-line2);border-radius:12px;padding:3px}
+.tkStepB{width:38px;height:38px;border:0;border-radius:9px;background:#3b2443;color:var(--zu-ink);font:900 20px var(--zu-sans);cursor:pointer}
+.tkStepB:disabled{opacity:.35;cursor:default}
+.tkStepN{min-width:26px;text-align:center;font-weight:900}
+.tkStep.sm .tkStepB{width:32px;height:32px}
+
+.tkPrimary{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--zu-rose2),var(--zu-rose));color:#2a1222;font:900 15px var(--zu-sans);cursor:pointer;box-shadow:0 3px 0 var(--zu-rose3)}
+.tkPrimary:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.tkPrimary.cart{display:flex;align-items:center;gap:10px;padding:0 16px;text-align:left}
+.tkPrimary.cart span:nth-child(2){flex:1}
+.tkCartN{min-width:26px;height:26px;border-radius:13px;background:#2a1222;color:var(--zu-rose2);font:900 13px/26px var(--zu-sans);text-align:center}
+
+.tkLines{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tkLine{display:flex;align-items:center;gap:10px;padding:8px;border:2px solid var(--zu-line2);border-radius:12px;background:var(--zu-well)}
+.tkLineMid{flex:1;min-width:0}
+.tkSum{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:10px 4px;border-top:1px dashed var(--zu-line2);font-size:14px}
+.tkSum b{font-size:18px;color:var(--zu-rose2)}
+.tkEmpty{text-align:center;color:var(--zu-dim);padding:40px 0}
+
+.tkPay{text-align:center;padding-top:16px}
+.tkPayT{font-size:12px;color:var(--zu-dim)}
+.tkPayN{font-size:30px;font-weight:900;color:var(--zu-rose2);margin:4px 0 16px}
+.tkMethods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tkMethod{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;border:2px solid var(--zu-line2);background:var(--zu-well);color:var(--zu-ink);font:inherit;cursor:pointer;text-align:left}
+.tkMethod b{font-size:16px}
+.tkMethod span{font-size:11px;color:var(--zu-dim)}
+.tkMethod.on{border-color:var(--zu-rose2);background:#4a2440}
+.tkQr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;font-size:11px;color:var(--zu-dim)}
+.tkQr canvas{width:132px!important;height:132px!important;border-radius:10px;border:4px solid #fff}
+
+.tkReceipt{margin:16px auto 0;max-width:420px;background:var(--zu-paper);color:var(--zu-paper-ink);border-radius:14px;padding:16px 16px 12px;text-align:center;box-shadow:0 6px 0 #0004}
+.tkOk{font-weight:900;color:#2f8a5a}
+.tkQL{font:700 11px var(--zu-mono);letter-spacing:.14em;margin-top:10px;color:var(--zu-paper-acc)}
+.tkQN{font:900 46px/1.1 var(--zu-mono);color:var(--zu-paper-acc)}
+.tkRLines{margin-top:10px;border-top:2px dashed #d9a9bf;padding-top:8px;text-align:left;font-size:13px}
+.tkRLine{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.tkRLine.tot{font-weight:900;border-top:1px solid #e7c3d3;margin-top:4px;padding-top:6px}
+.tkReceipt .tkRef{color:#7a5568}
+
+@media (prefers-reduced-motion:reduce){.tkCard:active{transform:none}}
+#vActionObjects .tkActItem{width:min(26vw,112px);height:auto;object-fit:contain;filter:drop-shadow(0 4px 0 #0003)}
+
+/* eat / drink panel (kota/toko/konsumsi.js) */
+.tkEat{position:absolute;inset:0;z-index:8800;display:none;align-items:center;justify-content:center;font-family:var(--zu-sans);color:var(--zu-ink)}
+.tkEat.on{display:flex}
+.tkEat:before{content:"";position:absolute;inset:0;background:#120a16b0}
+.tkEatPanel{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(92%,420px);max-height:96%;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));border:3px solid var(--zu-edge);box-shadow:0 0 0 2px var(--zu-line),0 18px 60px #000a;border-radius:16px}
+.tkEatHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tkEatName{font-size:18px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkEatSize{flex:none;font:700 11px var(--zu-mono);color:var(--zu-rose2)}
+.tkEatArt{display:block;width:100%;max-width:300px;aspect-ratio:1;height:auto;margin:0 auto;min-height:0;flex:1 1 auto;object-fit:contain;background:radial-gradient(circle at 50% 60%,#fbe6ee 0,#f2cfdc 62%,transparent 63%)}
+.tkEatLine{min-height:1.3em;text-align:center;font-size:14px;color:var(--zu-dim)}
+.tkLevel{height:10px;border-radius:6px;background:var(--zu-well);border:1px solid var(--zu-line2);overflow:hidden}
+.tkLevel i{display:block;height:100%;background:linear-gradient(90deg,var(--zu-rose),var(--zu-rose2));transition:width .5s}
+.tkEatBtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.tkEatBtns .tkGhost{min-height:50px;border-radius:14px;border:2px solid var(--zu-line2);background:var(--zu-well);color:var(--zu-ink);font:800 14px var(--zu-sans);cursor:pointer}
+.tkEatBtns .tkGhost[hidden]{display:none}
+.tkEatBtns .tkGhost[hidden]+.tkPrimary{grid-column:1/-1}
+.tkEat button:focus-visible{outline:3px solid var(--zu-gold);outline-offset:2px}
+@media (orientation:landscape) and (max-height:520px){
+  .tkEatPanel{display:grid;grid-template-columns:minmax(0,46%) 1fr;grid-template-rows:auto 1fr auto auto;width:min(94%,640px);column-gap:14px;row-gap:8px}
+  .tkEatArt{grid-row:1/5;grid-column:1;max-height:calc(100vh - 60px);width:auto;max-width:100%}
+  .tkEatHead,.tkEatLine,.tkLevel,.tkEatBtns{grid-column:2}.tkEatLine{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.tkLevel i{transition:none}}
+/* the table seen up close in the table sheet (kota/mixue.js tableArt) */
+.zuArt canvas.tkTableArt{object-fit:contain;background:#fbeaf0}

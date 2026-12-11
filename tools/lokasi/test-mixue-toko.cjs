@@ -31,7 +31,8 @@ async function open(browser, srv, { vp, mobile = false, dsf = 1, video = null })
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
-  await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
+  // popup engine test: stand-ins allowed (owner rule Q)
+  await p.goto(srv.url + 'index.html?seni=sementara'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object' && typeof ZMixueToko === 'object' && ZV2.manifest, null, { timeout: 30000 });
   await p.waitForTimeout(1200);
   await p.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); });
@@ -274,7 +275,7 @@ const clean = a => Object.values(a.bad).every(v => v === 0);
       await at(p, 385, 862, 'up'); await frames(p, 2); await A(p);
       await p.waitForFunction(() => !ZMixue.state.slide && ZUI.sheetApi.open, null, { timeout: 5000 });
       await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="makan-0"]').click()); await frames(p, 2);
-      const r = { tool: await p.evaluate(() => document.getElementById('mxEat').dataset.tool), levels: [], put: null, after: null };
+      const r = { tool: await p.evaluate(() => ZPopup.id.replace('konsumsi-', '')), levels: [], put: null, after: null };
       // two steps, put it on the table, pick it up again, finish
       for (let i = 0; i < 2; i++) { await p.waitForFunction(() => !ZMixueToko.makan.busy); await p.evaluate(() => ZMixueToko.makan.step()); await p.waitForFunction(() => !ZMixueToko.makan.busy); r.levels.push(await p.evaluate(() => ZMixueToko.makan.item.level)); }
       if (r.levels.length === 2) await p.screenshot({ path: OUT + 'konsumsi-' + r.tool + '.jpg', quality: 84 });
@@ -329,16 +330,16 @@ const clean = a => Object.values(a.bad).every(v => v === 0);
     const sheet = await fits('#zuSheet .zuCard') || await fits('#zuSheet');
     await p.screenshot({ path: OUT + tag + '-meja.jpg', quality: 84 });
     await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="makan-1"]').click()); await p.waitForTimeout(400);
-    const eat = await fits('#mxEat .tkEatPanel');
+    const eat = await fits('#zpPopup .zpCard');
     await p.evaluate(() => ZMixueToko.makan.step()); await p.waitForFunction(() => !ZMixueToko.makan.busy); await p.waitForTimeout(500);
     await p.screenshot({ path: OUT + tag + '-minum.jpg', quality: 84 });
     // tap the real buttons (touch on the phone): put down, then finish everything
     const tap = async sel => { if (mobile) await p.tap(sel); else await p.click(sel); await frames(p, 2); };
-    await tap('#mxEat .tkGhost'); await p.waitForFunction(() => ZUI.sheetApi.open);
+    await tap('#zpPopup [data-act="taruh"]'); await p.waitForFunction(() => ZUI.sheetApi.open);
     for (let g = 0; g < 2; g++) {
       await p.waitForFunction(() => ZUI.sheetApi.open && !!document.querySelector('#zuActs .zuAct[data-act="makan-0"]'));
       await tap('#zuActs .zuAct[data-act="makan-0"]');
-      for (let i = 0; i < 10 && await p.evaluate(() => ZMixueToko.makan.isOpen); i++) { await p.waitForFunction(() => !ZMixueToko.makan.busy); await tap('#mxEat .tkPrimary'); }
+      for (let i = 0; i < 10 && await p.evaluate(() => ZMixueToko.makan.isOpen); i++) { await p.waitForFunction(() => !ZMixueToko.makan.busy); await tap('#zpPopup .zpActs .primary'); }
     }
     await p.waitForFunction(() => ZUI.sheetApi.open);
     const empt = await p.evaluate(() => ZMixueToko.meja.empties('meja2').length);

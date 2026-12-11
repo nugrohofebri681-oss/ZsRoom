@@ -29,7 +29,8 @@ async function open(browser, srv, { vp, mobile = false, dsf = 1, qs = '', video 
   const p = await ctx.newPage(); p.ctx = ctx;
   p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon|\/assets\/mixue-hd\/produk\/[a-z0-9-]+\.webp$/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });   // product art: still to come (Codex)
-  await p.goto(srv.url + 'index.html' + qs); await p.evaluate(() => localStorage.clear()); await p.reload();
+  // eats through the popup engine: stand-ins allowed (owner rule Q; the player short form is covered by tools/inti/test-inventory.cjs Q)
+  await p.goto(srv.url + 'index.html' + (qs ? qs + '&' : '?') + 'seni=sementara'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(1800);
   return p;

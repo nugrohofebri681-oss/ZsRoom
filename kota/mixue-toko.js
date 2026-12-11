@@ -10,8 +10,31 @@ const ZMixueToko = (() => {
   const shop = ZToko.Katalog({ data: MIXUE_KATALOG, aset, id: 'mxShop', kicker: 'MIXUE · KASIR', ticketPrefix: 'A-', maxItems: 6 });
   const bawa = ZToko.Bawa({ aset });
   // table tops of the R2 painting (where products stand) and the base line of each table's occluder
-  const meja = ZToko.Meja({ aset, tables: { meja2: { x: 385, y: 752, base: 799 }, meja4: { x: 1150, y: 767, base: 814 } } });
-  const makan = ZToko.Konsumsi({ aset, forms: MIXUE_KATALOG.forms, id: 'mxEat' });
+  // P1.4: the 40 products are item types of the global inventory ('mixue.<id>'), with their size / toppings / level
+  const byId = {}; for (const p of MIXUE_KATALOG.products) byId[p.id] = p;
+  const F = MIXUE_KATALOG.forms;
+  ZItem.jenis('mixue.', id => {
+    const p = byId[id]; if (!p) return null;
+    const f = F[p.form];
+    return {
+      name: p.name, desc: p.desc, cat: f.act === 'drink' ? 'minuman' : 'makanan', price: p.price, data: p, stack: true,
+      konsumsi: { tool: f.tool, steps: f.steps, empty: f.empty, act: f.act }, tempat: ['meja'],
+      art: {
+        // icon / detail: the 512 px catalog card at the item's level; world: the 64 px table art on its anchor
+        draw(g, i, x, y, size, role, o = {}) {
+          const level = o.level != null ? o.level : i.level;
+          if (role === 'meja') return aset.draw(g, id, i.size, 'table', x, y, { level });
+          const m = aset.meta(id, i.size, 'catalog'), im = aset.img(id, i.size, 'catalog'); if (!m || !im) return false;
+          if (p.form === 'cone' && level <= 0.001) return true;
+          g.drawImage(aset.levelCanvas(m, im, p.form, level), x, y, size, size); return true;
+        },
+        bbox(i) { const m = aset.meta(id, i.size, 'catalog'); return m ? m.bbox.map(v => v / m.w) : null; },
+      },
+    };
+  });
+  ZTas.adopter(o => (o && o.product && byId[o.product.id] ? 'mixue.' + o.product.id : null));
+  const meja = ZToko.Meja({ aset, map: 'mixue', tables: { meja2: { x: 385, y: 752, base: 799, name: 'Meja kiri depan' }, meja4: { x: 1150, y: 767, base: 814, name: 'Meja kanan depan' } } });
+  const makan = ZToko.Konsumsi({ aset, forms: MIXUE_KATALOG.forms, id: 'mxEat', kicker: 'Mixue · di meja' });
   return { aset, shop, bawa, meja, makan };
 })();
 // the P1.2 name of the catalog, kept for tests and tools

@@ -1,0 +1,1184 @@
+{
+ "when": "2026-12-11T04:32:08.886Z",
+ "note": "A05 = Chromium emulation (360x800 / 800x360, touch, Android UA, CPU x4). Not a physical phone.",
+ "results": [
+  {
+   "name": "A1 fresh save: 8 starter entries (10 things), saved as v1, seeded once (two reloads, same uids, no duplicate)",
+   "pass": true,
+   "info": {
+    "a0": 10,
+    "a1": 10
+   }
+  },
+  {
+   "name": "A2 instances: two identical full L stack (qty 2), a 40 % one and an M stay separate; split one off and merge back",
+   "pass": true,
+   "info": {
+    "same": true,
+    "qty": 2,
+    "z": true,
+    "w": true,
+    "entries": 3,
+    "split": true,
+    "merged": true
+   }
+  },
+  {
+   "name": "A3 old save without inventory: migrated to v1 with the starter items; outfit / makeup saves untouched",
+   "pass": true,
+   "info": {
+    "n": 10,
+    "lem": "maroon",
+    "mk": true,
+    "inv": 1,
+    "outfit": "maroon"
+   }
+  },
+  {
+   "name": "A4 broken inventory JSON is kept aside (-rusak-), the game starts with a working inventory; a newer save version is kept aside (-baru-), never overwritten blindly",
+   "pass": true,
+   "info": {
+    "a4": {
+     "kept": 1,
+     "galat": "json",
+     "n": 10
+    },
+    "a5": {
+     "kept": 1,
+     "galat": "newer",
+     "cek": []
+    }
+   }
+  },
+  {
+   "name": "B1 Mixue pickup -> carried (tray, ZTas \"tangan\") -> door \"bawa pulang\" -> in the bag with ticket and size -> travel menu -> home",
+   "pass": true,
+   "info": {
+    "b0": {
+     "stage": "carry",
+     "tray": [
+      "mixue.brown-sugar-pearl:tangan",
+      "mixue.king-cone:tangan"
+     ],
+     "bag": 8
+    },
+    "b1": {
+     "menu": true,
+     "held": 0,
+     "bag": [
+      "mixue.brown-sugar-pearl:L:1:A-07",
+      "mixue.king-cone:M:1:A-07"
+     ]
+    }
+   }
+  },
+  {
+   "name": "B2 in the bedroom: drink 3 sips of 5 (sedotan popup), \"Simpan dulu\" -> the bag holds it at 40 %; after a reload the same instance is still 40 %",
+   "pass": true,
+   "info": {
+    "b2": {
+     "lvl": 0.4,
+     "at": "tas",
+     "popup": false,
+     "busy": false
+    },
+    "b3": {
+     "lvl": 0.4,
+     "at": "tas",
+     "size": "L",
+     "name": "Brown Sugar Pearl Milk Tea",
+     "stage": "setengah"
+    }
+   }
+  },
+  {
+   "name": "C1 cone (jilat): 4 licks 0.75/0.5/0.25/0, the finished cone leaves nothing",
+   "pass": true,
+   "info": {
+    "tool": "konsumsi-jilat",
+    "levels": [
+     0.75,
+     0.5,
+     0.25,
+     0
+    ],
+    "eaten": "imxihmsx5bnof",
+    "after": null,
+    "count": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "C2 sundae (sendok): 5 spoonfuls, the empty cup stays as packaging (category \"sampah\", in the bag)",
+   "pass": true,
+   "info": {
+    "tool": "konsumsi-sendok",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "eaten": "imxihmzapcsed",
+    "after": {
+     "lvl": 0,
+     "kat": "sampah",
+     "name": "Gelas kosong Oreo Mi-Sundae",
+     "at": "tas"
+    },
+    "count": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "C3 shake (sedotan): 5 sips, empty glass packaging",
+   "pass": true,
+   "info": {
+    "tool": "konsumsi-sedotan",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "eaten": "imxihn6s6d29e",
+    "after": {
+     "lvl": 0,
+     "kat": "sampah",
+     "name": "Gelas kosong Mocha Mi-Shake",
+     "at": "tas"
+    },
+    "count": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "C4 cancel (Esc) during a sip: before the swallow cue the level is unchanged, after it exactly one step; the drink is back in the bag, never lost or doubled",
+   "pass": true,
+   "info": {
+    "sebelumOpen": {
+     "ran": true,
+     "busy0": true,
+     "dlg": false
+    },
+    "sebelumP": 0.05,
+    "sebelum": {
+     "lvl": 1,
+     "at": "tas",
+     "open": false,
+     "busy": false,
+     "same": 1
+    },
+    "sesudahOpen": {
+     "ran": true,
+     "busy0": true,
+     "dlg": false
+    },
+    "sesudahP": 0.7,
+    "sesudah": {
+     "lvl": 0.8,
+     "at": "tas",
+     "open": false,
+     "busy": false,
+     "same": 1
+    }
+   }
+  },
+  {
+   "name": "D1 gift: no \"buang\" (story item); open -> ribbon / paper sounds, the gift is \"dibuka\" and a hair clip joins the collection",
+   "pass": true,
+   "info": {
+    "d0": [
+     "buka"
+    ],
+    "d1": {
+     "cond": "dibuka",
+     "clip": 1,
+     "log": [
+      "sedot",
+      "gelas",
+      "sedot",
+      "sedot",
+      "klik",
+      "buka",
+      "kertas",
+      "kilau"
+     ]
+    }
+   }
+  },
+  {
+   "name": "D2 lipstick \"pakai\": applied in the popup, the vanity look \"lip\" is on and saved (same store as the vanity)",
+   "pass": true,
+   "info": {
+    "lip": true,
+    "saved": true
+   }
+  },
+  {
+   "name": "D3 cat treat: \"Kasih ke Oyen\" only next to Oyen; the treat goes to him (old 2-frame cat art), one less (3 -> 2), meow",
+   "pass": true,
+   "info": {
+    "far": [
+     "buang"
+    ],
+    "near": {
+     "ctx": "cat",
+     "acts": [
+      "berikan",
+      "buang"
+     ]
+    },
+    "d3": {
+     "qty": 2,
+     "meong": true
+    }
+   }
+  },
+  {
+   "name": "D4 flowers: \"Cium wanginya\" plays and closes cleanly",
+   "pass": true
+  },
+  {
+   "name": "E1 placement: \"Letakkan\" offered at the tea table; polaroid, flowers, an empty cup stand there (drawn in the room); after Mixue and back and a reload: same uids, same place, nothing lost or doubled",
+   "pass": true,
+   "info": {
+    "e0": {
+     "surface": "meja-teh",
+     "acts": [
+      "letakkan",
+      "buang"
+     ],
+     "on": [
+      "imxihmh607gd9",
+      "imxihmh6016hl",
+      "imxihmzapcsed"
+     ],
+     "total": 13
+    },
+    "e1": {
+     "on": [
+      "imxihmh607gd9",
+      "imxihmh6016hl",
+      "imxihmzapcsed"
+     ],
+     "total": 13,
+     "cek": []
+    }
+   }
+  },
+  {
+   "name": "E2 pick up again: \"Ambil kembali\" -> back in the bag, one less on the table",
+   "pass": true,
+   "info": {
+    "acts": [
+     "ambil"
+    ],
+    "on": 2,
+    "bag": "tas"
+   }
+  },
+  {
+   "name": "F1 input locked while a popup is open: held arrow keys do not move Zila; Esc closes it, the map is free again",
+   "pass": true,
+   "info": {
+    "f0": {
+     "moved": 0,
+     "busy": false
+    },
+    "keyMoved": 0
+   }
+  },
+  {
+   "name": "F2 30 open / step / close cycles (✕ and Esc): opened = closed, no DOM growth, the render loop stops after close, vBusy false, the lemonade is still one item (no loss / duplicate)",
+   "pass": true,
+   "info": {
+    "opened": 30,
+    "closed": 30,
+    "nodes": 0,
+    "rafAfter": 0,
+    "busy": false,
+    "lemonade": 1,
+    "lvl": [
+     1
+    ],
+    "cek": []
+   }
+  },
+  {
+   "name": "F3 the close-up uses the outfit she wears (pink dress vs black tank top: different torso colour at the same stage point)",
+   "pass": true,
+   "info": {
+    "original": [
+     186,
+     125,
+     135
+    ],
+    "black": [
+     159,
+     146,
+     150
+    ]
+   }
+  },
+  {
+   "name": "F4 audio cues fired by the timelines (straw, glass, unwrap, paper, makeup, meow, into the bag)",
+   "pass": true,
+   "info": [
+    "jilat",
+    "gelas",
+    "gigit",
+    "sendok",
+    "sedot",
+    "klik",
+    "buka",
+    "kertas",
+    "kilau",
+    "masuk",
+    "makeup",
+    "meong",
+    "dengkur"
+   ]
+  },
+  {
+   "name": "F5 no page errors / 404s on desktop",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "G desktop: bag button visible and tappable; panel fits the screen, no horizontal scroll, touch targets >= 36 px, category filter shows only that category",
+   "pass": true,
+   "info": {
+    "btn": {
+     "r": [
+      1072,
+      743,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 12,
+    "acts": [
+     "minum",
+     "buang"
+    ],
+    "flt": [
+     "minuman",
+     "minuman"
+    ],
+    "errs": []
+   }
+  },
+  {
+   "name": "G a05-portrait: bag button visible and tappable; panel fits the screen, no horizontal scroll, touch targets >= 36 px, category filter shows only that category",
+   "pass": true,
+   "info": {
+    "btn": {
+     "r": [
+      206,
+      655,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 10,
+    "acts": [
+     "buang"
+    ],
+    "flt": [
+     "minuman"
+    ],
+    "errs": []
+   }
+  },
+  {
+   "name": "G a05-portrait: drink popup fits, buttons >= 40 px",
+   "pass": true,
+   "info": {
+    "fits": true,
+    "b": [
+     53,
+     53
+    ]
+   }
+  },
+  {
+   "name": "G a05-landscape: bag button visible and tappable; panel fits the screen, no horizontal scroll, touch targets >= 36 px, category filter shows only that category",
+   "pass": true,
+   "info": {
+    "btn": {
+     "r": [
+      635,
+      225,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 10,
+    "acts": [
+     "minum",
+     "buang"
+    ],
+    "flt": [
+     "minuman"
+    ],
+    "errs": []
+   }
+  },
+  {
+   "name": "G a05-landscape: drink popup fits, buttons >= 40 px",
+   "pass": true,
+   "info": {
+    "fits": true,
+    "b": [
+     44,
+     44
+    ]
+   }
+  },
+  {
+   "name": "H performance: desktop room with 10+ placed items and with the popup open >= 55 fps; A05 emulation (CPU x4) room / popup measured",
+   "pass": true,
+   "info": {
+    "desktopErrs": [],
+    "fps-a05-portrait": {
+     "popup": 60.3,
+     "room": 60.3
+    },
+    "fps-a05-landscape": {
+     "popup": 51.3,
+     "room": 60.7
+    },
+    "ui": {
+     "desktop": {
+      "btn": {
+       "r": [
+        1072,
+        743,
+        46,
+        46
+       ],
+       "top": true,
+       "vis": true
+      },
+      "fits": true,
+      "hscroll": false,
+      "small": [],
+      "n": 12,
+      "acts": [
+       "minum",
+       "buang"
+      ],
+      "flt": [
+       "minuman",
+       "minuman"
+      ],
+      "errs": []
+     },
+     "a05-portrait": {
+      "btn": {
+       "r": [
+        206,
+        655,
+        46,
+        46
+       ],
+       "top": true,
+       "vis": true
+      },
+      "fits": true,
+      "hscroll": false,
+      "small": [],
+      "n": 10,
+      "acts": [
+       "buang"
+      ],
+      "flt": [
+       "minuman"
+      ],
+      "errs": []
+     },
+     "a05-landscape": {
+      "btn": {
+       "r": [
+        635,
+        225,
+        46,
+        46
+       ],
+       "top": true,
+       "vis": true
+      },
+      "fits": true,
+      "hscroll": false,
+      "small": [],
+      "n": 10,
+      "acts": [
+       "minum",
+       "buang"
+      ],
+      "flt": [
+       "minuman"
+      ],
+      "errs": []
+     }
+    },
+    "fpsDesktop": {
+     "room10placed": 60.3,
+     "popup": 60.3,
+     "heapMB": 10
+    },
+    "pemainErrs": []
+   }
+  },
+  {
+   "name": "Q1 player mode: no scene has reviewed art yet, so the drink runs in the short form: one sip (100 -> 80 %), a line in the dialog bar, the straw sound, back in the bag; no popup opens",
+   "pass": true,
+   "info": {
+    "q0": {
+     "mode": "pemain",
+     "scenes": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "uid": "imxihokfu8fft"
+    },
+    "q1": {
+     "lvl": 0.8,
+     "at": "tas",
+     "popup": false,
+     "opened": 0,
+     "dialog": "Segerr (sisa 80%)",
+     "sfx": [
+      "buka",
+      "klik",
+      "sedot"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Q2 player mode: gift opens (clip added), lipstick saved, Oyen gets a treat (one less), flowers smell: same state changes in the short form, still no popup and the stand-in close-up is never drawn",
+   "pass": true,
+   "info": {
+    "q2": {
+     "gift": true,
+     "giftCond": "dibuka",
+     "clip": 1,
+     "l1": "Isinya jepit rambut pita! Lucu bangett 😭♡ (masuk koleksi)",
+     "lip": true,
+     "lipOn": true,
+     "l2": "Lipstik tipis-tipis aja... nah, cantik ✨"
+    },
+    "q3": {
+     "cat": true,
+     "qty": [
+      3,
+      2
+     ],
+     "l3": "Oyen makan camilannya. Nyam nyam ♡ (sisa 2)",
+     "flower": true,
+     "l4": "Hmm... wangi banget ♡",
+     "opened": 0,
+     "bust": 0,
+     "busy": false
+    }
+   }
+  },
+  {
+   "name": "Q3 player mode at a shop table: the P1.3 consume adapter runs the short form (one spoonful, onPut with the line), no popup",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "lvl": 0.8,
+    "put": {
+     "ringkas": true,
+     "shown": true,
+     "line": "Satu sendok dulu (sisa 80%)"
+    },
+    "popup": false,
+    "opened": 0
+   }
+  },
+  {
+   "name": "Q4 player mode: no page errors / 404s",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "Q5 reviewed scene (status \"lolos\") plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn",
+   "pass": true,
+   "info": {
+    "sedotan": true,
+    "kado": false,
+    "seq": [
+     "makeup-brush.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-brush.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "lemonade.webp",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-concealer.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-cushion.webp",
+     "ITEM",
+     "makeup-liner.webp",
+     "makeup-blush.webp"
+    ],
+    "lvl": 0.8,
+    "bust": 0,
+    "black": {
+     "boleh": false,
+     "popup": false,
+     "opened": 0
+    },
+    "errs": []
+   }
+  },
+  {
+   "name": "Q6 a delivery under review (status \"review\") is hidden from players and plays only in ?seni=review; an outfit without delivered frames gets the short form, never another outfit",
+   "pass": true,
+   "info": {
+    "pemain": {
+     "kado": false,
+     "black": {
+      "boleh": false,
+      "popup": false,
+      "opened": 0
+     }
+    },
+    "review": {
+     "kado": true
+    }
+   }
+  }
+ ],
+ "report": {
+  "desktopErrs": [],
+  "fps-a05-portrait": {
+   "popup": 60.3,
+   "room": 60.3
+  },
+  "fps-a05-landscape": {
+   "popup": 51.3,
+   "room": 60.7
+  },
+  "ui": {
+   "desktop": {
+    "btn": {
+     "r": [
+      1072,
+      743,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 12,
+    "acts": [
+     "minum",
+     "buang"
+    ],
+    "flt": [
+     "minuman",
+     "minuman"
+    ],
+    "errs": []
+   },
+   "a05-portrait": {
+    "btn": {
+     "r": [
+      206,
+      655,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 10,
+    "acts": [
+     "buang"
+    ],
+    "flt": [
+     "minuman"
+    ],
+    "errs": []
+   },
+   "a05-landscape": {
+    "btn": {
+     "r": [
+      635,
+      225,
+      46,
+      46
+     ],
+     "top": true,
+     "vis": true
+    },
+    "fits": true,
+    "hscroll": false,
+    "small": [],
+    "n": 10,
+    "acts": [
+     "minum",
+     "buang"
+    ],
+    "flt": [
+     "minuman"
+    ],
+    "errs": []
+   }
+  },
+  "fpsDesktop": {
+   "room10placed": 60.3,
+   "popup": 60.3,
+   "heapMB": 10
+  },
+  "pemainErrs": []
+ }
+}

@@ -1,45 +1,32 @@
-# Mixue HD · Sampel produksi tujuh kategori
+# Mixue HD · 40 produk untuk review
 
-Checkpoint review Issue #101, berbasis katalog Claude di `22c3bd3`. Paket ini mencakup **7 dari 40 ID** dan satu pembanding ukuran L. Seluruh desain berstatus `approved:false`.
+Artwork Issue #101 berdasarkan katalog Claude 22c3bd3. Tujuh sampel direvisi terlebih dahulu pada 43b645c dan kiriman lengkap menyusul pada cabang review yang sama. Semua produk dan manifest berstatus approved:false.
 
-| Kategori | Sampel | Bukti |
-| --- | --- | --- |
-| Es Krim | King Cone | [Katalog, held, table](review/kategori-eskrim.png) |
-| Sundae | Lucky Sundae Chocolate | [Katalog, held, table](review/kategori-sundae.png) |
-| Mi-Shake & Smoothie | Creamy Mango Boba | [Katalog, held, table](review/kategori-shake.png) |
-| Fruit Tea | Fresh Squeezed Lemonade | [Katalog, held, table](review/kategori-buah.png) |
-| Milk Tea | Brown Sugar Pearl Milk Tea, M dan L | [Katalog, held, table](review/kategori-tehsusu.png) |
-| Ice Cream Tea | Ice Cream Jasmine Tea | [Katalog, held, table](review/kategori-tehes.png) |
-| Coffee | Americano Coffee | [Katalog, held, table](review/kategori-kopi.png) |
+| Kategori | ID | Katalog 200 px dan komposit held/table 1× |
+| --- | ---: | --- |
+| Es Krim | 1 | [Galeri](review/kategori-eskrim.png) |
+| Sundae | 11 | [Galeri](review/kategori-sundae.png) |
+| Mi-Shake & Smoothie | 7 | [Galeri](review/kategori-shake.png) |
+| Fruit Tea | 11 | [Galeri](review/kategori-buah.png) |
+| Milk Tea | 6 | [Galeri](review/kategori-tehsusu.png) |
+| Ice Cream Tea | 2 | [Galeri](review/kategori-tehes.png) |
+| Coffee | 2 | [Galeri](review/kategori-kopi.png) |
 
-[Lembar native 512 px](review/montase-512.png) · [Lembar runtime 28 px](review/montase-runtime-28.png) · [Kartu di UI game](review/katalog-aktual.png) · [Manifest](../../assets/mixue-hd/produk/manifest.json)
+[40 produk pada kanvas native 512 px](review/montase-512.png) · [Lembar runtime 28 px](review/montase-runtime-28.png) · [Enam pasangan M/L](review/perbandingan-m-l.png) · [Kartu di UI game](review/katalog-aktual.png)
 
-## Desain dan referensi
+[Referensi visual per produk](REFERENSI.md) · [Manifest, anchor, SHA-256 dan status](../../assets/mixue-hd/produk/manifest.json)
 
-Lukisan asli dibuat dengan imagegen dari acuan material dan pencahayaan [Mixue R2](../../assets/mixue-hd/latar-a2-r2.webp) serta [Bedroom V2 aktif](../../assets/kamar/latar-kamar-bersih.webp). Dua lembar ilustrasi sumber dipertahankan di [sumber/sampel](sumber/sampel/). Cetakan merah-putih memakai tulisan MIXUE dan maskot es lukis versi game, mengikuti tata letak dari foto pembanding kemasan. Isi dibedakan dengan bentuk, tekstur, dan topping seperti wafel, saus cokelat, lemak susu, boba, irisan lemon, soft serve di atas teh, dan es di dalam kopi.
+## Koreksi sampel dan produksi
 
-| Sampel | Rujukan yang diperiksa dan batas verifikasi |
-| --- | --- |
-| King Cone | [Ilustrasi OG Vanilla](../../assets/mixue/es-krim-original.webp) dan deskripsi katalog Claude. Selongsong kertas merupakan keputusan ilustrasi sampel. |
-| Lucky Sundae Chocolate | [Ilustrasi OG O Choco](../../assets/mixue/o-choco-sundae.webp) untuk keluarga cup dan cokelat. [Foto Boba Sundae](https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product1.jpg) memberi pembanding bentuk cup, bukan rasa yang sama. |
-| Creamy Mango Boba | Deskripsi Claude untuk mangga kental dan boba. [Foto Mango Sundae dari sumber sekunder](https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product4.jpg) hanya dipakai untuk pembanding warna mangga. |
-| Brown Sugar Pearl Milk Tea | [Ilustrasi OG Twin Topping](../../assets/mixue/twin-topping-milk-tea.webp) dan [foto berlabel Pearl Milk Tea](https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product5.jpg) untuk pembanding gelas, cairan dan kepadatan boba. Ukuran fisik M/L belum terverifikasi. |
-| Lemonade, Ice Cream Jasmine Tea, Americano | Rasa, bentuk dan bahan mengikuti data Claude. Detail geometri gelas, tutup dan sedotan masih merupakan interpretasi untuk review. |
-
-Foto menu yang dapat diakses ditemukan di [halaman sekunder yang menampilkan gerai Wonogiri](https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/index.html). Foto dipakai sebagai pembanding visual di tahap review dan tidak disalin ke aset. Google Images, Bing, DuckDuckGo, Wikimedia Commons, situs merek, dan halaman rujukan katalog yang dicoba ditolak oleh jaringan cloud. URL menu dari Claude tetap tercatat per ID dalam manifest. Verifikasi foto produk per varian dan pemasok kemasan masih terbuka.
-
-## Ekspor
-
-- **Catalog.** Master PNG dan WebP lossless 512×512 dengan dasar di y470 dan sumbu x256.
-- **Held.** WebP lossless 64×64, tinggi visual 26–34 px dan anchor genggam di badan kemasan. Preview memakai sel idle Pink asli sebagai komposit skala.
-- **Table.** WebP lossless 64×64 dengan pivot dasar (32,53). Tinggi visual 24–33 px. Perspektif sedikit dari atas sudah terdapat dalam lukisan master dan dipertahankan di ekspor meja.
-- **M/L.** Brown Sugar memakai master visual yang sama dengan skala seragam. L sekitar 12% lebih tinggi di katalog, 13% di held, dan 14% di table. Tinggi ini adalah proporsi review dan bukan ukuran kemasan yang diukur.
-- Renderer saat ini memakai satu file katalog untuk semua konteks. Held, table, dan pilihan ukuran L dalam paket ini diperiksa sebagai ekspor dan komposit terpisah. Anchor genggam pada pose animasi dan penempatan cone tegak pada dudukan keramik perlu dinilai saat review integrasi.
+- Cetakan kemasan mengikuti dua keluarga yang terlihat pada foto Indonesia, yaitu cap merah dan cetakan pucat langsung pada gelas bening. Identitas MIXUE digambar ulang dengan Snow King versi game. Foto promosi kadang memperlihatkan gelas terbuka, sementara gambar game memakai tutup, sedotan, atau sendok sesuai bentuk dan konteks pesanan.
+- Cone mempunyai dudukan keramik pada ekspor table. Komposit held memakai titik (168,205) yang diperiksa pada sel idle0 Pink 256×272 dan grip lokal tiap produk. Saat data pose Issue #99 masuk integrasi, posisi draw dapat dihitung dengan mengurangkan anchorHeld dari titik tangan. Gerak tangan per cel belum terverifikasi.
+- Enam produk milk tea mendapat versi M dan L dari sumber lukis yang sama dengan skala seragam. Proporsi L sekitar 12–14% lebih tinggi bergantung ekspor. Foto promosi tidak memberi ukuran fisik yang dapat diukur.
+- Bahan dilukis per entri. Jeli anggur berbentuk kubus tembus cahaya, milk tea oat memakai serpihan dan butir, kacang merah berbentuk oval, dan boba membentuk bulatan gelap. Sundae kopi dengan biskuit dan sundae kopi dengan boba memiliki topping berbeda.
+- Lembar gambar asli tersedia di folder sumber. File katalog utama sesuai path Claude. Ekspor held/table berdiri sendiri dengan pandangan sedikit dari atas yang sesuai meja R2. Renderer 22c3bd3 masih menggunakan katalog untuk semua konteks.
 
 ## Validasi
 
-- **24/24 WebP** didekode melalui HTTP lokal dengan dimensi yang benar. Lossless dibandingkan dengan raster sebelum ekspor. Alpha 0 memakai RGB 0 dan tidak ada komponen alfa terpisah pada ambang uji 20.
-- **7/7 kartu sampel** memakai artwork di UI game. [Log pemuatan](review/browser-samples.json)
-- **39/39 regresi pemesanan** lulus di Chromium desktop serta emulasi A05 portrait dan landscape. [Log regresi](review/regresi.txt)
-- Pemeriksaan visual dilakukan pada kartu 200 px, montase runtime 28 px, dan komposit held/table skala 1×. Pengujian ponsel fisik masih terbuka.
-- Manifest menyimpan SHA‑256 file master dan setiap ekspor. File visual diserahkan untuk persetujuan sampel sebelum produksi 33 ID berikutnya.
+- 40 ID cocok dengan katalog. 46 PNG master terdiri dari 40 produk dan 6 varian L. Total **138 WebP** dengan alfa, padding tervalidasi, dan kanvas 512×512 untuk catalog serta 64×64 untuk held/table. WebP lossless diprioritaskan. Beberapa file besar memakai q94 dengan alfa tetap identik untuk batas sekitar 120 KB.
+- **40/40 kartu** menampilkan artwork aktual. **138/138** ekspor berhasil didekode melalui server lokal. [Log pemuatan](review/browser-katalog.json)
+- Regresi pemesanan **39/39** lulus di desktop Chromium serta emulasi Samsung A05 portrait dan landscape. Penilaian kontras di perangkat fisik dan ketepatan cap, tutup, serta kemasan menurut gerai masih terbuka. [Log regresi](review/regresi.txt)
+- Deskripsi produk yang foto tepatnya belum ditemukan ditandai per ID. Pada 28 px, siluet, warna isi, dan topping utama paling mudah dibaca. Aksen cetak dan butiran topping kecil baru terbaca penuh pada kartu katalog.

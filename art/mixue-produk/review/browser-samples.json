@@ -1,0 +1,68 @@
+[
+  {
+    "id": "king-cone",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/king-cone.webp",
+      "assets/mixue-hd/produk/held/king-cone.webp",
+      "assets/mixue-hd/produk/table/king-cone.webp"
+    ]
+  },
+  {
+    "id": "choco-sundae",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/choco-sundae.webp",
+      "assets/mixue-hd/produk/held/choco-sundae.webp",
+      "assets/mixue-hd/produk/table/choco-sundae.webp"
+    ]
+  },
+  {
+    "id": "creamy-mango-boba",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/creamy-mango-boba.webp",
+      "assets/mixue-hd/produk/held/creamy-mango-boba.webp",
+      "assets/mixue-hd/produk/table/creamy-mango-boba.webp"
+    ]
+  },
+  {
+    "id": "lemonade",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/lemonade.webp",
+      "assets/mixue-hd/produk/held/lemonade.webp",
+      "assets/mixue-hd/produk/table/lemonade.webp"
+    ]
+  },
+  {
+    "id": "brown-sugar-pearl",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/brown-sugar-pearl.webp",
+      "assets/mixue-hd/produk/held/brown-sugar-pearl.webp",
+      "assets/mixue-hd/produk/table/brown-sugar-pearl.webp",
+      "assets/mixue-hd/produk/ukuran-l/brown-sugar-pearl.webp",
+      "assets/mixue-hd/produk/ukuran-l/held/brown-sugar-pearl.webp",
+      "assets/mixue-hd/produk/ukuran-l/table/brown-sugar-pearl.webp"
+    ]
+  },
+  {
+    "id": "ic-jasmine",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/ic-jasmine.webp",
+      "assets/mixue-hd/produk/held/ic-jasmine.webp",
+      "assets/mixue-hd/produk/table/ic-jasmine.webp"
+    ]
+  },
+  {
+    "id": "americano",
+    "real": true,
+    "loaded": [
+      "assets/mixue-hd/produk/americano.webp",
+      "assets/mixue-hd/produk/held/americano.webp",
+      "assets/mixue-hd/produk/table/americano.webp"
+    ]
+  }
+]

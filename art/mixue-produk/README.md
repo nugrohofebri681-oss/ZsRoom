@@ -16,7 +16,7 @@ Checkpoint review Issue #101, berbasis katalog Claude di `22c3bd3`. Paket ini me
 
 ## Desain dan referensi
 
-Lukisan asli dibuat dengan imagegen dari acuan material dan pencahayaan [Mixue R2](../../assets/mixue-hd/latar-a2-r2.webp) serta [Bedroom V2 aktif](../../assets/kamar/latar-kamar-bersih.webp). Dua lembar ilustrasi sumber dipertahankan di [sumber/sampel](sumber/sampel/). Aksen raspberry dan bunga es generik mengikuti brief merek. Isi dibedakan dengan bentuk, tekstur, dan topping seperti wafel, saus cokelat, lemak susu, boba, irisan lemon, soft serve di atas teh, dan es di dalam kopi.
+Lukisan asli dibuat dengan imagegen dari acuan material dan pencahayaan [Mixue R2](../../assets/mixue-hd/latar-a2-r2.webp) serta [Bedroom V2 aktif](../../assets/kamar/latar-kamar-bersih.webp). Dua lembar ilustrasi sumber dipertahankan di [sumber/sampel](sumber/sampel/). Cetakan merah-putih memakai tulisan MIXUE dan maskot es lukis versi game, mengikuti tata letak dari foto pembanding kemasan. Isi dibedakan dengan bentuk, tekstur, dan topping seperti wafel, saus cokelat, lemak susu, boba, irisan lemon, soft serve di atas teh, dan es di dalam kopi.
 
 | Sampel | Rujukan yang diperiksa dan batas verifikasi |
 | --- | --- |
@@ -34,7 +34,7 @@ Foto menu yang dapat diakses ditemukan di [halaman sekunder yang menampilkan ger
 - **Held.** WebP lossless 64×64, tinggi visual 26–34 px dan anchor genggam di badan kemasan. Preview memakai sel idle Pink asli sebagai komposit skala.
 - **Table.** WebP lossless 64×64 dengan pivot dasar (32,53). Tinggi visual 24–33 px. Perspektif sedikit dari atas sudah terdapat dalam lukisan master dan dipertahankan di ekspor meja.
 - **M/L.** Brown Sugar memakai master visual yang sama dengan skala seragam. L sekitar 12% lebih tinggi di katalog, 13% di held, dan 14% di table. Tinggi ini adalah proporsi review dan bukan ukuran kemasan yang diukur.
-- Renderer saat ini memakai satu file katalog untuk semua konteks. Held, table, dan pilihan ukuran L dalam paket ini diperiksa sebagai ekspor dan komposit terpisah. Anchor genggam pada pose animasi dan penempatan cone tegak perlu dinilai saat review integrasi.
+- Renderer saat ini memakai satu file katalog untuk semua konteks. Held, table, dan pilihan ukuran L dalam paket ini diperiksa sebagai ekspor dan komposit terpisah. Anchor genggam pada pose animasi dan penempatan cone tegak pada dudukan keramik perlu dinilai saat review integrasi.
 
 ## Validasi
 

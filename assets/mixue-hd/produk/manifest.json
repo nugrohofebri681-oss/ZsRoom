@@ -1,9 +1,10 @@
 {
   "approved": false,
-  "status": "sampel-review",
+  "status": "sampel-revisi",
   "catalogBaseline": "22c3bd3",
   "registeredEntries": 40,
   "sampleEntries": 7,
+  "producedEntries": 7,
   "pendingEntries": [
     "sundae-original",
     "boba-sundae",
@@ -50,26 +51,19 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://www.explorepublic.com/artikel/mixue-lhokseumawe-es-krim-murah-dengan-rasa-yang-tetap-digemari",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://menusmixue.com/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://travel.tempo.co/read/1824376/daftar-menu-mixue-lengkap-2024-beserta-harganya",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Vanila susu",
-        "Cone wafel"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/dessert.png",
       "sourceCell": 0,
+      "productCue": "Soft serve vanila susu di cone renyah.",
+      "visualComparators": [
+        "assets/mixue/es-krim-original.webp"
+      ],
+      "visualVerification": "Pembanding foto keluarga kemasan, bukan verifikasi detail gerai atau ukuran.",
+      "catalogReferences": [
+        "https://www.explorepublic.com/artikel/mixue-lhokseumawe-es-krim-murah-dengan-rasa-yang-tetap-digemari",
+        "https://menusmixue.com/mixue-indonesia/",
+        "https://travel.tempo.co/read/1824376/daftar-menu-mixue-lengkap-2024-beserta-harganya"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/king-cone.png",
@@ -88,9 +82,10 @@
             344,
             470
           ],
-          "sha256": "e26bea9463b4e5f2bbcafc5d55aa059004df497b5d63a799e442e4797b1952c1",
-          "bytes": 96840,
-          "role": "production-source"
+          "sha256": "66560ce78b0138b8ebb089de11e365ad84d5a3c64f5723fe236ef834528efea0",
+          "bytes": 97515,
+          "role": "master",
+          "visibleHeight": 416
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/king-cone.webp",
@@ -109,9 +104,11 @@
             344,
             470
           ],
-          "sha256": "c9db79bc9d6e682ebc85dd29c92a5b4661908d6658cda1b3eadc5c3925484211",
-          "bytes": 66796,
-          "role": "catalog"
+          "sha256": "9e3697f4d3956b1212a9da7eadeb929c9ed12dbd3d50a66d91f043a6ffcfb84b",
+          "bytes": 67868,
+          "role": "catalog",
+          "visibleHeight": 416,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/king-cone.webp",
@@ -121,7 +118,7 @@
           ],
           "anchor": [
             32,
-            42
+            41
           ],
           "baseY": 50,
           "bbox": [
@@ -130,9 +127,11 @@
             38,
             50
           ],
-          "sha256": "6cb0a52dcd1ac74775edf9998ff02bb068c23bc929d5ef234b5516b5f09dd598",
-          "bytes": 1022,
-          "role": "held"
+          "sha256": "c9a36b0db81dfc1a668727cab4bcddc336bb198682be46060a38317064683d25",
+          "bytes": 1018,
+          "role": "held",
+          "visibleHeight": 30,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/king-cone.webp",
@@ -146,20 +145,19 @@
           ],
           "baseY": 53,
           "bbox": [
-            26,
-            26,
-            37,
+            24,
+            21,
+            39,
             53
           ],
-          "sha256": "64652a292121e7696a5516287481bc5ef392a92dedca119ea2bae66884531ab1",
-          "bytes": 846,
-          "role": "table"
+          "sha256": "268ce7d075fe39ccdfec88d34df4db7402d173eb1f39ef3f29546eba9f460eb4",
+          "bytes": 1130,
+          "role": "table",
+          "visibleHeight": 32,
+          "encoding": "lossless",
+          "includes": "ceramic-cone-holder"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": [
-        "assets/mixue/es-krim-original.webp"
-      ]
+      }
     },
     {
       "id": "choco-sundae",
@@ -171,22 +169,19 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://menusmixue.com/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Soft serve vanila",
-        "Saus cokelat"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/dessert.png",
       "sourceCell": 1,
+      "productCue": "Sundae dengan saus cokelat.",
+      "visualComparators": [
+        "assets/mixue/o-choco-sundae.webp",
+        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product1.jpg"
+      ],
+      "visualVerification": "Pembanding foto keluarga kemasan, bukan verifikasi detail gerai atau ukuran.",
+      "catalogReferences": [
+        "https://menusmixue.com/mixue-indonesia/",
+        "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/choco-sundae.png",
@@ -205,9 +200,10 @@
             390,
             470
           ],
-          "sha256": "702d14230485452be0a905810e43dc88ad2769d3b74f41b73b6a7d275d413417",
-          "bytes": 163762,
-          "role": "production-source"
+          "sha256": "8c21b7b55d9ba77fd9ead05f9db76e1ddf1b8706d6074f832f3d7180fd8034c9",
+          "bytes": 165181,
+          "role": "master",
+          "visibleHeight": 390
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/choco-sundae.webp",
@@ -226,9 +222,11 @@
             390,
             470
           ],
-          "sha256": "e096f9b634ff2dfdff18ea8320741a1229067cd1a46487551aa5e568ed53c48c",
-          "bytes": 112374,
-          "role": "catalog"
+          "sha256": "effc4b7a44b87aafe0068cade963c561fe321dc4b174fc3ae78dc715a5950cc5",
+          "bytes": 114516,
+          "role": "catalog",
+          "visibleHeight": 390,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/choco-sundae.webp",
@@ -238,7 +236,7 @@
           ],
           "anchor": [
             32,
-            43
+            42
           ],
           "baseY": 50,
           "bbox": [
@@ -247,9 +245,11 @@
             41,
             50
           ],
-          "sha256": "42e0678079c4381e684eec57063f56b4c83b6fe40bffa221ea0f808b7b926af8",
+          "sha256": "258169cbd3e02745264314fee153bc629f71d81e33975b11c596d50c6518b914",
           "bytes": 1172,
-          "role": "held"
+          "role": "held",
+          "visibleHeight": 26,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/choco-sundae.webp",
@@ -263,21 +263,18 @@
           ],
           "baseY": 53,
           "bbox": [
-            23,
+            24,
             29,
             40,
             53
           ],
-          "sha256": "733ed1fc6fb36daf8ba47d5708b4d0c3092e40e3057076a611b73af5d3c957f8",
-          "bytes": 1054,
-          "role": "table"
+          "sha256": "1cace9fd664f5524cb86e0879bb234b968a2c199847904e4fd5e9c1001a0ccb8",
+          "bytes": 1002,
+          "role": "table",
+          "visibleHeight": 24,
+          "encoding": "lossless"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": [
-        "assets/mixue/o-choco-sundae.webp",
-        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product1.jpg"
-      ]
+      }
     },
     {
       "id": "creamy-mango-boba",
@@ -289,26 +286,19 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://menusmixue.com/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://menumixue.id/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Mangga kental",
-        "Boba di dasar"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/dessert.png",
       "sourceCell": 2,
+      "productCue": "Smoothie mangga kental dengan boba.",
+      "visualComparators": [
+        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product4.jpg"
+      ],
+      "visualVerification": "Pembanding foto keluarga kemasan, bukan verifikasi detail gerai atau ukuran.",
+      "catalogReferences": [
+        "https://menusmixue.com/mixue-indonesia/",
+        "https://menumixue.id/",
+        "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/creamy-mango-boba.png",
@@ -322,14 +312,15 @@
           ],
           "baseY": 470,
           "bbox": [
-            136,
-            61,
+            135,
+            60,
             376,
             470
           ],
-          "sha256": "9f7a106901c66c051dc1e2a03fb0cd2d8c34922726e47f6020bef955414547d6",
-          "bytes": 152408,
-          "role": "production-source"
+          "sha256": "294bb27814da1621586a97541dfecb4451c6dc2b8508440904bbb04b2bed6c4e",
+          "bytes": 153540,
+          "role": "master",
+          "visibleHeight": 410
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/creamy-mango-boba.webp",
@@ -343,14 +334,16 @@
           ],
           "baseY": 470,
           "bbox": [
-            136,
-            61,
+            135,
+            60,
             376,
             470
           ],
-          "sha256": "cca00604121021350d43a7de743d185f2dfcde4721550452816081c1bb127473",
-          "bytes": 110440,
-          "role": "catalog"
+          "sha256": "617c9fe2d68f07b01657fc2ac5d725e02e7dccfd5adda897e12aad47ff205d8c",
+          "bytes": 111530,
+          "role": "catalog",
+          "visibleHeight": 410,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/creamy-mango-boba.webp",
@@ -360,7 +353,7 @@
           ],
           "anchor": [
             32,
-            41
+            40
           ],
           "baseY": 50,
           "bbox": [
@@ -369,9 +362,11 @@
             41,
             50
           ],
-          "sha256": "bc218801c7c2f7ef26049b061f7a0b849ac7945b7c4295eebc92961bb9f8931b",
-          "bytes": 1676,
-          "role": "held"
+          "sha256": "28fcc53347cf7e662c943c978a6551dcb40742465ab18d942366c8c49d409a6a",
+          "bytes": 1656,
+          "role": "held",
+          "visibleHeight": 33,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/creamy-mango-boba.webp",
@@ -390,15 +385,13 @@
             41,
             53
           ],
-          "sha256": "e06f948547ad7bbb2ecdb6b1bc8fc397d73622e76ce6b877e065162948394236",
-          "bytes": 1516,
-          "role": "table"
+          "sha256": "1ea4d12c07c8053f868986241b2256c32c1ab6b0e7c41f619cb30cc98f8a791f",
+          "bytes": 1524,
+          "role": "table",
+          "visibleHeight": 31,
+          "encoding": "lossless"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": [
-        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product4.jpg"
-      ]
+      }
     },
     {
       "id": "lemonade",
@@ -410,22 +403,16 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://menusmixue.com/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://kumparan.com/berita-terkini/menu-mixue-2025-beserta-daftar-harganya-24g5yWrZBJf",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Lemon pucat",
-        "Irisan lemon dan es"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/dessert.png",
       "sourceCell": 3,
+      "productCue": "Lemon peras segar, manis-asam.",
+      "visualComparators": [],
+      "visualVerification": "Deskripsi katalog dan keluarga kemasan; foto untuk varian tepat belum diperiksa.",
+      "catalogReferences": [
+        "https://menusmixue.com/mixue-indonesia/",
+        "https://kumparan.com/berita-terkini/menu-mixue-2025-beserta-daftar-harganya-24g5yWrZBJf"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/lemonade.png",
@@ -444,9 +431,10 @@
             367,
             470
           ],
-          "sha256": "650a9f4ca817d28a67fe2e2dd8a32faf3fbefbad4969cb80710b73cb7f562f28",
-          "bytes": 142408,
-          "role": "production-source"
+          "sha256": "d8a141d4c0f2bd30e2fd3682e973d7799cd0bf3a91f198a5f2e8d19ac14a668e",
+          "bytes": 145166,
+          "role": "master",
+          "visibleHeight": 418
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/lemonade.webp",
@@ -465,9 +453,11 @@
             367,
             470
           ],
-          "sha256": "2e6f490e939938700e22baae1e2ba746b811825d589200c94ae47faaf8f009e9",
-          "bytes": 103692,
-          "role": "catalog"
+          "sha256": "3e0e7866793b81833f9c64ca2fbc3ad65f2f3315f54a904857d0da52780347e9",
+          "bytes": 105612,
+          "role": "catalog",
+          "visibleHeight": 418,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/lemonade.webp",
@@ -477,7 +467,7 @@
           ],
           "anchor": [
             32,
-            41
+            40
           ],
           "baseY": 50,
           "bbox": [
@@ -486,9 +476,11 @@
             41,
             50
           ],
-          "sha256": "fb67da0e9afdd3bb6a543fdaa433041347dfe0e5e0ba2c4eba5ae34de476c7b3",
-          "bytes": 1484,
-          "role": "held"
+          "sha256": "7216529993f235d308d8964898a98e02eae0665d87ce7fbf601c976815b74ff6",
+          "bytes": 1496,
+          "role": "held",
+          "visibleHeight": 33,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/lemonade.webp",
@@ -507,13 +499,13 @@
             40,
             53
           ],
-          "sha256": "343f6caec7cb6c7e41ad90c4c015231acc39dd87977cc1c0a22a5b58ce8de991",
-          "bytes": 1328,
-          "role": "table"
+          "sha256": "fe6115bed4090e1e7fea84930f1f3e80b184aacfa7bc1b4d1042e56c3b3204c8",
+          "bytes": 1334,
+          "role": "table",
+          "visibleHeight": 31,
+          "encoding": "lossless"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": []
+      }
     },
     {
       "id": "brown-sugar-pearl",
@@ -525,22 +517,19 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://themixuemenu.us/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://menusmixue.com/mixue-indonesia/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Teh susu krem",
-        "Boba dan jejak gula aren"
-      ],
+      "sizeDefault": "M",
       "sourceSheet": "art/mixue-produk/sumber/sampel/tea.png",
       "sourceCell": 0,
+      "productCue": "Teh susu dengan boba gula aren.",
+      "visualComparators": [
+        "assets/mixue/twin-topping-milk-tea.webp",
+        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product5.jpg"
+      ],
+      "visualVerification": "Pembanding foto keluarga kemasan, bukan verifikasi detail gerai atau ukuran.",
+      "catalogReferences": [
+        "https://themixuemenu.us/mixue-indonesia/",
+        "https://menusmixue.com/mixue-indonesia/"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/brown-sugar-pearl.png",
@@ -554,14 +543,15 @@
           ],
           "baseY": 470,
           "bbox": [
-            151,
-            85,
+            150,
+            84,
             361,
             470
           ],
-          "sha256": "9b6fe394c7bffdee8901c38ed63bc71170d9c00bddc408a7b4e375b8b30f88ac",
-          "bytes": 118802,
-          "role": "production-source"
+          "sha256": "cc6320d638a388155fed2991fda826c311e5b819e201d39335adb4953aca7025",
+          "bytes": 121892,
+          "role": "master",
+          "visibleHeight": 386
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/brown-sugar-pearl.webp",
@@ -575,14 +565,16 @@
           ],
           "baseY": 470,
           "bbox": [
-            151,
-            85,
+            150,
+            84,
             361,
             470
           ],
-          "sha256": "b3441c166341822106e7dd0670d557ecd56de3f917a5658d8d0efa9a1da77c03",
-          "bytes": 85984,
-          "role": "catalog"
+          "sha256": "a9dcdfeba8544447b47374df0741c8b3ba0ac7c4965b8779e4baac6b07e011bd",
+          "bytes": 89092,
+          "role": "catalog",
+          "visibleHeight": 386,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/brown-sugar-pearl.webp",
@@ -592,7 +584,7 @@
           ],
           "anchor": [
             32,
-            42
+            41
           ],
           "baseY": 50,
           "bbox": [
@@ -601,9 +593,11 @@
             40,
             50
           ],
-          "sha256": "8864b1835592fe628c6cb1dbfd5649ce6a19b55721a57475b77c4c9b42d3339a",
-          "bytes": 1232,
-          "role": "held"
+          "sha256": "03f90fd7558640cc63481c33f9f9a1d68e66c45ca374df962673e6da2e645602",
+          "bytes": 1238,
+          "role": "held",
+          "visibleHeight": 30,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/brown-sugar-pearl.webp",
@@ -622,12 +616,13 @@
             40,
             53
           ],
-          "sha256": "a52b4a96c8320c56ce42e778c950e8c39e77dbab798b9d4af43fd84330a3f834",
-          "bytes": 1192,
-          "role": "table"
+          "sha256": "688d5c8c373302bfd2746a1f0a83a91f730e8f875d41566583a22c5fd8e5777c",
+          "bytes": 1202,
+          "role": "table",
+          "visibleHeight": 29,
+          "encoding": "lossless"
         }
       },
-      "sizeDefault": "M",
       "variants": {
         "L": {
           "master": {
@@ -642,14 +637,15 @@
             ],
             "baseY": 470,
             "bbox": [
-              138,
-              37,
+              137,
+              36,
               374,
               470
             ],
-            "sha256": "d9f4133a7800de94614afe2ae8b97df9d0a11f5d75c204a48dbcc0d3deb058be",
-            "bytes": 146281,
-            "role": "production-source"
+            "sha256": "a4208e591f143282459b791c6f27aa2af9ea432c03bac3d94f2b5175cea61f31",
+            "bytes": 147945,
+            "role": "master",
+            "visibleHeight": 434
           },
           "catalog": {
             "file": "assets/mixue-hd/produk/ukuran-l/brown-sugar-pearl.webp",
@@ -663,14 +659,16 @@
             ],
             "baseY": 470,
             "bbox": [
-              138,
-              37,
+              137,
+              36,
               374,
               470
             ],
-            "sha256": "b7f6fbd6e005ec8278446f45c994d7352e6252cc92cce74797c30904a5a700b9",
-            "bytes": 104946,
-            "role": "catalog"
+            "sha256": "ce7481eebe1aea89823a7d347a40fc61f2f84cd2893d81f2eaaa957604c3be7d",
+            "bytes": 107678,
+            "role": "catalog",
+            "visibleHeight": 434,
+            "encoding": "lossless"
           },
           "held": {
             "file": "assets/mixue-hd/produk/ukuran-l/held/brown-sugar-pearl.webp",
@@ -680,18 +678,20 @@
             ],
             "anchor": [
               32,
-              40
+              39
             ],
             "baseY": 50,
             "bbox": [
-              23,
+              22,
               16,
               41,
               50
             ],
-            "sha256": "630a24f5525d2632f3e510e0f47ded54a587122bd6f2fa0e1e626541ffa1fc9d",
-            "bytes": 1508,
-            "role": "held"
+            "sha256": "c5d6339df6174922c78dd0d63c587761cf6700bd3bc806ed4adf0c888a887d21",
+            "bytes": 1580,
+            "role": "held",
+            "visibleHeight": 34,
+            "encoding": "lossless"
           },
           "table": {
             "file": "assets/mixue-hd/produk/ukuran-l/table/brown-sugar-pearl.webp",
@@ -710,16 +710,14 @@
               41,
               53
             ],
-            "sha256": "a2ec421563a341cc8c6f536d1eb2c794e8d8017d395fc807d886be35069c352a",
-            "bytes": 1464,
-            "role": "table"
+            "sha256": "e87826fbd1a9874bd3cfdadc17c61eb7bbe0ed743d42ee4682682105eb1da482",
+            "bytes": 1468,
+            "role": "table",
+            "visibleHeight": 33,
+            "encoding": "lossless"
           }
         }
-      },
-      "visualComparators": [
-        "assets/mixue/twin-topping-milk-tea.webp",
-        "https://github.com/editingproject01-creator/Mixue/blob/875887160c62f7aa5422689b7ecd43a223500b6d/image/product5.jpg"
-      ]
+      }
     },
     {
       "id": "ic-jasmine",
@@ -731,26 +729,17 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://menumixue.id/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://cilacap.pikiran-rakyat.com/ragam/pr-2396291288/mixue-lhokseumawe-daftar-harga-ice-cream-mixue-2023-di-kota-lhokseumawe-menu-best-seller?page=all",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Teh melati amber",
-        "Soft serve vanila di atas"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/tea.png",
       "sourceCell": 1,
+      "productCue": "Teh melati dengan es krim di atasnya.",
+      "visualComparators": [],
+      "visualVerification": "Deskripsi katalog dan keluarga kemasan; foto untuk varian tepat belum diperiksa.",
+      "catalogReferences": [
+        "https://menumixue.id/",
+        "https://mamikos.com/info/menu-mixue-beserta-harganya-gnr/",
+        "https://cilacap.pikiran-rakyat.com/ragam/pr-2396291288/mixue-lhokseumawe-daftar-harga-ice-cream-mixue-2023-di-kota-lhokseumawe-menu-best-seller?page=all"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/ic-jasmine.png",
@@ -769,9 +758,10 @@
             369,
             470
           ],
-          "sha256": "e39da3e0b283f731b26d42f5b703401aee999b9081a63ec9eebceaab56d07259",
-          "bytes": 155625,
-          "role": "production-source"
+          "sha256": "c094c994af57cca0409a390f0ede6729c0f565d63a0dbc9c45a854fb2bd94f30",
+          "bytes": 156988,
+          "role": "master",
+          "visibleHeight": 424
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/ic-jasmine.webp",
@@ -790,9 +780,11 @@
             369,
             470
           ],
-          "sha256": "7207c3250b3171ce5eda4ad72d8b2900df092b4d8e612a42afbc6e13cfdc6cb3",
-          "bytes": 111116,
-          "role": "catalog"
+          "sha256": "379a37fad127a74e223cea5d99a0dfaa902e42547a91d376922fb18e0bcb78bd",
+          "bytes": 112518,
+          "role": "catalog",
+          "visibleHeight": 424,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/ic-jasmine.webp",
@@ -802,7 +794,7 @@
           ],
           "anchor": [
             32,
-            40
+            39
           ],
           "baseY": 50,
           "bbox": [
@@ -811,9 +803,11 @@
             41,
             50
           ],
-          "sha256": "1d26ea4bd27eee1c0df24a8c619a64448688efa9550090debc7ecd3e777683cc",
-          "bytes": 1642,
-          "role": "held"
+          "sha256": "b864ddd2b4a01d1d8970afde429026d382a0623560dfcef8def1fd25b0822a1a",
+          "bytes": 1666,
+          "role": "held",
+          "visibleHeight": 34,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/ic-jasmine.webp",
@@ -832,13 +826,13 @@
             40,
             53
           ],
-          "sha256": "4a63aafac595ec98998f7d2939b8f4e509c8dba0314d6314834b90c507cf06c3",
-          "bytes": 1462,
-          "role": "table"
+          "sha256": "08db0350595c7142a12f5fa678ce4af87f0b3e3833fdb22afd226bfbe8799ac4",
+          "bytes": 1482,
+          "role": "table",
+          "visibleHeight": 32,
+          "encoding": "lossless"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": []
+      }
     },
     {
       "id": "americano",
@@ -850,26 +844,17 @@
       "h": 512,
       "baseY": 470,
       "approved": false,
-      "references": [
-        {
-          "url": "https://travel.tempo.co/read/1824376/daftar-menu-mixue-lengkap-2024-beserta-harganya",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://guide.horego.com/menu-mixue/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        },
-        {
-          "url": "https://hargaalat.id/harga-menu-mixue/",
-          "status": "rujukan dari data Claude, foto belum diperiksa"
-        }
-      ],
-      "features": [
-        "Kopi hitam dingin",
-        "Es transparan"
-      ],
+      "sizeDefault": null,
       "sourceSheet": "art/mixue-produk/sumber/sampel/tea.png",
       "sourceCell": 2,
+      "productCue": "Kopi hitam dingin.",
+      "visualComparators": [],
+      "visualVerification": "Deskripsi katalog dan keluarga kemasan; foto untuk varian tepat belum diperiksa.",
+      "catalogReferences": [
+        "https://travel.tempo.co/read/1824376/daftar-menu-mixue-lengkap-2024-beserta-harganya",
+        "https://guide.horego.com/menu-mixue/",
+        "https://hargaalat.id/harga-menu-mixue/"
+      ],
       "representations": {
         "master": {
           "file": "art/mixue-produk/master/americano.png",
@@ -884,13 +869,14 @@
           "baseY": 470,
           "bbox": [
             138,
-            65,
-            373,
+            64,
+            374,
             470
           ],
-          "sha256": "48c117758c87ce78fe33a2d7e9845e4672db7e068cb07d4082fa4a8b5d731fb1",
-          "bytes": 139461,
-          "role": "production-source"
+          "sha256": "4af43305e0d881627f36cc2f205bffddfb0855ff2dfa0c0d9e9614405c8cd4e9",
+          "bytes": 141242,
+          "role": "master",
+          "visibleHeight": 406
         },
         "catalog": {
           "file": "assets/mixue-hd/produk/americano.webp",
@@ -905,13 +891,15 @@
           "baseY": 470,
           "bbox": [
             138,
-            65,
-            373,
+            64,
+            374,
             470
           ],
-          "sha256": "63133e61539a8ae80eff6c15f6a4301748f5ae537beeb0c4cff05579ec17e93c",
-          "bytes": 100538,
-          "role": "catalog"
+          "sha256": "3cc71a44ec161e7b286d830752064fe0c0cc827dc64dac7b90665a74ef645846",
+          "bytes": 102732,
+          "role": "catalog",
+          "visibleHeight": 406,
+          "encoding": "lossless"
         },
         "held": {
           "file": "assets/mixue-hd/produk/held/americano.webp",
@@ -921,7 +909,7 @@
           ],
           "anchor": [
             32,
-            42
+            41
           ],
           "baseY": 50,
           "bbox": [
@@ -930,9 +918,11 @@
             40,
             50
           ],
-          "sha256": "7a202ab541989d3366352be53fbf7386ef200c3c5b2bfbccab952c86b035ad27",
-          "bytes": 1258,
-          "role": "held"
+          "sha256": "a21ace545b0fdbcaeda65d9205f3d23227a98932c5de74daf6823b8977febe75",
+          "bytes": 1256,
+          "role": "held",
+          "visibleHeight": 30,
+          "encoding": "lossless"
         },
         "table": {
           "file": "assets/mixue-hd/produk/table/americano.webp",
@@ -951,21 +941,24 @@
             40,
             53
           ],
-          "sha256": "01d0f28790dee44bf256a73ef4724e0ad8cb0e43a8fe05d95664c8562ab9c323",
-          "bytes": 1212,
-          "role": "table"
+          "sha256": "168473ba677a58f855575aa3409af0e0a8fba4b8797a7ce94293691cba578a4c",
+          "bytes": 1226,
+          "role": "table",
+          "visibleHeight": 29,
+          "encoding": "lossless"
         }
-      },
-      "sizeDefault": null,
-      "visualComparators": []
+      }
     }
   ],
-  "visualReferenceNotes": "art/mixue-produk/README.md",
-  "validation": {
-    "catalogCards": 7,
-    "webpDecoded": 24,
-    "orderingRegressionPassed": 39,
-    "orderingRegressionTotal": 39,
-    "device": "Chromium; emulasi A05"
+  "handPreview": {
+    "atlas": "assets/karakter/zila/v2-temp/original.webp",
+    "direction": "down",
+    "cel": "idle0",
+    "sourcePoint": [
+      168,
+      205
+    ],
+    "scale": 0.3861788617886179,
+    "note": "Titik inspeksi pose idle. Anchor per cel aksi belum tersedia pada baseline."
   }
 }

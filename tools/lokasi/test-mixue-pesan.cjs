@@ -71,7 +71,7 @@ const shopOn = p => p.evaluate(() => document.getElementById('mxShop')?.classLis
     const q = await p.evaluate(() => document.querySelector('.tkQN').textContent);
     await p.screenshot({ path: OUT + tag + '-5-nota.jpg', quality: 84 });
     await click(p, '.tkBar .tkPrimary'); await frames(p, 4);
-    const ord = await p.evaluate(() => ({ shop: document.getElementById('mxShop').classList.contains('on'), stage: ZMixue.state.stage, ticket: ZMixue.ticket(), tray: ZMixue.state.tray.map(t => t.product.id + (t.size ? ':' + t.size : '') + (t.toppings.length ? '+' + t.toppings : '')) }));
+    const ord = await p.evaluate(() => ({ shop: document.getElementById('mxShop').classList.contains('on'), stage: ZMixue.state.stage, ticket: ZMixue.ticket(), tray: ZMixue.state.pending.map(t => t.product.id + (t.size ? ':' + t.size : '') + (t.toppings.length ? '+' + t.toppings : '')) }));
     ok(tag + ': virtual payment → receipt with queue number → order placed with every item', /^A-\d\d$/.test(q) && !ord.shop && ord.stage === 'ordered' && ord.ticket === q && ord.tray.length === 3, { q, ord });
     await finishTalk(p);
     // wait for the call, pickup
@@ -96,7 +96,7 @@ const shopOn = p => p.evaluate(() => document.getElementById('mxShop')?.classLis
     for (let i = 0; i < 3; i++) {
       await p.waitForFunction(() => ZUI.sheetApi.open && !!document.querySelector('#zuActs .zuAct[data-act="makan-0"]'), null, { timeout: 6000 });
       await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="makan-0"]').click()); await frames(p, 2);
-      tools.push(await p.evaluate(() => document.getElementById('mxEat').dataset.tool));
+      tools.push(await p.evaluate(() => ZPopup.id.replace('konsumsi-', '')));
       for (let k = 0; k < 12 && await p.evaluate(() => ZMixueToko.makan.isOpen); k++) {
         await p.waitForFunction(() => !ZMixueToko.makan.busy, null, { timeout: 5000 });
         if (i === 0 && k === 2) await p.screenshot({ path: OUT + tag + '-9-makan.jpg', quality: 84 });

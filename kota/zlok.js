@@ -185,6 +185,7 @@ const ZLok = (() => {
     if (d.img.complete && d.img.naturalWidth) X.drawImage(d.img, 0, 0, W, H);
     const list = [{ y: P.y, draw: () => drawPlayer() }];
     if (d.actors) list.push(...d.actors());
+    if (typeof ZTempat === 'object') list.push(...ZTempat.aktor(d.id));   // P1.4: items placed on this location's surfaces
     for (const o of d.occ) list.push({ y: o.base, occ: true, draw: () => drawOcc(d, o) });
     list.sort((a, b) => a.y - b.y || (a.occ ? 1 : 0) - (b.occ ? 1 : 0)).forEach(a => a.draw());
     if (d.overlay) d.overlay(X);

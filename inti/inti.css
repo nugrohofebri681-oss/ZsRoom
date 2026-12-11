@@ -1,0 +1,102 @@
+/* P1.4 shared core UI: the inventory (inti/tas-ui.js) and the animated interaction popup (inti/popup.js).
+   Warm-cream ZsRoom palette (same tokens as kamar/cream.css / kamar/zscene.css), touch first, portrait + landscape. */
+#zpPopup,#tasPanel{--zu-bg1:#fbf1e4;--zu-bg2:#f1dfc8;--zu-well:#ead3b9;--zu-edge:#2a1720;--zu-line:#c99a7e;--zu-line2:#d9b8a0;--zu-ink:#3a2229;--zu-soft:#5f3d44;--zu-dim:#8a6a64;
+  --zu-rose:#c4557a;--zu-rose2:#a9436a;--zu-rose3:#8f3558;--zu-gold:#a8721a;--zu-paper:#fffaf3;--zu-paper-ink:#3a2229;
+  --zc-btn1:#fffaf3;--zc-btn2:#f3e2cd;--zc-btnh1:#fff;--zc-btnh2:#f8e6d2;--zc-hair:#2a172022;color:var(--zu-ink);font-family:var(--zu-sans,system-ui,sans-serif)}
+#zpPopup .zuAct,#tasPanel .zuAct{color:var(--zu-ink);border:1px solid var(--zc-hair);background:linear-gradient(180deg,var(--zc-btn1),var(--zc-btn2));box-shadow:0 0 0 1px var(--zu-line),0 3px 0 #2a172040}
+#zpPopup .zuAct:hover,#tasPanel .zuAct:hover{background:linear-gradient(180deg,var(--zc-btnh1),var(--zc-btnh2))}
+#zpPopup .zuAct.primary,#tasPanel .zuAct.primary{background:linear-gradient(180deg,#e07fa4,#c4557a);color:#fff;border-color:#2a1720}
+#zpPopup .zuAct.primary small,#tasPanel .zuAct.primary small{color:#ffe6ef}
+#zpPopup .zuAct.ghost,#tasPanel .zuAct.ghost{background:transparent;box-shadow:0 0 0 1px var(--zu-line2);color:var(--zu-soft)}
+#zpPopup .zuAct:disabled{opacity:.55;cursor:default}
+#zpPopup .zuClose,#tasPanel .zuClose{background:#2a172012;color:var(--zu-ink)}
+
+/* ---------------------------------------------------------------- popup */
+#zpPopup{position:absolute;inset:0;z-index:16470;display:none;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%);touch-action:none}
+#zpPopup.on{display:flex}
+.zpCard{display:flex;flex-direction:column;gap:10px;width:min(100%,640px);max-height:100%;padding:12px 14px 14px;border-radius:14px;background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));
+  border:3px solid var(--zu-edge);box-shadow:0 0 0 2px var(--zu-line) inset,0 8px 0 #00000030,0 24px 50px #000a;animation:zpRise .24s cubic-bezier(.2,.9,.3,1)}
+#zpPopup.kecil .zpCard{width:min(100%,420px)}
+#zpPopup.sinema .zpCard{width:min(100%,960px)}
+@keyframes zpRise{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.zpHead{display:flex;align-items:center;gap:10px}.zpHead .txt{flex:1;min-width:0}
+.zpFace .zuPortrait{width:40px;height:40px}
+.zpBody{display:flex;flex-direction:column;gap:10px;min-height:0}
+.zpStage{--ratio:1.333;position:relative;align-self:center;width:min(100%,calc((100dvh - 260px) * var(--ratio)));aspect-ratio:var(--ratio);border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 2px var(--zu-edge),0 0 0 4px var(--zu-line2);background:#fff6ef;user-select:none;-webkit-user-select:none}
+.zpStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zpTag{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:9px;background:#fffaf3e6;color:var(--zu-rose3);font:700 10px/1.4 var(--zu-mono,monospace);letter-spacing:.06em}
+.zpTag:empty{display:none}
+.zpSide{display:flex;flex-direction:column;gap:8px;min-width:0}
+.zpLine{margin:0;min-height:2.9em;padding:8px 12px;border-radius:9px;background:var(--zu-paper);box-shadow:0 0 0 1px var(--zu-line);font:600 15px/1.45 var(--zu-sans,system-ui);color:var(--zu-paper-ink)}
+.zpLine.in{animation:zpLine .25s ease-out}@keyframes zpLine{from{opacity:.2;transform:translateY(4px)}}
+.zpBar{height:5px;border-radius:3px;background:#2a172018;overflow:hidden}.zpBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e07fa4,#c4557a)}
+.zpActs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.zpActs .zuAct b{display:block}
+@media (orientation:landscape) and (max-height:560px){
+  .zpCard{width:min(100%,860px);padding:8px 10px 10px;gap:6px}.zpHead .zuTitle{font-size:15px}
+  .zpBody{flex-direction:row;align-items:stretch}.zpStage{width:auto;height:calc(100dvh - 92px);max-width:62%}
+  .zpSide{flex:1;justify-content:flex-end}.zpActs{grid-template-columns:1fr}
+}
+
+/* ---------------------------------------------------------------- bag button */
+#tasBtn{position:absolute;right:10px;top:58px;z-index:16300;width:46px;height:46px;border-radius:14px;border:2px solid #2a1720;
+  background:linear-gradient(180deg,#fffaf3,#f1dfc8);box-shadow:0 0 0 2px #c99a7e inset,0 3px 0 #2a172055;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
+#tasBtn svg{width:24px;height:24px;fill:#a9436a}
+#tasBtn b{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c4557a;color:#fff;font:800 11px/20px system-ui,sans-serif;border:2px solid #2a1720}
+#tasBtn b:empty{display:none}
+#tasBtn.hide{opacity:0;pointer-events:none}
+#tasBtn:focus-visible{outline:3px solid #e07fa4;outline-offset:2px}
+
+/* ---------------------------------------------------------------- inventory panel */
+#tasPanel{position:absolute;inset:0;z-index:16450;display:none;align-items:center;justify-content:center;padding:10px;background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%)}
+#tasPanel.on{display:flex}
+.tasCard{display:flex;flex-direction:column;gap:8px;width:min(100%,820px);height:min(100%,620px);padding:12px 14px 14px;border-radius:14px;background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));
+  border:3px solid var(--zu-edge);box-shadow:0 0 0 2px var(--zu-line) inset,0 8px 0 #00000030,0 24px 50px #000a;animation:zpRise .22s cubic-bezier(.2,.9,.3,1)}
+.tasHead{display:flex;align-items:center;gap:10px}.tasHead>div{flex:1}
+.tasCount{font:700 12px var(--zu-mono,monospace);color:var(--zu-dim)}
+.tasCats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex:none}
+.tasCats::-webkit-scrollbar{display:none}
+.tasCats button{flex:none;min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--zc-hair);background:#fffaf3;box-shadow:0 0 0 1px var(--zu-line2);color:var(--zu-soft);font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tasCats button.on{background:linear-gradient(180deg,#e07fa4,#c4557a);color:#fff;box-shadow:0 0 0 1px #2a1720}
+.tasBody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 280px;gap:10px}
+.tasLeft{min-height:0;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:10px}
+.tasGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;align-content:start}
+.tasItem{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:12px;border:1px solid var(--zc-hair);
+  background:linear-gradient(180deg,#fffaf3,#f6e8d6);box-shadow:0 0 0 1px var(--zu-line2),0 2px 0 #2a172030;cursor:pointer;min-height:104px;color:var(--zu-ink)}
+.tasItem.on{box-shadow:0 0 0 3px #c4557a,0 2px 0 #2a172030;background:#fff}
+.tasItem canvas{pointer-events:none}
+.tasName{font:700 11px/1.2 system-ui,sans-serif;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tasQty{position:absolute;right:5px;top:4px;font:800 11px system-ui;font-style:normal;color:#fff;background:#8f3558;border-radius:8px;padding:1px 6px}
+.tasRing{position:absolute;left:6px;top:6px;width:18px;height:18px;border-radius:50%;background:conic-gradient(#c4557a calc(var(--l)*360deg),#2a172022 0);box-shadow:0 0 0 2px #fffaf3}
+.tasHeld{position:absolute;left:4px;bottom:24px;font:800 9px system-ui;font-style:normal;color:#fff;background:#a8721a;border-radius:6px;padding:1px 5px}
+.tasItem.small{min-height:0;flex-direction:row;padding:6px 8px;justify-content:flex-start}
+.tasNear{display:flex;flex-direction:column;gap:6px}.tasNear:empty{display:none}
+.tasNearHead{font:800 11px var(--zu-mono,monospace);letter-spacing:.08em;color:var(--zu-rose3);text-transform:uppercase}
+.tasEmpty{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;align-items:center;padding:30px 10px;text-align:center;color:var(--zu-dim);font:600 13px system-ui}
+.tasEmpty b{color:var(--zu-ink);font-size:15px}
+.tasDetail{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--zu-paper);box-shadow:0 0 0 1px var(--zu-line)}
+.tasArt{display:grid;place-items:center;padding:6px;border-radius:10px;background:radial-gradient(circle at 50% 45%,#fff,#f6e6e8)}
+.tasDetail h3{margin:0;font:800 16px/1.25 system-ui,sans-serif;color:var(--zu-ink)}
+.tasChips{display:flex;flex-wrap:wrap;gap:4px}
+.tasChips span{font:700 11px system-ui;padding:2px 8px;border-radius:9px;background:#f3e2cd;color:var(--zu-soft)}
+.tasChips .lvl{background:#fbe0ea;color:#8f3558}.tasChips .story{background:#efe4ff;color:#5b3d8a}
+.tasDesc{margin:0;font:500 13px/1.45 system-ui,sans-serif;color:var(--zu-soft)}
+.tasSrc{margin:0;font:600 11px var(--zu-mono,monospace);color:var(--zu-dim)}
+.tasHint{margin:auto;color:var(--zu-dim);font:600 13px system-ui}
+.tasActs{grid-template-columns:1fr 1fr;margin-top:auto}
+.tasActs .zuAct{min-height:46px}
+.tasActs .zuAct.armed{box-shadow:0 0 0 2px #c4557a;color:#8f3558}
+@media (max-width:640px){
+  .tasCard{height:100%;padding:10px}
+  .tasBody{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .tasGrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .tasItem{min-height:94px}
+  .tasDetail{max-height:46dvh}.tasArt canvas{width:84px!important;height:84px!important}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .tasCard{height:100%;padding:8px 10px;gap:6px}.tasBody{grid-template-columns:1fr 250px}
+  .tasArt canvas{width:72px!important;height:72px!important}
+}
+@media (prefers-reduced-motion:reduce){.zpCard,.tasCard{animation:none}}
+#zpPopup .zpClose,#tasPanel .tasClose{width:44px;height:44px;flex:none}

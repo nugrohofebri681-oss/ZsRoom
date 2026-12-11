@@ -174,7 +174,7 @@ function analyse(log, onlyLayers) {
       occ: d.occ.length, sprites: d.occ.filter(o => o.sprite && !o.rects).length, area: d.area, walk: d.walk, solids: d.solids.length, spots: d.spots.map(s => s.id), at: [P.x, P.y, P.dir] }; });
   ok('R2 art at its original size (1536×1024 = world, 1 px = 1 u, no rescale)', load.bg === 'mixue-hd/latar-a2-r2.webp' && load.size.join() === '1536,1024' && load.world.join() === '1536,1024', load);
   ok('26 per-pixel occluders from the atlas, no box occluders', load.occ === 26 && load.sprites === 26 && load.atlas.join() === MAN.atlasSize.join(), { occ: load.occ, sprites: load.sprites, atlas: load.atlas });
-  ok('A2 camera area 126..1412 × 40..950, A2 walk + 23 solids, six playable spots', load.area.l === 126 && load.area.t === 40 && load.area.r === 1412 && load.area.b === 950 && load.solids === 23 && load.spots.join() === 'kasir,ambil,meja2,meja4,snowking,pintu', load);
+  ok('A2 camera area 126..1412 × 40..950, A2 walk + 23 solids, six playable spots + the bin (P1.3, only with empties in hand)', load.area.l === 126 && load.area.t === 40 && load.area.r === 1412 && load.area.b === 950 && load.solids === 23 && load.spots.join() === 'kasir,ambil,meja2,meja4,snowking,pintu,sampah', load);
   ok('entry: travel lands at the A2 door facing in, on a legal floor point', load.at[1] > 880 && load.at[2] === 'up' && !(await p.evaluate(() => blocked(P.x, P.y))), load.at);
   const sp = await p.evaluate(() => { const o = {}; for (const shift of [false, true]) { P.x = 700; P.y = 700; P.dir = 'right'; Object.keys(keys).forEach(k => keys[k] = false); keys.ArrowRight = true; if (shift) keys.ShiftLeft = true; const x0 = P.x; for (let i = 0; i < 30; i++) update(1 / 60); o[shift ? 'run' : 'walk'] = +((P.x - x0) / .5).toFixed(1); Object.keys(keys).forEach(k => keys[k] = false); update(1 / 60); } return o; });
   ok('walk 110 u/s, Shift 165 u/s (unchanged)', Math.abs(sp.walk - 110) < 1 && Math.abs(sp.run - 165) < 1.5, sp);
@@ -289,14 +289,14 @@ function analyse(log, onlyLayers) {
   const pts = report.points;
   pts.kasir = { walked: await go(732, 480, 'up'), ...(await tgt()) };
   await A(p); await finishTalk(p); await p.waitForTimeout(250);
-  // P1.2: the kasir opens the catalog (kota/mixue-pesan.js); order one Boba Sundae through it, paid virtually
+  // P1.2: the kasir opens the catalog (kota/toko/katalog.js via kota/mixue-toko.js); order one Boba Sundae through it, paid virtually
   const sheetOn = await p.evaluate(() => document.getElementById('mxShop').classList.contains('on'));
   await p.screenshot({ path: OUT + 'desktop-kasir-menu.jpg', quality: 84 });
-  await p.evaluate(() => { ZMixuePesan.add(ZMixuePesan.byId['boba-sundae'], null, [], 1); document.querySelector('.mxTab.on').click(); document.querySelector('.mxBar .mxPrimary').click(); }); await frames(p, 2);
-  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await frames(p, 2);
-  await p.evaluate(() => document.querySelector('.mxMethod[data-m="qris"]').click()); await frames(p, 2);
-  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await p.waitForSelector('.mxQN', { timeout: 4000 });
-  await p.evaluate(() => document.querySelector('.mxBar .mxPrimary').click()); await frames(p, 3); await finishTalk(p);
+  await p.evaluate(() => { ZMixuePesan.add(ZMixuePesan.byId['boba-sundae'], null, [], 1); document.querySelector('.tkTab.on').click(); document.querySelector('.tkBar .tkPrimary').click(); }); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.tkBar .tkPrimary').click()); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.tkMethod[data-m="qris"]').click()); await frames(p, 2);
+  await p.evaluate(() => document.querySelector('.tkBar .tkPrimary').click()); await p.waitForSelector('.tkQN', { timeout: 4000 });
+  await p.evaluate(() => document.querySelector('.tkBar .tkPrimary').click()); await frames(p, 3); await finishTalk(p);
   ok('kasir: walk there, "Pesan", menu, order placed', pts.kasir.walked && pts.kasir.id === 'kasir' && pts.kasir.verb === 'Pesan' && sheetOn && await p.evaluate(() => ZMixue.state.stage === 'ordered'), pts.kasir);
   pts.ambil = { walked: await go(786, 492, 'up'), ...(await tgt()) };
   await A(p); const early = await p.evaluate(() => dialog && dialog[0]); await finishTalk(p);
@@ -311,14 +311,23 @@ function analyse(log, onlyLayers) {
   pts.meja4 = { walked: await go(1150, 876, 'up'), ...(await tgt()) };
   pts.meja2 = { walked: await go(385, 862, 'up'), ...(await tgt()) };
   ok('both A2 seats (T2, T4) reachable, facing the table offers "Duduk" with the order', pts.meja2.walked && pts.meja4.walked && pts.meja2.id === 'meja2' && pts.meja4.id === 'meja4' && pts.meja2.verb === 'Duduk' && pts.meja4.verb === 'Duduk', { meja2: pts.meja2, meja4: pts.meja4 });
-  await A(p);   // P1.2: sit, the order goes on the table, the eating panel opens
-  await p.waitForFunction(() => mixueEating, null, { timeout: 5000 }).catch(() => {});
-  await p.waitForFunction(() => !document.getElementById('vActionNext').disabled, null, { timeout: 9000 }).catch(() => {});
-  await p.screenshot({ path: OUT + 'desktop-makan-T2.jpg', quality: 84 });
-  await p.click('#vActionNext').catch(() => {});
-  await p.waitForFunction(() => !mixueEating && !!dialog, null, { timeout: 9000 }).catch(() => {}); await finishTalk(p); await frames(p, 4);
-  const done = await p.evaluate(() => ({ stage: ZMixue.state.stage, ate: ZMixue.state.ate }));
-  ok('order flow end to end on R2: catalog, virtual payment, pickup, seat, eating scene, order finished', done.stage === 'none' && done.ate === 1, done);
+  await A(p);   // P1.3: sit, the order goes on the table, the table sheet opens; eat it in the eat panel (spoon)
+  await p.waitForFunction(() => !ZMixue.state.slide && ZUI.sheetApi.open, null, { timeout: 5000 }).catch(() => {});
+  await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="makan-0"]').click()); await frames(p, 3);
+  for (let i = 0; i < 12 && await p.evaluate(() => ZMixueToko.makan.isOpen); i++) {
+    await p.waitForFunction(() => !ZMixueToko.makan.busy, null, { timeout: 5000 });
+    if (i === 2) await p.screenshot({ path: OUT + 'desktop-makan-T2.jpg', quality: 84 });
+    await p.evaluate(() => ZMixueToko.makan.step()); await frames(p, 2);
+  }
+  // the empty cup goes back on the table: clean the table, carry it to the bin next to the pickup counter
+  await p.waitForFunction(() => ZUI.sheetApi.open && !!document.querySelector('#zuActs .zuAct[data-act="bersihkan"]'), null, { timeout: 5000 }).catch(() => {});
+  await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="bersihkan"]').click());
+  await p.waitForFunction(() => !ZMixue.state.slide, null, { timeout: 5000 }); await finishTalk(p);
+  pts.sampah = { walked: await go(990, 415, 'up'), ...(await tgt()) };
+  await A(p); await finishTalk(p); await frames(p, 4);
+  const done = await p.evaluate(() => ({ stage: ZMixue.state.stage, ate: ZMixue.state.ate, thrown: ZMixue.state.thrown, onTable: ZMixueToko.meja.items('meja2').length }));
+  ok('order flow end to end on R2: catalog, virtual payment, pickup, seat, eaten with the spoon, table cleaned, cup in the bin',
+    done.stage === 'none' && done.ate === 1 && done.thrown === 1 && done.onTable === 0 && pts.sampah.id === 'sampah' && pts.sampah.verb === 'Buang', { done, sampah: pts.sampah });
   await go(1150, 876, 'up'); const t4empty = await tgt(); await A(p); const t4line = await p.evaluate(() => dialog && dialog[0]); await finishTalk(p);
   ok('empty-handed at T4: "Lihat" with a real line', t4empty.id === 'meja4' && t4empty.verb === 'Lihat' && /kosong/.test(t4line || ''), { t4empty, t4line });
   pts.snowking = { walked: await go(1266, 726, 'up'), ...(await tgt()) };

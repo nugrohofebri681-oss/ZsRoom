@@ -1,0 +1,5459 @@
+{
+ "results": [
+  {
+   "name": "art: 40 products with art, 6 L variants, 138 files, every file loads at its table size with paint in its bbox",
+   "pass": true,
+   "info": {
+    "products": 40,
+    "withArt": 40,
+    "items": 46,
+    "files": 138,
+    "wrong": [],
+    "blank": [],
+    "ms": 117,
+    "forms": {
+     "cone": 1,
+     "sundae": 11,
+     "shake": 7,
+     "tall": 21
+    }
+   }
+  },
+  {
+   "name": "M/L: the L cup is taller than M in the hand and on the table (6 milk teas)",
+   "pass": true,
+   "info": [
+    {
+     "id": "brown-sugar-pearl",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "pearl-milk-tea",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "supreme-mixed",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "coconut-jelly-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "oats-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "red-bean-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    }
+   ]
+  },
+  {
+   "name": "every product and size is drawn in Zila's hand (held art) and on the table (table art) with its own file",
+   "pass": true,
+   "info": {
+    "held": 46,
+    "table": 46,
+    "wrong": []
+   }
+  },
+  {
+   "name": "catalog UI: all 40 cards show their catalog art, the L size shows the L art in the detail",
+   "pass": true,
+   "info": {
+    "cards": 40,
+    "stub": [],
+    "heroM": "assets/mixue-hd/produk/pearl-milk-tea.webp",
+    "heroL": "assets/mixue-hd/produk/ukuran-l/pearl-milk-tea.webp"
+   }
+  },
+  {
+   "name": "art page: no JavaScript errors / failed loads",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "hand sync, 8 outfits: walking 4 directions + diagonals, stop, idle, turn, run — the grip is exactly on the hand of the drawn cel every frame",
+   "pass": true,
+   "info": {
+    "original": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 29.1,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "maroon": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 33.3,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "brown": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 31.2,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "black": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 34.8,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "white": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 22.5,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "blue": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 34.9,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "cream": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 13.3,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "casual": {
+     "f": 369,
+     "bad": {
+      "off": 0,
+      "predict": 0,
+      "order": 0,
+      "side": 0,
+      "jump": 0,
+      "missing": 0
+     },
+     "maxOff": 0,
+     "jitter": 1,
+     "swing": 20.5,
+     "cols": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "no lag: products drawn behind Zila (left / up) use the cel the renderer then draws (prediction = drawn cel, all frames)",
+   "pass": true,
+   "info": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "never switches hand: right hand on the same side of her body per direction; moves only with the drawn arm swing (cel change), no jitter within a cel (≤ √2 u, whole-unit rounding)",
+   "pass": true,
+   "info": {
+    "original": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 29.1
+    },
+    "maroon": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 33.3
+    },
+    "brown": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 31.2
+    },
+    "black": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 34.8
+    },
+    "white": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 22.5
+    },
+    "blue": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 34.9
+    },
+    "cream": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 13.3
+    },
+    "casual": {
+     "side": 0,
+     "jitter": 1,
+     "swing": 20.5
+    }
+   }
+  },
+  {
+   "name": "tray of 3: walks, sits down (slides to the seat, products onto the table), \"Bawa lagi\" picks them up, stands up, walks on — tray stays on the hand every frame",
+   "pass": true,
+   "info": {
+    "sitT": {
+     "id": "meja2",
+     "verb": "Duduk"
+    },
+    "seated": {
+     "stage": "seated",
+     "at": [
+      385,
+      862,
+      "up"
+     ],
+     "table": 3,
+     "tray": 0
+    },
+    "stood": {
+     "stage": "carry",
+     "at": [
+      385,
+      884,
+      "down"
+     ],
+     "tray": 3
+    },
+    "f": 162,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    }
+   }
+  },
+  {
+   "name": "interacting while carrying (dialog open / closed): the product stays on the hand",
+   "pass": true,
+   "info": {
+    "f": 15,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    }
+   }
+  },
+  {
+   "name": "hand-sync page: no JavaScript errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "cone: licked (tool jilat) in 4 steps, level goes down each lick, finished cone leaves nothing on the table",
+   "pass": true,
+   "info": {
+    "tool": "jilat",
+    "levels": [
+     0.75,
+     0.5,
+     0.25,
+     0
+    ],
+    "put": {
+     "table": [
+      0.5
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [],
+     "consumed": true
+    },
+    "resume": 0.5
+   }
+  },
+  {
+   "name": "sundae: spoon (tool sendok) in 5 steps, the empty cup stays on the table as packaging",
+   "pass": true,
+   "info": {
+    "tool": "sendok",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "put": {
+     "table": [
+      0.6
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [
+      "oreo-sundae:0"
+     ],
+     "consumed": true
+    },
+    "resume": 0.6
+   }
+  },
+  {
+   "name": "tall and shake drinks: straw (tool sedotan) in 5 sips, empty cup stays on the table",
+   "pass": true,
+   "info": {
+    "mt": {
+     "tool": "sedotan",
+     "levels": [
+      0.8,
+      0.6,
+      0.4,
+      0.2,
+      0
+     ],
+     "put": {
+      "table": [
+       0.6
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     "after": {
+      "table": [
+       "pearl-milk-tea:0"
+      ],
+      "consumed": true
+     },
+     "resume": 0.6
+    },
+    "sh": {
+     "tool": "sedotan",
+     "levels": [
+      0.8,
+      0.6,
+      0.4,
+      0.2,
+      0
+     ],
+     "put": {
+      "table": [
+       0.6
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     "after": {
+      "table": [
+       "mocha-shake:0"
+      ],
+      "consumed": true
+     },
+     "resume": 0.6
+    }
+   }
+  },
+  {
+   "name": "put on the table mid-way keeps the level, picking it up resumes at the same level",
+   "pass": true,
+   "info": [
+    [
+     0.5,
+     {
+      "table": [
+       0.5
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     0.5
+    ],
+    [
+     0.6,
+     {
+      "table": [
+       0.6
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     0.6
+    ],
+    [
+     0.6,
+     {
+      "table": [
+       0.6
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     0.6
+    ],
+    [
+     0.6,
+     {
+      "table": [
+       0.6
+      ],
+      "sheet": true,
+      "hand": false
+     },
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "fill level is visible on the world art (full ≠ half ≠ empty)",
+   "pass": true,
+   "info": {
+    "d1": 24662,
+    "d2": 33758
+   }
+  },
+  {
+   "name": "consumption page: no JavaScript errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "desktop: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin",
+   "pass": true,
+   "info": {
+    "carry": {
+     "stage": "carry",
+     "tray": [
+      "strawberry-sundae:M",
+      "red-bean-mt:L"
+     ]
+    },
+    "empt": 2,
+    "bin": {
+     "id": "sampah",
+     "verb": "Buang"
+    },
+    "end": {
+     "stage": "none",
+     "thrown": 2,
+     "steps": 4
+    }
+   }
+  },
+  {
+   "name": "desktop: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px",
+   "pass": true,
+   "info": {
+    "sheet": {
+     "fit": true,
+     "minBtn": 40,
+     "r": [
+      438,
+      337,
+      660,
+      350
+     ]
+    },
+    "eat": {
+     "fit": true,
+     "minBtn": 50,
+     "r": [
+      558,
+      275,
+      420,
+      473
+     ]
+    }
+   }
+  },
+  {
+   "name": "desktop: no JavaScript errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "a05-portrait: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin",
+   "pass": true,
+   "info": {
+    "carry": {
+     "stage": "carry",
+     "tray": [
+      "strawberry-sundae:M",
+      "red-bean-mt:L"
+     ]
+    },
+    "empt": 2,
+    "bin": {
+     "id": "sampah",
+     "verb": "Buang"
+    },
+    "end": {
+     "stage": "none",
+     "thrown": 2,
+     "steps": 4
+    }
+   }
+  },
+  {
+   "name": "a05-portrait: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px",
+   "pass": true,
+   "info": {
+    "sheet": {
+     "fit": true,
+     "minBtn": 40,
+     "r": [
+      0,
+      290,
+      360,
+      510
+     ]
+    },
+    "eat": {
+     "fit": true,
+     "minBtn": 50,
+     "r": [
+      14,
+      167,
+      331,
+      466
+     ]
+    }
+   }
+  },
+  {
+   "name": "a05-portrait: no JavaScript errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "a05-landscape: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin",
+   "pass": true,
+   "info": {
+    "carry": {
+     "stage": "carry",
+     "tray": [
+      "strawberry-sundae:M",
+      "red-bean-mt:L"
+     ]
+    },
+    "empt": 2,
+    "bin": {
+     "id": "sampah",
+     "verb": "Buang"
+    },
+    "end": {
+     "stage": "none",
+     "thrown": 2,
+     "steps": 4
+    }
+   }
+  },
+  {
+   "name": "a05-landscape: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px",
+   "pass": true,
+   "info": {
+    "sheet": {
+     "fit": true,
+     "minBtn": 40,
+     "r": [
+      40,
+      70,
+      720,
+      220
+     ]
+    },
+    "eat": {
+     "fit": true,
+     "minBtn": 50,
+     "r": [
+      80,
+      25,
+      640,
+      311
+     ]
+    }
+   }
+  },
+  {
+   "name": "a05-landscape: no JavaScript errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "performance while carrying 6 products (tray) and walking: desktop ≥ 55 fps, A05 (CPU ×4) ≥ 30 fps, carrying costs ≤ 10 % vs the same walk empty-handed",
+   "pass": true,
+   "info": {
+    "desktop": {
+     "baseFps": 60.1,
+     "fps": 60.1,
+     "p95ms": 16.8,
+     "maxms": 16.8,
+     "preloadMs": 11,
+     "heapMB": 3.8,
+     "stats": {
+      "requests": 12,
+      "loaded": 12,
+      "failed": 0,
+      "bytes": 16138,
+      "decoded": 196608,
+      "ms": {
+       "catalog": {
+        "n": 0,
+        "max": 0,
+        "avg": 0
+       },
+       "held": {
+        "n": 6,
+        "max": 10,
+        "avg": 9
+       },
+       "table": {
+        "n": 6,
+        "max": 10,
+        "avg": 9
+       }
+      }
+     },
+     "wallMs": 12884
+    },
+    "a05-portrait-cpu4": {
+     "baseFps": 46.1,
+     "fps": 44.1,
+     "p95ms": 33.4,
+     "maxms": 33.4,
+     "preloadMs": 64,
+     "heapMB": 3.8,
+     "stats": {
+      "requests": 12,
+      "loaded": 12,
+      "failed": 0,
+      "bytes": 16138,
+      "decoded": 196608,
+      "ms": {
+       "catalog": {
+        "n": 0,
+        "max": 0,
+        "avg": 0
+       },
+       "held": {
+        "n": 6,
+        "max": 62,
+        "avg": 61
+       },
+       "table": {
+        "n": 6,
+        "max": 61,
+        "avg": 61
+       }
+      }
+     },
+     "wallMs": 14202
+    },
+    "a05-landscape-cpu4": {
+     "baseFps": 60.4,
+     "fps": 60.3,
+     "p95ms": 16.8,
+     "maxms": 16.8,
+     "preloadMs": 48,
+     "heapMB": 4.3,
+     "stats": {
+      "requests": 12,
+      "loaded": 12,
+      "failed": 0,
+      "bytes": 16138,
+      "decoded": 196608,
+      "ms": {
+       "catalog": {
+        "n": 0,
+        "max": 0,
+        "avg": 0
+       },
+       "held": {
+        "n": 6,
+        "max": 47,
+        "avg": 36
+       },
+       "table": {
+        "n": 6,
+        "max": 47,
+        "avg": 42
+       }
+      }
+     },
+     "wallMs": 13010
+    }
+   }
+  },
+  {
+   "name": "world art for an order loads fast (12 small files, < 1.5 s even at CPU ×4) and small (< 40 KB)",
+   "pass": true,
+   "info": {
+    "desktop": [
+     11,
+     16138
+    ],
+    "a05-portrait-cpu4": [
+     64,
+     16138
+    ],
+    "a05-landscape-cpu4": [
+     48,
+     16138
+    ]
+   }
+  },
+  {
+   "name": "gameplay recording: order → pay → pickup → walk to the table → sit → eat cone / drink L milk tea (put down, pick up) → clean → bin → door",
+   "pass": true,
+   "info": {
+    "mp4": "docs/lhokseumawe/p1_3/video/mixue-p1_3-gameplay.mp4",
+    "vfin": {
+     "stage": "none",
+     "thrown": 1,
+     "ate": 2
+    }
+   }
+  }
+ ],
+ "report": {
+  "art": {
+   "products": 40,
+   "withArt": 40,
+   "items": 46,
+   "files": 138,
+   "wrong": [],
+   "blank": [],
+   "ms": 117,
+   "Ls": [
+    {
+     "id": "brown-sugar-pearl",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "pearl-milk-tea",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "supreme-mixed",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "coconut-jelly-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "oats-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    },
+    {
+     "id": "red-bean-mt",
+     "heldM": 30,
+     "heldL": 34,
+     "tableM": 29,
+     "tableL": 33
+    }
+   ],
+   "stats": {
+    "requests": 138,
+    "loaded": 138,
+    "failed": 0,
+    "bytes": 4397264,
+    "decoded": 49741824,
+    "ms": {
+     "catalog": {
+      "n": 46,
+      "max": 115,
+      "avg": 65
+     },
+     "held": {
+      "n": 46,
+      "max": 115,
+      "avg": 66
+     },
+     "table": {
+      "n": 46,
+      "max": 115,
+      "avg": 66
+     }
+    }
+   },
+   "forms": {
+    "cone": 1,
+    "sundae": 11,
+    "shake": 7,
+    "tall": 21
+   },
+   "heapMB": [
+    10.3,
+    21.7
+   ]
+  },
+  "syncSample": [
+   {
+    "t": 3584.5,
+    "x": 760,
+    "y": 641.826,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 619.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 619.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      619.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3634,
+    "x": 760,
+    "y": 647.3260000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 624.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 624.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      624.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3683.899999999907,
+    "x": 760,
+    "y": 652.8260000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 630.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 630.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      630.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3734,
+    "x": 760,
+    "y": 658.3370000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 642.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 642.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      642.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3783.899999999907,
+    "x": 760,
+    "y": 663.8260000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 648.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 648.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      648.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3834,
+    "x": 760,
+    "y": 669.3370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 653.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 653.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      653.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3884.1999999999534,
+    "x": 760,
+    "y": 674.8370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 744.5528455284554,
+     "y": 657.130081300813,
+     "behind": false
+    },
+    "last": {
+     "x": 744.5528455284554,
+     "y": 657.130081300813,
+     "behind": false,
+     "col": 4,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      744.5528455284554,
+      657.130081300813,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3934,
+    "x": 760,
+    "y": 680.3370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 744.5528455284554,
+     "y": 662.130081300813,
+     "behind": false
+    },
+    "last": {
+     "x": 744.5528455284554,
+     "y": 662.130081300813,
+     "behind": false,
+     "col": 4,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      744.5528455284554,
+      662.130081300813,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 3984,
+    "x": 760,
+    "y": 685.8370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 670.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 670.060975609756,
+     "behind": false,
+     "col": 5,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      670.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4033.899999999907,
+    "x": 760,
+    "y": 691.3260000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 675.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 675.060975609756,
+     "behind": false,
+     "col": 5,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      675.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4084,
+    "x": 760,
+    "y": 696.8370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 681.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 681.060975609756,
+     "behind": false,
+     "col": 5,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      681.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4134,
+    "x": 760,
+    "y": 702.3370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 679.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 679.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      679.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4184,
+    "x": 760,
+    "y": 707.8370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 685.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 685.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      685.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4233.899999999907,
+    "x": 760,
+    "y": 713.3370000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 748.839430894309,
+     "y": 690.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 748.839430894309,
+     "y": 690.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      748.839430894309,
+      690.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4284.299999999814,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4333.899999999907,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4384,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4433.799999999814,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4484,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4533.899999999907,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4584,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4634.09999999986,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4684.5,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4734,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4783.899999999907,
+    "x": 760,
+    "y": 717.0000000000002,
+    "dir": "down",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 743.819105691057,
+     "y": 701.060975609756,
+     "behind": false,
+     "col": 0,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      743.819105691057,
+      701.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 4833.899999999907,
+    "x": 754.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 736,
+     "y": 693.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 736,
+     "y": 693.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      736,
+      693.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 4884,
+    "x": 749.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 730,
+     "y": 693.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 730,
+     "y": 693.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      730,
+      693.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 4935.799999999814,
+    "x": 743.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 752.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 752.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      752.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 4984.09999999986,
+    "x": 738.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 746.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 746.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      746.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5033.899999999907,
+    "x": 732.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 741.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 741.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      741.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5083.799999999814,
+    "x": 727.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 707.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true
+    },
+    "last": {
+     "x": 707.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true,
+     "col": 4,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      707.4207317073171,
+      694.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5134,
+    "x": 721.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 702.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true
+    },
+    "last": {
+     "x": 702.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true,
+     "col": 4,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      702.4207317073171,
+      694.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5183.899999999907,
+    "x": 716.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 696.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true
+    },
+    "last": {
+     "x": 696.4207317073171,
+     "y": 694.7662601626016,
+     "behind": true,
+     "col": 4,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      696.4207317073171,
+      694.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5233.899999999907,
+    "x": 710.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 719.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 719.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 5,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      719.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5284.399999999907,
+    "x": 705.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 713.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 713.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 5,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      713.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5333.899999999907,
+    "x": 699.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 681,
+     "y": 693.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 681,
+     "y": 693.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      681,
+      693.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5383.899999999907,
+    "x": 694.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 675,
+     "y": 693.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 675,
+     "y": 693.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      675,
+      693.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5434,
+    "x": 688.5109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 670,
+     "y": 693.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 670,
+     "y": 693.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      670,
+      693.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5484,
+    "x": 683.0109999999999,
+    "y": 717.0000000000002,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 691.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 691.3414634146342,
+     "y": 700.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      691.3414634146342,
+      700.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5534,
+    "x": 683.0109999999999,
+    "y": 713.3370000000002,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.729674796748,
+     "y": 691.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 701.729674796748,
+     "y": 691.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.729674796748,
+      691.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5583.899999999907,
+    "x": 683.0109999999999,
+    "y": 707.8480000000002,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.729674796748,
+     "y": 686.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 701.729674796748,
+     "y": 686.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.729674796748,
+      686.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5634,
+    "x": 683.0109999999999,
+    "y": 702.3370000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.729674796748,
+     "y": 680.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 701.729674796748,
+     "y": 680.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.729674796748,
+      680.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5683.899999999907,
+    "x": 683.0109999999999,
+    "y": 696.8370000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 680.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 680.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      680.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5733.899999999907,
+    "x": 683.0109999999999,
+    "y": 691.3480000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 674.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 674.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      674.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5783.899999999907,
+    "x": 683.0109999999999,
+    "y": 685.837,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 697.829268292683,
+     "y": 669.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 697.829268292683,
+     "y": 669.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      697.829268292683,
+      669.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5833.899999999907,
+    "x": 683.0109999999999,
+    "y": 680.3480000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 697.829268292683,
+     "y": 663.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 697.829268292683,
+     "y": 663.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      697.829268292683,
+      663.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5884,
+    "x": 683.0109999999999,
+    "y": 674.837,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 697.829268292683,
+     "y": 658.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 697.829268292683,
+     "y": 658.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      697.829268292683,
+      658.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5933.799999999814,
+    "x": 683.0109999999999,
+    "y": 669.337,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 652.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 652.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      652.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 5984,
+    "x": 683.0109999999999,
+    "y": 663.837,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 647.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 647.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      647.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 6034.09999999986,
+    "x": 683.0109999999999,
+    "y": 658.3480000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 641.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 641.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      641.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 6083.899999999907,
+    "x": 683.0109999999999,
+    "y": 652.8480000000001,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.729674796748,
+     "y": 631.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 701.729674796748,
+     "y": 631.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.729674796748,
+      631.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 6133.799999999814,
+    "x": 683.0109999999999,
+    "y": 647.337,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.729674796748,
+     "y": 625.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 701.729674796748,
+     "y": 625.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.729674796748,
+      625.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 6183.899999999907,
+    "x": 683.0109999999999,
+    "y": 641.837,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 699.2967479674797,
+     "y": 625.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 699.2967479674797,
+     "y": 625.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      699.2967479674797,
+      625.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 6234,
+    "x": 684.8369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 704,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 704,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      704,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6283.899999999907,
+    "x": 690.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 709,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 709,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      709,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6334.09999999986,
+    "x": 695.8369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 715,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 715,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      715,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6383.899999999907,
+    "x": 701.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 692.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 692.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 3,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      692.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6434,
+    "x": 706.848,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 698.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 698.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 3,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      698.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6483.899999999907,
+    "x": 712.348,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 703.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 703.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 3,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      703.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6533.799999999814,
+    "x": 717.848,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 737.579268292683,
+     "y": 617.7662601626016,
+     "behind": false
+    },
+    "last": {
+     "x": 737.579268292683,
+     "y": 617.7662601626016,
+     "behind": false,
+     "col": 4,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      737.579268292683,
+      617.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6583.899999999907,
+    "x": 723.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 742.579268292683,
+     "y": 617.7662601626016,
+     "behind": false
+    },
+    "last": {
+     "x": 742.579268292683,
+     "y": 617.7662601626016,
+     "behind": false,
+     "col": 4,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      742.579268292683,
+      617.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6634.09999999986,
+    "x": 728.8369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 720.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 720.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      720.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6683.899999999907,
+    "x": 734.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 725.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 725.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      725.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6733.799999999814,
+    "x": 739.848,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 731.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 731.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      731.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6783.799999999814,
+    "x": 745.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 764,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 764,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      764,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6833.799999999814,
+    "x": 750.848,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 770,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 770,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      770,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6883.899999999907,
+    "x": 756.3369999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 775,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 775,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      775,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6933.799999999814,
+    "x": 760.0109999999999,
+    "y": 640.0110000000001,
+    "dir": "right",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 751.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 751.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 0,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      751.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 6983.699999999953,
+    "x": 756.1147229999998,
+    "y": 643.9072770000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 744.839430894309,
+     "y": 621.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 744.839430894309,
+     "y": 621.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      744.839430894309,
+      621.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7033.799999999814,
+    "x": 752.2339999999998,
+    "y": 647.7880000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 740.839430894309,
+     "y": 625.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 740.839430894309,
+     "y": 625.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      740.839430894309,
+      625.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7083.899999999907,
+    "x": 748.3454999999998,
+    "y": 651.6765000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 731.819105691057,
+     "y": 636.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 731.819105691057,
+     "y": 636.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      731.819105691057,
+      636.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7133.699999999953,
+    "x": 744.4569999999998,
+    "y": 655.5650000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 727.819105691057,
+     "y": 640.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 727.819105691057,
+     "y": 640.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      727.819105691057,
+      640.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7183.899999999907,
+    "x": 740.5607229999997,
+    "y": 659.4612770000002,
+    "dir": "down",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 724.819105691057,
+     "y": 643.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 724.819105691057,
+     "y": 643.060975609756,
+     "behind": false,
+     "col": 3,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      724.819105691057,
+      643.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7233.799999999814,
+    "x": 736.6722229999997,
+    "y": 663.3497770000002,
+    "dir": "down",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 721.5528455284554,
+     "y": 645.130081300813,
+     "behind": false
+    },
+    "last": {
+     "x": 721.5528455284554,
+     "y": 645.130081300813,
+     "behind": false,
+     "col": 4,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      721.5528455284554,
+      645.130081300813,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7283.799999999814,
+    "x": 732.7914999999997,
+    "y": 667.2305000000002,
+    "dir": "down",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 717.5528455284554,
+     "y": 649.130081300813,
+     "behind": false
+    },
+    "last": {
+     "x": 717.5528455284554,
+     "y": 649.130081300813,
+     "behind": false,
+     "col": 4,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      717.5528455284554,
+      649.130081300813,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7333.799999999814,
+    "x": 728.8952229999996,
+    "y": 671.1267770000003,
+    "dir": "down",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 713.5528455284554,
+     "y": 653.130081300813,
+     "behind": false
+    },
+    "last": {
+     "x": 713.5528455284554,
+     "y": 653.130081300813,
+     "behind": false,
+     "col": 4,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      713.5528455284554,
+      653.130081300813,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7383.899999999907,
+    "x": 725.0067229999996,
+    "y": 675.0152770000003,
+    "dir": "down",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 708.819105691057,
+     "y": 659.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 708.819105691057,
+     "y": 659.060975609756,
+     "behind": false,
+     "col": 5,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      708.819105691057,
+      659.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7433.899999999907,
+    "x": 721.1182229999997,
+    "y": 678.9037770000002,
+    "dir": "down",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 704.819105691057,
+     "y": 663.060975609756,
+     "behind": false
+    },
+    "last": {
+     "x": 704.819105691057,
+     "y": 663.060975609756,
+     "behind": false,
+     "col": 5,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      704.819105691057,
+      663.060975609756,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7483.799999999814,
+    "x": 717.2374999999998,
+    "y": 682.7845000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 705.839430894309,
+     "y": 660.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 705.839430894309,
+     "y": 660.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      705.839430894309,
+      660.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7533.899999999907,
+    "x": 713.3489999999998,
+    "y": 686.6730000000001,
+    "dir": "down",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 701.839430894309,
+     "y": 664.4573170731707,
+     "behind": false
+    },
+    "last": {
+     "x": 701.839430894309,
+     "y": 664.4573170731707,
+     "behind": false,
+     "col": 2,
+     "dir": "down",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      701.839430894309,
+      664.4573170731707,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 7584,
+    "x": 715.9387409999998,
+    "y": 684.0832590000001,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 734.729674796748,
+     "y": 662.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 734.729674796748,
+     "y": 662.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      734.729674796748,
+      662.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7633.899999999907,
+    "x": 719.8272409999998,
+    "y": 680.1947590000001,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 738.729674796748,
+     "y": 658.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 738.729674796748,
+     "y": 658.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      738.729674796748,
+      658.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7684,
+    "x": 723.7235179999999,
+    "y": 676.298482,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 742.729674796748,
+     "y": 654.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 742.729674796748,
+     "y": 654.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      742.729674796748,
+      654.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7733.899999999907,
+    "x": 727.6042409999999,
+    "y": 672.417759,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 744.2967479674797,
+     "y": 655.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 744.2967479674797,
+     "y": 655.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      744.2967479674797,
+      655.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7783.799999999814,
+    "x": 731.4927409999999,
+    "y": 668.529259,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 747.2967479674797,
+     "y": 652.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 747.2967479674797,
+     "y": 652.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      747.2967479674797,
+      652.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7833.699999999953,
+    "x": 735.3812409999999,
+    "y": 664.640759,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 749.829268292683,
+     "y": 648.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 749.829268292683,
+     "y": 648.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      749.829268292683,
+      648.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7883.699999999953,
+    "x": 739.269741,
+    "y": 660.752259,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 753.829268292683,
+     "y": 644.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 753.829268292683,
+     "y": 644.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      753.829268292683,
+      644.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7934.5,
+    "x": 743.158241,
+    "y": 656.863759,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 757.829268292683,
+     "y": 640.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 757.829268292683,
+     "y": 640.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      757.829268292683,
+      640.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 7983.699999999953,
+    "x": 747.046741,
+    "y": 652.9752589999999,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 763.2967479674797,
+     "y": 636.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 763.2967479674797,
+     "y": 636.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      763.2967479674797,
+      636.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8033.699999999953,
+    "x": 750.935241,
+    "y": 649.0867589999999,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 767.2967479674797,
+     "y": 632.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 767.2967479674797,
+     "y": 632.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      767.2967479674797,
+      632.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8083.799999999814,
+    "x": 754.823741,
+    "y": 645.1982589999999,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 771.2967479674797,
+     "y": 628.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 771.2967479674797,
+     "y": 628.9451219512194,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      771.2967479674797,
+      628.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8133.799999999814,
+    "x": 758.7122410000001,
+    "y": 641.3097589999999,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 777.729674796748,
+     "y": 619.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 777.729674796748,
+     "y": 619.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      777.729674796748,
+      619.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8183.799999999814,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8233.899999999907,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8284.899999999907,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8333.699999999953,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8383.799999999814,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8433.899999999907,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8483.799999999814,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8533.799999999814,
+    "x": 760.0110000000001,
+    "y": 640.0109999999999,
+    "dir": "up",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 623.9451219512194,
+     "behind": true,
+     "col": 0,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      623.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8583.799999999814,
+    "x": 758.174,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 739,
+     "y": 616.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 739,
+     "y": 616.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      739,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8633.899999999907,
+    "x": 752.674,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 734,
+     "y": 616.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 734,
+     "y": 616.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      734,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8683.699999999953,
+    "x": 747.174,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 728,
+     "y": 616.2987804878048,
+     "behind": true
+    },
+    "last": {
+     "x": 728,
+     "y": 616.2987804878048,
+     "behind": true,
+     "col": 2,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      728,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8733.799999999814,
+    "x": 741.674,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 750.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 750.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      750.3414634146342,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8783.799999999814,
+    "x": 736.174,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 744.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 744.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      744.3414634146342,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8833.699999999953,
+    "x": 730.6850000000001,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 739.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 739.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true,
+     "col": 3,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      739.3414634146342,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8883.799999999814,
+    "x": 727.0219999999999,
+    "y": 640.0109999999999,
+    "dir": "left",
+    "moving": false,
+    "col": 0,
+    "outfit": "original",
+    "exp": {
+     "x": 735.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true
+    },
+    "last": {
+     "x": 735.3414634146342,
+     "y": 623.4817073170731,
+     "behind": true,
+     "col": 0,
+     "dir": "left",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      735.3414634146342,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 8933.799999999814,
+    "x": 732.5109999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 752.579268292683,
+     "y": 617.7662601626016,
+     "behind": false
+    },
+    "last": {
+     "x": 752.579268292683,
+     "y": 617.7662601626016,
+     "behind": false,
+     "col": 4,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      752.579268292683,
+      617.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 8983.899999999907,
+    "x": 738.0219999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 757.579268292683,
+     "y": 617.7662601626016,
+     "behind": false
+    },
+    "last": {
+     "x": 757.579268292683,
+     "y": 617.7662601626016,
+     "behind": false,
+     "col": 4,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      757.579268292683,
+      617.7662601626016,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 9033.899999999907,
+    "x": 743.5109999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 735.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 735.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      735.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 9083.799999999814,
+    "x": 749.0219999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 740.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 740.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      740.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 9133.899999999907,
+    "x": 754.5109999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 746.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false
+    },
+    "last": {
+     "x": 746.6585365853659,
+     "y": 623.4817073170731,
+     "behind": false,
+     "col": 5,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      746.6585365853659,
+      623.4817073170731,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 9185,
+    "x": 760.0109999999999,
+    "y": 640.0109999999999,
+    "dir": "right",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 779,
+     "y": 616.2987804878048,
+     "behind": false
+    },
+    "last": {
+     "x": 779,
+     "y": 616.2987804878048,
+     "behind": false,
+     "col": 2,
+     "dir": "right",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      779,
+      616.2987804878048,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": false,
+    "zi": 0
+   },
+   {
+    "t": 9233.699999999953,
+    "x": 760.0109999999999,
+    "y": 634.4999999999999,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 778.729674796748,
+     "y": 612.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 778.729674796748,
+     "y": 612.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      778.729674796748,
+      612.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9283.699999999953,
+    "x": 760.0109999999999,
+    "y": 626.2665,
+    "dir": "up",
+    "moving": true,
+    "col": 2,
+    "outfit": "original",
+    "exp": {
+     "x": 778.729674796748,
+     "y": 604.2682926829268,
+     "behind": true
+    },
+    "last": {
+     "x": 778.729674796748,
+     "y": 604.2682926829268,
+     "behind": true,
+     "col": 2,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      778.729674796748,
+      604.2682926829268,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9333.699999999953,
+    "x": 760.0109999999999,
+    "y": 617.9999999999999,
+    "dir": "up",
+    "moving": true,
+    "col": 3,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 601.9451219512194,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 601.9451219512194,
+     "behind": true,
+     "col": 3,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      601.9451219512194,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9383.699999999953,
+    "x": 760.0109999999999,
+    "y": 609.7499999999999,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 774.829268292683,
+     "y": 593.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 774.829268292683,
+     "y": 593.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      774.829268292683,
+      593.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9433.899999999907,
+    "x": 760.0109999999999,
+    "y": 601.5165,
+    "dir": "up",
+    "moving": true,
+    "col": 4,
+    "outfit": "original",
+    "exp": {
+     "x": 774.829268292683,
+     "y": 585.6361788617886,
+     "behind": true
+    },
+    "last": {
+     "x": 774.829268292683,
+     "y": 585.6361788617886,
+     "behind": true,
+     "col": 4,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      774.829268292683,
+      585.6361788617886,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9483.699999999953,
+    "x": 760.0109999999999,
+    "y": 593.2665,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 576.9451219512196,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 576.9451219512196,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      576.9451219512196,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   },
+   {
+    "t": 9533.699999999953,
+    "x": 760.0109999999999,
+    "y": 585.0165,
+    "dir": "up",
+    "moving": true,
+    "col": 5,
+    "outfit": "original",
+    "exp": {
+     "x": 776.2967479674797,
+     "y": 568.9451219512196,
+     "behind": true
+    },
+    "last": {
+     "x": 776.2967479674797,
+     "y": 568.9451219512196,
+     "behind": true,
+     "col": 5,
+     "dir": "up",
+     "outfit": "original",
+     "n": 1
+    },
+    "held": [
+     [
+      776.2967479674797,
+      568.9451219512196,
+      "pearl-milk-tea",
+      "L"
+     ]
+    ],
+    "n": 1,
+    "before": true,
+    "zi": 1
+   }
+  ],
+  "sync": {
+   "original": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 29.1,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "maroon": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 33.3,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "brown": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 31.2,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "black": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 34.8,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "white": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 22.5,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "blue": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 34.9,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "cream": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 13.3,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "casual": {
+    "frames": 369,
+    "bad": {
+     "off": 0,
+     "predict": 0,
+     "order": 0,
+     "side": 0,
+     "jump": 0,
+     "missing": 0
+    },
+    "maxOff": 0,
+    "maxJump": 1,
+    "maxSwing": 20.5,
+    "ex": {},
+    "dirs": [
+     "down",
+     "left",
+     "up",
+     "right"
+    ],
+    "cols": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "trayLog": {
+   "frames": 162,
+   "bad": {
+    "off": 0,
+    "predict": 0,
+    "order": 0,
+    "side": 0,
+    "jump": 0,
+    "missing": 0
+   },
+   "maxJump": 0.89
+  },
+  "konsumsi": {
+   "king-cone": {
+    "tool": "jilat",
+    "levels": [
+     0.75,
+     0.5,
+     0.25,
+     0
+    ],
+    "put": {
+     "table": [
+      0.5
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [],
+     "consumed": true
+    },
+    "resume": 0.5
+   },
+   "oreo-sundae": {
+    "tool": "sendok",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "put": {
+     "table": [
+      0.6
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [
+      "oreo-sundae:0"
+     ],
+     "consumed": true
+    },
+    "resume": 0.6
+   },
+   "pearl-milk-tea": {
+    "tool": "sedotan",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "put": {
+     "table": [
+      0.6
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [
+      "pearl-milk-tea:0"
+     ],
+     "consumed": true
+    },
+    "resume": 0.6
+   },
+   "mocha-shake": {
+    "tool": "sedotan",
+    "levels": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0
+    ],
+    "put": {
+     "table": [
+      0.6
+     ],
+     "sheet": true,
+     "hand": false
+    },
+    "after": {
+     "table": [
+      "mocha-shake:0"
+     ],
+     "consumed": true
+    },
+    "resume": 0.6
+   }
+  },
+  "perf": {
+   "desktop": {
+    "baseFps": 60.1,
+    "fps": 60.1,
+    "p95ms": 16.8,
+    "maxms": 16.8,
+    "preloadMs": 11,
+    "heapMB": 3.8,
+    "stats": {
+     "requests": 12,
+     "loaded": 12,
+     "failed": 0,
+     "bytes": 16138,
+     "decoded": 196608,
+     "ms": {
+      "catalog": {
+       "n": 0,
+       "max": 0,
+       "avg": 0
+      },
+      "held": {
+       "n": 6,
+       "max": 10,
+       "avg": 9
+      },
+      "table": {
+       "n": 6,
+       "max": 10,
+       "avg": 9
+      }
+     }
+    },
+    "wallMs": 12884
+   },
+   "a05-portrait-cpu4": {
+    "baseFps": 46.1,
+    "fps": 44.1,
+    "p95ms": 33.4,
+    "maxms": 33.4,
+    "preloadMs": 64,
+    "heapMB": 3.8,
+    "stats": {
+     "requests": 12,
+     "loaded": 12,
+     "failed": 0,
+     "bytes": 16138,
+     "decoded": 196608,
+     "ms": {
+      "catalog": {
+       "n": 0,
+       "max": 0,
+       "avg": 0
+      },
+      "held": {
+       "n": 6,
+       "max": 62,
+       "avg": 61
+      },
+      "table": {
+       "n": 6,
+       "max": 61,
+       "avg": 61
+      }
+     }
+    },
+    "wallMs": 14202
+   },
+   "a05-landscape-cpu4": {
+    "baseFps": 60.4,
+    "fps": 60.3,
+    "p95ms": 16.8,
+    "maxms": 16.8,
+    "preloadMs": 48,
+    "heapMB": 4.3,
+    "stats": {
+     "requests": 12,
+     "loaded": 12,
+     "failed": 0,
+     "bytes": 16138,
+     "decoded": 196608,
+     "ms": {
+      "catalog": {
+       "n": 0,
+       "max": 0,
+       "avg": 0
+      },
+      "held": {
+       "n": 6,
+       "max": 47,
+       "avg": 36
+      },
+      "table": {
+       "n": 6,
+       "max": 47,
+       "avg": 42
+      }
+     }
+    },
+    "wallMs": 13010
+   }
+  }
+ }
+}

@@ -24,7 +24,7 @@
  *     spots: [{id, name, verb, x,y,w,h, when(), act()}]   interactable objects / NPCs
  *     actors(): [{y, draw()}]             extra y-sorted drawings (NPCs, carried items)
  *     status(): text, steps(): [[label, done]]   HUD / deck content
- *     tick(dt, now), enter(), leave()
+ *     tick(dt, now), enter(), leave(), busy()   busy(): true while the location animates Zila (input waits)
  *   })
  * Helpers for location code: ZLok.say(lines, after), ZLok.bark(text, speaker), ZLok.sheet(opts), ZLok.close().
  * ?lok=lama turns the kit off (the old maps run unchanged, for comparison).
@@ -53,7 +53,8 @@ const ZLok = (() => {
   const has = id => !!defs[id];
   const panelOpen = () => !!($('zuSheet') && $('zuSheet').classList.contains('on')) || !!($('zuMoment') && $('zuMoment').classList.contains('on')) ||
     !!document.querySelector('.zl-modal.on');                // a location's own full-screen panel (e.g. the Mixue catalog)
-  const overlayBusy = () => (typeof travelMenuOpen !== 'undefined' && (travelMenuOpen || travelBusy)) ||
+  const overlayBusy = () => !!(cur() && cur().busy && cur().busy()) ||      // a location's own short animation (e.g. sitting down)
+    (typeof travelMenuOpen !== 'undefined' && (travelMenuOpen || travelBusy)) ||
     (typeof mixueEating !== 'undefined' && mixueEating) || (typeof mixueSelfieBusy !== 'undefined' && mixueSelfieBusy);
 
   // ------------------------------------------------------------ conversation
@@ -106,7 +107,7 @@ const ZLok = (() => {
     }
     return best;
   }
-  const verb = o => typeof o.verb === 'function' ? o.verb() : o.verb;
+  const verb = o => typeof o.verb === 'function' ? o.verb(o) : o.verb;
   const label = o => typeof o.name === 'function' ? o.name() : o.name;
 
   // ------------------------------------------------------------ layout + camera
@@ -273,7 +274,7 @@ const ZLok = (() => {
     const prevUpdate = update;
     update = function (dt) {
       const d = cur();
-      if (d && (dialog || vBusy() || panelOpen())) { P.moving = false; if (typeof vClear === 'function' && !dialog) vClear(); }
+      if (d && (dialog || vBusy() || panelOpen() || (d.busy && d.busy()))) { P.moving = false; if (typeof vClear === 'function' && !dialog) vClear(); }
       else prevUpdate(dt);
       if (d && d.tick) d.tick(dt, performance.now());
     };

@@ -74,8 +74,8 @@
     "stage": "ordered",
     "ticket": "A-01",
     "tray": [
-     "boba-sundae",
-     "boba-sundae",
+     "boba-sundae:M",
+     "boba-sundae:M",
      "brown-sugar-pearl:L+kelapa"
     ]
    }
@@ -91,7 +91,7 @@
   "info": 3
  },
  {
-  "name": "desktop: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "name": "desktop: \"Duduk\" at T2: Zila on the seat, 3 items on the table, table sheet with one action per item",
   "pass": true,
   "info": {
    "tv": {
@@ -99,7 +99,7 @@
     "verb": "Duduk"
    },
    "onTable": {
-    "stage": "eating",
+    "stage": "seated",
     "n": 3,
     "seat": "meja2",
     "at": [
@@ -107,28 +107,49 @@
      862,
      "up"
     ],
-    "panel": "Boba Sundae",
-    "img": true
+    "acts": [
+     "makan-0",
+     "makan-1",
+     "makan-2",
+     "bawa",
+     "berdiri"
+    ]
    }
   }
  },
  {
-  "name": "desktop: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "name": "desktop: each item eaten with the spoon (sundae) or drunk through the straw (milk tea) to the end, empty cups stay on the table",
   "pass": true,
   "info": {
-   "acts": [
-    "eat:Boba Sundae",
-    "eat:Boba Sundae",
-    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   "tools": [
+    "sendok",
+    "sendok",
+    "sedotan"
    ],
    "end": {
-    "stage": "none",
-    "ate": 1,
-    "table": 0,
+    "stage": "seated",
+    "ate": 3,
+    "empties": 3,
     "consumed": [
      "boba-sundae",
      "brown-sugar-pearl"
     ]
+   }
+  }
+ },
+ {
+  "name": "desktop: table cleaned, the 3 empty cups carried to the bin and thrown away",
+  "pass": true,
+  "info": {
+   "bin": {
+    "id": "sampah",
+    "verb": "Buang"
+   },
+   "fin": {
+    "stage": "none",
+    "thrown": 3,
+    "tray": 0,
+    "table": 0
    }
   }
  },
@@ -195,8 +216,8 @@
     "stage": "ordered",
     "ticket": "A-01",
     "tray": [
-     "boba-sundae",
-     "boba-sundae",
+     "boba-sundae:M",
+     "boba-sundae:M",
      "brown-sugar-pearl:L+kelapa"
     ]
    }
@@ -212,7 +233,7 @@
   "info": 3
  },
  {
-  "name": "a05-portrait: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "name": "a05-portrait: \"Duduk\" at T2: Zila on the seat, 3 items on the table, table sheet with one action per item",
   "pass": true,
   "info": {
    "tv": {
@@ -220,7 +241,7 @@
     "verb": "Duduk"
    },
    "onTable": {
-    "stage": "eating",
+    "stage": "seated",
     "n": 3,
     "seat": "meja2",
     "at": [
@@ -228,28 +249,49 @@
      862,
      "up"
     ],
-    "panel": "Boba Sundae",
-    "img": true
+    "acts": [
+     "makan-0",
+     "makan-1",
+     "makan-2",
+     "bawa",
+     "berdiri"
+    ]
    }
   }
  },
  {
-  "name": "a05-portrait: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "name": "a05-portrait: each item eaten with the spoon (sundae) or drunk through the straw (milk tea) to the end, empty cups stay on the table",
   "pass": true,
   "info": {
-   "acts": [
-    "eat:Boba Sundae",
-    "eat:Boba Sundae",
-    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   "tools": [
+    "sendok",
+    "sendok",
+    "sedotan"
    ],
    "end": {
-    "stage": "none",
-    "ate": 1,
-    "table": 0,
+    "stage": "seated",
+    "ate": 3,
+    "empties": 3,
     "consumed": [
      "boba-sundae",
      "brown-sugar-pearl"
     ]
+   }
+  }
+ },
+ {
+  "name": "a05-portrait: table cleaned, the 3 empty cups carried to the bin and thrown away",
+  "pass": true,
+  "info": {
+   "bin": {
+    "id": "sampah",
+    "verb": "Buang"
+   },
+   "fin": {
+    "stage": "none",
+    "thrown": 3,
+    "tray": 0,
+    "table": 0
    }
   }
  },
@@ -316,8 +358,8 @@
     "stage": "ordered",
     "ticket": "A-01",
     "tray": [
-     "boba-sundae",
-     "boba-sundae",
+     "boba-sundae:M",
+     "boba-sundae:M",
      "brown-sugar-pearl:L+kelapa"
     ]
    }
@@ -333,7 +375,7 @@
   "info": 3
  },
  {
-  "name": "a05-landscape: \"Duduk\" at T2: Zila on the seat, 3 items on the table, the first one in the eating panel",
+  "name": "a05-landscape: \"Duduk\" at T2: Zila on the seat, 3 items on the table, table sheet with one action per item",
   "pass": true,
   "info": {
    "tv": {
@@ -341,7 +383,7 @@
     "verb": "Duduk"
    },
    "onTable": {
-    "stage": "eating",
+    "stage": "seated",
     "n": 3,
     "seat": "meja2",
     "at": [
@@ -349,28 +391,49 @@
      862,
      "up"
     ],
-    "panel": "Boba Sundae",
-    "img": true
+    "acts": [
+     "makan-0",
+     "makan-1",
+     "makan-2",
+     "bawa",
+     "berdiri"
+    ]
    }
   }
  },
  {
-  "name": "a05-landscape: each item eaten (sundae) or drunk (milk tea) in turn, then the order is done",
+  "name": "a05-landscape: each item eaten with the spoon (sundae) or drunk through the straw (milk tea) to the end, empty cups stay on the table",
   "pass": true,
   "info": {
-   "acts": [
-    "eat:Boba Sundae",
-    "eat:Boba Sundae",
-    "drink:Brown Sugar Pearl Milk Tea (L +kelapa)"
+   "tools": [
+    "sendok",
+    "sendok",
+    "sedotan"
    ],
    "end": {
-    "stage": "none",
-    "ate": 1,
-    "table": 0,
+    "stage": "seated",
+    "ate": 3,
+    "empties": 3,
     "consumed": [
      "boba-sundae",
      "brown-sugar-pearl"
     ]
+   }
+  }
+ },
+ {
+  "name": "a05-landscape: table cleaned, the 3 empty cups carried to the bin and thrown away",
+  "pass": true,
+  "info": {
+   "bin": {
+    "id": "sampah",
+    "verb": "Buang"
+   },
+   "fin": {
+    "stage": "none",
+    "thrown": 3,
+    "tray": 0,
+    "table": 0
    }
   }
  },

@@ -6,6 +6,10 @@
  *   ambil  -> Zila carries the cup / cup sundae
  *   meja   -> sit and eat or drink (the existing eating overlay; the first time, the existing selfie)
  *   plus two customers to talk to, the Snow King statue, and the door (travel menu, by motor).
+ * P1.3 (R2): the shop runs on the reusable ZToko modules (kota/toko/*, wired in kota/mixue-toko.js): catalog + cart +
+ * virtual payment + queue ticket, products carried in Zila's right hand (one product) or on a tray (more), placed on
+ * the table when she sits, eaten / drunk one by one in the eat panel (lick / spoon / straw, the level goes down step
+ * by step), put back on the table and picked up again, empty cups cleaned off the table and thrown in the bin.
  * Names of the staff and customers are game characters, not real people; there are no prices
  * because the menu prices of the real shop are not verified (game design, see the P0 audit).
  * The old Mixue code stays in index.html and runs with ?lok=lama.
@@ -17,15 +21,19 @@ const ZMixue = (() => {
   // R2 (layout A2 + painted interior from art PR #98) is the default on this preview branch;
   // ?mixue=p1 keeps the P1 slice (old art, box occlusion) for comparison, ?lok=lama the pre-kit map.
   const R2 = !/[?&]mixue=p1\b/.test(location.search);
-  // P1.2: with R2 the kasir sells the full catalog (kota/data/mixue-katalog.js via kota/mixue-pesan.js); P1 keeps 3 items
-  const SHOP = R2 && typeof ZMixuePesan === 'object' && ZMixuePesan ? ZMixuePesan : null;
+  // P1.2/P1.3: with R2 the kasir sells the full catalog (kota/mixue-toko.js -> ZToko modules); P1 keeps 3 items
+  const T = R2 && typeof ZMixueToko === 'object' && ZMixueToko ? ZMixueToko : null;
+  const SHOP = T ? T.shop : null, FORMS = SHOP ? SHOP.catalog.forms : null;
   const pics = {}; for (const k in IMG) { pics[k] = new Image(); pics[k].src = IMG[k]; }
   const KASIR = 'Kak Dani';
   const st = { stage: 'none', item: null, ticket: 0, readyAt: 0, called: false, talked: {}, photo: false, ate: 0, waitMs: 6500 };
   const ticket = () => 'A-' + String(st.ticket).padStart(2, '0');
-  // catalog order: st.tray = one entry per item [{product, size, toppings}], st.table = items standing on the table
+  // catalog order: st.tray = one entry per item [{product, size, toppings, level}]
   const orderName = () => SHOP && st.tray.length ? (st.tray.length === 1 ? st.tray[0].product.name : st.tray.length + ' item (' + st.tray[0].product.name + ', …)') : (st.item ? ITEMS[st.item].name : '');
-  Object.assign(st, { tray: [], table: [], seat: null });
+  // st.tray = what Zila carries [{product, size, toppings, level}], st.hand = the product being eaten right now,
+  // st.seat = the table she sits at; what stands on the tables lives in T.meja
+  Object.assign(st, { tray: [], hand: null, seat: null, slide: null, keep: false, cleaned: 0, thrown: 0 });
+  const isEmpty = it => it.level <= 0.001;
   const say = ZLok.say;
 
   // ---------------------------------------------------------------- order flow
@@ -69,7 +77,8 @@ const ZMixue = (() => {
   }
   function placeOrder(o) {
     st.ticket = +o.ticket.slice(2); st.called = false; st.item = null;
-    st.tray = []; for (const l of o.lines) for (let i = 0; i < l.qty; i++) st.tray.push({ product: l.product, size: l.size, toppings: l.toppings });
+    st.tray = []; for (const l of o.lines) for (let i = 0; i < l.qty; i++) st.tray.push({ product: l.product, size: T.aset.size(l.product.id, l.size), toppings: l.toppings, level: 1 });
+    T.aset.preload(st.tray, ['held', 'table']);              // world art (hand / tray / table) loads while the order is made
     st.stage = 'ordered'; st.readyAt = performance.now() + Math.min(12000, 3500 + 1200 * st.tray.length);
     st.paid = o; mixueSelected = null; mixueOrderCount++;
     say([
@@ -82,32 +91,98 @@ const ZMixue = (() => {
     if (st.stage === 'ordered') { say(['Masih dibikin... sabar yaa Zila hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
     st.stage = 'carry';
     if (SHOP) {
-      const drinks = st.tray.filter(t => SHOP.catalog.forms[t.product.form].act === 'drink').length;
+      const drinks = st.tray.filter(t => FORMS[t.product.form].act === 'drink').length;
       say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yeay, dingin bangett 🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
       return;
     }
     mixueSelected = st.item;
     say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
   }
-  // sit at the table's seat, put the tray on the table, then eat / drink item by item (existing activity panel;
-  // the seated pose sprites come with the Pink pose sample, issue #99)
-  function sit(spot) {
-    const [sx, sy, dir] = spot.seat; P.x = sx; P.y = sy; P.dir = dir; P.moving = false;
-    st.stage = 'eating'; st.seat = spot.id; st.table = st.tray.slice(); st.tray = [];
-    consumeNext();
+  // ---------------------------------------------------------------- table: sit, eat / drink, put back, clean (P1.3)
+  // Sitting: Zila walks the last step to the seat (input waits), the products go on the table and the table sheet
+  // opens. The seated pose sprites come with issue #99; until then she stands at the seat facing the table.
+  function slideTo(x, y, dir, after) {
+    const d = Math.hypot(x - P.x, y - P.y);
+    st.slide = { fx: P.x, fy: P.y, tx: x, ty: y, dir, after, t0: performance.now(), ms: Math.max(140, Math.min(700, d * 7)) };
   }
-  function consumeNext() {
-    const it = st.table[0];
-    if (!it) { st.stage = 'none'; st.seat = null; st.ate++; say(['Kenyang bangett 😌', '(Pesanannya habis. Masih bisa pesan lagi di kasir.)']); return; }
-    const f = SHOP.catalog.forms[it.product.form], extra = [it.size, ...it.toppings.map(t => '+' + t)].filter(Boolean).join(' ');
-    mixueEating = true;
-    vAction(f.act, f.act === 'drink' ? 'Mmm.. minum dulu yaa' : 'Dimakan dulu ♡', it.product.name + (extra ? ' (' + extra + ')' : ''), () => {
-      mixueEating = false; st.table.shift(); mixueConsumed.add(it.product.id);
-      if (st.table.length) say([f.act === 'drink' ? 'Segerr. Lanjut yang berikutnya ah.' : 'Enak hahaha. Sekarang yang satunya.'], consumeNext); else consumeNext();
+  function slideTick(now) {
+    const s = st.slide; if (!s) return;
+    const t = Math.min(1, (now - s.t0) / s.ms), dx = s.tx - s.fx, dy = s.ty - s.fy;
+    P.x = s.fx + dx * t; P.y = s.fy + dy * t;
+    if (t < 1 && Math.hypot(dx, dy) > 2) { P.moving = true; P.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); return; }
+    P.moving = false; P.dir = s.dir; st.slide = null; if (s.after) s.after();
+  }
+  const tableName = id => (spotsR2.find(o => o.id === id) || {}).name || 'Meja';
+  const pct = it => Math.round(it.level * 100) + '%';
+  const itemLabel = it => [it.size, ...(it.toppings || []).map(x => '+' + x)].filter(Boolean).join(' ');
+  function sit(spot) {
+    const [sx, sy, dir] = spot.seat;
+    slideTo(sx, sy, dir, () => {
+      st.seat = spot.id; st.stage = 'seated';
+      const n = st.tray.length ? T.meja.put(spot.id, st.tray) : 0; st.tray = st.tray.slice(n);
+      tableSheet(st.tray.length ? 'Mejanya penuh, sisanya dipegang dulu.' : n ? 'Taruh di meja dulu, terus dinikmati satu-satu ♡' : 'Duduk lagi ah.');
     });
-    const box = document.getElementById('vActionObjects');
-    if (box) { const im = SHOP.image(it.product), img = new Image(); img.className = 'mxActItem'; img.alt = it.product.name;
-      img.src = im instanceof HTMLCanvasElement ? im.toDataURL() : im.src; box.replaceChildren(img); }
+  }
+  function tableArt(items) {                                    // the table seen up close: its products at their level
+    const n = Math.max(3, items.length), c = document.createElement('canvas'); c.width = n * 44 * 3; c.height = 64 * 3;
+    c.className = 'tkTableArt'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', items.map(it => it.product.name + ' ' + pct(it)).join(', '));
+    const g = c.getContext('2d'); g.scale(3, 3); g.imageSmoothingEnabled = true;
+    g.fillStyle = '#f3dde6'; g.beginPath(); g.roundRect(4, 46, n * 44 - 8, 14, 6); g.fill();
+    items.forEach((it, i) => { const x = (n * 44) / 2 + (i - (items.length - 1) / 2) * 44;
+      if (!T.aset.draw(g, it.product.id, it.size, 'table', x, 56, { level: it.level })) g.drawImage(ZToko.silhouette(it.product.form, 40), x - 20, 16, 40, 40); });
+    return c;
+  }
+  function tableSheet(line) {
+    const id = st.seat, items = T.meja.items(id), full = T.meja.full(id), emp = T.meja.empties(id);
+    const acts = full.map((it, i) => {
+      const f = FORMS[it.product.form];
+      return { id: 'makan-' + i, label: (f.act === 'drink' ? 'Minum ' : 'Makan ') + it.product.name, sub: [itemLabel(it), 'sisa ' + pct(it)].filter(Boolean).join(' · '),
+        icon: 'heart', primary: i === 0, fn: () => consume(it) };
+    });
+    if (emp.length) acts.push({ id: 'bersihkan', label: 'Bersihkan meja', sub: emp.length + ' kemasan kosong, bawa ke tempat sampah', icon: 'sparkle', primary: !full.length, fn: cleanTable });
+    if (full.length) acts.push({ id: 'bawa', label: 'Bawa lagi', sub: 'ambil pesanan dari meja', icon: 'next', fn: takeBack });
+    acts.push({ id: 'berdiri', label: 'Berdiri', ghost: true, icon: 'back', fn: () => ZUI.sheetApi.close() });
+    st.keep = false;
+    ZLok.sheet({ kicker: 'MIXUE · ' + tableName(id).toUpperCase(), title: items.length ? items.length + ' di meja' : 'Mejanya bersih', who: 'zila',
+      expr: full.length ? 'senang' : 'netral', line: line || (full.length ? 'Mau yang mana dulu yaa?' : emp.length ? 'Udah habis semua. Beresin dulu mejanya.' : 'Mejanya udah bersih ✓'),
+      art: items.length ? tableArt(items) : null, tag: 'di meja', actions: acts,
+      onClose: () => { if (st.keep) { st.keep = false; return; } standUp(); } });
+  }
+  function consume(it) {
+    st.keep = true; ZUI.sheetApi.close();
+    const id = st.seat, i = T.meja.items(id).indexOf(it); if (i >= 0) T.meja.take(id, i);
+    st.hand = it; st.stage = 'eating'; mixueSelected = null;
+    T.makan.open(it, {
+      onPut: () => { st.hand = null; T.meja.put(id, [it]); st.stage = 'seated'; tableSheet('Taruh dulu, nanti dilanjut.'); },
+      onDone: () => {
+        st.hand = null; st.stage = 'seated'; mixueConsumed.add(it.product.id); st.ate++;
+        const f = FORMS[it.product.form];
+        if (f.empty === 'cup') { it.level = 0; T.meja.put(id, [it]); }
+        tableSheet(f.empty === 'cup' ? 'Habiss. Gelasnya taruh di meja dulu.' : 'Cone-nya ikut dimakan, habis 😋');
+      },
+    });
+  }
+  function cleanTable() {
+    const emp = T.meja.clean(st.seat); st.tray.push(...emp); st.cleaned += emp.length;
+    ZUI.sheetApi.close();                                         // stands up with the empties
+  }
+  function takeBack() {
+    const id = st.seat, room = SHOP.MAX_ITEMS - st.tray.length;
+    for (const it of T.meja.full(id).slice(0, room)) { const i = T.meja.items(id).indexOf(it); st.tray.push(T.meja.take(id, i)); }
+    ZUI.sheetApi.close();
+  }
+  function standUp() {
+    if (!st.seat) return;
+    const id = st.seat; st.seat = null; st.stage = st.tray.length ? 'carry' : 'none';
+    slideTo(P.x, Math.min(P.y + 22, 886), 'down', () => {
+      if (st.tray.length && st.tray.every(isEmpty)) say(['Buang ke tempat sampah dulu ah.', '(Tempat sampahnya di sebelah meja ambil.)']);
+      else if (T.meja.full(id).length && !st.tray.length) say(['(Pesanannya masih di meja. Duduk lagi kalau mau lanjut.)']);
+    });
+  }
+  function throwAway() {
+    const emp = st.tray.filter(isEmpty); st.tray = st.tray.filter(it => !isEmpty(it)); st.thrown += emp.length;
+    st.stage = st.tray.length ? 'carry' : 'none';
+    say(['(' + emp.length + ' kemasan kosong dibuang.)', T.meja.empties('meja2').length + T.meja.empties('meja4').length ? 'Masih ada yang di meja lain.' : 'Bersih deh ✓']);
   }
   function eat() {
     if (SHOP) return;
@@ -117,8 +192,9 @@ const ZMixue = (() => {
   }
 
   // ---------------------------------------------------------------- spots
-  const isTable = { verb: () => st.stage === 'carry' ? 'Duduk' : 'Lihat', act: (spot) => {
-    if (st.stage === 'carry' && SHOP && spot && spot.seat) sit(spot);
+  const onTable = spot => !!(SHOP && spot && T.meja.items(spot.id) && T.meja.items(spot.id).length);
+  const isTable = { verb: (spot) => st.stage === 'carry' || onTable(spot) ? 'Duduk' : 'Lihat', act: (spot) => {
+    if (SHOP && spot && spot.seat && (st.stage === 'carry' || (onTable(spot) && (st.stage === 'none' || st.stage === 'ordered' || st.stage === 'ready')))) sit(spot);
     else if (st.stage === 'carry') eat();
     else if (st.stage === 'ordered' || st.stage === 'ready') say(['Pesanannya belum diambil...', 'Ambil dulu di meja ambil sebelah kanan.']);
     else say(['Mejanya kosong dan bersih.', 'Pesan dulu di kasir, baru duduk di sini hehe.']);
@@ -143,7 +219,10 @@ const ZMixue = (() => {
       ['Lucu kali si Snow King 😭', 'Foto dulu ga si hahaha.', '(Cekrek! Foto Snow King masuk galeri HP Zila.)']); } },
     { id: 'pintu', name: 'Pintu keluar', verb: 'Keluar', x: 660, y: 920, w: 175, h: 60, act: () => {
       if (st.stage === 'ordered' || st.stage === 'ready') say(['Eh, pesanannya belum diambil!', 'Ambil dulu ah, sayang kalau ditinggal.']);
+      else if (st.stage === 'carry' && SHOP && st.tray.every(isEmpty)) say(['Eh, kemasannya buang dulu ke tempat sampah.']);
       else if (st.stage === 'carry') say(['Dibawa pulang aja kali ya...', 'Hmm, enakan dimakan di sini deh. Cari meja dulu.']);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.full(m).length)) say(['Masih ada pesanan di meja!', 'Sayang kalau ditinggal, habisin dulu.']);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.empties(m).length)) say(['Mejanya belum dibersihin...', 'Beresin dulu ah, biar enak buat yang lain.']);
       else openTravelMenu();
     } },
   ];
@@ -156,7 +235,9 @@ const ZMixue = (() => {
     Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'] }, isTable),
     Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'] }, isTable),
     at(byId('snowking'), 1290, 535, 60, 100),
-    at(byId('pintu'), 690, 870, 156, 70),               // A2 door [690,860,156,40], extended into the doorway so facing out offers "Keluar"
+    at(byId('pintu'), 690, 870, 156, 70),
+    // P1.3: the bin next to the pickup counter (occluder 'tempat-sampah', solid [976,360,30,30]); only with empties in hand
+    { id: 'sampah', name: 'Tempat sampah', verb: 'Buang', x: 950, y: 330, w: 82, h: 72, when: () => !!SHOP && st.tray.some(isEmpty), act: throwAway },               // A2 door [690,860,156,40], extended into the doorway so facing out offers "Keluar"
   ];
   // NPC points of A2. Not active in R2: there is no approved Mixue NPC art yet (NPC production is
   // on hold), so they are only checked for reach / targeting by tools/lokasi/test-mixue-r2.cjs.
@@ -202,27 +283,10 @@ const ZMixue = (() => {
   if (occAtlas) occAtlas.src = 'assets/mixue-hd/oklusi-a2-r2.webp';
   const occR2 = OCC_R2.map(([n, base, x, y, w, h, sx, sy, id]) => ({ n, id, base, sprite: { img: occAtlas, sx, sy, w, h, x, y } }));
 
-  // products in Zila's hands (carry) and on the table (eating), drawn from the catalog art
-  const TABLE_TOP = { meja2: { x: 385, y: 752, base: 799 }, meja4: { x: 1150, y: 767, base: 814 } };
-  const itemSize = p => ({ cone: 30, sundae: 28, tall: 34, shake: 34 })[p.form] || 30;
-  function shopActors() {
-    const out = [];
-    if (st.stage === 'carry' && st.tray.length) out.push({ y: P.y + 0.5, draw: () => {
-      if (P.dir === 'up') return;                               // held in front of her, hidden by her back
-      const dx = P.dir === 'left' ? -24 : P.dir === 'right' ? 24 : 18;
-      if (st.tray.length === 1) { const p = st.tray[0].product, s = itemSize(p); X.drawImage(SHOP.image(p), P.x + dx - s / 2, P.y - 32 - s / 2, s, s); return; }
-      const n = st.tray.length, w = 18 + Math.min(n, 3) * 15, tx = P.x + dx * 0.6 - w / 2, ty = P.y - 22;   // a small tray
-      X.save(); X.fillStyle = '#c9506f'; X.strokeStyle = '#5a1f33'; X.lineWidth = 2; X.beginPath(); X.roundRect(tx, ty, w, 7, 3); X.fill(); X.stroke(); X.restore();
-      st.tray.slice(0, 3).forEach((t, i) => { const s = 20; X.drawImage(SHOP.image(t.product), tx + 9 + i * 15 - s / 2 + 7, ty - s + 2, s, s); });
-      if (n > 3) { X.save(); X.font = '900 11px monospace'; X.fillStyle = '#fff'; X.strokeStyle = '#2a1222'; X.lineWidth = 3; X.strokeText('+' + (n - 3), tx + w - 4, ty - 2); X.fillText('+' + (n - 3), tx + w - 4, ty - 2); X.restore(); }
-    } });
-    const T = st.seat && TABLE_TOP[st.seat];
-    if (T && st.table.length) out.push({ y: T.base + 0.5, draw: () => {
-      const n = st.table.length, gap = 26;
-      st.table.forEach((t, i) => { const s = itemSize(t.product) * 0.9, x = T.x + (i - (n - 1) / 2) * gap; X.drawImage(SHOP.image(t.product), x - s / 2, T.y - s, s, s); });
-    } });
-    return out;
-  }
+  // products in Zila's hand (ZToko.Bawa: held art on the measured grip of her right hand) and on the tables (ZToko.Meja)
+  // (the paid order waits on the counter until the pickup: nothing in her hands while it is made / called)
+  const held = () => st.hand ? [st.hand] : st.stage === 'carry' || st.stage === 'seated' ? st.tray : [];
+  const shopActors = () => T.bawa.actors(held()).concat(T.meja.actors());
 
   // ---------------------------------------------------------------- location
   const def = ZLok.define({
@@ -256,15 +320,16 @@ const ZMixue = (() => {
     } }] : [],
     overlay: () => {
       if (st.stage !== 'ready') return;
-      const readyImg = SHOP ? (st.tray[0] && SHOP.image(st.tray[0].product)) : pics[st.item].complete && pics[st.item];
-      if (!readyImg) return;
       const t = performance.now() / 1000, b = Math.sin(t * 3) * 2;
       const [cx, cy] = R2 ? [870, 318] : [988, 428];          // cup on the pickup counter
-      X.drawImage(readyImg, cx - 20, cy - 20 + b, 40, 40);
+      if (SHOP) { const it = st.tray[0]; if (!it || !T.aset.draw(X, it.product.id, it.size, 'table', cx, cy + 20 + b)) X.drawImage(SHOP.image(it.product, it.size), cx - 20, cy - 20 + b, 40, 40); }
+      else { if (!pics[st.item].complete) return; X.drawImage(pics[st.item], cx - 20, cy - 20 + b, 40, 40); }
       X.save(); X.font = '900 18px monospace'; X.textAlign = 'center'; X.lineWidth = 4; X.strokeStyle = '#2a1222'; X.fillStyle = '#ffc2d9';
       X.strokeText(ticket(), cx, cy - 28 + b); X.fillText(ticket(), cx, cy - 28 + b); X.restore();
     },
+    busy: () => !!st.slide,                                    // sitting down / standing up: input waits
     tick(dt, now) {
+      slideTick(now);
       if (st.stage === 'ordered' && now >= st.readyAt) {
         st.stage = 'ready';
         ZLok.bark('Nomor ' + ticket() + ', ' + orderName() + ' sudah siap! ♡', KASIR, 3600);
@@ -282,14 +347,19 @@ const ZMixue = (() => {
       none: st.ate ? 'Udah kenyang, tapi masih bisa pesan lagi hehe.' : 'Mau yang manis-manis. Pesan di kasir dulu.',
       ordered: 'Nunggu dipanggil · nomor ' + ticket(),
       ready: 'Nomor ' + ticket() + ' dipanggil! Ambil di meja kanan.',
-      carry: 'Bawa ' + orderName() + ' · cari meja.',
-      eating: 'Lagi menikmati ' + (SHOP ? (st.table[0] ? st.table[0].product.name : '') : st.item ? ITEMS[st.item].name : '') + '.',
+      carry: SHOP && st.tray.every(isEmpty) ? 'Bawa kemasan kosong ke tempat sampah.' : 'Bawa ' + orderName() + ' · cari meja.',
+      seated: 'Duduk di ' + (st.seat ? tableName(st.seat).toLowerCase() : 'meja') + '.',
+      eating: 'Lagi menikmati ' + (SHOP ? (st.hand ? st.hand.product.name : '') : st.item ? ITEMS[st.item].name : '') + '.',
     })[st.stage],
     steps: () => [
       ['Pesan di kasir', st.ticket > 0], ['Ambil pesanan', st.ate > 0 || st.stage === 'carry' || st.stage === 'eating'],
-      ['Makan / minum di meja', st.ate > 0]].concat(R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
+      ['Makan / minum di meja', st.ate > 0]].concat(SHOP ? [['Bersihkan meja & buang kemasan', st.thrown > 0]] : [], R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
     enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; },
-    leave() { if (st.stage !== 'eating') { st.stage = 'none'; st.item = null; st.tray = []; } mixueSelected = null; },
+    leave() {
+      if (st.stage !== 'eating' || SHOP) { st.stage = 'none'; st.item = null; st.tray = []; }
+      if (SHOP) { st.hand = null; st.seat = null; st.slide = null; T.meja.reset(); if (T.makan.isOpen) T.makan.close(); }
+      mixueSelected = null;
+    },
   });
 
   if (def && R2) Object.assign(def, {
@@ -304,5 +374,5 @@ const ZMixue = (() => {
     occ: occR2, spots: spotsR2,
   });
 
-  return { state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP };
+  return { held: SHOP ? held : null, state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP, toko: T, sit: SHOP ? sit : null, tableSheet: SHOP ? tableSheet : null };
 })();

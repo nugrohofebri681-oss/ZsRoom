@@ -79,7 +79,14 @@ async function probe(browser, root, qs = '') {
     const other = maps.filter(m => !V2.includes(m));
     ok('peta lain bergerak persis seperti main (kecepatan jalan dan Shift sama)', other.every(m => main.speed[m] && JSON.stringify(main.speed[m]) === JSON.stringify(rc.speed[m])), { rc: rc.speed, main: main.speed });
     ok('main tanpa error JavaScript (pembanding sah)', !main.errs.length, main.errs.slice(0, 3));
-  } else ok('peta lain: kecepatan main (165 u/s, Shift ×1.55)', maps.filter(m => !V2.includes(m)).every(m => Math.abs(rc.speed[m].walk - 165) <= 3.3 && Math.abs(rc.speed[m].run - 255.75) <= 5.1), rc.speed);
+  } else {
+    // without a main worktree: the values main has (measured on main f9785bf). Jogja, Sabang, Bromo and Bali are cutscene
+    // destinations with no free walking, so main reads 0 there too; walk maps keep main's 165 u/s, Shift x1.55.
+    const CUT = ['jogja', 'sabang', 'bromo', 'bali'], walkMaps = maps.filter(m => !V2.includes(m) && !CUT.includes(m));
+    ok('peta lain: kecepatan main (peta jalan 165 u/s, Shift ×1.55; tujuan cutscene tanpa jalan bebas = 0 seperti main)',
+      walkMaps.every(m => Math.abs(rc.speed[m].walk - 165) <= 3.3 && Math.abs(rc.speed[m].run - 255.75) <= 5.1) &&
+      CUT.filter(m => rc.speed[m]).every(m => rc.speed[m].walk === 0 && rc.speed[m].run === 0), rc.speed);
+  }
   ok('ketuk-untuk-jalan: pemetaan kamera kamar tidak aktif di peta lain', rc.trips.filter(t => t.map !== 'room').every(t => t.tap === null), rc.trips.map(t => [t.map, t.tap]));
   ok('identitas rilis: ZCHAR.build "Bedroom V2 1.0 RC1", atlas build sama dengan manifest, lencana ?versi=1 tampil',
     rc.final.build === 'Bedroom V2 1.0 RC1' && rc.final.atlas === MAN.build && /Bedroom V2 1\.0 RC1 · atlas [0-9a-f]{8}/.test(rc.final.badge || ''), rc.final);

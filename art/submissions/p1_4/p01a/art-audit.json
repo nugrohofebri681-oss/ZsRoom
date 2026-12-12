@@ -1,0 +1,422 @@
+{
+  "pairs": 21,
+  "headTopRange": [
+    90,
+    90
+  ],
+  "standaloneRgbaMasters": 42,
+  "masterArchiveCrc": "pass",
+  "products": {
+    "M": {
+      "bbox": [
+        150,
+        84,
+        361,
+        470
+      ],
+      "originOffsetPx": [
+        23.67,
+        -284.98
+      ],
+      "visibleHeightPx": 284.98,
+      "sipTipOffsetFromEstimatedMouthPx": {
+        "minum-00": [
+          -3.33,
+          39.02
+        ],
+        "minum-01": [
+          -3.33,
+          39.02
+        ],
+        "minum-02": [
+          -3.33,
+          35.02
+        ],
+        "minum-03": [
+          -3.33,
+          35.02
+        ],
+        "minum-04": [
+          -3.33,
+          35.02
+        ],
+        "minum-05": [
+          -3.33,
+          35.02
+        ],
+        "minum-06": [
+          -3.33,
+          39.02
+        ],
+        "minum-07": [
+          -3.33,
+          39.02
+        ]
+      }
+    },
+    "L": {
+      "bbox": [
+        137,
+        36,
+        374,
+        470
+      ],
+      "originOffsetPx": [
+        26.42,
+        -320.41
+      ],
+      "visibleHeightPx": 320.41,
+      "sipTipOffsetFromEstimatedMouthPx": {
+        "minum-00": [
+          -0.58,
+          3.59
+        ],
+        "minum-01": [
+          -0.58,
+          3.59
+        ],
+        "minum-02": [
+          -0.58,
+          -0.41
+        ],
+        "minum-03": [
+          -0.58,
+          -0.41
+        ],
+        "minum-04": [
+          -0.58,
+          -0.41
+        ],
+        "minum-05": [
+          -0.58,
+          -0.41
+        ],
+        "minum-06": [
+          -0.58,
+          3.59
+        ],
+        "minum-07": [
+          -0.58,
+          3.59
+        ]
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame": "idle-00.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 9,
+        "M": 29
+      },
+      "anchorTravelPx": 0
+    },
+    {
+      "frame": "angkat-00.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 9,
+        "M": 29
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "angkat-01.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 367,
+        "M": 261
+      },
+      "anchorTravelPx": 19.1
+    },
+    {
+      "frame": "angkat-02.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 662,
+        "M": 488
+      },
+      "anchorTravelPx": 31.26
+    },
+    {
+      "frame": "angkat-03.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 7,
+        "M": 20
+      },
+      "anchorTravelPx": 23.77
+    },
+    {
+      "frame": "angkat-04.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 198,
+        "M": 40
+      },
+      "anchorTravelPx": 32.39
+    },
+    {
+      "frame": "angkat-05.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 44.0
+    },
+    {
+      "frame": "minum-00.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 698,
+        "M": 511
+      },
+      "anchorTravelPx": 4.0
+    },
+    {
+      "frame": "minum-01.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 698,
+        "M": 511
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "minum-02.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 4.0
+    },
+    {
+      "frame": "minum-03.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "minum-04.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "minum-05.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "minum-06.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 698,
+        "M": 511
+      },
+      "anchorTravelPx": 4.0
+    },
+    {
+      "frame": "minum-07.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 698,
+        "M": 511
+      },
+      "anchorTravelPx": 0.0
+    },
+    {
+      "frame": "turun-00.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 666,
+        "M": 487
+      },
+      "anchorTravelPx": 4.0
+    },
+    {
+      "frame": "turun-01.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 198,
+        "M": 40
+      },
+      "anchorTravelPx": 44.0
+    },
+    {
+      "frame": "turun-02.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 419,
+        "M": 185
+      },
+      "anchorTravelPx": 26.42
+    },
+    {
+      "frame": "turun-03.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 7,
+        "M": 30
+      },
+      "anchorTravelPx": 65.52
+    },
+    {
+      "frame": "turun-04.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 152,
+        "M": 78
+      },
+      "anchorTravelPx": 14.0
+    },
+    {
+      "frame": "turun-05.webp",
+      "bodyBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "bodyFragmentsAtAlpha96": 0,
+      "handOverProductPx": {
+        "L": 9,
+        "M": 29
+      },
+      "anchorTravelPx": 19.1
+    }
+  ]
+}

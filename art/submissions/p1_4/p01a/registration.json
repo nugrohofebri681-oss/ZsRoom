@@ -1,0 +1,432 @@
+{
+  "product": "Brown Sugar Pearl Milk Tea L",
+  "unit": "canvas px",
+  "layerOrder": [
+    "body",
+    "catalog product",
+    "foreground fingers"
+  ],
+  "itemSquare": 378,
+  "frames": {
+    "idle-00": {
+      "paintedArm": "raise-0",
+      "paintedFace": "raise-0",
+      "anatomicalGripCenter": [
+        612,
+        878
+      ],
+      "productBottomCenter": [
+        747,
+        1044
+      ],
+      "registeredLStrawTip": [
+        773,
+        726
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-00": {
+      "paintedArm": "raise-0",
+      "paintedFace": "raise-0",
+      "anatomicalGripCenter": [
+        612,
+        878
+      ],
+      "productBottomCenter": [
+        747,
+        1044
+      ],
+      "registeredLStrawTip": [
+        773,
+        726
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-01": {
+      "paintedArm": "raise-1",
+      "paintedFace": "raise-1",
+      "anatomicalGripCenter": [
+        616,
+        864
+      ],
+      "productBottomCenter": [
+        734,
+        1030
+      ],
+      "registeredLStrawTip": [
+        760,
+        712
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-02": {
+      "paintedArm": "raise-2",
+      "paintedFace": "raise-2",
+      "anatomicalGripCenter": [
+        621,
+        832
+      ],
+      "productBottomCenter": [
+        738,
+        999
+      ],
+      "registeredLStrawTip": [
+        764,
+        681
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-03": {
+      "paintedArm": "raise-3",
+      "paintedFace": "raise-3",
+      "anatomicalGripCenter": [
+        626,
+        824
+      ],
+      "productBottomCenter": [
+        760,
+        990
+      ],
+      "registeredLStrawTip": [
+        787,
+        672
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-04": {
+      "paintedArm": "raise-4",
+      "paintedFace": "raise-4",
+      "anatomicalGripCenter": [
+        630,
+        792
+      ],
+      "productBottomCenter": [
+        765,
+        958
+      ],
+      "registeredLStrawTip": [
+        791,
+        640
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "angkat-05": {
+      "paintedArm": "raise-5",
+      "paintedFace": "raise-5",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-00": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-0",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        918
+      ],
+      "registeredLStrawTip": [
+        791,
+        600
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-01": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-1",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        918
+      ],
+      "registeredLStrawTip": [
+        791,
+        600
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-02": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-2",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-03": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-3",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-04": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-4",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-05": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-5",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-06": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-6",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        918
+      ],
+      "registeredLStrawTip": [
+        791,
+        600
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "minum-07": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-7",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        918
+      ],
+      "registeredLStrawTip": [
+        791,
+        600
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-00": {
+      "paintedArm": "raise-5",
+      "paintedFace": "sip-7",
+      "anatomicalGripCenter": [
+        630,
+        747
+      ],
+      "productBottomCenter": [
+        765,
+        914
+      ],
+      "registeredLStrawTip": [
+        791,
+        595
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-01": {
+      "paintedArm": "raise-4",
+      "paintedFace": "lower-0",
+      "anatomicalGripCenter": [
+        630,
+        792
+      ],
+      "productBottomCenter": [
+        765,
+        958
+      ],
+      "registeredLStrawTip": [
+        791,
+        640
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-02": {
+      "paintedArm": "lower-0",
+      "paintedFace": "lower-1",
+      "anatomicalGripCenter": [
+        616,
+        814
+      ],
+      "productBottomCenter": [
+        752,
+        981
+      ],
+      "registeredLStrawTip": [
+        778,
+        663
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-03": {
+      "paintedArm": "lower-1",
+      "paintedFace": "lower-1",
+      "anatomicalGripCenter": [
+        598,
+        878
+      ],
+      "productBottomCenter": [
+        734,
+        1044
+      ],
+      "registeredLStrawTip": [
+        760,
+        726
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-04": {
+      "paintedArm": "lower-4",
+      "paintedFace": "lower-4",
+      "anatomicalGripCenter": [
+        598,
+        891
+      ],
+      "productBottomCenter": [
+        734,
+        1058
+      ],
+      "registeredLStrawTip": [
+        760,
+        739
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    },
+    "turun-05": {
+      "paintedArm": "raise-0",
+      "paintedFace": "raise-0",
+      "anatomicalGripCenter": [
+        612,
+        878
+      ],
+      "productBottomCenter": [
+        747,
+        1044
+      ],
+      "registeredLStrawTip": [
+        773,
+        726
+      ],
+      "mouthApprox": [
+        792,
+        594
+      ]
+    }
+  }
+}

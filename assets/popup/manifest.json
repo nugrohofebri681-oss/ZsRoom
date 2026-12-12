@@ -1,5 +1,192 @@
 {
- "note": "Close-up popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §3). Empty until the first delivery: every scene plays its stand-in. approved stays false until the owner reviews.",
- "approved": false,
- "scenes": {}
+  "note": "Close-up popup art from Codex. Review only until owner approval.",
+  "approved": false,
+  "scenes": {
+    "konsumsi-sedotan": {
+      "status": "review",
+      "issue": 107,
+      "kanvas": [
+        1440,
+        1080
+      ],
+      "fps": 12,
+      "item": "layer",
+      "itemUkuran": 378,
+      "fase": {
+        "angkat": [
+          0,
+          525
+        ],
+        "minum": [
+          525,
+          1510
+        ],
+        "turun": [
+          1510,
+          2100
+        ]
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/konsumsi-sedotan/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp"
+            ],
+            "angkat": [
+              "angkat-00.webp",
+              "angkat-01.webp",
+              "angkat-02.webp",
+              "angkat-03.webp",
+              "angkat-04.webp",
+              "angkat-05.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp",
+              "minum-05.webp",
+              "minum-06.webp",
+              "minum-07.webp"
+            ],
+            "turun": [
+              "turun-00.webp",
+              "turun-01.webp",
+              "turun-02.webp",
+              "turun-03.webp",
+              "turun-04.webp",
+              "turun-05.webp"
+            ]
+          },
+          "jari": {
+            "idle": [
+              "idle-00-jari.webp"
+            ],
+            "angkat": [
+              "angkat-00-jari.webp",
+              "angkat-01-jari.webp",
+              "angkat-02-jari.webp",
+              "angkat-03-jari.webp",
+              "angkat-04-jari.webp",
+              "angkat-05-jari.webp"
+            ],
+            "minum": [
+              "minum-00-jari.webp",
+              "minum-01-jari.webp",
+              "minum-02-jari.webp",
+              "minum-03-jari.webp",
+              "minum-04-jari.webp",
+              "minum-05-jari.webp",
+              "minum-06-jari.webp",
+              "minum-07-jari.webp"
+            ],
+            "turun": [
+              "turun-00-jari.webp",
+              "turun-01-jari.webp",
+              "turun-02-jari.webp",
+              "turun-03-jari.webp",
+              "turun-04-jari.webp",
+              "turun-05-jari.webp"
+            ]
+          },
+          "tangan": {
+            "idle": [
+              [
+                747,
+                1044
+              ]
+            ],
+            "angkat": [
+              [
+                747,
+                1044
+              ],
+              [
+                734,
+                1030
+              ],
+              [
+                738,
+                999
+              ],
+              [
+                760,
+                990
+              ],
+              [
+                765,
+                958
+              ],
+              [
+                765,
+                914
+              ]
+            ],
+            "minum": [
+              [
+                765,
+                918
+              ],
+              [
+                765,
+                918
+              ],
+              [
+                765,
+                914
+              ],
+              [
+                765,
+                914
+              ],
+              [
+                765,
+                914
+              ],
+              [
+                765,
+                914
+              ],
+              [
+                765,
+                918
+              ],
+              [
+                765,
+                918
+              ]
+            ],
+            "turun": [
+              [
+                765,
+                914
+              ],
+              [
+                765,
+                958
+              ],
+              [
+                752,
+                981
+              ],
+              [
+                734,
+                1044
+              ],
+              [
+                734,
+                1058
+              ],
+              [
+                747,
+                1044
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
 }

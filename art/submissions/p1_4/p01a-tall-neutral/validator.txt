@@ -1,0 +1,5 @@
+minum-sedotan-tall-m
+  sheet art/submissions/p1_4/p01a-tall-neutral/review-minum-sedotan-tall-m-original.jpg
+minum-sedotan-tall-l
+  sheet art/submissions/p1_4/p01a-tall-neutral/review-minum-sedotan-tall-l-original.jpg
+2 scene(s), 0 hard failure(s), 0 note(s) for the visual review

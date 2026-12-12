@@ -10,6 +10,7 @@ phase, with the hand anchor and the finger layer drawn on) plus an onion-skin pe
   - manifest: approved stays false; status is review / lolos / revisi; phases match the engine timing table
   - files exist; every frame and finger layer has the canvas size; real alpha (transparent background)
   - 6-12 frames per phase (idle may be shorter); one hand anchor per frame for item:"layer"
+  - whole-frame scenes (P1.4 R, item:"dalam-frame" with "klip"): timing per clip (one ms or one per frame), 2-48 frames
   - nothing cut at the left / top / right edge (a rough crop); the bottom may cut a bust close-up
   - continuity: the top of the head does not jump between consecutive frames (> 2 % of the canvas height)
 What it cannot judge (face identity, hands, natural motion, outfit colours) is the visual review in the game:
@@ -48,11 +49,29 @@ def check_scene(sid, sc, out, fails, notes):
         d = os.path.join(ROOT, od.get('dir', ''))
         frames = od.get('frames') or {}
         rows = []
+        klip = sc.get('klip')
         for ph, files in frames.items():
-            if ph != 'idle' and not 6 <= len(files) <= 12:
-                fails.append(f'{sid}/{o}/{ph}: {len(files)} frames (6-12 per phase)')
-            if ph != 'idle' and ph not in fase:
-                fails.append(f'{sid}/{o}/{ph}: phase not in "fase" timing')
+            if klip is not None:            # whole frames per clip (ZAdegan, P1.4 R): timing per clip, any length
+                k = klip.get(ph)
+                if k is None:
+                    fails.append(f'{sid}/{o}/{ph}: clip has no timing in "klip"')
+                else:
+                    t = k.get('ms')
+                    if isinstance(t, list) and len(t) != len(files):
+                        fails.append(f'{sid}/{o}/{ph}: {len(t)} durations for {len(files)} frames')
+                    elif not isinstance(t, (list, int, float)):
+                        fails.append(f'{sid}/{o}/{ph}: "ms" missing (one number or one per frame)')
+                    elif isinstance(t, list) and any((not isinstance(v, (int, float))) or v < 40 for v in t):
+                        notes.append(f'{sid}/{o}/{ph}: a frame shorter than 40 ms will be skipped on 30 fps phones')
+                if sc.get('item') != 'dalam-frame':
+                    fails.append(f'{sid}: "klip" scenes are whole frames: item must be "dalam-frame"')
+                if ph != 'idle' and not 2 <= len(files) <= 48:
+                    fails.append(f'{sid}/{o}/{ph}: {len(files)} frames (2-48 per clip)')
+            else:
+                if ph != 'idle' and not 6 <= len(files) <= 12:
+                    fails.append(f'{sid}/{o}/{ph}: {len(files)} frames (6-12 per phase)')
+                if ph != 'idle' and ph not in fase:
+                    fails.append(f'{sid}/{o}/{ph}: phase not in "fase" timing')
             tops, cells = [], []
             for n, f in enumerate(files):
                 p = os.path.join(d, f)

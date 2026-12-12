@@ -6,7 +6,7 @@
  * state changes, a line and a quiet sound, no picture is forced. Better no animation than a forced one.
  *
  * Modes (URL ?seni=<mode>, or ZSeni.mode = '...' at runtime):
- *   pemain      (default) scenes whose manifest status is 'lolos' (passed review) for the outfit she wears
+ *   pemain      (default) scenes 'lolos' (passed Claude's review) AND "approved": true (the owner) for her outfit
  *   review      also status 'review' (a Codex delivery under review: Claude looks at it in the game)
  *   sementara   internal engine tests: every scene plays, stand-ins included, marked "ART SEMENTARA · uji internal"
  *
@@ -37,7 +37,8 @@ const ZSeni = (() => {
   // playable with real art: delivered for this outfit, and passed review (or under review in review mode)
   function siap(id) {
     const s = scene(id), o = art(id); if (!s || !o || !o.frames) return false;
-    return s.status === 'lolos' || (mode !== 'pemain' && s.status === 'review');
+    // players: passed by Claude AND approved by the owner (scene "approved": true, set only by the owner); review modes: all
+    return (s.status === 'lolos' && s.approved === true) || (mode !== 'pemain' && (s.status === 'review' || s.status === 'lolos'));
   }
   const boleh = id => siap(id) || mode === 'sementara';
   // ------------------------------------------------------------- frames

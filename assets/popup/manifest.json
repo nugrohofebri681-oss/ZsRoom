@@ -1,5 +1,83 @@
 {
- "note": "Close-up popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §3). Empty until the first delivery: every scene plays its stand-in. approved stays false until the owner reviews.",
+ "note": "Popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §0: whole frames per clip, played by inti/adegan.js in the Oyen popup). Scenes stay 'review' until Claude's visual review; approved stays false until the owner reviews.",
  "approved": false,
- "scenes": {}
+ "scenes": {
+  "minum-sedotan-gelas": {
+   "status": "review",
+   "issue": 116,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "Master P01A R1/R2, gelas tall netral opak ImageGen yang diregistrasi pada ilustrasi; cel kedip khusus idle. Codex PR #121 (commit 2b438f4), diintegrasikan sebagai scene P-A1 issue #116. Arsip: R1 PR #113, R2 PR #114, salinan runtime R2 lama di art/arsip/p1_4/p01a-r2-tall-l/ (tidak dimuat game).",
+   "produk": "Satu gelas netral opak untuk SEMUA minuman sedotan (form tall dan shake, ukuran M dan L). Nama, ukuran, jumlah dan sisa dari inventory (engine), bukan dari gambar.",
+   "klip": {
+    "idle": {
+     "ms": [
+      2350,
+      105
+     ],
+     "ulang": true
+    },
+    "minum": {
+     "ms": [
+      88,
+      87,
+      88,
+      87,
+      88,
+      87,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      124,
+      123,
+      98,
+      98,
+      99,
+      98,
+      98,
+      99
+     ]
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/minum-sedotan-gelas/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp",
+       "idle-01.webp"
+      ],
+      "minum": [
+       "minum-00.webp",
+       "minum-01.webp",
+       "minum-02.webp",
+       "minum-03.webp",
+       "minum-04.webp",
+       "minum-05.webp",
+       "minum-06.webp",
+       "minum-07.webp",
+       "minum-08.webp",
+       "minum-09.webp",
+       "minum-10.webp",
+       "minum-11.webp",
+       "minum-12.webp",
+       "minum-13.webp",
+       "minum-14.webp",
+       "minum-15.webp",
+       "minum-16.webp",
+       "minum-17.webp",
+       "minum-18.webp",
+       "minum-19.webp"
+      ]
+     }
+    }
+   }
+  }
+ }
 }

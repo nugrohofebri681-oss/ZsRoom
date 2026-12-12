@@ -326,7 +326,7 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
   await pl.ctx.close();
 
   // reviewed art plays, frame by frame, with the item layer and the finger layer over it (fixture manifest, test only)
-  const D = 'assets/kamar/', fx = { approved: false, scenes: { 'konsumsi-sedotan': { status: 'lolos', kanvas: [480, 360], fps: 12, item: 'layer', itemUkuran: 120,
+  const D = 'assets/kamar/', fx = { approved: false, scenes: { 'konsumsi-sedotan': { status: 'lolos', approved: true, kanvas: [480, 360], fps: 12, item: 'layer', itemUkuran: 120,
     fase: { angkat: [0, 525], minum: [525, 1510], turun: [1510, 2100] },
     outfits: { original: { dir: D, frames: { idle: ['makeup-blush.webp'], angkat: ['makeup-brush.webp', 'makeup-brush.webp'], minum: ['makeup-concealer.webp', 'makeup-concealer.webp'], turun: ['makeup-cushion.webp'] },
       jari: { angkat: ['makeup-liner.webp', 'makeup-liner.webp'], minum: ['makeup-liner.webp', 'makeup-liner.webp'], turun: ['makeup-liner.webp'] },
@@ -353,7 +353,7 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
     r.errs = f.errs; fr[mode || 'pemain'] = r; await f.ctx.close();
   }
   const sq = fr.pemain.seq.join(' ');
-  ok('Q5 reviewed scene (status "lolos") plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn',
+  ok('Q5 reviewed and owner-approved scene (status "lolos", approved true) plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn',
     fr.pemain.sedotan && /makeup-brush\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-concealer\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-cushion\.webp/.test(sq) && sq.indexOf('makeup-brush') < sq.indexOf('makeup-concealer') && sq.indexOf('makeup-concealer') < sq.indexOf('makeup-cushion') && Math.abs(fr.pemain.lvl - 0.8) < 1e-6 && fr.pemain.bust === 0 && !fr.pemain.errs.length, fr.pemain);
   ok('Q6 a delivery under review (status "review") is hidden from players and plays only in ?seni=review; an outfit without delivered frames gets the short form, never another outfit',
     !fr.pemain.kado && fr.review.kado && fr.review.sedotan && !fr.pemain.black.boleh && !fr.pemain.black.popup && fr.pemain.black.opened === 0, { pemain: { kado: fr.pemain.kado, black: fr.pemain.black }, review: { kado: fr.review.kado } });

@@ -1,0 +1,119 @@
+[
+  {
+    "name": "desktop",
+    "size": "L",
+    "reviewOnly": true,
+    "filesHttp200": 42,
+    "exceptions": [],
+    "level": 0.8,
+    "map": "mixue",
+    "stillOpen": true,
+    "elapsedPolicyMs": 2100,
+    "phaseMs": {
+      "angkat": [
+        0,
+        525
+      ],
+      "minum": [
+        525,
+        1510
+      ],
+      "turun": [
+        1510,
+        2100
+      ]
+    },
+    "canvas": [
+      [
+        1536,
+        1024
+      ],
+      [
+        232,
+        174
+      ],
+      [
+        606,
+        455
+      ]
+    ]
+  },
+  {
+    "name": "android-portrait",
+    "size": "L",
+    "reviewOnly": true,
+    "filesHttp200": 42,
+    "exceptions": [],
+    "level": 0.8,
+    "map": "mixue",
+    "stillOpen": true,
+    "elapsedPolicyMs": 2100,
+    "phaseMs": {
+      "angkat": [
+        0,
+        525
+      ],
+      "minum": [
+        525,
+        1510
+      ],
+      "turun": [
+        1510,
+        2100
+      ]
+    },
+    "canvas": [
+      [
+        720,
+        1152
+      ],
+      [
+        232,
+        174
+      ],
+      [
+        604,
+        453
+      ]
+    ]
+  },
+  {
+    "name": "android-m",
+    "size": "M",
+    "reviewOnly": true,
+    "filesHttp200": 42,
+    "exceptions": [],
+    "level": 0.8,
+    "map": "mixue",
+    "stillOpen": true,
+    "elapsedPolicyMs": 2100,
+    "phaseMs": {
+      "angkat": [
+        0,
+        525
+      ],
+      "minum": [
+        525,
+        1510
+      ],
+      "turun": [
+        1510,
+        2100
+      ]
+    },
+    "canvas": [
+      [
+        720,
+        1152
+      ],
+      [
+        232,
+        174
+      ],
+      [
+        604,
+        453
+      ]
+    ]
+  }
+]

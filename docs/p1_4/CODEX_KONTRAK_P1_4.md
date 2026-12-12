@@ -1,5 +1,54 @@
 # Kontrak teknis Codex — P1.4 (item, state konsumsi, popup animasi, duduk)
 
+> **Revisi P1.4 R (2026-12-12) — berlaku di atas semua bagian di bawah.** Standar popup adalah popup mengelus Oyen di Bedroom V2. Ringkasannya ada di §0; latar belakangnya di `docs/p1_4/AUDIT_POPUP_OYEN.md`. Bila ada yang bertentangan, §0 yang berlaku.
+
+## 0. Kontrak frame utuh (P1.4 R)
+
+### 0.1 Prinsip
+- Satu adegan = **satu rangkaian ilustrasi utuh**. Karakter, tangan, objek (gelas, cone, kado, kucing), ekspresi dan aktivitas tergambar bersama secara natural di setiap frame, seperti `assets/kamar/lemari-aktivitas-cat-0/1.webp`.
+- **Tidak perlu memisah** badan, lengan, jari, objek dan latar menjadi layer. Tidak perlu anchor `tangan`, titik `mulut`, atau layer `-jari`. Pisahkan hanya bila ada manfaat visual yang jelas, dan tulis alasannya di PR.
+- **Frame-by-frame.** Jumlah frame dan durasi mengikuti kebutuhan gerak, bukan aturan 6–12 per fase. Beat yang penting (antisipasi, kontak, follow-through) boleh ditahan lebih lama.
+- **Bukan transform.** Goyang, geser, putar atau zoom pada satu gambar diam tetap dilarang (Workflow Q). Setiap perubahan gerak adalah gambar baru.
+- **State tidak digambar sebagai logika.** Level isi, jumlah dan identitas produk dipegang engine. Gambar cukup menunjukkan aktivitasnya.
+
+### 0.2 Format
+```
+assets/popup/<sceneId>/<outfit>/
+  idle-00.webp [idle-01.webp ...]     transparan, kanvas sama
+  <klip>-00.webp ... <klip>-NN.webp   satu klip per aksi (mis. minum, jilat, suap, elus, buka)
+
+assets/popup/manifest.json  →  "scenes": { "<sceneId>": {
+    "status": "review", "issue": <n>, "item": "dalam-frame", "kanvas": [960, 720],
+    "klip": { "idle": { "ms": 700, "ulang": true },
+              "minum": { "ms": [88, 87, ..., 99] } },        satu angka untuk semua frame, atau satu per frame
+    "outfits": { "original": { "dir": "assets/popup/<sceneId>/original/",
+        "frames": { "idle": ["idle-00.webp"], "minum": ["minum-00.webp", ...] } } } } }
+```
+- Kanvas 4:3 (960×720 cukup untuk panggung popup; boleh kirim master lebih besar di `art/submissions/`). Adegan kucing boleh 1:1.
+- Latar transparan. Panggung popup Oyen yang memberi latar gelap; jangan menambah latar terang di frame.
+- Idle: 1–2 frame. Dua frame (misalnya berkedip) dianjurkan, seperti popup Oyen.
+- Klip aksi: 2–48 frame. Durasi per frame minimal 40 ms.
+- Cue state ditentukan Claude di `inti/data/adegan.js`, misalnya level turun pada 1.300 ms. Sebutkan di PR pada frame mana kontak/telan terjadi agar cue bisa disamakan.
+
+### 0.3 Pengelompokan konsumsi Mixue
+Kelompokkan menurut **cara makan**, lalu **bentuk produk**. Jangan membuat animasi untuk tiap 46 produk.
+
+| Kelompok | sceneId | Produk |
+|---|---|---|
+| Minum dengan sedotan | `minum-sedotan-tall-l`, `-tall-m` | form `tall` (teh, teh susu, kopi, lemonade) |
+| | `minum-sedotan-shake-l`, `-shake-m` | form `shake` (sedotan lebar) |
+| Menjilat cone | `makan-jilat-cone` | form `cone` |
+| Makan dengan sendok | `makan-sendok-sundae` | form `sundae` |
+
+- Gambar gelas/cup di frame dibuat netral untuk kelompoknya. Bila perlu, buat varian warna per keluarga minuman, tetapi hanya setelah pemilik memintanya.
+- Ukuran M dan L adalah bentuk berbeda. Masing-masing digambar dengan kontak tangan, gelas dan bibir yang benar. **Jangan menyelesaikan selisih ukuran dengan anchor.**
+- Isi yang terlihat berkurang (penuh / setengah / hampir) opsional, sebagai varian idle, bukan per produk.
+
+### 0.4 Yang tetap berlaku
+§1 (identitas), Workflow Q (`docs/WORKFLOW_SENI.md`), `status` per adegan, `approved:false` milik pemilik, Draft PR, dan larangan mengubah sprite utama / lock Zila. Gerbang teknis: `python3 tools/inti/review_seni.py <sceneId>` (cabang `klip`).
+
+---
+
 Pembagian kerja (poin H):
 - **Codex**: membuat art.
 - **Claude**: integrasi, uji, dan review.
@@ -47,7 +96,7 @@ Item dasar PoC: kado kecil (terbungkus, dibuka), jepit pita, buket bunga (segar,
 - Rasio adegan **4:3** (logis 480×360; kirim 1920×1440 atau 1440×1080). Adegan kucing **1:1** (1080×1080).
 - Latar terpisah dari karakter. Latar boleh berupa ilustrasi lembut sesuai lokasi (kamar, Mixue).
 
-### 3.2 Format pengiriman
+### 3.2 Format pengiriman (format berlayer lama — diganti §0.2; dipakai hanya bila pemisahan layer memberi manfaat visual yang jelas)
 ```
 assets/popup/<sceneId>/<outfit>/
   latar.webp                      (opsional, bila adegan punya latar sendiri)
@@ -64,7 +113,7 @@ assets/popup/<sceneId>/<outfit>/
   - Jari depan dikirim sebagai layer `<fase>-<nn>-jari.webp` agar bisa digambar **di atas** item, sehingga gelas tidak tembus tangan.
 - **`item: "dalam-frame"`**: untuk adegan unik (buket, kado) yang lebih bagus bila digambar utuh.
 
-### 3.3 Hemat aset per outfit
+### 3.3 Hemat aset per outfit (diganti §0: kirim frame utuh per outfit; jangan memaksakan layer badan/lengan/jari)
 Badan/kepala per outfit, tangan + item dipakai bersama:
 - Frame terdiri dari layer `badan` (per outfit) ditambah layer `lengan` (per outfit, karena lengan baju) ditambah `jari` (bersama).
 - Bila sebuah adegan tidak bisa dipisah dengan rapi, kirim satu outfit dulu.
@@ -108,6 +157,8 @@ Frame per fase: 6–12 (12 fps). Animasi boleh *frame-by-frame* atau per bagian 
 - Mesin (Claude) akan membuat `ZDuduk`, yaitu anchor/arah/ukuran/oklusi per kursi di semua peta, menggantikan `ZV2.SEATS` yang hanya berlaku di kamar.
 
 ## 5. Batch PoC (satu outfit: `original`)
+
+> P1.4 R: item 1–6 dikirim sebagai **frame utuh** (§0). P01A R1 berlayer (PR #113) disimpan sebagai arsip; versi frame utuhnya untuk gelas L ada di `assets/popup/minum-sedotan-tall-l/`. Berikutnya: P01A gelas M sebagai frame utuh dengan kontak sedotan yang benar, lalu cone dan sundae.
 Kirim sebagai satu PR art (`codex/art/p1_4-poc`), base `claude/p1_4-inventory`:
 1. `konsumsi-sedotan`, frame penuh dan layer jari;
 2. `konsumsi-jilat`;

@@ -12,6 +12,10 @@
  * Art (owner rule Q): the popup plays only with reviewed Codex frames for scene 'konsumsi-<tool>' and the outfit she
  * wears (inti/seni.js), the item drawn by the engine at the frame's hand anchor. Without them players get the short
  * form (ringkas: one step, a line, a sound). The stand-in close-up (inti/dekat.js) plays only in ?seni=sementara.
+ *
+ * P1.4 R: when the product's shape has reviewed WHOLE-frame art (inti/data/adegan.js -> ADEGAN.konsumsi), the step
+ * plays in ZAdegan, the Oyen-style popup (inti/adegan.js): the picture is one painted sequence, the level / amount /
+ * product stay here. Same steps, same cue rule, same callbacks.
  */
 const ZKonsumsi = (() => {
   'use strict';
@@ -22,7 +26,7 @@ const ZKonsumsi = (() => {
     gigit: { verb: 'Gigit', line: ['Kriuk', 'Enak', 'Satu gigitan lagi'], start: 'Hmm, wangi.', sfx: 'gigit', ms: 1500 },
   };
   const W = 480, H = 360, K = 1.5, TOP = 22, CX = 236;
-  let cur = null, cb = {}, api = null, mv = null;      // mv: the current motion {kind, t0, ms, from, to}
+  let cur = null, cb = {}, api = null, mv = null, ad = null;   // ad: the ZAdegan scene config while it is the popup      // mv: the current motion {kind, t0, ms, from, to}
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const kons = i => (ZItem.def(i.type) || {}).konsumsi || { tool: 'sedotan', steps: 5, empty: 'cup' };
   const tool = i => TOOL[kons(i).tool] || TOOL.sedotan;
@@ -91,8 +95,27 @@ const ZKonsumsi = (() => {
     list.push({ id: done ? 'selesai' : 'langkah', label: done ? 'Selesai' : T.verb, sub: done ? (kons(i).empty === 'cup' ? 'kemasannya disimpan / dibuang' : 'habis') : null, primary: true, fn: () => langkah() });
     api.aksi(list);
   }
+  // ------------------------------------------------------------- whole-frame scene (ZAdegan, P1.4 R)
+  function adegan(i) {
+    if (typeof ZAdegan !== 'object' || typeof ADEGAN !== 'object') return null;
+    const c = ADEGAN.konsumsi[kons(i).tool]; if (!c) return null;
+    const d = ZItem.def(i.type) || {}, form = d.data && d.data.form, v = c.varian || {};
+    const id = v[form + '-' + i.size] || v[form];
+    return id && ZAdegan.siap(id) ? Object.assign({ seni: id }, c) : null;
+  }
+  async function langkahAdegan() {
+    const i = cur, k = kons(i), T = tool(i), c = ad;
+    const n = k.steps || 5, from = i.level, to = Math.max(0, Math.round((from - 1 / n) * n) / n);
+    const idx = n - Math.round(from * n), last = to <= 0;
+    const cues = [{ at: 0, expr: 'senang' }, ...(c.sfx || []).map(([at, sfx]) => ({ at, sfx: last && k.tool === 'jilat' && sfx === 'gelas' ? 'gigit' : sfx })),
+      { at: c.telan, fn: () => { ZTas.ubah(i, { level: to }); cb.onLangkah && cb.onLangkah(to, i); } },
+      { at: c.hati, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋') : T.line[Math.min(T.line.length - 1, idx)], expr: 'senang' }];
+    const ok = await api.main({ klip: c.klip, cues });
+    if (ok && cur) actions();
+  }
   async function langkah() {
     if (!cur || !api || api.sibuk) return;
+    if (ad) { const i = cur; if (i.level <= 0.001) { tutup('selesai'); cb.onSelesai && cb.onSelesai(i); return; } return langkahAdegan(); }
     const i = cur, k = kons(i), T = tool(i);
     if (i.level <= 0.001) { const it = i; tutup('selesai'); cb.onSelesai && cb.onSelesai(it); return; }
     const n = k.steps || 5, to = Math.max(0, Math.round((i.level - 1 / n) * n) / n), from = i.level;
@@ -114,7 +137,7 @@ const ZKonsumsi = (() => {
     if (ok && cur) actions();
   }
   function taruh() { if (!cur || (api && api.sibuk)) return; const it = cur; tutup('taruh'); cb.onTaruh && cb.onTaruh(it); }
-  function tutup(why) { if (!cur) return; const a = cur; cur = null; ZPopup.tutup(why === 'taruh' || why === 'selesai' ? 'selesai' : 'batal'); return a; }
+  function tutup(why) { if (!cur) return; const a = cur; cur = null; (ad ? ZAdegan : ZPopup).tutup(why === 'taruh' || why === 'selesai' ? 'selesai' : 'batal'); return a; }
   // the short form for players while the scene has no reviewed art: one step, a line, a sound, no picture
   function ringkas(i, c) {
     const k = kons(i), T = tool(i), n = k.steps || 5;
@@ -130,6 +153,20 @@ const ZKonsumsi = (() => {
   }
   function buka(inst, callbacks = {}) {
     if (!inst) return false;
+    if (inst.level == null) inst.level = 1;
+    const sc = adegan(inst);
+    if (sc) {
+      cur = inst; cb = callbacks; ad = sc;
+      api = ZAdegan.buka({
+        id: 'konsumsi-' + kons(inst).tool, seni: sc.seni, title: ZItem.nama(inst) + (inst.size ? ' · ' + inst.size : ''),
+        alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'senang', line: tool(inst).start,
+        onClose: () => { if (!cur) return; const it = cur; cur = null; cb.onTaruh && cb.onTaruh(it); },
+      });
+      if (!api) { cur = null; ad = null; return false; }
+      actions();
+      return true;
+    }
+    ad = null;
     if (!ZSeni.boleh('konsumsi-' + kons(inst).tool)) return ringkas(inst, callbacks);
     ZSeni.muat('konsumsi-' + kons(inst).tool);
     cur = inst; cb = callbacks;
@@ -149,5 +186,5 @@ const ZKonsumsi = (() => {
     actions();
     return true;
   }
-  return { buka, langkah, taruh, tutup: () => tutup('batal'), TOOL, get item() { return cur; }, get sibuk() { return !!(api && cur && api.sibuk); }, get isOpen() { return !!cur && ZPopup.isOpen; } };
+  return { buka, langkah, taruh, tutup: () => tutup('batal'), TOOL, get item() { return cur; }, get sibuk() { return !!(api && cur && api.sibuk); }, get isOpen() { return !!cur && (ad ? ZAdegan.isOpen : ZPopup.isOpen); }, get adegan() { return ad && ad.seni; } };
 })();

@@ -1,0 +1,150 @@
+{
+ "pass": 10,
+ "total": 10,
+ "results": [
+  {
+   "name": "R1 player mode: scene status \"review\" -> short form (one sip 100 -> 80 %, back to the bag), the Oyen shell stays closed",
+   "pass": true,
+   "info": {
+    "r": true,
+    "uid": "imxjzwj1x8q9c",
+    "scene": null,
+    "open": false,
+    "lvl": 0.8,
+    "shell": false,
+    "ringkas": true
+   }
+  },
+  {
+   "name": "R2 ?seni=review: Brown Sugar Pearl L opens in the Oyen popup (#lBubble .lAnimation, one <img>, no canvas), idle frame, title + line, \"Minum\" first",
+   "pass": true,
+   "info": {
+    "inShell": true,
+    "imgs": 1,
+    "canvas": 0,
+    "src": "assets/popup/minum-sedotan-tall-l/original/idle-00.webp",
+    "title": "Brown Sugar Pearl Milk Tea · L",
+    "line": "Sedotannya udah siap.",
+    "btns": [
+     "Minum",
+     "Simpan dulu · sisa 100%"
+    ],
+    "first": "linear-gradient(rgb(224, 127, 164), rgb(",
+    "popupP14": false
+   }
+  },
+  {
+   "name": "R3 one sip: whole frames minum-00..19 in order (no frame skipped at 60 fps), buttons locked, level 100 -> 80 % at ~1300 ms, back to idle and buttons back",
+   "pass": true,
+   "info": {
+    "order": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
+    "lvlAt": 1306,
+    "after": [
+     "Minum",
+     "Simpan dulu · sisa 80%"
+    ]
+   }
+  },
+  {
+   "name": "R4 ✕ before the swallow cue changes nothing; Esc after it keeps exactly one step; the cup goes back to the bag, no lock left",
+   "pass": true,
+   "info": {
+    "a": 0.8,
+    "b": 0.8,
+    "c": 0.6,
+    "closed": true,
+    "put": true,
+    "inBag": true,
+    "closed2": true,
+    "busy": false
+   }
+  },
+  {
+   "name": "R5 no art for the M cup or the maroon outfit: short form, the L frames are never borrowed",
+   "pass": true,
+   "info": {
+    "r5m": {
+     "r": true,
+     "uid": "imxjzwpu89upn",
+     "scene": null,
+     "open": false,
+     "lvl": 0.8,
+     "shell": false,
+     "ringkas": true
+    },
+    "r5o": {
+     "r": true,
+     "uid": "imxjzwq8da84o",
+     "scene": null,
+     "open": false,
+     "lvl": 0.8,
+     "shell": false,
+     "ringkas": true
+    }
+   }
+  },
+  {
+   "name": "R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its buttons and heart, no scene state",
+   "pass": true,
+   "info": {
+    "open": true,
+    "frames": [
+     "assets/kamar/lemari-aktivitas-cat-0.webp",
+     "assets/kamar/lemari-aktivitas-cat-1.webp"
+    ],
+    "anim": "lFrameB",
+    "title": "SINI, OYEN ♡",
+    "btns": [
+     "Elus kepalanya",
+     "Ajak main",
+     "Ngobrol biasa",
+     "Dengerin meongnya"
+    ],
+    "heart": true,
+    "scene": false
+   }
+  },
+  {
+   "name": "R7 the same popup at Mixue on A05 portrait (360x800, emulated): opens, fits the screen, stage visible, buttons >= 40 px",
+   "pass": true,
+   "info": {
+    "map": "mixue",
+    "fit": {
+     "box": [
+      18,
+      181,
+      342,
+      620
+     ],
+     "stageH": 220,
+     "btnH": 44
+    }
+   }
+  },
+  {
+   "name": "R7b A05 landscape 800x360 (emulated): the box stays on screen (the Oyen popup scrolls inside its box when short)",
+   "pass": true,
+   "info": {
+    "top": 18,
+    "bottom": 342,
+    "scroll": false
+   }
+  },
+  {
+   "name": "R8 reduced motion: one still frame for the action (no cycling), the state still changes",
+   "pass": true,
+   "info": {
+    "seen": [
+     "minum-10.webp",
+     "idle-00.webp"
+    ],
+    "lvl": 0.8
+   }
+  },
+  {
+   "name": "R9 no page errors / 404s in any run",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

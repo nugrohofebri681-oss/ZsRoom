@@ -1,0 +1,42 @@
+{
+  "rootRegistryUnchanged": true,
+  "isolatedFixture": "Brown Sugar Pearl Milk Tea L",
+  "checks": [
+    {
+      "name": "desktop",
+      "actualMap": "mixue",
+      "framesHttp200": 21,
+      "rendererPhaseProbes": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "extraItemLayerCalls": 0,
+      "level": [
+        1,
+        0.8
+      ],
+      "pageErrors": [],
+      "reducedModeGates": true
+    },
+    {
+      "name": "android-portrait",
+      "actualMap": "mixue",
+      "framesHttp200": 21,
+      "rendererPhaseProbes": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "extraItemLayerCalls": 0,
+      "level": [
+        1,
+        0.8
+      ],
+      "pageErrors": [],
+      "reducedModeGates": true
+    }
+  ]
+}

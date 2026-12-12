@@ -2,89 +2,16 @@
  "note": "Popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §0: whole frames per clip, played by inti/adegan.js in the Oyen popup). Scenes stay 'review' until Claude's visual review; approved stays false until the owner reviews.",
  "approved": false,
  "scenes": {
-  "minum-sedotan-tall-l": {
+  "minum-sedotan-gelas": {
    "status": "review",
-   "issue": 107,
+   "issue": 116,
    "item": "dalam-frame",
    "kanvas": [
     960,
     720
    ],
-   "sumber": "P01A R2 Codex (PR #114, art/submissions/p1_4/p01a-r2/frames, 1440x1080): 21 frame utuh, dikecilkan ke 960x720. Urutan: idle-00, angkat-00..05, minum-00..07, turun-00..05 -> minum-00..19. Arsip R1 berlayer di PR #113.",
-   "produk": "form tall, ukuran L (identitas produk, level dan jumlah dari engine)",
-   "klip": {
-    "idle": {
-     "ms": 700,
-     "ulang": true
-    },
-    "minum": {
-     "ms": [
-      88,
-      87,
-      88,
-      87,
-      88,
-      87,
-      123,
-      123,
-      123,
-      123,
-      123,
-      123,
-      124,
-      123,
-      98,
-      98,
-      99,
-      98,
-      98,
-      99
-     ]
-    }
-   },
-   "outfits": {
-    "original": {
-     "dir": "assets/popup/minum-sedotan-tall-l/original/",
-     "frames": {
-      "idle": [
-       "idle-00.webp"
-      ],
-      "minum": [
-       "minum-00.webp",
-       "minum-01.webp",
-       "minum-02.webp",
-       "minum-03.webp",
-       "minum-04.webp",
-       "minum-05.webp",
-       "minum-06.webp",
-       "minum-07.webp",
-       "minum-08.webp",
-       "minum-09.webp",
-       "minum-10.webp",
-       "minum-11.webp",
-       "minum-12.webp",
-       "minum-13.webp",
-       "minum-14.webp",
-       "minum-15.webp",
-       "minum-16.webp",
-       "minum-17.webp",
-       "minum-18.webp",
-       "minum-19.webp"
-      ]
-     }
-    }
-   }
-  },
-  "minum-sedotan-tall-m": {
-   "status": "review",
-   "issue": 107,
-   "item": "dalam-frame",
-   "kanvas": [
-    960,
-    720
-   ],
-   "sumber": "Master P01A R1/R2, gelas tall netral opak ImageGen yang diregistrasi pada ilustrasi; cel kedip khusus idle.",
-   "produk": "Sampel representatif tall via routing tall-M yang tersedia. Identitas dan level aktual ditangani engine.",
+   "sumber": "Master P01A R1/R2, gelas tall netral opak ImageGen yang diregistrasi pada ilustrasi; cel kedip khusus idle. Codex PR #121 (commit 2b438f4), diintegrasikan sebagai scene P-A1 issue #116. Arsip: R1 PR #113, R2 PR #114, salinan runtime R2 lama di art/arsip/p1_4/p01a-r2-tall-l/ (tidak dimuat game).",
+   "produk": "Satu gelas netral opak untuk SEMUA minuman sedotan (form tall dan shake, ukuran M dan L). Nama, ukuran, jumlah dan sisa dari inventory (engine), bukan dari gambar.",
    "klip": {
     "idle": {
      "ms": [
@@ -120,7 +47,7 @@
    },
    "outfits": {
     "original": {
-     "dir": "assets/popup/minum-sedotan-tall-m/original/",
+     "dir": "assets/popup/minum-sedotan-gelas/original/",
      "frames": {
       "idle": [
        "idle-00.webp",

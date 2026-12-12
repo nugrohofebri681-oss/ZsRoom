@@ -3,13 +3,23 @@
 //   node tools/inti/test-adegan.cjs            evidence -> docs/p1_4/adegan/
 // Checks:
 //   R1 player mode: the sample is still under review -> the drink keeps the short form, the Oyen shell stays closed
-//   R2 ?seni=review: Brown Sugar Pearl L opens in the Oyen popup itself (#lBubble, .lAnimation stage, one <img>),
+//   R2 ?seni=review: Brown Sugar Pearl L opens the neutral cup (minum-sedotan-gelas) in the Oyen popup itself (#lBubble, .lAnimation stage, one <img>),
 //      idle frame, title / line / buttons; the main action is the first (pink) button
 //   R3 one sip plays the 20 whole frames in order (no layer, no item drawn by the engine), buttons locked meanwhile,
 //      level 100 -> 80 % at the cue, back to idle, buttons back
 //   R4 closing before the cue changes nothing; closing after it keeps exactly one step; the item goes back to the bag
-//   R5 one art pack serves several items through config: Brown Sugar Pearl M plays the same pack as L; a drink the
-//      pack does not represent (Lemonade) and an outfit without frames (maroon) get the short form, never borrowed frames
+//   R5 one art pack serves several items through config: the neutral cup (minum-sedotan-gelas, Codex #121) plays for
+//      Brown Sugar Pearl M and Lemonade L; an outfit without frames (maroon) gets the short form
+//   R12 every straw drink of the catalog, every size, opens the same neutral cup, the title keeps name + size; a cone
+//      (no reviewed art yet) keeps the short form
+//   R13 kamar, through the real bag UI: drink to empty (5 sips), "Selesai" -> the empty cup is kept, no "Minum" left,
+//      no duplicate item, nothing left 'pakai'
+//   R14 save / load: a half-drunk cup keeps its level after a reload; a page closed with the popup open gives the cup
+//      back to the bag at the level it had
+//   R15 map change: the game is busy (vBusy) while the popup is open; sip in the room, go to Mixue, continue from the bag there,
+//      come back: one item, its level carried across (at Mixue it may be put on the table)
+//   R16 the kamar verbs (buka kado, lipstik, camilan Oyen, cium buket) play in ZAdegan as soon as their Codex art is in
+//      review (fixture scenes built from the drink frames, test only): the item changes at the frame the art marks
 //   R6 the Oyen popup is untouched: before and after a scene it still opens with its two cat frames and its buttons
 //   R7 the same popup on another map (Mixue)
 //   R8 reduced motion: one still frame per action, no frame cycling
@@ -59,8 +69,8 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   const dom = await p.evaluate(() => ({ inShell: !!document.querySelector('#lBubble .lAnimation.zaStage img.lFrame'), imgs: document.querySelectorAll('#lContent img').length,
     canvas: document.querySelectorAll('#lContent canvas').length, src: document.querySelector('#lContent img').getAttribute('src'), title: lTitle.textContent, line: lSpeech.textContent,
     btns: [...document.querySelectorAll('#lChoices button')].map(b => b.textContent), first: getComputedStyle(document.querySelector('#lChoices button')).backgroundImage.slice(0, 40), popupP14: typeof ZPopup === 'object' && ZPopup.isOpen }));
-  ok('R2 ?seni=review: Brown Sugar Pearl L opens in the Oyen popup (#lBubble .lAnimation, one <img>, no canvas), idle frame, title + line, "Minum" first',
-    r2.open && r2.scene === 'minum-sedotan-tall-l' && dom.inShell && dom.imgs === 1 && dom.canvas === 0 && /idle-00\.webp$/.test(dom.src) && /Brown Sugar Pearl Milk Tea · L/.test(dom.title) && dom.line && dom.btns[0] === 'Minum' && /Simpan dulu · sisa 100%/.test(dom.btns[1]) && !dom.popupP14, dom);
+  ok('R2 ?seni=review: Brown Sugar Pearl L opens the neutral cup in the Oyen popup (#lBubble .lAnimation, one <img>, no canvas), idle frame, title + line, "Minum" first',
+    r2.open && r2.scene === 'minum-sedotan-gelas' && dom.inShell && dom.imgs === 1 && dom.canvas === 0 && /idle-00\.webp$/.test(dom.src) && /Brown Sugar Pearl Milk Tea · L/.test(dom.title) && dom.line && dom.btns[0] === 'Minum' && /Simpan dulu · sisa 100%/.test(dom.btns[1]) && !dom.popupP14, dom);
   await p.screenshot({ path: OUT + 'desktop-idle.jpg', quality: 85 });
   // sample the playback: which frame is on screen, every few ms
   const r3 = await p.evaluate(async () => {
@@ -94,10 +104,10 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
     Math.abs(r4.a - r4.b) < 1e-6 && Math.abs(r4.c - (r4.a - 0.2)) < 1e-6 && r4.closed && r4.put && r4.inBag && r4.closed2 && !r4.busy, r4);
   // R5 one pack for several items, through config; items it does not represent get the short form
   const r5m = await openDrink(p, { size: 'M' }); const r5mt = await p.evaluate(() => lTitle.textContent); await p.evaluate(() => vEnd());
-  const r5l = await openDrink(p, { type: 'mixue.lemonade', size: 'L' }); await p.evaluate(() => { dialog = null; });
+  const r5l = await openDrink(p, { type: 'mixue.lemonade', size: 'L' }); const r5lt = await p.evaluate(() => lTitle.textContent); await p.evaluate(() => vEnd());
   const r5o = await openDrink(p, { outfit: 'maroon' }); await p.evaluate(() => { L.outfit = 'original'; dialog = null; });
-  ok('R5 Brown Sugar Pearl M reuses the same pack (title keeps "· M"); Lemonade and the maroon outfit get the short form, never borrowed frames',
-    r5m.open && r5m.scene === 'minum-sedotan-tall-l' && /· M$/.test(r5mt) && !r5l.scene && !r5l.open && r5l.ringkas && !r5o.scene && !r5o.open && r5o.ringkas, { r5m: [r5m.scene, r5mt], r5l, r5o });
+  ok('R5 one neutral cup for every straw drink: Brown Sugar Pearl M and Lemonade L play the same pack (title keeps name + size); the maroon outfit (no frames) gets the short form, never borrowed frames',
+    r5m.open && r5m.scene === 'minum-sedotan-gelas' && /· M$/.test(r5mt) && r5l.open && r5l.scene === 'minum-sedotan-gelas' && /Lemonade.*· L$/.test(r5lt) && !r5o.scene && !r5o.open && r5o.ringkas, { r5m: [r5m.scene, r5mt], r5l: [r5l.scene, r5lt], r5o });
   // R6 the Oyen popup itself
   const oyen = () => p.evaluate(async () => { dialog = null; vEnd(); lOpen('cat'); await new Promise(r => setTimeout(r, 400));
     const c = document.getElementById('lContent'); const r = { open: !document.getElementById('lBubble').hidden, frames: [...c.querySelectorAll('img.lFrame')].map(i => i.getAttribute('src')), anim: getComputedStyle(c.querySelector('.frameB')).animationName,
@@ -141,17 +151,17 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   const e4 = p.errs.slice(); await p.ctx.close();
 
   // ------------------------------------------------------------- R10 owner gate (fixture copies of the sample)
-  const copy = (m, extra) => Object.assign(JSON.parse(JSON.stringify(m.scenes['minum-sedotan-tall-l'])), extra);
+  const copy = (m, extra) => Object.assign(JSON.parse(JSON.stringify(m.scenes['minum-sedotan-gelas'])), extra);
   const gate = {};
   for (const appr of [false, true]) {
-    p = await page(browser, srv, { seni: null, fixture: m => ({ 'minum-sedotan-tall-l': copy(m, { status: 'lolos', approved: appr }) }) });
+    p = await page(browser, srv, { seni: null, fixture: m => ({ 'minum-sedotan-gelas': copy(m, { status: 'lolos', approved: appr }) }) });
     gate[appr] = await openDrink(p); await p.ctx.close();
   }
   ok('R10 players: status "lolos" without the owner\'s approval -> short form; with "approved": true (owner only) -> the scene plays',
-    !gate[false].open && gate[false].ringkas && gate[true].open && gate[true].scene === 'minum-sedotan-tall-l', { tanpa: gate[false].open, dengan: gate[true].open });
+    !gate[false].open && gate[false].ringkas && gate[true].open && gate[true].scene === 'minum-sedotan-gelas', { tanpa: gate[false].open, dengan: gate[true].open });
 
   // ------------------------------------------------------------- R11 visual stages + heart (fixture: cone scene built from the sample frames)
-  const fx = m => { const o = m.scenes['minum-sedotan-tall-l'], d = o.outfits.original.dir, f = n => 'minum-' + String(n).padStart(2, '0') + '.webp';
+  const fx = m => { const o = m.scenes['minum-sedotan-gelas'], d = o.outfits.original.dir, f = n => 'minum-' + String(n).padStart(2, '0') + '.webp';
     return { 'makan-jilat-cone': { status: 'review', item: 'dalam-frame', kanvas: o.kanvas, klip: { idle: { ms: 700, ulang: true }, 'idle@sebagian': { ms: 700, ulang: true }, 'idle@hampir': { ms: 700, ulang: true }, 'idle@habis': { ms: 700 }, jilat: { ms: 300 }, 'jilat@hampir': { ms: 300 } },
       outfits: { original: { dir: d, frames: { idle: [f(1), f(2)], 'idle@sebagian': [f(3), f(4)], 'idle@hampir': [f(5)], 'idle@habis': [f(6)], jilat: [f(10), f(11), f(12), f(13), f(14)], 'jilat@hampir': [f(15), f(16), f(17), f(18), f(19)] } } } } }; };
   p = await page(browser, srv, { fixture: fx });
@@ -175,7 +185,110 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   await p.locator('#lBubble .lBox').screenshot({ path: OUT + 'r11-tahap-habis.jpg', quality: 80 }).catch(() => {});
   const e5 = p.errs.slice(); await p.ctx.close();
 
-  const errs = [...e1, ...e2, ...e3, ...e4, ...e5];
+  // ------------------------------------------------------------- R12 every straw drink, every size
+  p = await page(browser, srv);
+  const r12 = await p.evaluate(async () => {
+    const out = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    for (const pr of MIXUE_KATALOG.products) {
+      const form = pr.form, sizes = pr.sizes ? pr.sizes.map(x => x.id) : [null];
+      if (form !== 'tall' && form !== 'shake' && pr.id !== 'king-cone') continue;
+      for (const size of sizes) {
+        const i = ZTas.buat('mixue.' + pr.id, size ? { size } : {}); ZTas.pindah(i, { w: 'pakai' });
+        ZKonsumsi.buka(i, { onTaruh: it => ZTas.simpan(it) }); await sleep(60);
+        out.push({ id: pr.id, form, size, scene: ZKonsumsi.adegan || null, open: ZAdegan.isOpen, title: ZAdegan.isOpen ? lTitle.textContent : '' });
+        dialog = null; vEnd(); await sleep(30);          // ✕ as the player does: the cup goes back to the bag
+      }
+    }
+    return { out, pakai: ZTas.list(i => i.at.w === 'pakai').length };
+  });
+  const straw = r12.out.filter(x => x.form !== 'cone'), cone = r12.out.find(x => x.form === 'cone');
+  ok('R12 all ' + straw.length + ' straw drink / size combinations (' + new Set(straw.map(x => x.id)).size + ' products, tall + shake) open the one neutral cup, title = name · size; the cone keeps the short form; nothing left in use',
+    straw.length >= 10 && straw.some(x => x.form === 'shake') && straw.every(x => x.open && x.scene === 'minum-sedotan-gelas' && (!x.size || x.title.endsWith('· ' + x.size))) && cone && !cone.open && r12.pakai === 0,
+    { n: straw.length, bad: straw.filter(x => !(x.open && x.scene === 'minum-sedotan-gelas' && (!x.size || x.title.endsWith('· ' + x.size)))).slice(0, 3), shake: straw.filter(x => x.form === 'shake').length, cone, pakai: r12.pakai });
+  // ------------------------------------------------------------- R13 kamar: the real bag UI, drink to empty
+  const btn = (sel, re) => p.evaluate(([sel, re]) => { const b = [...document.querySelectorAll(sel)].find(b => new RegExp(re).test(b.textContent) && !b.disabled); if (b) b.click(); return !!b; }, [sel, re]);
+  const quiet = () => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, null, { timeout: 8000 });
+  await p.evaluate(() => { ZTas.list(() => true).forEach(i => ZTas.hapus(i)); window.__cup = ZTas.buat('mixue.brown-sugar-pearl', { size: 'L' }).uid; ZTasUI.buka(window.__cup); });
+  await p.waitForTimeout(300);
+  const r13 = { map: await p.evaluate(() => currentMap), opened: await btn('.tasActs button', '^Minum'), sips: [] };
+  await p.waitForTimeout(400); r13.scene = await p.evaluate(() => ZKonsumsi.adegan);
+  for (let k = 0; k < 5; k++) { await btn('#lChoices button', '^Minum'); await p.waitForTimeout(200); await quiet(); r13.sips.push(await p.evaluate(() => Math.round(ZTas.cari(window.__cup).level * 100))); }
+  r13.selesai = await p.evaluate(() => [...document.querySelectorAll('#lChoices button')].map(b => b.textContent).join('|'));
+  await btn('#lChoices button', '^Selesai'); await p.waitForTimeout(500);
+  Object.assign(r13, await p.evaluate(() => { const i = ZTas.cari(window.__cup); return { closed: !ZAdegan.isOpen && document.getElementById('lBubble').hidden, at: i && i.at.w, lvl: i && i.level, tahap: i && ZItem.tahap(i),
+    minum: i ? ZAksi.daftar(i).some(a => a.id === 'minum') : null, n: ZTas.list(x => x.type === 'mixue.brown-sugar-pearl').length, pakai: ZTas.list(x => x.at.w === 'pakai').length }; }));
+  ok('R13 kamar, bag UI -> Minum: 5 sips 80/60/40/20/0 in the neutral cup, then "Selesai": popup closed, the empty cup is kept (kosong), no "Minum" left, one item, nothing in use',
+    r13.map === 'room' && r13.opened && r13.scene === 'minum-sedotan-gelas' && r13.sips.join() === '80,60,40,20,0' && /Selesai/.test(r13.selesai) && r13.closed && r13.lvl === 0 && r13.tahap === 'kosong' && r13.minum === false && r13.n === 1 && r13.pakai === 0, r13);
+  // ------------------------------------------------------------- R14 save / load
+  const reload = async () => { await p.reload(); await p.waitForFunction(() => typeof ZTasUI === 'object' && typeof ZAdegan === 'object' && ZV2.manifest, null, { timeout: 30000 }); await p.evaluate(() => ZSeni.ready); await p.waitForTimeout(700); };
+  await p.evaluate(() => { const i = ZTas.buat('mixue.lemonade', { size: 'M' }); ZTasUI.buka(i.uid); localStorage.setItem('t-uid', i.uid); });
+  await p.waitForTimeout(300); await btn('.tasActs button', '^Minum'); await p.waitForTimeout(400);
+  for (let k = 0; k < 2; k++) { await btn('#lChoices button', '^Minum'); await p.waitForTimeout(200); await quiet(); }
+  await btn('#lChoices button', '^Simpan dulu'); await p.waitForTimeout(400);
+  const s14a = await p.evaluate(() => { const i = ZTas.cari(localStorage.getItem('t-uid')); return { lvl: i.level, at: i.at.w }; });
+  await reload();
+  const s14b = await p.evaluate(() => { const i = ZTas.cari(localStorage.getItem('t-uid')); return i && { lvl: i.level, at: i.at.w, size: i.size, sub: (ZAksi.daftar(i).find(a => a.id === 'minum') || {}).sub }; });
+  // a page closed with the popup open (after one sip): back in the bag at the level it had
+  await p.evaluate(() => ZTasUI.buka(localStorage.getItem('t-uid'))); await p.waitForTimeout(300); await btn('.tasActs button', '^Minum'); await p.waitForTimeout(400);
+  await btn('#lChoices button', '^Minum'); await p.waitForTimeout(200); await quiet();
+  const s14c = await p.evaluate(() => ZTas.cari(localStorage.getItem('t-uid')).at.w);
+  await reload();
+  const s14d = await p.evaluate(() => { const i = ZTas.cari(localStorage.getItem('t-uid')); return { lvl: i && i.level, at: i && i.at.w, n: ZTas.list(x => x.type === 'mixue.lemonade').length, pakai: ZTas.list(x => x.at.w === 'pakai').length }; });
+  ok('R14 save/load: Lemonade M drunk to 60 % and put away stays 60 % (bag, size M) after a reload; a reload with the popup open after one more sip gives it back to the bag at 40 %, one item, none in use',
+    Math.abs(s14a.lvl - 0.6) < 1e-6 && s14b && Math.abs(s14b.lvl - 0.6) < 1e-6 && s14b.at === 'tas' && s14b.size === 'M' && s14b.sub === 'sisa 60%' && s14c === 'pakai' && Math.abs(s14d.lvl - 0.4) < 1e-6 && s14d.at === 'tas' && s14d.n === 1 && s14d.pakai === 0,
+    { s14a, s14b, s14c, s14d });
+  // ------------------------------------------------------------- R15 map change
+  const go = async to => { await p.evaluate(to => { openTravelMenu(); chooseTravel(to); }, to); await p.waitForFunction(to => currentMap === to && !travelBusy, to, { timeout: 20000 }).catch(async e => { console.log('travel', to, JSON.stringify(await p.evaluate(() => ({ map: currentMap, busy: travelBusy, menu: travelMenuOpen, occ: travelOccupied(), vb: vBusy(), tas: ZTasUI.isOpen, za: ZAdegan.isOpen, bub: !document.getElementById('lBubble').hidden })))); throw e; }); await p.waitForTimeout(600); };
+  await p.evaluate(() => { const i = ZTas.buat('mixue.brown-sugar-pearl', { size: 'M' }); localStorage.setItem('t-m', i.uid); ZTasUI.buka(i.uid); });
+  await p.waitForTimeout(300); await btn('.tasActs button', '^Minum'); await p.waitForTimeout(400);
+  // the game's own gate (vBusy: every menu / interact checks it) holds while the popup is open; interact() opens no travel menu
+  const blocked = await p.evaluate(() => { const busy = vBusy(); interact(); const on = travelMenuOpen; if (on) closeTravelMenu(); return busy && !on && ZAdegan.isOpen; });
+  await btn('#lChoices button', '^Minum'); await p.waitForTimeout(200); await quiet(); await btn('#lChoices button', '^Simpan dulu'); await p.waitForTimeout(400);
+  await go('mixue');
+  await p.evaluate(() => ZTasUI.buka(localStorage.getItem('t-m'))); await p.waitForTimeout(300); await btn('.tasActs button', '^Minum'); await p.waitForTimeout(400);
+  const atMixue = await p.evaluate(() => ({ map: currentMap, scene: ZKonsumsi.adegan, sub: [...document.querySelectorAll('#lChoices button')].map(b => b.textContent).join('|') }));
+  await btn('#lChoices button', '^Minum'); await p.waitForTimeout(200); await quiet(); atMixue.put = await btn('#lChoices button', 'sisa \\d+%'); await p.waitForTimeout(400);
+  await go('room');
+  const r15 = await p.evaluate(() => { const i = ZTas.cari(localStorage.getItem('t-m')); return { map: currentMap, lvl: i && i.level, at: i && i.at.w, n: ZTas.list(x => x.type === 'mixue.brown-sugar-pearl').length, pakai: ZTas.list(x => x.at.w === 'pakai').length }; });
+  ok('R15 map change: the game is busy while the popup is open (vBusy, interact() opens no travel menu); 1 sip in the room (80 %), at Mixue the same cup opens the neutral scene at "sisa 80%", 1 sip, put down there (bag or table), back in the room it is still 60 %, one item',
+    blocked && atMixue.map === 'mixue' && atMixue.scene === 'minum-sedotan-gelas' && /sisa 80%/.test(atMixue.sub) && atMixue.put && r15.map === 'room' && Math.abs(r15.lvl - 0.6) < 1e-6 && (r15.at === 'tas' || r15.at === 'tempat') && r15.n === 2 && r15.pakai === 0,
+    { blocked, atMixue, r15 });
+  const e6 = p.errs.slice(); await p.ctx.close();
+
+  // ------------------------------------------------------------- R16 kamar verbs wired to ZAdegan (fixture scenes, test only)
+  const fx16 = m => { const o = m.scenes['minum-sedotan-gelas'], fr = o.outfits.original.frames, sc = (aksi, ubah) => ({ status: 'review', item: 'dalam-frame', kanvas: o.kanvas,
+    klip: { idle: o.klip.idle, [aksi]: Object.assign({}, o.klip.minum, ubah != null ? { ubah } : {}) }, outfits: { original: { dir: o.outfits.original.dir, frames: { idle: fr.idle, [aksi]: fr.minum } } } });
+    return { 'buka-kado': sc('buka', 1300), 'makeup-lipstik': sc('oles', 1200), 'kucing-camilan': sc('kasih', 1100), 'bunga-cium': sc('cium') }; };
+  p = await page(browser, srv, { fixture: fx16 });
+  const r16 = await p.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms)), out = {}, ctx = { map: 'room', dekat: 'cat' };
+    const run = async (type, act, probe) => {
+      const i = ZTas.buat(type, {}); const before = probe(i);
+      const r = ZAksi.jalankan(i, act, ctx); await sleep(300);
+      const o = { r, open: ZAdegan.isOpen, id: ZAdegan.id, btn: [...document.querySelectorAll('#lChoices button')].map(b => b.textContent), before };
+      const b = document.querySelector('#lChoices button'); b.click(); const t0 = performance.now(); let at = null;
+      await new Promise(res => { const f = () => { if (at == null && JSON.stringify(probe(i)) !== JSON.stringify(before)) at = Math.round(performance.now() - t0); ZAdegan.api && ZAdegan.api.sibuk ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+      o.at = at; o.after = probe(i); o.btn2 = [...document.querySelectorAll('#lChoices button')].map(b => b.textContent); dialog = null; vEnd(); await sleep(100); o.closed = !ZAdegan.isOpen;
+      return o;
+    };
+    out.kado = await run('hadiah.kado-kecil', 'buka', i => [ZTas.cari(i.uid).cond || 'baik', ZTas.list(x => x.type === 'koleksi.jepit-pita').length]);
+    out.lip = await run('makeup.lipstik', 'pakai', i => (ZTas.cari(i.uid).meta || {}).dipakai || 0);
+    out.oyen = await run('alat.camilan-oyen', 'berikan', i => { const x = ZTas.cari(i.uid); return x ? x.qty : 0; });
+    out.bunga = await run('bunga.buket-mawar', 'cium', () => 0);
+    // ✕ before the marked frame changes nothing
+    const g = ZTas.buat('hadiah.kado-kecil', {}); ZAksi.jalankan(g, 'buka', ctx); await sleep(300); document.querySelector('#lChoices button').click(); await sleep(500); vEnd(); await sleep(100);
+    out.batal = { cond: ZTas.cari(g.uid).cond || 'baik', open: ZAdegan.isOpen };
+    return out;
+  });
+  const near = (x, t) => x != null && Math.abs(x - t) < 150;
+  ok('R16 kamar verbs play in ZAdegan once their art is in review (fixture scenes): kado (opened + hair clip at the marked 1300 ms), lipstik (worn at 1200), Oyen treat (one less at 1100), buket (smell); ✕ before the mark changes nothing',
+    r16.kado.open && r16.kado.id === 'buka-hadiah' && r16.kado.after[0] === 'dibuka' && r16.kado.after[1] === r16.kado.before[1] + 1 && near(r16.kado.at, 1300) && /Simpan ke tas/.test(r16.kado.btn2.join()) &&
+    r16.lip.open && r16.lip.id === 'lipstik' && r16.lip.after === r16.lip.before + 1 && near(r16.lip.at, 1200) &&
+    r16.oyen.open && r16.oyen.id === 'kasih-oyen' && r16.oyen.after === r16.oyen.before - 1 && near(r16.oyen.at, 1100) &&
+    r16.bunga.open && r16.bunga.id === 'lihat-bunga' && /Selesai/.test(r16.bunga.btn2.join()) && [r16.kado, r16.lip, r16.oyen, r16.bunga].every(x => x.closed) && r16.batal.cond !== 'dibuka' && !r16.batal.open, r16);
+  const e7 = p.errs.slice(); await p.ctx.close();
+
+  const errs = [...e1, ...e2, ...e3, ...e4, ...e5, ...e6, ...e7];
   ok('R9 no page errors / 404s in any run', errs.length === 0, errs.slice(0, 4));
   await browser.close(); srv.close();
   const pass = results.filter(r => r.pass).length;

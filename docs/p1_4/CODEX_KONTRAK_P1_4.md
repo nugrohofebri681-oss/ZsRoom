@@ -30,14 +30,15 @@ assets/popup/manifest.json  →  "scenes": { "<sceneId>": {
 - Klip aksi: 2–48 frame, **sesuai kebutuhan aktivitas**. Aktivitas sederhana cukup sedikit frame. Jangan menambah frame hanya untuk mengejar jumlah. Durasi per frame minimal 40 ms.
 - **Tahap visual** (cone, sundae): klip per tahap dengan akhiran `@<tahap>`, yaitu `idle@penuh`, `idle@sebagian`, `idle@hampir`, `idle@habis`, dan bila perlu `jilat@hampir`. Engine memilih tahap dari level di inventory; klip tanpa akhiran menjadi cadangan. Tidak ada art per persentase.
 - **Persetujuan per adegan**: pemain hanya melihat adegan dengan `status: "lolos"` dan `"approved": true`. Kolom `approved` hanya diisi pemilik. Codex selalu mengirim `status: "review"`.
-- Cue state ditentukan Claude di `inti/data/adegan.js`, misalnya level turun pada 1.300 ms. Sebutkan di PR pada frame mana kontak/telan terjadi agar cue bisa disamakan.
+- Cue state untuk konsumsi ditentukan Claude di `inti/data/adegan.js` (misalnya level turun pada 1.300 ms). Sebutkan di PR pada frame mana kontak/telan terjadi agar cue bisa disamakan.
+- **Aktivitas non-konsumsi** (kado, lipstik, camilan Oyen, buket, dan seterusnya): tandai frame perubahan langsung di klip aksi dengan `"ubah": <ms>`, misalnya `"buka": { "ms": [...], "ubah": 1500 }` ketika jepit keluar dari kado. Engine mengubah item tepat di sana. Tanpa `ubah` dipakai 60 % durasi klip. Nama klip aksi: `buka` (buka-kado), `oles` (makeup-lipstik), `kasih` (kucing-camilan), `cium` (bunga-cium).
 
 ### 0.3 Pengelompokan konsumsi Mixue
 Kelompokkan menurut **cara makan**, lalu **bentuk produk**. Jangan membuat animasi untuk tiap 46 produk.
 
 | Kelompok | sceneId | Produk |
 |---|---|---|
-| Minum dengan sedotan | `minum-sedotan-gelas` (satu paket) | form `tall` dan `shake`, ukuran M dan L |
+| Minum dengan sedotan | `minum-sedotan-gelas` (satu paket, **terintegrasi** dari PR #121) | form `tall` dan `shake`, ukuran M dan L |
 | Menjilat cone | `makan-jilat-cone` | form `cone` |
 | Makan dengan sendok | `makan-sendok-sundae` | form `sundae` |
 
@@ -160,7 +161,7 @@ Frame per fase: 6–12 (12 fps). Animasi boleh *frame-by-frame* atau per bagian 
 
 ## 5. Batch PoC (satu outfit: `original`)
 
-> P1.4 R: item 1–6 dikirim sebagai **frame utuh** (§0). P01A R1 berlayer (#113) dan R2 frame utuh (#114) disimpan sebagai arsip; R2 dipakai sebagai sampel runtime `assets/popup/minum-sedotan-tall-l/` (hanya Brown Sugar Pearl). Urutan dan isi batch berikutnya: `docs/p1_4/RENCANA_BATCH_P.md`.
+> P1.4 R: item 1–6 dikirim sebagai **frame utuh** (§0). P01A R1 berlayer (#113) dan R2 frame utuh (#114) disimpan sebagai arsip; runtime kini satu paket gelas netral `assets/popup/minum-sedotan-gelas/` (Codex PR #121) untuk semua minuman sedotan; salinan R2 lama di `art/arsip/p1_4/p01a-r2-tall-l/`. Urutan dan isi batch berikutnya: `docs/p1_4/RENCANA_BATCH_P.md`.
 Kirim sebagai satu PR art (`codex/art/p1_4-poc`), base `claude/p1_4-inventory`:
 1. `konsumsi-sedotan`, frame penuh dan layer jari;
 2. `konsumsi-jilat`;

@@ -60,6 +60,8 @@ Kekurangan yang tercatat sejak audit Q: hanya outfit Pink, dan hanya 2 frame. Ke
 
 ## 5. Sampel untuk review: minum Mixue (sedotan, gelas tall L)
 
+> **Pembaruan P01A final (integrasi PR #121):** semua minuman sedotan (tall dan shake, M dan L) kini memakai satu paket gelas netral opak `minum-sedotan-gelas` (Codex PR #121): idle 2 frame dengan kedipan, minum 20 frame. Pengecualian Brown Sugar Pearl dihapus; salinan runtime lama `minum-sedotan-tall-l` dipindah ke arsip `art/arsip/p1_4/p01a-r2-tall-l/` (tidak dimuat game). Catatan di bawah ini mencatat keadaan sampel sebelumnya.
+
 - Scene `minum-sedotan-tall-l`, status `review`. Diturunkan dari P01A R1 dengan meratakan badan + gelas katalog Brown Sugar Pearl L (isi penuh) + jari depan, lalu dikecilkan ke 960×720.
 - Klip `idle` (1 frame) dan `minum` (20 frame: angkat 6 · sesap 8 · turun 6, total 2.100 ms). Level turun pada 1.300 ms.
 - Cara melihat: buka `index.html?seni=review`, beli Brown Sugar Pearl Milk Tea **L**, lalu Minum dari tas (kamar) atau di Mixue.

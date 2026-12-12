@@ -22,11 +22,12 @@ main
 | #106 | uji saja (`test-interactions`, `test-rc1`) | tidak ada | merge bersih ke #115 (dicek dengan `git merge-tree`) |
 | #109 | aktivitas lama tanpa animasi paksa | `index.html` dengan #105/#115 | satu konflik sepele: keduanya menambah tag `<script>` di akhir halaman. Selesaikan dengan menyimpan ketiga tag |
 | #113 | arsip R1 | `assets/popup/manifest.json` dengan #115 | **jangan di-merge**. Manifest-nya mendaftarkan adegan berlayer `konsumsi-sedotan`, yang sudah diganti |
-| #114 | arsip R2 (frame utuh dari master R1) | tidak ada (hanya `art/submissions/`) | sumber frame runtime `assets/popup/minum-sedotan-tall-l/` di #115 |
+| #114 | arsip R2 (frame utuh dari master R1) | tidak ada (hanya `art/submissions/`) | arsip; salinan runtime lamanya kini di `art/arsip/p1_4/p01a-r2-tall-l/` |
 | #115 | engine popup terbaru dan semua art runtime | – | branch integrasi untuk Batch P |
 
 **Tidak ada duplikasi P01A di runtime.**
-- Satu salinan runtime ada di #115: 21 frame 960×720 yang dikecilkan dari R2 #114.
+- Satu paket runtime di #115: `minum-sedotan-gelas` (gelas netral, Codex PR #121, 22 frame 960×720) untuk semua minuman sedotan.
+- Salinan R2 lama dipindah ke `art/arsip/p1_4/p01a-r2-tall-l/` (tidak dimuat game).
 - R1 (#113) dan R2 (#114) tetap sebagai arsip di `art/submissions/`.
 - Frame hasil perataan Claude sebelumnya sudah diganti dengan frame R2 Codex, dan skripnya dihapus.
 
@@ -57,11 +58,25 @@ Urutan pemilik dipertahankan. Item yang sejenis digabung agar satu kali brief cu
 
 Aturan bersama: kontrak frame utuh `CODEX_KONTRAK_P1_4.md` §0, outfit `original` dulu, Draft PR ke `claude/p1_4-adegan-oyen`, `status: "review"`, `approved: false`.
 
+## 3b. Status produksi (diperbarui setelah P01A final)
+
+| Batch | Scene | Status | Sambungan engine |
+|---|---|---|---|
+| P-A1 #116 | `minum-sedotan-gelas` | **terintegrasi** dari PR #121, review visual Claude lolos, `status: "review"`, `approved: false` menunggu pemilik | semua minuman sedotan (tall + shake, M + L): 34 kombinasi diuji |
+| P-A2 #116 | `makan-jilat-cone` | **dibuka**: produksi Codex | siap: `jilat` + tahap visual (R11) |
+| P-A3 #116 | `makan-sendok-sundae` | **dibuka** | siap: `sendok` + tahap visual |
+| P-C1 #118 | `kucing-camilan` | **dibuka** | siap: verb `berikan` di kamar (R16) |
+| P-B #117 | `makeup-lipstik` | **dibuka** | siap: verb `pakai` di kamar (R16) |
+| P-C2 #118 | `buka-kado` | **dibuka** | siap: verb `buka` di kamar (R16) |
+| P-C3 #118 | `bunga-cium` | **dibuka** | siap: verb `cium` di kamar (R16) |
+| P-E #119 | ikon + kondisi | **dibuka**, paralel | ikon memakai `ZItem` (art item) |
+| P-D #120 | pose duduk | **dibuka**, paralel | dipasang Claude setelah art lolos |
+
+Urutan yang disarankan untuk Codex: A2 → A3 → C1 → B → C2 → C3; P-E dan P-D paralel. **Satu Draft PR per scene**, agar review dan integrasi cepat. Begitu art berstatus `review` masuk manifest, aktivitasnya langsung bisa dimainkan di `?seni=review`, tanpa kerja engine tambahan.
+
 ## 4. Daftar tugas Codex berikutnya
 
-1. **P-A1** gelas representatif `minum-sedotan-gelas`:
-   - cup tall Mixue netral, satu paket untuk M/L dan `shake`;
-   - idle 2 (kedip), minum 12–20.
+1. ~~**P-A1** gelas representatif `minum-sedotan-gelas`~~: selesai (PR #121, terintegrasi di #115).
 2. **P-A2** `makan-jilat-cone`:
    - idle per tahap (`idle@penuh`, `@sebagian`, `@hampir`, `@habis`);
    - klip `jilat` (boleh per tahap); jilatan terakhir menggigit cone.

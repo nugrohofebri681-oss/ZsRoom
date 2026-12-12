@@ -1,13 +1,13 @@
 {
- "pass": 12,
- "total": 12,
+ "pass": 17,
+ "total": 17,
  "results": [
   {
    "name": "R1 player mode: scene status \"review\" -> short form (one sip 100 -> 80 %, back to the bag), the Oyen shell stays closed",
    "pass": true,
    "info": {
     "r": true,
-    "uid": "imxk1yn8u80o6",
+    "uid": "imxk3dbq48m2p",
     "scene": null,
     "open": false,
     "lvl": 0.8,
@@ -16,13 +16,13 @@
    }
   },
   {
-   "name": "R2 ?seni=review: Brown Sugar Pearl L opens in the Oyen popup (#lBubble .lAnimation, one <img>, no canvas), idle frame, title + line, \"Minum\" first",
+   "name": "R2 ?seni=review: Brown Sugar Pearl L opens the neutral cup in the Oyen popup (#lBubble .lAnimation, one <img>, no canvas), idle frame, title + line, \"Minum\" first",
    "pass": true,
    "info": {
     "inShell": true,
     "imgs": 1,
     "canvas": 0,
-    "src": "assets/popup/minum-sedotan-tall-l/original/idle-00.webp",
+    "src": "assets/popup/minum-sedotan-gelas/original/idle-00.webp",
     "title": "Brown Sugar Pearl Milk Tea · L",
     "line": "Sedotannya udah siap.",
     "btns": [
@@ -38,7 +38,7 @@
    "pass": true,
    "info": {
     "order": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
-    "lvlAt": 1306,
+    "lvlAt": 1315,
     "after": [
      "Minum",
      "Simpan dulu · sisa 80%"
@@ -60,25 +60,20 @@
    }
   },
   {
-   "name": "R5 Brown Sugar Pearl M reuses the same pack (title keeps \"· M\"); Lemonade and the maroon outfit get the short form, never borrowed frames",
+   "name": "R5 one neutral cup for every straw drink: Brown Sugar Pearl M and Lemonade L play the same pack (title keeps name + size); the maroon outfit (no frames) gets the short form, never borrowed frames",
    "pass": true,
    "info": {
     "r5m": [
-     "minum-sedotan-tall-l",
+     "minum-sedotan-gelas",
      "Brown Sugar Pearl Milk Tea · M"
     ],
-    "r5l": {
-     "r": true,
-     "uid": "imxk1yukhamm0",
-     "scene": null,
-     "open": false,
-     "lvl": 0.8,
-     "shell": false,
-     "ringkas": true
-    },
+    "r5l": [
+     "minum-sedotan-gelas",
+     "Fresh Squeezed Lemonade · L"
+    ],
     "r5o": {
      "r": true,
-     "uid": "imxk1yuygbey3",
+     "uid": "imxk3djvfb4oy",
      "scene": null,
      "open": false,
      "lvl": 0.8,
@@ -227,6 +222,170 @@
      "pet": true
     }
    ]
+  },
+  {
+   "name": "R12 all 34 straw drink / size combinations (28 products, tall + shake) open the one neutral cup, title = name · size; the cone keeps the short form; nothing left in use",
+   "pass": true,
+   "info": {
+    "n": 34,
+    "bad": [],
+    "shake": 7,
+    "cone": {
+     "id": "king-cone",
+     "form": "cone",
+     "size": null,
+     "scene": null,
+     "open": false,
+     "title": ""
+    },
+    "pakai": 0
+   }
+  },
+  {
+   "name": "R13 kamar, bag UI -> Minum: 5 sips 80/60/40/20/0 in the neutral cup, then \"Selesai\": popup closed, the empty cup is kept (kosong), no \"Minum\" left, one item, nothing in use",
+   "pass": true,
+   "info": {
+    "map": "room",
+    "opened": true,
+    "sips": [
+     80,
+     60,
+     40,
+     20,
+     0
+    ],
+    "scene": "minum-sedotan-gelas",
+    "selesai": "Selesai · kemasannya disimpan / dibuang",
+    "closed": true,
+    "at": "tas",
+    "lvl": 0,
+    "tahap": "kosong",
+    "minum": false,
+    "n": 1,
+    "pakai": 0
+   }
+  },
+  {
+   "name": "R14 save/load: Lemonade M drunk to 60 % and put away stays 60 % (bag, size M) after a reload; a reload with the popup open after one more sip gives it back to the bag at 40 %, one item, none in use",
+   "pass": true,
+   "info": {
+    "s14a": {
+     "lvl": 0.6,
+     "at": "tas"
+    },
+    "s14b": {
+     "lvl": 0.6,
+     "at": "tas",
+     "size": "M",
+     "sub": "sisa 60%"
+    },
+    "s14c": "pakai",
+    "s14d": {
+     "lvl": 0.4,
+     "at": "tas",
+     "n": 1,
+     "pakai": 0
+    }
+   }
+  },
+  {
+   "name": "R15 map change: the game is busy while the popup is open (vBusy, interact() opens no travel menu); 1 sip in the room (80 %), at Mixue the same cup opens the neutral scene at \"sisa 80%\", 1 sip, put down there (bag or table), back in the room it is still 60 %, one item",
+   "pass": true,
+   "info": {
+    "blocked": true,
+    "atMixue": {
+     "map": "mixue",
+     "scene": "minum-sedotan-gelas",
+     "sub": "Minum|Taruh di meja kanan depan · sisa 80%",
+     "put": true
+    },
+    "r15": {
+     "map": "room",
+     "lvl": 0.6,
+     "at": "tempat",
+     "n": 2,
+     "pakai": 0
+    }
+   }
+  },
+  {
+   "name": "R16 kamar verbs play in ZAdegan once their art is in review (fixture scenes): kado (opened + hair clip at the marked 1300 ms), lipstik (worn at 1200), Oyen treat (one less at 1100), buket (smell); ✕ before the mark changes nothing",
+   "pass": true,
+   "info": {
+    "kado": {
+     "r": true,
+     "open": true,
+     "id": "buka-hadiah",
+     "btn": [
+      "Buka",
+      "Nanti aja"
+     ],
+     "before": [
+      "baik",
+      0
+     ],
+     "at": 1308,
+     "after": [
+      "dibuka",
+      1
+     ],
+     "btn2": [
+      "Simpan ke tas · jepitnya masuk koleksi"
+     ],
+     "closed": true
+    },
+    "lip": {
+     "r": true,
+     "open": true,
+     "id": "lipstik",
+     "btn": [
+      "Oles lipstik",
+      "Nggak jadi"
+     ],
+     "before": 0,
+     "at": 1212,
+     "after": 1,
+     "btn2": [
+      "Selesai"
+     ],
+     "closed": true
+    },
+    "oyen": {
+     "r": true,
+     "open": true,
+     "id": "kasih-oyen",
+     "btn": [
+      "Kasih satu · sisa 4"
+     ],
+     "before": 4,
+     "at": 1112,
+     "after": 3,
+     "btn2": [
+      "Udah dulu",
+      "Kasih lagi · sisa 3"
+     ],
+     "closed": true
+    },
+    "bunga": {
+     "r": true,
+     "open": true,
+     "id": "lihat-bunga",
+     "btn": [
+      "Cium wanginya"
+     ],
+     "before": 0,
+     "at": null,
+     "after": 0,
+     "btn2": [
+      "Selesai"
+     ],
+     "closed": true
+    },
+    "batal": {
+     "cond": "baik",
+     "open": false
+    }
+   }
   },
   {
    "name": "R9 no page errors / 404s in any run",

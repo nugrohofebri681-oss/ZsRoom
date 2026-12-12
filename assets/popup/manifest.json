@@ -10,7 +10,7 @@
     960,
     720
    ],
-   "sumber": "P01A R1 (PR #113, codex/art/p1_4-poc @ origin): badan + gelas katalog Brown Sugar Pearl L (level penuh) + jari depan, diratakan per frame. Arsip berlayer tetap di PR #113.",
+   "sumber": "P01A R2 Codex (PR #114, art/submissions/p1_4/p01a-r2/frames, 1440x1080): 21 frame utuh, dikecilkan ke 960x720. Urutan: idle-00, angkat-00..05, minum-00..07, turun-00..05 -> minum-00..19. Arsip R1 berlayer di PR #113.",
    "produk": "form tall, ukuran L (identitas produk, level dan jumlah dari engine)",
    "klip": {
     "idle": {

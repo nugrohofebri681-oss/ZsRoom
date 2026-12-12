@@ -26,8 +26,10 @@ assets/popup/manifest.json  →  "scenes": { "<sceneId>": {
 ```
 - Kanvas 4:3 (960×720 cukup untuk panggung popup; boleh kirim master lebih besar di `art/submissions/`). Adegan kucing boleh 1:1.
 - Latar transparan. Panggung popup Oyen yang memberi latar gelap; jangan menambah latar terang di frame.
-- Idle: 1–2 frame. Dua frame (misalnya berkedip) dianjurkan, seperti popup Oyen.
-- Klip aksi: 2–48 frame. Durasi per frame minimal 40 ms.
+- Idle: 1–2 frame, natural (kedip atau perubahan ekspresi ringan), seperti popup Oyen. Contoh durasi kedip: `[1800, 120]`.
+- Klip aksi: 2–48 frame, **sesuai kebutuhan aktivitas**. Aktivitas sederhana cukup sedikit frame. Jangan menambah frame hanya untuk mengejar jumlah. Durasi per frame minimal 40 ms.
+- **Tahap visual** (cone, sundae): klip per tahap dengan akhiran `@<tahap>`, yaitu `idle@penuh`, `idle@sebagian`, `idle@hampir`, `idle@habis`, dan bila perlu `jilat@hampir`. Engine memilih tahap dari level di inventory; klip tanpa akhiran menjadi cadangan. Tidak ada art per persentase.
+- **Persetujuan per adegan**: pemain hanya melihat adegan dengan `status: "lolos"` dan `"approved": true`. Kolom `approved` hanya diisi pemilik. Codex selalu mengirim `status: "review"`.
 - Cue state ditentukan Claude di `inti/data/adegan.js`, misalnya level turun pada 1.300 ms. Sebutkan di PR pada frame mana kontak/telan terjadi agar cue bisa disamakan.
 
 ### 0.3 Pengelompokan konsumsi Mixue
@@ -35,14 +37,14 @@ Kelompokkan menurut **cara makan**, lalu **bentuk produk**. Jangan membuat anima
 
 | Kelompok | sceneId | Produk |
 |---|---|---|
-| Minum dengan sedotan | `minum-sedotan-tall-l`, `-tall-m` | form `tall` (teh, teh susu, kopi, lemonade) |
-| | `minum-sedotan-shake-l`, `-shake-m` | form `shake` (sedotan lebar) |
+| Minum dengan sedotan | `minum-sedotan-gelas` (satu paket) | form `tall` dan `shake`, ukuran M dan L |
 | Menjilat cone | `makan-jilat-cone` | form `cone` |
 | Makan dengan sendok | `makan-sendok-sundae` | form `sundae` |
 
 - Gambar gelas/cup di frame dibuat netral untuk kelompoknya. Bila perlu, buat varian warna per keluarga minuman, tetapi hanya setelah pemilik memintanya.
-- Ukuran M dan L adalah bentuk berbeda. Masing-masing digambar dengan kontak tangan, gelas dan bibir yang benar. **Jangan menyelesaikan selisih ukuran dengan anchor.**
-- Isi yang terlihat berkurang (penuh / setengah / hampir) opsional, sebagai varian idle, bukan per produk.
+- **Satu gelas representatif untuk M dan L** bila sudah terlihat natural (keputusan pemilik). Ukuran dan identitas produk tampil di UI dan tersimpan di inventory. Paket terpisah hanya bila satu gelas jelas tidak natural. **Jangan menyelesaikan selisih ukuran dengan anchor, layer jari, atau compositing.**
+- Minuman dengan kemasan opak: cukup indikator sisa di UI, tidak perlu tahap visual.
+- Cone dan sundae: tahap visual penuh / sebagian / hampir / habis (lihat §0.2).
 
 ### 0.4 Yang tetap berlaku
 §1 (identitas), Workflow Q (`docs/WORKFLOW_SENI.md`), `status` per adegan, `approved:false` milik pemilik, Draft PR, dan larangan mengubah sprite utama / lock Zila. Gerbang teknis: `python3 tools/inti/review_seni.py <sceneId>` (cabang `klip`).
@@ -158,7 +160,7 @@ Frame per fase: 6–12 (12 fps). Animasi boleh *frame-by-frame* atau per bagian 
 
 ## 5. Batch PoC (satu outfit: `original`)
 
-> P1.4 R: item 1–6 dikirim sebagai **frame utuh** (§0). P01A R1 berlayer (PR #113) disimpan sebagai arsip; versi frame utuhnya untuk gelas L ada di `assets/popup/minum-sedotan-tall-l/`. Berikutnya: P01A gelas M sebagai frame utuh dengan kontak sedotan yang benar, lalu cone dan sundae.
+> P1.4 R: item 1–6 dikirim sebagai **frame utuh** (§0). P01A R1 berlayer (#113) dan R2 frame utuh (#114) disimpan sebagai arsip; R2 dipakai sebagai sampel runtime `assets/popup/minum-sedotan-tall-l/` (hanya Brown Sugar Pearl). Urutan dan isi batch berikutnya: `docs/p1_4/RENCANA_BATCH_P.md`.
 Kirim sebagai satu PR art (`codex/art/p1_4-poc`), base `claude/p1_4-inventory`:
 1. `konsumsi-sedotan`, frame penuh dan layer jari;
 2. `konsumsi-jilat`;

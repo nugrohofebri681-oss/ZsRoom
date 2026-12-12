@@ -1,5 +1,10 @@
 # P1.4 R — Audit popup Oyen dan arah popup universal
 
+> **Pembaruan R2 (2026-12-12):** pemilik menyetujui arah ZAdegan.
+> - Satu gelas representatif untuk M dan L; tahap visual hanya untuk cone dan sundae.
+> - Sampel runtime sekarang memakai frame P01A R2 dari Codex (#114), bukan perataan oleh Claude.
+> - Rencana lanjutan: `RENCANA_BATCH_P.md`, `AUDIT_SEMUA_PETA.md`.
+
 Tanggal: 2026-12-12. Basis: `claude/p1_4-inventory` (PR #105) dan PR #113 (P01A R1, arsip).
 Arah pemilik: popup mengelus Oyen di Bedroom V2 menjadi standar sistem, tampilan, framing dan cara animasi untuk seluruh interaksi ZsRoom. Sederhanakan sistem, jangan turunkan kualitas visual.
 

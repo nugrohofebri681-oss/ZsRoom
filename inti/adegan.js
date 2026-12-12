@@ -13,9 +13,15 @@
  *     "klip": { "idle": { "ms": 700, "ulang": true }, "minum": { "ms": [88, 88, ...] } },   one ms or one per frame
  *     "outfits": { "original": { "dir": "...", "frames": { "idle": [...], "minum": [...] } } } }
  * Without playable art the caller uses its short form (ringkas); a stand-in is never shown.
+ * Players see a scene only when Claude passed it (status 'lolos') AND the owner approved it ("approved": true on the
+ * scene, set only by the owner). Everything else is visible only in ?seni=review.
  *
- *   ZAdegan.buka({ seni, title, line, expr, aksi: [{ id, label, sub, primary, fn(api) }], onClose(api, why) }) -> api|null
- *   api.main({ klip, cues: [{ at, sfx, line, expr, fn }] }) -> Promise<bool>   plays the clip once; false if closed
+ * Visual stages (a cone getting smaller, a sundae going down): a clip may exist per stage as "<clip>@<stage>"
+ * (e.g. "idle@sebagian", "jilat@hampir"); the scene's tahap() picks the stage, the plain clip is the fallback.
+ *
+ *   ZAdegan.buka({ seni, title, line, expr, tahap(), aksi: [{ id, label, sub, primary, fn(api) }], onClose(api, why) })
+ *   api.main({ klip, cues: [{ at, sfx, line, expr, hati, fn }] }) -> Promise<bool>   plays the clip once; false if closed
+ *       hati: the floating heart of the Oyen popup ('♡', or '✦' for a sparkle)
  *       a cue's fn runs ONCE at its time (state changes go there, so closing halfway keeps exactly what was done)
  *   api.line(text, expr)  api.aksi(list)  api.sfx(id)  api.tutup(why)  api.selesai()  api.sibuk  api.s (free state)
  *   ZAdegan.siap(artId)  .isOpen  .api  .stats
@@ -35,7 +41,10 @@ const ZAdegan = (() => {
   const art = id => ZSeni.art(id), scene = id => ZSeni.scene(id);
   // playable: whole frames for the outfit she wears, status 'lolos', or 'review' in ?seni=review. ?seni=sementara stays the
   // stand-in engine test mode of inti/popup.js and never switches to a scene under review.
-  const siap = id => { const s = scene(id), o = art(id); return !!(s && o && o.frames && s.item === 'dalam-frame' && s.klip && (s.status === 'lolos' || (s.status === 'review' && ZSeni.mode === 'review'))); };
+  const siap = id => { const s = scene(id), o = art(id); return !!(s && o && o.frames && s.item === 'dalam-frame' && s.klip &&
+    ((s.status === 'lolos' && s.approved === true) || (ZSeni.mode === 'review' && (s.status === 'review' || s.status === 'lolos')))); };
+  // the clip for the current visual stage: "<name>@<stage>" when it was drawn, else "<name>"
+  function nama(id, name, t) { const f = (art(id) || {}).frames || {}; return t && f[name + '@' + t] ? name + '@' + t : name; }
   // the frames of one clip and how long each one stays (ms)
   function klip(id, name) {
     const s = scene(id), o = art(id), k = (s.klip || {})[name] || {}, fr = (o.frames || {})[name] || [];
@@ -57,17 +66,20 @@ const ZAdegan = (() => {
       if (t >= play.ms) { const r = play.res; play = null; busy(false); idleT0 = now; r(true); focusFirst(); }
       return;
     }
+    const t = cur.tahap ? cur.tahap() : null;                 // the idle follows the item's visual stage
+    if (!cur.idle || cur.idleT !== t) { const n = nama(cur.seni, 'idle', t); cur.idle = art(cur.seni).frames[n] ? klip(cur.seni, n) : null; cur.idleT = t; }
     const c = cur.idle; if (!c || !c.fr.length) return;
     show(c.fr[reduced.matches ? 0 : at(c, now - idleT0)]);
   }
   function cue(c) {
     if (c.sfx && typeof ZSuara === 'object') ZSuara.main(c.sfx);
     if (c.line !== undefined) api.line(c.line, c.expr); else if (c.expr) api.expr(c.expr);
+    if (c.hati) api.hati(c.hati === true ? '♡' : c.hati);
     if (c.fn) try { c.fn(api); } catch (e) { console.error(e); }
   }
   function main(t) {
     if (!cur || play) return Promise.resolve(false);
-    const c = klip(cur.seni, t.klip);
+    const c = klip(cur.seni, nama(cur.seni, t.klip, cur.tahap ? cur.tahap() : null));
     if (!c.fr.length) return Promise.resolve(false);
     const k = reduced.matches ? 0.35 : 1;                     // reduced motion: one still frame, a shorter wait
     return new Promise(res => {
@@ -96,18 +108,19 @@ const ZAdegan = (() => {
     if (typeof vBusy === 'function' && vBusy()) return null;
     if (typeof vBegin === 'function') vBegin('adegan');
     if (typeof L === 'object') L.page = 'adegan';
-    const o = art(def.seni);
     $('lTitle').textContent = def.title || '';
     $('lContent').className = 'zaAdegan';
-    $('lContent').innerHTML = '<div class="lAnimation zaStage"><img class="lFrame zaFrame" alt=""></div>';
+    $('lContent').innerHTML = '<div class="lAnimation zaStage"><img class="lFrame zaFrame" alt=""></div><span class="lCatHeart" aria-hidden="true">♡</span>';
     const el = $('lContent').querySelector('img'); el.alt = def.alt || def.title || '';
     $('lBubble').dataset.adegan = def.id || def.seni; $('lBubble').hidden = false;
-    cur = Object.assign({}, def, { el, idle: o.frames.idle ? klip(def.seni, 'idle') : null }); stats.opened++; shown = ''; play = null; idleT0 = performance.now();
+    cur = Object.assign({}, def, { el, idle: null, idleT: undefined }); stats.opened++; shown = ''; play = null; idleT0 = performance.now();
     api = {
       def, s: {}, main, aksi: buttons, stage: el,
       line(text, expr) { const p = $('lSpeech'); p.textContent = text; if (expr) api.expr(expr); },
       expr(e) { api.s.expr = e; face(e); },
       sfx: id => typeof ZSuara === 'object' && ZSuara.main(id),
+      // the Oyen popup's heart (kamar/lemari.css .lPet .lCatHeart), restarted on every call
+      hati(glyph = '♡') { const c = $('lContent'), h = c.querySelector('.lCatHeart'); if (!h) return; h.textContent = glyph; c.classList.remove('lPet'); void c.offsetWidth; c.classList.add('lPet'); stats.hati = (stats.hati || 0) + 1; },
       tutup: why => tutup(why || 'batal'), selesai: () => tutup('selesai'),
       get sibuk() { return !!play; },
     };

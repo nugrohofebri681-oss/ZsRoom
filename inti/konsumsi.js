@@ -99,8 +99,9 @@ const ZKonsumsi = (() => {
   function adegan(i) {
     if (typeof ZAdegan !== 'object' || typeof ADEGAN !== 'object') return null;
     const c = ADEGAN.konsumsi[kons(i).tool]; if (!c) return null;
+    // one art pack serves many products: product id first (a sample), then shape + size, then the shape alone
     const d = ZItem.def(i.type) || {}, form = d.data && d.data.form, v = c.varian || {};
-    const id = v[form + '-' + i.size] || v[form];
+    const id = (d.data && v[d.data.id]) || v[form + '-' + i.size] || v[form];
     return id && ZAdegan.siap(id) ? Object.assign({ seni: id }, c) : null;
   }
   async function langkahAdegan() {
@@ -109,7 +110,8 @@ const ZKonsumsi = (() => {
     const idx = n - Math.round(from * n), last = to <= 0;
     const cues = [{ at: 0, expr: 'senang' }, ...(c.sfx || []).map(([at, sfx]) => ({ at, sfx: last && k.tool === 'jilat' && sfx === 'gelas' ? 'gigit' : sfx })),
       { at: c.telan, fn: () => { ZTas.ubah(i, { level: to }); cb.onLangkah && cb.onLangkah(to, i); } },
-      { at: c.hati, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋') : T.line[Math.min(T.line.length - 1, idx)], expr: 'senang' }];
+      ...(c.hati != null ? [{ at: c.hati, hati: last ? '✦' : '♡' }] : []),
+      { at: c.ucap, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋') : T.line[Math.min(T.line.length - 1, idx)], expr: 'senang' }];
     const ok = await api.main({ klip: c.klip, cues });
     if (ok && cur) actions();
   }
@@ -160,6 +162,8 @@ const ZKonsumsi = (() => {
       api = ZAdegan.buka({
         id: 'konsumsi-' + kons(inst).tool, seni: sc.seni, title: ZItem.nama(inst) + (inst.size ? ' · ' + inst.size : ''),
         alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'senang', line: tool(inst).start,
+        // visual stage of the item (cone / sundae): penuh, sebagian, hampir, habis — the exact level stays in ZTas
+        tahap: sc.tahap ? () => sc.tahap[ZItem.tahap(inst)] || null : null,
         onClose: () => { if (!cur) return; const it = cur; cur = null; cb.onTaruh && cb.onTaruh(it); },
       });
       if (!api) { cur = null; ad = null; return false; }

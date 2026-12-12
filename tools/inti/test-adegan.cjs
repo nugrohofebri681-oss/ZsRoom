@@ -8,18 +8,24 @@
 //   R3 one sip plays the 20 whole frames in order (no layer, no item drawn by the engine), buttons locked meanwhile,
 //      level 100 -> 80 % at the cue, back to idle, buttons back
 //   R4 closing before the cue changes nothing; closing after it keeps exactly one step; the item goes back to the bag
-//   R5 shapes / outfits without art: M cup and the maroon outfit get the short form, never the L frames
+//   R5 one art pack serves several items through config: Brown Sugar Pearl M plays the same pack as L; a drink the
+//      pack does not represent (Lemonade) and an outfit without frames (maroon) get the short form, never borrowed frames
 //   R6 the Oyen popup is untouched: before and after a scene it still opens with its two cat frames and its buttons
 //   R7 the same popup on another map (Mixue)
 //   R8 reduced motion: one still frame per action, no frame cycling
+//   R10 owner gate: a scene Claude passed ('lolos') stays hidden from players until the owner sets "approved": true
+//   R11 visual stages + heart: a cone scene with "idle@<stage>" / "jilat@<stage>" clips (test fixture) follows the item
+//      stage (penuh -> sebagian -> hampir -> habis), the action clip matches the stage it starts from, the heart floats
 //   R9 no page errors / 404s; Zila lock untouched (run separately: python3 tools/zila-v2/zila_lock.py --check)
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/p1_4/adegan/'); fs.mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 300) : '')); };
 const A05_UA = 'Mozilla/5.0 (Linux; Android 14; SM-A055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
-async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, seni = 'review', reduce = false, video = false } = {}) {
+async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, seni = 'review', reduce = false, video = false, fixture = null } = {}) {
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA, deviceScaleFactor: 2 } : {}),
     ...(reduce ? { reducedMotion: 'reduce' } : {}), ...(video ? { recordVideo: { dir: OUT + 'tmp-video/', size: vp } } : {}) });
+  // test fixture only (never committed as art): extra scenes merged into the real manifest
+  if (fixture) await ctx.route('**/assets/popup/manifest.json', async r => { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/popup/manifest.json'))); Object.assign(m.scenes, fixture(m)); r.fulfill({ json: m }); });
   const p = await ctx.newPage(); p.ctx = ctx; p.errs = [];
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
@@ -86,10 +92,12 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   });
   ok('R4 ✕ before the swallow cue changes nothing; Esc after it keeps exactly one step; the cup goes back to the bag, no lock left',
     Math.abs(r4.a - r4.b) < 1e-6 && Math.abs(r4.c - (r4.a - 0.2)) < 1e-6 && r4.closed && r4.put && r4.inBag && r4.closed2 && !r4.busy, r4);
-  // R5 shapes / outfits without art
-  const r5m = await openDrink(p, { size: 'M' });
-  const r5o = await openDrink(p, { outfit: 'maroon' }); await p.evaluate(() => { L.outfit = 'original'; });
-  ok('R5 no art for the M cup or the maroon outfit: short form, the L frames are never borrowed', !r5m.scene && !r5m.open && r5m.ringkas && !r5o.scene && !r5o.open && r5o.ringkas, { r5m, r5o });
+  // R5 one pack for several items, through config; items it does not represent get the short form
+  const r5m = await openDrink(p, { size: 'M' }); const r5mt = await p.evaluate(() => lTitle.textContent); await p.evaluate(() => vEnd());
+  const r5l = await openDrink(p, { type: 'mixue.lemonade', size: 'L' }); await p.evaluate(() => { dialog = null; });
+  const r5o = await openDrink(p, { outfit: 'maroon' }); await p.evaluate(() => { L.outfit = 'original'; dialog = null; });
+  ok('R5 Brown Sugar Pearl M reuses the same pack (title keeps "· M"); Lemonade and the maroon outfit get the short form, never borrowed frames',
+    r5m.open && r5m.scene === 'minum-sedotan-tall-l' && /· M$/.test(r5mt) && !r5l.scene && !r5l.open && r5l.ringkas && !r5o.scene && !r5o.open && r5o.ringkas, { r5m: [r5m.scene, r5mt], r5l, r5o });
   // R6 the Oyen popup itself
   const oyen = () => p.evaluate(async () => { dialog = null; vEnd(); lOpen('cat'); await new Promise(r => setTimeout(r, 400));
     const c = document.getElementById('lContent'); const r = { open: !document.getElementById('lBubble').hidden, frames: [...c.querySelectorAll('img.lFrame')].map(i => i.getAttribute('src')), anim: getComputedStyle(c.querySelector('.frameB')).animationName,
@@ -129,7 +137,42 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   ok('R8 reduced motion: one still frame for the action (no cycling), the state still changes', r8.seen.filter(s => /^minum/.test(s)).length === 1 && Math.abs(r8.lvl - 0.8) < 1e-6, r8);
   const e4 = p.errs.slice(); await p.ctx.close();
 
-  const errs = [...e1, ...e2, ...e3, ...e4];
+  // ------------------------------------------------------------- R10 owner gate (fixture copies of the sample)
+  const copy = (m, extra) => Object.assign(JSON.parse(JSON.stringify(m.scenes['minum-sedotan-tall-l'])), extra);
+  const gate = {};
+  for (const appr of [false, true]) {
+    p = await page(browser, srv, { seni: null, fixture: m => ({ 'minum-sedotan-tall-l': copy(m, { status: 'lolos', approved: appr }) }) });
+    gate[appr] = await openDrink(p); await p.ctx.close();
+  }
+  ok('R10 players: status "lolos" without the owner\'s approval -> short form; with "approved": true (owner only) -> the scene plays',
+    !gate[false].open && gate[false].ringkas && gate[true].open && gate[true].scene === 'minum-sedotan-tall-l', { tanpa: gate[false].open, dengan: gate[true].open });
+
+  // ------------------------------------------------------------- R11 visual stages + heart (fixture: cone scene built from the sample frames)
+  const fx = m => { const o = m.scenes['minum-sedotan-tall-l'], d = o.outfits.original.dir, f = n => 'minum-' + String(n).padStart(2, '0') + '.webp';
+    return { 'makan-jilat-cone': { status: 'review', item: 'dalam-frame', kanvas: o.kanvas, klip: { idle: { ms: 700, ulang: true }, 'idle@sebagian': { ms: 700, ulang: true }, 'idle@hampir': { ms: 700, ulang: true }, 'idle@habis': { ms: 700 }, jilat: { ms: 300 }, 'jilat@hampir': { ms: 300 } },
+      outfits: { original: { dir: d, frames: { idle: [f(1), f(2)], 'idle@sebagian': [f(3), f(4)], 'idle@hampir': [f(5)], 'idle@habis': [f(6)], jilat: [f(10), f(11), f(12), f(13), f(14)], 'jilat@hampir': [f(15), f(16), f(17), f(18), f(19)] } } } } }; };
+  p = await page(browser, srv, { fixture: fx });
+  const r11 = await p.evaluate(async () => {
+    const i = ZTas.buat('mixue.king-cone', {}), img = () => document.querySelector('#lContent img').getAttribute('src').split('/').pop(), log = [];
+    ZKonsumsi.buka(i, {}); await new Promise(r => setTimeout(r, 500));
+    const seen = async ms => { const s = new Set(), t0 = performance.now(); await new Promise(res => { const f = () => { s.add(img()); performance.now() - t0 < ms ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); }); return [...s]; };
+    log.push({ lvl: i.level, idle: await seen(1500) });
+    for (let k = 0; k < 4; k++) {
+      const h0 = ZAdegan.stats.hati || 0; ZKonsumsi.langkah(); const act = await seen(1600);
+      await new Promise(r => setTimeout(r, 100)); log.push({ lvl: Math.round(i.level * 100), act: act.filter(x => /^minum-1/.test(x)), idle: await seen(800), hati: (ZAdegan.stats.hati || 0) - h0, pet: document.getElementById('lContent').classList.contains('lPet') });
+      if (!ZKonsumsi.isOpen) break;
+    }
+    return { scene: ZKonsumsi.adegan || 'closed', log };
+  });
+  const L11 = r11.log, has = (a, xs) => xs.every(x => a.includes(x));
+  ok('R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the lick clip of the stage it starts from ("jilat@hampir" once the cone is small), a heart per lick (Oyen .lPet)',
+    has(L11[0].idle, ['minum-01.webp', 'minum-02.webp']) && L11[1].lvl === 75 && has(L11[1].idle, ['minum-03.webp', 'minum-04.webp']) && has(L11[1].act, ['minum-10.webp', 'minum-14.webp']) &&
+    L11[2].lvl === 50 && has(L11[2].idle, ['minum-03.webp']) && L11[3].lvl === 25 && has(L11[3].idle, ['minum-05.webp']) && has(L11[3].act, ['minum-10.webp']) &&
+    L11[4].lvl === 0 && has(L11[4].act, ['minum-15.webp', 'minum-19.webp']) && L11.slice(1).every(x => x.hati === 1 && x.pet), L11);
+  await p.locator('#lBubble .lBox').screenshot({ path: OUT + 'r11-tahap-habis.jpg', quality: 80 }).catch(() => {});
+  const e5 = p.errs.slice(); await p.ctx.close();
+
+  const errs = [...e1, ...e2, ...e3, ...e4, ...e5];
   ok('R9 no page errors / 404s in any run', errs.length === 0, errs.slice(0, 4));
   await browser.close(); srv.close();
   const pass = results.filter(r => r.pass).length;

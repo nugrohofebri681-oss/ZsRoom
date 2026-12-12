@@ -1,13 +1,13 @@
 {
- "pass": 10,
- "total": 10,
+ "pass": 12,
+ "total": 12,
  "results": [
   {
    "name": "R1 player mode: scene status \"review\" -> short form (one sip 100 -> 80 %, back to the bag), the Oyen shell stays closed",
    "pass": true,
    "info": {
     "r": true,
-    "uid": "imxjzwj1x8q9c",
+    "uid": "imxk1tl788bxs",
     "scene": null,
     "open": false,
     "lvl": 0.8,
@@ -38,7 +38,7 @@
    "pass": true,
    "info": {
     "order": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
-    "lvlAt": 1306,
+    "lvlAt": 1309,
     "after": [
      "Minum",
      "Simpan dulu · sisa 80%"
@@ -60,12 +60,16 @@
    }
   },
   {
-   "name": "R5 no art for the M cup or the maroon outfit: short form, the L frames are never borrowed",
+   "name": "R5 Brown Sugar Pearl M reuses the same pack (title keeps \"· M\"); Lemonade and the maroon outfit get the short form, never borrowed frames",
    "pass": true,
    "info": {
-    "r5m": {
+    "r5m": [
+     "minum-sedotan-tall-l",
+     "Brown Sugar Pearl Milk Tea · M"
+    ],
+    "r5l": {
      "r": true,
-     "uid": "imxjzwpu89upn",
+     "uid": "imxk1tshpa5f7",
      "scene": null,
      "open": false,
      "lvl": 0.8,
@@ -74,7 +78,7 @@
     },
     "r5o": {
      "r": true,
-     "uid": "imxjzwq8da84o",
+     "uid": "imxk1tsvpb00m",
      "scene": null,
      "open": false,
      "lvl": 0.8,
@@ -140,6 +144,89 @@
     ],
     "lvl": 0.8
    }
+  },
+  {
+   "name": "R10 players: status \"lolos\" without the owner's approval -> short form; with \"approved\": true (owner only) -> the scene plays",
+   "pass": true,
+   "info": {
+    "tanpa": false,
+    "dengan": true
+   }
+  },
+  {
+   "name": "R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the lick clip of the stage it starts from (\"jilat@hampir\" once the cone is small), a heart per lick (Oyen .lPet)",
+   "pass": true,
+   "info": [
+    {
+     "lvl": 1,
+     "idle": [
+      "minum-01.webp",
+      "minum-02.webp"
+     ]
+    },
+    {
+     "lvl": 75,
+     "act": [
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp"
+     ],
+     "idle": [
+      "minum-03.webp",
+      "minum-04.webp"
+     ],
+     "hati": 1,
+     "pet": true
+    },
+    {
+     "lvl": 50,
+     "act": [
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp"
+     ],
+     "idle": [
+      "minum-03.webp",
+      "minum-04.webp"
+     ],
+     "hati": 1,
+     "pet": true
+    },
+    {
+     "lvl": 25,
+     "act": [
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp"
+     ],
+     "idle": [
+      "minum-05.webp"
+     ],
+     "hati": 1,
+     "pet": true
+    },
+    {
+     "lvl": 0,
+     "act": [
+      "minum-15.webp",
+      "minum-16.webp",
+      "minum-17.webp",
+      "minum-18.webp",
+      "minum-19.webp"
+     ],
+     "idle": [
+      "minum-06.webp"
+     ],
+     "hati": 1,
+     "pet": true
+    }
+   ]
   },
   {
    "name": "R9 no page errors / 404s in any run",

@@ -9,12 +9,18 @@
  */
 const ADEGAN = {
   konsumsi: {
-    // tool (ZItem def.konsumsi.tool) -> clip, state cue (ms on the clip), art per shape ('<form>-<size>' or '<form>')
-    sedotan: { klip: 'minum', telan: 1300, sfx: [[620, 'sedot'], [1000, 'sedot'], [2050, 'gelas']], hati: 1450,
-      varian: { 'tall-L': 'minum-sedotan-tall-l', 'tall-M': 'minum-sedotan-tall-m', 'shake-L': 'minum-sedotan-shake-l', 'shake-M': 'minum-sedotan-shake-m' } },
-    jilat: { klip: 'jilat', telan: 1115, sfx: [[540, 'jilat']], hati: 1250, varian: { cone: 'makan-jilat-cone' } },
-    sendok: { klip: 'suap', telan: 1055, sfx: [[500, 'sendok']], hati: 1200, varian: { sundae: 'makan-sendok-sundae' } },
-    gigit: { klip: 'gigit', telan: 900, sfx: [[700, 'gigit']], hati: 1100, varian: {} },
+    // tool (ZItem def.konsumsi.tool) -> clip, state cue (ms on the clip), when the line / heart come, sounds, and the art
+    // pack per product id (a sample), '<form>-<size>' or '<form>': one pack may serve every size and several shapes.
+    // tahap: item stage (ZItem.tahap) -> visual stage of the art ("<clip>@<stage>"); opaque drinks need none.
+    sedotan: { klip: 'minum', telan: 1300, ucap: 1450, hati: 1500, sfx: [[620, 'sedot'], [1000, 'sedot'], [2050, 'gelas']],
+      // sample P01A R2 (Brown Sugar Pearl cup): only that product, both sizes. The neutral cup (Codex P-A1) will take
+      // 'tall' and 'shake' for every size: varian { tall: 'minum-sedotan-gelas', shake: 'minum-sedotan-gelas' }
+      varian: { 'brown-sugar-pearl': 'minum-sedotan-tall-l' } },
+    jilat: { klip: 'jilat', telan: 1115, ucap: 1250, hati: 1300, sfx: [[540, 'jilat']], varian: { cone: 'makan-jilat-cone' },
+      tahap: { penuh: 'penuh', sebagian: 'sebagian', setengah: 'sebagian', hampir: 'hampir', kosong: 'habis' } },
+    sendok: { klip: 'suap', telan: 1055, ucap: 1200, hati: 1250, sfx: [[500, 'sendok']], varian: { sundae: 'makan-sendok-sundae' },
+      tahap: { penuh: 'penuh', sebagian: 'sebagian', setengah: 'sebagian', hampir: 'hampir', kosong: 'habis' } },
+    gigit: { klip: 'gigit', telan: 900, ucap: 1050, hati: 1100, sfx: [[700, 'gigit']], varian: {} },
   },
   // every other activity on every map: one scene each, same engine, art through Workflow Q (batch in brackets).
   // Wired to ZAdegan when its art passes review; until then the activity keeps its current presentation.

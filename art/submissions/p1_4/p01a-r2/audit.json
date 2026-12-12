@@ -1,0 +1,326 @@
+{
+  "source": "R1 lossless registered master PNGs and existing L catalog WebP",
+  "frames": [
+    {
+      "frame": "idle-00.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 9,
+      "sourceCupTranslation": [
+        558,
+        697
+      ]
+    },
+    {
+      "frame": "angkat-00.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 9,
+      "sourceCupTranslation": [
+        558,
+        697
+      ]
+    },
+    {
+      "frame": "angkat-01.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 367,
+      "sourceCupTranslation": [
+        545,
+        683
+      ]
+    },
+    {
+      "frame": "angkat-02.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 662,
+      "sourceCupTranslation": [
+        549,
+        652
+      ]
+    },
+    {
+      "frame": "angkat-03.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 7,
+      "sourceCupTranslation": [
+        571,
+        643
+      ]
+    },
+    {
+      "frame": "angkat-04.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 198,
+      "sourceCupTranslation": [
+        576,
+        611
+      ]
+    },
+    {
+      "frame": "angkat-05.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "minum-00.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 698,
+      "sourceCupTranslation": [
+        576,
+        571
+      ]
+    },
+    {
+      "frame": "minum-01.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 698,
+      "sourceCupTranslation": [
+        576,
+        571
+      ]
+    },
+    {
+      "frame": "minum-02.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "minum-03.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "minum-04.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "minum-05.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "minum-06.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 698,
+      "sourceCupTranslation": [
+        576,
+        571
+      ]
+    },
+    {
+      "frame": "minum-07.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 698,
+      "sourceCupTranslation": [
+        576,
+        571
+      ]
+    },
+    {
+      "frame": "turun-00.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 666,
+      "sourceCupTranslation": [
+        576,
+        567
+      ]
+    },
+    {
+      "frame": "turun-01.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 198,
+      "sourceCupTranslation": [
+        576,
+        611
+      ]
+    },
+    {
+      "frame": "turun-02.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 419,
+      "sourceCupTranslation": [
+        563,
+        634
+      ]
+    },
+    {
+      "frame": "turun-03.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 7,
+      "sourceCupTranslation": [
+        545,
+        697
+      ]
+    },
+    {
+      "frame": "turun-04.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 152,
+      "sourceCupTranslation": [
+        545,
+        711
+      ]
+    },
+    {
+      "frame": "turun-05.webp",
+      "alphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "fragmentsAtAlpha96": 0,
+      "sourceGripOverlapPixels": 9,
+      "sourceCupTranslation": [
+        558,
+        697
+      ]
+    }
+  ],
+  "count": 21,
+  "stage": [
+    1440,
+    1080
+  ],
+  "unchangedHeadTop": true
+}

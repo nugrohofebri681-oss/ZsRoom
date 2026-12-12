@@ -109,7 +109,10 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   ok('R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its buttons and heart, no scene state',
     o6.open && o6.frames.length === 2 && /cat-0/.test(o6.frames[0]) && /cat-1/.test(o6.frames[1]) && o6.anim === 'lFrameB' && o6.btns[0] === 'Elus kepalanya' && o6.heart && !o6.scene, o6);
   const vid = p.video(); const e2 = p.errs.slice(); await p.ctx.close();
-  try { fs.renameSync(await vid.path(), OUT + 'desktop-review.webm'); fs.rmSync(OUT + 'tmp-video', { recursive: true, force: true }); } catch (e) { console.log('video', e.message); }
+  try {   // the review video as MP4 (ffmpeg), the raw WebM is not kept
+    const raw = await vid.path(); require('child_process').execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-preset', 'slow', '-movflags', '+faststart', OUT + 'desktop-review.mp4']);
+    fs.rmSync(OUT + 'tmp-video', { recursive: true, force: true }); fs.rmSync(OUT + 'desktop-review.webm', { force: true });
+  } catch (e) { console.log('video', e.message); }
 
   // ------------------------------------------------------------- R7 Mixue, A05 portrait + landscape
   p = await page(browser, srv, { vp: { width: 360, height: 800 }, mobile: true });

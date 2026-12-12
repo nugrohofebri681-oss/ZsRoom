@@ -74,6 +74,83 @@
      }
     }
    }
+  },
+  "minum-sedotan-tall-m": {
+   "status": "review",
+   "issue": 107,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "Master P01A R1/R2, gelas tall netral opak ImageGen yang diregistrasi pada ilustrasi; cel kedip khusus idle.",
+   "produk": "Sampel representatif tall via routing tall-M yang tersedia. Identitas dan level aktual ditangani engine.",
+   "klip": {
+    "idle": {
+     "ms": [
+      2350,
+      105
+     ],
+     "ulang": true
+    },
+    "minum": {
+     "ms": [
+      88,
+      87,
+      88,
+      87,
+      88,
+      87,
+      123,
+      123,
+      123,
+      123,
+      123,
+      123,
+      124,
+      123,
+      98,
+      98,
+      99,
+      98,
+      98,
+      99
+     ]
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/minum-sedotan-tall-m/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp",
+       "idle-01.webp"
+      ],
+      "minum": [
+       "minum-00.webp",
+       "minum-01.webp",
+       "minum-02.webp",
+       "minum-03.webp",
+       "minum-04.webp",
+       "minum-05.webp",
+       "minum-06.webp",
+       "minum-07.webp",
+       "minum-08.webp",
+       "minum-09.webp",
+       "minum-10.webp",
+       "minum-11.webp",
+       "minum-12.webp",
+       "minum-13.webp",
+       "minum-14.webp",
+       "minum-15.webp",
+       "minum-16.webp",
+       "minum-17.webp",
+       "minum-18.webp",
+       "minum-19.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

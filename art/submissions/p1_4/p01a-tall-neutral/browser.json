@@ -1,0 +1,140 @@
+[
+  {
+    "name": "desktop",
+    "type": "mixue.brown-sugar-pearl",
+    "files": 22,
+    "errors": [],
+    "seen": [
+      "idle-00.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp",
+      "minum-06.webp",
+      "minum-07.webp",
+      "minum-08.webp",
+      "minum-09.webp",
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp",
+      "minum-15.webp",
+      "minum-16.webp",
+      "minum-17.webp",
+      "minum-18.webp",
+      "minum-19.webp",
+      "idle-00.webp"
+    ],
+    "cue": 1316,
+    "level": 0.8,
+    "box": [
+      315,
+      160.5,
+      965,
+      639.5
+    ]
+  },
+  {
+    "name": "a05-portrait",
+    "type": "mixue.lemonade",
+    "files": 22,
+    "errors": [],
+    "seen": [
+      "idle-01.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp",
+      "minum-06.webp",
+      "minum-07.webp",
+      "minum-08.webp",
+      "minum-09.webp",
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp",
+      "minum-15.webp",
+      "minum-16.webp",
+      "minum-17.webp",
+      "minum-18.webp",
+      "minum-19.webp",
+      "idle-00.webp"
+    ],
+    "cue": 1312,
+    "level": 0.8,
+    "box": [
+      18,
+      178.5,
+      342,
+      621.5
+    ]
+  },
+  {
+    "name": "a05-landscape",
+    "type": "mixue.americano",
+    "files": 22,
+    "errors": [],
+    "seen": [
+      "idle-01.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp",
+      "minum-06.webp",
+      "minum-07.webp",
+      "minum-08.webp",
+      "minum-09.webp",
+      "minum-10.webp",
+      "minum-11.webp",
+      "minum-12.webp",
+      "minum-13.webp",
+      "minum-14.webp",
+      "minum-15.webp",
+      "minum-16.webp",
+      "minum-17.webp",
+      "minum-18.webp",
+      "minum-19.webp",
+      "idle-00.webp"
+    ],
+    "cue": 1310,
+    "level": 0.8,
+    "box": [
+      40,
+      18.078125,
+      760,
+      341.921875
+    ]
+  },
+  {
+    "name": "normal",
+    "shortForm": true,
+    "level": 0.8
+  },
+  {
+    "name": "reduced",
+    "type": "mixue.brown-sugar-pearl",
+    "files": 22,
+    "errors": [],
+    "seen": [
+      "idle-00.webp",
+      "minum-10.webp",
+      "idle-00.webp"
+    ],
+    "cue": 457,
+    "level": 0.8,
+    "box": [
+      315,
+      160.5,
+      965,
+      639.5
+    ]
+  }
+]

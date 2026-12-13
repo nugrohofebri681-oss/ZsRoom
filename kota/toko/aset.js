@@ -74,22 +74,25 @@ ZToko.Aset = function (table, opt) {
   // ---------------------------------------------------------------- stage art (see header)
   opt = opt || {}; const KD = opt.kondisi || {}, STRAW = ['tall', 'shake'];
   const tahap = l => (l >= 0.999 ? 'penuh' : l <= 0.001 ? 'kosong' : l > 0.35 ? 'sebagian' : 'hampir');
-  function kondisi(id, role, level) {                       // -> { r, netral } or null
-    const st = tahap(level == null ? 1 : level), pk = KD[id];
+  // a size other than M with its own product art (the 6 L drinks) uses only its own stage art "<id>@L": an M picture
+  // would be the wrong cup, so without it the L product keeps its level-canvas stand-in (M1, #101)
+  const pack = (id, s) => (s && s !== 'M' && P[id] && P[id].sizes[s] ? KD[id + '@' + s] : KD[id]);
+  function kondisi(id, role, level, s) {                    // -> { r, netral } or null
+    const st = tahap(level == null ? 1 : level), pk = pack(id, s);
     if (pk && pk[role] && pk[role][st]) return { r: pk[role][st], netral: false };
     const nk = opt.cupKosong && KD[opt.cupKosong];
     if (st === 'kosong' && nk && nk[role] && nk[role].kosong && P[id] && STRAW.includes(P[id].form)) return { r: nk[role].kosong, netral: true };
     return null;
   }
-  function kondisiImg(id, role, level) {                    // the loaded stage picture, or null (starts the load)
-    const k = kondisi(id, role, level); if (!k) return null;
+  function kondisiImg(id, role, level, s) {                 // the loaded stage picture, or null (starts the load)
+    const k = kondisi(id, role, level, s); if (!k) return null;
     const e = load(k.r, role); return e.ok ? Object.assign({ im: e.im }, k) : null;
   }
   function draw(g, id, s, role, x, y, o = {}) {
     const m = meta(id, s, role); if (!m) return false;
     const level = o.level == null ? 1 : o.level, form = P[id].form;
     if (form === 'cone' && level <= 0) return true;         // a finished cone is gone
-    const kk = kondisiImg(id, role, level);
+    const kk = kondisiImg(id, role, level, s);
     if (kk) {
       // same canvas as the product art: its own grip / table anchor; the neutral cup stands on the product's bottom
       const r = kk.r, sc = o.scale || 1;

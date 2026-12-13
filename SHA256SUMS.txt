@@ -90,3 +90,13 @@ f9dab5f54aee0589a62b6e06e269993a41fd07c8ebbb13e90653837a2175621f  k2/blue/kasur-
 7e67c2033b2ad8266351a653a860ea20cde26ee53966f9fe70b4ca07883b35b4  k2/blue/kasur-tidur/tidur-01.png
 032e8759c929b95b59a49616dea870544a9e3d2c6dfa057eda0b8a4e19374ca8  k2/blue/kasur-tidur/tidur-02.png
 1b7f6d00b7e169ffada1f77656d4b809f0484ae024878a6d42fc2d71805da1a1  k2/blue/kasur-tidur/tidur-03.png
+4e3b0832548b159e5761bd3f14155cef0467c45eba5bc581c9a002b3478a9f65  k2/blue/potret/imagegen-sheet-0.png
+4c66544f4dd94a6594eaead5ba52ff54e0e51fd5ac2f96afee5590af39947bee  k2/blue/potret/imagegen-sheet-1.png
+a247b52f9097803204aeb6ab44efbff2580abb6e14bdf1fedff4162e4acacaf6  k2/blue/potret/zila-iseng.png
+e1381d7a46900d67c28d0a189e848a41ea82ef5dea4d332ad6ea30010043f037  k2/blue/potret/zila-kaget.png
+fd537ca0182ba9b55d693655542bab1e444fdc320031dae4394d4f1282e9f813  k2/blue/potret/zila-kesal.png
+79353ac5287a802e8f1226591a78d67dd3e7b8ac808e6afcbc522b4f00dd3048  k2/blue/potret/zila-ketawa.png
+dc5d287cb3bc5855bc6872f23be3b246169132e9a04dc4eb44651a6415a05688  k2/blue/potret/zila-malu.png
+79291c3419f4d151f41663703e7ae0e047d8d9ae0f3cf7c180dc61e743070fdb  k2/blue/potret/zila-netral.png
+9c1a80d2b0a5774d42d1261283fa700d776723f45e5310e526129188ab2e8c95  k2/blue/potret/zila-ngantuk.png
+67c98a00ee1d8db4a3f24ebd15ccdfc213f0c195897f19145d2463eebb3f9102  k2/blue/potret/zila-senang.png

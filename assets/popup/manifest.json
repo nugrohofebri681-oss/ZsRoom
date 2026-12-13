@@ -208,6 +208,58 @@
      }
     }
    }
+  },
+  "kucing-camilan": {
+   "status": "review",
+   "issue": 118,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    960
+   ],
+   "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pc1-oyen",
+   "klip": {
+    "idle": {
+     "ms": [
+      1700,
+      130
+     ],
+     "ulang": true
+    },
+    "kasih": {
+     "ms": [
+      230,
+      245,
+      300,
+      300,
+      380,
+      375,
+      570
+     ],
+     "kunci": 3,
+     "ubah": 920
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/kucing-camilan/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp",
+       "idle-01.webp"
+      ],
+      "kasih": [
+       "kasih-00.webp",
+       "kasih-01.webp",
+       "kasih-02.webp",
+       "kasih-03.webp",
+       "kasih-04.webp",
+       "kasih-05.webp",
+       "kasih-06.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

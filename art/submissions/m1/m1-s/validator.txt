@@ -1,0 +1,1 @@
+PASS: 27 unique RGBA runtime files. Canvas, per-size/per-role anchors, registered bounds and physical contact baseline match the existing catalog; everything is status review and approved false.

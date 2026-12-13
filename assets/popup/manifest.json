@@ -737,6 +737,87 @@
           }
         }
       }
+    },
+    "meja-belajar": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-meja-belajar",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@selesai": {
+          "ms": 900,
+          "ulang": true
+        },
+        "belajar": {
+          "ms": [
+            230,
+            240,
+            290,
+            320,
+            420,
+            330,
+            290
+          ],
+          "kunci": 4
+        },
+        "beres": {
+          "ms": [
+            210,
+            250,
+            290,
+            340,
+            320,
+            370,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 760
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/meja-belajar/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@selesai": [
+              "idle-selesai-00.webp",
+              "idle-selesai-00.webp"
+            ],
+            "belajar": [
+              "belajar-00.webp",
+              "belajar-01.webp",
+              "belajar-02.webp",
+              "belajar-03.webp",
+              "belajar-04.webp",
+              "belajar-05.webp",
+              "belajar-06.webp"
+            ],
+            "beres": [
+              "beres-00.webp",
+              "beres-01.webp",
+              "beres-02.webp",
+              "beres-03.webp",
+              "beres-04.webp",
+              "beres-05.webp",
+              "idle-selesai-00.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

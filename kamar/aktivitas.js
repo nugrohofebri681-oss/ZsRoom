@@ -19,6 +19,9 @@ const ZDesk = (() => {
   const S = () => ZR.state();
   const FOCUS_MAX = 3;
   const night = () => ZR.partOfDay() === 'malam';
+  // things standing on the study desk (inti/tempat.js surfaces): many = she remarks on the mess when she sits down
+  const mejaIsi = () => typeof ZTas === 'object' ? ZTas.list(i => i.at && i.at.w === 'tempat' && i.at.s === 'meja-belajar').length : 0;
+  let mumangKe = 0;
 
   // Standing activities: the old seated flow ended with standFromPose('desk'),
   // which teleported Zila. When she never sat down, leave her where she is.
@@ -57,7 +60,7 @@ const ZDesk = (() => {
     const st = stateOf();
     ZUI.sheet({
       kicker: 'Meja belajar', title: 'Mau ngapain di meja?', expr: night() ? 'capek' : 'netral',
-      line: pick(night() ? D().night : D().open), art: deskArt(false), tag: 'MEJA · LAPTOP · JURNAL',
+      line: pick(night() ? D().night : D().open.concat(mejaIsi() >= 3 ? D().berantakan : mejaIsi() <= 1 ? D().rapi : [])), art: deskArt(false), tag: 'MEJA · LAPTOP · JURNAL',
       actions: mainActions(st),
     });
   }
@@ -153,7 +156,9 @@ const ZDesk = (() => {
         busy = false;
         s.study = { day: s.day, n }; ZR.save();
         paint();
-        api.line(D().focusStep[n - 1], n >= FOCUS_MAX ? 'senang' : 'fokus');
+        // the middle part is sometimes the hard one (every other session): stuck, annoyed, then "oh, gitu"
+        const mumang = n === 2 && (mumangKe++ % 2 === 1), ln = mumang ? D().focusMumang[(mumangKe >> 1) % D().focusMumang.length] : D().focusStep[n - 1];
+        api.line(ln, ZUI.exprDari(ln, n >= FOCUS_MAX ? 'senang' : 'fokus'));
         acts();
         if (n >= FOCUS_MAX) {
           ZR.event('study'); ZR.holdExpr('senang', 6000);

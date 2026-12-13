@@ -147,6 +147,34 @@
     reaksi: [['Hahaha lahap kali kamu. Gemes kaliii!', 'ketawa'], ['Pelan-pelan, Oyen.. ga ada yang rebut kok.', 'senang'], ['Eh, udah minta lagi? Dasar rakus hehe.', 'jahil'], ['Isss gemesnya. Sini peluk.', 'girang']],
   };
   let oyenKe = 0;
+  // ------------------------------------------------------------- toples: the treat supply in the room (K1, owner A)
+  // Feeding never dead-ends after the 3 starter treats: a jar in the room holds more. Zila takes a few at a time into
+  // the bag (never more than BAWA in the bag). For now the jar is topped up to HARIAN once per day; later a shop
+  // (Indomaret...) fills it with ZToples.isi(n). No hunger, no penalty for Oyen. The jar has no picture of its own
+  // yet (Codex brief, docs/p1_4/BRIEF_BATCH_K1.md): until it has one it is reached from the Oyen popup, nothing is drawn.
+  const ZToples = (() => {
+    const KEY = 'zsroom-toples-v1', HARIAN = 6, BAWA = 3, TYPE = 'alat.camilan-oyen';
+    const hari = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    let st = null;
+    function baca() {
+      if (!st) { try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; } if (!st || typeof st.stok !== 'number') st = { stok: HARIAN, hari: hari() }; }
+      if (st.hari !== hari()) { st.stok = Math.max(st.stok, HARIAN); st.hari = hari(); tulis(); }
+      return st;
+    }
+    function tulis() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    const diTas = () => ZTas.list(i => i.type === TYPE && i.at.w !== 'tempat').reduce((n, i) => n + i.qty, 0);
+    const bisa = () => Math.min(baca().stok, Math.max(0, BAWA - diTas()));
+    // moves k treats from the jar to the bag in one step (jar first, so a reload can never count them twice)
+    function ambil() { const k = bisa(); if (!k) return null; st.stok -= k; tulis(); return ZTas.buat(TYPE, { qty: k, src: { dari: 'toples', map: 'room', t: Date.now() } }); }
+    function isi(n) { baca().stok += Math.max(0, n | 0); tulis(); return st.stok; }
+    return { stok: () => baca().stok, bisa, ambil, isi, diTas, HARIAN, BAWA };
+  })();
+  const TOPLES = {
+    ambil: [['Ambil dari toples.. tiga aja yaa. Oyen langsung nengok hehe.', 'iseng'], ['Krasak-krasak.. nah, Oyen udah lari ke sini.', 'ketawa'], ['Segini cukup. Sisanya buat besok.', 'netral']],
+    kosong: ['Toplesnya kosong.. besok diisi lagi yaa, Oyen.', 'kesal'],
+  };
+  let toplesKe = 0;
+  const ambilLine = () => TOPLES.ambil[toplesKe++ % TOPLES.ambil.length];
   function kasihOyen(treat) {
     const n0 = oyenKe;
     if (zSiap('kasih-oyen')) {
@@ -157,14 +185,17 @@
         if (!ok) return;
         const left = ZTas.cari(treat.uid);
         a.aksi(left ? [{ id: 'selesai', label: 'Udah dulu', primary: true, fn: x => x.selesai() }, { id: 'kasih', label: 'Kasih lagi', sub: 'sisa ' + left.qty, fn: zRun }]
-          : [{ id: 'selesai', label: 'Camilannya habis', sub: 'beli lagi nanti', primary: true, fn: x => { x.line('Yahh abisss. Jangan ngeliatin gitu dong 😭', 'kesal'); x.selesai(); } }]);
+          : ZToples.bisa() ? [{ id: 'toples', label: 'Ambil dari toples', sub: 'stok ' + ZToples.stok(), primary: true, fn: x => { const t = ZToples.ambil(); if (!t) return; const [l, e] = ambilLine(); x.line(l, e); treat = t;
+              x.aksi([{ id: 'kasih', label: 'Kasih satu', sub: 'sisa ' + t.qty, primary: true, fn: zRun }, { id: 'selesai', label: 'Udah dulu', fn: y => y.selesai() }]); } },
+              { id: 'selesai', label: 'Udah dulu', fn: x => x.selesai() }]
+          : [{ id: 'selesai', label: 'Camilannya habis', sub: 'toples kosong', primary: true, fn: x => { x.line('Yahh abisss. Jangan ngeliatin gitu dong 😭', 'kesal'); x.selesai(); } }]);
       };
       return !!zBuka('kasih-oyen', { title: 'Kasih camilan', expr: 'iseng', line: OYEN.buka[n0 % OYEN.buka.length],
         aksi: [{ id: 'kasih', label: 'Kasih satu', sub: 'sisa ' + treat.qty, primary: true, fn: zRun }] });
     }
     if (!ZSeni.boleh('kucing-camilan')) {                 // the old cat frames show petting, not feeding: not used for players
       ZTas.hapus(treat, 1); ZSuara.main('meong'); const left = ZTas.cari(treat.uid), rl = OYEN.reaksi[oyenKe++ % OYEN.reaksi.length][0];
-      ZSeni.ucap((left ? rl + ' ' : 'Yahh abisss. Jangan ngeliatin gitu dong, Oyen 😭 ') + (left ? '(sisa ' + left.qty + ')' : '(camilannya habis)')); return true;
+      ZSeni.ucap((left ? rl + ' ' : 'Yahh abisss. Jangan ngeliatin gitu dong, Oyen 😭 ') + (left ? '(sisa ' + left.qty + ')' : ZToples.bisa() ? '(ambil lagi di toples)' : '(camilannya habis)')); return true;
     }
     const api = buka('kucing-camilan', {
       id: 'kucing-camilan', ukuran: 'kecil', kicker: 'Oyen', title: 'Kasih camilan', expr: 'iseng', line: 'Oyeeen! Tebak aku bawa apa? Hehe.',
@@ -186,7 +217,7 @@
       if (!ok) return;
       const left = ZTas.cari(treat.uid);
       a.aksi(left ? [{ id: 'kasih', label: 'Kasih lagi', sub: 'sisa ' + left.qty, fn: run }, { id: 'selesai', label: 'Udah dulu', primary: true, fn: x => x.selesai() }]
-        : [{ id: 'selesai', label: 'Camilannya habis', sub: 'beli lagi nanti', primary: true, fn: x => x.selesai() }]);
+        : [{ id: 'selesai', label: 'Camilannya habis', sub: ZToples.bisa() ? 'ambil lagi di toples' : 'toples kosong', primary: true, fn: x => x.selesai() }]);
     }
     return true;
   }
@@ -226,11 +257,18 @@
     const asli = lCat;
     lCat = function () {
       asli.apply(this, arguments);
+      const box = document.getElementById('lChoices');
+      if (ZToples.bisa()) {                              // the jar: only when the bag is short of treats
+        const b = document.createElement('button'); b.textContent = 'Ambil camilan di toples (' + ZToples.stok() + ')'; b.dataset.aksi = 'ambil-toples';
+        b.onclick = () => { if (!ZToples.ambil()) return; const [l] = ambilLine(); ZSuara.main('kertas'); lCat(); lSay(l); };
+        box.prepend(b);
+      }
       const t = ZTas.list(i => i.type === 'alat.camilan-oyen' && i.at.w !== 'tempat')[0]; if (!t) return;
       const btn = document.createElement('button'); btn.textContent = 'Kasih camilan (' + t.qty + ')'; btn.dataset.aksi = 'kasih-camilan';
       btn.onclick = () => { vEnd(); setTimeout(() => kasihOyen(ZTas.cari(t.uid) || t), 0); };
-      document.getElementById('lChoices').prepend(btn);
+      box.prepend(btn);
     };
   }
-  window.ZKamarInti = { bukaKado, pakaiLipstik, kasihOyen, ciumBunga };
+  window.ZToples = ZToples;
+  window.ZKamarInti = { bukaKado, pakaiLipstik, kasihOyen, ciumBunga, toples: ZToples };
 })();

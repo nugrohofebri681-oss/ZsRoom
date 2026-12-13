@@ -55,3 +55,44 @@ Codex boleh mengerjakan adegan berikutnya selama adegan sebelumnya ditinjau.
 - Entri `ADEGAN.aktivitas` per adegan (`seni`, `klip.aksi`, cue `ubah`), dialog per busur dengan variasi saat diulang (Bible §15.5), dan jalur dari objek kamar yang sudah ada (label `LABEL` di `room.js`).
 - Item baru `surat.*` (isi sebagai data, seperti kado), state meja `berantakan/rapi`.
 - Uji: alur normal dari objek, batal, ulang, save/load, pindah map.
+
+## Objek tambahan K1 (art Codex, bukan adegan)
+
+Keputusan pemilik K1-A: camilan Oyen tidak boleh berhenti setelah 3 camilan awal habis.
+
+**Sudah jalan tanpa art** (`inti/kamar.js`, `ZToples`):
+- Toples camilan di kamar.
+- Zila mengambil camilan dari toples ke tas, paling banyak 3 sekaligus di tas.
+- Toples terisi lagi sampai 6 sekali sehari.
+- Nanti toko (Indomaret dan lainnya) mengisi toples lewat `ZToples.isi(n)`.
+- Tidak ada lapar, kematian atau hukuman untuk Oyen.
+- Selama belum ada gambar, toples dibuka dari popup Oyen (tombol "Ambil camilan di toples"). Tidak ada gambar pengganti di kamar.
+
+**Diminta dari Codex.** Satu Draft PR `codex/art/k1-toples-camilan`, status `review`, `approved:false`:
+
+| Aset | Ukuran | Keterangan |
+|---|---|---|
+| `toples-camilan` objek kamar | sesuai skala latar `latar-kamar-bersih` (sekitar 40–56 px tinggi dunia) | Toples kaca kecil bertutup, berisi camilan ikan, tutup pink pucat. Diletakkan di lantai dekat kasur kucing atau di rak bawah. Diberi tiga varian `penuh`, `sedikit` dan `kosong`, anchor di dasar, dan tanpa bayangan lantai tertanam (bayangan dibuat game). |
+| ikon inventaris (opsional) | 512 px, gaya #126 | Hanya bila toples kelak bisa dipindah. Untuk sekarang tidak wajib. |
+| klip popup Oyen `ambil-camilan` (opsional, 1:1, 960×960) | 6–8 frame | Zila membuka toples dan Oyen langsung menoleh. Busur ekspresi: iseng → ketawa. Boleh digabung dengan adegan `oyen-main`. |
+
+Gaya: lukisan kamar yang ada, palet latar, garis lembut. Jangan mengubah latar kamar, lemari atau sprite.
+
+Setelah lolos, Claude memasang:
+- titik interaksi `toples` di `room.js` (label "Toples camilan · Ambil");
+- varian gambar mengikuti stok.
+
+## Konsep jangka panjang: buket bunga (belum diimplementasikan)
+
+Keputusan pemilik K1-A: buket **tetap segar**. Tidak ada aturan layu berdasarkan waktu nyata.
+
+Yang sudah ada sekarang:
+- `cond: 'layu'` dan ikon layu #126 tetap ada di data, tetapi tidak ada kode yang mengubah buket menjadi layu.
+- Buket sudah bisa ditaruh di meja, meja rias dan rak (`tempat: ['meja','rias','rak']`), jadi berfungsi sebagai dekorasi.
+
+Arah nanti, hanya bila dibutuhkan:
+1. **Pajang di vas:** bila Codex membuat objek vas, buket yang ditaruh di vas tampil sebagai dekorasi kamar tetap. Tetap satu instance item, tidak diduplikasi.
+2. **Diawetkan:** aksi "Keringkan / simpan di buku" mengubah buket menjadi barang kenangan `kenangan.bunga-kering`, yang masuk album / Living Memories. Barangnya satu dan berganti tipe, bukan barang baru yang muncul dari nol.
+3. **Layu** hanya dipakai bila pemilik nanti memintanya, dan tidak memakai jam nyata. Misalnya buket dari cerita tertentu yang memang sudah layu saat diterima.
+
+Tidak ada sistem perawatan, penyiraman atau hukuman.

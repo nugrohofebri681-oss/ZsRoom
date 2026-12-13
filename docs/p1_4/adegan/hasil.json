@@ -1,13 +1,13 @@
 {
- "pass": 17,
- "total": 17,
+ "pass": 22,
+ "total": 22,
  "results": [
   {
    "name": "R1 player mode: scene status \"review\" -> short form (one sip 100 -> 80 %, back to the bag), the Oyen shell stays closed",
    "pass": true,
    "info": {
     "r": true,
-    "uid": "imxlg3dvg8un4",
+    "uid": "imxlmhrxc81gd",
     "scene": null,
     "open": false,
     "lvl": 0.8,
@@ -38,7 +38,7 @@
    "pass": true,
    "info": {
     "order": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
-    "lvlAt": 1311,
+    "lvlAt": 1310,
     "after": [
      "Minum",
      "Simpan dulu · sisa 80%"
@@ -73,7 +73,7 @@
     ],
     "r5o": {
      "r": true,
-     "uid": "imxlg3lpbbhxk",
+     "uid": "imxlmhzn5bs6n",
      "scene": null,
      "open": false,
      "lvl": 0.8,
@@ -83,7 +83,7 @@
    }
   },
   {
-   "name": "R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its buttons and heart, no scene state",
+   "name": "R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its own buttons (plus \"Kasih camilan\" while a treat is in the bag) and heart, no scene state",
    "pass": true,
    "info": {
     "open": true,
@@ -94,6 +94,7 @@
     "anim": "lFrameB",
     "title": "SINI, OYEN ♡",
     "btns": [
+     "Kasih camilan (3)",
      "Elus kepalanya",
      "Ajak main",
      "Ngobrol biasa",
@@ -224,7 +225,7 @@
    ]
   },
   {
-   "name": "R12 all 34 straw drink / size combinations (28 products, tall + shake) open the one neutral cup, title = name · size; the cone keeps the short form; nothing left in use",
+   "name": "R12 all 34 straw drink / size combinations (28 products, tall + shake) open the one neutral cup, title = name · size; the cone opens its own scene (makan-cone, #122); nothing left in use",
    "pass": true,
    "info": {
     "n": 34,
@@ -234,9 +235,9 @@
      "id": "king-cone",
      "form": "cone",
      "size": null,
-     "scene": null,
-     "open": false,
-     "title": ""
+     "scene": "makan-cone",
+     "open": true,
+     "title": "Mixue Ice Cream (King Cone)"
     },
     "pakai": 0
    }
@@ -324,7 +325,7 @@
       "baik",
       0
      ],
-     "at": 1319,
+     "at": 1305,
      "after": [
       "dibuka",
       1
@@ -343,7 +344,7 @@
       "Nggak jadi"
      ],
      "before": 0,
-     "at": 1213,
+     "at": 1212,
      "after": 1,
      "btn2": [
       "Selesai"
@@ -385,6 +386,128 @@
      "cond": "baik",
      "open": false
     }
+   }
+  },
+  {
+   "name": "R17 natural repeats (Policy R): the Oyen popup offers \"Kasih camilan\", the treat plays there with a different reaction each time (−1 each); a gift with another content reacts to it (short form, content once, not twice); a second cup opens and sips with other lines; a started cup opens with a \"lanjut\" line",
+   "pass": true,
+   "info": {
+    "btn": "Kasih camilan (3)",
+    "scene": "kasih-oyen",
+    "oyen": {
+     "said": [
+      "Hahaha lahap kali kamu. Gemes kaliii!",
+      "Pelan-pelan, Oyen.. ga ada yang rebut kok."
+     ],
+     "q": 1,
+     "q0": 3
+    },
+    "isi": {
+     "line": "Eh.. foto? Ini kan.. kita. Ihh malu, tapi disimpen ah. (fotonya disimpan)",
+     "open": false,
+     "cond": "dibuka",
+     "again": false,
+     "foto": 1
+    },
+    "cup1": [
+     "Emmm.. sedotannya udah siap. Yuk!",
+     "WAW, segerr kaliii!"
+    ],
+    "cup2": [
+     "Minum dulu ahh.",
+     "Hmm, seger."
+    ],
+    "lanjut": "Masih sisa. Abisin ahh."
+   }
+  },
+  {
+   "name": "R18 seated pose (Codex P-D, ZDuduk): ready in review mode; at a Mixue table she sits on the chair (floor point above the front chair base, the chair covers her), leaving the map clears the seat",
+   "pass": true,
+   "info": {
+    "siap": true,
+    "duduk": {
+     "stage": "seated",
+     "aktif": true,
+     "di": true,
+     "y": 836
+    },
+    "pulang": {
+     "aktif": false,
+     "map": "room"
+    }
+   }
+  },
+  {
+   "name": "R19 portraits (Codex #132): in review mode the HUD and the popup show the Policy R portrait of the current expression; players (approved:false) keep the monogram crest",
+   "pass": true,
+   "info": {
+    "rv": {
+     "hud": "http://localhost:44919/assets/potret/ui/zila-netral.webp",
+     "a": "assets/potret/ui/zila-penasaran.webp",
+     "expr": [
+      "ketawa",
+      "kaget",
+      "ngantuk",
+      "penasaran",
+      "senang"
+     ]
+    },
+    "rp": {
+     "hud": "mono",
+     "a": "mono",
+     "expr": [
+      "ketawa",
+      "kaget",
+      "ngantuk",
+      "penasaran",
+      "senang"
+     ]
+    }
+   }
+  },
+  {
+   "name": "R20 the RPG dialog face follows the line (keyword table, no engine): ketawa, kaget, ngantuk, penasaran; no cue keeps the default",
+   "pass": true,
+   "info": [
+    "ketawa",
+    "kaget",
+    "ngantuk",
+    "penasaran",
+    "senang"
+   ]
+  },
+  {
+   "name": "R21 K1 without art: the treat jar refills the bag (never more than 3), feeding continues in the same popup; a messy desk gets its remark and never \"rapi\"; tagged lines show their own face; the greeting ran once; runtime portraits are the 256 px copies",
+   "pass": true,
+   "info": {
+    "awal": [
+     3,
+     6
+    ],
+    "habis": [
+     "Ambil dari toples · stok 6",
+     "Udah dulu"
+    ],
+    "ambil": [
+     [
+      "Kasih satu · sisa 3",
+      "Udah dulu"
+     ],
+     3,
+     3
+    ],
+    "tasPenuh": 0,
+    "meja": {
+     "berantakan": true,
+     "rapi": false
+    },
+    "expr": [
+     "capek",
+     "kaget",
+     "ngantuk"
+    ],
+    "sapa": true,
+    "potret": "assets/potret/ui/zila-malu.webp"
    }
   },
   {

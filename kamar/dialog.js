@@ -10,6 +10,11 @@
  * Loaded after the base game script (so `lines` exists) and before
  * kamar/lemari.js, kamar/makeup.js and room.js, which read ZILA_LINES.
  */
+// Explicit faces (Policy R, P1.4 K1): ex(expr, text|[texts]) returns the text unchanged and records which of the 15
+// expression keys that line shows. ZUI.exprDari() reads this table first; its keyword rules are only the fallback for a
+// line nobody tagged. Strings stay strings, so the dialog system itself does not change.
+const ZILA_EKSPRESI = Object.create(null);
+function ex(expr, x) { for (const t of Array.isArray(x) ? x : [x]) ZILA_EKSPRESI[t] = expr; return x; }
 const ZILA_LINES = {
   // short lines for objects that only talk (the base game's `lines` table)
   base: {
@@ -47,7 +52,7 @@ const ZILA_LINES = {
   },
   mirror: {
     title: 'NGACA DULU ♡',
-    poses: ['Emmm.. lumayan. Lumayan banget.', 'Miring dikit.. nah gitu! Cakep.', 'Baguss ga si? Aku sih suka hehe.', 'Udah ahh, nanti ngaca terus sampe malem.'],
+    poses: [ex('penasaran', 'Emmm.. lumayan. Lumayan banget.'), ex('puas', 'Miring dikit.. nah gitu! Cakep.'), ex('malu', 'Baguss ga si? Aku sih suka hehe.'), ex('iseng', 'Udah ahh, nanti ngaca terus sampe malem.')],
   },
 
   makeup: {
@@ -94,7 +99,10 @@ const ZILA_LINES = {
 
   // desk activity sheet (kamar/aktivitas.js) — Zila stays standing, no seated sprite
   deskSheet: {
-    open: ['Emmm.. ngapain yaa di meja.', 'Okee, duduk bntr. Bntr doang.', 'Mejanya rapi. Tumben kali hehe.'],
+    open: [ex('penasaran', 'Emmm.. ngapain yaa di meja.'), ex('netral', 'Okee, duduk bntr. Bntr doang.')],
+    // what is standing on the desk decides the remark (inti/hidup.js): many things = she notices the mess
+    rapi: [ex('iseng', 'Mejanya rapi. Tumben kali hehe.'), ex('puas', 'Rapi gini enak dipandang.')],
+    berantakan: [ex('kesal', 'Isss, mejanya penuh barang. Siapa sih yang naro? ..aku.'), ex('capek', 'Berantakan kaliii. Nanti dirapihin. Nanti.'), ex('iseng', 'Meja apa gudang ini hehe.')],
     night: ['Udah malem.. yang ringan aja yaa.', 'Lampunya anget. Enak buat nulis.. atau bobo.'],
     laptopSub: 'surat & game di ZILA-PC',
     journalSub: { todo: 'tulis satu kalimat', done: 'udah ditulis hari ini' },
@@ -113,9 +121,11 @@ const ZILA_LINES = {
       semangat: ['Besok mau lebih rajin. Beneran!', 'Ada rencana kecil buat minggu ini hehe.', 'Okee, satu-satu dulu. Semangat, Zila!'],
     },
     focusAsk: 'Okee, fokus. Tiga bagian aja. Bisa bisa.',
-    focusStep: ['Satu beres! Lanjut.', 'Dua.. dikit lagiii.', 'Yehhh beres! Ternyata bisa hehe.'],
+    focusStep: [ex('fokus', 'Satu beres! Lanjut.'), ex('fokus', 'Dua.. dikit lagiii.'), ex('antusias', 'Yehhh beres! Ternyata bisa hehe.')],
+    // the middle step now and then: stuck for a moment (Policy R: not every study session goes smoothly)
+    focusMumang: [ex('capek', 'Bntr.. ini maksudnya apa sih. Mumang kaliii.'), ex('kesal', 'Isss, udah dibaca tiga kali masih ga ngerti.'), ex('penasaran', 'Emmm.. oh! Oh, gitu. Okee lanjut.')],
     focusBusy: 'Bntr, lagi nulis.. jangan diganggu.',
-    focusDone: 'Udah cukup buat hari ini. Otaknya penuh.',
+    focusDone: ex('capek', 'Udah cukup buat hari ini. Otaknya penuh.'),
     focusTitle: 'Tugas kecil beres',
     focusCard: 'Tiga bagian selesai. Sisanya besok aja, pelan-pelan.',
     back: 'Udah ahh, balik dulu.',
@@ -134,33 +144,43 @@ const ZILA_LINES = {
   cat: {
     title: 'SINI, OYEN ♡',
     hello: 'Oyeeen, sini! Mau dielus ga?',
-    pet: ['Isss lembut kaliii bulunya.', 'Purrr.. nyaman yaa? Gemes kali kamu.', 'Eh eh, jangan gigit! Hahaha.'],
-    play: 'Hap! Eh, jangan dicakar! Curang kamu.',
+    pet: [ex('girang', 'Isss lembut kaliii bulunya.'), ex('senang', 'Purrr.. nyaman yaa? Gemes kali kamu.'), ex('ketawa', 'Eh eh, jangan gigit! Hahaha.'),
+      ex('jahil', 'Oyen.. kamu makin bulet yaa? Eh, bercanda! Hehe.'), ex('iseng', 'Kupingnya dipencet dikit.. boing. Hehe, maaf.')],
+    play: ex('ketawa', 'Hap! Eh, jangan dicakar! Curang kamu.'),
     meow: 'Meow juga.. hehe, ga ngerti tapi iyain aja.',
   },
 
   sleep: {
-    scroll: ['Satu video lagi. Satu lagi beneran.', 'Bntr, ini lucu kaliii..'],
+    scroll: [ex('iseng', 'Satu video lagi. Satu lagi beneran.'), ex('ketawa', 'Bntr, ini lucu kaliii..')],
     sleep: ['Merem dulu.. udah ahh, mau bobo.', 'Kok masih kepikiran aja sih.'],
-    fail: { scroll: 'Yahh, malah ga ngantuk.', sleep: 'Ga bisa bobo.. mumang kaliii.' },
+    fail: { scroll: ex('capek', 'Yahh, malah ga ngantuk.'), sleep: ex('capek', 'Ga bisa bobo.. mumang kaliii.') },
     call: 'Telpon sayang aja kali yaa. Hehe.',
   },
 
   room: {
     window: {
-      pagi: ['Udah terang! Okee, semangat.', 'Pagi.. adem kali di luar.'],
-      siang: ['Panas kaliii di luar. Di kamar aja ahh.', 'Siang gini enaknya rebahan. Fix.'],
-      sore: ['Waw, langitnya oren. Cantik kaliii.', 'Eh, udah sore aja?'],
-      malam: ['Lampu kotanya bagus malam ini.', 'Ada bintang! Eh.. pesawat. Yahh.'],
+      pagi: [ex('antusias', 'Udah terang! Okee, semangat.'), ex('senang', 'Pagi.. adem kali di luar.')],
+      siang: [ex('capek', 'Panas kaliii di luar. Di kamar aja ahh.'), ex('iseng', 'Siang gini enaknya rebahan. Fix.')],
+      sore: [ex('antusias', 'Waw, langitnya oren. Cantik kaliii.'), ex('kaget', 'Eh, udah sore aja?')],
+      malam: [ex('senang', 'Lampu kotanya bagus malam ini.'), ex('kesal', 'Ada bintang! Eh.. pesawat. Yahh.')],
     },
     lampOn: 'Nyalain lampu. Anget.',
     lampOff: 'Matiin dulu, biar adem.',
     tea: 'Teh anget. Ahh.. seger lagi.',
     teaEmpty: 'Tehnya abisss. Nanti bikin lagi.',
     bookPrompt: 'Komik, novel, buku catatan. Mau yang mana yaa?',
-    book: ['Hahaha bagian ini lucu kaliii.', 'Satu chapter lagi. Janji.', 'Bntr, lagi seru! Jangan diganggu.'],
-    tidy: 'Rapihin dikit. Biar enak diliat.',
-    tired: 'Capek kaliii.. rebahan bntr yuk.',
+    book: [ex('ketawa', 'Hahaha bagian ini lucu kaliii.'), ex('iseng', 'Satu chapter lagi. Janji.'), ex('fokus', 'Bntr, lagi seru! Jangan diganggu.')],
+    // first time in the room on a new day (inti/hidup.js): she has a life before the player arrives
+    bangun: {
+      pagi: [ex('ngantuk', 'Hoaam.. lima menit lagi boleh ga sih.'), ex('ngantuk', 'Udah pagi? Kok cepet kali.. masih ngantuk.'), ex('capek', 'Bangun.. bangun.. iya, ini lagi usaha bangun.')],
+      siang: [ex('kaget', 'Eh, udah siang?! Kebablasan bobo 😭'), ex('iseng', 'Siang-siang baru melek. Gapapa, hari libur. Kayaknya.')],
+      sore: [ex('netral', 'Sore. Hari ini ngapain aja yaa tadi.'), ex('capek', 'Pulang-pulang langsung pengen rebahan.')],
+      malam: [ex('senang', 'Malem-malem gini enaknya di kamar aja.'), ex('ngantuk', 'Udah malem.. bentar lagi bobo deh.')],
+    },
+    // after a small task in the room (inti/hidup.js): a short satisfied remark, now and then, not every time
+    puas: [ex('puas', 'Nah. Beres satu.'), ex('puas', 'Okee, produktif juga hari ini hehe.'), ex('senang', 'Satu-satu aja. Yang penting jalan.')],
+    tidy: ex('fokus', 'Rapihin dikit. Biar enak diliat.'),
+    tired: ex('capek', 'Capek kaliii.. rebahan bntr yuk.'),
     celebrate: 'Tiga rencana kecil hari ini beres semua.<br>Zila senyum-senyum sendiri.. YEHHH!',
     shelf: { comicSub: 'satu chapter aja', journalSub: 'di meja belajar', tidySub: 'biar enak diliat' },
     journal: {

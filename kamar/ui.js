@@ -6,8 +6,8 @@
  *   moment   ZUI.moment({...}) — a high-value card, closes on any tap
  *
  * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL (fixed overrides).
- * Zila's 15 Policy R portraits (Codex PR #132, assets/potret/zila-<key>.webp,
- * status review, approved:false) come from POTRET below: shown in ?seni=review,
+ * Zila's 15 Policy R portraits (Codex PR #132; lossless masters assets/potret/zila-<key>.webp, runtime
+ * copies 256 px assets/potret/ui/ from tools/inti/build_potret.py; status review, approved:false) come from POTRET below: shown in ?seni=review,
  * and to players once the owner approves them; Pink original only (the portrait
  * wears it). Otherwise ZUI.portrait() draws the monogram crest with the
  * expression as a label. Never a crop of the walk sprite or of a scene.
@@ -26,7 +26,7 @@ const ZUI = (() => {
   // who -> expression -> url (approved art only). Example once delivered:
   //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }
   const PORTRAITS = { zila: {}, febri: {} };
-  const POTRET = { status: 'review', approved: false, outfit: 'original', dir: 'assets/potret/zila-',
+  const POTRET = { status: 'review', approved: false, outfit: 'original', dir: 'assets/potret/ui/zila-',
     keys: ['netral', 'senang', 'antusias', 'girang', 'iseng', 'jahil', 'ketawa', 'penasaran', 'kaget', 'malu', 'kesal', 'puas', 'fokus', 'capek', 'ngantuk'] };
   // the face that fits a spoken line (RPG dialog / barks): a small keyword table, not an emotion engine. The first rule
   // that matches wins; no match keeps the caller's default (mood, scene). Bible §5 vocabulary.
@@ -37,7 +37,9 @@ const ZUI = (() => {
     [/[A-Z]{4,}/, 'antusias'], [/^wa+w\b|yeh+h|yeay/i, 'antusias'], [/hehe/i, 'iseng'],
     [/^emm+|\?\s*$|apa (ya+|itu)|penasaran/i, 'penasaran'], [/enak|wangi|cakep|beres|seger|kenyang|suka\b/i, 'puas'],
   ];
-  function exprDari(text, def = 'netral') { const t = String(text || ''); for (const [re, e] of EXPR_DARI) if (re.test(t)) return e; return def; }
+  // explicit first: a line tagged in kamar/dialog.js (ZILA_EKSPRESI) shows that face; the keyword rules above are
+  // only the fallback for untagged lines, so a sentence never picks a face by accident when it has its own
+  function exprDari(text, def = 'netral') { const t = String(text || ''); if (typeof ZILA_EKSPRESI === 'object' && ZILA_EKSPRESI[t]) return ZILA_EKSPRESI[t]; for (const [re, e] of EXPR_DARI) if (re.test(t)) return e; return def; }
   function potret(who, expr) {
     const own = PORTRAITS[who] || {}; if (own[expr] || own.netral) return own[expr] || own.netral;
     if (who !== 'zila') return null;

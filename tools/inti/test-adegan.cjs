@@ -19,6 +19,7 @@
 //   R15 map change: the game is busy (vBusy) while the popup is open; sip in the room, go to Mixue, continue from the bag there,
 //      come back: one item, its level carried across (at Mixue it may be put on the table)
 //   R17-R20 Batch P completion: natural repeats, gift content, seated pose, portraits, dialog face
+//   R21 K1 without art: treat jar (feeding never dead-ends), desk-mess remark, explicit faces, once-a-day greeting, 256 px portraits
 //   R16 the kamar verbs (buka kado, lipstik, camilan Oyen, cium buket) play in ZAdegan as soon as their Codex art is in
 //      review (fixture scenes built from the drink frames, test only): the item changes at the frame the art marks
 //   R6 the Oyen popup is untouched: before and after a scene it still opens with its two cat frames and its buttons
@@ -346,7 +347,31 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   ok('R20 the RPG dialog face follows the line (keyword table, no engine): ketawa, kaget, ngantuk, penasaran; no cue keeps the default',
     rv.expr.join() === 'ketawa,kaget,ngantuk,penasaran,senang', rv.expr);
 
-  const errs = [...e1, ...e2, ...e3, ...e4, ...e5, ...e6, ...e7, ...e8, ...e9, ...e10];
+  // ------------------------------------------------------------- R21 K1 without art
+  const q21 = await page(browser, srv);
+  const r21 = await q21.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms)), idle = async () => { for (let k = 0; k < 80 && ZAdegan.api && ZAdegan.api.sibuk; k++) await sleep(100); };
+    await sleep(2200);
+    const n = () => ZTas.list(i => i.type === 'alat.camilan-oyen').reduce((a, i) => a + i.qty, 0), btns = () => [...document.querySelectorAll('#lChoices button')].map(b => b.textContent), out = { awal: [n(), ZToples.stok()] };
+    const t = ZTas.list(i => i.type === 'alat.camilan-oyen')[0]; ZTas.hapus(t, 2); dialog = null;
+    ZKamarInti.kasihOyen(ZTas.list(i => i.type === 'alat.camilan-oyen')[0]); await sleep(300);
+    [...document.querySelectorAll('#lChoices button')].find(b => /Kasih/.test(b.textContent)).click(); await sleep(150); await idle();
+    out.habis = btns(); [...document.querySelectorAll('#lChoices button')].find(b => /toples/.test(b.textContent)).click(); await sleep(150);
+    out.ambil = [btns(), n(), ZToples.stok()]; ZAdegan.api.tutup(); await sleep(200); dialog = null;
+    out.tasPenuh = ZToples.bisa();                                   // bag already holds 3: the jar gives nothing more
+    for (const ty of ['buku.catatan', 'kenangan.polaroid', 'makeup.bedak']) ZTas.pindah(ZTas.list(x => x.type === ty)[0], { w: 'tempat', map: 'room', s: 'meja-belajar', o: 0 });
+    const seen = new Set(); for (let k = 0; k < 30; k++) { ZDesk.open(); seen.add(document.querySelector('#zuSheet .zuLine, #zuSheet [class*=line]')?.textContent || document.getElementById('zuSheet').innerText); vEnd(); }
+    out.meja = { berantakan: [...seen].some(x => ZILA_LINES.deskSheet.berantakan.some(l => x.includes(l))), rapi: [...seen].some(x => ZILA_LINES.deskSheet.rapi.some(l => x.includes(l))) };
+    out.expr = [ZUI.exprDari('Panas kaliii di luar. Di kamar aja ahh.'), ZUI.exprDari('Eh, udah sore aja?'), ZUI.exprDari('Hoaam.. lima menit lagi boleh ga sih.')];
+    out.sapa = ZR.state().sapa; out.potret = ZUI.potret('zila', 'malu');
+    return out;
+  });
+  const e11 = q21.errs.slice(); await q21.ctx.close();
+  ok('R21 K1 without art: the treat jar refills the bag (never more than 3), feeding continues in the same popup; a messy desk gets its remark and never "rapi"; tagged lines show their own face; the greeting ran once; runtime portraits are the 256 px copies',
+    r21.awal.join() === '3,6' && r21.habis.some(x => /toples/.test(x)) && r21.ambil[1] === 3 && r21.ambil[2] === 3 && r21.ambil[0].some(x => /Kasih/.test(x)) && r21.tasPenuh === 0
+    && r21.meja.berantakan && !r21.meja.rapi && r21.expr.join() === 'capek,kaget,ngantuk' && r21.sapa === true && /potret\/ui\/zila-malu\.webp$/.test(r21.potret), r21);
+
+  const errs = [...e1, ...e2, ...e3, ...e4, ...e5, ...e6, ...e7, ...e8, ...e9, ...e10, ...e11];
   ok('R9 no page errors / 404s in any run', errs.length === 0, errs.slice(0, 4));
   await browser.close(); srv.close();
   const pass = results.filter(r => r.pass).length;

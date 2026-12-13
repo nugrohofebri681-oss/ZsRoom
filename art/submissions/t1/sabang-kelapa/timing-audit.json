@@ -1,0 +1,79 @@
+{
+  "canvas": [
+    960,
+    960
+  ],
+  "head": [
+    {
+      "file": "idle-00.webp",
+      "rawCrownY": 8,
+      "rawCrownMedianX": 227.0
+    },
+    {
+      "file": "idle-01.webp",
+      "rawCrownY": 8,
+      "rawCrownMedianX": 226.0
+    },
+    {
+      "file": "minum-00.webp",
+      "rawCrownY": 8,
+      "rawCrownMedianX": 227.0
+    },
+    {
+      "file": "minum-01.webp",
+      "rawCrownY": 8,
+      "rawCrownMedianX": 227.0
+    },
+    {
+      "file": "minum-02.webp",
+      "rawCrownY": 7,
+      "rawCrownMedianX": 227.0
+    },
+    {
+      "file": "minum-03.webp",
+      "rawCrownY": 7,
+      "rawCrownMedianX": 227.0
+    },
+    {
+      "file": "minum-04.webp",
+      "rawCrownY": 7,
+      "rawCrownMedianX": 226.0
+    },
+    {
+      "file": "minum-05.webp",
+      "rawCrownY": 7,
+      "rawCrownMedianX": 226.0
+    }
+  ],
+  "sequence": [
+    "Menanti",
+    "Kedip",
+    "Antusias",
+    "Angkat",
+    "Sedot",
+    "Teguk selesai",
+    "Turunkan",
+    "Segar"
+  ],
+  "timing": {
+    "idle": {
+      "ms": [
+        1600,
+        140
+      ],
+      "ulang": true
+    },
+    "minum": {
+      "ms": [
+        180,
+        120,
+        245,
+        255,
+        260,
+        390
+      ],
+      "kunci": 2,
+      "ubah": 800
+    }
+  }
+}

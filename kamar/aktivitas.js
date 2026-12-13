@@ -22,6 +22,11 @@ const ZDesk = (() => {
   // things standing on the study desk (inti/tempat.js surfaces): many = she remarks on the mess when she sits down
   const mejaIsi = () => typeof ZTas === 'object' ? ZTas.list(i => i.at && i.at.w === 'tempat' && i.at.s === 'meja-belajar').length : 0;
   let mumangKe = 0;
+  // K1 (inti/kamar-k1.js): with its reviewed scene an action plays in the Oyen-style popup; without it, the old flow
+  const k1 = (fn, key, old) => function () { if (window.ZKamarK1 && ZKamarK1.siap(key)) { vEnd(); ZKamarK1[fn](); return; } return old.apply(this, arguments); };
+  const k1Siap = key => !!(window.ZKamarK1 && ZKamarK1.siap(key));
+  // the desk remark follows the desk: things piled on it, or the K1 desk state (messy after studying, tidy after tidying)
+  const berantakan = () => mejaIsi() >= 3 || (k1Siap('rapikan-meja') && S().meja !== 'rapi');
 
   // Standing activities: the old seated flow ended with standFromPose('desk'),
   // which teleported Zila. When she never sat down, leave her where she is.
@@ -60,17 +65,21 @@ const ZDesk = (() => {
     const st = stateOf();
     ZUI.sheet({
       kicker: 'Meja belajar', title: 'Mau ngapain di meja?', expr: night() ? 'capek' : 'netral',
-      line: pick(night() ? D().night : D().open.concat(mejaIsi() >= 3 ? D().berantakan : mejaIsi() <= 1 ? D().rapi : [])), art: deskArt(false), tag: 'MEJA · LAPTOP · JURNAL',
+      line: pick(night() ? D().night : D().open.concat(berantakan() ? D().berantakan : (S().meja === 'rapi' || mejaIsi() <= 1) ? D().rapi : [])), art: deskArt(false), tag: 'MEJA · LAPTOP · JURNAL',
       actions: mainActions(st),
     });
   }
   function mainActions(st) {
-    return [
-      { id: 'laptop', label: 'Buka laptop', sub: D().laptopSub, icon: 'laptop', primary: true, fn: laptop },
-      { id: 'journal', label: 'Tulis jurnal', sub: st.wrote ? D().journalSub.done : D().journalSub.todo, icon: 'pen', done: st.wrote, fn: journal },
+    const list = [
+      { id: 'laptop', label: 'Buka laptop', sub: D().laptopSub, icon: 'laptop', primary: true, fn: k1('ketik', 'komputer', laptop) },
+      { id: 'journal', label: 'Tulis jurnal', sub: st.wrote ? D().journalSub.done : D().journalSub.todo, icon: 'pen', done: st.wrote, fn: k1('jurnal', 'jurnal', journal) },
       { id: 'photos', label: 'Lihat foto', sub: D().photosSub(ZAlbum.count, ZAlbum.unseen), icon: 'photo', fn: album },
-      { id: 'focus', label: 'Fokus bentar', sub: D().focusSub(st.study, FOCUS_MAX), icon: 'focus', done: st.study >= FOCUS_MAX, fn: focus },
+      { id: 'focus', label: 'Fokus bentar', sub: D().focusSub(st.study, FOCUS_MAX), icon: 'focus', done: st.study >= FOCUS_MAX, fn: k1('belajar', 'belajar', focus) },
     ];
+    // K1 activities that exist only as scenes (no old version to fall back on): shown once their art may play
+    if (k1Siap('rapikan-meja')) list.push({ id: 'rapikan', label: 'Rapikan meja', sub: S().meja === 'rapi' ? 'udah rapi' : 'berantakan', icon: 'sparkle', done: S().meja === 'rapi', fn: k1('rapikan', 'rapikan-meja', () => {}) });
+    if (k1Siap('baca-surat')) list.push({ id: 'surat', label: 'Baca surat', sub: ZKamarK1.suratBaru() ? 'ada surat baru' : 'baca lagi', icon: 'heart', fn: k1('surat', 'baca-surat', () => {}) });
+    return list;
   }
   function backAction() { return { id: 'back', label: 'Kembali', icon: 'back', ghost: true, fn: () => backToMain() }; }
   function backToMain() {
@@ -191,6 +200,8 @@ const ZBed = (() => {
   });
   // The old sleep menu flows stay as they were; the sheet only starts them.
   const toSleepMenu = then => { vEnd(); openSleepMenu(); then && then(); };
+  // K1 (inti/kamar-k1.js): sleep and phone play in the Oyen-style popup with their reviewed scenes; else the old menu
+  const k1b = (fn, key, old) => () => { if (window.ZKamarK1 && ZKamarK1.siap(key)) { vEnd(); ZKamarK1[fn](); return; } old(); };
   function open() {
     if (vBusy()) return;
     const night = ZR.partOfDay() === 'malam';
@@ -199,8 +210,8 @@ const ZBed = (() => {
       line: pick(night ? B().night : B().open), art: bedArt(), tag: 'KASUR · LAMPU TIDUR',
       actions: [
         { id: 'rest', label: 'Rebahan bentar', sub: B().restSub, icon: 'rest', primary: true, fn: rest },
-        { id: 'scroll', label: 'Main HP', sub: B().scrollSub, icon: 'phone', fn: () => toSleepMenu(() => sleepPick('scroll')) },
-        { id: 'sleep', label: 'Tidur', sub: B().sleepSub, icon: 'moon', fn: () => toSleepMenu(() => sleepPick('force')) },
+        { id: 'scroll', label: 'Main HP', sub: B().scrollSub, icon: 'phone', fn: k1b('hp', 'main-hp', () => toSleepMenu(() => sleepPick('scroll'))) },
+        { id: 'sleep', label: 'Tidur', sub: B().sleepSub, icon: 'moon', fn: k1b('tidur', 'tidur', () => toSleepMenu(() => sleepPick('force'))) },
         { id: 'call', label: 'Telpon Febri', sub: B().callSub, icon: 'call', fn: () => toSleepMenu(() => showCallFebri()) },
       ],
     });

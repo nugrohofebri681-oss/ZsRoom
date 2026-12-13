@@ -600,7 +600,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "oyen-main": {
       "status": "review",
@@ -651,7 +652,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "kasur-tidur": {
       "status": "review",
@@ -702,6 +704,13 @@
           ],
           "kunci": 4,
           "ubah": 1920
+        },
+        "idle@bangun": {
+          "ms": [
+            1640
+          ],
+          "ulang": true,
+          "catatan": "Claude: memakai ulang frame terakhir bangun (bangun-06), agar idle setelah bangun tidak kembali ke bawah selimut"
         }
       },
       "outfits": {
@@ -733,10 +742,14 @@
               "bangun-04.webp",
               "bangun-05.webp",
               "bangun-06.webp"
+            ],
+            "idle@bangun": [
+              "bangun-06.webp"
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "meja-belajar": {
       "status": "review",
@@ -817,7 +830,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "meja-rapikan": {
       "status": "review",
@@ -883,7 +897,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "baca-surat": {
       "status": "review",
@@ -965,7 +980,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "cermin-ngaca": {
       "status": "review",
@@ -1016,7 +1032,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "rias-skincare": {
       "status": "review",
@@ -1102,7 +1119,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "kasur-hp": {
       "status": "review",
@@ -1182,7 +1200,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "jurnal-tulis": {
       "status": "review",
@@ -1242,7 +1261,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     },
     "meja-ketik": {
       "status": "review",
@@ -1293,7 +1313,8 @@
             ]
           }
         }
-      }
+      },
+      "approved": false
     }
   }
 }

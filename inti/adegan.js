@@ -102,11 +102,17 @@ const ZAdegan = (() => {
     if (play) busy(true); else focusFirst();
   }
   function face(expr) { const f = document.querySelector('#lBubble .lTop .zuPortrait'); if (f && typeof ZUI === 'object' && ZUI.setPortrait) ZUI.setPortrait(f, { expr: expr || 'netral' }); }
+  // memory (K1: 18 scenes of whole frames): only the frames of the scene on screen stay referenced; opening another
+  // scene lets the previous one's decoded frames go. Re-opening the same scene reuses them.
+  function lepas(keep) { for (const k of [...imgs.keys()]) if (!k.startsWith(keep)) imgs.delete(k); stats.cache = imgs.size; }
   function buka(def) {
-    if (cur) tutup('batal', true);
     if (!siap(def.seni) || !$('lBubble')) return null;
-    if (typeof vBusy === 'function' && vBusy()) return null;
-    if (typeof vBegin === 'function') vBegin('adegan');
+    // switching from one scene to another inside the same popup (Oyen: pet -> play -> treat) keeps the popup open
+    const ganti = !!cur;
+    if (cur) tutup('ganti', true);
+    if (!ganti && typeof vBusy === 'function' && vBusy()) return null;
+    if (!ganti && typeof vBegin === 'function') vBegin('adegan');
+    lepas((art(def.seni) || {}).dir || '');
     if (typeof L === 'object') L.page = 'adegan';
     $('lTitle').textContent = def.title || '';
     $('lContent').className = 'zaAdegan';
@@ -151,5 +157,5 @@ const ZAdegan = (() => {
     if (['KeyE', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); const b = $('lChoices').querySelector('button:not(:disabled)'); if (b && !e.repeat) b.click(); return; }
     if (/^(Arrow|Key[WASD]|Shift)/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
-  return { buka, tutup: why => tutup(why || 'batal'), siap, muat, klip, get isOpen() { return !!cur; }, get api() { return api; }, get id() { return cur && (cur.id || cur.seni); }, stats };
+  return { buka, tutup: why => tutup(why || 'batal'), siap, muat, klip, get cache() { return imgs.size; }, get isOpen() { return !!cur; }, get api() { return api; }, get id() { return cur && (cur.id || cur.seni); }, stats };
 })();

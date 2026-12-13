@@ -31,7 +31,7 @@
 //   R9 no page errors / 404s; Zila lock untouched (run separately: python3 tools/zila-v2/zila_lock.py --check)
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/p1_4/adegan/'); fs.mkdirSync(OUT, { recursive: true });
-const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 300) : '')); };
+const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, process.env.FULL ? 4000 : 300) : '')); };
 const A05_UA = 'Mozilla/5.0 (Linux; Android 14; SM-A055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
 async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, seni = 'review', reduce = false, video = false, fixture = null } = {}) {
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA, deviceScaleFactor: 2 } : {}),
@@ -111,7 +111,8 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   ok('R5 one neutral cup for every straw drink: Brown Sugar Pearl M and Lemonade L play the same pack (title keeps name + size); the maroon outfit (no frames) gets the short form, never borrowed frames',
     r5m.open && r5m.scene === 'minum-sedotan-gelas' && /· M$/.test(r5mt) && r5l.open && r5l.scene === 'minum-sedotan-gelas' && /Lemonade.*· L$/.test(r5lt) && !r5o.scene && !r5o.open && r5o.ringkas, { r5m: [r5m.scene, r5mt], r5l: [r5l.scene, r5lt], r5o });
   // R6 the Oyen popup itself
-  const oyen = () => p.evaluate(async () => { dialog = null; vEnd(); lOpen('cat'); await new Promise(r => setTimeout(r, 400));
+  // K1 plays oyen-elus in review mode; the original popup is what players (and other outfits) get: open it in player mode
+  const oyen = () => p.evaluate(async () => { dialog = null; vEnd(); const m0 = ZSeni.mode; ZSeni.mode = 'pemain'; lOpen('cat'); ZSeni.mode = m0; await new Promise(r => setTimeout(r, 400));
     const c = document.getElementById('lContent'); const r = { open: !document.getElementById('lBubble').hidden, frames: [...c.querySelectorAll('img.lFrame')].map(i => i.getAttribute('src')), anim: getComputedStyle(c.querySelector('.frameB')).animationName,
       title: lTitle.textContent, btns: [...document.querySelectorAll('#lChoices button')].map(b => b.textContent), heart: !!c.querySelector('.lCatHeart'), scene: ZAdegan.isOpen };
     return r; });
@@ -297,7 +298,7 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
     const speech = () => document.getElementById('lSpeech').textContent, out = {};
     // the Oyen popup offers the treat when one is in the bag; the treat is given in the same popup frame
     lOpen('cat'); await sleep(200);
-    const btn = document.querySelector('#lChoices button[data-aksi="kasih-camilan"]'); out.btn = btn && btn.textContent;
+    const btn = document.querySelector('#lChoices button[data-aksi="kasih-camilan"], #lChoices button[data-act="kasih-camilan"]');  out.btn = btn && btn.textContent;   // old popup or the K1 Oyen scene
     btn.click(); await sleep(500); out.scene = document.getElementById('lBubble').dataset.adegan;
     const treat = ZTas.list(i => i.type === 'alat.camilan-oyen')[0], q0 = treat.qty, said = [];
     for (let k = 0; k < 2; k++) { [...document.querySelectorAll('#lChoices button')].find(b => /Kasih/.test(b.textContent)).click(); await sleep(150); await idle(); said.push(speech()); }

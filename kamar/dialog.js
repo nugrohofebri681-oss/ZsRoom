@@ -243,5 +243,106 @@ const ZILA_LINES = {
     },
   },
 };
+// ------------------------------------------------------------------ K1: activity scenes in the room (inti/kamar-k1.js)
+// Each activity has a start, a middle, an emotional beat and an end (Policy R §15: before -> during -> after). Pools
+// rotate, so a repeat is never word-for-word the last one. [line, expr] pairs; the face is explicit, never guessed.
+ZILA_LINES.k1 = {
+  oyen: {
+    title: 'SINI, OYEN ♡',
+    buka: [['Oyeeen, sini! Mau dielus ga?', 'senang'], ['Oyen.. kamu ngapain? Sini sama aku.', 'penasaran'], ['Psst, Oyen. Main yuk?', 'iseng']],
+    elusMulai: [['Sini.. elus dulu kepalanya.', 'senang'], ['Pelan-pelan yaa..', 'netral'], ['Mana kepala kecilnya? Nah.', 'iseng']],
+    elus: [['Isss lembut kaliii bulunya.', 'girang'], ['Purrr.. nyaman yaa? Gemes kali kamu.', 'senang'], ['Eh, dia nyender! Hehe, manja.', 'ketawa'], ['Kupingnya dipencet dikit.. boing. Hehe, maaf.', 'jahil']],
+    mainMulai: [['Liat nih.. bulu-bulu! Tangkap!', 'iseng'], ['Siap-siap yaa, Oyen.. satu.. dua..', 'jahil'], ['Hap! Mana bisa nangkep hehe.', 'jahil']],
+    mainKaget: [['EH! Cepet kali kamu!', 'kaget'], ['Wah, nerkam! Curang!', 'kaget'], ['Aduh, jangan dicakar!', 'kaget']],
+    mainAkhir: [['Hahaha kamu menang deh. Hebat!', 'ketawa'], ['Udah ngos-ngosan dia hehe. Gemes!', 'girang'], ['Lagi? Masih kuat ternyata.', 'iseng']],
+    selesai: [['Udah dulu yaa, Oyen. Nanti main lagi.', 'senang'], ['Dia langsung rebahan. Capek juga ternyata.', 'iseng']],
+  },
+  tidur: {
+    title: 'BOBO DULU',
+    buka: [['Hoaam.. ngantuk juga ternyata.', 'ngantuk'], ['Kasur udah manggil-manggil..', 'capek'], ['Merem bentar aja. Bentar.', 'ngantuk']],
+    rebah: [['Selimutnya ditarik.. anget kaliii.', 'ngantuk'], ['Bantal empuk.. udah ahh.', 'ngantuk']],
+    pulas: [['Zzz..', 'ngantuk'], ['Zzz.. hmm.. es krim..', 'ngantuk'], ['Zzz.. jangan dicakar, Oyen.. zzz', 'ngantuk']],
+    malas: [['Emmm.. lima menit lagi..', 'ngantuk'], ['Ga mau bangun.. kasurnya nempel.', 'capek'], ['Udah pagi? Masa sih..', 'ngantuk']],
+    geliat: [['Hnggg~ pegel semua.', 'capek'], ['Ngulet dulu.. hnggg.', 'capek']],
+    semangat: [['Okee! Bangun. Semangat, Zila!', 'antusias'], ['Udah seger! Mau ngapain yaa hari ini?', 'senang'], ['Yaudah, bangun deh. Demi Oyen.', 'iseng']],
+  },
+  hp: {
+    title: 'MAIN HP',
+    buka: [['Scroll bentar.. bentar doang.', 'iseng'], ['Ada apa yaa hari ini..', 'penasaran'], ['Rebahan sambil liat video. Healing.', 'senang']],
+    ketawa: [['Hahaha apa sih ini, lucu kaliii!', 'ketawa'], ['Kucingnya jatoh hahaha. Kasian tapi lucu.', 'ketawa'], ['Pffft.. hahaha. Ga kuat.', 'ketawa']],
+    kaget: [['EH?! Serius?!', 'kaget'], ['Waw.. ga nyangka endingnya gitu.', 'kaget'], ['Hah? Kok bisa?!', 'kaget']],
+    ngantuk: [['Satu video lagi.. satu lagi beneran..', 'ngantuk'], ['Matanya udah berat.. tapi seru..', 'ngantuk']],
+    tidur: ['Udah ahh, bobo aja.', 'ngantuk'],
+  },
+  belajar: {
+    title: 'BELAJAR',
+    buka: [['Okee, fokus. Tiga bagian aja.', 'fokus'], ['Buka buku dulu.. bismillah.', 'fokus'], ['Hari ini harus beres. Harus!', 'antusias']],
+    mulai: [['Baca pelan-pelan..', 'fokus'], ['Catet yang penting..', 'fokus']],
+    mumang: [['Bntr.. ini maksudnya apa sih. Mumang kaliii.', 'capek'], ['Isss, udah dibaca tiga kali masih ga ngerti.', 'kesal'], ['Emmm.. rumusnya yang mana yaa..', 'penasaran']],
+    bosan: [['Bosen.. pengen rebahan.', 'capek'], ['Ngelamun dikit boleh ga sih.', 'iseng']],
+    lanjut: [['Oh! Oh, gitu. Okee lanjut.', 'penasaran'], ['Nah, ngerti! Lanjut lanjut.', 'fokus']],
+    bagian: n => 'Bagian ' + n + ' beres. Lanjut.',
+    beres: [['Yehhh beres! Ternyata bisa hehe.', 'antusias'], ['Selesai! Otaknya penuh tapi bangga.', 'puas']],
+    udah: ['Udah beres hari ini. Sisanya besok aja.', 'puas'],
+  },
+  rapikan: {
+    title: 'RAPIKAN MEJA',
+    berantakan: [['Isss, mejanya berantakan kali. Siapa sih? ..aku.', 'kesal'], ['Kertas di mana-mana. Okee, beresin.', 'capek']],
+    proses: [['Kumpulin.. susun.. tumpuk..', 'fokus'], ['Yang ini di sini, yang itu di situ..', 'fokus']],
+    rapi: [['Rapi! Tumben kali hehe.', 'puas'], ['Nah, enak diliat. Jangan diacak lagi yaa.', 'puas']],
+    sudah: ['Udah rapi kok. Jangan diberantakin lagi.', 'iseng'],
+  },
+  surat: {
+    title: 'SURAT',
+    baru: [['Eh, ada surat! Dari siapa yaa..', 'penasaran']],
+    buka: ['Pelan-pelan bukanya.. jangan sobek.', 'fokus'],
+    lagi: [['Baca lagi ahh.', 'senang'], ['Surat yang ini.. suka.', 'malu']],
+    habis: ['Surat lainnya udah dibaca semua. Simpan baik-baik.', 'senang'],
+    // fiction written for the game (Policy R privacy: nothing from real messages)
+    isi: [
+      { id: 'sahabat', dari: 'dari sahabat', baca: '"Zil, besok jadi kan? Jangan telat lagi. Aku bawa camilan, kamu bawa cerita."', reaksi: ['Hahaha, iya iya. Telatnya cuma sekali kok.. dua kali.', 'ketawa'] },
+      { id: 'ibu', dari: 'dari Ibu', baca: '"Jangan lupa makan, jangan begadang terus. Ibu bangga sama kamu."', reaksi: ['Ihh Ibu.. bikin mata panas aja.', 'malu'] },
+      { id: 'febri', dari: 'dari Febri', baca: '"Buat yang suka gigit es krim duluan: semangat hari ini. Nanti cerita yaa."', reaksi: ['Ihh.. apaan sih. Disimpen ah.', 'malu'] },
+    ],
+  },
+  ngaca: {
+    title: 'NGACA DULU ♡',
+    buka: [['Ngaca bentar..', 'iseng'], ['Rambutnya aman ga yaa..', 'penasaran']],
+    pose: [['Rapihin poni dulu.. nah.', 'fokus'], ['Miring dikit.. gini?', 'iseng']],
+    tanya: [['Gimana? Baguss ga si?', 'malu'], ['Lucu ga? Jujur!', 'iseng']],
+    cantik: [['Ihh beneran? Hehe, makasih.', 'malu'], ['Tau kok. Tapi seneng dengernya hehe.', 'jahil']],
+    biasa: [['Isss! Biasa aja katanya. Ngambek ah.', 'kesal'], ['Hmph. Yaudah, aku sendiri yang bilang cantik.', 'jahil']],
+  },
+  rias: {
+    title: 'MEJA RIAS ♡',
+    buka: [['Skincare dulu apa langsung dandan yaa..', 'penasaran'], ['Muka butuh perhatian hari ini.', 'iseng']],
+    krim: [['Tepuk-tepuk pelan.. tiga titik.', 'fokus']],
+    krimHasil: [['Seger kaliii. Lembap!', 'puas'], ['Adem. Kulitnya bilang makasih.', 'senang']],
+    bedak: [['Bedak tipis.. tipis yaa.', 'fokus']],
+    bedakHasil: [['Nah, rata.', 'puas'], ['Emmm.. ketebelan ga si? Ah gapapa.', 'malu'], ['Cakep! Ga belang kan?', 'puas']],
+  },
+  jurnal: {
+    title: 'JURNAL',
+    buka: [['Hari ini rasanya gimana yaa..', 'penasaran']],
+    pilih: ['Okee. Satu kalimat aja, jangan jadi novel.', 'netral'],
+    tulis: [['Nulis pelan-pelan..', 'fokus']],
+    senyum: [['Hehe.. ga boleh ada yang baca.', 'malu'], ['Udah. Lega juga ternyata.', 'senang']],
+    sudah: ['Udah nulis hari ini. Besok lagi.', 'senang'],
+  },
+  ketik: {
+    title: 'LAPTOP',
+    buka: [['Buka laptop.. ngapain dulu yaa.', 'penasaran'], ['Tugas dulu. Habis itu nonton. Janji.', 'iseng']],
+    ketik: [['Tak tik tak tik..', 'fokus']],
+    mikir: [['Emmm.. kalimat selanjutnya apa yaa..', 'penasaran'], ['Bntr, mikir dulu..', 'penasaran']],
+    hasil: [['Nah! Satu paragraf. Bangga dikit boleh.', 'puas'], ['Fiuh. Lumayan buat hari ini.', 'puas'], ['Udah ahh, pegel.', 'capek']],
+  },
+  toples: {
+    ambil: [['Ambil dari toples.. tiga aja yaa. Oyen langsung nengok hehe.', 'iseng'], ['Krasak-krasak.. nah, Oyen udah lari ke sini.', 'ketawa'], ['Segini cukup. Sisanya buat besok.', 'netral']],
+    penuhTas: ['Di tas masih ada camilan. Kasih Oyen dulu hehe.', 'iseng'],
+    kosong: ['Toplesnya kosong.. besok diisi lagi yaa, Oyen.', 'kesal'],
+  },
+};
+// K1 lines carry their face too (pairs -> ZILA_EKSPRESI), so the RPG bar and the popup agree
+(function tag(o) { if (Array.isArray(o) && typeof o[0] === 'string' && typeof o[1] === 'string' && o.length === 2 && !o[1].includes(' ')) { ex(o[1], o[0]); return; } if (o && typeof o === 'object') for (const k in o) tag(o[k]); })(ZILA_LINES.k1);
 // Base object lines follow the same voice.
 if (typeof lines === 'object') Object.assign(lines, ZILA_LINES.base);

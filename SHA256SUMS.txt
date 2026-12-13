@@ -42,3 +42,13 @@ e1d857f6c4f462a5d2b5bcf538e7aad5c96126624620f468c742993ac9a540f6  p1_4/pa2-cone/
 a4e381c6b3c737f1ae2920a73f5ff132b9978694ee4651a6078a57b60aa3f8ad  p1_4/pc1-oyen/masters.zip
 cabc222dcc786ceafdc1fed661ce2582f4ef10eb0acb8baf8b229a5b0765a606  p1_4/pc2-kado/masters.zip
 bed5ba8982042dea480f1c3fb0da703283b33e624ae6385c5991bc040f47880f  p1_4/pc3-buket/masters.zip
+45f9da17222b80424f2de18455fbb1cbc31fc9fd3dcb1271397209e69d2f5b50  k2/blue/oyen-elus/elus-00.png
+7583fd5c819f03cf797867ed5e1a5c7f81739302b1ed9a93465aea4e2aaf209d  k2/blue/oyen-elus/elus-01.png
+99153b775bd8e5e36d5d9a1f94e85f7022498d569589bac23dc8f8a3d141e60f  k2/blue/oyen-elus/elus-02.png
+10c5e3db3595bf37e28353ff2cd96ee8c1145f0e0392ab3f21d9db1af0acf498  k2/blue/oyen-elus/elus-03.png
+0ac998a75e4802f33a4eda448924c85975094383158f7f6acfde3d6a6058967c  k2/blue/oyen-elus/elus-04.png
+7474ad32cdff243315ab2db62da00c7dcd622524e7ca8a1a688a0f3b041e91aa  k2/blue/oyen-elus/elus-05.png
+2fdf08050924d7c51bb30c6dbdcdd66f4535e7c7bd11dac4584cabc4c12a6b5e  k2/blue/oyen-elus/elus-06.png
+d7add1429fc05aa167cd95137deffd25202b079bf50502450799a35ef291ce29  k2/blue/oyen-elus/idle-00.png
+40d54c01b0a76d0cdb3b61fec4c9a3c762c765291d8ce84baa92116c8155269f  k2/blue/oyen-elus/idle-01.png
+53627f5ced23ec8270d57b4ce62381d6734aaf6bdf2a5c325b393bb6b010f3a8  k2/blue/oyen-elus/imagegen.png

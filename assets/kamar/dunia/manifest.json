@@ -1,4 +1,55 @@
 {
   "_catatan": "Patch keadaan kamar di peta utama (K1 world state). Koordinat = piksel latar-kamar-bersih.webp (1536x1024). Entri ditambahkan Codex bersama file WebP-nya; Claude mereview; approved hanya oleh pemilik. Lihat docs/p1_4/BRIEF_DUNIA_K1.md.",
-  "overlays": {}
+  "overlays": {
+    "meja-rapi": {
+      "file": "meja-rapi.webp",
+      "x": 345,
+      "y": 578,
+      "w": 200,
+      "h": 60,
+      "status": "review",
+      "approved": false,
+      "sumber": "ImageGen dan registrasi pada artwork Bedroom V2; master PNG di art/submissions/p1_4/k1-dunia"
+    },
+    "meja-berantakan": {
+      "file": "meja-berantakan.webp",
+      "x": 345,
+      "y": 578,
+      "w": 200,
+      "h": 60,
+      "status": "review",
+      "approved": false,
+      "sumber": "ImageGen dan registrasi pada artwork Bedroom V2; master PNG di art/submissions/p1_4/k1-dunia"
+    },
+    "surat-tertutup": {
+      "file": "surat-tertutup.webp",
+      "x": 384,
+      "y": 619,
+      "w": 26,
+      "h": 18,
+      "status": "review",
+      "approved": false,
+      "sumber": "ImageGen dan registrasi pada artwork Bedroom V2; master PNG di art/submissions/p1_4/k1-dunia"
+    },
+    "surat-terbuka": {
+      "file": "surat-terbuka.webp",
+      "x": 384,
+      "y": 619,
+      "w": 26,
+      "h": 18,
+      "status": "review",
+      "approved": false,
+      "sumber": "ImageGen dan registrasi pada artwork Bedroom V2; master PNG di art/submissions/p1_4/k1-dunia"
+    },
+    "kasur-kusut": {
+      "file": "kasur-kusut.webp",
+      "x": 255,
+      "y": 222,
+      "w": 197,
+      "h": 215,
+      "status": "review",
+      "approved": false,
+      "sumber": "ImageGen dan registrasi pada artwork Bedroom V2; master PNG di art/submissions/p1_4/k1-dunia"
+    }
+  }
 }

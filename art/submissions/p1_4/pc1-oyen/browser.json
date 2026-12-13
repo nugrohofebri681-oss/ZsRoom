@@ -1,0 +1,59 @@
+[
+  {
+    "name": "desktop",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 920,
+    "before": 6,
+    "after": 5,
+    "at": 1014,
+    "seen": [
+      "kasih-00.webp",
+      "kasih-01.webp",
+      "kasih-02.webp",
+      "kasih-03.webp",
+      "kasih-04.webp",
+      "kasih-05.webp",
+      "kasih-06.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 920,
+    "before": 6,
+    "after": 5,
+    "at": 1021,
+    "seen": [
+      "kasih-00.webp",
+      "kasih-01.webp",
+      "kasih-02.webp",
+      "kasih-03.webp",
+      "kasih-04.webp",
+      "kasih-05.webp",
+      "kasih-06.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 920,
+    "before": 6,
+    "after": 5,
+    "at": 939,
+    "seen": [
+      "kasih-00.webp",
+      "kasih-01.webp",
+      "kasih-02.webp",
+      "kasih-03.webp",
+      "kasih-04.webp",
+      "kasih-05.webp",
+      "kasih-06.webp"
+    ],
+    "errors": []
+  }
+]

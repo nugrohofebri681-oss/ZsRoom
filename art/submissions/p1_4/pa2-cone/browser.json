@@ -1,0 +1,194 @@
+[
+  {
+    "name": "desktop",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 26,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "frames": [
+          "jilat-penuh-00.webp",
+          "jilat-penuh-01.webp",
+          "jilat-penuh-02.webp",
+          "jilat-penuh-03.webp",
+          "jilat-penuh-04.webp",
+          "jilat-penuh-05.webp",
+          "jilat-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "jilat-hampir-00.webp",
+          "jilat-hampir-01.webp",
+          "jilat-hampir-02.webp",
+          "jilat-hampir-03.webp",
+          "jilat-hampir-04.webp",
+          "jilat-hampir-05.webp",
+          "jilat-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 26,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "frames": [
+          "jilat-penuh-00.webp",
+          "jilat-penuh-01.webp",
+          "jilat-penuh-02.webp",
+          "jilat-penuh-03.webp",
+          "jilat-penuh-04.webp",
+          "jilat-penuh-05.webp",
+          "jilat-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "jilat-hampir-00.webp",
+          "jilat-hampir-01.webp",
+          "jilat-hampir-02.webp",
+          "jilat-hampir-03.webp",
+          "jilat-hampir-04.webp",
+          "jilat-hampir-05.webp",
+          "jilat-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 26,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "frames": [
+          "jilat-penuh-00.webp",
+          "jilat-penuh-01.webp",
+          "jilat-penuh-02.webp",
+          "jilat-penuh-03.webp",
+          "jilat-penuh-04.webp",
+          "jilat-penuh-05.webp",
+          "jilat-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "frames": [
+          "jilat-sebagian-00.webp",
+          "jilat-sebagian-01.webp",
+          "jilat-sebagian-02.webp",
+          "jilat-sebagian-03.webp",
+          "jilat-sebagian-04.webp",
+          "jilat-sebagian-05.webp",
+          "jilat-sebagian-06.webp",
+          "jilat-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "jilat-hampir-00.webp",
+          "jilat-hampir-01.webp",
+          "jilat-hampir-02.webp",
+          "jilat-hampir-03.webp",
+          "jilat-hampir-04.webp",
+          "jilat-hampir-05.webp",
+          "jilat-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

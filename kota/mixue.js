@@ -48,7 +48,7 @@ const ZMixue = (() => {
     const grid = document.createElement('div'); grid.className = 'zuGrid';
     ZLok.sheet({
       kicker: 'MIXUE · KASIR', title: 'Mau pesan apa?', who: 'zila', expr: 'senang',
-      line: 'Mmm... pilih yang mana yaa? Nanti nomor antriannya dipanggil.',
+      line: 'Emmm.. mau yang mana yaa? Semua keliatan enak kaliii 😭',
       art: menuArt(), tag: 'menu hari ini',
       actions: Object.keys(ITEMS).map(id => ({
         label: ITEMS[id].name, sub: ITEMS[id].short + (st.ate && mixueConsumed.has(id) ? ' · udah dicoba' : ''), icon: id === 'twin' ? 'sparkle' : 'heart',
@@ -95,17 +95,17 @@ const ZMixue = (() => {
     ]);
   }
   function pickUp() {
-    if (st.stage === 'ordered') { say(['Masih dibikin... sabar yaa Zila hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
+    if (st.stage === 'ordered') { say(['Masih dibikin.. sabar, Zila. Sabarrr. Hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
     st.stage = 'carry';
     if (SHOP) {
       for (const it of st.pending) { it.src = { map: 'mixue', ticket: ticket(), t: Date.now() }; hold(it); }   // now hers: into the global inventory
       st.pending = [];
       const drinks = st.tray.filter(t => FORMS[t.product.form].act === 'drink').length;
-      say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yeay, dingin bangett 🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
+      say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yehhh, dingin kaliii 🧋' : 'Es krimmm! Langsung gigit ahh 🍦', '(Cari meja kosong buat duduk.)']);
       return;
     }
     mixueSelected = st.item;
-    say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
+    say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Es krimmm! Langsung gigit ahh 🍦', '(Cari meja kosong buat duduk.)']);
   }
   // ---------------------------------------------------------------- table: sit, eat / drink, put back, clean (P1.3)
   // Sitting: Zila walks the last step to the seat (input waits), the products go on the table and the table sheet
@@ -184,19 +184,19 @@ const ZMixue = (() => {
     if (!st.seat) return;
     const id = st.seat; st.seat = null; st.stage = st.tray.length ? 'carry' : 'none';
     slideTo(P.x, Math.min(P.y + 22, 886), 'down', () => {
-      if (st.tray.length && st.tray.every(isEmpty)) say(['Buang ke tempat sampah dulu ah.', '(Tempat sampahnya di sebelah meja ambil.)']);
+      if (st.tray.length && st.tray.every(isEmpty)) say(['Buang dulu ahh, biar ga diomelin.', '(Tempat sampahnya di sebelah meja ambil.)']);
       else if (T.meja.full(id).length && !st.tray.length) say(['(Pesanannya masih di meja. Duduk lagi kalau mau lanjut.)']);
     });
   }
   function throwAway() {
     const emp = st.tray.filter(isEmpty); emp.forEach(it => ZTas.hapus(it)); st.thrown += emp.length; ZSuara.main('keluar');
     st.stage = st.tray.length ? 'carry' : 'none';
-    say(['(' + emp.length + ' kemasan kosong dibuang.)', T.meja.empties('meja2').length + T.meja.empties('meja4').length ? 'Masih ada yang di meja lain.' : 'Bersih deh ✓']);
+    say(['(' + emp.length + ' kemasan kosong dibuang.)', T.meja.empties('meja2').length + T.meja.empties('meja4').length ? 'Eh, masih ada yang di meja lain.' : 'Bersih! Rajin kan aku ✓']);
   }
   function eat() {
     if (SHOP) return;
     const id = st.item; st.stage = 'eating';
-    if (!mixueFirstEatDone) { say(['pap dulu dongg'], () => startMixueSelfie(id)); return; }
+    if (!mixueFirstEatDone) { say(['Eh eh, foto dulu! Pap dulu dongg.'], () => startMixueSelfie(id)); return; }
     startMixueEating(id);
   }
 
@@ -205,12 +205,12 @@ const ZMixue = (() => {
   const isTable = { verb: (spot) => st.stage === 'carry' || onTable(spot) ? 'Duduk' : 'Lihat', act: (spot) => {
     if (SHOP && spot && spot.seat && (st.stage === 'carry' || (onTable(spot) && (st.stage === 'none' || st.stage === 'ordered' || st.stage === 'ready')))) sit(spot);
     else if (st.stage === 'carry') eat();
-    else if (st.stage === 'ordered' || st.stage === 'ready') say(['Pesanannya belum diambil...', 'Ambil dulu di meja ambil sebelah kanan.']);
-    else say(['Mejanya kosong dan bersih.', 'Pesan dulu di kasir, baru duduk di sini hehe.']);
+    else if (st.stage === 'ordered' || st.stage === 'ready') say(['Lho, pesanannya belum diambil.', 'Ambil dulu di meja ambil sebelah kanan.']);
+    else say(['Mejanya kosong. Bersih kali, tumben.', 'Pesan dulu, baru duduk. Masa duduk doang hehe.']);
   } };
   const spotsP1 = [
     { id: 'kasir', name: 'Kasir Mixue', verb: () => st.stage === 'none' ? 'Pesan' : 'Bicara', x: 560, y: 395, w: 180, h: 85, act: () => {
-      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Mmm... pilih yang mana yaa...'], SHOP ? openShop : openMenu);
+      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Emmm.. mau yang mana yaa..'], SHOP ? openShop : openMenu);
       else if (st.stage === 'ordered') say([KASIR + ': ' + ticket() + ' lagi dibuat yaa, Kak. Sebentar lagi!']);
       else if (st.stage === 'ready') say([KASIR + ': ' + ticket() + ' udah siap, ambil di sebelah kanan yaa ♡']);
       else say([KASIR + ': Selamat menikmati, Kak! Mejanya bebas pilih.']);
@@ -227,11 +227,11 @@ const ZMixue = (() => {
     { id: 'snowking', name: 'Snow King', verb: 'Foto', x: 1155, y: 770, w: 62, h: 88, act: () => { st.photo = true; say(
       ['Lucu kali si Snow King 😭', 'Foto dulu ga si hahaha.', '(Cekrek! Foto Snow King masuk galeri HP Zila.)']); } },
     { id: 'pintu', name: 'Pintu keluar', verb: 'Keluar', x: 660, y: 920, w: 175, h: 60, act: () => {
-      if (st.stage === 'ordered' || st.stage === 'ready') say(['Eh, pesanannya belum diambil!', 'Ambil dulu ah, sayang kalau ditinggal.']);
-      else if (st.stage === 'carry' && SHOP && st.tray.every(isEmpty)) say(['Eh, kemasannya buang dulu ke tempat sampah.']);
-      else if (st.stage === 'carry') say(['Dibawa pulang aja deh, masuk tas dulu.', '(' + st.tray.length + ' barang masuk tas. Bisa dinikmati di mana aja.)'], takeHome);
-      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.full(m).length)) say(['Masih ada pesanan di meja!', 'Sayang kalau ditinggal, habisin dulu.']);
-      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.empties(m).length)) say(['Mejanya belum dibersihin...', 'Beresin dulu ah, biar enak buat yang lain.']);
+      if (st.stage === 'ordered' || st.stage === 'ready') say(['EH, pesananku belum diambil!', 'Ambil dulu ahh, sayang kali kalau ditinggal.']);
+      else if (st.stage === 'carry' && SHOP && st.tray.every(isEmpty)) say(['Eh, kemasannya buang dulu. Jangan jorok, Zila.']);
+      else if (st.stage === 'carry') say(['Dibawa pulang aja deh. Masuk tas!', '(' + st.tray.length + ' barang masuk tas. Bisa dinikmati di mana aja.)'], takeHome);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.full(m).length)) say(['Isss, masih ada pesanan di meja!', 'Sayang kali, habisin dulu.']);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.empties(m).length)) say(['Mejanya belum dibersihin..', 'Beresin dulu ahh, biar enak buat yang lain.']);
       else openTravelMenu();
     } },
   ];

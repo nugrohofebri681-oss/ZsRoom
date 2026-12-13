@@ -16,7 +16,9 @@ const ADEGAN = {
       // one neutral opaque cup (P-A1, Codex PR #121) for EVERY straw drink: tall and shake, M and L. The cup is opaque,
       // so name, size, amount and what is left come from the inventory only; no per-product exception.
       varian: { tall: 'minum-sedotan-gelas', shake: 'minum-sedotan-gelas' } },
-    jilat: { klip: 'jilat', telan: 1115, ucap: 1250, hati: 1300, sfx: [[540, 'jilat']], varian: { cone: 'makan-jilat-cone' },
+    // the cone (tool key 'jilat' = inventory contract): Zila BITES her ice cream (Policy R bible §7) -> scene makan-cone,
+    // clip 'gigit' (and 'gigit@<stage>'); the cue / steps / stages are unchanged
+    jilat: { klip: 'gigit', telan: 1115, ucap: 1250, hati: 1300, sfx: [[540, 'gigit']], varian: { cone: 'makan-cone' },
       tahap: { penuh: 'penuh', sebagian: 'sebagian', setengah: 'sebagian', hampir: 'hampir', kosong: 'habis' } },
     sendok: { klip: 'suap', telan: 1055, ucap: 1200, hati: 1250, sfx: [[500, 'sendok']], varian: { sundae: 'makan-sendok-sundae' },
       tahap: { penuh: 'penuh', sebagian: 'sebagian', setengah: 'sebagian', hampir: 'hampir', kosong: 'habis' } },

@@ -54,16 +54,16 @@
   function bukaKado(gift) {
     if (zSiap('buka-hadiah')) {
       if (gift.cond === 'dibuka') return false;
-      return !!zBuka('buka-hadiah', { title: 'Buka kado kecil', expr: 'senang', line: 'Isinya apa yaa... deg-degan hehe.',
+      return !!zBuka('buka-hadiah', { title: 'Buka kado kecil', expr: 'penasaran', line: 'Emmm.. isinya apa yaa? Digoyang dulu.. bunyi ga?',
         aksi: [{ id: 'buka', label: 'Buka', primary: true, fn: zRun }, { id: 'nanti', label: 'Nanti aja', fn: a => a.tutup('batal') }] });
     }
     if (!ZSeni.boleh('buka-kado')) {                      // short form: same state change, a line, a sound
       if (gift.cond === 'dibuka') return false;
       ZTas.ubah(gift, { cond: 'dibuka' }); ZTas.buat('koleksi.jepit-pita', { src: { dari: 'kado kecil', map: currentMap, t: Date.now() } });
-      ZSuara.main('buka'); ZSuara.main('kilau'); ZSeni.ucap('Isinya jepit rambut pita! Lucu bangett 😭♡ (masuk koleksi)'); return true;
+      ZSuara.main('buka'); ZSuara.main('kilau'); ZSeni.ucap('WAW, jepit pita! Lucu kaliii, langsung pake ahh 😭 (masuk koleksi)'); return true;
     }
     const api = buka('buka-kado', {
-      id: 'buka-kado', ukuran: 'besar', kicker: 'Hadiah', title: 'Buka kado kecil', expr: 'senang', line: 'Isinya apa yaa... deg-degan hehe.',
+      id: 'buka-kado', ukuran: 'besar', kicker: 'Hadiah', title: 'Buka kado kecil', expr: 'penasaran', line: 'Emmm.. isinya apa yaa? Digoyang dulu.. bunyi ga?',
       adegan: { w: W, h: H, gambar: adegan('buka-kado', 2600, W, function (g, now, a) {
         bg(g); const p = a.p, pt = ZDekat.bust(g, CX, TOP, K, { lean: seg(p, 0, 0.2) * 3, breathe: 1 + Math.sin(now / 900) * 0.004 });
         const up = seg(p, 0, 0.22), x = pt.tanganKanan[0] + 50, y = pt.tanganKanan[1] + 40 - up * 34;
@@ -76,17 +76,17 @@
     if (!api) return false;
     async function zRun(a) {
       if (gift.cond === 'dibuka') return;
-      a.line('Pelan-pelan buka pitanya...');
+      a.line('Pelan-pelan.. pitanya dulu. Deg-degan kali.', 'fokus');
       const ok = await zMain(a, 'buka-hadiah', () => { ZTas.ubah(gift, { cond: 'dibuka' }); ZTas.buat('koleksi.jepit-pita', { src: { dari: 'kado kecil', map: currentMap, t: Date.now() } }); ZSuara.main('kilau'); },
-        [{ dt: 0, hati: '✦' }, { dt: 200, line: 'Jepit rambut pita! Lucu bangett 😭♡', expr: 'senang' }, { dt: 600, hati: '♡' }]);
+        [{ dt: 0, hati: '✦', line: 'EH?! Waw..', expr: 'kaget' }, { dt: 250, line: 'Jepit pita! Lucu kaliii, mau langsung pake 😭', expr: 'girang' }, { dt: 600, hati: '♡' }]);
       if (ok) a.aksi([{ id: 'simpan', label: 'Simpan ke tas', sub: 'jepitnya masuk koleksi', primary: true, fn: x => { ZSuara.main('masuk'); x.selesai(); } }]);
     }
     async function run(a) {
       if (gift.cond === 'dibuka') return;
       const ok = await a.main({ ms: 2600, cues: [
-        { at: 150, line: 'Pelan-pelan buka pitanya...' }, { at: 600, sfx: 'buka' }, { at: 1150, sfx: 'kertas' },
+        { at: 150, line: 'Pelan-pelan.. pitanya dulu. Deg-degan kali.', expr: 'fokus' }, { at: 600, sfx: 'buka' }, { at: 1150, sfx: 'kertas' },
         { at: 1500, fn: x => { ZTas.ubah(gift, { cond: 'dibuka' }); x.s.isi = ZTas.buat('koleksi.jepit-pita', { src: { dari: 'kado kecil', map: currentMap, t: Date.now() } }); x.partikel(CX + 60, 150, 'kilau', 4); ZSuara.main('kilau'); } },
-        { at: 1700, line: 'Jepit rambut pita! Lucu bangett 😭♡', expr: 'senang' }, { at: 2100, fn: x => x.partikel(CX + 40, 140, 'hati', 2) },
+        { at: 1700, line: 'WAW, jepit pita! Lucu kaliii 😭', expr: 'girang' }, { at: 2100, fn: x => x.partikel(CX + 40, 140, 'hati', 2) },
       ] });
       if (ok) a.aksi([{ id: 'simpan', label: 'Simpan ke tas', sub: 'jepitnya masuk koleksi', primary: true, fn: x => { ZSuara.main('masuk'); x.selesai(); } }]);
     }
@@ -95,17 +95,19 @@
   // ------------------------------------------------------------- pakai: lipstick
   function pakaiLipstik(lip) {
     const pakai = () => { if (typeof M === 'object' && M.done) { M.done.lip = true; typeof mSave === 'function' && mSave(); } ZTas.ubah(lip, { meta: Object.assign({}, lip.meta, { dipakai: (lip.meta && lip.meta.dipakai || 0) + 1 }) }); };
-    if (zSiap('lipstik')) return !!zBuka('lipstik', { title: 'Pakai lipstik', expr: 'netral', line: 'Tipis-tipis aja biar natural.',
-      aksi: [{ id: 'oles', label: 'Oles lipstik', primary: true, fn: async a => { a.expr('fokus');
-        if (await zMain(a, 'lipstik', pakai, [{ dt: 0, hati: '✦' }, { dt: 150, line: 'Nah, cantik ✨', expr: 'senang' }])) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } },
+    // Policy R: focused while applying, then checks the result: satisfied, or a little unsure now and then
+    const hasil = () => ((lip.meta && lip.meta.dipakai) || 0) % 3 === 0 ? { line: 'Emmm.. ketebelan ga si? Ah gapapa, suka.', expr: 'malu' } : { line: 'Nah, cakep! Baguss ga si? ✨', expr: 'puas' };
+    if (zSiap('lipstik')) return !!zBuka('lipstik', { title: 'Pakai lipstik', expr: 'penasaran', line: 'Warna rose.. tipis-tipis aja yaa.',
+      aksi: [{ id: 'oles', label: 'Oles lipstik', primary: true, fn: async a => { a.line('Pelan.. jangan keluar garis.', 'fokus');
+        if (await zMain(a, 'lipstik', x => { pakai(); const h = hasil(); x.line(h.line, h.expr); }, [{ dt: 0, hati: '✦' }])) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } },
         { id: 'batal', label: 'Nggak jadi', fn: a => a.tutup('batal') }] });
     if (!ZSeni.boleh('makeup-lipstik')) {
       if (typeof M === 'object' && M.done) { M.done.lip = true; typeof mSave === 'function' && mSave(); }
       ZTas.ubah(lip, { meta: Object.assign({}, lip.meta, { dipakai: (lip.meta && lip.meta.dipakai || 0) + 1 }) });
-      ZSuara.main('makeup'); ZSeni.ucap('Lipstik tipis-tipis aja... nah, cantik ✨'); return true;
+      ZSuara.main('makeup'); ZSeni.ucap(((lip.meta && lip.meta.dipakai) || 0) % 3 === 2 ? 'Emmm.. ketebelan ga si? Ah gapapa, suka.' : 'Tipis-tipis.. nah, cakep. Baguss ga si? ✨'); return true;
     }
     const api = buka('makeup-lipstik', {
-      id: 'makeup-lipstik', ukuran: 'besar', kicker: 'Makeup', title: 'Pakai lipstik', expr: 'netral', line: 'Tipis-tipis aja biar natural.',
+      id: 'makeup-lipstik', ukuran: 'besar', kicker: 'Makeup', title: 'Pakai lipstik', expr: 'penasaran', line: 'Warna rose.. tipis-tipis aja yaa.',
       adegan: { w: W, h: H, gambar: adegan('makeup-lipstik', 2300, W, function (g, now, a) {
         bg(g, '#fff7f2', '#f8e1ea'); const p = a.p, pt = ZDekat.bust(g, CX, TOP, K, { breathe: 1 + Math.sin(now / 900) * 0.004 });
         const to = seg(p, 0, 0.3) * (1 - seg(p, 0.78, 1)), stroke = p != null && p > 0.3 && p < 0.78 ? Math.sin((p - 0.3) * 26) * 7 : 0;
@@ -120,7 +122,7 @@
       const ok = await a.main({ ms: 2300, cues: [
         { at: 750, sfx: 'makeup' }, { at: 1150, sfx: 'makeup' },
         { at: 1500, fn: x => { if (typeof M === 'object' && M.done) { M.done.lip = true; typeof mSave === 'function' && mSave(); } ZTas.ubah(lip, { meta: Object.assign({}, lip.meta, { dipakai: (lip.meta && lip.meta.dipakai || 0) + 1 }) }); x.partikel(CX + 20, 160, 'kilau', 3); } },
-        { at: 1650, line: 'Nah, cantik ✨', expr: 'senang' },
+        { at: 1650, line: 'Nah, cakep! Baguss ga si? ✨', expr: 'puas' },
       ] });
       if (ok) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]);
     }
@@ -131,21 +133,22 @@
   function kasihOyen(treat) {
     if (zSiap('kasih-oyen')) {
       const zRun = async a => {
-        const ok = await zMain(a, 'kasih-oyen', () => ZTas.hapus(treat, 1), [{ dt: 50, sfx: 'meong' }, { dt: 250, line: 'Nyam nyam... enak yaa Oyen?', expr: 'senang' }, { dt: 500, hati: '♡' }]);
+        a.line('Duduk dulu.. duduk.. pinter! Nih.', 'iseng');
+        const ok = await zMain(a, 'kasih-oyen', () => ZTas.hapus(treat, 1), [{ dt: 50, sfx: 'meong' }, { dt: 250, line: 'Hahaha lahap kali kamu. Gemes kaliii!', expr: 'ketawa' }, { dt: 500, hati: '♡' }]);
         if (!ok) return;
         const left = ZTas.cari(treat.uid);
         a.aksi(left ? [{ id: 'selesai', label: 'Udah dulu', primary: true, fn: x => x.selesai() }, { id: 'kasih', label: 'Kasih lagi', sub: 'sisa ' + left.qty, fn: zRun }]
-          : [{ id: 'selesai', label: 'Camilannya habis', sub: 'beli lagi nanti', primary: true, fn: x => x.selesai() }]);
+          : [{ id: 'selesai', label: 'Camilannya habis', sub: 'beli lagi nanti', primary: true, fn: x => { x.line('Yahh abisss. Jangan ngeliatin gitu dong 😭', 'kesal'); x.selesai(); } }]);
       };
-      return !!zBuka('kasih-oyen', { title: 'Kasih camilan', expr: 'senang', line: 'Oyeen, sini... ada camilan!',
+      return !!zBuka('kasih-oyen', { title: 'Kasih camilan', expr: 'iseng', line: 'Oyeeen! Tebak aku bawa apa? Hehe.',
         aksi: [{ id: 'kasih', label: 'Kasih satu', sub: 'sisa ' + treat.qty, primary: true, fn: zRun }] });
     }
     if (!ZSeni.boleh('kucing-camilan')) {                 // the old cat frames show petting, not feeding: not used for players
       ZTas.hapus(treat, 1); ZSuara.main('meong'); const left = ZTas.cari(treat.uid);
-      ZSeni.ucap('Oyen makan camilannya. Nyam nyam ♡ ' + (left ? '(sisa ' + left.qty + ')' : '(camilannya habis)')); return true;
+      ZSeni.ucap((left ? 'Hahaha lahap kali kamu, Oyen. ' : 'Yahh abisss. Besok beli lagi yaa, Oyen. ') + (left ? '(sisa ' + left.qty + ')' : '(camilannya habis)')); return true;
     }
     const api = buka('kucing-camilan', {
-      id: 'kucing-camilan', ukuran: 'kecil', kicker: 'Oyen', title: 'Kasih camilan', expr: 'senang', line: 'Oyeen, sini... ada camilan!',
+      id: 'kucing-camilan', ukuran: 'kecil', kicker: 'Oyen', title: 'Kasih camilan', expr: 'iseng', line: 'Oyeeen! Tebak aku bawa apa? Hehe.',
       adegan: { w: 360, h: 360, gambar: (g, now, a) => { if (ZSeni.siap('kucing-camilan')) { g.fillStyle = '#fff6ef'; g.fillRect(0, 0, 360, 360); ZSeni.gambar(g, 'kucing-camilan', now, a, { w: 360, h: 360, ms: 2400 }); return; }
         g.fillStyle = '#fff6ef'; g.fillRect(0, 0, 360, 360);
         const f = ZItem.image(catFrames[Math.floor(now / (a.p != null ? 260 : 700)) % 2]);
@@ -153,13 +156,13 @@
         if (a.p != null && a.p < 0.55) { const t = seg(a.p, 0.05, 0.5); item(g, treat, 120 + t * 120, 250 - Math.sin(t * Math.PI) * 50 + t * 20, 40 - t * 14); }
         ZDekat.label(g, 360, 'ART LAMA · uji internal');
       } },
-      aksi: [{ id: 'kasih', label: 'Kasih satu', sub: 'sisa ' + treat.qty, primary: true, fn: run }, { id: 'elus', label: 'Elus dulu', fn: x => { x.sfx('dengkur'); x.partikel(230, 170, 'hati', 2); x.line('Prrr... Oyen manja banget.'); } }],
+      aksi: [{ id: 'kasih', label: 'Kasih satu', sub: 'sisa ' + treat.qty, primary: true, fn: run }, { id: 'elus', label: 'Elus dulu', fn: x => { x.sfx('dengkur'); x.partikel(230, 170, 'hati', 2); x.line('Prrr.. manja kali kamu. Isss gemes!', 'girang'); } }],
     });
     if (!api) return false;
     async function run(a) {
       const ok = await a.main({ ms: 2400, cues: [
         { at: 300, sfx: 'buka' }, { at: 1250, fn: x => { ZTas.hapus(treat, 1); x.partikel(240, 200, 'remah', 2); } }, { at: 1300, sfx: 'meong' },
-        { at: 1500, line: 'Nyam nyam... enak yaa Oyen?', expr: 'senang' }, { at: 1800, fn: x => x.partikel(240, 160, 'hati', 3) }, { at: 2000, sfx: 'dengkur' },
+        { at: 1500, line: 'Hahaha lahap kali kamu. Gemes kaliii!', expr: 'ketawa' }, { at: 1800, fn: x => x.partikel(240, 160, 'hati', 3) }, { at: 2000, sfx: 'dengkur' },
       ] });
       if (!ok) return;
       const left = ZTas.cari(treat.uid);
@@ -170,17 +173,17 @@
   }
   // ------------------------------------------------------------- cium: flowers
   function ciumBunga(b) {
-    if (zSiap('lihat-bunga')) return !!zBuka('lihat-bunga', { title: ZItem.nama(b), expr: 'senang', line: 'Wangi...',
-      aksi: [{ id: 'cium', label: 'Cium wanginya', primary: true, fn: async a => { if (await zMain(a, 'lihat-bunga', () => {}, [{ dt: 0, hati: '♡' }, { dt: 200, line: 'Hmm... wangi banget ♡', expr: 'senang' }])) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } }] });
-    if (!ZSeni.boleh('bunga-cium')) { ZSeni.ucap('Hmm... wangi banget ♡'); return true; }
+    if (zSiap('lihat-bunga')) return !!zBuka('lihat-bunga', { title: ZItem.nama(b), expr: 'girang', line: 'Bungaaa! Cantik kaliii.',
+      aksi: [{ id: 'cium', label: 'Cium wanginya', primary: true, fn: async a => { if (await zMain(a, 'lihat-bunga', () => {}, [{ dt: 0, hati: '♡' }, { dt: 200, line: 'Emmm.. wangi kaliii. Suka!', expr: 'puas' }])) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } }] });
+    if (!ZSeni.boleh('bunga-cium')) { ZSeni.ucap('Emmm.. wangi kaliii. Suka bunga ituuu ♡'); return true; }
     const api = buka('bunga-cium', {
-      id: 'bunga-cium', ukuran: 'kecil', kicker: 'Bunga', title: ZItem.nama(b), expr: 'senang', line: 'Wangi...',
+      id: 'bunga-cium', ukuran: 'kecil', kicker: 'Bunga', title: ZItem.nama(b), expr: 'girang', line: 'Bungaaa! Cantik kaliii.',
       adegan: { w: W, h: H, gambar: adegan('bunga-cium', 2000, W, function (g, now, a) {
         bg(g); const p = a.p, pt = ZDekat.bust(g, CX, TOP, K, { breathe: 1 + Math.sin(now / 900) * 0.004 });
         const to = seg(p, 0, 0.35) * (1 - seg(p, 0.75, 1)); item(g, b, pt.tanganKanan[0] + 20 + (pt.mulut[0] + 30 - pt.tanganKanan[0] - 20) * to, pt.tanganKanan[1] + 50 - to * 70, 96, -0.2 * to);
         tag(g, 'bunga-cium');
       }) },
-      aksi: [{ id: 'cium', label: 'Cium wanginya', primary: true, fn: async a => { if (await a.main({ ms: 2000, cues: [{ at: 800, fn: x => x.partikel(CX + 50, 130, 'hati', 3) }, { at: 1000, line: 'Hmm... wangi banget ♡', expr: 'senang' }] })) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } }],
+      aksi: [{ id: 'cium', label: 'Cium wanginya', primary: true, fn: async a => { if (await a.main({ ms: 2000, cues: [{ at: 800, fn: x => x.partikel(CX + 50, 130, 'hati', 3) }, { at: 1000, line: 'Emmm.. wangi kaliii. Suka!', expr: 'puas' }] })) a.aksi([{ id: 'selesai', label: 'Selesai', primary: true, fn: x => x.selesai() }]); } }],
     });
     return !!api;
   }

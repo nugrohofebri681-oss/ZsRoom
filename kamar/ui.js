@@ -18,7 +18,9 @@
 const ZUI = (() => {
   'use strict';
   const shell = document.getElementById('shell') || document.body;
-  const EXPR = { netral: 'netral', senang: 'senang', malu: 'malu', fokus: 'fokus', capek: 'capek', sedih: 'sedih', kaget: 'kaget' };
+  // expression keys: docs/character/ZILA_PERSONALITY_BIBLE.md §4 (Policy R); a key without its portrait shows 'netral' art
+  const EXPR = { netral: 'netral', senang: 'senang', malu: 'malu', fokus: 'fokus', capek: 'capek', sedih: 'sedih', kaget: 'kaget',
+    antusias: 'antusias', girang: 'girang', iseng: 'iseng', jahil: 'jahil', ketawa: 'ketawa', penasaran: 'penasaran', kesal: 'kesal', puas: 'puas', ngantuk: 'ngantuk' };
   const PEOPLE = { zila: { name: 'ZILA', mono: 'Z' }, febri: { name: 'FEBRI', mono: 'F' } };
   // who -> expression -> url (approved art only). Example once delivered:
   //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }

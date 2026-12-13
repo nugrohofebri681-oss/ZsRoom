@@ -50,7 +50,7 @@ Urutan pemilik dipertahankan. Item yang sejenis digabung agar satu kali brief cu
 
 | Batch | Isi (urutan pemilik) | Frame (kira-kira) | Bergantung pada | Issue |
 |---|---|---|---|---|
-| **P-A Konsumsi** | 1 gelas representatif, 2 cone, 3 sundae | minum 12–20 · jilat 8–12 per tahap · suap 8–12 per tahap | – | lihat §4 |
+| **P-A Konsumsi** | 1 gelas representatif, 2 cone, 3 sundae | minum 12–20 · gigit 8–12 per tahap · suap 8–12 per tahap | – | lihat §4 |
 | **P-B Makeup** | 4 makeup & lipstik | lipstik 6–8, pola sama untuk alat lain nanti | P-A A1 disetujui (gaya) | |
 | **P-C Kamar** | 5 kasih camilan Oyen, 6 buka hadiah, 7 buket bunga | 6–10 per adegan | P-A A1 disetujui (gaya) | |
 | **P-E Ikon & kondisi** | 8 ikon inventory dan kondisi produk | gambar diam | – (paralel) | |
@@ -63,7 +63,7 @@ Aturan bersama: kontrak frame utuh `CODEX_KONTRAK_P1_4.md` §0, outfit `original
 | Batch | Scene | Status | Sambungan engine |
 |---|---|---|---|
 | P-A1 #116 | `minum-sedotan-gelas` | **terintegrasi** dari PR #121, review visual Claude lolos, `status: "review"`, `approved: false` menunggu pemilik | semua minuman sedotan (tall + shake, M + L): 34 kombinasi diuji |
-| P-A2 #116 | `makan-jilat-cone` | **dibuka**: produksi Codex | siap: `jilat` + tahap visual (R11) |
+| P-A2 #116 | `makan-cone` | **dibuka**: produksi Codex | siap: tool `jilat` → klip `gigit` + tahap visual (R11) |
 | P-A3 #116 | `makan-sendok-sundae` | **dibuka** | siap: `sendok` + tahap visual |
 | P-C1 #118 | `kucing-camilan` | **dibuka** | siap: verb `berikan` di kamar (R16) |
 | P-B #117 | `makeup-lipstik` | **dibuka** | siap: verb `pakai` di kamar (R16) |
@@ -77,9 +77,9 @@ Urutan yang disarankan untuk Codex: A2 → A3 → C1 → B → C2 → C3; P-E da
 ## 4. Daftar tugas Codex berikutnya
 
 1. ~~**P-A1** gelas representatif `minum-sedotan-gelas`~~: selesai (PR #121, terintegrasi di #115).
-2. **P-A2** `makan-jilat-cone`:
+2. **P-A2** `makan-cone`:
    - idle per tahap (`idle@penuh`, `@sebagian`, `@hampir`, `@habis`);
-   - klip `jilat` (boleh per tahap); jilatan terakhir menggigit cone.
+   - klip `gigit` (boleh per tahap): Zila **menggigit** es krimnya (Policy R); gigitan terakhir menghabiskan cone.
 3. **P-A3** `makan-sendok-sundae`:
    - idle per tahap;
    - klip `suap` 8–12 frame;

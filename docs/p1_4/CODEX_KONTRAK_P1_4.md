@@ -15,7 +15,7 @@
 ```
 assets/popup/<sceneId>/<outfit>/
   idle-00.webp [idle-01.webp ...]     transparan, kanvas sama
-  <klip>-00.webp ... <klip>-NN.webp   satu klip per aksi (mis. minum, jilat, suap, elus, buka)
+  <klip>-00.webp ... <klip>-NN.webp   satu klip per aksi (mis. minum, gigit, suap, elus, buka)
 
 assets/popup/manifest.json  →  "scenes": { "<sceneId>": {
     "status": "review", "issue": <n>, "item": "dalam-frame", "kanvas": [960, 720],
@@ -28,7 +28,7 @@ assets/popup/manifest.json  →  "scenes": { "<sceneId>": {
 - Latar transparan. Panggung popup Oyen yang memberi latar gelap; jangan menambah latar terang di frame.
 - Idle: 1–2 frame, natural (kedip atau perubahan ekspresi ringan), seperti popup Oyen. Contoh durasi kedip: `[1800, 120]`.
 - Klip aksi: 2–48 frame, **sesuai kebutuhan aktivitas**. Aktivitas sederhana cukup sedikit frame. Jangan menambah frame hanya untuk mengejar jumlah. Durasi per frame minimal 40 ms.
-- **Tahap visual** (cone, sundae): klip per tahap dengan akhiran `@<tahap>`, yaitu `idle@penuh`, `idle@sebagian`, `idle@hampir`, `idle@habis`, dan bila perlu `jilat@hampir`. Engine memilih tahap dari level di inventory; klip tanpa akhiran menjadi cadangan. Tidak ada art per persentase.
+- **Tahap visual** (cone, sundae): klip per tahap dengan akhiran `@<tahap>`, yaitu `idle@penuh`, `idle@sebagian`, `idle@hampir`, `idle@habis`, dan bila perlu `gigit@hampir`. Engine memilih tahap dari level di inventory; klip tanpa akhiran menjadi cadangan. Tidak ada art per persentase.
 - **Persetujuan per adegan**: pemain hanya melihat adegan dengan `status: "lolos"` dan `"approved": true`. Kolom `approved` hanya diisi pemilik. Codex selalu mengirim `status: "review"`.
 - Cue state untuk konsumsi ditentukan Claude di `inti/data/adegan.js` (misalnya level turun pada 1.300 ms). Sebutkan di PR pada frame mana kontak/telan terjadi agar cue bisa disamakan.
 - **Aktivitas non-konsumsi** (kado, lipstik, camilan Oyen, buket, dan seterusnya): tandai frame perubahan langsung di klip aksi dengan `"ubah": <ms>`, misalnya `"buka": { "ms": [...], "ubah": 1500 }` ketika jepit keluar dari kado. Engine mengubah item tepat di sana. Tanpa `ubah` dipakai 60 % durasi klip. Nama klip aksi: `buka` (buka-kado), `oles` (makeup-lipstik), `kasih` (kucing-camilan), `cium` (bunga-cium).
@@ -39,7 +39,7 @@ Kelompokkan menurut **cara makan**, lalu **bentuk produk**. Jangan membuat anima
 | Kelompok | sceneId | Produk |
 |---|---|---|
 | Minum dengan sedotan | `minum-sedotan-gelas` (satu paket, **terintegrasi** dari PR #121) | form `tall` dan `shake`, ukuran M dan L |
-| Menjilat cone | `makan-jilat-cone` | form `cone` |
+| Makan cone (**digigit**, kebiasaan Zila — Policy R) | `makan-cone`, klip `gigit` | form `cone` |
 | Makan dengan sendok | `makan-sendok-sundae` | form `sundae` |
 
 - Gambar gelas/cup di frame dibuat netral untuk kelompoknya. Bila perlu, buat varian warna per keluarga minuman, tetapi hanya setelah pemilik memintanya.
@@ -73,7 +73,8 @@ Ketentuan umum:
   - outfit berubah di tengah adegan;
   - warna tidak cocok dengan outfit di peta.
 - Kontinuitas frame: posisi kepala tidak meloncat antar-frame, dan tangan selalu memegang item pada titik yang sama.
-- Ekspresi: terukur, tidak berlebihan. Pakai set ekspresi yang ada: `netral`, `senang`, `malu`, `kaget`, `sedih`, `ngantuk`, `fokus`.
+- **Ekspresi (Policy R):** Zila ekspresif, bukan selalu senyum lembut. Ikuti `docs/character/ZILA_PERSONALITY_BIBLE.md` §3–4 (15 ekspresi: netral, senang, antusias, girang, iseng, jahil, ketawa, penasaran, kaget, malu, kesal, puas, fokus, capek, ngantuk). Mata, alis, mulut, pipi, kepala, bahu dan bahasa tubuh boleh berubah kuat; **wajah, rambut, jepit, proporsi dan identitas tidak**.
+- Setiap klip aksi menggambarkan **aktivitas fisik dan respons emosional**: sebelum (antusias/penasaran) → saat (sesuai aktivitas) → sesudah (puas/lucu/capek). Pilih 2–4 ekspresi yang relevan; jangan semua.
 
 ## 2. Art item (inventory, detail, dunia)
 | Peran | Ukuran | Anchor | Catatan |

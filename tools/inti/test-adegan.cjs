@@ -24,7 +24,7 @@
 //   R7 the same popup on another map (Mixue)
 //   R8 reduced motion: one still frame per action, no frame cycling
 //   R10 owner gate: a scene Claude passed ('lolos') stays hidden from players until the owner sets "approved": true
-//   R11 visual stages + heart: a cone scene with "idle@<stage>" / "jilat@<stage>" clips (test fixture) follows the item
+//   R11 visual stages + heart: a cone scene with "idle@<stage>" / "gigit@<stage>" clips (test fixture) follows the item
 //      stage (penuh -> sebagian -> hampir -> habis), the action clip matches the stage it starts from, the heart floats
 //   R9 no page errors / 404s; Zila lock untouched (run separately: python3 tools/zila-v2/zila_lock.py --check)
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
@@ -162,8 +162,8 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
 
   // ------------------------------------------------------------- R11 visual stages + heart (fixture: cone scene built from the sample frames)
   const fx = m => { const o = m.scenes['minum-sedotan-gelas'], d = o.outfits.original.dir, f = n => 'minum-' + String(n).padStart(2, '0') + '.webp';
-    return { 'makan-jilat-cone': { status: 'review', item: 'dalam-frame', kanvas: o.kanvas, klip: { idle: { ms: 700, ulang: true }, 'idle@sebagian': { ms: 700, ulang: true }, 'idle@hampir': { ms: 700, ulang: true }, 'idle@habis': { ms: 700 }, jilat: { ms: 300 }, 'jilat@hampir': { ms: 300 } },
-      outfits: { original: { dir: d, frames: { idle: [f(1), f(2)], 'idle@sebagian': [f(3), f(4)], 'idle@hampir': [f(5)], 'idle@habis': [f(6)], jilat: [f(10), f(11), f(12), f(13), f(14)], 'jilat@hampir': [f(15), f(16), f(17), f(18), f(19)] } } } } }; };
+    return { 'makan-cone': { status: 'review', item: 'dalam-frame', kanvas: o.kanvas, klip: { idle: { ms: 700, ulang: true }, 'idle@sebagian': { ms: 700, ulang: true }, 'idle@hampir': { ms: 700, ulang: true }, 'idle@habis': { ms: 700 }, gigit: { ms: 300 }, 'gigit@hampir': { ms: 300 } },
+      outfits: { original: { dir: d, frames: { idle: [f(1), f(2)], 'idle@sebagian': [f(3), f(4)], 'idle@hampir': [f(5)], 'idle@habis': [f(6)], gigit: [f(10), f(11), f(12), f(13), f(14)], 'gigit@hampir': [f(15), f(16), f(17), f(18), f(19)] } } } } }; };
   p = await page(browser, srv, { fixture: fx });
   const r11 = await p.evaluate(async () => {
     const i = ZTas.buat('mixue.king-cone', {}), img = () => document.querySelector('#lContent img').getAttribute('src').split('/').pop(), log = [];
@@ -178,7 +178,7 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
     return { scene: ZKonsumsi.adegan || 'closed', log };
   });
   const L11 = r11.log, has = (a, xs) => xs.every(x => a.includes(x));
-  ok('R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the lick clip of the stage it starts from ("jilat@hampir" once the cone is small), a heart per lick (Oyen .lPet)',
+  ok('R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the bite clip of the stage it starts from ("gigit@hampir" once the cone is small; Zila bites her ice cream, Policy R), a heart per bite (Oyen .lPet)',
     has(L11[0].idle, ['minum-01.webp', 'minum-02.webp']) && L11[1].lvl === 75 && has(L11[1].idle, ['minum-03.webp', 'minum-04.webp']) && has(L11[1].act, ['minum-10.webp', 'minum-14.webp']) &&
     L11[2].lvl === 50 && has(L11[2].idle, ['minum-03.webp']) && L11[3].lvl === 25 && has(L11[3].idle, ['minum-05.webp']) && has(L11[3].act, ['minum-10.webp']) &&
     L11[4].lvl === 0 && has(L11[4].act, ['minum-15.webp', 'minum-19.webp']) && L11.slice(1).every(x => x.hati === 1 && x.pet), L11);

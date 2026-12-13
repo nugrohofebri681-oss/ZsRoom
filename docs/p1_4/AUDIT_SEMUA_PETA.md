@@ -73,7 +73,7 @@ Status kolom "Keputusan":
 | Kategori | Paket art | Dipakai untuk | Tahap visual |
 |---|---|---|---|
 | Minum sedotan | `minum-sedotan-gelas` (netral) | semua `tall` dan `shake`, M dan L | tidak ada (kemasan opak → indikator sisa) |
-| Jilat es krim | `makan-jilat-cone` | `cone` | penuh · sebagian · hampir · habis (cone ikut termakan) |
+| Jilat es krim | `makan-cone` | `cone` | penuh · sebagian · hampir · habis (cone ikut termakan) |
 | Sendok | `makan-sendok-sundae` | `sundae` | penuh · sebagian · hampir · habis (cup kosong) |
 | Gigit | `makan-gigit` | camilan, roti (Indomaret nanti) | opsional |
 

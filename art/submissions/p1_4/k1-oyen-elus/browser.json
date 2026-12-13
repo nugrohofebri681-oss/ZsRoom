@@ -1,0 +1,101 @@
+[
+  {
+    "device": "desktop",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "elus",
+        "seen": [
+          "elus-00.webp",
+          "elus-01.webp",
+          "elus-02.webp",
+          "elus-03.webp",
+          "elus-04.webp",
+          "elus-05.webp",
+          "elus-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": [
+      "lemari-aktivitas-cat-0.webp",
+      "lemari-aktivitas-cat-1.webp"
+    ],
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "elus",
+        "seen": [
+          "elus-00.webp",
+          "elus-01.webp",
+          "elus-02.webp",
+          "elus-03.webp",
+          "elus-04.webp",
+          "elus-05.webp",
+          "elus-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": [
+      "lemari-aktivitas-cat-0.webp",
+      "lemari-aktivitas-cat-1.webp"
+    ],
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "elus",
+        "seen": [
+          "elus-00.webp",
+          "elus-01.webp",
+          "elus-02.webp",
+          "elus-03.webp",
+          "elus-04.webp",
+          "elus-05.webp",
+          "elus-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": [
+      "lemari-aktivitas-cat-0.webp",
+      "lemari-aktivitas-cat-1.webp"
+    ],
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

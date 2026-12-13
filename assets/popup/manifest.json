@@ -312,6 +312,56 @@
      }
     }
    }
+  },
+  "buka-kado": {
+   "status": "review",
+   "issue": 118,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pc2-kado",
+   "klip": {
+    "idle": {
+     "ms": 900,
+     "ulang": true
+    },
+    "buka": {
+     "ms": [
+      270,
+      270,
+      300,
+      330,
+      330,
+      420,
+      300,
+      380
+     ],
+     "kunci": 5,
+     "ubah": 1500
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/buka-kado/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp"
+      ],
+      "buka": [
+       "buka-00.webp",
+       "buka-01.webp",
+       "buka-02.webp",
+       "buka-03.webp",
+       "buka-04.webp",
+       "buka-05.webp",
+       "buka-06.webp",
+       "buka-07.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

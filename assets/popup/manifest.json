@@ -765,6 +765,40 @@
               "bangun-06.webp"
             ]
           }
+        },
+        "blue": {
+          "dir": "assets/popup/kasur-tidur/blue/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@tidur": [
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "tidur": [
+              "tidur-00.webp",
+              "tidur-01.webp",
+              "tidur-02.webp",
+              "tidur-03.webp",
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "bangun": [
+              "bangun-00.webp",
+              "bangun-01.webp",
+              "bangun-02.webp",
+              "bangun-03.webp",
+              "bangun-04.webp",
+              "bangun-04b.webp",
+              "bangun-05.webp",
+              "bangun-06.webp"
+            ],
+            "idle@bangun": [
+              "bangun-06.webp"
+            ]
+          }
         }
       },
       "approved": false

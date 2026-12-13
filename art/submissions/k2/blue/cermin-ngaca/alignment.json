@@ -1,0 +1,164 @@
+{
+  "idle-00.webp": {
+    "registeredFromPink": [
+      145,
+      50,
+      816,
+      700
+    ],
+    "blueBounds": [
+      145,
+      49,
+      817,
+      701
+    ],
+    "rawCrop": [
+      396,
+      383
+    ]
+  },
+  "idle-01.webp": {
+    "registeredFromPink": [
+      145,
+      50,
+      816,
+      701
+    ],
+    "blueBounds": [
+      145,
+      49,
+      817,
+      702
+    ],
+    "rawCrop": [
+      394,
+      383
+    ]
+  },
+  "ngaca-00.webp": {
+    "registeredFromPink": [
+      145,
+      50,
+      816,
+      701
+    ],
+    "blueBounds": [
+      145,
+      49,
+      816,
+      702
+    ],
+    "rawCrop": [
+      395,
+      383
+    ]
+  },
+  "ngaca-01.webp": {
+    "registeredFromPink": [
+      148,
+      49,
+      814,
+      702
+    ],
+    "blueBounds": [
+      147,
+      49,
+      815,
+      703
+    ],
+    "rawCrop": [
+      394,
+      384
+    ]
+  },
+  "ngaca-02.webp": {
+    "registeredFromPink": [
+      142,
+      49,
+      816,
+      702
+    ],
+    "blueBounds": [
+      141,
+      49,
+      817,
+      703
+    ],
+    "rawCrop": [
+      394,
+      384
+    ]
+  },
+  "ngaca-03.webp": {
+    "registeredFromPink": [
+      151,
+      49,
+      809,
+      702
+    ],
+    "blueBounds": [
+      150,
+      49,
+      810,
+      703
+    ],
+    "rawCrop": [
+      387,
+      384
+    ]
+  },
+  "ngaca-04.webp": {
+    "registeredFromPink": [
+      150,
+      46,
+      809,
+      701
+    ],
+    "blueBounds": [
+      149,
+      45,
+      810,
+      702
+    ],
+    "rawCrop": [
+      388,
+      385
+    ]
+  },
+  "ngaca-05.webp": {
+    "registeredFromPink": [
+      149,
+      46,
+      812,
+      701
+    ],
+    "blueBounds": [
+      149,
+      45,
+      812,
+      702
+    ],
+    "rawCrop": [
+      388,
+      386
+    ]
+  },
+  "ngaca-06.webp": {
+    "registeredFromPink": [
+      148,
+      49,
+      814,
+      701
+    ],
+    "blueBounds": [
+      148,
+      49,
+      814,
+      702
+    ],
+    "rawCrop": [
+      391,
+      386
+    ]
+  }
+}

@@ -40,13 +40,14 @@ Zila itu **hidup, ekspresif, dan punya selera sendiri**. Ia tidak selalu tenang 
 | **Bisa capek dan ngantuk** | Energi turun, menguap, ingin bobo. Tidak selalu siap beraktivitas. |
 | **Punya kehidupan sendiri** | Belajar, nulis, dandan, main sama Oyen. Tidak semua kegiatan berputar pada pasangan. |
 
-**Rasio nada** sebagai patokan kasar per map:
-- ±40 % ceria atau antusias;
-- ±20 % jahil atau lucu;
-- ±15 % penasaran;
-- ±10 % kesal lucu atau malu;
-- ±10 % capek atau tenang;
-- ±5 % hangat atau romantis.
+**Nada mengikuti konteks, bukan kuota.** Tidak ada rasio atau probabilitas emosi yang wajib dipenuhi per map atau per adegan. Yang menentukan nada adalah situasi:
+- melihat sesuatu yang ia suka (es krim, laut, bunga, kado): boleh sangat antusias;
+- bermain (Oyen, jalan-jalan): jahil, bercanda;
+- makeup, belajar, mengetik: fokus, lalu puas atau ragu;
+- istirahat, malam, setelah capek: tenang, kalem, ngantuk;
+- hal kecil sehari-hari: datar dan santai juga wajar.
+
+Zila **tidak selalu ceria, tidak selalu romantis, dan tidak selalu memanjangkan kata**. Baris yang kalem ("Hmm, seger.", "Abis. Enak.") sama pentingnya dengan baris heboh, agar yang heboh terasa.
 
 Momen romantis tetap ada, tetapi tidak di setiap baris.
 
@@ -178,6 +179,24 @@ Alurnya: **penasaran → tegang sedikit → kaget saat melihat isi → senang** 
 2. **Popup ZAdegan** menggambarkan dua hal: aktivitas fisik **dan** respons emosional. Codex menggambar ekspresi di dalam frame utuh. Claude menyetel cue `expr` dan dialog di config. Tidak perlu engine ekspresi baru.
 3. Konteks menentukan nada: energi rendah berarti nada capek; malam berarti ngantuk; pertama kali berarti antusias; ulang berarti lebih santai atau lucu.
 4. Zila tidak pernah: kasar, merendahkan orang, menangis berlebihan tanpa sebab, atau berbicara seperti asisten.
+5. **Pengulangan tidak sama persis.** Aktivitas yang diulang memakai variasi baris dan ekspresi yang relevan (konfigurasi sederhana yang bergilir, bukan engine emosi):
+   - minum/makan: pertama antusias → berikutnya menikmati atau komentar pendek → terakhir respons habis; cup kedua memakai baris lain; yang sudah setengah dibuka dengan baris "lanjut";
+   - makeup: puas atau sedikit ragu;
+   - Oyen: gemas, tertawa, atau bercanda, bergiliran;
+   - kado: reaksi mengikuti **isi** kado;
+   - bunga: mengikuti kondisi (segar/layu).
+6. **Gambar tidak boleh bertentangan dengan kata.** Bila art adegan menggambarkan isi atau kondisi tertentu (kado berisi jepit pita, buket segar), isi atau kondisi lain memakai bentuk ringkas sampai Codex membuat art yang sesuai.
+7. Ekspresi mengacu ke lembar ekspresi Codex #130 (disetujui pemilik sebagai referensi) dan kunci di §4.
+
+## 16. Asal sifat: referensi pemilik vs tambahan kreatif
+Agar jelas mana yang berasal dari pemilik dan mana yang ditambahkan untuk kebutuhan game:
+
+| Asal | Isi |
+|---|---|
+| **Referensi pemilik** (Policy R, disarikan pemilik) | Sifat inti §2: antusias, ekspresif, spontan, ceria, jahil, humoris, penasaran, kesal yang lucu, malu, punya preferensi, bisa capek/ngantuk, punya kehidupan sendiri. Tidak selalu tenang/romantis. **Es krim digigit.** Gaya bahasa §5: pemanjangan kata, "Isss", "Yehhh", "Emmm", "Waw", "Hehe", "kali" sebagai penegas, kalimat pendek, huruf kapital saat antusias, emoji terbatas, dan contoh-contoh baris pemilik. 15 ekspresi §4. Busur aktivitas: konsumsi (antusias → makan → puas/lucu), hadiah (penasaran → kaget → senang), makeup (fokus → cek → puas/ragu), Oyen (gemas, ketawa, main). |
+| **Tambahan kreatif Claude** (untuk game; boleh dikoreksi pemilik) | Rincian kebiasaan §6 (scroll "satu video lagi", teh anget, jurnal), Sundae "topping dulu", Oyen digoda dulu dengan camilan, reaksi "ngilu" saat menggigit, preferensi tidak suka dingin berlebihan / jadwal padat, rincian §10–§14 (prank balik, minta difoto ulang, bosan saat belajar, perilaku di perjalanan), dan semua baris dialog di game (ditulis baru sebagai fiksi). |
+
+Bila pemilik mengoreksi satu tambahan kreatif, tambahan itu diganti; referensi pemilik tidak diubah tanpa persetujuannya.
 5. Map baru mengikuti dokumen ini **sejak tahap desain**: setiap brief map menyebut 2–3 momen kepribadian khas di map itu.
 6. Art lama yang sudah baik tetap dipakai. Revisi ekspresi hanya bila memang dibutuhkan.
 7. Dokumen ini adalah **standar permanen**. Perubahan hanya atas persetujuan pemilik.

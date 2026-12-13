@@ -109,7 +109,8 @@ const ZMixue = (() => {
   }
   // ---------------------------------------------------------------- table: sit, eat / drink, put back, clean (P1.3)
   // Sitting: Zila walks the last step to the seat (input waits), the products go on the table and the table sheet
-  // opens. The seated pose sprites come with issue #99; until then she stands at the seat facing the table.
+  // opens. Seated pose: ZDuduk (Codex P-D, #124/#99) where it exists for her outfit; else she stands at the seat.
+  const ANGKAT_KURSI = 30;                                      // hip above the floor point at the chair, world units
   function slideTo(x, y, dir, after) {
     const d = Math.hypot(x - P.x, y - P.y);
     st.slide = { fx: P.x, fy: P.y, tx: x, ty: y, dir, after, t0: performance.now(), ms: Math.max(140, Math.min(700, d * 7)) };
@@ -128,6 +129,9 @@ const ZMixue = (() => {
     const [sx, sy, dir] = spot.seat;
     slideTo(sx, sy, dir, () => {
       st.seat = spot.id; st.stage = 'seated';
+      // seated pose (P-D) where it exists: her floor point moves onto the chair (just above the front chair's base
+      // line), so the chair back covers her like the Codex placement; without the pose she stands at the seat as before
+      if (typeof ZDuduk === 'object' && ZDuduk.siap(dir)) { if (spot.kursi) P.y = spot.kursi; ZDuduk.duduk({ dir, angkat: ANGKAT_KURSI }); }
       const n = st.tray.length ? T.meja.put(spot.id, st.tray) : 0;        // the rest stays carried
       tableSheet(st.tray.length ? 'Mejanya penuh, sisanya dipegang dulu.' : n ? 'Taruh di meja dulu, terus dinikmati satu-satu ♡' : 'Duduk lagi ah.');
     });
@@ -183,6 +187,7 @@ const ZMixue = (() => {
   function standUp() {
     if (!st.seat) return;
     const id = st.seat; st.seat = null; st.stage = st.tray.length ? 'carry' : 'none';
+    if (typeof ZDuduk === 'object') ZDuduk.berdiri();
     slideTo(P.x, Math.min(P.y + 22, 886), 'down', () => {
       if (st.tray.length && st.tray.every(isEmpty)) say(['Buang dulu ahh, biar ga diomelin.', '(Tempat sampahnya di sebelah meja ambil.)']);
       else if (T.meja.full(id).length && !st.tray.length) say(['(Pesanannya masih di meja. Duduk lagi kalau mau lanjut.)']);
@@ -241,8 +246,8 @@ const ZMixue = (() => {
   const spotsR2 = [
     at(byId('kasir'), 570, 330, 140, 56),
     at(byId('ambil'), 805, 346, 130, 54),
-    Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'] }, isTable),
-    Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'] }, isTable),
+    Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'], kursi: 836 }, isTable),
+    Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'], kursi: 851 }, isTable),
     at(byId('snowking'), 1290, 535, 60, 100),
     at(byId('pintu'), 690, 870, 156, 70),
     // P1.3: the bin next to the pickup counter (occluder 'tempat-sampah', solid [976,360,30,30]); only with empties in hand
@@ -371,6 +376,7 @@ const ZMixue = (() => {
         if (T.makan.isOpen) T.makan.close();       // what stands on a table stays there (ZTempat, global inventory)
         const out = ZTas.list(i => i.at.w === 'tangan' || i.at.w === 'pakai' || i.at.w === 'lepas'); if (out.length) ZTas.simpan(out);
         st.hand = null; st.seat = null; st.slide = null; st.pending = [];
+        if (typeof ZDuduk === 'object') ZDuduk.berdiri();
       }
       if (st.stage !== 'eating' || SHOP) { st.stage = 'none'; st.item = null; }
       mixueSelected = null;

@@ -21,24 +21,42 @@ const ZKonsumsi = (() => {
   'use strict';
   const TOOL = {
     // Policy R (docs/character/ZILA_PERSONALITY_BIBLE.md): before = excited, while = the action, after = enjoying /
-    // satisfied / a joke. line[n] = after sip / bite n; expr[n] = her face then; habis = the last one.
-    sedotan: { verb: 'Minum', line: ['WAW, segerr kaliii!', 'Emmm.. manisnya pas.', 'Isss dingin kali, otakku beku.', 'Tinggal dikit.. sedot pelan-pelan.'],
-      expr: ['girang', 'puas', 'kaget', 'iseng'], start: 'Emmm.. sedotannya udah siap. Yuk!', habis: 'Yehhh udah abisss. Gelasnya disimpen dulu.', sfx: 'sedot', ms: 2100 },
+    // satisfied / a joke. line[n] = after sip / bite n; expr[n] = her face then; habis = the last one; lanjut = she
+    // picks up something already started. A slot may hold alternatives: the next session of the same tool takes the
+    // next one (the first session always the first), so a second cup is not a word-for-word repeat. Calm lines on
+    // purpose too: she is not always loud, and not every word is stretched.
+    sedotan: { verb: 'Minum', line: [['WAW, segerr kaliii!', 'Hmm, seger.', 'Enak. Pas kali dinginnya.'], ['Emmm.. manisnya pas.', 'Ini favorit aku sih.', 'Pelan-pelan aja minumnya.'],
+      ['Isss dingin kali, otakku beku.', 'Brr.. dingin. Tapi enak.', 'Bentar, napas dulu hehe.'], ['Tinggal dikit.. sedot pelan-pelan.', 'Sisa dikit. Sayang kalau ditinggal.', 'Dikit lagi.. sruuut.']],
+      expr: ['girang', 'puas', 'kaget', 'iseng'], start: ['Emmm.. sedotannya udah siap. Yuk!', 'Minum dulu ahh.', 'Haus. Pas banget ada ini.'],
+      lanjut: ['Lanjut ahh, masih ada.', 'Masih sisa. Abisin ahh.'], habis: ['Yehhh udah abisss. Gelasnya disimpen dulu.', 'Abis. Seger.', 'Udah abis. Kok cepet yaa.'], sfx: 'sedot', ms: 2100 },
     // the cone: Zila BITES her ice cream (her habit, bible §7); the tool key stays 'jilat' for the inventory contract
-    jilat: { verb: 'Gigit', line: ['Hap! Isss ngilu kaliii.. tapi enak.', 'Enakk kaliii. Digigit aja, lebih cepet.', 'Eh eh, netes! Cepet-cepet.', 'Tinggal cone-nya. Kriuk!'],
-      expr: ['ketawa', 'puas', 'kaget', 'iseng'], start: 'Es krimmm! Langsung gigit aja ahh.', habis: 'Yehhh abisss, cone-nya juga. Kenyang hehe.', sfx: 'gigit', ms: 1800 },
-    sendok: { verb: 'Suap', line: ['Topping dulu dong, yang paling enak.', 'Lembut kaliii.', 'Emmm.. satu sendok lagi boleh kan?', 'Hampir abis.. kok cepet sih 😭'],
-      expr: ['iseng', 'puas', 'penasaran', 'kesal'], start: 'Sundae! Mana sendoknya.. nah.', habis: 'Abisss. Cup-nya bersih kali, kayak dicuci hehe.', sfx: 'sendok', ms: 1700 },
+    jilat: { verb: 'Gigit', line: [['Hap! Isss ngilu kaliii.. tapi enak.', 'Hap! Ngilu.. tapi ga kapok.', 'Gigit aja. Ngilunya bentar doang.'], ['Enakk kaliii. Digigit aja, lebih cepet.', 'Lembut. Vanilanya kerasa.', 'Hmm, enak.'],
+      ['Eh eh, netes! Cepet-cepet.', 'Awas netes.. aman.', 'Belepotan ga? Hehe.'], ['Tinggal cone-nya. Kriuk!', 'Cone-nya renyah kali.', 'Kriuk. Bagian favorit.']],
+      expr: ['ketawa', 'puas', 'kaget', 'iseng'], start: ['Es krimmm! Langsung gigit aja ahh.', 'Es krim. Gigit dari atas ahh.', 'Mumpung belum meleleh.'],
+      lanjut: ['Masih ada es krimnya. Lanjut.', 'Belum abis, cepet sebelum leleh.'], habis: ['Yehhh abisss, cone-nya juga. Kenyang hehe.', 'Abis. Enak.', 'Udah. Pengen lagi sih.'], sfx: 'gigit', ms: 1800 },
+    sendok: { verb: 'Suap', line: [['Topping dulu dong, yang paling enak.', 'Suapan pertama, topping-nya dulu.', 'Hmm, mulai dari pinggir.'], ['Lembut kaliii.', 'Lembut.', 'Enak ternyata.'],
+      ['Emmm.. satu sendok lagi boleh kan?', 'Satu lagi. Eh dua deh.', 'Pelan-pelan, biar lama.'], ['Hampir abis.. kok cepet sih 😭', 'Tinggal sedikit.', 'Sisa dikit, dikerok aja.']],
+      expr: ['iseng', 'puas', 'penasaran', 'kesal'], start: ['Sundae! Mana sendoknya.. nah.', 'Sundae. Duduk manis dulu.', 'Yang ini dimakan pelan-pelan.'],
+      lanjut: ['Sundae-nya masih ada. Lanjut.', 'Sisa tadi. Sayang kalau leleh.'], habis: ['Abisss. Cup-nya bersih kali, kayak dicuci hehe.', 'Abis. Kenyang.', 'Udah. Enak tadi.'], sfx: 'sendok', ms: 1700 },
     gigit: { verb: 'Gigit', line: ['Kriuk! Enak.', 'Emmm.. wangi kaliii.', 'Satu gigitan lagi. Terakhir. Beneran.'],
       expr: ['senang', 'puas', 'iseng'], start: 'Emmm, wangi. Laper jadinya.', habis: 'Abisss. Enakk kaliii.', sfx: 'gigit', ms: 1500 },
   };
+  // the session of each tool (0 = the first): picks the alternative of every slot that holds more than one
+  const sesi = {}, pilih = (x, n) => (Array.isArray(x) ? x[n % x.length] : x);
+  const putaran = i => sesi[kons(i).tool] || 0;
+  // opening a fresh one starts the next session of its tool; one already started gets a 'lanjut' line instead
+  function awal(i) {
+    const T = tool(i), t = kons(i).tool, baru = i.level == null || i.level >= 0.999;
+    if (baru) sesi[t] = sesi[t] == null ? 0 : sesi[t] + 1;
+    return !baru && T.lanjut ? pilih(T.lanjut, putaran(i)) : pilih(T.start, putaran(i));
+  }
   const W = 480, H = 360, K = 1.5, TOP = 22, CX = 236;
   let cur = null, cb = {}, api = null, mv = null, ad = null;   // ad: the ZAdegan scene config while it is the popup      // mv: the current motion {kind, t0, ms, from, to}
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const kons = i => (ZItem.def(i.type) || {}).konsumsi || { tool: 'sedotan', steps: 5, empty: 'cup' };
   const tool = i => TOOL[kons(i).tool] || TOOL.sedotan;
   // what she says and how she looks after step idx (0-based) — the last step gets the 'habis' line and a satisfied face
-  const ucap = (i, idx, last) => { const T = tool(i), n = Math.min(T.line.length - 1, idx); return last ? { line: T.habis, expr: 'puas' } : { line: T.line[n], expr: (T.expr || [])[n] || 'senang' }; };
+  const ucap = (i, idx, last) => { const T = tool(i), n = Math.min(T.line.length - 1, idx), r = putaran(i); return last ? { line: pilih(T.habis, r), expr: 'puas' } : { line: pilih(T.line[n], r), expr: (T.expr || [])[n] || 'senang' }; };
   // ------------------------------------------------------------- the stage
   function bg(g) {
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#fff6ef'); gr.addColorStop(1, '#f6dfe3'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -158,7 +176,7 @@ const ZKonsumsi = (() => {
     const from = i.level, to = Math.max(0, Math.round((from - 1 / n) * n) / n), idx = n - Math.round(from * n), last = to <= 0;
     ZTas.ubah(i, { level: to }); c.onLangkah && c.onLangkah(to, i);
     ZSuara.main(last && k.tool === 'jilat' ? 'gigit' : T.sfx);
-    const info = { ringkas: true, shown: false, line: last ? T.habis : ucap(i, idx, false).line + ' (sisa ' + Math.round(to * 100) + '%)' };
+    const info = { ringkas: true, shown: false, line: last ? ucap(i, idx, true).line : ucap(i, idx, false).line + ' (sisa ' + Math.round(to * 100) + '%)' };
     if (last) c.onSelesai && c.onSelesai(i, info); else c.onTaruh && c.onTaruh(i, info);
     if (!info.shown) ZSeni.ucap(info.line);
     return true;
@@ -171,7 +189,7 @@ const ZKonsumsi = (() => {
       cur = inst; cb = callbacks; ad = sc;
       api = ZAdegan.buka({
         id: 'konsumsi-' + kons(inst).tool, seni: sc.seni, title: ZItem.nama(inst) + (inst.size ? ' · ' + inst.size : ''),
-        alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'antusias', line: tool(inst).start,
+        alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'antusias', line: awal(inst),
         // visual stage of the item (cone / sundae): penuh, sebagian, hampir, habis — the exact level stays in ZTas
         tahap: sc.tahap ? () => sc.tahap[ZItem.tahap(inst)] || null : null,
         onClose: () => { if (!cur) return; const it = cur; cur = null; cb.onTaruh && cb.onTaruh(it); },
@@ -188,7 +206,7 @@ const ZKonsumsi = (() => {
     const T = tool(inst);
     api = ZPopup.buka({
       id: 'konsumsi-' + kons(inst).tool, ukuran: 'besar', kicker: callbacks.kicker || (ZItem.KATEGORI[ZItem.kat(inst)] || {}).label || '',
-      title: ZItem.nama(inst), expr: 'senang', line: T.start, tag: [inst.size, ...(inst.toppings || []).map(x => '+' + x)].filter(Boolean).join(' · '),
+      title: ZItem.nama(inst), expr: 'senang', line: awal(inst), tag: [inst.size, ...(inst.toppings || []).map(x => '+' + x)].filter(Boolean).join(' · '),
       adegan: { w: W, h: H, gambar: draw },
       onClose: (a, why) => {
         if (!cur) return;                                  // closed through langkah / taruh: their callback runs

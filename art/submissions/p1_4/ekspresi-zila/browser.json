@@ -1,0 +1,68 @@
+[
+  {
+    "name": "desktop",
+    "requests": 15,
+    "errors": [],
+    "runtimeMapEmpty": true,
+    "fallback": true,
+    "keys": [
+      "netral",
+      "senang",
+      "antusias",
+      "girang",
+      "iseng",
+      "ketawa",
+      "penasaran",
+      "kaget",
+      "malu",
+      "kesal",
+      "puas",
+      "fokus",
+      "jahil",
+      "capek",
+      "ngantuk"
+    ],
+    "widths": [
+      52,
+      26
+    ],
+    "images": 30,
+    "dimensions": [
+      "512x512"
+    ],
+    "accessibleNames": true
+  },
+  {
+    "name": "android",
+    "requests": 15,
+    "errors": [],
+    "runtimeMapEmpty": true,
+    "fallback": true,
+    "keys": [
+      "netral",
+      "senang",
+      "antusias",
+      "girang",
+      "iseng",
+      "ketawa",
+      "penasaran",
+      "kaget",
+      "malu",
+      "kesal",
+      "puas",
+      "fokus",
+      "jahil",
+      "capek",
+      "ngantuk"
+    ],
+    "widths": [
+      52,
+      26
+    ],
+    "images": 30,
+    "dimensions": [
+      "512x512"
+    ],
+    "accessibleNames": true
+  }
+]

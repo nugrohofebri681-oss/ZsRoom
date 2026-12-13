@@ -46,10 +46,10 @@
 
   // =========================================================== Oyen (the original popup stays the fallback)
   function oyenAksi() {
-    const list = [
-      { id: 'elus', label: 'Elus kepalanya', primary: true, fn: () => elus() },
-      { id: 'main', label: 'Ajak main', fn: () => mainOyen() },
-    ];
+    // K2: only actions drawn for the outfit she wears. A clip missing for this outfit (blue has oyen-elus, not oyen-main yet)
+    // is hidden, never a dead button and never the Pink frames on another outfit.
+    const list = [{ id: 'elus', label: 'Elus kepalanya', primary: true, fn: () => elus() }];
+    if (siap('oyen-main')) list.push({ id: 'main', label: 'Ajak main', fn: () => mainOyen() });
     const t = ZTas.list(i => i.type === 'alat.camilan-oyen' && i.at.w !== 'tempat')[0];
     if (t) list.push({ id: 'kasih-camilan', label: 'Kasih camilan', sub: 'sisa ' + t.qty, fn: () => ZKamarInti.kasihOyen(ZTas.cari(t.uid) || t) });
     if (window.ZToples && ZToples.bisa()) list.push({ id: 'ambil-toples', label: 'Ambil camilan di toples', sub: 'stok ' + ZToples.stok(), fn: a => { if (!ZToples.ambil()) return; ZSuara.main('kertas'); say(a, 'toples', T().toples.ambil); a.aksi(oyenAksi()); } });
@@ -70,6 +70,7 @@
     if (await main(a, 'oyen-elus', 'aksi', () => { ZR.event('cat'); }, [{ dt: 0, hati: '♡' }, { dt: 150, line: l, expr: e }])) a.aksi(oyenAksi());
   }
   async function mainOyen() {
+    if (!siap('oyen-main')) return;
     const a = ZAdegan.id === 'oyen-main' ? ZAdegan.api : bukaOyen('oyen-main', giliran('oyen.mainMulai', T().oyen.mainMulai)); if (!a) return;
     if (a.s.mainan) say(a, 'oyen.mainMulai', T().oyen.mainMulai);
     a.s.mainan = true;

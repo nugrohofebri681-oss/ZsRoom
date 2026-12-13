@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // K2 pilot readiness (Piyama biru): per-outfit scenes, portraits and seated pose, no Pink borrowed. Real game page, Chromium.
 //   node tools/inti/test-k2.cjs            evidence -> docs/k2/bukti/
-// The blue art does not exist yet: the fixture (test only, never committed as art) points the blue entries at OTHER real
-// images, just to prove which directory the game asks for.
+// Blue oyen-elus is real Codex art (#150, review). Blue portraits and the blue seated pose do not exist yet: the fixture
+// (test only, never committed as art) points those at OTHER real images, just to prove which directory the game asks for.
+// An outfit with no K2 art at all is checked with maroon.
 // Checks:
 //   Q1 Pink original: oyen-elus plays from original/, portraits from ui/zila-
-//   Q2 blue with no blue art: no K1 scene, the original Oyen popup, no portrait, not one request for Pink popup frames or portraits
+//   Q2 an outfit with no K2 art (maroon): no K1 scene, the original Oyen popup, no portrait, not one request for Pink popup frames or portraits
 //   Q3 blue with blue art (fixture): oyen-elus plays from blue/, the portrait comes from ui/blue/ (8 core faces: girang -> ketawa,
 //      penasaran -> netral of the SAME outfit), the seated pose from duduk/blue/
 //   Q4 outfit change between two opens: the Pink pack is released from the image cache, blue frames load only when opened
@@ -13,6 +14,7 @@
 //   Q6 owner gate: in player mode a blue entry in review is not shown; approved:true is
 //   Q7 A05 portrait: the blue popup fits the screen
 //   Q8 no page errors / 404s
+//   Q9 Ajak main only where its clip exists for the outfit: Pink has it, blue (no oyen-main yet) hides it, no dead button
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/k2/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, process.env.FULL ? 4000 : 400) : '')); };
@@ -22,9 +24,7 @@ const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f)));
 function fixture(ctx, { approved = false } = {}) {
   return Promise.all([
     ctx.route('**/assets/popup/manifest.json', r => { const m = read('assets/popup/manifest.json'); const s = m.scenes['oyen-elus'];
-      const o = JSON.parse(JSON.stringify(s.outfits.original)); o.dir = 'assets/popup/oyen-main/original/';   // stand-in dir (frames named like oyen-main)
-      o.frames = { idle: m.scenes['oyen-main'].outfits.original.frames.idle, elus: m.scenes['oyen-main'].outfits.original.frames.main };
-      s.outfits.blue = o; if (approved) { s.status = 'lolos'; s.approved = true; } r.fulfill({ json: m }); }),
+      if (approved) { s.status = 'lolos'; s.approved = true; } r.fulfill({ json: m }); }),   // the real blue frames (#150)
     ctx.route('**/assets/potret/ui/manifest.json', r => r.fulfill({ json: { outfits: { blue: { dir: 'assets/potret/zila-', keys: ['netral', 'senang', 'ketawa', 'malu', 'iseng', 'kaget', 'ngantuk', 'kesal'], status: approved ? 'lolos' : 'review', approved } } } })),
     ctx.route('**/assets/duduk/manifest.json', r => { const m = read('assets/duduk/manifest.json'); m.outfits.blue = JSON.parse(JSON.stringify(m.outfits.original)); if (approved) { m.status = 'lolos'; m.approved = true; } r.fulfill({ json: m }); }),
   ]);
@@ -58,16 +58,16 @@ const sub = (u, s) => String(u || '').replace(/^.*?assets\//, 'assets/').include
   ok('Q1 Pink original: oyen-elus from original/, portraits from ui/zila-', q1.scene === 'oyen-elus' && sub(q1.src, 'oyen-elus/original/') && q1.faces.every(f => sub(f, 'potret/ui/zila-')), q1);
   errs.push(...p.errs); await p.ctx.close();
   // Q2
-  p = await page(browser, srv, { outfit: 'blue' });
+  p = await page(browser, srv, { outfit: 'maroon' });
   const q2 = await oyen(p); q2.faces = await faces(p); await close(p);
   q2.pinkUrls = p.req.filter(u => /popup\/oyen-elus\/original|potret\/ui\/zila-/.test(u)).map(u => u.replace(/^.*assets\//, '')); q2.pinkReq = q2.pinkUrls.length;
-  ok('Q2 blue without blue art: original Oyen popup (no K1 scene), no portrait, no request for Pink popup frames or portraits',
-    q2.outfit === 'blue' && !q2.scene && q2.page === 'cat' && q2.faces.every(f => f === null) && q2.pinkReq === 0, q2);
+  ok('Q2 maroon (no K2 art): original Oyen popup (no K1 scene), no portrait, no request for Pink popup frames or portraits',
+    q2.outfit === 'maroon' && !q2.scene && q2.page === 'cat' && q2.faces.every(f => f === null) && q2.pinkReq === 0, q2);
   errs.push(...p.errs); await p.ctx.close();
   // Q3 + Q4 + Q5
   p = await page(browser, srv, { blue: true });
   const a = await oyen(p); const c0 = await p.evaluate(() => ZAdegan.cache); await close(p);
-  const blueBefore = p.req.filter(u => /oyen-main\/original/.test(u)).length;
+  const blueBefore = p.req.filter(u => /oyen-elus\/blue/.test(u)).length;
   await p.evaluate(() => { L.outfit = 'blue'; localStorage.setItem('zila-lemari-v1', 'blue'); });
   const b = await oyen(p); const bElus = await elus(p); const fb = await faces(p);
   const seat = await p.evaluate(() => { const d = ZDuduk.manifest || null; try { return ZDuduk.siap('down'); } catch (e) { return 'err ' + e.message; } });
@@ -75,14 +75,14 @@ const sub = (u, s) => String(u || '').replace(/^.*?assets\//, 'assets/').include
   const cache = await p.evaluate(() => ({ n: ZAdegan.cache })); await close(p);
   const q3 = { b: { scene: b.scene, src: b.src.replace(/^.*assets\//, '') }, bElus: bElus.replace(/^.*assets\//, ''), faces: fb.map(f => f && f.replace(/^.*assets\//, '')), seat,
     seatReq: p.req.filter(u => /duduk\/original/.test(u)).length };
-  ok('Q3 blue with blue art (fixture): oyen-elus plays from the blue dir, portraits from the blue set (girang -> ketawa, penasaran/capek -> core face of the same outfit)',
-    b.scene === 'oyen-elus' && sub(b.src, 'oyen-main/original/') && sub(bElus, 'oyen-main/original/main') &&
+  ok('Q3 blue with the real blue art: oyen-elus plays from oyen-elus/blue/, portraits (fixture) from the blue set (girang -> ketawa, penasaran/capek -> core face of the same outfit)',
+    b.scene === 'oyen-elus' && sub(b.src, 'oyen-elus/blue/idle') && sub(bElus, 'oyen-elus/blue/elus') &&
     sub(fb[0], 'potret/zila-senang') && sub(fb[1], 'potret/zila-ketawa') && sub(fb[2], 'potret/zila-netral') && sub(fb[3], 'potret/zila-ngantuk') && fb.every(f => !sub(f, 'potret/ui/')), q3);
   ok('Q4 outfit change between opens: blue frames load only when opened, the Pink pack is released (cache holds one pack)',
     a.scene === 'oyen-elus' && sub(a.src, 'oyen-elus/original/') && blueBefore === 0 && cache.n <= c0 + 12 && cache.n > 0, { c0, cache, blueBefore });
   await p.reload(); await ready(p);
   const q5 = await oyen(p); await close(p);
-  ok('Q5 reload: outfit blue kept, the blue scene still plays', q5.outfit === 'blue' && q5.scene === 'oyen-elus' && sub(q5.src, 'oyen-main/original/'), q5);
+  ok('Q5 reload: outfit blue kept, the blue scene still plays', q5.outfit === 'blue' && q5.scene === 'oyen-elus' && sub(q5.src, 'oyen-elus/blue/'), q5);
   errs.push(...p.errs); await p.ctx.close();
   // Q6 owner gate
   p = await page(browser, srv, { seni: null, blue: true, outfit: 'blue' });
@@ -96,6 +96,16 @@ const sub = (u, s) => String(u || '').replace(/^.*?assets\//, 'assets/').include
   const q7 = await oyen(p); q7.fit = await p.evaluate(() => { const r = document.getElementById('lBubble').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; });
   await close(p); errs.push(...p.errs); await p.ctx.close();
   ok('Q7 A05 portrait: the blue popup fits the screen', q7.scene === 'oyen-elus' && q7.fit, q7);
+  // Q9 Ajak main
+  p = await page(browser, srv);
+  const m1 = await oyen(p); const pink = await p.evaluate(() => [...document.querySelectorAll('#lChoices button')].map(b => b.dataset.act));
+  await close(p); errs.push(...p.errs); await p.ctx.close();
+  p = await page(browser, srv, { outfit: 'blue' });
+  const m2 = await oyen(p); const blue = await p.evaluate(() => [...document.querySelectorAll('#lChoices button')].map(b => b.dataset.act));
+  const dead = await p.evaluate(async () => { const r = []; for (const b of document.querySelectorAll('#lChoices button')) if (!b.dataset.act) r.push(b.textContent); return r; });
+  await close(p); errs.push(...p.errs); await p.ctx.close();
+  ok('Q9 Ajak main only with its clip for the outfit: Pink shows it, blue hides it (elus stays)',
+    m1.scene === 'oyen-elus' && pink.includes('main') && m2.scene === 'oyen-elus' && !blue.includes('main') && blue.includes('elus') && dead.length === 0, { pink, blue });
   ok('Q8 no page errors / 404s', errs.length === 0, errs.slice(0, 6));
   fs.writeFileSync(OUT + 'hasil.json', JSON.stringify({ when: new Date().toISOString(), results }, null, 1));
   const n = results.filter(r => r.pass).length; console.log(`\n${n}/${results.length} passed`);

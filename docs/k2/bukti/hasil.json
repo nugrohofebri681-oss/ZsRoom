@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T13:48:38.229Z",
+ "when": "2026-12-13T14:28:48.812Z",
  "results": [
   {
    "name": "Q1 Pink original: oyen-elus from original/, portraits from ui/zila-",
@@ -8,7 +8,7 @@
     "outfit": "original",
     "scene": "oyen-elus",
     "page": "adegan",
-    "src": "http://localhost:42775/assets/popup/oyen-elus/original/idle-00.webp",
+    "src": "http://localhost:37397/assets/popup/oyen-elus/original/idle-00.webp",
     "btn": [
      "elus",
      "main",
@@ -24,13 +24,13 @@
    }
   },
   {
-   "name": "Q2 blue without blue art: original Oyen popup (no K1 scene), no portrait, no request for Pink popup frames or portraits",
+   "name": "Q2 maroon (no K2 art): original Oyen popup (no K1 scene), no portrait, no request for Pink popup frames or portraits",
    "pass": true,
    "info": {
-    "outfit": "blue",
+    "outfit": "maroon",
     "scene": null,
     "page": "cat",
-    "src": "http://localhost:42775/assets/kamar/lemari-aktivitas-cat-0.webp",
+    "src": "http://localhost:37397/assets/kamar/lemari-aktivitas-cat-0.webp",
     "btn": [
      "Kasih camilan (3)",
      "Elus kepalanya",
@@ -48,14 +48,14 @@
    }
   },
   {
-   "name": "Q3 blue with blue art (fixture): oyen-elus plays from the blue dir, portraits from the blue set (girang -> ketawa, penasaran/capek -> core face of the same outfit)",
+   "name": "Q3 blue with the real blue art: oyen-elus plays from oyen-elus/blue/, portraits (fixture) from the blue set (girang -> ketawa, penasaran/capek -> core face of the same outfit)",
    "pass": true,
    "info": {
     "b": {
      "scene": "oyen-elus",
-     "src": "popup/oyen-main/original/idle-00.webp"
+     "src": "popup/oyen-elus/blue/idle-00.webp"
     },
-    "bElus": "popup/oyen-main/original/main-06.webp",
+    "bElus": "popup/oyen-elus/blue/elus-06.webp",
     "faces": [
      "potret/zila-senang.webp",
      "potret/zila-ketawa.webp",
@@ -85,11 +85,11 @@
     "outfit": "blue",
     "scene": "oyen-elus",
     "page": "adegan",
-    "src": "http://localhost:42775/assets/popup/oyen-main/original/idle-00.webp",
+    "src": "http://localhost:37397/assets/popup/oyen-elus/blue/idle-00.webp",
     "btn": [
      "elus",
-     "main",
-     "kasih-camilan"
+     "kasih-camilan",
+     "ngobrol"
     ]
    }
   },
@@ -101,7 +101,7 @@
      "outfit": "blue",
      "scene": null,
      "page": "cat",
-     "src": "http://localhost:42775/assets/kamar/lemari-aktivitas-cat-0.webp",
+     "src": "http://localhost:37397/assets/kamar/lemari-aktivitas-cat-0.webp",
      "btn": [
       "Kasih camilan (3)",
       "Elus kepalanya",
@@ -113,11 +113,11 @@
      "outfit": "blue",
      "scene": "oyen-elus",
      "page": "adegan",
-     "src": "http://localhost:42775/assets/popup/oyen-main/original/idle-00.webp",
+     "src": "http://localhost:37397/assets/popup/oyen-elus/blue/idle-00.webp",
      "btn": [
       "elus",
-      "main",
-      "kasih-camilan"
+      "kasih-camilan",
+      "ngobrol"
      ],
      "face": "assets/potret/zila-senang.webp"
     }
@@ -130,13 +130,30 @@
     "outfit": "blue",
     "scene": "oyen-elus",
     "page": "adegan",
-    "src": "http://localhost:42775/assets/popup/oyen-main/original/idle-00.webp",
+    "src": "http://localhost:37397/assets/popup/oyen-elus/blue/idle-00.webp",
     "btn": [
      "elus",
-     "main",
-     "kasih-camilan"
+     "kasih-camilan",
+     "ngobrol"
     ],
     "fit": true
+   }
+  },
+  {
+   "name": "Q9 Ajak main only with its clip for the outfit: Pink shows it, blue hides it (elus stays)",
+   "pass": true,
+   "info": {
+    "pink": [
+     "elus",
+     "main",
+     "kasih-camilan",
+     "ngobrol"
+    ],
+    "blue": [
+     "elus",
+     "kasih-camilan",
+     "ngobrol"
+    ]
    }
   },
   {

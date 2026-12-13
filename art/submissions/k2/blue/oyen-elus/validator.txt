@@ -1,0 +1,4 @@
+oyen-elus
+  sheet art/submissions/k2/blue/oyen-elus/review-oyen-elus-original.jpg
+  sheet art/submissions/k2/blue/oyen-elus/review-oyen-elus-blue.jpg
+1 scene(s), 0 hard failure(s), 0 note(s) for the visual review

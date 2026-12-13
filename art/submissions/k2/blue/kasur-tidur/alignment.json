@@ -1,0 +1,290 @@
+{
+  "idle-00.webp": {
+    "registeredFromPink": [
+      136,
+      53,
+      823,
+      702
+    ],
+    "blueBounds": [
+      135,
+      53,
+      823,
+      702
+    ],
+    "rawCrop": [
+      301,
+      285
+    ]
+  },
+  "idle-01.webp": {
+    "registeredFromPink": [
+      138,
+      57,
+      822,
+      702
+    ],
+    "blueBounds": [
+      137,
+      57,
+      823,
+      702
+    ],
+    "rawCrop": [
+      301,
+      283
+    ]
+  },
+  "idle-tidur-00.webp": {
+    "registeredFromPink": [
+      136,
+      90,
+      826,
+      701
+    ],
+    "blueBounds": [
+      135,
+      89,
+      827,
+      702
+    ],
+    "rawCrop": [
+      302,
+      269
+    ]
+  },
+  "idle-tidur-01.webp": {
+    "registeredFromPink": [
+      138,
+      96,
+      822,
+      702
+    ],
+    "blueBounds": [
+      137,
+      95,
+      823,
+      703
+    ],
+    "rawCrop": [
+      300,
+      266
+    ]
+  },
+  "tidur-00.webp": {
+    "registeredFromPink": [
+      138,
+      55,
+      822,
+      701
+    ],
+    "blueBounds": [
+      137,
+      54,
+      823,
+      702
+    ],
+    "rawCrop": [
+      302,
+      283
+    ]
+  },
+  "tidur-01.webp": {
+    "registeredFromPink": [
+      136,
+      105,
+      826,
+      701
+    ],
+    "blueBounds": [
+      135,
+      105,
+      827,
+      702
+    ],
+    "rawCrop": [
+      303,
+      261
+    ]
+  },
+  "tidur-02.webp": {
+    "registeredFromPink": [
+      138,
+      78,
+      822,
+      701
+    ],
+    "blueBounds": [
+      138,
+      77,
+      823,
+      702
+    ],
+    "rawCrop": [
+      300,
+      273
+    ]
+  },
+  "tidur-03.webp": {
+    "registeredFromPink": [
+      138,
+      69,
+      822,
+      702
+    ],
+    "blueBounds": [
+      137,
+      69,
+      823,
+      703
+    ],
+    "rawCrop": [
+      301,
+      279
+    ]
+  },
+  "bangun-00.webp": {
+    "registeredFromPink": [
+      138,
+      96,
+      822,
+      702
+    ],
+    "blueBounds": [
+      137,
+      95,
+      823,
+      703
+    ],
+    "rawCrop": [
+      301,
+      267
+    ]
+  },
+  "bangun-01.webp": {
+    "registeredFromPink": [
+      138,
+      96,
+      821,
+      702
+    ],
+    "blueBounds": [
+      137,
+      95,
+      822,
+      703
+    ],
+    "rawCrop": [
+      302,
+      268
+    ]
+  },
+  "bangun-02.webp": {
+    "registeredFromPink": [
+      136,
+      66,
+      826,
+      701
+    ],
+    "blueBounds": [
+      135,
+      66,
+      827,
+      702
+    ],
+    "rawCrop": [
+      302,
+      280
+    ]
+  },
+  "bangun-03.webp": {
+    "registeredFromPink": [
+      138,
+      90,
+      822,
+      701
+    ],
+    "blueBounds": [
+      137,
+      90,
+      823,
+      702
+    ],
+    "rawCrop": [
+      300,
+      268
+    ]
+  },
+  "bangun-04.webp": {
+    "registeredFromPink": [
+      136,
+      62,
+      823,
+      701
+    ],
+    "blueBounds": [
+      135,
+      62,
+      823,
+      702
+    ],
+    "rawCrop": [
+      301,
+      283
+    ]
+  },
+  "bangun-04b.webp": {
+    "registeredFromPink": [
+      140,
+      67,
+      818,
+      698
+    ],
+    "blueBounds": [
+      139,
+      65,
+      820,
+      700
+    ],
+    "rawCrop": [
+      1046,
+      967
+    ]
+  },
+  "bangun-05.webp": {
+    "registeredFromPink": [
+      138,
+      48,
+      821,
+      702
+    ],
+    "blueBounds": [
+      137,
+      48,
+      822,
+      703
+    ],
+    "rawCrop": [
+      302,
+      289
+    ]
+  },
+  "bangun-06.webp": {
+    "registeredFromPink": [
+      136,
+      46,
+      823,
+      701
+    ],
+    "blueBounds": [
+      135,
+      46,
+      823,
+      702
+    ],
+    "rawCrop": [
+      303,
+      290
+    ]
+  }
+}

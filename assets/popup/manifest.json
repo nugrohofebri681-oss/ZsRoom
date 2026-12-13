@@ -1183,6 +1183,66 @@
           }
         }
       }
+    },
+    "jurnal-tulis": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-jurnal-tulis",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@selesai": {
+          "ms": 900,
+          "ulang": true
+        },
+        "tulis": {
+          "ms": [
+            230,
+            280,
+            380,
+            400,
+            350,
+            360,
+            450
+          ],
+          "kunci": 4,
+          "ubah": 1450
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/jurnal-tulis/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@selesai": [
+              "idle-selesai-00.webp",
+              "idle-selesai-00.webp"
+            ],
+            "tulis": [
+              "tulis-00.webp",
+              "tulis-01.webp",
+              "tulis-02.webp",
+              "tulis-03.webp",
+              "tulis-04.webp",
+              "tulis-05.webp",
+              "idle-selesai-00.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

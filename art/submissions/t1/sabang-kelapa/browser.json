@@ -1,0 +1,104 @@
+[
+  {
+    "device": "desktop",
+    "rect": [
+      315,
+      160.5,
+      965,
+      639.5
+    ],
+    "resources": {
+      "idle-01.webp": 200,
+      "idle-00.webp": 200,
+      "minum-01.webp": 200,
+      "minum-02.webp": 200,
+      "minum-00.webp": 200,
+      "minum-03.webp": 200,
+      "minum-04.webp": 200,
+      "minum-05.webp": 200
+    },
+    "selectedActualCoconutRoute": true,
+    "cue": 800,
+    "observedCue": 850,
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp"
+    ],
+    "sips": 3,
+    "escapeBeforeCue": true,
+    "unreviewedDrinkFallback": true,
+    "playerGate": true
+  },
+  {
+    "device": "android-portrait",
+    "rect": [
+      18,
+      178.5,
+      342,
+      621.5
+    ],
+    "resources": {
+      "idle-01.webp": 200,
+      "idle-00.webp": 200,
+      "minum-01.webp": 200,
+      "minum-02.webp": 200,
+      "minum-03.webp": 200,
+      "minum-00.webp": 200,
+      "minum-04.webp": 200,
+      "minum-05.webp": 200
+    },
+    "selectedActualCoconutRoute": true,
+    "cue": 800,
+    "observedCue": 800,
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp"
+    ],
+    "sips": 3,
+    "escapeBeforeCue": true,
+    "unreviewedDrinkFallback": true,
+    "playerGate": true
+  },
+  {
+    "device": "android-landscape",
+    "rect": [
+      40,
+      18.078125,
+      760,
+      341.921875
+    ],
+    "resources": {
+      "minum-00.webp": 200,
+      "idle-00.webp": 200,
+      "idle-01.webp": 200,
+      "minum-01.webp": 200,
+      "minum-02.webp": 200,
+      "minum-03.webp": 200,
+      "minum-04.webp": 200,
+      "minum-05.webp": 200
+    },
+    "selectedActualCoconutRoute": true,
+    "cue": 800,
+    "observedCue": 800,
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-05.webp"
+    ],
+    "sips": 3,
+    "escapeBeforeCue": true,
+    "unreviewedDrinkFallback": true,
+    "playerGate": true
+  }
+]

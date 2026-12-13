@@ -523,5 +523,57 @@
       "sheet": "hampir.png",
       "sheetCell": "H:7"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "jilat-penuh-00.webp": {
+        "beforeBBox": [
+          198,
+          57,
+          764,
+          702
+        ],
+        "afterBBox": [
+          200,
+          59,
+          762,
+          701
+        ],
+        "nativeSourceBoundsInCell": [
+          80,
+          19,
+          822,
+          865
+        ],
+        "silhouetteIoU": 0.971,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      },
+      "jilat-hampir-06.webp": {
+        "beforeBBox": [
+          195,
+          57,
+          762,
+          703
+        ],
+        "afterBBox": [
+          197,
+          59,
+          761,
+          702
+        ],
+        "nativeSourceBoundsInCell": [
+          84,
+          20,
+          824,
+          865
+        ],
+        "silhouetteIoU": 0.964,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

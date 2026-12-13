@@ -24,3 +24,9 @@ Setiap aksi 1.800 ms. Kontak utama ada pada cel indeks 4, dalam interval 865–1
 Untuk review langsung, buka `index.html?seni=review`, outfit Pink original, lalu gunakan **Jilat** pada King Cone sampai habis. Perlakuan isi dan ekspresi ditinjau dalam video dan shell asli. Ada variasi kecil garis poni, tundukan kepala, dan lebar manset antarcel terlukis. Perpindahan dari sebagian ke hampir habis terjadi saat idle baru mulai. Claude masih perlu menilai apakah perpindahan itu terlalu kentara.
 
 Tahap penuh memiliki cel kedip ImageGen 120 ms setelah 2200 ms idle. [Sumber kedip](blink-source.png) dan [bukti Android](android-idle-blink.png) tersedia.
+
+## Revisi acting untuk review
+
+Antisipasi penuh memakai mata membesar, alis naik dan mulut terbuka sesaat. Setelah gigitan terakhir, senyum miring dan kedip sebelah memberi rasa jahil. Tangan tetap kosong pada reaksi akhir dan waffle digigit hanya pada tahap hampir.
+
+[Perbandingan sebelum dan sesudah](expressive-before-after.png) · [Asli editing ImageGen](expressive-source.png). Cel yang direvisi adalah `jilat-penuh-00.webp`, `jilat-hampir-06.webp`. Setiap pengganti diekspor dari ilustrasi utuh. Jenis klip, durasi, cue dan frame kontak yang mengubah state mengikuti kontrak lama. Validator dan playback diulang pada desktop dan emulasi Android portrait serta landscape. Penilaian artistik dan approval tetap pada Claude dan pemilik.

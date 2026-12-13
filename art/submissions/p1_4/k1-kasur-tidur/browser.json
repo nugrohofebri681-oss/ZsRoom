@@ -1,0 +1,137 @@
+[
+  {
+    "device": "desktop",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tidur",
+        "seen": [
+          "tidur-00.webp",
+          "tidur-01.webp",
+          "tidur-02.webp",
+          "tidur-03.webp",
+          "tidur-04.webp",
+          "idle-tidur-00.webp",
+          "idle-tidur-01.webp"
+        ],
+        "cue": 1900,
+        "observedCue": 1946,
+        "ending": "idle-tidur-01.webp"
+      },
+      {
+        "clip": "bangun",
+        "seen": [
+          "bangun-00.webp",
+          "bangun-01.webp",
+          "bangun-02.webp",
+          "bangun-03.webp",
+          "bangun-04.webp",
+          "bangun-05.webp",
+          "bangun-06.webp"
+        ],
+        "cue": 1920,
+        "observedCue": 1951,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tidur",
+        "seen": [
+          "tidur-00.webp",
+          "tidur-01.webp",
+          "tidur-02.webp",
+          "tidur-03.webp",
+          "tidur-04.webp",
+          "idle-tidur-00.webp",
+          "idle-tidur-01.webp"
+        ],
+        "cue": 1900,
+        "observedCue": 1909,
+        "ending": "idle-tidur-01.webp"
+      },
+      {
+        "clip": "bangun",
+        "seen": [
+          "bangun-00.webp",
+          "bangun-01.webp",
+          "bangun-02.webp",
+          "bangun-03.webp",
+          "bangun-04.webp",
+          "bangun-05.webp",
+          "bangun-06.webp"
+        ],
+        "cue": 1920,
+        "observedCue": 1934,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      199.5,
+      342,
+      600.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tidur",
+        "seen": [
+          "tidur-00.webp",
+          "tidur-01.webp",
+          "tidur-02.webp",
+          "tidur-03.webp",
+          "tidur-04.webp",
+          "idle-tidur-00.webp",
+          "idle-tidur-01.webp"
+        ],
+        "cue": 1900,
+        "observedCue": 1902,
+        "ending": "idle-tidur-01.webp"
+      },
+      {
+        "clip": "bangun",
+        "seen": [
+          "bangun-00.webp",
+          "bangun-01.webp",
+          "bangun-02.webp",
+          "bangun-03.webp",
+          "bangun-04.webp",
+          "bangun-05.webp",
+          "bangun-06.webp"
+        ],
+        "cue": 1920,
+        "observedCue": 1933,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

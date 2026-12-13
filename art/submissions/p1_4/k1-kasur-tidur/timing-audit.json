@@ -1,0 +1,318 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "idle@tidur": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "tidur": {
+      "ms": [
+        240,
+        310,
+        330,
+        350,
+        400,
+        450,
+        520
+      ],
+      "kunci": 5,
+      "ubah": 1900
+    },
+    "bangun": {
+      "ms": [
+        280,
+        310,
+        320,
+        370,
+        380,
+        340,
+        390
+      ],
+      "kunci": 4,
+      "ubah": 1920
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        6,
+        19,
+        309,
+        305
+      ],
+      "renderBounds": [
+        136,
+        53,
+        823,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        5,
+        21,
+        307,
+        305
+      ],
+      "renderBounds": [
+        138,
+        57,
+        822,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "idle-tidur-00.webp": {
+      "cropInGridCell": [
+        1,
+        32,
+        305,
+        301
+      ],
+      "renderBounds": [
+        136,
+        90,
+        826,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "idle-tidur-01.webp": {
+      "cropInGridCell": [
+        7,
+        30,
+        309,
+        297
+      ],
+      "renderBounds": [
+        138,
+        96,
+        822,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    },
+    "tidur-00.webp": {
+      "cropInGridCell": [
+        3,
+        21,
+        305,
+        306
+      ],
+      "renderBounds": [
+        138,
+        55,
+        822,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "tidur-01.webp": {
+      "cropInGridCell": [
+        0,
+        43,
+        304,
+        306
+      ],
+      "renderBounds": [
+        136,
+        105,
+        826,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "tidur-02.webp": {
+      "cropInGridCell": [
+        7,
+        26,
+        309,
+        301
+      ],
+      "renderBounds": [
+        138,
+        78,
+        822,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "tidur-03.webp": {
+      "cropInGridCell": [
+        5,
+        22,
+        307,
+        301
+      ],
+      "renderBounds": [
+        138,
+        69,
+        822,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "tidur-04.webp": {
+      "cropInGridCell": [
+        3,
+        25,
+        305,
+        301
+      ],
+      "renderBounds": [
+        138,
+        74,
+        822,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "bangun-00.webp": {
+      "cropInGridCell": [
+        5,
+        30,
+        307,
+        297
+      ],
+      "renderBounds": [
+        138,
+        96,
+        822,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:9"
+    },
+    "bangun-01.webp": {
+      "cropInGridCell": [
+        4,
+        30,
+        305,
+        297
+      ],
+      "renderBounds": [
+        138,
+        96,
+        821,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:10"
+    },
+    "bangun-02.webp": {
+      "cropInGridCell": [
+        1,
+        17,
+        305,
+        297
+      ],
+      "renderBounds": [
+        136,
+        66,
+        826,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:11"
+    },
+    "bangun-03.webp": {
+      "cropInGridCell": [
+        7,
+        27,
+        309,
+        296
+      ],
+      "renderBounds": [
+        138,
+        90,
+        822,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:12"
+    },
+    "bangun-04.webp": {
+      "cropInGridCell": [
+        5,
+        14,
+        308,
+        296
+      ],
+      "renderBounds": [
+        136,
+        62,
+        823,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:13"
+    },
+    "bangun-05.webp": {
+      "cropInGridCell": [
+        4,
+        8,
+        305,
+        296
+      ],
+      "renderBounds": [
+        138,
+        48,
+        821,
+        702
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:14"
+    },
+    "bangun-06.webp": {
+      "cropInGridCell": [
+        1,
+        7,
+        304,
+        296
+      ],
+      "renderBounds": [
+        136,
+        46,
+        823,
+        701
+      ],
+      "scale": 2.26644,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:15"
+    }
+  }
+}

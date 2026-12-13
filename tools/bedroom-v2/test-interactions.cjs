@@ -36,8 +36,10 @@ const EXPECT = {
     window.__sil = () => {   // the player alone on a cleared canvas: feet line, head top, height (world px = canvas px at 1x)
       const v = ZR.view; X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.restore();
       X.save(); X.setTransform(v.scale || 1, 0, 0, v.scale || 1, -(v.camX || 0) * (v.scale || 1), -(v.camY || 0) * (v.scale || 1)); drawPlayer(); X.restore();
+      // only a column around her: room props drawn in the player's depth pass (the treat jar, placed items) are not her
+      const sc = v.scale || 1, px = (P.x - (v.camX || 0)) * sc, x0 = Math.max(0, Math.round(px - 110 * sc)), x1 = Math.min(C.width, Math.round(px + 110 * sc));
       const a = X.getImageData(0, 0, C.width, C.height).data, w = C.width; let top = 1e9, bot = -1, l = 1e9, r = -1;
-      for (let i = 3; i < a.length; i += 4 * 2) if (a[i] > 160) { const y = ((i - 3) / 4 / w) | 0, x = ((i - 3) / 4) % w; if (y < top) top = y; if (y > bot) bot = y; if (x < l) l = x; if (x > r) r = x; }
+      for (let i = 3; i < a.length; i += 4 * 2) if (a[i] > 160) { const y = ((i - 3) / 4 / w) | 0, x = ((i - 3) / 4) % w; if (x < x0 || x >= x1) continue; if (y < top) top = y; if (y > bot) bot = y; if (x < l) l = x; if (x > r) r = x; }
       render(); return { top, bot, h: bot - top + 1, w: r - l + 1 };
     };
     window.__vis = () => { const out = []; for (const el of document.querySelectorAll('body *')) { if (!el.id) continue; const cs = getComputedStyle(el);

@@ -18,13 +18,12 @@
       "ms": [
         240,
         310,
-        330,
-        350,
-        400,
+        510,
+        570,
         450,
         520
       ],
-      "kunci": 5,
+      "kunci": 4,
       "ubah": 1900
     },
     "bangun": {
@@ -33,8 +32,9 @@
         310,
         320,
         370,
-        380,
-        340,
+        285,
+        190,
+        245,
         390
       ],
       "kunci": 4,
@@ -178,23 +178,6 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:5"
     },
-    "tidur-04.webp": {
-      "cropInGridCell": [
-        3,
-        25,
-        305,
-        301
-      ],
-      "renderBounds": [
-        138,
-        74,
-        822,
-        701
-      ],
-      "scale": 2.26644,
-      "sheet": "imagegen.png",
-      "sheetCell": "A:6"
-    },
     "bangun-00.webp": {
       "cropInGridCell": [
         5,
@@ -313,6 +296,44 @@
       "scale": 2.26644,
       "sheet": "imagegen.png",
       "sheetCell": "A:15"
+    },
+    "bangun-04b.webp": {
+      "source": "art/submissions/p1_4/k1-kasur-tidur/polish/bangun-04b-imagegen.png",
+      "master": "art/submissions/p1_4/k1-kasur-tidur/polish/master-bangun-04b.png",
+      "renderBounds": [
+        140,
+        67,
+        818,
+        698
+      ],
+      "cropInSource": [
+        218,
+        99,
+        1265,
+        1071
+      ]
     }
+  },
+  "polish": {
+    "archived": {
+      "tidur-04.webp": {
+        "cropInGridCell": [
+          3,
+          25,
+          305,
+          301
+        ],
+        "renderBounds": [
+          138,
+          74,
+          822,
+          701
+        ],
+        "scale": 2.26644,
+        "sheet": "imagegen.png",
+        "sheetCell": "A:6"
+      }
+    },
+    "originalArtworkPreserved": true
   }
 }

@@ -54,7 +54,7 @@
   function bukaKado(gift) {
     if (zSiap('buka-hadiah')) {
       if (gift.cond === 'dibuka') return false;
-      return !!zBuka('buka-hadiah', { title: 'Buka kado kecil', expr: 'penasaran', line: 'Emmm.. isinya apa yaa? Digoyang dulu.. bunyi ga?',
+      return !!zBuka('buka-hadiah', { tahap: () => (ZTas.cari(gift.uid) || gift).cond === 'dibuka' ? 'dibuka' : null, title: 'Buka kado kecil', expr: 'penasaran', line: 'Emmm.. isinya apa yaa? Digoyang dulu.. bunyi ga?',
         aksi: [{ id: 'buka', label: 'Buka', primary: true, fn: zRun }, { id: 'nanti', label: 'Nanti aja', fn: a => a.tutup('batal') }] });
     }
     if (!ZSeni.boleh('buka-kado')) {                      // short form: same state change, a line, a sound

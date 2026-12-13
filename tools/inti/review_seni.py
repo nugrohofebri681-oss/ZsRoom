@@ -65,7 +65,7 @@ def check_scene(sid, sc, out, fails, notes):
                         notes.append(f'{sid}/{o}/{ph}: a frame shorter than 40 ms will be skipped on 30 fps phones')
                 if sc.get('item') != 'dalam-frame':
                     fails.append(f'{sid}: "klip" scenes are whole frames: item must be "dalam-frame"')
-                if ph != 'idle' and not 2 <= len(files) <= 48:
+                if ph.split('@')[0] != 'idle' and not 2 <= len(files) <= 48:
                     fails.append(f'{sid}/{o}/{ph}: {len(files)} frames (2-48 per clip)')
             else:
                 if ph != 'idle' and not 6 <= len(files) <= 12:

@@ -340,6 +340,10 @@
      ],
      "kunci": 5,
      "ubah": 1500
+    },
+    "idle@dibuka": {
+     "ms": 900,
+     "ulang": true
     }
    },
    "outfits": {
@@ -358,10 +362,14 @@
        "buka-05.webp",
        "buka-06.webp",
        "buka-07.webp"
+      ],
+      "idle@dibuka": [
+       "buka-07.webp"
       ]
      }
     }
-   }
+   },
+   "catatan": "idle@dibuka memakai ulang frame akhir buka-07 (scene config, tanpa art baru)"
   },
   "bunga-cium": {
    "status": "review",

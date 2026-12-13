@@ -26,8 +26,17 @@ const ZUI = (() => {
   // who -> expression -> url (approved art only). Example once delivered:
   //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }
   const PORTRAITS = { zila: {}, febri: {} };
+  // Policy R portraits per outfit. 'original' (Pink, #132) is built in; other outfits come from assets/potret/ui/manifest.json
+  // (K2: Codex adds "<outfit>": { dir, keys, status, approved }). An outfit without its own portraits shows none: the
+  // Pink face is never borrowed for another outfit. Owner gate per outfit: players need status lolos + approved:true.
   const POTRET = { status: 'review', approved: false, outfit: 'original', dir: 'assets/potret/ui/zila-',
     keys: ['netral', 'senang', 'antusias', 'girang', 'iseng', 'jahil', 'ketawa', 'penasaran', 'kaget', 'malu', 'kesal', 'puas', 'fokus', 'capek', 'ngantuk'] };
+  POTRET.outfits = { original: { dir: POTRET.dir, keys: POTRET.keys, get status() { return POTRET.status; }, get approved() { return POTRET.approved; } } };
+  // an outfit delivered with the 8 core faces first (AUDIT_K2_OUTFIT.md): the other keys use the nearest core face of the SAME outfit
+  const INTI = { antusias: 'senang', puas: 'senang', girang: 'ketawa', jahil: 'iseng', penasaran: 'netral', fokus: 'netral', capek: 'ngantuk', sedih: 'malu' };
+  fetch('assets/potret/ui/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+    for (const [o, v] of Object.entries((m && m.outfits) || {})) if (o !== 'original' && v && v.dir && Array.isArray(v.keys)) POTRET.outfits[o] = v;
+  }).catch(() => {});
   // the face that fits a spoken line (RPG dialog / barks): a small keyword table, not an emotion engine. The first rule
   // that matches wins; no match keeps the caller's default (mood, scene). Bible §5 vocabulary.
   const EXPR_DARI = [
@@ -44,9 +53,10 @@ const ZUI = (() => {
     const own = PORTRAITS[who] || {}; if (own[expr] || own.netral) return own[expr] || own.netral;
     if (who !== 'zila') return null;
     const seni = typeof ZSeni === 'object' ? ZSeni : null;
-    if (!((POTRET.status === 'lolos' && POTRET.approved === true) || (seni && seni.mode !== 'pemain'))) return null;
-    if ((seni ? seni.outfit() : 'original') !== POTRET.outfit) return null;
-    return POTRET.dir + (POTRET.keys.includes(expr) ? expr : 'netral') + '.webp';
+    const o = POTRET.outfits[seni ? seni.outfit() : 'original'];
+    if (!o || !((o.status === 'lolos' && o.approved === true) || (seni && seni.mode !== 'pemain' && (o.status === 'review' || o.status === 'lolos')))) return null;
+    const k = o.keys.includes(expr) ? expr : o.keys.includes(INTI[expr]) ? INTI[expr] : 'netral';
+    return o.dir + k + '.webp';
   }
 
   // ------------------------------------------------------------ icons

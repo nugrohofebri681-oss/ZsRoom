@@ -1,0 +1,4 @@
+{
+  "_catatan": "Potret dialog per outfit (K2). 'original' (Pink, #132) ada di kamar/ui.js. Outfit lain ditambahkan Codex: \"<outfit>\": { \"dir\": \"assets/potret/ui/<outfit>/zila-\", \"keys\": [8 ekspresi inti dulu], \"status\": \"review\", \"approved\": false }. Approval hanya oleh pemilik. Lihat docs/k2/BRIEF_K2_PILOT_BLUE.md.",
+  "outfits": {}
+}

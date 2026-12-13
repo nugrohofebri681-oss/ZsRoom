@@ -1,0 +1,161 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1700,
+        130
+      ],
+      "ulang": true
+    },
+    "cium": {
+      "ms": [
+        240,
+        290,
+        400,
+        430,
+        300,
+        340
+      ],
+      "kunci": 2,
+      "ubah": 650
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        46,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        222,
+        54,
+        737,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        46,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        222,
+        54,
+        737,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "cium-00.webp": {
+      "cropInGridCell": [
+        46,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        223,
+        54,
+        737,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "cium-01.webp": {
+      "cropInGridCell": [
+        47,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        224,
+        54,
+        736,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "cium-02.webp": {
+      "cropInGridCell": [
+        47,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        223,
+        54,
+        736,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "cium-03.webp": {
+      "cropInGridCell": [
+        46,
+        10,
+        384,
+        432
+      ],
+      "renderBounds": [
+        222,
+        54,
+        737,
+        697
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "cium-04.webp": {
+      "cropInGridCell": [
+        47,
+        10,
+        384,
+        432
+      ],
+      "renderBounds": [
+        224,
+        54,
+        736,
+        697
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "cium-05.webp": {
+      "cropInGridCell": [
+        47,
+        11,
+        384,
+        432
+      ],
+      "renderBounds": [
+        224,
+        54,
+        737,
+        695
+      ],
+      "scale": 1.52019,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    }
+  }
+}

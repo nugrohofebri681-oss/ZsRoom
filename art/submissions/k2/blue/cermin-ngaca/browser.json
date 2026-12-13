@@ -1,0 +1,74 @@
+[
+  {
+    "device": "desktop",
+    "logs": [
+      [
+        "ngaca-00.webp",
+        "ngaca-01.webp",
+        "ngaca-02.webp",
+        "ngaca-03.webp",
+        "ngaca-04.webp",
+        "ngaca-05.webp",
+        "ngaca-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 315,
+      "y": 159.5,
+      "width": 650,
+      "height": 481
+    },
+    "role": "blue",
+    "newRuntimeFrames": 9,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  },
+  {
+    "device": "android-portrait",
+    "logs": [
+      [
+        "ngaca-00.webp",
+        "ngaca-01.webp",
+        "ngaca-02.webp",
+        "ngaca-03.webp",
+        "ngaca-04.webp",
+        "ngaca-05.webp",
+        "ngaca-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 18,
+      "y": 181.5,
+      "width": 324,
+      "height": 437
+    },
+    "role": "blue",
+    "newRuntimeFrames": 9,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  },
+  {
+    "device": "android-landscape",
+    "logs": [
+      [
+        "ngaca-00.webp",
+        "ngaca-01.webp",
+        "ngaca-02.webp",
+        "ngaca-03.webp",
+        "ngaca-04.webp",
+        "ngaca-05.webp",
+        "ngaca-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 40,
+      "y": 17.078125,
+      "width": 720,
+      "height": 325.84375
+    },
+    "role": "blue",
+    "newRuntimeFrames": 9,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  }
+]

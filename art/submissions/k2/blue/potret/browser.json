@@ -1,0 +1,68 @@
+[
+  {
+    "device": "desktop",
+    "look": [
+      "assets/potret/ui/blue/zila-netral.webp",
+      "assets/potret/ui/blue/zila-senang.webp",
+      "assets/potret/ui/blue/zila-ketawa.webp",
+      "assets/potret/ui/blue/zila-malu.webp",
+      "assets/potret/ui/blue/zila-iseng.webp",
+      "assets/potret/ui/blue/zila-kaget.webp",
+      "assets/potret/ui/blue/zila-ngantuk.webp",
+      "assets/potret/ui/blue/zila-kesal.webp"
+    ],
+    "fallback": [
+      "senang.webp",
+      "ketawa.webp",
+      "iseng.webp",
+      "netral.webp",
+      "ngantuk.webp"
+    ],
+    "rendered": 8,
+    "playerGate": true
+  },
+  {
+    "device": "android-portrait",
+    "look": [
+      "assets/potret/ui/blue/zila-netral.webp",
+      "assets/potret/ui/blue/zila-senang.webp",
+      "assets/potret/ui/blue/zila-ketawa.webp",
+      "assets/potret/ui/blue/zila-malu.webp",
+      "assets/potret/ui/blue/zila-iseng.webp",
+      "assets/potret/ui/blue/zila-kaget.webp",
+      "assets/potret/ui/blue/zila-ngantuk.webp",
+      "assets/potret/ui/blue/zila-kesal.webp"
+    ],
+    "fallback": [
+      "senang.webp",
+      "ketawa.webp",
+      "iseng.webp",
+      "netral.webp",
+      "ngantuk.webp"
+    ],
+    "rendered": 8,
+    "playerGate": true
+  },
+  {
+    "device": "android-landscape",
+    "look": [
+      "assets/potret/ui/blue/zila-netral.webp",
+      "assets/potret/ui/blue/zila-senang.webp",
+      "assets/potret/ui/blue/zila-ketawa.webp",
+      "assets/potret/ui/blue/zila-malu.webp",
+      "assets/potret/ui/blue/zila-iseng.webp",
+      "assets/potret/ui/blue/zila-kaget.webp",
+      "assets/potret/ui/blue/zila-ngantuk.webp",
+      "assets/potret/ui/blue/zila-kesal.webp"
+    ],
+    "fallback": [
+      "senang.webp",
+      "ketawa.webp",
+      "iseng.webp",
+      "netral.webp",
+      "ngantuk.webp"
+    ],
+    "rendered": 8,
+    "playerGate": true
+  }
+]

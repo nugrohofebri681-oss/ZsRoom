@@ -19,8 +19,8 @@ Semua frame sudah dilihat dalam contact sheet. Pasangan frame yang diberi catata
 
 | PR | Adegan | Catatan validator | Penilaian |
 |---|---|---|---|
-| #133 | kasur-tidur | 3: kepala turun saat menguap, rebah, dan bangun | Disengaja: menguap → merosot → berbaring, lalu menggeliat → duduk. Wajah dan ukuran kepala konsisten. |
-| #134 | oyen-elus / oyen-main | 6: kepala condong saat mengangkat mainan | Disengaja: badan condong mengikuti mainan, dan Oyen tetap kucing tuxedo yang sama. |
+| #133 | oyen-elus / oyen-main | 3: kepala condong saat mengangkat mainan | Disengaja: badan condong mengikuti mainan, dan Oyen tetap kucing tuxedo yang sama. |
+| #134 | kasur-tidur | 6: kepala turun saat menguap, rebah, dan bangun | Disengaja: menguap → merosot → berbaring, lalu menggeliat → duduk. Wajah dan ukuran kepala konsisten. |
 | #135 | meja-belajar | 1 | Disengaja: tangan ke dahi, lalu dagu di tangan. |
 | #136 | meja-rapikan | 1 | Disengaja: badan condong saat menyusun buku. |
 | #142 | meja-ketik | 2 | Disengaja: mendekat ke layar, lalu mundur berpikir. |

@@ -550,6 +550,88 @@
      }
     }
    }
+  },
+  "baca-surat": {
+   "status": "review",
+   "issue": 110,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-baca-surat",
+   "klip": {
+    "idle": {
+     "ms": [
+      1640,
+      130
+     ],
+     "ulang": true
+    },
+    "idle@dibuka": {
+     "ms": 900,
+     "ulang": true
+    },
+    "buka": {
+     "ms": [
+      240,
+      280,
+      300,
+      330,
+      310,
+      390,
+      450
+     ],
+     "kunci": 4,
+     "ubah": 1170
+    },
+    "baca": {
+     "ms": [
+      310,
+      360,
+      360,
+      420,
+      390,
+      360,
+      450
+     ],
+     "kunci": 3,
+     "ubah": 1300
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/baca-surat/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp",
+       "idle-01.webp"
+      ],
+      "idle@dibuka": [
+       "idle-dibuka-00.webp",
+       "idle-dibuka-00.webp"
+      ],
+      "buka": [
+       "buka-00.webp",
+       "buka-01.webp",
+       "buka-02.webp",
+       "buka-03.webp",
+       "buka-04.webp",
+       "buka-05.webp",
+       "idle-dibuka-00.webp"
+      ],
+      "baca": [
+       "baca-00.webp",
+       "baca-01.webp",
+       "baca-02.webp",
+       "baca-03.webp",
+       "baca-04.webp",
+       "baca-05.webp",
+       "baca-06.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

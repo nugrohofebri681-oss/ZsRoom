@@ -104,3 +104,9 @@ dc5d287cb3bc5855bc6872f23be3b246169132e9a04dc4eb44651a6415a05688  k2/blue/potret
 1c46a2f77a262a060e1e097cce631367b64827760c52293420eac303a2c40941  k2/blue/duduk/imagegen-down.png
 132895a027d71fe307ccdfa96f8619f13d2ca9ee2618d39ad05952fcf05651bc  k2/blue/duduk/imagegen-up.png
 0c266670321706717ad2647e062fe426652dec9fb57f81f6901dd9203827661f  k2/blue/duduk/up.png
+e1d34cf02904e24196ce3d6b4ab7f9da1a847f76766943ea4176cfb36c1d72ba  m1/m1-s-kosong/brown-sugar-pearl-imagegen.png
+b16e5e1b535de32a1219f98e4897d51fabb96b8c01be9c6032e057f7e4ac6f52  m1/m1-s-kosong/brown-sugar-pearl-kosong-512.png
+191d68a85cbdfc2440232b01096c725bab16b62736f08cd29e2750fdcd4cb7c6  m1/m1-s-kosong/brown-sugar-pearl@L-imagegen.png
+01a5ad4cec547c4aeb1bda0df507414e9a51a331668b6c0a6910ec3470985514  m1/m1-s-kosong/brown-sugar-pearl@L-kosong-512.png
+0bcbfbf8da7b4dc94a1f5f33bb49a53e7240301a5c73643f455e64a43a207469  m1/m1-s-kosong/mocha-shake-imagegen.png
+d32812fd63c2ca44d3d0647244a185303baa16b8a38b57f9edc66fe24113ed5c  m1/m1-s-kosong/mocha-shake-kosong-512.png

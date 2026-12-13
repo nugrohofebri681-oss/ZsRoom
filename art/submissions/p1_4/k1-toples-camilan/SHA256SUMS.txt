@@ -1,0 +1,13 @@
+28d6de25425601da4762e0775026ff27bca7ecd82883050a2b9719dfee7825c0  art/submissions/p1_4/k1-toples-camilan/README.md
+b40d297f5c3e2e6d1e43a16f4d1abcda1167e89709548d8c390f43ac89b9bddd  art/submissions/p1_4/k1-toples-camilan/browser.json
+5f863d96395a45043e912773aace322b7faed42e6810eaa6ba835cc987cc75b2  art/submissions/p1_4/k1-toples-camilan/galeri-master-dan-1x.png
+244d2ba0c561dc67e5ef49f5dc5d854f65fe9efe5a38ce96622af918e20b1a14  art/submissions/p1_4/k1-toples-camilan/imagegen-source.png
+bfaa4a97ff1ff7478e05df15f6bee94c9051e562aeeef5133bf51b3427f2eb6e  art/submissions/p1_4/k1-toples-camilan/komposit-kamar-1536.jpg
+4cbd170a5b844406ba7ede06f85165ecc2c40a37e60c4d4483806289af7e751d  art/submissions/p1_4/k1-toples-camilan/manifest.json
+09485a42278fcc8fec7dbc48f4c5bea212947933f167a15c3f41fdd04fad7e84  art/submissions/p1_4/k1-toples-camilan/master-kosong.png
+ec4291ca0ab4db0b8bc010a57cc774a84f91eab778bfb25c7b74e55cf007b883  art/submissions/p1_4/k1-toples-camilan/master-penuh.png
+568c0c57758c3463bd3b11d35a9bac2dd2e9823f91010d10e971a394535cae4a  art/submissions/p1_4/k1-toples-camilan/master-sedikit.png
+9cf1a0a1fb87d26350fc7ff1934b154072068a24bc40d92250759936b7fd8b04  art/submissions/p1_4/k1-toples-camilan/validator.txt
+2f239a8340df3f36517ad62d0cd543633fdc74df4cbd473684aa70dc36556ac5  assets/kamar/toples-camilan/kosong.webp
+6d5ee09dd3f2e1843b3f117e36322731ff66d4bbf0b1907b05c16cbf265d1456  assets/kamar/toples-camilan/penuh.webp
+d10dadf7aa88608a7637dff4a27aacd034199d5ecaaa305770e6b1071b589252  assets/kamar/toples-camilan/sedikit.webp

@@ -173,5 +173,57 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:8"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "buka-03.webp": {
+        "beforeBBox": [
+          214,
+          59,
+          746,
+          693
+        ],
+        "afterBBox": [
+          211,
+          60,
+          747,
+          691
+        ],
+        "nativeSourceBoundsInCell": [
+          88,
+          20,
+          796,
+          853
+        ],
+        "silhouetteIoU": 0.967,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      },
+      "buka-07.webp": {
+        "beforeBBox": [
+          206,
+          54,
+          753,
+          700
+        ],
+        "afterBBox": [
+          216,
+          56,
+          745,
+          698
+        ],
+        "nativeSourceBoundsInCell": [
+          74,
+          20,
+          761,
+          854
+        ],
+        "silhouetteIoU": 0.954,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

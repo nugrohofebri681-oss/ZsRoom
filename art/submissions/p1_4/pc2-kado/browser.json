@@ -6,7 +6,8 @@
     "cueMs": 1500,
     "before": "baik:0",
     "after": "dibuka:1",
-    "at": 1558,
+    "at": 1598,
+    "heartAt": 1598,
     "seen": [
       "buka-00.webp",
       "buka-01.webp",
@@ -26,7 +27,8 @@
     "cueMs": 1500,
     "before": "baik:0",
     "after": "dibuka:1",
-    "at": 1506,
+    "at": 1527,
+    "heartAt": 1527,
     "seen": [
       "buka-00.webp",
       "buka-01.webp",
@@ -47,6 +49,7 @@
     "before": "baik:0",
     "after": "dibuka:1",
     "at": 1509,
+    "heartAt": 1509,
     "seen": [
       "buka-00.webp",
       "buka-01.webp",

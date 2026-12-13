@@ -1,0 +1,193 @@
+[
+ {
+  "name": "T1 no art: the old drink card plays, no scene, no popup frame request",
+  "pass": true,
+  "info": {
+   "za": false,
+   "id": null,
+   "card": true,
+   "outfit": "casual",
+   "snack": true,
+   "title": "",
+   "line": "",
+   "imgs": 0,
+   "src": "",
+   "btn": [],
+   "teguk": null,
+   "popupReq": 0
+  }
+ },
+ {
+  "name": "T2 kedai -> talk -> kelapa muda -> the scene in the Oyen popup (one <img>), 3 sips, heart, close; jajan marked; no old card",
+  "pass": true,
+  "info": {
+   "buka": {
+    "za": true,
+    "id": "sabang-kelapa",
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Akhirnyaa.. haus kali dari tadi.",
+    "imgs": 1,
+    "src": "sabang/spot-snack.webp",
+    "btn": [
+     "teguk",
+     "selesai"
+    ],
+    "teguk": 0
+   },
+   "s1": {
+    "za": true,
+    "id": "sabang-kelapa",
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Mmm.. kelapanya dingin. Seger kali.",
+    "imgs": 1,
+    "src": "sabang/spot-snack.webp",
+    "btn": [
+     "teguk",
+     "selesai"
+    ],
+    "teguk": 1
+   },
+   "s2": {
+    "za": true,
+    "id": "sabang-kelapa",
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Kamu cobain jg syg. Manis kan?",
+    "imgs": 1,
+    "src": "sabang/spot-snack.webp",
+    "btn": [
+     "teguk",
+     "selesai"
+    ],
+    "teguk": 2
+   },
+   "s3": {
+    "za": true,
+    "id": "sabang-kelapa",
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Udah habis wkwk. Makasih yaa syg.",
+    "imgs": 1,
+    "src": "sabang/spot-snack.webp",
+    "btn": [
+     "selesai"
+    ],
+    "teguk": 3
+   },
+   "hati": 1,
+   "akhir": {
+    "za": false,
+    "id": null,
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Udah habis wkwk. Makasih yaa syg.",
+    "imgs": 1,
+    "src": "sabang/spot-snack.webp",
+    "btn": [
+     "selesai"
+    ],
+    "teguk": 3
+   },
+   "vbusy": false
+  }
+ },
+ {
+  "name": "T3 Esc mid-sip: popup closes, the sip never counted, the map is free again",
+  "pass": true,
+  "info": {
+   "busy": true,
+   "sBefore": 0,
+   "after": {
+    "za": false,
+    "id": null,
+    "card": false,
+    "outfit": "casual",
+    "snack": true,
+    "title": "MINUM SAMBIL LIHAT LAUT ♡",
+    "line": "Duduk sini dulu syg. Lautnya cantik kali.",
+    "imgs": 1,
+    "src": "sabang/aksi-pantai-drink.webp",
+    "btn": [
+     "teguk",
+     "selesai"
+    ],
+    "teguk": 0
+   },
+   "vbusy": false
+  }
+ },
+ {
+  "name": "T4 only kelapa has art: es jeruk keeps the old card",
+  "pass": true,
+  "info": {
+   "za": false,
+   "id": null,
+   "card": true,
+   "outfit": "casual",
+   "snack": true,
+   "title": "MINUM SAMBIL LIHAT LAUT ♡",
+   "line": "Duduk sini dulu syg. Lautnya cantik kali.",
+   "imgs": 1,
+   "src": "sabang/aksi-pantai-drink.webp",
+   "btn": [
+    "teguk",
+    "selesai"
+   ],
+   "teguk": 0
+  }
+ },
+ {
+  "name": "T5 beach = beach set: ZSeni.outfit() is casual on the beach (wardrobe original or blue), blue in the room; Pink art never plays on the beach",
+  "pass": true,
+  "info": {
+   "kamar": "blue",
+   "pantai": "casual",
+   "za": false,
+   "id": null,
+   "card": true,
+   "outfit": "casual",
+   "snack": true,
+   "title": "",
+   "line": "",
+   "imgs": 0,
+   "src": "",
+   "btn": [],
+   "teguk": null,
+   "pantaiBlue": "casual"
+  }
+ },
+ {
+  "name": "T6 players: review art never plays, the old card does",
+  "pass": true,
+  "info": {
+   "za": false,
+   "id": null,
+   "card": true,
+   "outfit": "casual",
+   "snack": true,
+   "title": "",
+   "line": "",
+   "imgs": 0,
+   "src": "",
+   "btn": [],
+   "teguk": null
+  }
+ },
+ {
+  "name": "T7 no page errors / 404s",
+  "pass": true,
+  "info": []
+ }
+]

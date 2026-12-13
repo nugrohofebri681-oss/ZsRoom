@@ -346,3 +346,18 @@ ZILA_LINES.k1 = {
 (function tag(o) { if (Array.isArray(o) && typeof o[0] === 'string' && typeof o[1] === 'string' && o.length === 2 && !o[1].includes(' ')) { ex(o[1], o[0]); return; } if (o && typeof o === 'object') for (const k in o) tag(o[k]); })(ZILA_LINES.k1);
 // Base object lines follow the same voice.
 if (typeof lines === 'object') Object.assign(lines, ZILA_LINES.base);
+
+// T1 (Sprint 1, #112): Sabang, a drink on the beach (inti/pantai-t1.js). Same voice as the bible: short, warm, a
+// little teasing, "syg" / "kali" / "hehe"; Febri is next to her, so "kamu" is him.
+ZILA_LINES.t1 = {
+  judul: 'MINUM SAMBIL LIHAT LAUT ♡',
+  tombol: 'Minum lagi',
+  selesai: 'Udah dulu',
+  teguk: 3,
+  buka: [['Akhirnyaa.. haus kali dari tadi.', 'senang'], ['Duduk sini dulu syg. Lautnya cantik kali.', 'senang'], ['Minum dulu yaa, baru main air lagi.', 'iseng']],
+  'sabang-kelapa': [['Mmm.. kelapanya dingin. Seger kali.', 'senang'], ['Kamu cobain jg syg. Manis kan?', 'iseng'], ['Ga usah buru-buru. Lautnya ga ke mana-mana hehe.', 'senang']],
+  'sabang-jeruk': [['Asem asem seger. Pas kali panas gini.', 'senang'], ['Camilannya kamu yg habisin yaa wkwk.', 'iseng'], ['Pelan pelan.. biar lama di sini.', 'senang']],
+  'sabang-teh': [['Hangat. Enak kali kena angin laut gini.', 'senang'], ['Hehe.. santai dulu yaa syg.', 'senang'], ['Tiup dulu.. masih panas dikit.', 'netral']],
+  teguk_: [['Mmm.. seger.', 'senang']],
+  habis: [['Udah habis wkwk. Makasih yaa syg.', 'ketawa'], ['Habis! Yuk, lanjut ke air lagi.', 'girang'], ['Seger. Udah siap jalan lagi hehe.', 'senang']],
+};

@@ -30,7 +30,10 @@ const ZSeni = (() => {
   const q = typeof location === 'object' ? new URLSearchParams(location.search).get('seni') : null;
   let mode = ['pemain', 'review', 'sementara'].includes(q) ? q : 'pemain';
   let manifest = null; const ready = fetch('assets/popup/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { manifest = m; return m; }).catch(() => null);
-  const outfit = () => (typeof L === 'object' && L.outfit) || 'original';
+  // the outfit she is DRAWN in: Jogja and Sabang draw a fixed set (Jogja the Pink walk set, Sabang the beach set
+  // 'casual' = vBeachFrames) whatever the wardrobe says; elsewhere the wardrobe (L.outfit). Scene art follows this.
+  const PETA = { jogja: 'original', sabang: 'casual' };
+  const outfit = () => (typeof currentMap === 'string' && PETA[currentMap]) || (typeof L === 'object' && L.outfit) || 'original';
   const scene = id => (manifest && manifest.scenes && manifest.scenes[id]) || null;
   const status = id => { const s = scene(id); return s ? s.status || 'review' : 'belum'; };
   const art = id => { const s = scene(id); return (s && s.outfits && s.outfits[outfit()]) || null; };

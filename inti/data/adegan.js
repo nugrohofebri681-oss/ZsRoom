@@ -29,6 +29,11 @@ const ADEGAN = {
   // manifest). Wired: lipstik, kasih-oyen, buka-hadiah, lihat-bunga (inti/kamar.js) play as soon as their art is in
   // review; until then each activity keeps its current presentation.
   aktivitas: {
+    // T1 (Sprint 1, #112): Sabang, a drink on the beach after the kedai talk, per drink she picks; beach outfit only.
+    // No art yet -> the old drink card (inti/pantai-t1.js). Brief: docs/t1/BRIEF_T1_SABANG.md
+    'sabang-kelapa': { seni: 'sabang-kelapa', klip: { aksi: 'minum' }, sfx: [[300, 'sedot']], batch: 'T1 #112' },
+    'sabang-jeruk':  { seni: 'sabang-jeruk',  klip: { aksi: 'minum' }, sfx: [[300, 'sedot']], batch: 'T1 #112' },
+    'sabang-teh':    { seni: 'sabang-teh',    klip: { aksi: 'minum' }, sfx: [[300, 'gelas']], batch: 'T1 #112' },
     // K1 (Codex PR #133-#142, Pink original): the room activities, wired in inti/kamar-k1.js from the room objects
     'oyen-elus':     { seni: 'oyen-elus', klip: { aksi: 'elus' }, sfx: [[700, 'dengkur']], batch: 'K1 #133' },
     'oyen-main':     { seni: 'oyen-main', klip: { aksi: 'main' }, sfx: [[480, 'meong']], batch: 'K1 #133' },

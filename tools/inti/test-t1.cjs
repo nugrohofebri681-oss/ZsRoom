@@ -1,0 +1,97 @@
+// T1 (Sprint 1, #112): Sabang drink scene in the Oyen popup, with the old activity card as the fallback.
+//   T1 no art (today): the kedai path ends in the old drink card, unchanged; no scene, no popup frame request
+//   T2 full path in review mode with a test fixture (real beach-outfit action art standing in, never committed as art):
+//      walk to the kedai, talk, pick kelapa muda -> the scene opens in the Oyen popup (one <img>), 3 sips, the
+//      heart, "Udah dulu" closes it; jajan is marked; no old drink card
+//   T3 Esc mid-sip closes the popup cleanly, the sip does not count; the map plays on
+//   T4 art for one drink only: picking another drink keeps the old card (no borrowed art)
+//   T5 outfit: on the beach ZSeni.outfit() is the beach set ('casual') whatever the wardrobe says; art made for Pink
+//      ('original') never plays on the beach; in the room the wardrobe outfit is unchanged
+//   T6 players (no ?seni): review art never plays -> old card
+//   T7 no page errors / 404s
+const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/t1/bukti/'); fs.mkdirSync(OUT, { recursive: true });
+const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
+// fixture: the scene for one outfit, frames = the beach set's own drink pose + the kedai spot (stand-ins)
+const scene = outfit => ({ status: 'review', approved: false, item: 'dalam-frame', kanvas: [960, 960], klip: { idle: { ms: [900], ulang: true }, minum: { ms: [180, 180, 180, 180], ubah: 400 } },
+  outfits: { [outfit]: { dir: 'assets/sabang/', frames: { idle: ['spot-snack.webp'], minum: ['aksi-pantai-drink.webp', 'spot-snack.webp', 'aksi-pantai-drink.webp', 'spot-snack.webp'] } } } });
+async function page(browser, srv, { seni = 'review', fix = null } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  if (fix) await ctx.route('**/assets/popup/manifest.json', async r => { const res = await r.fetch(), j = await res.json(); Object.assign(j.scenes, fix); r.fulfill({ response: res, json: j }); });
+  const p = await ctx.newPage(); p.ctx = ctx; p.errs = []; p.req = [];
+  p.on('request', r => p.req.push(r.url()));
+  p.on('pageerror', e => p.errs.push(e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
+  p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
+  await p.goto(srv.url + 'index.html' + (seni ? '?seni=' + seni : '')); await p.evaluate(() => localStorage.clear()); await p.reload();
+  await p.waitForFunction(() => window.ZPantaiT1 && L.ready && typeof sEnter === 'function' && V.ready, null, { timeout: 30000 }); await p.evaluate(() => ZSeni.ready); await p.waitForTimeout(800);
+  return p;
+}
+const pantai = p => p.evaluate(async () => { await sAssets; sData.met = true; sEnter(); });
+const st = p => p.evaluate(() => ({ za: ZAdegan.isOpen, id: ZAdegan.id, card: !document.getElementById('vAction').hidden, outfit: ZSeni.outfit(), snack: sData.snack,
+  title: document.getElementById('lTitle').textContent, line: document.getElementById('lSpeech').textContent, imgs: document.querySelectorAll('#lContent img').length,
+  src: ((document.querySelector('#lContent img.lFrame') || {}).src || '').replace(/^.*\/assets\//, ''), btn: [...document.querySelectorAll('#lChoices button')].map(b => b.dataset.act || b.textContent), teguk: ZAdegan.api && ZAdegan.api.s ? ZAdegan.api.s.teguk : null }));
+const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, null, { timeout: 15000 });
+const press = async (p, act) => { await p.click(`#lChoices button[data-act="${act}"]`); await p.waitForTimeout(120); await idle(p); await p.waitForTimeout(100); return st(p); };
+const tutupKartu = p => p.evaluate(() => { if (!document.getElementById('vAction').hidden) document.getElementById('vActionClose').click(); });
+const mark = (p, pilih) => p.evaluate(a => { sData.answers.snack = a; sMark('snack'); }, pilih);
+
+(async () => {
+  const srv = await serve(), browser = await chromium.launch(); const allErrs = []; let p;
+  // T1 ------------------------------------------------------------------ no art: unchanged
+  p = await page(browser, srv); await pantai(p);
+  await mark(p, 0); const t1 = await st(p); t1.popupReq = p.req.filter(u => /assets\/popup\/(?!manifest)/.test(u)).length;
+  ok('T1 no art: the old drink card plays, no scene, no popup frame request', t1.card && !t1.za && t1.snack && t1.popupReq === 0, t1);
+  await tutupKartu(p); allErrs.push(...p.errs); await p.ctx.close();
+
+  // T2 ------------------------------------------------------------------ full path with fixture art
+  p = await page(browser, srv, { fix: { 'sabang-kelapa': scene('casual') } }); await pantai(p);
+  await p.evaluate(() => { const o = sObjects.find(x => x.id === 'snack'); P.x = o.x + o.w / 2; P.y = o.y + o.h + 6; P.dir = 'up'; });
+  const lewat = []; await p.evaluate(() => interact());
+  for (let i = 0; i < 40 && await p.evaluate(() => S.active); i++) {
+    const ch = await p.$$('#sChoices button'); if (ch.length) { lewat.push('pilih'); await ch[0].click(); } else await p.evaluate(() => sAdvance());
+    await p.waitForTimeout(60);
+  }
+  await p.waitForTimeout(500);
+  const t2 = { buka: await st(p) };
+  t2.s1 = await press(p, 'teguk'); t2.s2 = await press(p, 'teguk'); t2.s3 = await press(p, 'teguk');
+  t2.hati = await p.evaluate(() => ZAdegan.stats.hati || 0);
+  t2.akhir = await press(p, 'selesai'); t2.vbusy = await p.evaluate(() => vBusy());
+  ok('T2 kedai -> talk -> kelapa muda -> the scene in the Oyen popup (one <img>), 3 sips, heart, close; jajan marked; no old card',
+    lewat.length >= 1 && t2.buka.za && t2.buka.id === 'sabang-kelapa' && t2.buka.imgs === 1 && /^sabang\//.test(t2.buka.src) && /LAUT/.test(t2.buka.title) && !t2.buka.card && t2.buka.snack &&
+    JSON.stringify(t2.buka.btn) === '["teguk","selesai"]' && t2.s1.teguk === 1 && t2.s2.teguk === 2 && JSON.stringify(t2.s3.btn) === '["selesai"]' && t2.hati >= 1 &&
+    !t2.akhir.za && !t2.akhir.card && !t2.vbusy, t2);
+  // T3 -------------------------------------------------------------- Esc mid-sip
+  await mark(p, 0); await p.waitForTimeout(300);
+  await p.click('#lChoices button[data-act="teguk"]'); await p.waitForTimeout(150);
+  const busy = await p.evaluate(() => ZAdegan.api.sibuk), sBefore = await p.evaluate(() => ZAdegan.api.s.teguk);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  const t3 = { busy, sBefore, after: await st(p), vbusy: await p.evaluate(() => vBusy()) };
+  ok('T3 Esc mid-sip: popup closes, the sip never counted, the map is free again', t3.busy && t3.sBefore === 0 && !t3.after.za && !t3.after.card && !t3.vbusy, t3);
+  // T4 ---------------------------------------------------------------- another drink: no borrowed art
+  await mark(p, 1); const t4 = await st(p); await tutupKartu(p);
+  ok('T4 only kelapa has art: es jeruk keeps the old card', t4.card && !t4.za, t4);
+  allErrs.push(...p.errs); await p.ctx.close();
+
+  // T5 ------------------------------------------------------------------ outfit
+  p = await page(browser, srv, { fix: { 'sabang-kelapa': scene('original') } });
+  await p.evaluate(() => { L.outfit = 'blue'; }); const kamar = await p.evaluate(() => ZSeni.outfit());
+  await p.evaluate(() => { L.outfit = 'original'; }); await pantai(p);
+  const t5 = { kamar, pantai: await p.evaluate(() => ZSeni.outfit()) }; await mark(p, 0); Object.assign(t5, await st(p)); await tutupKartu(p);
+  await p.evaluate(() => { L.outfit = 'blue'; }); t5.pantaiBlue = await p.evaluate(() => ZSeni.outfit());
+  ok('T5 beach = beach set: ZSeni.outfit() is casual on the beach (wardrobe original or blue), blue in the room; Pink art never plays on the beach',
+    t5.kamar === 'blue' && t5.pantai === 'casual' && t5.pantaiBlue === 'casual' && t5.card && !t5.za, t5);
+  allErrs.push(...p.errs); await p.ctx.close();
+
+  // T6 ------------------------------------------------------------------ players
+  p = await page(browser, srv, { seni: null, fix: { 'sabang-kelapa': scene('casual') } }); await pantai(p);
+  await mark(p, 0); const t6 = await st(p); await tutupKartu(p);
+  ok('T6 players: review art never plays, the old card does', t6.card && !t6.za, t6);
+  allErrs.push(...p.errs); await p.ctx.close();
+
+  ok('T7 no page errors / 404s', allErrs.length === 0, allErrs.slice(0, 5));
+  await browser.close();
+  fs.writeFileSync(OUT + 'hasil.json', JSON.stringify(results, null, 1));
+  console.log(results.filter(r => r.pass).length + '/' + results.length + ' PASS');
+  process.exit(results.every(r => r.pass) ? 0 : 1);
+})();

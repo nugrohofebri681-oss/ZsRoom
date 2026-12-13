@@ -1,0 +1,92 @@
+[
+  {
+    "device": "desktop",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tulis",
+        "seen": [
+          "tulis-00.webp",
+          "tulis-01.webp",
+          "tulis-02.webp",
+          "tulis-03.webp",
+          "tulis-04.webp",
+          "tulis-05.webp",
+          "idle-selesai-00.webp"
+        ],
+        "cue": 1450,
+        "observedCue": 1466,
+        "ending": "idle-selesai-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tulis",
+        "seen": [
+          "tulis-00.webp",
+          "tulis-01.webp",
+          "tulis-02.webp",
+          "tulis-03.webp",
+          "tulis-04.webp",
+          "tulis-05.webp",
+          "idle-selesai-00.webp"
+        ],
+        "cue": 1450,
+        "observedCue": 1464,
+        "ending": "idle-selesai-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "tulis",
+        "seen": [
+          "tulis-00.webp",
+          "tulis-01.webp",
+          "tulis-02.webp",
+          "tulis-03.webp",
+          "tulis-04.webp",
+          "tulis-05.webp",
+          "idle-selesai-00.webp"
+        ],
+        "cue": 1450,
+        "observedCue": 1454,
+        "ending": "idle-selesai-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

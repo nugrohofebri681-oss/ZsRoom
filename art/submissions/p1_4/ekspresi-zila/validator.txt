@@ -1,0 +1,1 @@
+15 Policy R keys map to ZUI, one 512×512 RGBA canvas and alpha silhouette. WebP lossless pixel equivalence. Six archived PNG masters preserved byte-for-byte.

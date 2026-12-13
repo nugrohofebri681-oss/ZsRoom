@@ -6,6 +6,9 @@
 // S3 size L: "<id>@L" is used for L, the M pack never stands in for L (other cup), M keeps the M pack
 // S4 a product without stage art returns null (the level-canvas stand-in draws, nothing breaks)
 // S5 build_kondisi.py: a second pack cannot silently overwrite a stage already present
+// S6 production registry (the builder output, not a fixture): M1-S art for every role and stage, M and L separate files on
+//    disk with the product canvas; sundae empty = its own bowl; straw drinks' empty = neutral cup until their own exists
+// S7 empty packaging: a product's own 'kosong' picture always wins over the neutral cup on table / bag / catalog
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const ROOT = path.join(__dirname, '../..');
 global.window = global; global.Image = function () {}; global.document = { createElement: () => ({ getContext: () => ({}) }) };
@@ -29,7 +32,23 @@ const s3 = { M: A.kondisi('brown-sugar-pearl', 'table', 0.5, 'M'), L: A.kondisi(
   pmL: A.kondisi('pearl-milk-tea', 'table', 0.5, 'L'), pmM: A.kondisi('pearl-milk-tea', 'table', 0.5, 'M') };
 ok('S3 size L uses "<id>@L", never the M pack; M (and no size) keeps M', s3.M.r.file === 'M.png' && s3.L.r.file === 'L.png' && s3.noSize.r.file === 'M.png' && s3.pmL === null && s3.pmM.r.file === 'PM.png',
   { M: s3.M.r.file, L: s3.L.r.file, noSize: s3.noSize.r.file, pmL: s3.pmL, pmM: s3.pmM.r.file });
-ok('S4 no stage art -> null (stand-in draws)', A.kondisi('strawberry-sundae', 'table', 0.5) === null && A.kondisi('strawberry-sundae', 'catalog', 0.2, 'M') === null);
+ok('S4 no stage art -> null (stand-in draws)', A.kondisi('mango-sundae', 'table', 0.5) === null && A.kondisi('mango-sundae', 'catalog', 0.2, 'M') === null);
+// S6: the real registry
+A = ZToko.Aset(MIXUE_ASET, { kondisi: ZKONDISI.products, cupKosong: 'gelas-netral-opak' });
+const png = file => { const b = fs.readFileSync(path.join(ROOT, file)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const s6 = []; let s6ok = true;
+for (const [id, sz, stages] of [['brown-sugar-pearl', 'M', ['sebagian', 'hampir']], ['brown-sugar-pearl', 'L', ['sebagian', 'hampir']], ['mocha-shake', 'M', ['sebagian', 'hampir']], ['strawberry-sundae', 'M', ['sebagian', 'hampir', 'kosong']]])
+  for (const r of roles) for (const st of stages) {
+    const k = A.kondisi(id, r, { sebagian: 0.6, hampir: 0.2, kosong: 0 }[st], sz), m = A.meta(id, sz, r);
+    const good = k && !k.netral && fs.existsSync(path.join(ROOT, k.r.file)) && k.r.file.includes((sz === 'L' ? id + '@L' : id) + '/' + r + '/' + st) && png(k.r.file).join() === [m.w, m.h].join();
+    if (!good) { s6ok = false; s6.push([id, sz, r, st, k && k.r.file]); }
+  }
+const e6 = { bspM: A.kondisi('brown-sugar-pearl', 'table', 0, 'M'), bspL: A.kondisi('brown-sugar-pearl', 'table', 0, 'L'), mocha: A.kondisi('mocha-shake', 'held', 0) };
+ok('S6 production registry: M1-S art per role/stage on disk with the product canvas, L separate from M; straw empty = neutral cup (interim)',
+  s6ok && e6.bspM.netral && e6.bspL.netral && e6.mocha.netral && f(A.kondisi('strawberry-sundae', 'table', 0)) === 'strawberry-sundae/table/kosong.png', s6.slice(0, 4));
+const KD7 = Object.assign({}, ZKONDISI.products, { 'mocha-shake': Object.assign({}, ZKONDISI.products['mocha-shake'], { table: Object.assign({}, ZKONDISI.products['mocha-shake'].table, { kosong: { file: 'own.png', w: 64, h: 64, bbox: [0, 0, 64, 64] } }) }) });
+const s7 = ZToko.Aset(MIXUE_ASET, { kondisi: KD7, cupKosong: 'gelas-netral-opak' }).kondisi('mocha-shake', 'table', 0);
+ok('S7 own empty packaging beats the neutral cup', s7 && !s7.netral && s7.r.file === 'own.png', s7 && s7.r.file);
 // S5: a temporary copy of the repo files the builder reads
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'm1-'));
 for (const d of ['tools/inti', 'inti/data', 'art/submissions/p1_4/pe-inventory', 'art/submissions/m1/a', 'art/submissions/m1/b']) fs.mkdirSync(path.join(tmp, d), { recursive: true });

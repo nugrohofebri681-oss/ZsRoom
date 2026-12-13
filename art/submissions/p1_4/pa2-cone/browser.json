@@ -1,0 +1,218 @@
+[
+  {
+    "name": "desktop",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 27,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "cueAt": 1130,
+        "cueFrame": "gigit-penuh-04.webp",
+        "frames": [
+          "gigit-penuh-00.webp",
+          "gigit-penuh-01.webp",
+          "gigit-penuh-02.webp",
+          "gigit-penuh-03.webp",
+          "gigit-penuh-04.webp",
+          "gigit-penuh-05.webp",
+          "gigit-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "cueAt": 1125,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "cueAt": 1130,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "cueAt": 1129,
+        "cueFrame": "gigit-hampir-04.webp",
+        "frames": [
+          "gigit-hampir-00.webp",
+          "gigit-hampir-01.webp",
+          "gigit-hampir-02.webp",
+          "gigit-hampir-03.webp",
+          "gigit-hampir-04.webp",
+          "gigit-hampir-05.webp",
+          "gigit-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 27,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "cueAt": 1128,
+        "cueFrame": "gigit-penuh-04.webp",
+        "frames": [
+          "gigit-penuh-00.webp",
+          "gigit-penuh-01.webp",
+          "gigit-penuh-02.webp",
+          "gigit-penuh-03.webp",
+          "gigit-penuh-04.webp",
+          "gigit-penuh-05.webp",
+          "gigit-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "cueAt": 1124,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "cueAt": 1119,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "cueAt": 1129,
+        "cueFrame": "gigit-hampir-04.webp",
+        "frames": [
+          "gigit-hampir-00.webp",
+          "gigit-hampir-01.webp",
+          "gigit-hampir-02.webp",
+          "gigit-hampir-03.webp",
+          "gigit-hampir-04.webp",
+          "gigit-hampir-05.webp",
+          "gigit-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 27,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.75,
+        "cueAt": 1131,
+        "cueFrame": "gigit-penuh-04.webp",
+        "frames": [
+          "gigit-penuh-00.webp",
+          "gigit-penuh-01.webp",
+          "gigit-penuh-02.webp",
+          "gigit-penuh-03.webp",
+          "gigit-penuh-04.webp",
+          "gigit-penuh-05.webp",
+          "gigit-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.5,
+        "cueAt": 1127,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.25,
+        "cueAt": 1132,
+        "cueFrame": "gigit-sebagian-04.webp",
+        "frames": [
+          "gigit-sebagian-00.webp",
+          "gigit-sebagian-01.webp",
+          "gigit-sebagian-02.webp",
+          "gigit-sebagian-03.webp",
+          "gigit-sebagian-04.webp",
+          "gigit-sebagian-05.webp",
+          "gigit-sebagian-06.webp",
+          "gigit-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "cueAt": 1132,
+        "cueFrame": "gigit-hampir-04.webp",
+        "frames": [
+          "gigit-hampir-00.webp",
+          "gigit-hampir-01.webp",
+          "gigit-hampir-02.webp",
+          "gigit-hampir-03.webp",
+          "gigit-hampir-04.webp",
+          "gigit-hampir-05.webp",
+          "gigit-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

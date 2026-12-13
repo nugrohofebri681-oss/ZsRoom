@@ -420,6 +420,136 @@
      }
     }
    }
+  },
+  "makan-cone": {
+   "status": "review",
+   "issue": 116,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "ImageGen dan master P01B. Policy R: cel gigitan penuh/sebagian, ngilu dan gigit terakhir. Review art ada di art/submissions/p1_4/pa2-cone.",
+   "klip": {
+    "idle": {
+     "ms": 700,
+     "ulang": true
+    },
+    "idle@penuh": {
+     "ms": [
+      2200,
+      120
+     ],
+     "ulang": true
+    },
+    "idle@sebagian": {
+     "ms": 900,
+     "ulang": true
+    },
+    "idle@hampir": {
+     "ms": 900,
+     "ulang": true
+    },
+    "idle@habis": {
+     "ms": 900,
+     "ulang": true
+    },
+    "gigit@penuh": {
+     "ms": [
+      180,
+      220,
+      230,
+      235,
+      320,
+      175,
+      150,
+      290
+     ],
+     "kunci": 4
+    },
+    "gigit@sebagian": {
+     "ms": [
+      180,
+      220,
+      230,
+      235,
+      320,
+      175,
+      150,
+      290
+     ],
+     "kunci": 4
+    },
+    "gigit@hampir": {
+     "ms": [
+      180,
+      220,
+      230,
+      235,
+      320,
+      175,
+      150,
+      290
+     ],
+     "kunci": 4
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/makan-cone/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp"
+      ],
+      "idle@penuh": [
+       "idle-00.webp",
+       "idle-penuh-01.webp"
+      ],
+      "idle@sebagian": [
+       "idle-sebagian-00.webp",
+       "idle-sebagian-00.webp"
+      ],
+      "idle@hampir": [
+       "idle-hampir-00.webp",
+       "idle-hampir-00.webp"
+      ],
+      "idle@habis": [
+       "idle-habis-00.webp",
+       "idle-habis-00.webp"
+      ],
+      "gigit@penuh": [
+       "gigit-penuh-00.webp",
+       "gigit-penuh-01.webp",
+       "gigit-penuh-02.webp",
+       "gigit-penuh-03.webp",
+       "gigit-penuh-04.webp",
+       "gigit-penuh-05.webp",
+       "gigit-penuh-06.webp",
+       "idle-sebagian-00.webp"
+      ],
+      "gigit@sebagian": [
+       "gigit-sebagian-00.webp",
+       "gigit-sebagian-01.webp",
+       "gigit-sebagian-02.webp",
+       "gigit-sebagian-03.webp",
+       "gigit-sebagian-04.webp",
+       "gigit-sebagian-05.webp",
+       "gigit-sebagian-06.webp",
+       "gigit-sebagian-07.webp"
+      ],
+      "gigit@hampir": [
+       "gigit-hampir-00.webp",
+       "gigit-hampir-01.webp",
+       "gigit-hampir-02.webp",
+       "gigit-hampir-03.webp",
+       "gigit-hampir-04.webp",
+       "gigit-hampir-05.webp",
+       "gigit-hampir-06.webp",
+       "idle-habis-00.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

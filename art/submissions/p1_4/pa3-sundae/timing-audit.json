@@ -5,7 +5,10 @@
       "ulang": true
     },
     "idle@penuh": {
-      "ms": 900,
+      "ms": [
+        2200,
+        120
+      ],
       "ulang": true
     },
     "idle@sebagian": {
@@ -77,6 +80,23 @@
       "scale": 1.65394,
       "sheet": "penuh.png",
       "sheetCell": "F:0"
+    },
+    "idle-penuh-01.webp": {
+      "cropInGridCell": [
+        295,
+        82,
+        1188,
+        1061
+      ],
+      "renderBounds": [
+        184,
+        53,
+        778,
+        704
+      ],
+      "scale": 0.66394,
+      "sheet": "blink-source.png",
+      "sheetCell": "B:0"
     },
     "idle-sebagian-00.webp": {
       "cropInGridCell": [

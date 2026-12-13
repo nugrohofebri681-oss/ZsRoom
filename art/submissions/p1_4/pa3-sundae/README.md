@@ -13,6 +13,8 @@ Kandidat [Issue #116 A3](https://github.com/nugrohofebri681-oss/ZsRoom/issues/11
 | 80%, 60%, 40% | suap@sebagian | 60%, 40%, 20%, tanpa kembali ke spiral penuh |
 | 20% | suap@hampir | 0%, cup tetap di tangan dengan noda saus |
 
-Aksi berlangsung 1700 ms. Sendok mencapai bibir di cel indeks 4, pada interval 800–1090 ms yang memuat cue existing 1055 ms. Tampilan akhir tetap memperlihatkan cup dan sendok. Klip sebagian melayani tiga level melalui satu tahap visual yang diminta kontrak. Idle statis per tahap memakai dua referensi ke satu aset karena validator menghitung idle bertahap sebagai klip aksi.
+Aksi berlangsung 1700 ms. Sendok mencapai bibir di cel indeks 4, pada interval 800–1090 ms yang memuat cue existing 1055 ms. Tampilan akhir tetap memperlihatkan cup dan sendok. Klip sebagian melayani tiga level melalui satu tahap visual yang diminta kontrak. Idle sebagian, hampir dan habis memakai dua referensi ke satu aset karena validator menghitung idle bertahap sebagai klip aksi.
 
 Buka index.html?seni=review, pilih Zila Pink, lalu **Suap** pada Sundae Original. Periksa pada playback pelan apakah perubahan cup sesudah suapan terasa halus. Ada sedikit variasi tundukan kepala dan kilap sendok antarcel gambar. Beda tahap hampir dan habis terutama terbaca pada suapan terakhir serta sisa yang terlihat di dalam cup. Android telah diemulasi melalui Chromium.
+
+Tahap penuh memiliki cel kedip ImageGen 120 ms setelah 2200 ms idle. [Sumber kedip](blink-source.png) dan [bukti Android](android-idle-blink.png) tersedia.

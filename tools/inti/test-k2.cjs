@@ -73,7 +73,6 @@ const sub = (u, s) => String(u || '').replace(/^.*?assets\//, 'assets/').include
   const seat = await p.evaluate(() => { const d = ZDuduk.manifest || null; try { return ZDuduk.siap('down'); } catch (e) { return 'err ' + e.message; } });
   const seatReq = await p.evaluate(async () => { const t = performance.now(); while (performance.now() - t < 1500) { await new Promise(r => setTimeout(r, 100)); } return true; });
   const cache = await p.evaluate(() => ({ n: ZAdegan.cache })); await close(p);
-  await p.screenshot({ path: OUT + 'desktop-blue-fixture.jpg', quality: 70 });
   const q3 = { b: { scene: b.scene, src: b.src.replace(/^.*assets\//, '') }, bElus: bElus.replace(/^.*assets\//, ''), faces: fb.map(f => f && f.replace(/^.*assets\//, '')), seat,
     seatReq: p.req.filter(u => /duduk\/original/.test(u)).length };
   ok('Q3 blue with blue art (fixture): oyen-elus plays from the blue dir, portraits from the blue set (girang -> ketawa, penasaran/capek -> core face of the same outfit)',
@@ -95,7 +94,7 @@ const sub = (u, s) => String(u || '').replace(/^.*?assets\//, 'assets/').include
   // Q7 A05
   p = await page(browser, srv, { vp: { width: 412, height: 915 }, mobile: true, blue: true, outfit: 'blue' });
   const q7 = await oyen(p); q7.fit = await p.evaluate(() => { const r = document.getElementById('lBubble').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; });
-  await p.screenshot({ path: OUT + 'a05-blue-fixture.jpg', quality: 70 }); await close(p); errs.push(...p.errs); await p.ctx.close();
+  await close(p); errs.push(...p.errs); await p.ctx.close();
   ok('Q7 A05 portrait: the blue popup fits the screen', q7.scene === 'oyen-elus' && q7.fit, q7);
   ok('Q8 no page errors / 404s', errs.length === 0, errs.slice(0, 6));
   fs.writeFileSync(OUT + 'hasil.json', JSON.stringify({ when: new Date().toISOString(), results }, null, 1));

@@ -1,7 +1,7 @@
 [
   {
     "device": "desktop",
-    "assets": 16,
+    "assets": 15,
     "actualShell": "ZAdegan #lBubble",
     "fixture": true,
     "log": [
@@ -13,11 +13,10 @@
           "buka-02.webp",
           "buka-03.webp",
           "buka-04.webp",
-          "buka-05.webp",
           "idle-dibuka-00.webp"
         ],
         "cue": 1170,
-        "observedCue": 1184,
+        "observedCue": 1180,
         "ending": "idle-dibuka-00.webp"
       },
       {
@@ -32,7 +31,7 @@
           "baca-06.webp"
         ],
         "cue": 1300,
-        "observedCue": 1317,
+        "observedCue": 1316,
         "ending": "idle-dibuka-00.webp"
       }
     ],
@@ -46,7 +45,7 @@
   },
   {
     "device": "android-portrait",
-    "assets": 16,
+    "assets": 15,
     "actualShell": "ZAdegan #lBubble",
     "fixture": true,
     "log": [
@@ -58,56 +57,10 @@
           "buka-02.webp",
           "buka-03.webp",
           "buka-04.webp",
-          "buka-05.webp",
           "idle-dibuka-00.webp"
         ],
         "cue": 1170,
-        "observedCue": 1186,
-        "ending": "idle-dibuka-00.webp"
-      },
-      {
-        "clip": "baca",
-        "seen": [
-          "baca-00.webp",
-          "baca-01.webp",
-          "baca-02.webp",
-          "baca-03.webp",
-          "baca-04.webp",
-          "baca-05.webp",
-          "baca-06.webp"
-        ],
-        "cue": 1300,
-        "observedCue": 1308,
-        "ending": "idle-dibuka-00.webp"
-      }
-    ],
-    "fallback": null,
-    "bounds": [
-      18,
-      203.5,
-      342,
-      596.5
-    ]
-  },
-  {
-    "device": "android-landscape",
-    "assets": 16,
-    "actualShell": "ZAdegan #lBubble",
-    "fixture": true,
-    "log": [
-      {
-        "clip": "buka",
-        "seen": [
-          "buka-00.webp",
-          "buka-01.webp",
-          "buka-02.webp",
-          "buka-03.webp",
-          "buka-04.webp",
-          "buka-05.webp",
-          "idle-dibuka-00.webp"
-        ],
-        "cue": 1170,
-        "observedCue": 1176,
+        "observedCue": 1185,
         "ending": "idle-dibuka-00.webp"
       },
       {
@@ -123,6 +76,50 @@
         ],
         "cue": 1300,
         "observedCue": 1317,
+        "ending": "idle-dibuka-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 15,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "buka",
+        "seen": [
+          "buka-00.webp",
+          "buka-01.webp",
+          "buka-02.webp",
+          "buka-03.webp",
+          "buka-04.webp",
+          "idle-dibuka-00.webp"
+        ],
+        "cue": 1170,
+        "observedCue": 1174,
+        "ending": "idle-dibuka-00.webp"
+      },
+      {
+        "clip": "baca",
+        "seen": [
+          "baca-00.webp",
+          "baca-01.webp",
+          "baca-02.webp",
+          "baca-03.webp",
+          "baca-04.webp",
+          "baca-05.webp",
+          "baca-06.webp"
+        ],
+        "cue": 1300,
+        "observedCue": 1318,
         "ending": "idle-dibuka-00.webp"
       }
     ],

@@ -578,9 +578,8 @@
       280,
       300,
       330,
-      310,
-      390,
-      450
+      420,
+      730
      ],
      "kunci": 4,
      "ubah": 1170
@@ -617,7 +616,6 @@
        "buka-02.webp",
        "buka-03.webp",
        "buka-04.webp",
-       "buka-05.webp",
        "idle-dibuka-00.webp"
       ],
       "baca": [

@@ -17,9 +17,8 @@
         280,
         300,
         330,
-        310,
-        390,
-        450
+        420,
+        730
       ],
       "kunci": 4,
       "ubah": 1170
@@ -175,23 +174,6 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:6"
     },
-    "buka-05.webp": {
-      "cropInGridCell": [
-        29,
-        9,
-        296,
-        297
-      ],
-      "renderBounds": [
-        178,
-        50,
-        781,
-        700
-      ],
-      "scale": 2.25862,
-      "sheet": "imagegen.png",
-      "sheetCell": "A:7"
-    },
     "baca-00.webp": {
       "cropInGridCell": [
         28,
@@ -311,5 +293,27 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:15"
     }
+  },
+  "polish": {
+    "archived": {
+      "buka-05.webp": {
+        "cropInGridCell": [
+          29,
+          9,
+          296,
+          297
+        ],
+        "renderBounds": [
+          178,
+          50,
+          781,
+          700
+        ],
+        "scale": 2.25862,
+        "sheet": "imagegen.png",
+        "sheetCell": "A:7"
+      }
+    },
+    "originalArtworkPreserved": true
   }
 }

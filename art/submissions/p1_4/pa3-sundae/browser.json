@@ -1,0 +1,236 @@
+[
+  {
+    "name": "desktop",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 24,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.8,
+        "frames": [
+          "suap-penuh-00.webp",
+          "suap-penuh-01.webp",
+          "suap-penuh-02.webp",
+          "suap-penuh-03.webp",
+          "suap-penuh-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.6,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.4,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.2,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "suap-hampir-00.webp",
+          "suap-hampir-01.webp",
+          "suap-hampir-02.webp",
+          "suap-hampir-03.webp",
+          "suap-hampir-04.webp",
+          "suap-hampir-05.webp",
+          "suap-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 24,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.8,
+        "frames": [
+          "suap-penuh-00.webp",
+          "suap-penuh-01.webp",
+          "suap-penuh-02.webp",
+          "suap-penuh-03.webp",
+          "suap-penuh-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.6,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.4,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.2,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "suap-hampir-00.webp",
+          "suap-hampir-01.webp",
+          "suap-hampir-02.webp",
+          "suap-hampir-03.webp",
+          "suap-hampir-04.webp",
+          "suap-hampir-05.webp",
+          "suap-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "renderer": "ZAdegan Oyen shell",
+    "assetHttp200": 24,
+    "state": [
+      {
+        "start": "penuh",
+        "level": 0.8,
+        "frames": [
+          "suap-penuh-00.webp",
+          "suap-penuh-01.webp",
+          "suap-penuh-02.webp",
+          "suap-penuh-03.webp",
+          "suap-penuh-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "idle-sebagian-00.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.6,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.4,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "sebagian",
+        "level": 0.2,
+        "frames": [
+          "suap-sebagian-00.webp",
+          "suap-sebagian-01.webp",
+          "suap-sebagian-02.webp",
+          "suap-sebagian-03.webp",
+          "suap-sebagian-04.webp",
+          "suap-penuh-05.webp",
+          "suap-penuh-06.webp",
+          "suap-sebagian-07.webp"
+        ]
+      },
+      {
+        "start": "hampir",
+        "level": 0,
+        "frames": [
+          "suap-hampir-00.webp",
+          "suap-hampir-01.webp",
+          "suap-hampir-02.webp",
+          "suap-hampir-03.webp",
+          "suap-hampir-04.webp",
+          "suap-hampir-05.webp",
+          "suap-hampir-06.webp",
+          "idle-habis-00.webp"
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

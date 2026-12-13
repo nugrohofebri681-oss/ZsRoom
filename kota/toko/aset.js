@@ -13,9 +13,14 @@
  * cup / glass -> the part above the level is washed out to a clear empty cup. Level 0 of a cone draws nothing (eaten);
  * level 0 of a cup is the empty packaging that goes in the bin.
  * World roles are drawn 1 art pixel = 1 world unit; the anchor goes on the hand (held) or the table top (table).
+ *
+ * Stage art (P1.4, Codex P-E PR #126): opt.kondisi = { <product id>: { catalog|held|table: { penuh|sebagian|hampir|
+ * kosong: {file, w, h, bbox, anchor} } } }. Where a product has a picture for the stage it replaces the stand-in above;
+ * opt.cupKosong names a pack whose 'kosong' is the empty cup of every straw drink (the neutral cup of the popup),
+ * standing on the product's own bottom. Until a picture has loaded the stand-in is drawn, so nothing blinks.
  */
 var ZToko = window.ZToko || (window.ZToko = {});
-ZToko.Aset = function (table) {
+ZToko.Aset = function (table, opt) {
   'use strict';
   const P = table.products, cache = new Map(), seen = new Set();
   const st = { requests: 0, loaded: 0, failed: 0, bytes: 0, decoded: 0, ms: { catalog: [], held: [], table: [] } };
@@ -66,11 +71,34 @@ ZToko.Aset = function (table) {
     lvlCache.set(key, c);
     return c;
   }
+  // ---------------------------------------------------------------- stage art (see header)
+  opt = opt || {}; const KD = opt.kondisi || {}, STRAW = ['tall', 'shake'];
+  const tahap = l => (l >= 0.999 ? 'penuh' : l <= 0.001 ? 'kosong' : l > 0.35 ? 'sebagian' : 'hampir');
+  function kondisi(id, role, level) {                       // -> { r, netral } or null
+    const st = tahap(level == null ? 1 : level), pk = KD[id];
+    if (pk && pk[role] && pk[role][st]) return { r: pk[role][st], netral: false };
+    const nk = opt.cupKosong && KD[opt.cupKosong];
+    if (st === 'kosong' && nk && nk[role] && nk[role].kosong && P[id] && STRAW.includes(P[id].form)) return { r: nk[role].kosong, netral: true };
+    return null;
+  }
+  function kondisiImg(id, role, level) {                    // the loaded stage picture, or null (starts the load)
+    const k = kondisi(id, role, level); if (!k) return null;
+    const e = load(k.r, role); return e.ok ? Object.assign({ im: e.im }, k) : null;
+  }
   function draw(g, id, s, role, x, y, o = {}) {
     const m = meta(id, s, role); if (!m) return false;
-    const im = img(id, s, role); if (!im) return false;
     const level = o.level == null ? 1 : o.level, form = P[id].form;
     if (form === 'cone' && level <= 0) return true;         // a finished cone is gone
+    const kk = kondisiImg(id, role, level);
+    if (kk) {
+      // same canvas as the product art: its own grip / table anchor; the neutral cup stands on the product's bottom
+      const r = kk.r, sc = o.scale || 1;
+      if (!kk.netral) { const ay = o.base ? m.bbox[3] : m.ay; g.drawImage(kk.im, x - m.ax * sc, y - ay * sc, r.w * sc, r.h * sc); return true; }
+      const k = sc;                                          // Codex drew it at world scale (64 px, 1 px = 1 unit)
+      const bx = x + ((m.bbox[0] + m.bbox[2]) / 2 - m.ax) * sc, by = o.base ? y : y + (m.bbox[3] - m.ay) * sc;
+      g.drawImage(kk.im, bx - (r.bbox[0] + r.bbox[2]) / 2 * k, by - r.bbox[3] * k, r.w * k, r.h * k); return true;
+    }
+    const im = img(id, s, role); if (!im) return false;
     const src = levelCanvas(m, im, form, level), k = o.scale || 1;
     const ay = o.base ? m.bbox[3] : m.ay;
     g.drawImage(src, x - m.ax * k, y - ay * k, m.w * k, m.h * k);
@@ -78,7 +106,7 @@ ZToko.Aset = function (table) {
   }
 
   return {
-    size, meta, file, img, preload, note, draw, levelCanvas, has: id => !!P[id], ids: Object.keys(P),
+    size, meta, file, img, preload, note, draw, levelCanvas, kondisi, kondisiImg, has: id => !!P[id], ids: Object.keys(P),
     stats: () => ({ ...st, ms: Object.fromEntries(Object.entries(st.ms).map(([k, v]) => [k, { n: v.length, max: v.length ? Math.round(Math.max(...v)) : 0, avg: v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0 }])) }),
     table,
   };

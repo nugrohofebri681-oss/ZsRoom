@@ -1,9 +1,9 @@
 /* Base items of the global inventory (P1.4 proof of concept): personal things, a gift, flowers, makeup, skincare,
  * a cat treat, stationery, a keepsake. Shop products register themselves (kota/mixue-toko.js: 'mixue.<id>').
  *
- * ART SEMENTARA: the makeup / skincare icons reuse the approved vanity tool art (assets/kamar/makeup-*.webp);
- * the others are small vector stand-ins drawn here, until Codex delivers the item art listed in
- * docs/p1_4/CODEX_KONTRAK_P1_4.md §2 (one PNG per item and state, transparent, same 512 px card as the shop items).
+ * Art: the Codex item pack P-E (PR #126, inti/data/item-kondisi.js, status review, approved:false), one picture per
+ * item and condition (icon 512 px, table 64 px). The small vector drawings below are only the fallback while a
+ * picture loads (or if a file is missing).
  * Starter items (ZTas.awal) are given once, on the first load of a save that has no inventory yet.
  */
 (() => {
@@ -17,6 +17,21 @@
       g.lineJoin = 'round'; g.lineCap = 'round'; paint(g, i); g.restore(); return true;
     },
   });
+  // Codex item art (P-E, PR #126, inti/data/item-kondisi.js): the art follows the instance's condition
+  // (kado terbungkus/dibuka, buket segar/layu). The vector stand-in stays as the fallback while a picture loads.
+  const K = (typeof ZKONDISI === 'object' && ZKONDISI.items) || {};
+  const pak = (pilih, cadangan) => {
+    const e = i => K[typeof pilih === 'function' ? pilih(i) : pilih];
+    return {
+      draw(g, i, x, y, size, role, o) {
+        const a = e(i), r = a && (role === 'meja' ? a.meja : a.ikon), im = r && ZItem.image(r.file);
+        if (!im) return cadangan ? cadangan.draw(g, i, x, y, size, role, o) : false;
+        if (role === 'meja') { g.drawImage(im, x - r.anchor[0], y - r.anchor[1], r.w, r.h); return true; }   // 1 art px = 1 world unit
+        g.drawImage(im, x, y, size, size); return true;
+      },
+      bbox(i) { const a = e(i); return a && a.ikon ? a.ikon.bbox.map(v => v / a.ikon.w) : null; },
+    };
+  };
   const ink = '#3a2229';
   function box(g, x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); g.lineWidth = 3; g.strokeStyle = ink; g.stroke(); }
   const GIFT = (g, i) => {
@@ -58,17 +73,16 @@
     g.beginPath(); g.arc(50, 50, 7, 0, 7); g.fillStyle = '#e0728f'; g.fill(); g.stroke();
     g.beginPath(); g.moveTo(30, 66); g.lineTo(70, 66); g.stroke();
   };
-  const tool = (src, h) => ({ src, h, fill: 0.8 });
   const D = [
-    ['hadiah.kado-kecil', { name: 'Kado kecil', cat: 'hadiah', cerita: true, stack: false, desc: 'Kotak kado berpita. Dari siapa yaa... dibuka di kamar aja.', art: vec(GIFT, 16), tempat: ['meja', 'rias', 'rak'], aksi: ['buka'] }],
-    ['koleksi.jepit-pita', { name: 'Jepit rambut pita', cat: 'koleksi', desc: 'Jepit pita pink, kecil dan lucu. Isi kado.', art: vec(CLIP, 8), tempat: ['meja', 'rias', 'rak'] }],
-    ['bunga.buket-mawar', { name: 'Buket bunga', cat: 'bunga', stack: false, desc: 'Buket bunga kecil, wangi. Enak ditaruh di meja.', art: vec(BOUQUET, 24), tempat: ['meja', 'rias', 'rak'], aksi: ['cium'] }],
-    ['makeup.lipstik', { name: 'Lipstik rose', cat: 'makeup', desc: 'Warna rose yang lembut, favorit.', art: tool('assets/kamar/makeup-lip.webp', 12), tempat: ['rias', 'meja'], aksi: ['pakai'] }],
-    ['makeup.bedak', { name: 'Bedak tabur', cat: 'makeup', desc: 'Bedak tipis biar wajah halus.', art: tool('assets/kamar/makeup-powder.webp', 9), tempat: ['rias', 'meja'] }],
-    ['skincare.pelembap', { name: 'Pelembap', cat: 'skincare', desc: 'Pelembap wajah, pakai sebelum makeup.', art: tool('assets/kamar/makeup-skin.webp', 11), tempat: ['rias', 'meja'] }],
-    ['alat.camilan-oyen', { name: 'Camilan Oyen', cat: 'alat', desc: 'Camilan kucing kesukaan Oyen. Kasih kalau lagi dekat dia.', art: vec(TREAT, 14), tempat: ['meja', 'rak'], aksi: ['berikan'] }],
-    ['buku.catatan', { name: 'Buku catatan', cat: 'buku', desc: 'Buku catatan ungu buat nulis yang penting-penting.', art: vec(BOOK, 14), tempat: ['meja', 'rak'] }],
-    ['kenangan.polaroid', { name: 'Foto polaroid', cat: 'kenangan', stack: false, desc: 'Satu foto polaroid. Kenangan kecil yang disimpan baik-baik.', art: vec(PHOTO, 14), tempat: ['meja', 'rias', 'rak'] }],
+    ['hadiah.kado-kecil', { name: 'Kado kecil', cat: 'hadiah', cerita: true, stack: false, desc: 'Kotak kado berpita. Dari siapa yaa... dibuka di kamar aja.', art: pak(i => 'hadiah.kado-kecil-' + (i.cond === 'dibuka' ? 'dibuka' : 'terbungkus'), vec(GIFT, 16)), tempat: ['meja', 'rias', 'rak'], aksi: ['buka'] }],
+    ['koleksi.jepit-pita', { name: 'Jepit rambut pita', cat: 'koleksi', desc: 'Jepit pita pink, kecil dan lucu. Isi kado.', art: pak('koleksi.jepit-pita', vec(CLIP, 8)), tempat: ['meja', 'rias', 'rak'] }],
+    ['bunga.buket-mawar', { name: 'Buket bunga', cat: 'bunga', stack: false, desc: 'Buket bunga kecil, wangi. Enak ditaruh di meja.', art: pak(i => 'bunga.buket-mawar-' + (i.cond === 'layu' ? 'layu' : 'segar'), vec(BOUQUET, 24)), tempat: ['meja', 'rias', 'rak'], aksi: ['cium'] }],
+    ['makeup.lipstik', { name: 'Lipstik rose', cat: 'makeup', desc: 'Warna rose yang lembut, favorit.', art: pak('makeup.lipstik'), tempat: ['rias', 'meja'], aksi: ['pakai'] }],
+    ['makeup.bedak', { name: 'Bedak tabur', cat: 'makeup', desc: 'Bedak tipis biar wajah halus.', art: pak('makeup.bedak'), tempat: ['rias', 'meja'] }],
+    ['skincare.pelembap', { name: 'Pelembap', cat: 'skincare', desc: 'Pelembap wajah, pakai sebelum makeup.', art: pak('skincare.pelembap'), tempat: ['rias', 'meja'] }],
+    ['alat.camilan-oyen', { name: 'Camilan Oyen', cat: 'alat', desc: 'Camilan kucing kesukaan Oyen. Kasih kalau lagi dekat dia.', art: pak('alat.camilan-oyen', vec(TREAT, 14)), tempat: ['meja', 'rak'], aksi: ['berikan'] }],
+    ['buku.catatan', { name: 'Buku catatan', cat: 'buku', desc: 'Buku catatan ungu buat nulis yang penting-penting.', art: pak('buku.catatan', vec(BOOK, 14)), tempat: ['meja', 'rak'] }],
+    ['kenangan.polaroid', { name: 'Foto polaroid', cat: 'kenangan', stack: false, desc: 'Satu foto polaroid. Kenangan kecil yang disimpan baik-baik.', art: pak('kenangan.polaroid', vec(PHOTO, 14)), tempat: ['meja', 'rias', 'rak'] }],
   ];
   for (const [t, d] of D) ZItem.daftar(t, d);
   // starter items (once per save, see ZTas)

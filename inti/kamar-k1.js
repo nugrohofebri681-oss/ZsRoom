@@ -352,9 +352,45 @@
     IA.splice(at < 0 ? IA.length : at, 0, { id: 'toples', x: TOPLES.x - 20, y: TOPLES.y - 44, w: 40, h: 44 });
   }
   if (typeof solids !== 'undefined' && Array.isArray(solids)) solids.push({ x: TOPLES.x - 17, y: TOPLES.y - 14, w: 34, h: 14 });
+  // =========================================================== World state (overlays on the room art, Codex assets)
+  // The room keeps its baked Bedroom V2 art. A state seen in a popup shows in the room only through a small patch cut
+  // from that same art (world px = latar-kamar-bersih px), drawn right over the background, under items and Zila.
+  // A patch is used only when assets/kamar/dunia/manifest.json lists it: no listed file, no request, nothing drawn.
+  // Same gate as the scenes: players need "approved": true from the owner, ?seni=review shows "review" too.
+  // Nothing here is a chore: a messy desk or an unmade bed never costs mood, energy or goals.
+  const hariIni = t => { const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString(); };
+  const DUNIA = {
+    'meja-rapi':        () => S().meja === 'rapi',
+    'meja-berantakan':  () => S().meja === 'berantakan',
+    'surat-tertutup':   () => suratBaru() && !Object.values(suratState().dibuka).some(hariIni),
+    'surat-terbuka':    () => Object.values(suratState().dibuka).some(hariIni),
+    'kasur-kusut':      () => S().kasur === 'kusut',
+  };
+  const dunia = { m: null, img: {} };
+  fetch('assets/kamar/dunia/manifest.json').then(r => r.ok ? r.json() : null).then(m => { dunia.m = (m && m.overlays) || {}; }).catch(() => { dunia.m = {}; });
+  const duniaBoleh = o => o && o.file && (o.approved === true || (ZSeni.mode !== 'pemain' && (o.status === 'review' || o.status === 'lolos')));
+  function duniaAktif() {
+    if (!dunia.m) return [];
+    return Object.keys(DUNIA).filter(id => duniaBoleh(dunia.m[id]) && DUNIA[id]());
+  }
+  function duniaDraw() {
+    for (const id of duniaAktif()) {
+      const o = dunia.m[id];
+      let im = dunia.img[id]; if (!im) { im = dunia.img[id] = new Image(); im.src = 'assets/kamar/dunia/' + o.file; }   // lazy: loaded the first time the state is on
+      if (im.complete && im.naturalWidth) X.drawImage(im, o.x, o.y, o.w || im.naturalWidth, o.h || im.naturalHeight);
+    }
+  }
+  // the bed after sleeping or lying down: unmade until a new day (she makes it in the morning, off screen)
+  if (typeof ZR.event === 'function') {
+    const prevEv = ZR.event;
+    ZR.event = function (id) { if ((id === 'bed' || id === 'rest') && currentMap === 'room') { S().kasur = 'kusut'; S().kasurHari = S().day; simpan(); } return prevEv.apply(this, arguments); };
+  }
+  if (S().kasur && S().kasurHari !== S().day) { delete S().kasur; delete S().kasurHari; simpan(); }
+
   const prevDraw = drawPlayer;
   drawPlayer = function () {
     if (currentMap !== 'room' || (typeof ZLok === 'object' && ZLok.current)) return prevDraw.apply(this, arguments);
+    duniaDraw();
     if (TOPLES.y <= P.y) tDraw();
     const r = prevDraw.apply(this, arguments);
     if (TOPLES.y > P.y) tDraw();
@@ -367,5 +403,5 @@
   }
   ZR.route('toples', toples, ['Toples camilan', 'Ambil']);
 
-  window.ZKamarK1 = { tidur, hp, belajar, rapikan, surat, jurnal, ketik, ngaca, rias, elus, main: mainOyen, toples, siap, suratBaru, toplesKondisi: tKondisi };
+  window.ZKamarK1 = { tidur, hp, belajar, rapikan, surat, jurnal, ketik, ngaca, rias, elus, main: mainOyen, toples, siap, suratBaru, toplesKondisi: tKondisi, dunia: duniaAktif };
 })();

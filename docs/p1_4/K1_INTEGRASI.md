@@ -13,6 +13,21 @@ K1 tidak memakai engine baru. Isinya:
 - state kamar `ZR` (`zsroom-kamar-v1`);
 - tas ZTas.
 
+## Sinkronisasi akhir: revisi #134 dan #137
+
+Dua revisi Codex yang belum ada di d01f9ee sekarang sudah masuk. Integrasinya **selektif**: manifest Codex tidak dipakai utuh, karena tidak memuat 18 adegan.
+Yang diambil hanya `klip` dan `frames` dari dua adegan itu. Alias `idle@bangun`, `approved: false`, konfigurasi gameplay, dan 16 adegan lain tidak berubah.
+
+| PR / commit | Perubahan | Integrasi |
+|---|---|---|
+| #134 `6a7bb51` | `tidur-04` (tepi selimut turun lalu naik lagi) dikeluarkan dari runtime dan diarsipkan di `polish/`. Durasinya dibagi ke dua pose sebelumnya (`ms` 510/570). | Frame `tidur` = 6. Cue `ubah` 1900 ms tetap. |
+| #134 `6a7bb51` | Frame baru `bangun-04b`: Zila menurunkan selimut dari lutut sebelum duduk. `ms` bangun 285/190/245. | Frame `bangun` = 8. Cue 1920 ms tetap. `idle@bangun` tetap `bangun-06`. |
+| #137 `a5dc2f4` | `buka-05` (amplop hilang lalu muncul lagi) dikeluarkan dan diarsipkan. `ms` buka 420/730. | Frame `buka` = 6. Cue 1170 ms tetap. Amplop terlihat terus sampai `idle@dibuka`. |
+
+- Pemeriksaan visual: `docs/p1_4/k1/revisi-134-137.jpg` (sebelum/sesudah). `bangun-04b` diperiksa di 1× dan diperbesar. Tepi alfa bersih, wajah dan ukuran kepala konsisten, lampu dan nakas tidak bergeser.
+- `review_seni`: kasur-tidur 0 kegagalan keras (7 catatan gerak yang disengaja), baca-surat 0 catatan.
+- Tidur, bangun, buka surat, baca surat, batal sebelum cue, dan save/load diuji ulang di test-k1 (K3, K4, K12).
+
 ## Review visual (13 catatan kepala bergeser)
 
 Semua frame sudah dilihat dalam contact sheet. Pasangan frame yang diberi catatan juga dibandingkan dalam ukuran besar.
@@ -31,7 +46,7 @@ Semua frame sudah dilihat dalam contact sheet. Pasangan frame yang diberi catata
 
 Catatan kecil yang tidak menghalangi:
 - **rias-skincare:** toples krim baru muncul di antara idle dan `oles-krim`. Ini bisa dirapikan kalau Codex kebetulan menyentuh adegan ini lagi.
-- **kasur-tidur:** `bangun` berakhir dengan Zila duduk di tepi kasur, padahal idle awalnya di bawah selimut. Karena itu Claude memakai `idle@bangun`, yang mengulang frame terakhir `bangun`. Tidak ada artwork baru yang dibuat.
+- **kasur-tidur:** `bangun` berakhir dengan Zila duduk di tepi kasur, padahal idle awalnya di bawah selimut. Karena itu Claude memakai `idle@bangun`, yang mengulang frame terakhir `bangun`. Tidak ada artwork baru yang dibuat. Sejak #134, Zila menurunkan selimut dulu (`bangun-04b`), jadi peralihan ke duduk sudah wajar.
 
 ## Panduan lokasi dan akses (mode review)
 
@@ -74,13 +89,25 @@ Hal berikut diuji oleh `tools/inti/test-k1.cjs`:
 - **Toples:** stok tidak berkurang dua kali, dan memberi makan Oyen memakai tepat satu camilan. Stok dan tas tetap sama setelah reload, tanpa tumpukan ganda.
 - **Pindah map:** selama popup terbuka, pintu tidak bisa dipakai. Mixue tidak punya adegan K1, dan saat kembali ke kamar semua state masih utuh.
 
-Audit tampilan di peta utama:
-- Meja berantakan/rapi dan surat terbuka saat ini hanya terlihat di popup, karena belum ada aset furnitur untuk peta.
-- Claude tidak menggambar overlay sendiri.
-- Aset yang bisa diminta dari Codex nanti, jika pemilik setuju:
-  - overlay meja rapi dan berantakan;
-  - overlay kasur kusut atau rapi;
-  - ikon surat untuk tas.
+## Keadaan kamar di peta utama (world state)
+
+Audit lengkap dan brief Codex ada di `docs/p1_4/BRIEF_DUNIA_K1.md`.
+
+- **Sudah terlihat di peta:** lampu, toples, dan barang di meja.
+- **Perlu aset Codex:**
+  - D1: meja rapi/berantakan;
+  - D2: surat tertutup/terbuka di meja;
+  - D3: kasur kusut setelah dipakai.
+- **Tidak perlu aset:** meja rias (perubahannya di wajah dan tas), laptop, jurnal.
+
+Kodenya sudah terpasang di `inti/kamar-k1.js`:
+- Patch potongan latar Bedroom V2 digambar di atas latar, hanya jika tercantum di `assets/kamar/dunia/manifest.json`.
+- Manifest sekarang kosong, jadi kamar tampil seperti sebelumnya.
+- Gate pemilik sama dengan adegan.
+
+State baru `kasur: 'kusut'` diset di cue tidur atau rebahan, lalu hilang di hari baru. Tidak ada hukuman untuk meja berantakan atau kasur belum rapi, dan tidak ada pengingat.
+
+Diuji dengan fixture (K12): patch mengikuti state di cue (tidak berubah kalau dibatalkan), dimuat secara lazy, bertahan setelah reload, kasur reset di hari baru, dan pemain hanya melihat patch yang sudah approved.
 
 ## Toples camilan (#143)
 
@@ -121,7 +148,7 @@ Bukti ada di `docs/p1_4/k1/`:
 
 - Adegan K1 hanya tersedia untuk outfit Pink original. Outfit lain memakai jalur lama.
 - Pemain biasa baru mendapat K1 setelah pemilik mengubah `approved: true`.
-- State meja dan surat belum tampil di peta utama karena belum ada asetnya.
+- Meja, surat, dan kasur di peta utama menunggu patch Codex D1–D3. Kodenya sudah siap.
 - Isi surat baru 3 (fiksi). Setelah semua terbuka, surat lama bisa dibaca ulang.
 - Kasur membuka ZScene `bedScene`, jadi K1 dipasang di sana. Sheet `ZBed` lama juga diberi jalur K1 yang sama sebagai cadangan.
 - Isi ulang toples masih harian dan sementara. Belum ada sistem belanja.
@@ -130,7 +157,8 @@ Bukti ada di `docs/p1_4/k1/`:
 
 - [ ] Pemilik selesai meninjau visual Batch P dan K1 di link review.
 - [ ] Pemilik memutuskan `approved: true` per adegan K1, jika diinginkan.
-- [ ] Keputusan aset furnitur peta (meja rapi/berantakan, kasur, ikon surat) diminta ke Codex atau tidak.
+- [ ] Patch dunia D1–D3 (BRIEF_DUNIA_K1.md) dikerjakan Codex. Bisa paralel dan tidak bergantung pada K2.
+- [ ] Matriks dan rencana K2 (`docs/p1_4/AUDIT_K2_OUTFIT.md`) disetujui: outfit percontohan, master tidak di-commit, keputusan dress maroon/putih.
 - [ ] Daftar outfit K2 dan urutan produksinya disetujui. Tujuh outfit lain belum diproduksi.
 - [ ] Kontrak frame K2 sama dengan K1: frame utuh, `ubah` di manifest, `idle@<tahap>` untuk state yang menetap.
 - [ ] Regresi penuh tetap hijau sebagai titik awal.

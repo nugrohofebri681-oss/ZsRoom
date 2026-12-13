@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T12:06:39.256Z",
+ "when": "2026-12-13T13:15:26.611Z",
  "results": [
   {
    "name": "K1 player mode: no K1 scene is playable (status review, approved:false), Oyen opens the original popup, the desk sheet has no K1-only rows",
@@ -97,7 +97,7 @@
      "id": "rapikan-meja",
      "title": "RAPIKAN MEJA",
      "line": "Udah rapi kok. Jangan diberantakin lagi.",
-     "src": "http://localhost:41137/assets/popup/meja-rapikan/original/idle-rapi-00.webp",
+     "src": "http://localhost:37935/assets/popup/meja-rapikan/original/idle-rapi-00.webp",
      "btn": [
       "selesai"
      ]
@@ -110,7 +110,7 @@
      "id": "jurnal",
      "title": "JURNAL",
      "line": "Udah nulis hari ini. Besok lagi.",
-     "src": "http://localhost:41137/assets/popup/jurnal-tulis/original/idle-selesai-00.webp",
+     "src": "http://localhost:37935/assets/popup/jurnal-tulis/original/idle-selesai-00.webp",
      "btn": [
       "baca",
       "selesai"
@@ -121,7 +121,7 @@
      "id": "belajar",
      "title": "BELAJAR",
      "line": "Yehhh beres! Ternyata bisa hehe.",
-     "src": "http://localhost:41137/assets/popup/meja-belajar/original/idle-selesai-00.webp",
+     "src": "http://localhost:37935/assets/popup/meja-belajar/original/idle-selesai-00.webp",
      "btn": [
       "selesai",
       "rapikan"
@@ -131,7 +131,7 @@
      "id": "belajar",
      "title": "BELAJAR",
      "line": "Udah beres hari ini. Sisanya besok aja.",
-     "src": "http://localhost:41137/assets/popup/meja-belajar/original/idle-selesai-00.webp",
+     "src": "http://localhost:37935/assets/popup/meja-belajar/original/idle-selesai-00.webp",
      "btn": [
       "selesai",
       "rapikan"
@@ -159,7 +159,7 @@
      "id": "baca-surat",
      "title": "SURAT · dari Ibu",
      "line": "Eh, ada surat! Dari siapa yaa..",
-     "src": "http://localhost:41137/assets/popup/baca-surat/original/idle-00.webp",
+     "src": "http://localhost:37935/assets/popup/baca-surat/original/idle-00.webp",
      "btn": [
       "buka",
       "nanti"
@@ -169,7 +169,7 @@
      "id": "baca-surat",
      "title": "SURAT · dari sahabat",
      "line": "Baca lagi ahh.",
-     "src": "http://localhost:41137/assets/popup/baca-surat/original/idle-dibuka-00.webp",
+     "src": "http://localhost:37935/assets/popup/baca-surat/original/idle-dibuka-00.webp",
      "btn": [
       "baca",
       "simpan"
@@ -397,17 +397,63 @@
    "pass": true,
    "info": {
     "heap0": 8.3,
-    "firstOpen": 16,
-    "frames": 131,
+    "firstOpen": 25,
+    "frames": 132,
     "late": 0,
     "worst": 17,
     "avg": 16.6,
-    "reopenAvg": 62,
+    "reopenAvg": 61,
     "maxCache": 16,
     "cache": 9,
-    "heap1": 8.4,
+    "heap1": 8.5,
     "open": false,
     "busy": false
+   }
+  },
+  {
+   "name": "K12 world state: nothing listed -> nothing requested or drawn; listed patches follow the state at the cue (not on cancel), load lazily, survive a reload, the bed resets on a new day, players see only approved patches",
+   "pass": true,
+   "info": {
+    "kosong": [],
+    "kosongReq": 0,
+    "awal": [
+     "surat-tertutup"
+    ],
+    "batalTidur": [
+     "surat-tertutup"
+    ],
+    "tidur": [
+     "kasur-kusut",
+     "surat-tertutup"
+    ],
+    "rapi": [
+     "kasur-kusut",
+     "meja-rapi",
+     "surat-tertutup"
+    ],
+    "surat": [
+     "kasur-kusut",
+     "meja-rapi",
+     "surat-terbuka"
+    ],
+    "belajar": [
+     "kasur-kusut",
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "lazy": true,
+    "reload": [
+     "kasur-kusut",
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "hariBaru": [
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "pemain": [
+     "kasur-kusut"
+    ]
    }
   },
   {
@@ -427,9 +473,9 @@
      "ngaca": true,
      "rias": true,
      "late": 0,
-     "frames": 80,
-     "worst": 50,
-     "maxOpen": 123,
+     "frames": 115,
+     "worst": 33,
+     "maxOpen": 114,
      "buttons": []
     },
     "landscape": {
@@ -445,9 +491,9 @@
      "ngaca": true,
      "rias": true,
      "late": 0,
-     "frames": 107,
+     "frames": 132,
      "worst": 33,
-     "maxOpen": 94,
+     "maxOpen": 74,
      "buttons": []
     }
    }

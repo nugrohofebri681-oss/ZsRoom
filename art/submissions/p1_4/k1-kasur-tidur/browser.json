@@ -12,12 +12,11 @@
           "tidur-01.webp",
           "tidur-02.webp",
           "tidur-03.webp",
-          "tidur-04.webp",
           "idle-tidur-00.webp",
           "idle-tidur-01.webp"
         ],
         "cue": 1900,
-        "observedCue": 1946,
+        "observedCue": 1916,
         "ending": "idle-tidur-01.webp"
       },
       {
@@ -28,11 +27,12 @@
           "bangun-02.webp",
           "bangun-03.webp",
           "bangun-04.webp",
+          "bangun-04b.webp",
           "bangun-05.webp",
           "bangun-06.webp"
         ],
         "cue": 1920,
-        "observedCue": 1951,
+        "observedCue": 1932,
         "ending": "idle-00.webp"
       }
     ],
@@ -57,12 +57,11 @@
           "tidur-01.webp",
           "tidur-02.webp",
           "tidur-03.webp",
-          "tidur-04.webp",
           "idle-tidur-00.webp",
           "idle-tidur-01.webp"
         ],
         "cue": 1900,
-        "observedCue": 1909,
+        "observedCue": 1905,
         "ending": "idle-tidur-01.webp"
       },
       {
@@ -73,6 +72,7 @@
           "bangun-02.webp",
           "bangun-03.webp",
           "bangun-04.webp",
+          "bangun-04b.webp",
           "bangun-05.webp",
           "bangun-06.webp"
         ],
@@ -102,12 +102,11 @@
           "tidur-01.webp",
           "tidur-02.webp",
           "tidur-03.webp",
-          "tidur-04.webp",
           "idle-tidur-00.webp",
           "idle-tidur-01.webp"
         ],
         "cue": 1900,
-        "observedCue": 1902,
+        "observedCue": 1905,
         "ending": "idle-tidur-01.webp"
       },
       {
@@ -118,6 +117,7 @@
           "bangun-02.webp",
           "bangun-03.webp",
           "bangun-04.webp",
+          "bangun-04b.webp",
           "bangun-05.webp",
           "bangun-06.webp"
         ],

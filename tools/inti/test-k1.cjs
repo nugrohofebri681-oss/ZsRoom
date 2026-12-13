@@ -14,16 +14,22 @@
 //   K8 close by button and by Esc; switching activity (Oyen elus -> main, belajar -> rapikan) stays one popup
 //   K9 A05 portrait 412x915 and landscape 915x412 (DPR 2, 4x CPU throttle): popup inside the screen, timings
 //   K10 performance: first open, frame pacing during clips, 20x open/close, image cache bounded, JS heap
+//   K12 world state: with no listed patch nothing is requested or drawn; with listed patches (test fixture) the desk,
+//       letter and bed patches follow the state (set at the cue, not on cancel), load lazily, survive a reload, the
+//       unmade bed resets on a new day, players see only owner-approved patches
 //   K11 no page errors / 404s
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/p1_4/k1/'); fs.mkdirSync(OUT, { recursive: true });
 const VIDEO = process.argv.includes('--video');
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, process.env.FULL ? 5000 : 400) : '')); };
 const A05_UA = 'Mozilla/5.0 (Linux; Android 14; SM-A055F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
-async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, seni = 'review', video = false, keep = false } = {}) {
+async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = false, seni = 'review', video = false, keep = false, dunia = null } = {}) {
   const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile, ...(mobile ? { userAgent: A05_UA, deviceScaleFactor: 2 } : {}),
     ...(video ? { recordVideo: { dir: OUT + 'tmp-video/', size: vp } } : {}) });
-  const p = await ctx.newPage(); p.ctx = ctx; p.errs = [];
+  // test fixture only (never committed as art): world-state patches pointing at existing room images
+  if (dunia) await ctx.route('**/assets/kamar/dunia/manifest.json', r => r.fulfill({ json: { overlays: dunia } }));
+  const p = await ctx.newPage(); p.ctx = ctx; p.errs = []; p.req = [];
+  p.on('request', r => p.req.push(r.url()));
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });
@@ -210,6 +216,35 @@ const room = p => p.evaluate(() => { const s = ZR.state(); return { meja: s.meja
     perf.firstOpen < 1500 && perf.late <= Math.max(2, perf.frames * 0.05) && !perf.open && !perf.busy && perf.maxCache <= 40 && (perf.heap0 == null || perf.heap1 - perf.heap0 < 30), perf);
   allErrs.push(...p.errs); await p.ctx.close();
   if (VIDEO) { const v = fs.readdirSync(OUT + 'tmp-video/').filter(f => f.endsWith('.webm'))[0]; if (v) console.log('video', OUT + 'tmp-video/' + v); }
+
+  // ------------------------------------------------------------- K12 world state overlays
+  const k12 = {};
+  p = await page(browser, srv);
+  k12.kosong = await p.evaluate(() => ZKamarK1.dunia()); k12.kosongReq = p.req.filter(u => /kamar\/dunia\/(?!manifest)/.test(u)).length;
+  allErrs.push(...p.errs); await p.ctx.close();
+  const FIX = { 'meja-rapi': { file: '../toples-camilan/penuh.webp', x: 400, y: 560, w: 64, h: 64, status: 'review' }, 'meja-berantakan': { file: '../toples-camilan/sedikit.webp', x: 400, y: 560, w: 64, h: 64, status: 'review' },
+    'surat-tertutup': { file: '../toples-camilan/kosong.webp', x: 470, y: 580, w: 40, h: 40, status: 'review' }, 'surat-terbuka': { file: '../toples-camilan/kosong.webp', x: 470, y: 580, w: 40, h: 40, status: 'review' },
+    'kasur-kusut': { file: '../toples-camilan/sedikit.webp', x: 300, y: 300, w: 64, h: 64, status: 'review', approved: true } };
+  p = await page(browser, srv, { dunia: FIX });
+  const dn = () => p.evaluate(() => ZKamarK1.dunia().sort());
+  k12.awal = await dn();
+  await bed(p, 'sleep'); await cancelMid(p, 'tidur'); k12.batalTidur = await dn();
+  await bed(p, 'sleep'); await click(p, 'tidur'); await closeAll(p); k12.tidur = await dn();
+  await desk(p, 'rapikan'); await click(p, 'rapikan'); await closeAll(p); k12.rapi = await dn();
+  await desk(p, 'surat'); await click(p, 'buka'); await closeAll(p); k12.surat = await dn();
+  await desk(p, 'focus'); await click(p, 'step'); await closeAll(p); k12.belajar = await dn();
+  k12.lazy = p.req.filter(u => /toples-camilan\/sedikit/.test(u)).length > 0;
+  await p.evaluate(() => ZR.save()); await reload(p); k12.reload = await dn();
+  await p.evaluate(() => { const s = ZR.state(); s.kasurHari = '2000-1-1'; ZR.save(); }); await reload(p); k12.hariBaru = await dn();
+  allErrs.push(...p.errs); await p.ctx.close();
+  p = await page(browser, srv, { seni: null, dunia: FIX });
+  await p.evaluate(() => { const s = ZR.state(); s.meja = 'rapi'; s.kasur = 'kusut'; s.kasurHari = s.day; ZR.save(); }); await reload(p); k12.pemain = await dn();
+  allErrs.push(...p.errs); await p.ctx.close();
+  ok('K12 world state: nothing listed -> nothing requested or drawn; listed patches follow the state at the cue (not on cancel), load lazily, survive a reload, the bed resets on a new day, players see only approved patches',
+    k12.kosong.length === 0 && k12.kosongReq === 0 && JSON.stringify(k12.awal) === '["surat-tertutup"]' && JSON.stringify(k12.batalTidur) === '["surat-tertutup"]' &&
+    JSON.stringify(k12.tidur) === '["kasur-kusut","surat-tertutup"]' && JSON.stringify(k12.rapi) === '["kasur-kusut","meja-rapi","surat-tertutup"]' &&
+    JSON.stringify(k12.surat) === '["kasur-kusut","meja-rapi","surat-terbuka"]' && JSON.stringify(k12.belajar) === '["kasur-kusut","meja-berantakan","surat-terbuka"]' && k12.lazy &&
+    JSON.stringify(k12.reload) === JSON.stringify(k12.belajar) && JSON.stringify(k12.hariBaru) === '["meja-berantakan","surat-terbuka"]' && JSON.stringify(k12.pemain) === '["kasur-kusut"]', k12);
 
   // ------------------------------------------------------------- K9 Android A05, portrait + landscape, 4x CPU throttle
   const a05 = {};

@@ -26,7 +26,7 @@ const ZMixueToko = (() => {
           if (role === 'meja') return aset.draw(g, id, i.size, 'table', x, y, { level });
           const m = aset.meta(id, i.size, 'catalog'), im = aset.img(id, i.size, 'catalog'); if (!m || !im) return false;
           if (p.form === 'cone' && level <= 0.001) return true;
-          const kk = aset.kondisiImg(id, 'catalog', level);  // Codex stage art (P-E) where it exists
+          const kk = aset.kondisiImg(id, 'catalog', level, i.size);  // Codex stage art (P-E / M1) where it exists, per size
           if (kk) { g.drawImage(kk.im, x, y, size, size); return true; }
           g.drawImage(aset.levelCanvas(m, im, p.form, level), x, y, size, size); return true;
         },

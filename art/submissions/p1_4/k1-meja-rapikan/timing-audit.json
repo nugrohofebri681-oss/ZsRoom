@@ -1,0 +1,185 @@
+{
+  "clips": {
+    "idle": {
+      "ms": 900,
+      "ulang": true
+    },
+    "idle@berantakan": {
+      "ms": 900,
+      "ulang": true
+    },
+    "idle@rapi": {
+      "ms": 900,
+      "ulang": true
+    },
+    "rapikan": {
+      "ms": [
+        220,
+        250,
+        290,
+        300,
+        300,
+        310,
+        370,
+        460
+      ],
+      "kunci": 5,
+      "ubah": 1480
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        7,
+        12,
+        419,
+        379
+      ],
+      "renderBounds": [
+        137,
+        90,
+        824,
+        701
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-rapi-00.webp": {
+      "cropInGridCell": [
+        7,
+        0,
+        419,
+        394
+      ],
+      "renderBounds": [
+        138,
+        43,
+        824,
+        701
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    },
+    "rapikan-00.webp": {
+      "cropInGridCell": [
+        7,
+        10,
+        419,
+        379
+      ],
+      "renderBounds": [
+        138,
+        88,
+        824,
+        702
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "rapikan-01.webp": {
+      "cropInGridCell": [
+        7,
+        6,
+        419,
+        379
+      ],
+      "renderBounds": [
+        137,
+        81,
+        824,
+        702
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "rapikan-02.webp": {
+      "cropInGridCell": [
+        7,
+        0,
+        419,
+        387
+      ],
+      "renderBounds": [
+        137,
+        58,
+        824,
+        700
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "rapikan-03.webp": {
+      "cropInGridCell": [
+        7,
+        0,
+        419,
+        387
+      ],
+      "renderBounds": [
+        138,
+        58,
+        824,
+        700
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "rapikan-04.webp": {
+      "cropInGridCell": [
+        7,
+        0,
+        419,
+        387
+      ],
+      "renderBounds": [
+        137,
+        57,
+        824,
+        700
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "rapikan-05.webp": {
+      "cropInGridCell": [
+        7,
+        7,
+        419,
+        394
+      ],
+      "renderBounds": [
+        137,
+        58,
+        824,
+        701
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "rapikan-06.webp": {
+      "cropInGridCell": [
+        7,
+        4,
+        419,
+        394
+      ],
+      "renderBounds": [
+        138,
+        53,
+        824,
+        702
+      ],
+      "scale": 1.66244,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    }
+  }
+}

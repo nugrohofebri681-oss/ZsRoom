@@ -489,5 +489,57 @@
       "sheet": "hampir.png",
       "sheetCell": "H:7"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "suap-penuh-00.webp": {
+        "beforeBBox": [
+          191,
+          55,
+          769,
+          703
+        ],
+        "afterBBox": [
+          180,
+          56,
+          779,
+          701
+        ],
+        "nativeSourceBoundsInCell": [
+          58,
+          30,
+          831,
+          862
+        ],
+        "silhouetteIoU": 0.954,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      },
+      "suap-penuh-05.webp": {
+        "beforeBBox": [
+          188,
+          58,
+          769,
+          704
+        ],
+        "afterBBox": [
+          179,
+          59,
+          778,
+          702
+        ],
+        "nativeSourceBoundsInCell": [
+          59,
+          30,
+          834,
+          862
+        ],
+        "silhouetteIoU": 0.964,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

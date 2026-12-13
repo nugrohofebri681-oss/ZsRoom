@@ -18,3 +18,9 @@ Aksi berlangsung 1700 ms. Sendok mencapai bibir di cel indeks 4, pada interval 8
 Buka index.html?seni=review, pilih Zila Pink, lalu **Suap** pada Sundae Original. Periksa pada playback pelan apakah perubahan cup sesudah suapan terasa halus. Ada sedikit variasi tundukan kepala dan kilap sendok antarcel gambar. Beda tahap hampir dan habis terutama terbaca pada suapan terakhir serta sisa yang terlihat di dalam cup. Android telah diemulasi melalui Chromium.
 
 Tahap penuh memiliki cel kedip ImageGen 120 ms setelah 2200 ms idle. [Sumber kedip](blink-source.png) dan [bukti Android](android-idle-blink.png) tersedia.
+
+## Revisi acting untuk review
+
+Sebelum menyendok, Zila menilai arah sendok dengan alis fokus. Setelah suapan, Zila tersenyum lebar dengan mata menyipit dan pipi terangkat. Cup pada cel reaksi tetap berada di kondisi sebagian.
+
+[Perbandingan sebelum dan sesudah](expressive-before-after.png) · [Asli editing ImageGen](expressive-source.png). Cel yang direvisi adalah `suap-penuh-00.webp`, `suap-penuh-05.webp`. Setiap pengganti diekspor dari ilustrasi utuh. Jenis klip, durasi, cue dan frame kontak yang mengubah state mengikuti kontrak lama. Validator dan playback diulang pada desktop dan emulasi Android portrait serta landscape. Penilaian artistik dan approval tetap pada Claude dan pemilik.

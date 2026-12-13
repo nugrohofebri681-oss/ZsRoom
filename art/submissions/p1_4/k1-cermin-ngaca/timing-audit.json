@@ -1,0 +1,178 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "ngaca": {
+      "ms": [
+        230,
+        230,
+        300,
+        360,
+        360,
+        430,
+        400
+      ],
+      "kunci": 4
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        6,
+        7,
+        403,
+        392
+      ],
+      "renderBounds": [
+        145,
+        50,
+        816,
+        700
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        8,
+        7,
+        404,
+        392
+      ],
+      "renderBounds": [
+        145,
+        50,
+        816,
+        701
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "ngaca-00.webp": {
+      "cropInGridCell": [
+        8,
+        7,
+        405,
+        392
+      ],
+      "renderBounds": [
+        145,
+        50,
+        816,
+        701
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "ngaca-01.webp": {
+      "cropInGridCell": [
+        9,
+        6,
+        403,
+        392
+      ],
+      "renderBounds": [
+        148,
+        49,
+        814,
+        702
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "ngaca-02.webp": {
+      "cropInGridCell": [
+        7,
+        6,
+        406,
+        392
+      ],
+      "renderBounds": [
+        142,
+        49,
+        816,
+        702
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "ngaca-03.webp": {
+      "cropInGridCell": [
+        15,
+        6,
+        405,
+        392
+      ],
+      "renderBounds": [
+        151,
+        49,
+        809,
+        702
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "ngaca-04.webp": {
+      "cropInGridCell": [
+        13,
+        10,
+        403,
+        398
+      ],
+      "renderBounds": [
+        150,
+        46,
+        809,
+        701
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "ngaca-05.webp": {
+      "cropInGridCell": [
+        14,
+        10,
+        406,
+        398
+      ],
+      "renderBounds": [
+        149,
+        46,
+        812,
+        701
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "ngaca-06.webp": {
+      "cropInGridCell": [
+        12,
+        12,
+        406,
+        398
+      ],
+      "renderBounds": [
+        148,
+        49,
+        814,
+        701
+      ],
+      "scale": 1.68814,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    }
+  }
+}

@@ -20,16 +20,25 @@
 const ZKonsumsi = (() => {
   'use strict';
   const TOOL = {
-    sedotan: { verb: 'Minum', line: ['Segerr', 'Manisnya pas', 'Dingin banget', 'Tinggal sedikit'], start: 'Sedotannya udah siap.', sfx: 'sedot', ms: 2100 },
-    jilat: { verb: 'Jilat', line: ['Mmm, dingin!', 'Enak bangett', 'Pelan-pelan, nanti meleleh', 'Tinggal dikit'], start: 'Dingin-dingin, langsung dijilat.', sfx: 'jilat', ms: 1800 },
-    sendok: { verb: 'Suap', line: ['Satu sendok dulu', 'Lembut banget', 'Toppingnya enak', 'Hampir habis'], start: 'Ambil sendoknya dulu.', sfx: 'sendok', ms: 1700 },
-    gigit: { verb: 'Gigit', line: ['Kriuk', 'Enak', 'Satu gigitan lagi'], start: 'Hmm, wangi.', sfx: 'gigit', ms: 1500 },
+    // Policy R (docs/character/ZILA_PERSONALITY_BIBLE.md): before = excited, while = the action, after = enjoying /
+    // satisfied / a joke. line[n] = after sip / bite n; expr[n] = her face then; habis = the last one.
+    sedotan: { verb: 'Minum', line: ['WAW, segerr kaliii!', 'Emmm.. manisnya pas.', 'Isss dingin kali, otakku beku.', 'Tinggal dikit.. sedot pelan-pelan.'],
+      expr: ['girang', 'puas', 'kaget', 'iseng'], start: 'Emmm.. sedotannya udah siap. Yuk!', habis: 'Yehhh udah abisss. Gelasnya disimpen dulu.', sfx: 'sedot', ms: 2100 },
+    // the cone: Zila BITES her ice cream (her habit, bible §7); the tool key stays 'jilat' for the inventory contract
+    jilat: { verb: 'Gigit', line: ['Hap! Isss ngilu kaliii.. tapi enak.', 'Enakk kaliii. Digigit aja, lebih cepet.', 'Eh eh, netes! Cepet-cepet.', 'Tinggal cone-nya. Kriuk!'],
+      expr: ['ketawa', 'puas', 'kaget', 'iseng'], start: 'Es krimmm! Langsung gigit aja ahh.', habis: 'Yehhh abisss, cone-nya juga. Kenyang hehe.', sfx: 'gigit', ms: 1800 },
+    sendok: { verb: 'Suap', line: ['Topping dulu dong, yang paling enak.', 'Lembut kaliii.', 'Emmm.. satu sendok lagi boleh kan?', 'Hampir abis.. kok cepet sih 😭'],
+      expr: ['iseng', 'puas', 'penasaran', 'kesal'], start: 'Sundae! Mana sendoknya.. nah.', habis: 'Abisss. Cup-nya bersih kali, kayak dicuci hehe.', sfx: 'sendok', ms: 1700 },
+    gigit: { verb: 'Gigit', line: ['Kriuk! Enak.', 'Emmm.. wangi kaliii.', 'Satu gigitan lagi. Terakhir. Beneran.'],
+      expr: ['senang', 'puas', 'iseng'], start: 'Emmm, wangi. Laper jadinya.', habis: 'Abisss. Enakk kaliii.', sfx: 'gigit', ms: 1500 },
   };
   const W = 480, H = 360, K = 1.5, TOP = 22, CX = 236;
   let cur = null, cb = {}, api = null, mv = null, ad = null;   // ad: the ZAdegan scene config while it is the popup      // mv: the current motion {kind, t0, ms, from, to}
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const kons = i => (ZItem.def(i.type) || {}).konsumsi || { tool: 'sedotan', steps: 5, empty: 'cup' };
   const tool = i => TOOL[kons(i).tool] || TOOL.sedotan;
+  // what she says and how she looks after step idx (0-based) — the last step gets the 'habis' line and a satisfied face
+  const ucap = (i, idx, last) => { const T = tool(i), n = Math.min(T.line.length - 1, idx); return last ? { line: T.habis, expr: 'puas' } : { line: T.line[n], expr: (T.expr || [])[n] || 'senang' }; };
   // ------------------------------------------------------------- the stage
   function bg(g) {
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#fff6ef'); gr.addColorStop(1, '#f6dfe3'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -108,10 +117,11 @@ const ZKonsumsi = (() => {
     const i = cur, k = kons(i), T = tool(i), c = ad;
     const n = k.steps || 5, from = i.level, to = Math.max(0, Math.round((from - 1 / n) * n) / n);
     const idx = n - Math.round(from * n), last = to <= 0;
-    const cues = [{ at: 0, expr: 'senang' }, ...(c.sfx || []).map(([at, sfx]) => ({ at, sfx: last && k.tool === 'jilat' && sfx === 'gelas' ? 'gigit' : sfx })),
+    const u = ucap(i, idx, last);
+    const cues = [{ at: 0, expr: idx === 0 ? 'antusias' : 'fokus' }, ...(c.sfx || []).map(([at, sfx]) => ({ at, sfx: last && k.tool === 'jilat' && sfx === 'gelas' ? 'gigit' : sfx })),
       { at: c.telan, fn: () => { ZTas.ubah(i, { level: to }); cb.onLangkah && cb.onLangkah(to, i); } },
       ...(c.hati != null ? [{ at: c.hati, hati: last ? '✦' : '♡' }] : []),
-      { at: c.ucap, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋') : T.line[Math.min(T.line.length - 1, idx)], expr: 'senang' }];
+      { at: c.ucap, line: u.line, expr: u.expr }];
     const ok = await api.main({ klip: c.klip, cues });
     if (ok && cur) actions();
   }
@@ -125,11 +135,12 @@ const ZKonsumsi = (() => {
     const ms = T.ms, swallow = ms * 0.62;
     api.s.lvl = from;
     const tick = setInterval(() => { if (api && api.p != null && api.p > 0.28 && api.p < 0.62) api.s.lvl = from + (to - from) * ((api.p - 0.28) / 0.34); }, 30);
+    const u = ucap(i, idx, last);
     const cues = [
-      { at: ms * 0.05, expr: 'senang' },
+      { at: ms * 0.05, expr: idx === 0 ? 'antusias' : 'fokus' },
       { at: ms * 0.3, sfx: T.sfx }, { at: ms * 0.45, sfx: k.tool === 'sedotan' ? 'sedot' : null },
       { at: swallow, fn: () => { ZTas.ubah(i, { level: to }); api.s.lvl = to; cb.onLangkah && cb.onLangkah(to, i); } },
-      { at: ms * 0.66, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋') : T.line[Math.min(T.line.length - 1, idx)], expr: 'senang' },
+      { at: ms * 0.66, line: u.line, expr: u.expr },
       { at: ms * 0.7, fn: a => a.partikel(CX + 40, 150, last ? 'kilau' : 'hati', 1) },
       { at: ms * 0.98, sfx: k.tool === 'sendok' ? null : last && k.tool === 'jilat' ? 'gigit' : 'gelas' },
     ].filter(c => c.sfx !== null || c.fn || c.line || c.expr);
@@ -147,8 +158,7 @@ const ZKonsumsi = (() => {
     const from = i.level, to = Math.max(0, Math.round((from - 1 / n) * n) / n), idx = n - Math.round(from * n), last = to <= 0;
     ZTas.ubah(i, { level: to }); c.onLangkah && c.onLangkah(to, i);
     ZSuara.main(last && k.tool === 'jilat' ? 'gigit' : T.sfx);
-    const info = { ringkas: true, shown: false, line: last ? (k.tool === 'jilat' ? 'Habis, cone-nya juga 😋' : k.empty === 'cup' ? 'Habis! Kemasannya disimpan dulu.' : 'Habis 😋')
-      : T.line[Math.min(T.line.length - 1, idx)] + ' (sisa ' + Math.round(to * 100) + '%)' };
+    const info = { ringkas: true, shown: false, line: last ? T.habis : ucap(i, idx, false).line + ' (sisa ' + Math.round(to * 100) + '%)' };
     if (last) c.onSelesai && c.onSelesai(i, info); else c.onTaruh && c.onTaruh(i, info);
     if (!info.shown) ZSeni.ucap(info.line);
     return true;
@@ -161,7 +171,7 @@ const ZKonsumsi = (() => {
       cur = inst; cb = callbacks; ad = sc;
       api = ZAdegan.buka({
         id: 'konsumsi-' + kons(inst).tool, seni: sc.seni, title: ZItem.nama(inst) + (inst.size ? ' · ' + inst.size : ''),
-        alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'senang', line: tool(inst).start,
+        alt: 'Zila ' + (kons(inst).act === 'drink' ? 'minum ' : 'makan ') + ZItem.nama(inst), expr: 'antusias', line: tool(inst).start,
         // visual stage of the item (cone / sundae): penuh, sebagian, hampir, habis — the exact level stays in ZTas
         tahap: sc.tahap ? () => sc.tahap[ZItem.tahap(inst)] || null : null,
         onClose: () => { if (!cur) return; const it = cur; cur = null; cb.onTaruh && cb.onTaruh(it); },

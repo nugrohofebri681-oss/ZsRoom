@@ -1,0 +1,231 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1700,
+        130
+      ],
+      "ulang": true
+    },
+    "kasih": {
+      "ms": [
+        230,
+        245,
+        300,
+        300,
+        380,
+        375,
+        570
+      ],
+      "kunci": 3,
+      "ubah": 920
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        17,
+        8,
+        413,
+        374
+      ],
+      "renderBounds": [
+        24,
+        54,
+        936,
+        898
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        2,
+        7,
+        397,
+        374
+      ],
+      "renderBounds": [
+        26,
+        55,
+        936,
+        900
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "kasih-00.webp": {
+      "cropInGridCell": [
+        0,
+        7,
+        394,
+        374
+      ],
+      "renderBounds": [
+        23,
+        54,
+        933,
+        900
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "kasih-01.webp": {
+      "cropInGridCell": [
+        13,
+        4,
+        424,
+        371
+      ],
+      "renderBounds": [
+        7,
+        54,
+        953,
+        900
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "kasih-02.webp": {
+      "cropInGridCell": [
+        11,
+        5,
+        416,
+        372
+      ],
+      "renderBounds": [
+        14,
+        54,
+        946,
+        900
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "kasih-03.webp": {
+      "cropInGridCell": [
+        14,
+        6,
+        415,
+        371
+      ],
+      "renderBounds": [
+        17,
+        54,
+        941,
+        895
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "kasih-04.webp": {
+      "cropInGridCell": [
+        16,
+        3,
+        427,
+        374
+      ],
+      "renderBounds": [
+        6,
+        55,
+        953,
+        908
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "kasih-05.webp": {
+      "cropInGridCell": [
+        15,
+        4,
+        418,
+        374
+      ],
+      "renderBounds": [
+        16,
+        54,
+        944,
+        906
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "kasih-06.webp": {
+      "cropInGridCell": [
+        12,
+        5,
+        420,
+        374
+      ],
+      "renderBounds": [
+        10,
+        54,
+        949,
+        905
+      ],
+      "scale": 2.30245,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "kasih-00.webp": {
+        "beforeBBox": [
+          25,
+          60,
+          928,
+          894
+        ],
+        "afterBBox": [
+          20,
+          63,
+          933,
+          892
+        ],
+        "nativeSourceBoundsInCell": [
+          24,
+          52,
+          879,
+          828
+        ],
+        "silhouetteIoU": 0.945,
+        "headTopDifference": 3,
+        "wholeIllustratedFrame": true
+      },
+      "kasih-06.webp": {
+        "beforeBBox": [
+          15,
+          60,
+          943,
+          900
+        ],
+        "afterBBox": [
+          17,
+          62,
+          940,
+          897
+        ],
+        "nativeSourceBoundsInCell": [
+          22,
+          52,
+          880,
+          829
+        ],
+        "silhouetteIoU": 0.974,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
+  }
+}

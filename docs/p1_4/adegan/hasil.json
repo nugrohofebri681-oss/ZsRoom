@@ -7,7 +7,7 @@
    "pass": true,
    "info": {
     "r": true,
-    "uid": "imxk3dbq48m2p",
+    "uid": "imxlg3dvg8un4",
     "scene": null,
     "open": false,
     "lvl": 0.8,
@@ -24,7 +24,7 @@
     "canvas": 0,
     "src": "assets/popup/minum-sedotan-gelas/original/idle-00.webp",
     "title": "Brown Sugar Pearl Milk Tea · L",
-    "line": "Sedotannya udah siap.",
+    "line": "Emmm.. sedotannya udah siap. Yuk!",
     "btns": [
      "Minum",
      "Simpan dulu · sisa 100%"
@@ -38,7 +38,7 @@
    "pass": true,
    "info": {
     "order": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
-    "lvlAt": 1315,
+    "lvlAt": 1311,
     "after": [
      "Minum",
      "Simpan dulu · sisa 80%"
@@ -73,7 +73,7 @@
     ],
     "r5o": {
      "r": true,
-     "uid": "imxk3djvfb4oy",
+     "uid": "imxlg3lpbbhxk",
      "scene": null,
      "open": false,
      "lvl": 0.8,
@@ -149,7 +149,7 @@
    }
   },
   {
-   "name": "R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the lick clip of the stage it starts from (\"jilat@hampir\" once the cone is small), a heart per lick (Oyen .lPet)",
+   "name": "R11 cone: idle follows the stage (penuh -> sebagian -> hampir -> habis), the bite clip of the stage it starts from (\"gigit@hampir\" once the cone is small; Zila bites her ice cream, Policy R), a heart per bite (Oyen .lPet)",
    "pass": true,
    "info": [
     {
@@ -324,7 +324,7 @@
       "baik",
       0
      ],
-     "at": 1308,
+     "at": 1319,
      "after": [
       "dibuka",
       1
@@ -343,7 +343,7 @@
       "Nggak jadi"
      ],
      "before": 0,
-     "at": 1212,
+     "at": 1213,
      "after": 1,
      "btn2": [
       "Selesai"
@@ -358,7 +358,7 @@
       "Kasih satu · sisa 4"
      ],
      "before": 4,
-     "at": 1112,
+     "at": 1110,
      "after": 3,
      "btn2": [
       "Udah dulu",

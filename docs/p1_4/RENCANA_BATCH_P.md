@@ -50,7 +50,7 @@ Urutan pemilik dipertahankan. Item yang sejenis digabung agar satu kali brief cu
 
 | Batch | Isi (urutan pemilik) | Frame (kira-kira) | Bergantung pada | Issue |
 |---|---|---|---|---|
-| **P-A Konsumsi** | 1 gelas representatif, 2 cone, 3 sundae | minum 12–20 · jilat 8–12 per tahap · suap 8–12 per tahap | – | lihat §4 |
+| **P-A Konsumsi** | 1 gelas representatif, 2 cone, 3 sundae | minum 12–20 · gigit 8–12 per tahap · suap 8–12 per tahap | – | lihat §4 |
 | **P-B Makeup** | 4 makeup & lipstik | lipstik 6–8, pola sama untuk alat lain nanti | P-A A1 disetujui (gaya) | |
 | **P-C Kamar** | 5 kasih camilan Oyen, 6 buka hadiah, 7 buket bunga | 6–10 per adegan | P-A A1 disetujui (gaya) | |
 | **P-E Ikon & kondisi** | 8 ikon inventory dan kondisi produk | gambar diam | – (paralel) | |
@@ -58,28 +58,29 @@ Urutan pemilik dipertahankan. Item yang sejenis digabung agar satu kali brief cu
 
 Aturan bersama: kontrak frame utuh `CODEX_KONTRAK_P1_4.md` §0, outfit `original` dulu, Draft PR ke `claude/p1_4-adegan-oyen`, `status: "review"`, `approved: false`.
 
-## 3b. Status produksi (diperbarui setelah P01A final)
+## 3b. Status produksi (diperbarui setelah integrasi PR #123–#130)
 
 | Batch | Scene | Status | Sambungan engine |
 |---|---|---|---|
 | P-A1 #116 | `minum-sedotan-gelas` | **terintegrasi** dari PR #121, review visual Claude lolos, `status: "review"`, `approved: false` menunggu pemilik | semua minuman sedotan (tall + shake, M + L): 34 kombinasi diuji |
-| P-A2 #116 | `makan-jilat-cone` | **dibuka**: produksi Codex | siap: `jilat` + tahap visual (R11) |
-| P-A3 #116 | `makan-sendok-sundae` | **dibuka** | siap: `sendok` + tahap visual |
-| P-C1 #118 | `kucing-camilan` | **dibuka** | siap: verb `berikan` di kamar (R16) |
-| P-B #117 | `makeup-lipstik` | **dibuka** | siap: verb `pakai` di kamar (R16) |
-| P-C2 #118 | `buka-kado` | **dibuka** | siap: verb `buka` di kamar (R16) |
-| P-C3 #118 | `bunga-cium` | **dibuka** | siap: verb `cium` di kamar (R16) |
-| P-E #119 | ikon + kondisi | **dibuka**, paralel | ikon memakai `ZItem` (art item) |
-| P-D #120 | pose duduk | **dibuka**, paralel | dipasang Claude setelah art lolos |
+| P-A2 #116 | `makan-cone` | **revisi diminta** di PR #122 (Policy R: menggigit sejak awal, rename `makan-jilat-cone` → `makan-cone`, klip `gigit@*`) | siap: tool `jilat` → klip `gigit` + tahap visual (R11) |
+| P-A3 #116 | `makan-sendok-sundae` | **terintegrasi** dari PR #123, `approved: false` | siap: `sendok` + tahap visual |
+| P-C1 #118 | `kucing-camilan` | **terintegrasi** dari PR #125, `approved: false` | siap: verb `berikan` di kamar (R16) |
+| P-B #117 | `makeup-lipstik` | **terintegrasi** dari PR #127, `approved: false` | siap: verb `pakai` di kamar (R16) |
+| P-C2 #118 | `buka-kado` | **terintegrasi** dari PR #128, `approved: false`; `idle@dibuka` = frame `buka-07` | siap: verb `buka` di kamar (R16) |
+| P-C3 #118 | `bunga-cium` | **terintegrasi** dari PR #129, `approved: false` | siap: verb `cium` di kamar (R16) |
+| P-E #119 | ikon + kondisi | **art masuk** dari PR #126, wiring ke `ZItem` menyusul | ikon memakai `ZItem` (art item) |
+| P-D #120 | pose duduk | **kandidat masuk** dari PR #124, belum di-wire (butuh ZDuduk) | dipasang Claude setelah art lolos |
+| Acuan #130 | ekspresi Zila | **terintegrasi** (acuan acting Policy R); potret UI di #131 | — |
 
 Urutan yang disarankan untuk Codex: A2 → A3 → C1 → B → C2 → C3; P-E dan P-D paralel. **Satu Draft PR per scene**, agar review dan integrasi cepat. Begitu art berstatus `review` masuk manifest, aktivitasnya langsung bisa dimainkan di `?seni=review`, tanpa kerja engine tambahan.
 
 ## 4. Daftar tugas Codex berikutnya
 
 1. ~~**P-A1** gelas representatif `minum-sedotan-gelas`~~: selesai (PR #121, terintegrasi di #115).
-2. **P-A2** `makan-jilat-cone`:
+2. **P-A2** `makan-cone`:
    - idle per tahap (`idle@penuh`, `@sebagian`, `@hampir`, `@habis`);
-   - klip `jilat` (boleh per tahap); jilatan terakhir menggigit cone.
+   - klip `gigit` (boleh per tahap): Zila **menggigit** es krimnya (Policy R); gigitan terakhir menghabiskan cone.
 3. **P-A3** `makan-sendok-sundae`:
    - idle per tahap;
    - klip `suap` 8–12 frame;

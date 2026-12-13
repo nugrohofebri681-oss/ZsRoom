@@ -80,7 +80,7 @@ Semua aktivitas memakai engine dan wadah yang sama; yang berbeda hanya konfigura
 | Aktivitas | Adegan / klip | Status seni | Batch |
 |---|---|---|---|
 | Minum (sedotan) | `minum-sedotan-<tall\|shake>-<L\|M>` · idle, minum | **tall-L: sampel review**; lainnya belum | P (M1) |
-| Makan cone | `makan-jilat-cone` · idle, jilat | belum | P |
+| Makan cone | `makan-cone` · idle, jilat | belum | P |
 | Makan sundae | `makan-sendok-sundae` · idle, suap | belum | P |
 | Mengelus Oyen | `elus-oyen` · idle, elus, main | acuan ada (2 frame Pink); per outfit belum | K1 |
 | Memberi makan Oyen | `kucing-camilan` · idle, kasih | belum | P |

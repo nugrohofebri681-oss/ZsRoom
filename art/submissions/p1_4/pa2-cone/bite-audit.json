@@ -1,0 +1,249 @@
+{
+  "oldCommit": "e81192e",
+  "base": "da1025a76a36f8672231a558843fb47ff8a31470",
+  "runtime": "makan-cone",
+  "timingUnchanged": true,
+  "cueMs": 1115,
+  "contactFrameIndex": 4,
+  "selection": {
+    "gigit-penuh-03.webp": {
+      "sourceStage": "penuh",
+      "sourceCel": 0,
+      "sourceBounds": [
+        31,
+        7,
+        452,
+        492
+      ],
+      "bounds": [
+        203,
+        60,
+        755,
+        698
+      ],
+      "previousBounds": [
+        197,
+        57,
+        762,
+        701
+      ]
+    },
+    "gigit-penuh-04.webp": {
+      "sourceStage": "penuh",
+      "sourceCel": 1,
+      "sourceBounds": [
+        32,
+        7,
+        452,
+        492
+      ],
+      "bounds": [
+        205,
+        59,
+        756,
+        696
+      ],
+      "previousBounds": [
+        200,
+        56,
+        761,
+        699
+      ]
+    },
+    "gigit-penuh-05.webp": {
+      "sourceStage": "penuh",
+      "sourceCel": 2,
+      "sourceBounds": [
+        32,
+        7,
+        452,
+        487
+      ],
+      "bounds": [
+        201,
+        61,
+        757,
+        697
+      ],
+      "previousBounds": [
+        198,
+        58,
+        761,
+        700
+      ]
+    },
+    "gigit-penuh-06.webp": {
+      "sourceStage": "penuh",
+      "sourceCel": 3,
+      "sourceBounds": [
+        31,
+        8,
+        451,
+        488
+      ],
+      "bounds": [
+        200,
+        60,
+        757,
+        697
+      ],
+      "previousBounds": [
+        194,
+        57,
+        762,
+        700
+      ]
+    },
+    "idle-sebagian-00.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 5,
+      "sourceBounds": [
+        47,
+        10,
+        468,
+        484
+      ],
+      "bounds": [
+        197,
+        61,
+        761,
+        698
+      ],
+      "previousBounds": [
+        193,
+        58,
+        766,
+        701
+      ]
+    },
+    "gigit-sebagian-03.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 0,
+      "sourceBounds": [
+        47,
+        9,
+        467,
+        483
+      ],
+      "bounds": [
+        197,
+        58,
+        760,
+        695
+      ],
+      "previousBounds": [
+        195,
+        56,
+        762,
+        697
+      ]
+    },
+    "gigit-sebagian-04.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 1,
+      "sourceBounds": [
+        47,
+        9,
+        467,
+        483
+      ],
+      "bounds": [
+        199,
+        60,
+        760,
+        695
+      ],
+      "previousBounds": [
+        196,
+        57,
+        764,
+        697
+      ]
+    },
+    "gigit-sebagian-05.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 2,
+      "sourceBounds": [
+        47,
+        9,
+        468,
+        483
+      ],
+      "bounds": [
+        195,
+        60,
+        762,
+        701
+      ],
+      "previousBounds": [
+        198,
+        58,
+        761,
+        704
+      ]
+    },
+    "gigit-sebagian-06.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 3,
+      "sourceBounds": [
+        47,
+        10,
+        467,
+        484
+      ],
+      "bounds": [
+        199,
+        61,
+        764,
+        698
+      ],
+      "previousBounds": [
+        195,
+        57,
+        766,
+        700
+      ]
+    },
+    "gigit-sebagian-07.webp": {
+      "sourceStage": "sebagian",
+      "sourceCel": 4,
+      "sourceBounds": [
+        47,
+        10,
+        468,
+        484
+      ],
+      "bounds": [
+        198,
+        61,
+        763,
+        697
+      ],
+      "previousBounds": [
+        198,
+        57,
+        764,
+        700
+      ]
+    }
+  },
+  "preservedSha256": {
+    "idle-00.webp": "c2bffa01ab360d4e3ff11f09453ede776d2da5e106940a272ba99c71611d50eb",
+    "idle-penuh-01.webp": "027e84681a5b01842cf2eb74c51cdefc6f0b2394d2ecb12cdb1ef3aa42d230c8",
+    "idle-hampir-00.webp": "9e7e6910f8aa0ee4f946591309e9229ba0602119407036e4668a0d6c896801a7",
+    "idle-habis-00.webp": "50731b998cf8fa4d44dc53ce5c3ee1268e65e5da81b4ec3a5a70f1aae43956cf",
+    "gigit-penuh-00.webp": "6085b05ea19eb8e59d7d19f8eec402c9d9c2521bcd2da25e0eeed8cbfe9842cb",
+    "gigit-penuh-01.webp": "df3f5d2b6beab41ad68ae1f2213242045b38d773b23f4317a162a4473c79bc48",
+    "gigit-penuh-02.webp": "33611afc5e92f78399a35a9488aa96fc35cbf2a4ee31bb8517fcda39d4ef85c4",
+    "gigit-sebagian-00.webp": "96d8934ae489a86a25cdf7bbd45e8bd5919e37a2800eca24e82564f1a563e8bb",
+    "gigit-sebagian-01.webp": "8af0d5e740ad7e5db762700a181e519c07ae40765cdd69c53a376864a4dd00cf",
+    "gigit-sebagian-02.webp": "fe90a48a4ab72db63089d07015922e3ecc0df091bf48d2a99063e03fe967b08f",
+    "gigit-hampir-00.webp": "f0cda9c22b00c52a27f51bafa393b2332cb2195d7cbafd15042ae02b8889c6e7",
+    "gigit-hampir-01.webp": "fbb0c9cda3ac52e24ead6f93b737475985f641b6bc180c11351dbebc1c40a647",
+    "gigit-hampir-02.webp": "1b77627ac67e8236cab93e002dfabfff468b054f8ffbfb5053b8eee4bff80d72",
+    "gigit-hampir-03.webp": "81d08f6eb0877d32311f484c3f89035f36e3c82fefb8f55c30f20c9dc2540a97",
+    "gigit-hampir-04.webp": "f9121db601da956226a983cf9d30a3d6dc68a86b1e47d5e9cf8de77bb73e1161",
+    "gigit-hampir-05.webp": "64f0b73c8e4d0c40d847074b382ca38ade9a80611279e688d9073412812400f7",
+    "gigit-hampir-06.webp": "5248d5a71a36f05e7ec538b8cdf43af6eaa905c15d039fca73adb8226abe91e4"
+  }
+}

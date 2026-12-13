@@ -23,7 +23,7 @@
       "ms": 900,
       "ulang": true
     },
-    "jilat@penuh": {
+    "gigit@penuh": {
       "ms": [
         180,
         220,
@@ -36,7 +36,7 @@
       ],
       "kunci": 4
     },
-    "jilat@sebagian": {
+    "gigit@sebagian": {
       "ms": [
         180,
         220,
@@ -49,7 +49,7 @@
       ],
       "kunci": 4
     },
-    "jilat@hampir": {
+    "gigit@hampir": {
       "ms": [
         180,
         220,
@@ -63,517 +63,56 @@
       "kunci": 4
     }
   },
+  "audit": "bite-audit.json",
   "frames": {
-    "idle-00.webp": {
-      "cropInGridCell": [
-        35,
-        10,
-        372,
-        394
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        708
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:0"
-    },
-    "idle-penuh-01.webp": {
-      "cropInGridCell": [
-        293,
-        85,
-        1153,
-        1063
-      ],
-      "renderBounds": [
-        193,
-        53,
-        767,
-        704
-      ],
-      "scale": 0.66462,
-      "sheet": "blink-source.png",
-      "sheetCell": "B:0"
-    },
-    "idle-sebagian-00.webp": {
-      "cropInGridCell": [
-        48,
-        12,
-        386,
-        392
-      ],
-      "renderBounds": [
-        189,
-        54,
-        770,
-        706
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:0"
-    },
-    "idle-hampir-00.webp": {
-      "cropInGridCell": [
-        84,
-        10,
-        408,
-        377
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        706
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:0"
-    },
-    "idle-habis-00.webp": {
-      "cropInGridCell": [
-        33,
-        13,
-        355,
-        378
-      ],
-      "renderBounds": [
-        194,
-        53,
-        766,
-        702
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:8"
-    },
-    "jilat-penuh-00.webp": {
-      "cropInGridCell": [
-        26,
-        11,
-        362,
-        393
-      ],
-      "renderBounds": [
-        194,
-        53,
-        768,
-        706
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:1"
-    },
-    "jilat-penuh-01.webp": {
-      "cropInGridCell": [
-        17,
-        12,
-        355,
-        393
-      ],
-      "renderBounds": [
-        192,
-        53,
-        769,
-        704
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:2"
-    },
-    "jilat-penuh-02.webp": {
-      "cropInGridCell": [
-        37,
-        12,
-        372,
-        393
-      ],
-      "renderBounds": [
-        194,
-        53,
-        766,
-        704
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:3"
-    },
-    "jilat-penuh-03.webp": {
-      "cropInGridCell": [
-        28,
-        11,
-        363,
-        393
-      ],
-      "renderBounds": [
-        193,
-        53,
-        766,
-        706
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:4"
-    },
-    "jilat-penuh-04.webp": {
-      "cropInGridCell": [
-        20,
-        12,
-        353,
-        393
-      ],
-      "renderBounds": [
-        196,
-        53,
-        765,
-        704
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:5"
-    },
-    "jilat-penuh-05.webp": {
-      "cropInGridCell": [
-        37,
-        12,
-        372,
-        393
-      ],
-      "renderBounds": [
-        194,
-        53,
-        766,
-        704
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:6"
-    },
-    "jilat-penuh-06.webp": {
-      "cropInGridCell": [
-        29,
-        12,
-        364,
-        393
-      ],
-      "renderBounds": [
-        193,
-        53,
-        766,
-        704
-      ],
-      "scale": 1.70604,
-      "sheet": "penuh.png",
-      "sheetCell": "F:7"
-    },
-    "jilat-sebagian-00.webp": {
-      "cropInGridCell": [
-        35,
-        11,
-        371,
-        391
-      ],
-      "renderBounds": [
-        192,
-        54,
-        769,
-        706
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:1"
-    },
-    "jilat-sebagian-01.webp": {
-      "cropInGridCell": [
-        36,
-        12,
-        371,
-        391
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        704
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:2"
-    },
-    "jilat-sebagian-02.webp": {
-      "cropInGridCell": [
-        50,
-        13,
-        386,
-        391
-      ],
-      "renderBounds": [
-        192,
-        53,
-        768,
-        702
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:3"
-    },
-    "jilat-sebagian-03.webp": {
-      "cropInGridCell": [
-        37,
-        13,
-        372,
-        391
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        702
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:4"
-    },
-    "jilat-sebagian-04.webp": {
-      "cropInGridCell": [
-        37,
-        13,
-        373,
-        391
-      ],
-      "renderBounds": [
-        192,
-        53,
-        768,
-        702
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:5"
-    },
-    "jilat-sebagian-05.webp": {
-      "cropInGridCell": [
-        53,
-        13,
-        386,
-        393
-      ],
-      "renderBounds": [
-        194,
-        53,
-        765,
-        706
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:6"
-    },
-    "jilat-sebagian-06.webp": {
-      "cropInGridCell": [
-        36,
-        15,
-        374,
-        394
-      ],
-      "renderBounds": [
-        191,
-        53,
-        770,
-        703
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:7"
-    },
-    "jilat-sebagian-07.webp": {
-      "cropInGridCell": [
-        36,
-        15,
-        370,
-        394
-      ],
-      "renderBounds": [
-        194,
-        53,
-        768,
-        704
-      ],
-      "scale": 1.71504,
-      "sheet": "sebagian.png",
-      "sheetCell": "S:8"
-    },
-    "jilat-hampir-00.webp": {
-      "cropInGridCell": [
-        60,
-        10,
-        378,
-        377
-      ],
-      "renderBounds": [
-        197,
-        53,
-        764,
-        706
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:1"
-    },
-    "jilat-hampir-01.webp": {
-      "cropInGridCell": [
-        31,
-        10,
-        351,
-        377
-      ],
-      "renderBounds": [
-        196,
-        53,
-        765,
-        706
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:2"
-    },
-    "jilat-hampir-02.webp": {
-      "cropInGridCell": [
-        85,
-        11,
-        408,
-        376
-      ],
-      "renderBounds": [
-        193,
-        53,
-        768,
-        702
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:3"
-    },
-    "jilat-hampir-03.webp": {
-      "cropInGridCell": [
-        59,
-        10,
-        382,
-        376
-      ],
-      "renderBounds": [
-        193,
-        54,
-        768,
-        704
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:4"
-    },
-    "jilat-hampir-04.webp": {
-      "cropInGridCell": [
-        31,
-        12,
-        355,
-        376
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        700
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:5"
-    },
-    "jilat-hampir-05.webp": {
-      "cropInGridCell": [
-        85,
-        12,
-        409,
-        378
-      ],
-      "renderBounds": [
-        192,
-        53,
-        767,
-        704
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:6"
-    },
-    "jilat-hampir-06.webp": {
-      "cropInGridCell": [
-        59,
-        12,
-        383,
-        378
-      ],
-      "renderBounds": [
-        191,
-        53,
-        767,
-        704
-      ],
-      "scale": 1.77596,
-      "sheet": "hampir.png",
-      "sheetCell": "H:7"
-    }
-  },
-  "actingAddendum": {
-    "timingUnchanged": true,
-    "source": "expressive-source.png",
-    "frames": {
-      "jilat-penuh-00.webp": {
-        "beforeBBox": [
-          198,
-          57,
-          764,
-          702
-        ],
-        "afterBBox": [
-          200,
-          59,
-          762,
-          701
-        ],
-        "nativeSourceBoundsInCell": [
-          80,
-          19,
-          822,
-          865
-        ],
-        "silhouetteIoU": 0.971,
-        "headTopDifference": 2,
-        "wholeIllustratedFrame": true
-      },
-      "jilat-hampir-06.webp": {
-        "beforeBBox": [
-          195,
-          57,
-          762,
-          703
-        ],
-        "afterBBox": [
-          197,
-          59,
-          761,
-          702
-        ],
-        "nativeSourceBoundsInCell": [
-          84,
-          20,
-          824,
-          865
-        ],
-        "silhouetteIoU": 0.964,
-        "headTopDifference": 2,
-        "wholeIllustratedFrame": true
-      }
-    }
+    "idle": [
+      "idle-00.webp"
+    ],
+    "idle@penuh": [
+      "idle-00.webp",
+      "idle-penuh-01.webp"
+    ],
+    "idle@sebagian": [
+      "idle-sebagian-00.webp",
+      "idle-sebagian-00.webp"
+    ],
+    "idle@hampir": [
+      "idle-hampir-00.webp",
+      "idle-hampir-00.webp"
+    ],
+    "idle@habis": [
+      "idle-habis-00.webp",
+      "idle-habis-00.webp"
+    ],
+    "gigit@penuh": [
+      "gigit-penuh-00.webp",
+      "gigit-penuh-01.webp",
+      "gigit-penuh-02.webp",
+      "gigit-penuh-03.webp",
+      "gigit-penuh-04.webp",
+      "gigit-penuh-05.webp",
+      "gigit-penuh-06.webp",
+      "idle-sebagian-00.webp"
+    ],
+    "gigit@sebagian": [
+      "gigit-sebagian-00.webp",
+      "gigit-sebagian-01.webp",
+      "gigit-sebagian-02.webp",
+      "gigit-sebagian-03.webp",
+      "gigit-sebagian-04.webp",
+      "gigit-sebagian-05.webp",
+      "gigit-sebagian-06.webp",
+      "gigit-sebagian-07.webp"
+    ],
+    "gigit@hampir": [
+      "gigit-hampir-00.webp",
+      "gigit-hampir-01.webp",
+      "gigit-hampir-02.webp",
+      "gigit-hampir-03.webp",
+      "gigit-hampir-04.webp",
+      "gigit-hampir-05.webp",
+      "gigit-hampir-06.webp",
+      "idle-habis-00.webp"
+    ]
   }
 }

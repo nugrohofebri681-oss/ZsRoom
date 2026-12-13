@@ -17,6 +17,7 @@
 //   K12 world state: with no listed patch nothing is requested or drawn; with listed patches (test fixture) the desk,
 //       letter and bed patches follow the state (set at the cue, not on cancel), load lazily, survive a reload, the
 //       unmade bed resets on a new day, players see only owner-approved patches
+//   K13 the real K1-D patches (#148, review / approved:false): review mode by state, players nothing
 //   K11 no page errors / 404s
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/p1_4/k1/'); fs.mkdirSync(OUT, { recursive: true });
@@ -219,7 +220,7 @@ const room = p => p.evaluate(() => { const s = ZR.state(); return { meja: s.meja
 
   // ------------------------------------------------------------- K12 world state overlays
   const k12 = {};
-  p = await page(browser, srv);
+  p = await page(browser, srv, { dunia: {} });
   k12.kosong = await p.evaluate(() => ZKamarK1.dunia()); k12.kosongReq = p.req.filter(u => /kamar\/dunia\/(?!manifest)/.test(u)).length;
   allErrs.push(...p.errs); await p.ctx.close();
   const FIX = { 'meja-rapi': { file: '../toples-camilan/penuh.webp', x: 400, y: 560, w: 64, h: 64, status: 'review' }, 'meja-berantakan': { file: '../toples-camilan/sedikit.webp', x: 400, y: 560, w: 64, h: 64, status: 'review' },
@@ -240,6 +241,22 @@ const room = p => p.evaluate(() => { const s = ZR.state(); return { meja: s.meja
   p = await page(browser, srv, { seni: null, dunia: FIX });
   await p.evaluate(() => { const s = ZR.state(); s.meja = 'rapi'; s.kasur = 'kusut'; s.kasurHari = s.day; ZR.save(); }); await reload(p); k12.pemain = await dn();
   allErrs.push(...p.errs); await p.ctx.close();
+  // K13 the real K1-D art (#148): review shows the patches by state, players (approved:false) get none and fetch none
+  const k13 = {};
+  p = await page(browser, srv);
+  k13.awal = await p.evaluate(() => ZKamarK1.dunia().sort());
+  await p.evaluate(() => { const s = ZR.state(); s.meja = 'berantakan'; s.kasur = 'kusut'; s.kasurHari = s.day; ZR.save(); }); await reload(p);
+  k13.review = await p.evaluate(() => ZKamarK1.dunia().sort());
+  await p.waitForTimeout(800);
+  k13.reqReview = [...new Set(p.req.filter(u => /kamar\/dunia\/(?!manifest)/.test(u)).map(u => u.split('/').pop()))].sort();
+  allErrs.push(...p.errs); await p.ctx.close();
+  p = await page(browser, srv, { seni: null });
+  await p.evaluate(() => { const s = ZR.state(); s.meja = 'berantakan'; s.kasur = 'kusut'; s.kasurHari = s.day; ZR.save(); }); await reload(p); await p.waitForTimeout(800);
+  k13.pemain = await p.evaluate(() => ZKamarK1.dunia()); k13.reqPemain = p.req.filter(u => /kamar\/dunia\/(?!manifest)/.test(u)).length;
+  allErrs.push(...p.errs); await p.ctx.close();
+  ok('K13 real K1-D art (review/approved:false): review shows the patches by state and loads only those; players see none and fetch none',
+    JSON.stringify(k13.awal) === '["surat-tertutup"]' && JSON.stringify(k13.review) === '["kasur-kusut","meja-berantakan","surat-tertutup"]' &&
+    JSON.stringify(k13.reqReview) === '["kasur-kusut.webp","meja-berantakan.webp","surat-tertutup.webp"]' && k13.pemain.length === 0 && k13.reqPemain === 0, k13);
   ok('K12 world state: nothing listed -> nothing requested or drawn; listed patches follow the state at the cue (not on cancel), load lazily, survive a reload, the bed resets on a new day, players see only approved patches',
     k12.kosong.length === 0 && k12.kosongReq === 0 && JSON.stringify(k12.awal) === '["surat-tertutup"]' && JSON.stringify(k12.batalTidur) === '["surat-tertutup"]' &&
     JSON.stringify(k12.tidur) === '["kasur-kusut","surat-tertutup"]' && JSON.stringify(k12.rapi) === '["kasur-kusut","meja-rapi","surat-tertutup"]' &&

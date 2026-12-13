@@ -1,0 +1,35 @@
+[
+  {
+    "device": "desktop",
+    "bedroomSeat": {
+      "seated": null,
+      "pose": "sit"
+    },
+    "actualMixueSeat": true,
+    "downFacingRendererFixture": true,
+    "rendered": 2,
+    "playerGate": true
+  },
+  {
+    "device": "android-portrait",
+    "bedroomSeat": {
+      "seated": null,
+      "pose": "sit"
+    },
+    "actualMixueSeat": true,
+    "downFacingRendererFixture": true,
+    "rendered": 2,
+    "playerGate": true
+  },
+  {
+    "device": "android-landscape",
+    "bedroomSeat": {
+      "seated": null,
+      "pose": "sit"
+    },
+    "actualMixueSeat": true,
+    "downFacingRendererFixture": true,
+    "rendered": 2,
+    "playerGate": true
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "device": "desktop",
+    "frames": [
+      "elus-00.webp",
+      "elus-01.webp",
+      "elus-02.webp",
+      "elus-03.webp",
+      "elus-04.webp",
+      "elus-05.webp",
+      "elus-06.webp"
+    ],
+    "cacheBlue": 9,
+    "persistedOutfit": true,
+    "approvalGate": true,
+    "noPinkK2Frames": true,
+    "legacyFallback": true
+  },
+  {
+    "device": "android-portrait",
+    "frames": [
+      "elus-00.webp",
+      "elus-01.webp",
+      "elus-02.webp",
+      "elus-03.webp",
+      "elus-04.webp",
+      "elus-05.webp",
+      "elus-06.webp"
+    ],
+    "cacheBlue": 9,
+    "persistedOutfit": true,
+    "approvalGate": true,
+    "noPinkK2Frames": true,
+    "legacyFallback": true
+  },
+  {
+    "device": "android-landscape",
+    "frames": [
+      "elus-00.webp",
+      "elus-01.webp",
+      "elus-02.webp",
+      "elus-03.webp",
+      "elus-04.webp",
+      "elus-05.webp",
+      "elus-06.webp"
+    ],
+    "cacheBlue": 9,
+    "persistedOutfit": true,
+    "approvalGate": true,
+    "noPinkK2Frames": true,
+    "legacyFallback": true
+  }
+]

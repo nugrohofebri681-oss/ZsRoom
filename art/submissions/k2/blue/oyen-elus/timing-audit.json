@@ -1,0 +1,178 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "elus": {
+      "ms": [
+        190,
+        260,
+        330,
+        330,
+        250,
+        390,
+        400
+      ],
+      "kunci": 2
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        19,
+        8,
+        396,
+        376
+      ],
+      "renderBounds": [
+        67,
+        134,
+        893,
+        941
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        0,
+        7,
+        379,
+        377
+      ],
+      "renderBounds": [
+        64,
+        130,
+        895,
+        941
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "elus-00.webp": {
+      "cropInGridCell": [
+        0,
+        6,
+        383,
+        377
+      ],
+      "renderBounds": [
+        57,
+        128,
+        900,
+        942
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "elus-01.webp": {
+      "cropInGridCell": [
+        12,
+        5,
+        400,
+        376
+      ],
+      "renderBounds": [
+        54,
+        128,
+        905,
+        942
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "elus-02.webp": {
+      "cropInGridCell": [
+        0,
+        5,
+        387,
+        376
+      ],
+      "renderBounds": [
+        55,
+        128,
+        904,
+        942
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "elus-03.webp": {
+      "cropInGridCell": [
+        0,
+        4,
+        388,
+        376
+      ],
+      "renderBounds": [
+        51,
+        126,
+        905,
+        941
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "elus-04.webp": {
+      "cropInGridCell": [
+        3,
+        2,
+        409,
+        380
+      ],
+      "renderBounds": [
+        34,
+        112,
+        925,
+        941
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "elus-05.webp": {
+      "cropInGridCell": [
+        0,
+        7,
+        393,
+        381
+      ],
+      "renderBounds": [
+        49,
+        121,
+        912,
+        942
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "elus-06.webp": {
+      "cropInGridCell": [
+        0,
+        5,
+        395,
+        381
+      ],
+      "renderBounds": [
+        44,
+        117,
+        913,
+        942
+      ],
+      "scale": 2.19212,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    }
+  }
+}

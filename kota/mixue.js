@@ -131,7 +131,7 @@ const ZMixue = (() => {
       st.seat = spot.id; st.stage = 'seated';
       // seated pose (P-D) where it exists: her floor point moves onto the chair (just above the front chair's base
       // line), so the chair back covers her like the Codex placement; without the pose she stands at the seat as before
-      if (typeof ZDuduk === 'object' && ZDuduk.siap(dir)) { if (spot.kursi) P.y = spot.kursi; ZDuduk.duduk({ dir, angkat: ANGKAT_KURSI }); }
+      if (typeof ZDuduk === 'object' && ZDuduk.siap(dir)) { if (spot.kursi) { st.kursiDari = P.y; P.y = spot.kursi; } ZDuduk.duduk({ dir, angkat: ANGKAT_KURSI }); }
       const n = st.tray.length ? T.meja.put(spot.id, st.tray) : 0;        // the rest stays carried
       tableSheet(st.tray.length ? 'Mejanya penuh, sisanya dipegang dulu.' : n ? 'Taruh di meja dulu, terus dinikmati satu-satu ♡' : 'Duduk lagi ah.');
     });
@@ -188,6 +188,7 @@ const ZMixue = (() => {
     if (!st.seat) return;
     const id = st.seat; st.seat = null; st.stage = st.tray.length ? 'carry' : 'none';
     if (typeof ZDuduk === 'object') ZDuduk.berdiri();
+    if (st.kursiDari != null) { P.y = st.kursiDari; st.kursiDari = null; }   // off the chair back to the seat point
     slideTo(P.x, Math.min(P.y + 22, 886), 'down', () => {
       if (st.tray.length && st.tray.every(isEmpty)) say(['Buang dulu ahh, biar ga diomelin.', '(Tempat sampahnya di sebelah meja ambil.)']);
       else if (T.meja.full(id).length && !st.tray.length) say(['(Pesanannya masih di meja. Duduk lagi kalau mau lanjut.)']);
@@ -377,6 +378,7 @@ const ZMixue = (() => {
         const out = ZTas.list(i => i.at.w === 'tangan' || i.at.w === 'pakai' || i.at.w === 'lepas'); if (out.length) ZTas.simpan(out);
         st.hand = null; st.seat = null; st.slide = null; st.pending = [];
         if (typeof ZDuduk === 'object') ZDuduk.berdiri();
+        st.kursiDari = null;
       }
       if (st.stage !== 'eating' || SHOP) { st.stage = 'none'; st.item = null; }
       mixueSelected = null;

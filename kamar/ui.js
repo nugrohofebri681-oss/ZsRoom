@@ -5,11 +5,12 @@
  *   activity ZUI.sheet({...})  — 2-4 verbs, one illustrated preview, live state
  *   moment   ZUI.moment({...}) — a high-value card, closes on any tap
  *
- * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL. It is empty on
- * purpose: no canonical portrait art exists yet, so ZUI.portrait() draws a
- * monogram crest with the expression as a label. When Codex delivers approved
- * portraits, add their URLs here; nothing else has to change. Cropping the
- * full-body walk sprite is no longer used for the profile picture.
+ * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL (fixed overrides).
+ * Zila's 15 Policy R portraits (Codex PR #132, assets/potret/zila-<key>.webp,
+ * status review, approved:false) come from POTRET below: shown in ?seni=review,
+ * and to players once the owner approves them; Pink original only (the portrait
+ * wears it). Otherwise ZUI.portrait() draws the monogram crest with the
+ * expression as a label. Never a crop of the walk sprite or of a scene.
  *
  * Loaded after kamar/dialog.js and before room.js. Uses vBegin / vEnd from the
  * base game so movement, the A button and other overlays stay locked while a
@@ -25,6 +26,26 @@ const ZUI = (() => {
   // who -> expression -> url (approved art only). Example once delivered:
   //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }
   const PORTRAITS = { zila: {}, febri: {} };
+  const POTRET = { status: 'review', approved: false, outfit: 'original', dir: 'assets/potret/zila-',
+    keys: ['netral', 'senang', 'antusias', 'girang', 'iseng', 'jahil', 'ketawa', 'penasaran', 'kaget', 'malu', 'kesal', 'puas', 'fokus', 'capek', 'ngantuk'] };
+  // the face that fits a spoken line (RPG dialog / barks): a small keyword table, not an emotion engine. The first rule
+  // that matches wins; no match keeps the caller's default (mood, scene). Bible §5 vocabulary.
+  const EXPR_DARI = [
+    [/\b(ha){2,}|PRANK/i, 'ketawa'], [/EH\?!|\bEH\b|kaget/, 'kaget'], [/zzz|bobo|ngantuk|nguap/i, 'ngantuk'],
+    [/capek|pegel|lelah|mumang/i, 'capek'], [/\b(malu|ihh)\b|jangan diliatin/i, 'malu'],
+    [/isss+ (gemes|lucu)|lucu ka?li+|gemes/i, 'girang'], [/\bisss+\b|manyun|ngambek/i, 'kesal'],
+    [/[A-Z]{4,}/, 'antusias'], [/^wa+w\b|yeh+h|yeay/i, 'antusias'], [/hehe/i, 'iseng'],
+    [/^emm+|\?\s*$|apa (ya+|itu)|penasaran/i, 'penasaran'], [/enak|wangi|cakep|beres|seger|kenyang|suka\b/i, 'puas'],
+  ];
+  function exprDari(text, def = 'netral') { const t = String(text || ''); for (const [re, e] of EXPR_DARI) if (re.test(t)) return e; return def; }
+  function potret(who, expr) {
+    const own = PORTRAITS[who] || {}; if (own[expr] || own.netral) return own[expr] || own.netral;
+    if (who !== 'zila') return null;
+    const seni = typeof ZSeni === 'object' ? ZSeni : null;
+    if (!((POTRET.status === 'lolos' && POTRET.approved === true) || (seni && seni.mode !== 'pemain'))) return null;
+    if ((seni ? seni.outfit() : 'original') !== POTRET.outfit) return null;
+    return POTRET.dir + (POTRET.keys.includes(expr) ? expr : 'netral') + '.webp';
+  }
 
   // ------------------------------------------------------------ icons
   // Simple line icons in one stroke weight, so every action reads the same.
@@ -57,11 +78,10 @@ const ZUI = (() => {
   }
   function setPortrait(el, { who = el.dataset.who || 'zila', expr = 'netral', size, label = true }) {
     expr = EXPR[expr] || 'netral';
-    const key = who + '|' + expr + '|' + label;
+    const url = potret(who, expr), key = who + '|' + expr + '|' + label + '|' + (url || '');
     if (size !== undefined) el.className = 'zuPortrait' + (size ? ' ' + size : '');
     if (el.dataset.key === key) return el;
     el.dataset.key = key; el.dataset.who = who; el.dataset.expr = expr;
-    const url = (PORTRAITS[who] || {})[expr] || (PORTRAITS[who] || {}).netral;
     const p = PEOPLE[who] || PEOPLE.zila;
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', p.name[0] + p.name.slice(1).toLowerCase() + ', ' + expr);
@@ -201,5 +221,5 @@ const ZUI = (() => {
     return c;
   }
 
-  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, EXPR, get sheetApi() { return api; } };
+  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, POTRET, potret, exprDari, EXPR, get sheetApi() { return api; } };
 })();

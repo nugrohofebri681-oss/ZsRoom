@@ -328,8 +328,8 @@
     const want = line ? 'd:' + di + ':' + line : (say && now < say.until && !vBusy()) ? 's:' + say.text : '';
     if (want !== dialogShown) {
       dialogShown = want;
-      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }) });
-      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || moodExpr(), size: 'xs', label: false }) });
+      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: ZUI.exprDari(line, moodExpr()), size: 'xs', label: false }) });
+      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || ZUI.exprDari(say.text, moodExpr()), size: 'xs', label: false }) });
       else if (ZDialog.open) ZDialog.hide();
       deckIdle(true);
     }

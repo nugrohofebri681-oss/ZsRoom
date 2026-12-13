@@ -227,7 +227,7 @@ const clean = a => Object.values(a.bad).every(v => v === 0);
     await at(p, 385, 880, 'up'); await frames(p, 3);
     const sitT = await tgt(p);
     await A(p); await p.waitForFunction(() => !ZMixue.state.slide && ZUI.sheetApi.open, null, { timeout: 5000 });
-    const seated = await p.evaluate(() => ({ stage: ZMixue.state.stage, at: [P.x, P.y, P.dir], table: ZMixueToko.meja.items('meja2').length, tray: ZMixue.state.tray.length }));
+    const seated = await p.evaluate(() => ({ stage: ZMixue.state.stage, at: [P.x, P.y, P.dir], pose: typeof ZDuduk === 'object' && ZDuduk.di(), table: ZMixueToko.meja.items('meja2').length, tray: ZMixue.state.tray.length }));
     await p.evaluate(() => document.querySelector('#zuActs .zuAct[data-act="bawa"]').click());
     await p.waitForFunction(() => !ZMixue.state.slide, null, { timeout: 5000 }); await finishTalk(p);
     const stood = await p.evaluate(() => ({ stage: ZMixue.state.stage, at: [P.x, P.y, P.dir], tray: ZMixue.state.tray.length }));
@@ -235,7 +235,7 @@ const clean = a => Object.values(a.bad).every(v => v === 0);
     const tlog = await p.evaluate(() => { const l = __tk.log; __tk.log = null; return l; });
     const ta = analyse(tlog);
     ok('tray of 3: walks, sits down (slides to the seat, products onto the table), "Bawa lagi" picks them up, stands up, walks on — tray stays on the hand every frame',
-      sitT.verb === 'Duduk' && seated.stage === 'seated' && seated.table === 3 && seated.tray === 0 && seated.at[0] === 385 && seated.at[1] === 862 && stood.stage === 'carry' && stood.tray === 3 && clean(ta),
+      sitT.verb === 'Duduk' && seated.stage === 'seated' && seated.table === 3 && seated.tray === 0 && seated.at[0] === 385 && (seated.at[1] === 862 || (seated.at[1] === 836 && seated.pose)) && stood.stage === 'carry' && stood.tray === 3 && clean(ta),
       { sitT, seated, stood, f: ta.frames, bad: ta.bad, ex: clean(ta) ? undefined : ta.ex });
     report.trayLog = { frames: ta.frames, bad: ta.bad, maxJump: ta.maxJump };
     // interacting while carrying: pickup counter refuses nothing / dialog opens, product stays in hand

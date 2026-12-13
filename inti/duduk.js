@@ -17,7 +17,9 @@
 const ZDuduk = (() => {
   'use strict';
   let man = null, aktif = null; const imgs = {};
-  const ready = fetch('assets/duduk/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { man = m; return m; }).catch(() => null);
+  const ready = fetch('assets/duduk/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { man = m; muat(); return m; }).catch(() => null);
+  // load the poses of her outfit up front (small), so the first time she sits the pose is already there
+  function muat() { const o = man && man.outfits && man.outfits[outfit()]; if (o && boleh()) Object.keys(o.directions).forEach(pose); }
   const outfit = () => (typeof ZSeni === 'object' ? ZSeni.outfit() : 'original');
   const boleh = () => !!man && ((typeof ZSeni === 'object' && ZSeni.mode !== 'pemain') || (man.status === 'lolos' && man.approved === true));
   function pose(dir) {
@@ -35,7 +37,7 @@ const ZDuduk = (() => {
     g.restore(); return true;
   }
   return {
-    ready, siap: dir => !!pose(dir), gambar,
+    ready, siap: dir => !!pose(dir), gambar, muat,
     // the seat is where she is now (map + floor point); walking away from it ends the seated drawing by itself
     duduk(s) { aktif = { dir: s.dir || 'up', angkat: s.angkat || 0, map: typeof currentMap === 'string' ? currentMap : null, x: P.x, y: P.y }; pose(aktif.dir); return aktif; },
     di: () => !!aktif && (typeof currentMap !== 'string' || aktif.map === currentMap) && Math.hypot(P.x - aktif.x, P.y - aktif.y) < 3,

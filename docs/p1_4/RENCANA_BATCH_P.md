@@ -58,20 +58,21 @@ Urutan pemilik dipertahankan. Item yang sejenis digabung agar satu kali brief cu
 
 Aturan bersama: kontrak frame utuh `CODEX_KONTRAK_P1_4.md` §0, outfit `original` dulu, Draft PR ke `claude/p1_4-adegan-oyen`, `status: "review"`, `approved: false`.
 
-## 3b. Status produksi (diperbarui setelah integrasi PR #123–#130)
+## 3b. Status produksi (Batch P lengkap: PR #121–#132)
 
 | Batch | Scene | Status | Sambungan engine |
 |---|---|---|---|
 | P-A1 #116 | `minum-sedotan-gelas` | **terintegrasi** dari PR #121, review visual Claude lolos, `status: "review"`, `approved: false` menunggu pemilik | semua minuman sedotan (tall + shake, M + L): 34 kombinasi diuji |
-| P-A2 #116 | `makan-cone` | **revisi diminta** di PR #122 (Policy R: menggigit sejak awal, rename `makan-jilat-cone` → `makan-cone`, klip `gigit@*`) | siap: tool `jilat` → klip `gigit` + tahap visual (R11) |
+| P-A2 #116 | `makan-cone` | **terintegrasi** dari PR #122 revisi (Policy R: digigit, reaksi ngilu), `approved: false` | siap: tool `jilat` → klip `gigit` + tahap visual (R11) |
 | P-A3 #116 | `makan-sendok-sundae` | **terintegrasi** dari PR #123, `approved: false` | siap: `sendok` + tahap visual |
 | P-C1 #118 | `kucing-camilan` | **terintegrasi** dari PR #125, `approved: false` | siap: verb `berikan` di kamar (R16) |
 | P-B #117 | `makeup-lipstik` | **terintegrasi** dari PR #127, `approved: false` | siap: verb `pakai` di kamar (R16) |
 | P-C2 #118 | `buka-kado` | **terintegrasi** dari PR #128, `approved: false`; `idle@dibuka` = frame `buka-07` | siap: verb `buka` di kamar (R16) |
 | P-C3 #118 | `bunga-cium` | **terintegrasi** dari PR #129, `approved: false` | siap: verb `cium` di kamar (R16) |
-| P-E #119 | ikon + kondisi | **art masuk** dari PR #126, wiring ke `ZItem` menyusul | ikon memakai `ZItem` (art item) |
-| P-D #120 | pose duduk | **kandidat masuk** dari PR #124, belum di-wire (butuh ZDuduk) | dipasang Claude setelah art lolos |
-| Acuan #130 | ekspresi Zila | **terintegrasi** (acuan acting Policy R); potret UI di #131 | — |
+| P-E #119 | ikon + kondisi | **terpasang** dari PR #126: item dasar per kondisi, King Cone / Oreo Sundae per tahap, gelas kosong = gelas netral | ikon memakai `ZItem` (art item) |
+| P-D #120 | pose duduk | **terpasang** dari PR #124: `inti/duduk.js` (ZDuduk), meja belajar + meja Mixue | dipasang Claude setelah art lolos |
+| Acuan #130 | ekspresi Zila | **terintegrasi** (acuan acting Policy R, disetujui pemilik sebagai referensi) | — |
+| #131 / PR #132 | 15 potret UI | **terpasang**: HUD, popup, dialog RPG (`ZUI.potret`, `ZUI.exprDari`) | gerbang sama dengan scene |
 
 Urutan yang disarankan untuk Codex: A2 → A3 → C1 → B → C2 → C3; P-E dan P-D paralel. **Satu Draft PR per scene**, agar review dan integrasi cepat. Begitu art berstatus `review` masuk manifest, aktivitasnya langsung bisa dimainkan di `?seni=review`, tanpa kerja engine tambahan.
 
@@ -95,4 +96,4 @@ Urutan yang disarankan untuk Codex: A2 → A3 → C1 → B → C2 → C3; P-E da
    - minuman opak: cukup penuh dan kosong.
 9. **P-D** pose duduk universal: arah `up` dan `down` dulu, dengan pivot pinggul dan garis oklusi.
 
-Sesudah Batch P: K2 (outfit lain, #111), K1 (aktivitas kamar lama, #110), T1 (Jogja/Sabang, #112), T2 (Bromo/Bali, usulan). Semuanya memakai frame utuh.
+Audit gameplay: `docs/p1_4/AUDIT_GAMEPLAY_BATCH_P.md`. Sesudah Batch P: K1 (10 aktivitas kamar, Pink original, brief `docs/p1_4/BRIEF_BATCH_K1.md`, #110), K2 (outfit lain, #111, menunggu tinjauan pemilik), T1 (Jogja/Sabang, #112), T2 (Bromo/Bali, usulan). Semuanya memakai frame utuh.

@@ -65,7 +65,7 @@ const ZLok = (() => {
   }
   function bark(text, speaker = 'Zila', ms = 2600) {
     if (dialog) return;
-    ZDialog.bark({ speaker, text, ms, face: speaker === 'Zila' ? ZUI.portrait({ expr: 'senang', size: 'xs', label: false }) : null });
+    ZDialog.bark({ speaker, text, ms, face: speaker === 'Zila' ? ZUI.portrait({ expr: ZUI.exprDari(text, 'senang'), size: 'xs', label: false }) : null });
   }
   function parse(line) {
     const m = /^([^:]{1,26}):\s+([\s\S]+)$/.exec(String(line));
@@ -86,7 +86,7 @@ const ZLok = (() => {
     st.dlgKey = key;
     if (!line) { if (ZDialog.kind === 'say') ZDialog.hide(); return; }
     const { who, text } = parse(line);
-    ZDialog.say({ speaker: who, text, face: who === 'Zila' ? ZUI.portrait({ expr: 'netral', size: 'xs', label: false }) : null });
+    ZDialog.say({ speaker: who, text, face: who === 'Zila' ? ZUI.portrait({ expr: ZUI.exprDari(text, 'netral'), size: 'xs', label: false }) : null });
   }
   function sheet(o) { if (dialog) { dialog = null; di = 0; ZDialog.hide(); } return ZUI.sheet(o); }
   function close() { if (panelOpen()) vEnd(); }

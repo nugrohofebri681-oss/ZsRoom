@@ -18,6 +18,7 @@
 //      back to the bag at the level it had
 //   R15 map change: the game is busy (vBusy) while the popup is open; sip in the room, go to Mixue, continue from the bag there,
 //      come back: one item, its level carried across (at Mixue it may be put on the table)
+//   R17-R20 Batch P completion: natural repeats, gift content, seated pose, portraits, dialog face
 //   R16 the kamar verbs (buka kado, lipstik, camilan Oyen, cium buket) play in ZAdegan as soon as their Codex art is in
 //      review (fixture scenes built from the drink frames, test only): the item changes at the frame the art marks
 //   R6 the Oyen popup is untouched: before and after a scene it still opens with its two cat frames and its buttons
@@ -116,8 +117,8 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
   const o6 = await oyen();
   await p.locator('#lBubble .lBox').screenshot({ path: OUT + 'oyen-acuan.jpg', quality: 85 });
   await p.evaluate(() => vEnd());
-  ok('R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its buttons and heart, no scene state',
-    o6.open && o6.frames.length === 2 && /cat-0/.test(o6.frames[0]) && /cat-1/.test(o6.frames[1]) && o6.anim === 'lFrameB' && o6.btns[0] === 'Elus kepalanya' && o6.heart && !o6.scene, o6);
+  ok('R6 the Oyen popup is untouched after a scene ran in its shell: two cat frames, frameB animation, its own buttons (plus "Kasih camilan" while a treat is in the bag) and heart, no scene state',
+    o6.open && o6.frames.length === 2 && /cat-0/.test(o6.frames[0]) && /cat-1/.test(o6.frames[1]) && o6.anim === 'lFrameB' && o6.btns.filter(b => !/^Kasih camilan/.test(b))[0] === 'Elus kepalanya' && o6.heart && !o6.scene, o6);
   const vid = p.video(); const e2 = p.errs.slice(); await p.ctx.close();
   try {   // the review video as MP4 (ffmpeg), the raw WebM is not kept
     const raw = await vid.path(); require('child_process').execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-preset', 'slow', '-movflags', '+faststart', OUT + 'desktop-review.mp4']);
@@ -202,8 +203,8 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
     return { out, pakai: ZTas.list(i => i.at.w === 'pakai').length };
   });
   const straw = r12.out.filter(x => x.form !== 'cone'), cone = r12.out.find(x => x.form === 'cone');
-  ok('R12 all ' + straw.length + ' straw drink / size combinations (' + new Set(straw.map(x => x.id)).size + ' products, tall + shake) open the one neutral cup, title = name · size; the cone keeps the short form; nothing left in use',
-    straw.length >= 10 && straw.some(x => x.form === 'shake') && straw.every(x => x.open && x.scene === 'minum-sedotan-gelas' && (!x.size || x.title.endsWith('· ' + x.size))) && cone && !cone.open && r12.pakai === 0,
+  ok('R12 all ' + straw.length + ' straw drink / size combinations (' + new Set(straw.map(x => x.id)).size + ' products, tall + shake) open the one neutral cup, title = name · size; the cone opens its own scene (makan-cone, #122); nothing left in use',
+    straw.length >= 10 && straw.some(x => x.form === 'shake') && straw.every(x => x.open && x.scene === 'minum-sedotan-gelas' && (!x.size || x.title.endsWith('· ' + x.size))) && cone && cone.open && cone.scene === 'makan-cone' && r12.pakai === 0,
     { n: straw.length, bad: straw.filter(x => !(x.open && x.scene === 'minum-sedotan-gelas' && (!x.size || x.title.endsWith('· ' + x.size)))).slice(0, 3), shake: straw.filter(x => x.form === 'shake').length, cone, pakai: r12.pakai });
   // ------------------------------------------------------------- R13 kamar: the real bag UI, drink to empty
   const btn = (sel, re) => p.evaluate(([sel, re]) => { const b = [...document.querySelectorAll(sel)].find(b => new RegExp(re).test(b.textContent) && !b.disabled); if (b) b.click(); return !!b; }, [sel, re]);
@@ -288,7 +289,64 @@ const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, nu
     r16.bunga.open && r16.bunga.id === 'lihat-bunga' && /Selesai/.test(r16.bunga.btn2.join()) && [r16.kado, r16.lip, r16.oyen, r16.bunga].every(x => x.closed) && r16.batal.cond !== 'dibuka' && !r16.batal.open, r16);
   const e7 = p.errs.slice(); await p.ctx.close();
 
-  const errs = [...e1, ...e2, ...e3, ...e4, ...e5, ...e6, ...e7];
+  // ------------------------------------------------------------- R17-R20 Batch P completion (real art, review mode)
+  p = await page(browser, srv);
+  const r17 = await p.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms)), idle = async () => { for (let k = 0; k < 80 && ZAdegan.api && ZAdegan.api.sibuk; k++) await sleep(100); };
+    const speech = () => document.getElementById('lSpeech').textContent, out = {};
+    // the Oyen popup offers the treat when one is in the bag; the treat is given in the same popup frame
+    lOpen('cat'); await sleep(200);
+    const btn = document.querySelector('#lChoices button[data-aksi="kasih-camilan"]'); out.btn = btn && btn.textContent;
+    btn.click(); await sleep(500); out.scene = document.getElementById('lBubble').dataset.adegan;
+    const treat = ZTas.list(i => i.type === 'alat.camilan-oyen')[0], q0 = treat.qty, said = [];
+    for (let k = 0; k < 2; k++) { [...document.querySelectorAll('#lChoices button')].find(b => /Kasih/.test(b.textContent)).click(); await sleep(150); await idle(); said.push(speech()); }
+    out.oyen = { said, q: ZTas.list(i => i.type === 'alat.camilan-oyen').reduce((a, i) => a + i.qty, 0), q0 }; ZAdegan.api.tutup(); await sleep(200);
+    // a gift with another content: its own reaction, short form (the scene art shows the hair clip), the content once
+    const g = ZTas.buat('hadiah.kado-kecil', { cond: 'terbungkus', meta: { isi: 'kenangan.polaroid' } }), n0 = ZTas.list(i => i.type === 'kenangan.polaroid').reduce((a, i) => a + i.qty, 0);
+    ZKamarInti.bukaKado(g); out.isi = { line: dialog && dialog[0], open: ZAdegan.isOpen, cond: ZTas.cari(g.uid).cond, again: ZKamarInti.bukaKado(ZTas.cari(g.uid)),
+      foto: ZTas.list(i => i.type === 'kenangan.polaroid').reduce((a, i) => a + i.qty, 0) - n0 }; dialog = null;
+    // the second cup of the same tool does not repeat the first word for word; a half one gets a 'lanjut' line
+    const cup = async () => { const i = ZTas.buat('mixue.brown-sugar-pearl', { size: 'M' }); ZKonsumsi.buka(i, {}); await sleep(300); const s0 = speech();
+      [...document.querySelectorAll('#lChoices button')].find(b => /Minum/.test(b.textContent)).click(); await sleep(150); await idle(); const s1 = speech(); ZAdegan.api.tutup(); await sleep(200); return [s0, s1]; };
+    out.cup1 = await cup(); out.cup2 = await cup();
+    const half = ZTas.list(i => i.type === 'mixue.brown-sugar-pearl' && i.level < 1 && i.level > 0)[0]; ZKonsumsi.buka(half, {}); await sleep(300); out.lanjut = speech(); ZAdegan.api.tutup(); await sleep(200);
+    return out;
+  });
+  ok('R17 natural repeats (Policy R): the Oyen popup offers "Kasih camilan", the treat plays there with a different reaction each time (−1 each); a gift with another content reacts to it (short form, content once, not twice); a second cup opens and sips with other lines; a started cup opens with a "lanjut" line',
+    /Kasih camilan/.test(r17.btn) && r17.scene === 'kasih-oyen' && r17.oyen.said[0] !== r17.oyen.said[1] && r17.oyen.q === r17.oyen.q0 - 2 &&
+    /foto|kita/i.test(r17.isi.line || '') && !r17.isi.open && r17.isi.cond === 'dibuka' && r17.isi.again === false && r17.isi.foto === 1 &&
+    r17.cup1[0] !== r17.cup2[0] && r17.cup1[1] !== r17.cup2[1] && /lanjut|sisa|abisin/i.test(r17.lanjut), r17);
+  const r18 = await p.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    await ZDuduk.ready; await sleep(400);
+    const out = { siap: ZDuduk.siap('up') };
+    openTravelMenu(); chooseTravel('mixue'); for (let k = 0; k < 80 && (currentMap !== 'mixue' || travelBusy); k++) await sleep(100); await sleep(600);
+    const st = ZMixue.state; st.stage = 'carry'; st.tray = [{ product: ZMixuePesan.byId['oreo-sundae'], size: 'M', toppings: [], level: 1 }];
+    Object.assign(P, { x: 385, y: 880, dir: 'up', moving: false }); await sleep(150); interact();
+    for (let k = 0; k < 40 && st.stage !== 'seated'; k++) await sleep(100);
+    out.duduk = { stage: st.stage, aktif: !!ZDuduk.aktif, di: ZDuduk.di(), y: P.y };
+    if (ZUI.sheetApi && ZUI.sheetApi.open) ZUI.sheetApi.close(); vEnd(); await sleep(400);     // the player closes the table sheet
+    openTravelMenu(); chooseTravel('room'); for (let k = 0; k < 80 && (currentMap !== 'room' || travelBusy); k++) await sleep(100); await sleep(300);
+    out.pulang = { aktif: !!ZDuduk.aktif, map: currentMap };
+    return out;
+  });
+  ok('R18 seated pose (Codex P-D, ZDuduk): ready in review mode; at a Mixue table she sits on the chair (floor point above the front chair base, the chair covers her), leaving the map clears the seat',
+    r18.siap && r18.duduk.stage === 'seated' && r18.duduk.aktif && r18.duduk.di && r18.duduk.y < 839 && !r18.pulang.aktif && r18.pulang.map === 'room', r18);
+  const e8 = p.errs.slice(); await p.ctx.close();
+  // portraits: review mode shows the Codex art following the expression; player mode keeps the monogram (approved:false)
+  const potretDi = async mode => { const q = await page(browser, srv, { seni: mode }); const r = await q.evaluate(async () => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms)), src = () => { const e = document.querySelector('#lBubble .lTop .zuPortrait img'); return e ? e.getAttribute('src') : 'mono'; };
+    ZKamarInti.pakaiLipstik(ZTas.list(i => i.type === 'makeup.lipstik')[0]); await sleep(300);
+    const hud = (document.querySelector('#zrAvatar img') || {}).src || 'mono', a = src(); if (ZAdegan.isOpen) ZAdegan.api.tutup(); dialog = null;
+    return { hud, a, expr: [ZUI.exprDari('Hahaha PRANK.'), ZUI.exprDari('EH?! Waw..'), ZUI.exprDari('Udah ahh, mau bobo.'), ZUI.exprDari('Emmm.. mau yang mana yaa?'), ZUI.exprDari('Makasih, Kak.', 'senang')] };
+  }); const e = q.errs.slice(); await q.ctx.close(); return [r, e]; };
+  const [rv, e9] = await potretDi('review'), [rp, e10] = await potretDi(null);
+  ok('R19 portraits (Codex #132): in review mode the HUD and the popup show the Policy R portrait of the current expression; players (approved:false) keep the monogram crest',
+    /zila-netral\.webp/.test(rv.hud) && /zila-penasaran\.webp/.test(rv.a) && rp.hud === 'mono' && rp.a === 'mono', { rv, rp });
+  ok('R20 the RPG dialog face follows the line (keyword table, no engine): ketawa, kaget, ngantuk, penasaran; no cue keeps the default',
+    rv.expr.join() === 'ketawa,kaget,ngantuk,penasaran,senang', rv.expr);
+
+  const errs = [...e1, ...e2, ...e3, ...e4, ...e5, ...e6, ...e7, ...e8, ...e9, ...e10];
   ok('R9 no page errors / 404s in any run', errs.length === 0, errs.slice(0, 4));
   await browser.close(); srv.close();
   const pass = results.filter(r => r.pass).length;

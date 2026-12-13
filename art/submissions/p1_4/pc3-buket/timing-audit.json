@@ -157,5 +157,57 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:7"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "cium-00.webp": {
+        "beforeBBox": [
+          227,
+          58,
+          735,
+          695
+        ],
+        "afterBBox": [
+          223,
+          60,
+          739,
+          694
+        ],
+        "nativeSourceBoundsInCell": [
+          91,
+          14,
+          792,
+          875
+        ],
+        "silhouetteIoU": 0.958,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      },
+      "cium-05.webp": {
+        "beforeBBox": [
+          227,
+          58,
+          733,
+          692
+        ],
+        "afterBBox": [
+          224,
+          60,
+          737,
+          690
+        ],
+        "nativeSourceBoundsInCell": [
+          91,
+          14,
+          793,
+          875
+        ],
+        "silhouetteIoU": 0.96,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

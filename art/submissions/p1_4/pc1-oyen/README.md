@@ -9,3 +9,9 @@ Kandidat [Issue #118 C1](https://github.com/nugrohofebri681-oss/ZsRoom/issues/11
 Klip idle dua cel. Aksi 2.400 ms dengan tujuh cel 960×960 transparan. Penanda ubah 920 ms berada di cel indeks 3 saat camilan masuk mulut. Uji renderer desktop serta Android emulasi mendapati satu camilan dikurangi, transisi pada cel kontak dan aksi kembali tersedia. Periksa ukuran camilan di layar sempit dan detail jari pada cel kontak. Ekor tetap dekat posenya saat idle sehingga kedipan Zila menjadi gerak idle utama.
 
 Mode review melalui aksi Kasih ke Oyen. Status review dan persetujuan tetap milik pemilik.
+
+## Revisi acting untuk review
+
+Saat menyodorkan camilan, Zila condong sedikit dan tersenyum lebar melihat Oyen. Setelah Oyen makan, Zila tertawa dengan pipi terangkat dan Oyen tampak puas. Kedua tangan tetap kosong pada reaksi akhir.
+
+[Perbandingan sebelum dan sesudah](expressive-before-after.png) · [Asli editing ImageGen](expressive-source.png). Cel yang direvisi adalah `kasih-00.webp`, `kasih-06.webp`. Setiap pengganti diekspor dari ilustrasi utuh. Jenis klip, durasi, cue dan frame kontak yang mengubah state mengikuti kontrak lama. Validator dan playback diulang pada desktop dan emulasi Android portrait serta landscape. Penilaian artistik dan approval tetap pada Claude dan pemilik.

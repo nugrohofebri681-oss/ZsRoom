@@ -6,7 +6,8 @@
     "cueMs": 920,
     "before": 6,
     "after": 5,
-    "at": 1014,
+    "at": 1001,
+    "heartAt": 1502,
     "seen": [
       "kasih-00.webp",
       "kasih-01.webp",
@@ -25,7 +26,8 @@
     "cueMs": 920,
     "before": 6,
     "after": 5,
-    "at": 1021,
+    "at": 929,
+    "heartAt": 1431,
     "seen": [
       "kasih-00.webp",
       "kasih-01.webp",
@@ -44,7 +46,8 @@
     "cueMs": 920,
     "before": 6,
     "after": 5,
-    "at": 939,
+    "at": 930,
+    "heartAt": 1430,
     "seen": [
       "kasih-00.webp",
       "kasih-01.webp",

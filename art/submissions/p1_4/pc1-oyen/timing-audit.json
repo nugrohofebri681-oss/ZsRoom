@@ -175,5 +175,57 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:8"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "kasih-00.webp": {
+        "beforeBBox": [
+          25,
+          60,
+          928,
+          894
+        ],
+        "afterBBox": [
+          20,
+          63,
+          933,
+          892
+        ],
+        "nativeSourceBoundsInCell": [
+          24,
+          52,
+          879,
+          828
+        ],
+        "silhouetteIoU": 0.945,
+        "headTopDifference": 3,
+        "wholeIllustratedFrame": true
+      },
+      "kasih-06.webp": {
+        "beforeBBox": [
+          15,
+          60,
+          943,
+          900
+        ],
+        "afterBBox": [
+          17,
+          62,
+          940,
+          897
+        ],
+        "nativeSourceBoundsInCell": [
+          22,
+          52,
+          880,
+          829
+        ],
+        "silhouetteIoU": 0.974,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

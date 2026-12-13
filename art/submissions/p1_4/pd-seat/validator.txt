@@ -1,0 +1,1 @@
+Two seated PNGs: alpha, canvas and in-range points passed.

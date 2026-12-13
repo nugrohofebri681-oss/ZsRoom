@@ -175,5 +175,57 @@
       "sheet": "imagegen.png",
       "sheetCell": "A:8"
     }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "oles-02.webp": {
+        "beforeBBox": [
+          181,
+          59,
+          779,
+          691
+        ],
+        "afterBBox": [
+          179,
+          60,
+          779,
+          689
+        ],
+        "nativeSourceBoundsInCell": [
+          55,
+          46,
+          839,
+          868
+        ],
+        "silhouetteIoU": 0.982,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      },
+      "oles-06.webp": {
+        "beforeBBox": [
+          170,
+          58,
+          785,
+          697
+        ],
+        "afterBBox": [
+          174,
+          60,
+          781,
+          695
+        ],
+        "nativeSourceBoundsInCell": [
+          30,
+          46,
+          816,
+          868
+        ],
+        "silhouetteIoU": 0.97,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
   }
 }

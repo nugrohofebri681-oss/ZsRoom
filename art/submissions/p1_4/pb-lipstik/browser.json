@@ -6,7 +6,8 @@
     "cueMs": 1500,
     "before": 0,
     "after": 1,
-    "at": 1563,
+    "at": 1598,
+    "heartAt": 1598,
     "seen": [
       "oles-00.webp",
       "oles-01.webp",
@@ -25,7 +26,8 @@
     "cueMs": 1500,
     "before": 0,
     "after": 1,
-    "at": 1511,
+    "at": 1520,
+    "heartAt": 1520,
     "seen": [
       "oles-00.webp",
       "oles-01.webp",
@@ -44,7 +46,8 @@
     "cueMs": 1500,
     "before": 0,
     "after": 1,
-    "at": 1515,
+    "at": 1509,
+    "heartAt": 1509,
     "seen": [
       "oles-00.webp",
       "oles-01.webp",

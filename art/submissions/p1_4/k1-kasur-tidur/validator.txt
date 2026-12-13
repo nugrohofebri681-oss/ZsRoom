@@ -1,0 +1,9 @@
+kasur-tidur
+  sheet art/submissions/p1_4/k1-kasur-tidur/review-kasur-tidur-original.jpg
+NOTE kasur-tidur/original/tidur: head top jumps 50 px between frame 0 and 1
+NOTE kasur-tidur/original/tidur: head top jumps 26 px between frame 1 and 2
+NOTE kasur-tidur/original/tidur: head top jumps 15 px between frame 4 and 5
+NOTE kasur-tidur/original/bangun: head top jumps 29 px between frame 1 and 2
+NOTE kasur-tidur/original/bangun: head top jumps 24 px between frame 2 and 3
+NOTE kasur-tidur/original/bangun: head top jumps 32 px between frame 3 and 4
+1 scene(s), 0 hard failure(s), 6 note(s) for the visual review

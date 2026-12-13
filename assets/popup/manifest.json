@@ -94,7 +94,10 @@
      "ulang": true
     },
     "idle@penuh": {
-     "ms": 900,
+     "ms": [
+      2200,
+      120
+     ],
      "ulang": true
     },
     "idle@sebagian": {
@@ -158,7 +161,7 @@
       ],
       "idle@penuh": [
        "idle-00.webp",
-       "idle-00.webp"
+       "idle-penuh-01.webp"
       ],
       "idle@sebagian": [
        "idle-sebagian-00.webp",

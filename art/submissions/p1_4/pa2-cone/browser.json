@@ -2,7 +2,7 @@
   {
     "name": "desktop",
     "renderer": "ZAdegan Oyen shell",
-    "assetHttp200": 26,
+    "assetHttp200": 27,
     "state": [
       {
         "start": "penuh",
@@ -66,7 +66,7 @@
   {
     "name": "android-portrait",
     "renderer": "ZAdegan Oyen shell",
-    "assetHttp200": 26,
+    "assetHttp200": 27,
     "state": [
       {
         "start": "penuh",
@@ -130,7 +130,7 @@
   {
     "name": "android-landscape",
     "renderer": "ZAdegan Oyen shell",
-    "assetHttp200": 26,
+    "assetHttp200": 27,
     "state": [
       {
         "start": "penuh",

@@ -19,6 +19,8 @@ ImageGen melukis Zila dan cone bersamaan dalam masing-masing pose. Pengolahan me
 | 50% | `jilat@sebagian` | Turun ke 25%, idle langsung menampilkan potongan kecil |
 | 25% | `jilat@hampir` | Potongan cone terakhir digigit, tangan kosong pada 0% |
 
-Setiap aksi 1.800 ms. Kontak utama ada pada cel indeks 4, dalam interval 865–1185 ms dan mencakup cue ZAdegan 1115 ms. Pada klip sebagian, sisa terlihat stabil mengikuti pemetaan dua level ke tahap visual yang sama. Entri idle bertahap menunjuk dua kali ke satu cel agar validator yang saat ini menghitungnya sebagai klip aksi menerima idle statis. Hanya ada satu aset gambar per idle dan mode reduced motion tetap memakai key cel.
+Setiap aksi 1.800 ms. Kontak utama ada pada cel indeks 4, dalam interval 865–1185 ms dan mencakup cue ZAdegan 1115 ms. Pada klip sebagian, sisa terlihat stabil mengikuti pemetaan dua level ke tahap visual yang sama. Entri idle sebagian, hampir dan habis menunjuk dua kali ke satu cel agar validator yang saat ini menghitungnya sebagai klip aksi menerima idle statis. Hanya ada satu aset gambar per idle dan mode reduced motion tetap memakai key cel.
 
 Untuk review langsung, buka `index.html?seni=review`, outfit Pink original, lalu gunakan **Jilat** pada King Cone sampai habis. Perlakuan isi dan ekspresi ditinjau dalam video dan shell asli. Ada variasi kecil garis poni, tundukan kepala, dan lebar manset antarcel terlukis. Perpindahan dari sebagian ke hampir habis terjadi saat idle baru mulai. Claude masih perlu menilai apakah perpindahan itu terlalu kentara.
+
+Tahap penuh memiliki cel kedip ImageGen 120 ms setelah 2200 ms idle. [Sumber kedip](blink-source.png) dan [bukti Android](android-idle-blink.png) tersedia.

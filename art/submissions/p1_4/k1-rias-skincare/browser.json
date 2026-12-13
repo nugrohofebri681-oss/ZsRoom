@@ -1,0 +1,131 @@
+[
+  {
+    "device": "desktop",
+    "assets": 14,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "oles-krim",
+        "seen": [
+          "oles-krim-00.webp",
+          "oles-krim-01.webp",
+          "oles-krim-02.webp",
+          "oles-krim-03.webp",
+          "oles-krim-04.webp",
+          "idle-pelembap-00.webp"
+        ],
+        "cue": 520,
+        "observedCue": 526,
+        "ending": "idle-pelembap-00.webp"
+      },
+      {
+        "clip": "bedak",
+        "seen": [
+          "bedak-00.webp",
+          "bedak-01.webp",
+          "bedak-02.webp",
+          "bedak-03.webp",
+          "bedak-04.webp",
+          "idle-bedak-00.webp"
+        ],
+        "cue": 860,
+        "observedCue": 866,
+        "ending": "idle-bedak-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 14,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "oles-krim",
+        "seen": [
+          "oles-krim-00.webp",
+          "oles-krim-01.webp",
+          "oles-krim-02.webp",
+          "oles-krim-03.webp",
+          "oles-krim-04.webp",
+          "idle-pelembap-00.webp"
+        ],
+        "cue": 520,
+        "observedCue": 535,
+        "ending": "idle-pelembap-00.webp"
+      },
+      {
+        "clip": "bedak",
+        "seen": [
+          "bedak-00.webp",
+          "bedak-01.webp",
+          "bedak-02.webp",
+          "bedak-03.webp",
+          "bedak-04.webp",
+          "idle-bedak-00.webp"
+        ],
+        "cue": 860,
+        "observedCue": 866,
+        "ending": "idle-bedak-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 14,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "oles-krim",
+        "seen": [
+          "oles-krim-00.webp",
+          "oles-krim-01.webp",
+          "oles-krim-02.webp",
+          "oles-krim-03.webp",
+          "oles-krim-04.webp",
+          "idle-pelembap-00.webp"
+        ],
+        "cue": 520,
+        "observedCue": 538,
+        "ending": "idle-pelembap-00.webp"
+      },
+      {
+        "clip": "bedak",
+        "seen": [
+          "bedak-00.webp",
+          "bedak-01.webp",
+          "bedak-02.webp",
+          "bedak-03.webp",
+          "bedak-04.webp",
+          "idle-bedak-00.webp"
+        ],
+        "cue": 860,
+        "observedCue": 867,
+        "ending": "idle-bedak-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

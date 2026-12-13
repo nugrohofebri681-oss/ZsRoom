@@ -1,0 +1,59 @@
+{
+  "id": "toples-camilan",
+  "status": "review",
+  "approved": false,
+  "worldPixelsPerPixel": 1,
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    56
+  ],
+  "worldHeight": 48,
+  "variants": {
+    "penuh": {
+      "master": "art/submissions/p1_4/k1-toples-camilan/master-penuh.png",
+      "runtime": "assets/kamar/toples-camilan/penuh.webp",
+      "pixels": [
+        13,
+        8,
+        51,
+        56
+      ],
+      "sha256": "6d5ee09dd3f2e1843b3f117e36322731ff66d4bbf0b1907b05c16cbf265d1456"
+    },
+    "sedikit": {
+      "master": "art/submissions/p1_4/k1-toples-camilan/master-sedikit.png",
+      "runtime": "assets/kamar/toples-camilan/sedikit.webp",
+      "pixels": [
+        13,
+        8,
+        51,
+        56
+      ],
+      "sha256": "d10dadf7aa88608a7637dff4a27aacd034199d5ecaaa305770e6b1071b589252"
+    },
+    "kosong": {
+      "master": "art/submissions/p1_4/k1-toples-camilan/master-kosong.png",
+      "runtime": "assets/kamar/toples-camilan/kosong.webp",
+      "pixels": [
+        13,
+        8,
+        51,
+        56
+      ],
+      "sha256": "2f239a8340df3f36517ad62d0cd543633fdc74df4cbd473684aa70dc36556ac5"
+    }
+  },
+  "proposedAnchor": {
+    "x": 1100,
+    "y": 590,
+    "fixtureOnly": true
+  },
+  "source": {
+    "path": "art/submissions/p1_4/k1-toples-camilan/imagegen-source.png",
+    "sha256": "244d2ba0c561dc67e5ef49f5dc5d854f65fe9efe5a38ce96622af918e20b1a14"
+  }
+}

@@ -1,0 +1,11 @@
+b96512c01fafa1ef92fbf71c38ae3222541436233cf0e04818a2c934d1c17b66  art/submissions/p1_4/pd-seat/README.md
+616f1f9494c83951c9a4088b8e73302df2efd9bc00d391e9b5dfc0c135a6a688  art/submissions/p1_4/pd-seat/contact.png
+f33fffecd0e4187e730c1f23562e9cccbc214e734a7bf4df44b553aea8e3fd31  art/submissions/p1_4/pd-seat/desk-placement.png
+6ec6774206d933fc5e0b414242decaccd75c7a7c50aeb00679b45d94bb95cbb4  art/submissions/p1_4/pd-seat/down.png
+872af4f4a46027017349243b67d2e13837b6eee08ea13287b4474c6283942113  art/submissions/p1_4/pd-seat/imagegen.png
+849c6a0b2506b7a0a834b9f907360c58a6034c4f7c210925d933db89e09263be  art/submissions/p1_4/pd-seat/manifest.json
+22cd8a835c04f64d9c1252a39b6c7bf1a6763cf0dc9416d2d973ae4ff180ece6  art/submissions/p1_4/pd-seat/mixue-back-placement.png
+05aa603e32818197489db161ade9ead83d22d6b5898654741220ce6e47a96999  art/submissions/p1_4/pd-seat/mixue-front-placement.png
+29303102871134b088c80d0f2b64a7a19050dae2afd60144577fca4784c465f4  art/submissions/p1_4/pd-seat/up.png
+c729f92da03ed4f6a9b869abec4103b07ada61c58954d3cd7c9d16219f80e806  art/submissions/p1_4/pd-seat/validator.txt
+a5a240d1d32a5e73cf07bf0f2bbf57c04699aeb45b7cc882b2f4750efab4f9b0  art/submissions/p1_4/pd-seat/zila-lock.txt

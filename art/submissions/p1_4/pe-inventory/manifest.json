@@ -1,0 +1,865 @@
+{
+  "approved": false,
+  "status": "review",
+  "items": {
+    "hadiah.kado-kecil-terbungkus": {
+      "ikon": {
+        "file": "assets/item/hadiah/kado-kecil-terbungkus.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          61,
+          445,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/hadiah/meja/kado-kecil-terbungkus.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          24,
+          40,
+          40,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 16
+    },
+    "hadiah.kado-kecil-dibuka": {
+      "ikon": {
+        "file": "assets/item/hadiah/kado-kecil-dibuka.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          111,
+          446,
+          402
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/hadiah/meja/kado-kecil-dibuka.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          22,
+          40,
+          43,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 16
+    },
+    "koleksi.jepit-pita": {
+      "ikon": {
+        "file": "assets/item/koleksi/jepit-pita.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          129,
+          446,
+          383
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/koleksi/meja/jepit-pita.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          26,
+          48,
+          38,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 8
+    },
+    "bunga.buket-mawar-segar": {
+      "ikon": {
+        "file": "assets/item/bunga/buket-mawar-segar.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          88,
+          61,
+          425,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/bunga/meja/buket-mawar-segar.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          22,
+          32,
+          43,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 24
+    },
+    "bunga.buket-mawar-layu": {
+      "ikon": {
+        "file": "assets/item/bunga/buket-mawar-layu.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          90,
+          61,
+          421,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/bunga/meja/buket-mawar-layu.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          22,
+          32,
+          42,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 24
+    },
+    "makeup.lipstik": {
+      "ikon": {
+        "file": "assets/item/makeup/lipstik.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          130,
+          61,
+          382,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/makeup/meja/lipstik.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          28,
+          44,
+          36,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 12
+    },
+    "makeup.bedak": {
+      "ikon": {
+        "file": "assets/item/makeup/bedak.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          90,
+          446,
+          421
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/makeup/meja/bedak.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          27,
+          47,
+          37,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 9
+    },
+    "skincare.pelembap": {
+      "ikon": {
+        "file": "assets/item/skincare/pelembap.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          73,
+          446,
+          440
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/skincare/meja/pelembap.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          26,
+          45,
+          37,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 11
+    },
+    "alat.camilan-oyen": {
+      "ikon": {
+        "file": "assets/item/alat/camilan-oyen.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          86,
+          61,
+          427,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/alat/meja/camilan-oyen.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          26,
+          42,
+          38,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 14
+    },
+    "buku.catatan": {
+      "ikon": {
+        "file": "assets/item/buku/catatan.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          66,
+          66,
+          446,
+          445
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/buku/meja/catatan.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          25,
+          42,
+          39,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 14
+    },
+    "kenangan.polaroid": {
+      "ikon": {
+        "file": "assets/item/kenangan/polaroid.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "bbox": [
+          88,
+          61,
+          423,
+          451
+        ],
+        "anchor": null
+      },
+      "meja": {
+        "file": "assets/item/kenangan/meja/polaroid.png",
+        "canvas": [
+          64,
+          64
+        ],
+        "bbox": [
+          26,
+          42,
+          38,
+          56
+        ],
+        "anchor": [
+          32,
+          56
+        ]
+      },
+      "visibleWorldHeight": 14
+    }
+  },
+  "products": {
+    "king-cone": {
+      "catalog": {
+        "penuh": {
+          "file": "assets/item/konsumsi/king-cone/catalog/penuh.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            168,
+            54,
+            344,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/king-cone/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            168,
+            131,
+            344,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/king-cone/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            168,
+            143,
+            344,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        }
+      },
+      "table": {
+        "penuh": {
+          "file": "assets/item/konsumsi/king-cone/table/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            24,
+            21,
+            39,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/king-cone/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            24,
+            24,
+            39,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/king-cone/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            24,
+            24,
+            39,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      },
+      "held": {
+        "penuh": {
+          "file": "assets/item/konsumsi/king-cone/held/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            25,
+            20,
+            38,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/king-cone/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            26,
+            25,
+            39,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/king-cone/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            26,
+            26,
+            39,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        }
+      }
+    },
+    "oreo-sundae": {
+      "catalog": {
+        "penuh": {
+          "file": "assets/item/konsumsi/oreo-sundae/catalog/penuh.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            107,
+            72,
+            404,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/oreo-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            108,
+            144,
+            405,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/oreo-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            108,
+            141,
+            405,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/oreo-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            108,
+            163,
+            405,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        }
+      },
+      "table": {
+        "penuh": {
+          "file": "assets/item/konsumsi/oreo-sundae/table/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/oreo-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            23,
+            33,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/oreo-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            23,
+            33,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/oreo-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            23,
+            34,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      },
+      "held": {
+        "penuh": {
+          "file": "assets/item/konsumsi/oreo-sundae/held/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "sebagian": {
+          "file": "assets/item/konsumsi/oreo-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            22,
+            29,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/oreo-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            22,
+            29,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/oreo-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            22,
+            30,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        }
+      }
+    },
+    "gelas-netral-opak": {
+      "catalog": {
+        "penuh": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/catalog/penuh.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            167,
+            150,
+            345,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "bbox": [
+            166,
+            248,
+            346,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        }
+      },
+      "table": {
+        "penuh": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/table/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            26,
+            29,
+            39,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            24,
+            33,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      },
+      "held": {
+        "penuh": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/held/penuh.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            26,
+            26,
+            39,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/gelas-netral-opak/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "bbox": [
+            24,
+            30,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            50
+          ]
+        }
+      }
+    }
+  }
+}

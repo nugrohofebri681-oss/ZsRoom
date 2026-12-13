@@ -1,0 +1,231 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1700,
+        130
+      ],
+      "ulang": true
+    },
+    "oles": {
+      "ms": [
+        220,
+        230,
+        290,
+        380,
+        375,
+        325,
+        480
+      ],
+      "kunci": 5,
+      "ubah": 1500
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        86,
+        14,
+        412,
+        360
+      ],
+      "renderBounds": [
+        179,
+        54,
+        782,
+        693
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        52,
+        14,
+        381,
+        359
+      ],
+      "renderBounds": [
+        176,
+        54,
+        782,
+        691
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "oles-00.webp": {
+      "cropInGridCell": [
+        15,
+        14,
+        344,
+        360
+      ],
+      "renderBounds": [
+        175,
+        54,
+        783,
+        693
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "oles-01.webp": {
+      "cropInGridCell": [
+        84,
+        8,
+        417,
+        354
+      ],
+      "renderBounds": [
+        173,
+        55,
+        788,
+        693
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "oles-02.webp": {
+      "cropInGridCell": [
+        57,
+        8,
+        386,
+        355
+      ],
+      "renderBounds": [
+        176,
+        54,
+        783,
+        695
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "oles-03.webp": {
+      "cropInGridCell": [
+        18,
+        8,
+        353,
+        355
+      ],
+      "renderBounds": [
+        170,
+        54,
+        789,
+        695
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "oles-04.webp": {
+      "cropInGridCell": [
+        84,
+        1,
+        416,
+        351
+      ],
+      "renderBounds": [
+        174,
+        54,
+        786,
+        701
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "oles-05.webp": {
+      "cropInGridCell": [
+        57,
+        1,
+        388,
+        351
+      ],
+      "renderBounds": [
+        174,
+        54,
+        785,
+        701
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "oles-06.webp": {
+      "cropInGridCell": [
+        25,
+        0,
+        361,
+        351
+      ],
+      "renderBounds": [
+        169,
+        54,
+        790,
+        702
+      ],
+      "scale": 1.84438,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "oles-02.webp": {
+        "beforeBBox": [
+          181,
+          59,
+          779,
+          691
+        ],
+        "afterBBox": [
+          179,
+          60,
+          779,
+          689
+        ],
+        "nativeSourceBoundsInCell": [
+          55,
+          46,
+          839,
+          868
+        ],
+        "silhouetteIoU": 0.982,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      },
+      "oles-06.webp": {
+        "beforeBBox": [
+          170,
+          58,
+          785,
+          697
+        ],
+        "afterBBox": [
+          174,
+          60,
+          781,
+          695
+        ],
+        "nativeSourceBoundsInCell": [
+          30,
+          46,
+          816,
+          868
+        ],
+        "silhouetteIoU": 0.97,
+        "headTopDifference": 2,
+        "wholeIllustratedFrame": true
+      }
+    }
+  }
+}

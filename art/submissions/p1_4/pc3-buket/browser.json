@@ -1,0 +1,59 @@
+[
+  {
+    "name": "desktop",
+    "assetHttp200": 8,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 650,
+    "before": "segar",
+    "after": "segar",
+    "at": null,
+    "heartAt": 776,
+    "seen": [
+      "cium-00.webp",
+      "cium-01.webp",
+      "cium-02.webp",
+      "cium-03.webp",
+      "cium-04.webp",
+      "cium-05.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "assetHttp200": 8,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 650,
+    "before": "segar",
+    "after": "segar",
+    "at": null,
+    "heartAt": 674,
+    "seen": [
+      "cium-00.webp",
+      "cium-01.webp",
+      "cium-02.webp",
+      "cium-03.webp",
+      "cium-04.webp",
+      "cium-05.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "assetHttp200": 8,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 650,
+    "before": "segar",
+    "after": "segar",
+    "at": null,
+    "heartAt": 665,
+    "seen": [
+      "cium-00.webp",
+      "cium-01.webp",
+      "cium-02.webp",
+      "cium-03.webp",
+      "cium-04.webp",
+      "cium-05.webp"
+    ],
+    "errors": []
+  }
+]

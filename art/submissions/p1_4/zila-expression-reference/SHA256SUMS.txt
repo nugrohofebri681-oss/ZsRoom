@@ -1,0 +1,6 @@
+cb1e946966479ac3f13d2aa3e51c020ada48737c892200251ead72b4855dc0e9  art/submissions/p1_4/zila-expression-reference/README.md
+10205538139e1f12c06aa1da53688099e024adde86a27ad496e1ab23d0c7fe3b  art/submissions/p1_4/zila-expression-reference/expression-sheet.png
+0fd2e0daa8d956c613b6c6a1d7a237850d47c19544b2c400c492a39b59b6c070  art/submissions/p1_4/zila-expression-reference/imagegen-source.png
+69158827a1d9d365a9bd1405ad03aa400855a51ccd00757a55b80ea76c3f0a28  art/submissions/p1_4/zila-expression-reference/popup-scale.png
+d73cc7825699f7a08c1f70e17eb4e97ecc12b6e7a682fa8f129c623e704dc32f  art/submissions/p1_4/zila-expression-reference/validator.txt
+a5a240d1d32a5e73cf07bf0f2bbf57c04699aeb45b7cc882b2f4750efab4f9b0  art/submissions/p1_4/zila-expression-reference/zila-lock.txt

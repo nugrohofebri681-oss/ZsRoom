@@ -78,6 +78,136 @@
      }
     }
    }
+  },
+  "makan-sendok-sundae": {
+   "status": "review",
+   "issue": 116,
+   "item": "dalam-frame",
+   "kanvas": [
+    960,
+    720
+   ],
+   "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pa3-sundae",
+   "klip": {
+    "idle": {
+     "ms": 700,
+     "ulang": true
+    },
+    "idle@penuh": {
+     "ms": [
+      2200,
+      120
+     ],
+     "ulang": true
+    },
+    "idle@sebagian": {
+     "ms": 900,
+     "ulang": true
+    },
+    "idle@hampir": {
+     "ms": 900,
+     "ulang": true
+    },
+    "idle@habis": {
+     "ms": 900,
+     "ulang": true
+    },
+    "suap@penuh": {
+     "ms": [
+      170,
+      210,
+      210,
+      210,
+      290,
+      185,
+      175,
+      250
+     ],
+     "kunci": 4
+    },
+    "suap@sebagian": {
+     "ms": [
+      170,
+      210,
+      210,
+      210,
+      290,
+      185,
+      175,
+      250
+     ],
+     "kunci": 4
+    },
+    "suap@hampir": {
+     "ms": [
+      170,
+      210,
+      210,
+      210,
+      290,
+      185,
+      175,
+      250
+     ],
+     "kunci": 4
+    }
+   },
+   "outfits": {
+    "original": {
+     "dir": "assets/popup/makan-sendok-sundae/original/",
+     "frames": {
+      "idle": [
+       "idle-00.webp"
+      ],
+      "idle@penuh": [
+       "idle-00.webp",
+       "idle-penuh-01.webp"
+      ],
+      "idle@sebagian": [
+       "idle-sebagian-00.webp",
+       "idle-sebagian-00.webp"
+      ],
+      "idle@hampir": [
+       "idle-hampir-00.webp",
+       "idle-hampir-00.webp"
+      ],
+      "idle@habis": [
+       "idle-habis-00.webp",
+       "idle-habis-00.webp"
+      ],
+      "suap@penuh": [
+       "suap-penuh-00.webp",
+       "suap-penuh-01.webp",
+       "suap-penuh-02.webp",
+       "suap-penuh-03.webp",
+       "suap-penuh-04.webp",
+       "suap-penuh-05.webp",
+       "suap-penuh-06.webp",
+       "idle-sebagian-00.webp"
+      ],
+      "suap@sebagian": [
+       "suap-sebagian-00.webp",
+       "suap-sebagian-01.webp",
+       "suap-sebagian-02.webp",
+       "suap-sebagian-03.webp",
+       "suap-sebagian-04.webp",
+       "suap-penuh-05.webp",
+       "suap-penuh-06.webp",
+       "suap-sebagian-07.webp"
+      ],
+      "suap@hampir": [
+       "suap-hampir-00.webp",
+       "suap-hampir-01.webp",
+       "suap-hampir-02.webp",
+       "suap-hampir-03.webp",
+       "suap-hampir-04.webp",
+       "suap-hampir-05.webp",
+       "suap-hampir-06.webp",
+       "idle-habis-00.webp"
+      ]
+     }
+    }
+   }
   }
  }
 }

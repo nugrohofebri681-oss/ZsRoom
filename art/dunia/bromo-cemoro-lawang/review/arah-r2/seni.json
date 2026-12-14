@@ -1,0 +1,33 @@
+{
+  "zona": "bromo-cemoro-lawang",
+  "status": "review-arah-visual-r2",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "299cd40",
+  "dunia": {
+    "w": 2800,
+    "h": 1800
+  },
+  "potongan": {
+    "x": 120,
+    "y": 470,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      414,
+      987
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "2ec91a6af314dedb8068fac6d7b1a0b6cfe1336e98273a0e296fe91fac29de55",
+    "kontrak": "4b1d6d9b9b6aeb016487c44dd82a048b9fc7891c7f1a0df47abcd8365659dac6"
+  }
+}

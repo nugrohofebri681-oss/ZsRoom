@@ -35,6 +35,8 @@ const ADEGAN = {
     'sabang-jeruk':  { seni: 'sabang-jeruk',  klip: { aksi: 'minum' }, sfx: [[300, 'sedot']], batch: 'T1 #112' },
     'sabang-teh':    { seni: 'sabang-teh',    klip: { aksi: 'minum' }, sfx: [[300, 'gelas']], batch: 'T1 #112' },
     'sabang-main-air': { seni: 'sabang-main-air', klip: { aksi: 'main' }, sfx: [], batch: 'T1 #112' },   // splash is drawn in the frame, no SFX yet
+    'sabang-makan':  { seni: 'sabang-makan',  klip: { aksi: 'makan' }, sfx: [[560, 'gigit']], batch: 'T1 #166' },
+    'jogja-bakpia':  { seni: 'jogja-bakpia',  klip: { aksi: 'gigit' }, sfx: [[600, 'gigit']], batch: 'T1 #167' },
     // K1 (Codex PR #133-#142, Pink original): the room activities, wired in inti/kamar-k1.js from the room objects
     'oyen-elus':     { seni: 'oyen-elus', klip: { aksi: 'elus' }, sfx: [[700, 'dengkur']], batch: 'K1 #133' },
     'oyen-main':     { seni: 'oyen-main', klip: { aksi: 'main' }, sfx: [[480, 'meong']], batch: 'K1 #133' },
@@ -55,4 +57,8 @@ const ADEGAN = {
     'pasangan':      { seni: '<lokasi>-peluk', klip: { idle: 'idle', peluk: 'peluk' }, batch: 'T1' },
     'perjalanan':    { seni: '<lokasi>-<aksi>', klip: { idle: 'idle' }, batch: 'T1' },
   },
+  // New menu choices that need the OWNER's go-ahead before players see them (Sprint 1 close, #166 / #167). Only the
+  // owner flips these to true; until then the Sabang kedai and the Jogja angkringan keep their old three answers.
+  // Preview for the owner: ?seni=review&t1baru=1
+  pilihanBaru: { 'sabang-makan': false, 'jogja-bakpia': false },
 };

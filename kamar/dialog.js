@@ -368,6 +368,24 @@ ZILA_LINES.t1air = {
   selesai: 'Udah dulu',
   ronde: 2,
   buka: [['Dinginnn! Tapi enak kali hehe.', 'girang'], ['Sini syg, kakinya basahin dikit aja.', 'iseng']],
-  main: [['Ombaknya datang! Lariii wkwk.', 'ketawa'], ['Jangan dicipratin balik yaa.. eh udah duluan aku hehe.', 'jahil']],
+  ulang: [['Ombaknya datang! Lariii wkwk.', 'ketawa'], ['Jangan dicipratin balik yaa.. eh udah duluan aku hehe.', 'jahil']],
   puas: [['Udah basah semua wkwk. Seru kali.', 'ketawa'], ['Puas! Yuk, kering-kering dulu.', 'puas']],
+};
+ZILA_LINES.t1makan = {
+  judul: 'SATE SAMBIL LIHAT LAUT ♡',
+  tombol: 'Suap lagi',
+  selesai: 'Udah dulu',
+  ronde: 3,
+  buka: [['Wanginya dari tadi syg.. laper kali aku hehe.', 'senang'], ['Satenya datang! Makan dulu yaa, baru jalan lagi.', 'girang']],
+  ulang: [['Mmm.. bumbunya enak kali.', 'senang'], ['Kamu jg makan syg, jangan liatin aku aja wkwk.', 'iseng'], ['Pelan pelan.. masih panas dikit.', 'netral']],
+  puas: [['Kenyang! Makasih yaa udah nemenin makan.', 'senang'], ['Habis wkwk. Yuk, lanjut jalan.', 'ketawa']],
+};
+ZILA_LINES.t1bakpia = {
+  judul: 'BAKPIA HANGAT ♡',
+  tombol: 'Gigit lagi',
+  selesai: 'Udah dulu',
+  ronde: 3,
+  buka: [['Bakpia! Masih anget syg.', 'girang'], ['Satu buat aku, satu buat kamu yaa hehe.', 'senang']],
+  ulang: [['Mmm.. lembut kali isinya.', 'senang'], ['Jangan ketawa, pipiku penuh wkwk.', 'ketawa'], ['Satu lagi deh.. eh dua.', 'iseng']],
+  puas: [['Udah dulu, sisanya buat oleh-oleh yaa.', 'senang'], ['Kenyang manis hehe. Makasih syg.', 'senang']],
 };

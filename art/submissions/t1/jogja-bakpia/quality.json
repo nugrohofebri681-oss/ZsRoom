@@ -1,0 +1,77 @@
+{
+  "q": 95,
+  "alphaIdentical": true,
+  "samples": [
+    {
+      "frame": "idle-00.webp",
+      "width": 960,
+      "psnrDb": 43.31
+    },
+    {
+      "frame": "idle-00.webp",
+      "width": 640,
+      "psnrDb": 44.05
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 960,
+      "psnrDb": 43.34
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 640,
+      "psnrDb": 44.06
+    },
+    {
+      "frame": "gigit-00.webp",
+      "width": 960,
+      "psnrDb": 43.3
+    },
+    {
+      "frame": "gigit-00.webp",
+      "width": 640,
+      "psnrDb": 44.04
+    },
+    {
+      "frame": "gigit-01.webp",
+      "width": 960,
+      "psnrDb": 43.16
+    },
+    {
+      "frame": "gigit-01.webp",
+      "width": 640,
+      "psnrDb": 43.89
+    },
+    {
+      "frame": "gigit-02.webp",
+      "width": 960,
+      "psnrDb": 43.16
+    },
+    {
+      "frame": "gigit-02.webp",
+      "width": 640,
+      "psnrDb": 43.9
+    },
+    {
+      "frame": "gigit-03.webp",
+      "width": 960,
+      "psnrDb": 43.19
+    },
+    {
+      "frame": "gigit-03.webp",
+      "width": 640,
+      "psnrDb": 43.93
+    },
+    {
+      "frame": "gigit-04.webp",
+      "width": 960,
+      "psnrDb": 43.24
+    },
+    {
+      "frame": "gigit-04.webp",
+      "width": 640,
+      "psnrDb": 43.98
+    }
+  ],
+  "runtimeBytes": 1659568
+}

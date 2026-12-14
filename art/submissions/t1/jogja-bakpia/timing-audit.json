@@ -1,0 +1,165 @@
+{
+  "canvas": [
+    960,
+    960
+  ],
+  "sourceAtlas": [
+    1774,
+    887
+  ],
+  "sourceRegistration": [
+    {
+      "frame": "idle-00.webp",
+      "rawBox": [
+        55,
+        9,
+        434,
+        435
+      ],
+      "rawHead": [
+        263.0,
+        24,
+        165.0
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.806
+    },
+    {
+      "frame": "idle-01.webp",
+      "rawBox": [
+        55,
+        9,
+        433,
+        434
+      ],
+      "rawHead": [
+        262.0,
+        24,
+        165.0
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.806
+    },
+    {
+      "frame": "gigit-00.webp",
+      "rawBox": [
+        54,
+        9,
+        434,
+        434
+      ],
+      "rawHead": [
+        263.0,
+        24,
+        165.47999999999956
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.798
+    },
+    {
+      "frame": "gigit-01.webp",
+      "rawBox": [
+        57,
+        9,
+        434,
+        434
+      ],
+      "rawHead": [
+        261.0,
+        24,
+        171.24
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.704
+    },
+    {
+      "frame": "gigit-02.webp",
+      "rawBox": [
+        55,
+        9,
+        434,
+        434
+      ],
+      "rawHead": [
+        260.0,
+        24,
+        170.0
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.724
+    },
+    {
+      "frame": "gigit-03.webp",
+      "rawBox": [
+        55,
+        9,
+        433,
+        434
+      ],
+      "rawHead": [
+        260.0,
+        24,
+        169.0
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.74
+    },
+    {
+      "frame": "gigit-04.webp",
+      "rawBox": [
+        55,
+        9,
+        434,
+        434
+      ],
+      "rawHead": [
+        261.0,
+        24,
+        168.0
+      ],
+      "registeredHead": [
+        744,
+        101
+      ],
+      "scale": 2.756
+    }
+  ],
+  "clips": {
+    "idle": {
+      "ms": [
+        1600,
+        140
+      ],
+      "ulang": true
+    },
+    "gigit": {
+      "ms": [
+        185,
+        160,
+        290,
+        280,
+        430
+      ],
+      "kunci": 2,
+      "ubah": 635
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "zona": "jogja-malioboro",
+  "status": "review-arah-visual-r2",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "299cd40",
+  "dunia": {
+    "w": 1800,
+    "h": 4300
+  },
+  "potongan": {
+    "x": 264,
+    "y": 1740,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      1390,
+      2250
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "47c82ea241dd344810d2e2378be6c56beea115d96ac4299d42c8c39185b27032",
+    "kontrak": "828db6c0ec89c8b028382bafe664814b423fa1f5b52114f198233b58eeebbb03"
+  }
+}

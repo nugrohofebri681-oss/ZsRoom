@@ -1,0 +1,9 @@
+PASS S1 reviewed packs found per role and stage  [["king-cone/catalog/penuh.png","king-cone/catalog/sebagian.png","oreo-sundae/catalog/hampir.png"],["king-cone/held/penuh.png","king-cone/held/sebagian.png","oreo-sundae/held/hampir.png"],["king-cone/table/penuh.png","king-cone/table/sebagian.png","oreo-sundae/table/hampir.png"]]
+PASS S2 empty: own packaging where drawn (mocha-shake, strawberry-shake from #160), else the neutral cup (lemonade, ic-jasmine); sundae -> its own; cone -> none  {"tall":"gelas-netral-opak/table/kosong.png","tall2":"gelas-netral-opak/held/kosong.png","shake":"strawberry-shake/held/kosong.png","own":"mocha-shake/held/kosong.png","sundae":"oreo-sundae/table/kosong.png","cone":null}
+PASS S3 size L uses "<id>@L", never the M pack; M (and no size) keeps M  {"M":"M.png","L":"L.png","noSize":"M.png","pmL":null,"pmM":"PM.png"}
+PASS S4 no stage art -> null (stand-in draws): products not yet drawn keep the fallback
+PASS S6 production registry: M1-S + kosong + 11 sundaes per role/stage on disk with the product canvas, L separate from M, own empty packaging (not the neutral cup)  []
+PASS S7 own empty packaging beats the neutral cup  "own.png"
+PASS S5 a second pack cannot silently overwrite a stage; "revisi" allows a reviewed replacement  {"clash":"AssertionError: /tmp/m1-5QjpUh/art/submissions/m1/b/manifest.json: lemonade/table/sebagian already exists (add \"lemonade\" to \"revisi\" to replace it)"}
+
+7/7 passed

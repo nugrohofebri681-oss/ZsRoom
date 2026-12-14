@@ -1,0 +1,54 @@
+{
+  "choco-cookies-smoothie/hampir": {
+    "fullAxisSlope": -0.20899,
+    "appliedStrawAxisSlope": -0.17319,
+    "originalRimY": 203,
+    "paintedTipRegistrationOffsetPx": -2.37,
+    "editedPixels": 69814
+  },
+  "choco-cookies-smoothie/kosong": {
+    "fullAxisSlope": -0.20899,
+    "appliedStrawAxisSlope": -0.18433,
+    "originalRimY": 203,
+    "paintedTipRegistrationOffsetPx": -3.03,
+    "editedPixels": 69771
+  },
+  "creamy-mango-boba/hampir": {
+    "fullAxisSlope": -0.28161,
+    "appliedStrawAxisSlope": -0.17731,
+    "originalRimY": 214,
+    "paintedTipRegistrationOffsetPx": -1.82,
+    "editedPixels": 61657
+  },
+  "creamy-mango-boba/kosong": {
+    "fullAxisSlope": -0.28161,
+    "appliedStrawAxisSlope": -0.18577,
+    "originalRimY": 214,
+    "paintedTipRegistrationOffsetPx": -2.41,
+    "editedPixels": 61650
+  },
+  "creamy-taro-boba/sebagian": {
+    "fullAxisSlope": -0.22611,
+    "appliedStrawAxisSlope": -0.22611,
+    "originalRimY": 202,
+    "paintedTipRegistrationOffsetPx": -1.32,
+    "editedPixels": 69370
+  },
+  "creamy-taro-boba/hampir": {
+    "fullAxisSlope": -0.22611,
+    "appliedStrawAxisSlope": -0.22611,
+    "originalRimY": 202,
+    "paintedTipRegistrationOffsetPx": 1.36,
+    "editedPixels": 69373
+  },
+  "creamy-taro-boba/kosong": {
+    "fullAxisSlope": -0.22611,
+    "appliedStrawAxisSlope": -0.22611,
+    "originalRimY": 202,
+    "paintedTipRegistrationOffsetPx": 1.6,
+    "editedPixels": 69404
+  },
+  "coffee-smoothie/kosong": {
+    "editedPixels": 5894
+  }
+}

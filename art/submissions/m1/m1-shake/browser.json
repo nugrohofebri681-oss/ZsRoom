@@ -1,0 +1,23 @@
+[
+  {
+    "device": "desktop",
+    "rendered": 54,
+    "tableAndBag": true,
+    "branchRegistryTestOnly": true,
+    "all200": true
+  },
+  {
+    "device": "android-portrait",
+    "rendered": 54,
+    "tableAndBag": true,
+    "branchRegistryTestOnly": true,
+    "all200": true
+  },
+  {
+    "device": "android-landscape",
+    "rendered": 54,
+    "tableAndBag": true,
+    "branchRegistryTestOnly": true,
+    "all200": true
+  }
+]

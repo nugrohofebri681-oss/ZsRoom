@@ -361,3 +361,13 @@ ZILA_LINES.t1 = {
   teguk_: [['Mmm.. seger.', 'senang']],
   habis: [['Udah habis wkwk. Makasih yaa syg.', 'ketawa'], ['Habis! Yuk, lanjut ke air lagi.', 'girang'], ['Seger. Udah siap jalan lagi hehe.', 'senang']],
 };
+// T1 shore (sabang-main-air): playing at the edge of the waves, same voice
+ZILA_LINES.t1air = {
+  judul: 'MAIN AIR DI TEPI OMBAK ♡',
+  tombol: 'Main air lagi',
+  selesai: 'Udah dulu',
+  ronde: 2,
+  buka: [['Dinginnn! Tapi enak kali hehe.', 'girang'], ['Sini syg, kakinya basahin dikit aja.', 'iseng']],
+  main: [['Ombaknya datang! Lariii wkwk.', 'ketawa'], ['Jangan dicipratin balik yaa.. eh udah duluan aku hehe.', 'jahil']],
+  puas: [['Udah basah semua wkwk. Seru kali.', 'ketawa'], ['Puas! Yuk, kering-kering dulu.', 'puas']],
+};

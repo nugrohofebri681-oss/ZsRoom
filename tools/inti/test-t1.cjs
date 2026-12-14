@@ -8,13 +8,17 @@
 //   T5 outfit: on the beach ZSeni.outfit() is the beach set ('casual') whatever the wardrobe says; art made for Pink
 //      ('original') never plays on the beach; in the room the wardrobe outfit is unchanged
 //   T6 players (no ?seni): review art never plays -> old card
+//   T8 es jeruk / teh hangat (#112 lanes 1-2): each answer opens its own scene with its own frames (fixture art)
+//   T9 per-scene fallback: art for es jeruk only -> teh hangat keeps the old card (never jeruk's art)
+//   T10 shore without art (real manifest): the shore talk ends as before (marked), no popup, no card
+//   T11 shore with art (fixture, sabang-main-air): after the real shore talk the scene opens, 2 rounds, heart, close
 //   T7 no page errors / 404s
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/t1/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info) => { results.push({ name, pass: !!pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
 // fixture: the scene for one outfit, frames = the beach set's own drink pose + the kedai spot (stand-ins)
-const scene = outfit => ({ status: 'review', approved: false, item: 'dalam-frame', kanvas: [960, 960], klip: { idle: { ms: [900], ulang: true }, minum: { ms: [180, 180, 180, 180], ubah: 400 } },
-  outfits: { [outfit]: { dir: 'assets/sabang/', frames: { idle: ['spot-snack.webp'], minum: ['aksi-pantai-drink.webp', 'spot-snack.webp', 'aksi-pantai-drink.webp', 'spot-snack.webp'] } } } });
+const scene = (outfit, aksi = 'minum', pose = 'aksi-pantai-drink.webp', spot = 'spot-snack.webp') => ({ status: 'review', approved: false, item: 'dalam-frame', kanvas: [960, 960], klip: { idle: { ms: [900], ulang: true }, [aksi]: { ms: [180, 180, 180, 180], ubah: 400 } },
+  outfits: { [outfit]: { dir: 'assets/sabang/', frames: { idle: [spot], [aksi]: [pose, spot, pose, spot] } } } });
 async function page(browser, srv, { seni = 'review', fix = null } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   if (fix) await ctx.route('**/assets/popup/manifest.json', async r => { const res = await r.fetch(), j = await res.json(); Object.assign(j.scenes, fix); r.fulfill({ response: res, json: j }); });
@@ -87,6 +91,34 @@ const mark = (p, pilih) => p.evaluate(a => { sData.answers.snack = a; sMark('sna
   p = await page(browser, srv, { seni: null, fix: { 'sabang-kelapa': scene('casual') } }); await pantai(p);
   await mark(p, 0); const t6 = await st(p); await tutupKartu(p);
   ok('T6 players: review art never plays, the old card does', t6.card && !t6.za, t6);
+  allErrs.push(...p.errs); await p.ctx.close();
+
+  // T8 / T9 ------------------------------------------------------------ es jeruk, teh hangat: own scene each, per-scene fallback
+  p = await page(browser, srv, { fix: { 'sabang-jeruk': scene('casual', 'minum', 'aksi-pantai-drink.webp', 'spot-shore.webp'), 'sabang-teh': scene('casual', 'minum', 'aksi-pantai-seated.webp', 'spot-bench.webp') } }); await pantai(p);
+  const t8 = {}; await mark(p, 1); t8.jeruk = await st(p); t8.jeruk.s1 = (await press(p, 'teguk')).src; await press(p, 'selesai');
+  await mark(p, 2); t8.teh = await st(p); t8.teh.s1 = (await press(p, 'teguk')).src; await press(p, 'selesai');
+  ok('T8 es jeruk and teh hangat each open their own scene with their own frames (fixture art), sips count, close cleanly',
+    (t8.jeruk.za && t8.jeruk.id === 'sabang-jeruk' && /spot-shore|aksi-pantai-drink/.test(t8.jeruk.s1) && t8.teh.id === 'sabang-teh' && !/spot-shore|aksi-pantai-drink/.test(t8.teh.s1) && /aksi-pantai-seated|spot-bench/.test(t8.teh.s1) && !t8.jeruk.card && !t8.teh.card), t8);
+  allErrs.push(...p.errs); await p.ctx.close();
+  p = await page(browser, srv, { fix: { 'sabang-jeruk': scene('casual') } }); await pantai(p);
+  await mark(p, 2); const t9 = await st(p); await tutupKartu(p);
+  ok('T9 per-scene fallback: only es jeruk has art -> teh hangat keeps the old card, never borrows jeruk', t9.card && !t9.za, t9);
+  allErrs.push(...p.errs); await p.ctx.close();
+
+  // T10 / T11 ---------------------------------------------------------- shore: sabang-main-air
+  const keShore = async p => { await p.evaluate(() => { const o = sObjects.find(x => x.id === 'shore'); P.x = o.x + o.w / 2; P.y = o.y + o.h + 6; P.dir = 'up'; interact(); });
+    for (let i = 0; i < 40 && await p.evaluate(() => S.active); i++) { const ch = await p.$$('#sChoices button'); if (ch.length) await ch[0].click(); else await p.evaluate(() => sAdvance()); await p.waitForTimeout(60); }
+    await p.waitForTimeout(500); return st(p); };
+  p = await page(browser, srv); await pantai(p);
+  const t10 = await keShore(p); t10.shore = await p.evaluate(() => sData.shore); t10.req = p.req.filter(u => /assets\/popup\/sabang-main-air/.test(u)).length;
+  ok('T10 shore without art: the shore talk ends as before (marked), no popup, no card, no frame request', t10.shore === true && !t10.za && !t10.card && t10.req === 0, t10);
+  allErrs.push(...p.errs); await p.ctx.close();
+  p = await page(browser, srv, { fix: { 'sabang-main-air': scene('casual', 'main', 'aksi-pantai-wave.webp', 'spot-shore.webp') } }); await pantai(p);
+  const t11 = { buka: await keShore(p) }; t11.r1 = await press(p, 'main'); t11.r2 = await press(p, 'main');
+  t11.akhir = await press(p, 'selesai'); t11.shore = await p.evaluate(() => sData.shore); t11.vbusy = await p.evaluate(() => vBusy());
+  ok('T11 shore with art: after the real shore talk the main-air scene opens (one <img>), 2 rounds then only "Udah dulu", closes; shore marked',
+    t11.buka.za && t11.buka.id === 'sabang-main-air' && t11.buka.imgs === 1 && /MAIN AIR/.test(t11.buka.title) && JSON.stringify(t11.buka.btn) === '["main","selesai"]' &&
+    JSON.stringify(t11.r1.btn) === '["main","selesai"]' && JSON.stringify(t11.r2.btn) === '["selesai"]' && !t11.akhir.za && t11.shore === true && !t11.vbusy, t11);
   allErrs.push(...p.errs); await p.ctx.close();
 
   ok('T7 no page errors / 404s', allErrs.length === 0, allErrs.slice(0, 5));

@@ -1,0 +1,1456 @@
+{
+  "status": "review",
+  "approved": false,
+  "sumber": "Codex Wave 2 m1-sundae, issue #101",
+  "products": {
+    "sundae-original": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/sundae-original/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            111,
+            71,
+            400,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/sundae-original/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            111,
+            71,
+            400,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/sundae-original/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            111,
+            71,
+            400,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/sundae-original/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/sundae-original/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/sundae-original/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/sundae-original/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/sundae-original/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/sundae-original/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "boba-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/boba-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            106,
+            71,
+            406,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/boba-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            106,
+            71,
+            406,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/boba-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            106,
+            71,
+            406,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/boba-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            42,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/boba-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            42,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/boba-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            42,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/boba-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/boba-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/boba-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "mango-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/mango-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            113,
+            72,
+            399,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/mango-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            113,
+            72,
+            399,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/mango-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            113,
+            72,
+            399,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/mango-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/mango-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/mango-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/mango-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/mango-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/mango-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "choco-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/choco-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            122,
+            80,
+            390,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            122,
+            80,
+            390,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            122,
+            80,
+            390,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/choco-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            23,
+            24,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            23,
+            24,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            23,
+            24,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/choco-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "coffee-boba-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            107,
+            71,
+            404,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            107,
+            71,
+            404,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            107,
+            71,
+            404,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            22,
+            24,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-boba-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            29,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "berry-bean-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/berry-bean-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        }
+      }
+    },
+    "cookies-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/cookies-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/cookies-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/cookies-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            74,
+            71,
+            437,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/cookies-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/cookies-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/cookies-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            44,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/cookies-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/cookies-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/cookies-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            43,
+            53
+          ]
+        }
+      }
+    },
+    "taro-cookies-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            81,
+            71,
+            431,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            81,
+            71,
+            431,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            81,
+            71,
+            431,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            43,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            43,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            20,
+            24,
+            43,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            42,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            42,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/taro-cookies-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            21,
+            29,
+            42,
+            53
+          ]
+        }
+      }
+    },
+    "super-sundae": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/super-sundae/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            131,
+            71,
+            380,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/super-sundae/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            131,
+            71,
+            380,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/super-sundae/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            131,
+            71,
+            380,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/super-sundae/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            24,
+            24,
+            40,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/super-sundae/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            24,
+            24,
+            40,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/super-sundae/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            42
+          ],
+          "bbox": [
+            24,
+            24,
+            40,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/super-sundae/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            39,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/super-sundae/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            39,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/super-sundae/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            29,
+            39,
+            53
+          ]
+        }
+      }
+    }
+  }
+}

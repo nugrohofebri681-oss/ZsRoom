@@ -1,6 +1,6 @@
 // T1 (Sprint 1, #112): Sabang drink scene in the Oyen popup, with the old activity card as the fallback.
-//   T1 no art (today): the kedai path ends in the old drink card, unchanged; no scene, no popup frame request
-//   T2 full path in review mode with a test fixture (real beach-outfit action art standing in, never committed as art):
+//   T1 fallback: with no kelapa scene in the manifest (fixture removes it) the old drink card plays, unchanged; no popup frame request
+//   T2 full path in review mode with the real Codex art (#153, sabang-kelapa/casual):
 //      walk to the kedai, talk, pick kelapa muda -> the scene opens in the Oyen popup (one <img>), 3 sips, the
 //      heart, "Udah dulu" closes it; jajan is marked; no old drink card
 //   T3 Esc mid-sip closes the popup cleanly, the sip does not count; the map plays on
@@ -38,14 +38,14 @@ const mark = (p, pilih) => p.evaluate(a => { sData.answers.snack = a; sMark('sna
 
 (async () => {
   const srv = await serve(), browser = await chromium.launch(); const allErrs = []; let p;
-  // T1 ------------------------------------------------------------------ no art: unchanged
-  p = await page(browser, srv); await pantai(p);
+  // T1 ------------------------------------------------------------------ no art: unchanged (fallback kept)
+  p = await page(browser, srv, { fix: { 'sabang-kelapa': null } }); await pantai(p);
   await mark(p, 0); const t1 = await st(p); t1.popupReq = p.req.filter(u => /assets\/popup\/(?!manifest)/.test(u)).length;
   ok('T1 no art: the old drink card plays, no scene, no popup frame request', t1.card && !t1.za && t1.snack && t1.popupReq === 0, t1);
   await tutupKartu(p); allErrs.push(...p.errs); await p.ctx.close();
 
-  // T2 ------------------------------------------------------------------ full path with fixture art
-  p = await page(browser, srv, { fix: { 'sabang-kelapa': scene('casual') } }); await pantai(p);
+  // T2 ------------------------------------------------------------------ full path with the real art (#153)
+  p = await page(browser, srv); await pantai(p);
   await p.evaluate(() => { const o = sObjects.find(x => x.id === 'snack'); P.x = o.x + o.w / 2; P.y = o.y + o.h + 6; P.dir = 'up'; });
   const lewat = []; await p.evaluate(() => interact());
   for (let i = 0; i < 40 && await p.evaluate(() => S.active); i++) {
@@ -58,7 +58,7 @@ const mark = (p, pilih) => p.evaluate(a => { sData.answers.snack = a; sMark('sna
   t2.hati = await p.evaluate(() => ZAdegan.stats.hati || 0);
   t2.akhir = await press(p, 'selesai'); t2.vbusy = await p.evaluate(() => vBusy());
   ok('T2 kedai -> talk -> kelapa muda -> the scene in the Oyen popup (one <img>), 3 sips, heart, close; jajan marked; no old card',
-    lewat.length >= 1 && t2.buka.za && t2.buka.id === 'sabang-kelapa' && t2.buka.imgs === 1 && /^sabang\//.test(t2.buka.src) && /LAUT/.test(t2.buka.title) && !t2.buka.card && t2.buka.snack &&
+    lewat.length >= 1 && t2.buka.za && t2.buka.id === 'sabang-kelapa' && t2.buka.imgs === 1 && /^popup\/sabang-kelapa\/casual\//.test(t2.buka.src) && /^popup\/sabang-kelapa\/casual\//.test(t2.s1.src) && /LAUT/.test(t2.buka.title) && !t2.buka.card && t2.buka.snack &&
     JSON.stringify(t2.buka.btn) === '["teguk","selesai"]' && t2.s1.teguk === 1 && t2.s2.teguk === 2 && JSON.stringify(t2.s3.btn) === '["selesai"]' && t2.hati >= 1 &&
     !t2.akhir.za && !t2.akhir.card && !t2.vbusy, t2);
   // T3 -------------------------------------------------------------- Esc mid-sip

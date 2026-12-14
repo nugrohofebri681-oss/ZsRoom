@@ -39,6 +39,8 @@ async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = 
   // test fixture only (never committed as art): extra scenes merged into the real manifest
   if (fixture) await ctx.route('**/assets/popup/manifest.json', async r => { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/popup/manifest.json'))); Object.assign(m.scenes, fixture(m)); r.fulfill({ json: m }); });
   const p = await ctx.newPage(); p.ctx = ctx; p.errs = [];
+  // Only Date is fixed (timers and performance.now run normally), so day/night lines do not depend on when the suite runs. Override: ZS_TEST_DATE=2026-12-07T21:00:00
+  await p.clock.setFixedTime(new Date(process.env.ZS_TEST_DATE || '2026-12-07T10:00:00'));
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) p.errs.push(r.status() + ' ' + r.url()); });

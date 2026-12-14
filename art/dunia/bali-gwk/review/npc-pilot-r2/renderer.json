@@ -1,0 +1,110 @@
+{
+  "about": "Temporary harness. Four real NPC atlases. Live GWK runtime; partial scenery from one painted crop, no extracted occlusion.",
+  "views": {
+    "desktop": {
+      "view": [
+        1536,
+        1024
+      ],
+      "live": [
+        [
+          "pemandu",
+          "bali-pemandu",
+          null
+        ],
+        [
+          "pedagang",
+          "bali-pedagang",
+          "kerja"
+        ],
+        [
+          "wisatawan",
+          "wisatawan-a",
+          null
+        ],
+        [
+          "satpam",
+          "petugas",
+          null
+        ]
+      ],
+      "atlasRequests": [
+        "bali-pedagang.webp",
+        "bali-pemandu.webp",
+        "petugas.webp",
+        "wisatawan-a.webp"
+      ],
+      "errors": []
+    },
+    "a05-potret": {
+      "view": [
+        544.0827265612029,
+        870
+      ],
+      "live": [
+        [
+          "pemandu",
+          "bali-pemandu",
+          null
+        ],
+        [
+          "pedagang",
+          "bali-pedagang",
+          "kerja"
+        ],
+        [
+          "wisatawan",
+          "wisatawan-a",
+          null
+        ],
+        [
+          "satpam",
+          "petugas",
+          null
+        ]
+      ],
+      "atlasRequests": [
+        "bali-pedagang.webp",
+        "bali-pemandu.webp",
+        "petugas.webp",
+        "wisatawan-a.webp"
+      ],
+      "errors": []
+    },
+    "a05-lanskap": {
+      "view": [
+        1536,
+        1024
+      ],
+      "live": [
+        [
+          "pemandu",
+          "bali-pemandu",
+          null
+        ],
+        [
+          "pedagang",
+          "bali-pedagang",
+          "kerja"
+        ],
+        [
+          "wisatawan",
+          "wisatawan-a",
+          null
+        ],
+        [
+          "satpam",
+          "petugas",
+          null
+        ]
+      ],
+      "atlasRequests": [
+        "bali-pedagang.webp",
+        "bali-pemandu.webp",
+        "petugas.webp",
+        "wisatawan-a.webp"
+      ],
+      "errors": []
+    }
+  }
+}

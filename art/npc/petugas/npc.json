@@ -1,0 +1,17 @@
+{
+  "rupa": "petugas",
+  "tinggi": 102,
+  "pose": {},
+  "approved": false,
+  "sumber": {
+    "r1": "1f4263a613e8d054c5f4c706a52671d6fcb83f9757550312286dffcfa7a3e653",
+    "poseR2": {
+      "filename": "exec-cb37ed95-67ea-41b7-868d-356064242f6d.png",
+      "sha256": "e614aefd6b5b2f5342f42399368dc352922562cfada7816bd0419eb2181aa431"
+    },
+    "walkR2": {
+      "filename": "exec-e2a17255-b377-4433-bfda-98f1bc5bf508.png",
+      "sha256": "1711c56412519580a884bf8d8ba5566a654df682b13a3209b24dffb1ca6f2d3a"
+    }
+  }
+}

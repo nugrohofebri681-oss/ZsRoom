@@ -1485,6 +1485,55 @@
           }
         }
       }
+    },
+    "sabang-teh": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Teh hangat, santai dulu, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            175,
+            125,
+            420,
+            300,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 720
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-teh/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

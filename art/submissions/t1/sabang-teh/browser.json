@@ -1,0 +1,65 @@
+[
+  {
+    "device": "desktop",
+    "view": "menu kedai resmi",
+    "rect": {
+      "x": 315,
+      "y": 160.5,
+      "width": 650,
+      "height": 479
+    },
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": "satu teguk dicatat"
+  },
+  {
+    "device": "a05-portrait",
+    "view": "menu kedai resmi",
+    "rect": {
+      "x": 18,
+      "y": 178.5,
+      "width": 324,
+      "height": 443
+    },
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": "satu teguk dicatat"
+  },
+  {
+    "device": "a05-landscape",
+    "view": "menu kedai resmi",
+    "rect": {
+      "x": 40,
+      "y": 18.078125,
+      "width": 720,
+      "height": 323.84375
+    },
+    "playback": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": "satu teguk dicatat"
+  }
+]

@@ -43,6 +43,8 @@ async function page(browser, srv, { vp = { width: 1280, height: 800 }, mobile = 
 const ready = async p => { await p.waitForFunction(() => window.ZKamarK1 && typeof ZTasUI === 'object' && ZV2.manifest && L.ready, null, { timeout: 30000 }); await p.evaluate(() => ZSeni.ready); await p.waitForTimeout(1200); };
 const idle = p => p.waitForFunction(() => !ZAdegan.api || !ZAdegan.api.sibuk, null, { timeout: 15000 });
 const oyen = async p => { await p.evaluate(() => { vEnd(); dialog = null; lOpen('cat'); }); await p.waitForTimeout(500);
+  // under load the first frame can still be loading at 500 ms: wait (max 5 s) until the scene shows its frame before reading it
+  await p.waitForFunction(() => !ZAdegan.isOpen || ((document.querySelector('#lContent img.lFrame') || {}).src || '') !== '', null, { timeout: 5000 }).catch(() => {});
   return p.evaluate(() => ({ outfit: L.outfit, scene: ZAdegan.isOpen ? ZAdegan.id : null, page: L.page, src: (document.querySelector('#lContent img.lFrame') || {}).src || '',
     btn: [...document.querySelectorAll('#lChoices button')].map(b => b.dataset.act || b.textContent).slice(0, 3) })); };
 const elus = async p => { await p.click('#lChoices button[data-act="elus"]'); await p.waitForTimeout(200); await idle(p); return p.evaluate(() => (document.querySelector('#lContent img.lFrame') || {}).src || ''); };

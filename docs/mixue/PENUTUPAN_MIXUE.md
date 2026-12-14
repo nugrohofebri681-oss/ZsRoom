@@ -5,7 +5,7 @@
 Semua seni Mixue masih `approved:false` dan tidak berubah. Dokumen ini tidak menyetujui seni.
 
 Dua hal tidak menjadi syarat penutupan:
-- Revisi #160 dari Codex (straw double choco-cookies, sedotan di tutup kubah, residu kopi). Ini perbaikan kualitas tiga produk; jalurnya sudah diuji (`test-m1` S2/S6).
+- ~~Revisi #160~~ **sudah masuk lewat #163** (builder resmi, 27 PNG kanonis, registry tidak berubah). Hasil visualnya: sedotan tunggal choco-cookies, sedotan tersambung di tutup kubah (choco, mango, taro, lemon-americano), dan residu coffee-smoothie berupa noda kopi. **M1 selesai secara teknis.**
 - K2 (outfit). Kelengkapan pose outfit adalah dependency global yang terpisah.
 
 ## Matriks penutupan

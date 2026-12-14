@@ -28,19 +28,24 @@ Kontrak yang sama untuk semua adegan:
 - frame utuh, master 1440 PNG di `arsip/master-seni`;
 - runtime WebP q95 (lihat `art/submissions/t1/sabang-kelapa/RUNTIME.md`).
 
-| # | Adegan | Peta | Isi | Frame | Pemicu di game | Jalur kode | Status |
-|---|---|---|---|---|---|---|---|
-| 1 | `sabang-jeruk` | Sabang kedai | es jeruk gelas kaca, sedotan | `idle` 2 + `minum` 6 | jawaban kedai 1, "Es jeruk dan camilan" | siap (`pantai-t1.js`, T8/T9) | boleh diproduksi |
-| 2 | `sabang-teh` | Sabang kedai | teh hangat gelas kecil, uap diam di frame (bukan efek CSS) | `idle` 2 + `minum` 5 | jawaban kedai 2, "Teh hangat, santai dulu" | siap (T8/T9) | boleh diproduksi |
-| 3 | `sabang-main-air` | Sabang tepi pantai | kaki di air, cipratan di dalam frame | `idle` 2 + `main` 6 | selesai obrolan spot `shore` | siap (T10/T11), 2 ronde | boleh diproduksi |
-| 4 | `sabang-makan` | Sabang | — | — | **tidak ada momen makan di Sabang** | belum | **menunggu keputusan owner** |
-| 5 | `jogja-bakpia` | Jogja | — | — | **bakpia tidak ada di game** | belum | **menunggu keputusan owner** |
+| # | Adegan | PR | Pemicu di game | Klip | Porsi | Status |
+|---|---|---|---|---|---|---|
+| 0 | `sabang-kelapa` | #153 | kedai, jawaban 0 "Kelapa muda berdua" | `idle` 2 + `minum` | 3 teguk | terintegrasi, review |
+| 1 | `sabang-jeruk` | #164 | kedai, jawaban 1 "Es jeruk dan camilan" | `idle` 2 + `minum` 6 | 3 teguk | terintegrasi, review |
+| 2 | `sabang-teh` | #165 | kedai, jawaban 2 "Teh hangat, santai dulu" | `idle` 2 + `minum` 5 | 3 teguk | terintegrasi, review |
+| 3 | `sabang-main-air` | #168 | selesai obrolan spot `shore` | `idle` 1 + `main` 6 | 2 ronde | terintegrasi, review; **acuan akting emosi** |
+| 4 | `sabang-makan` | #166 | **pilihan baru** kedai, jawaban 3 "Sate dan teh hangat, makan dulu" | `idle` 2 + `makan` 6 | 3 suap | terintegrasi; **menunggu owner** (`ADEGAN.pilihanBaru`) |
+| 5 | `jogja-bakpia` | #167 | **pilihan baru** angkringan, jawaban 3 "Bakpia, buat ngemil sambil jalan"; tiga menu angkringan tetap | `idle` 2 + `gigit` 5 | 3 gigit | terintegrasi; **menunggu owner** |
 
-Koreksi dari Wave 3: "Sate dan teh hangat" adalah jawaban angkringan **Jogja** (Bu Sari, `jMark('snack')`), bukan menu kedai Sabang. Kedai Sabang hanya punya tiga minuman (kelapa, jeruk, teh). Karena itu baris 4 dan 5 tidak punya pemicu.
+Keputusan owner (sprint penutupan): seni sate dan bakpia **tidak dibuang**. Keduanya disiapkan sebagai pilihan interaksi tambahan tanpa toko atau transaksi baru, dan baru aktif setelah owner mengonfirmasi dengan mengubah `ADEGAN.pilihanBaru['sabang-makan']` / `['jogja-bakpia']` menjadi `true` di `inti/data/adegan.js`. Pratinjau untuk owner: `?seni=review&t1baru=1`.
 
-Rekomendasi untuk keputusan owner (pilih satu per baris; tidak ada yang dikerjakan sebelum dipilih):
-- `sabang-makan`: (a) jadikan bagian "camilan" pada jawaban 1, sehingga adegan jeruk diberi klip `makan` tambahan; atau (b) hapus dari T1. Rekomendasi: **(b)**. Kedai Sabang sudah lengkap dengan tiga minuman, dan menambah menu berarti menambah sistem.
-- `jogja-bakpia`: (a) ganti dengan tiga adegan angkringan per jawaban: `jogja-sate` ("Sate dan teh hangat"), `jogja-gorengan` ("Gorengan dan es teh") dan `jogja-nasikucing` ("Nasi kucing, biar sekalian makan"), dengan outfit `original`; atau (b) jadikan bakpia momen oleh-oleh baru. Rekomendasi: **(a)**, karena pemicunya sudah ada dan memakai pola yang sama dengan kedai Sabang.
+Konsistensi yang diuji di `tools/inti/test-t1.cjs` (15/15):
+- porsi dan ronde;
+- cue `ubah` dari art (keadaan berubah di frame yang ditandai art);
+- dialog suara Zila per adegan;
+- Esc sebelum cue tidak mengubah apa pun;
+- kunjungan kedua mulai dari 0;
+- pemain tidak pernah melihat seni review.
 
 Aturan: kalau adegan belum lolos, game tetap memakai kartu lama. Fallback ini diuji dengan pola T1 di `tools/inti/test-t1.cjs`.
 

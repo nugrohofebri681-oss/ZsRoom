@@ -1,6 +1,6 @@
 # Backlog Sprint 2: renovasi peta paralel (Bromo, Bali, D'Mentai)
 
-Sprint 2 berfokus pada renovasi peta secara paralel. Dokumen ini hanya menyusun pekerjaan dan dependensinya. **Belum ada produksi seni.**
+Sprint 2 berfokus pada renovasi peta secara paralel. Dokumen ini hanya menyusun pekerjaan dan dependensinya. Audit ada di `AUDIT_SPRINT2.md`, kontrak untuk Codex ada di `KONTRAK_CODEX_SPRINT2.md`.
 
 Yang tetap berlaku:
 - Workflow Q dan Policy R;
@@ -14,9 +14,9 @@ Yang tetap berlaku:
 
 | ID | Dependensi | Pemilik | Memblokir |
 |---|---|---|---|
-| G1 | K2: pilot outfit biru disetujui owner. Setelah itu 15 adegan biru, lalu 6 outfit lain | owner → Codex | adegan per outfit di Bromo/Bali (outfit Bromo memakai `blue`) |
+| G1 | K2: pilot **piyama** biru disetujui owner. Setelah itu 15 adegan biru berjalan paralel dengan renovasi peta. 6 outfit lain dimulai setelah standar biru selesai | owner → Codex | hanya adegan kamar. **Bromo dan Bali tidak bergantung pada G1**: outfitnya milik lokasi (`bromo-*`, `bali-*`); `bromo-blue` adalah windbreaker, bukan piyama |
 | G2 | Persetujuan visual Mixue + M1, termasuk revisi #160 | owner / Codex | pola toko yang dipakai ulang D'Mentai |
-| G3 | Keputusan owner untuk `sabang-makan` dan `jogja-bakpia` (`docs/t1/AUDIT_BERSAMA_DAN_BACKLOG.md` §2) | owner | penutupan T1 |
+| G3 | Owner mengaktifkan pilihan sate (Sabang) dan bakpia (Jogja): `ADEGAN.pilihanBaru`. Seni dan jalur kode sudah siap (#166/#167) | owner | dua pilihan menu baru |
 | G4 | Portrait ekspresi Zila: `approved:false`, sehingga pemain belum melihat potret | owner | tampilan potret di semua peta |
 
 ## 1. Bromo
@@ -26,9 +26,9 @@ Peta dan geometrinya **tidak diubah**. Aktivitas ditambahkan lewat manifest popu
 | ID | Pekerjaan | Jenis | Dependensi | Uji |
 |---|---|---|---|---|
 | B0 | Audit penutupan Bromo dengan pola `PENUTUPAN_MIXUE.md`: spot, dialog Policy R, save/travel, A05 | kode/audit | — | tes baru `test-bromo-tutup` |
-| B1 | `bromo-teh` di spot `drink`, pilot satu outfit | seni + jalur | G1 | pola `test-t1` (fallback kartu lama) |
-| B2 | foto sunrise: hanya bila foto lama dinilai kurang | keputusan owner | — | — |
-| B3 | jalan di pasir / tunjuk kawah | seni (prioritas rendah) | B1 | fallback |
+| B1 | `bromo-teh-manis` di kedai (`coffee`), pilot `bromo-maroon` | seni + jalur ZAdegan di `bCoffee` | — | pola `test-t1` (fallback cangkir CSS) |
+| B2 | foto sunrise | **tetap** (sudah bagus) | — | — |
+| B3 | `bromo-pasir-hati` setelah mini-game hati; tanpa spot kawah baru | seni (prioritas rendah) | B1 | fallback |
 
 ## 2. Bali (Sanur, Ubud, Uluwatu)
 
@@ -36,15 +36,16 @@ S02 Sanur tidak diubah.
 
 | ID | Pekerjaan | Jenis | Dependensi | Uji |
 |---|---|---|---|---|
-| L0 | Audit penutupan tiga spot Bali | kode/audit | — | `test-bali-tutup` |
-| L1 | `sanur-layangan` (`idle` 2 + `tarik` 6) | seni + jalur | G1 untuk outfit Bali | fallback |
-| L2 | `ubud-air` | seni + jalur | L1 (pola) | fallback |
-| L3 | Uluwatu duduk lihat laut: hanya bila ilustrasi lama kurang | keputusan owner | — | — |
+| L0 | Jembatan: muat `inti/` (ZSeni, ZAdegan, popup, dialog) di `bali.html` (iframe); audit penutupan tiga lokasi | kode | — | `test-bali-tutup` |
+| L1 | `sanur-layangan` (`idle` 2 + `tarik` 6), outfit `bali-sanur` | seni + jalur | L0 (kode); seni boleh paralel | fallback layangan CSS |
+| L2 | `ubud-main-air` sebagai hadiah setelah puzzle pintu air | seni + jalur | L0 | fallback (puzzle saja) |
+| L3 | Uluwatu duduk lihat senja | **tetap** (ilustrasi lama baik) | — | — |
 
 ## 3. D'Mentai (setelah G2)
 
 | ID | Pekerjaan | Jenis | Dependensi | Uji |
 |---|---|---|---|---|
+| D-a | Tes karakterisasi kasir lama (`test-dmentai`, kasir saja) | kode | — | wajib hijau sebelum D0 |
 | D0 | Pindahkan D'Mentai ke ZLok/ZToko: alur pelanggan (pesan → tunggu → ambil → makan) **di samping** mini-game kasir yang ada | kode | G2 | tes kasir lama tetap hijau + `test-dmentai` baru |
 | D1 | Katalog dimsum sumber riset + kondisi produk (pola builder M1) | data/kode | D0 | pola `test-m1` dengan fixture |
 | D2 | Interior HD (A2 di P0_AUDIT): posisi POS dan uap dipertahankan | seni | D0, keputusan owner | oklusi pola `test-r2` |
@@ -56,13 +57,13 @@ S02 Sanur tidak diubah.
 - **Jalur seni Codex:** B1 dan L1 setelah G1; D3 setelah D1.
 - **Jalur owner:** G1 → G2 → G3. Owner tidak perlu menunggu kode.
 
-## 5. Status penyelesaian per peta (akhir Sprint 1)
+## 5. Status penyelesaian per peta (penutupan Sprint 1)
 
 | Peta | Gameplay | Seni adegan | Persetujuan visual |
 |---|---|---|---|
-| Kamar (Bedroom V2) | selesai, terkunci | K1 selesai; K2 pilot biru menunggu owner | menunggu |
-| Mixue | **selesai teknis** (`docs/mixue/PENUTUPAN_MIXUE.md`) | M1 137/137 sel; revisi #160 di Codex | menunggu |
-| Sabang | kelapa aktif; jeruk/teh/main-air jalurnya siap | kelapa (#153); 3 menunggu Codex; 2 menunggu keputusan owner | menunggu |
-| Jogja | tanpa perubahan | belum (G3) | — |
-| Bromo / Bali | tanpa perubahan | Sprint 2 | — |
+| Kamar (Bedroom V2) | selesai, terkunci | K1 selesai; K2 pilot piyama biru menunggu owner | menunggu |
+| Mixue | **selesai teknis** (`docs/mixue/PENUTUPAN_MIXUE.md`) | M1 selesai teknis: 40 produk, 46 varian, 137 sel, 411 tahap×peran; revisi #163 masuk | menunggu |
+| Sabang | kelapa, jeruk, teh dan main air aktif di jalur resmi; sate siap dengan gerbang owner | 5 adegan (#153, #164, #165, #166, #168) | menunggu |
+| Jogja | menu angkringan tetap; bakpia siap dengan gerbang owner | #167 | menunggu |
+| Bromo / Bali | tanpa perubahan | Sprint 2 (B1, L1, L2) | — |
 | D'Mentai | tanpa perubahan | Sprint 2 setelah G2 | — |

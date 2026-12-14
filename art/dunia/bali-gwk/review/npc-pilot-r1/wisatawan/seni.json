@@ -1,0 +1,160 @@
+{
+  "npcId": "wisatawan",
+  "nama": "Wisatawan",
+  "approved": false,
+  "status": "review",
+  "zona": "bali-gwk",
+  "frame": [
+    256,
+    256
+  ],
+  "pivotKaki": [
+    128,
+    224
+  ],
+  "pixelPerUnit": 2,
+  "tinggiTargetU": 94,
+  "tinggiTerukurU": [
+    [
+      94.0,
+      95.0,
+      94.0,
+      95.0,
+      94.0
+    ],
+    [
+      92.5,
+      92.0,
+      92.5,
+      92.0,
+      92.5
+    ],
+    [
+      94.0,
+      93.0,
+      93.5,
+      93.0,
+      93.5
+    ],
+    [
+      94.0,
+      95.0,
+      93.5,
+      95.0,
+      93.5
+    ]
+  ],
+  "speedKontrak": 40,
+  "rows": 4,
+  "cols": 5,
+  "layout": {
+    "idle": {
+      "down": [
+        0,
+        0
+      ],
+      "left": [
+        1,
+        0
+      ],
+      "right": [
+        2,
+        0
+      ],
+      "up": [
+        3,
+        0
+      ]
+    },
+    "walk": {
+      "down": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "left": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "right": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "up": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "atlas": "atlas.webp",
+  "master": "master-atlas.png",
+  "dimensiReferensi": "provisional, Issue #183",
+  "previewTiming": {
+    "walkCycleU": 40,
+    "vendorMs": [
+      360,
+      440,
+      500,
+      420
+    ]
+  },
+  "source": {
+    "imagegen": "exec-c654142c-c544-4021-84f8-333cb7fe85d1.png",
+    "sha256": "c4ca4f30c1e4f53d6ff8fcabae8eccf6390fbea0c4c808e1a0218f749927ec64"
+  }
+}

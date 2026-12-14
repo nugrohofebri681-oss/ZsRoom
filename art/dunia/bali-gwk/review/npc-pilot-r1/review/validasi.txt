@@ -1,0 +1,15 @@
+pemandu: 20 cels berbeda, 1280×1024, PIVOT y=224–224 px, alpha dan RGB terlihat identik terhadap WebP
+   tinggi alpha >=80 (u): [[97.5, 97.5, 97.0, 97.5, 97.0], [98.5, 96.5, 97.0, 97.0, 96.5], [98.5, 97.0, 97.5, 97.0, 97.5], [97.0, 96.5, 96.0, 96.5, 96.0]]
+   WebP bytes: 504244
+pedagang: 8 cels berbeda, 1024×512, PIVOT y=224–224 px, alpha dan RGB terlihat identik terhadap WebP
+   tinggi alpha >=80 (u): [[91.5, 90.5, 90.5, 91.5], [96.0, 96.0, 96.0, 96.5]]
+   WebP bytes: 190190
+wisatawan: 20 cels berbeda, 1280×1024, PIVOT y=224–224 px, alpha dan RGB terlihat identik terhadap WebP
+   tinggi alpha >=80 (u): [[94.0, 95.0, 94.0, 95.0, 94.0], [92.5, 92.0, 92.5, 92.0, 92.5], [94.0, 93.0, 93.5, 93.0, 93.5], [94.0, 95.0, 93.5, 95.0, 93.5]]
+   WebP bytes: 514860
+satpam: 20 cels berbeda, 1280×1024, PIVOT y=224–224 px, alpha dan RGB terlihat identik terhadap WebP
+   tinggi alpha >=80 (u): [[102.5, 102.5, 101.5, 102.5, 102.5], [102.0, 99.5, 99.0, 99.5, 99.0], [101.5, 99.5, 99.5, 99.5, 99.5], [102.0, 101.5, 98.5, 101.5, 101.5]]
+   WebP bytes: 545234
+68 cel lolos uji struktur. Kesamaan posisi gambar tidak membuktikan dukungan kaki diam di dunia.
+930,730,24/1,4.000000
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

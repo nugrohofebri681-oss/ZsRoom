@@ -1,0 +1,2 @@
+/workspace/s2-unified/review-tmp/bromo-penanjakan/bukti-{kontrak,zila,potret,lanskap}.png sampel 1536x1024 di (232,45) zona bromo-penanjakan
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

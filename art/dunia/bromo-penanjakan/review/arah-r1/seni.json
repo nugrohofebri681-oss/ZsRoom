@@ -1,0 +1,33 @@
+{
+  "zona": "bromo-penanjakan",
+  "status": "review-arah-visual",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "d93718fdbf583252218e9bfb9b86215246a91847",
+  "dunia": {
+    "w": 2000,
+    "h": 2400
+  },
+  "potongan": {
+    "x": 232,
+    "y": 45,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      1000,
+      550
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "0e2ee5bd14237be60c393db56062aa6e168b6eed3079ff1f0449b648deef1c46",
+    "kontrak": "e651b68251f888f99ff2462612aaeaa4a97d305bf22b9635358a5a525e76dfa8"
+  }
+}

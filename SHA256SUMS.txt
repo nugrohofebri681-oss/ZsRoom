@@ -286,3 +286,13 @@ c78174f76aabf1a0ca40a276705fcef521d5e5250c2fa7c508c020dd0b2c90d7  t1/sabang-teh/
 95cc59f25d581236e29abac400bf7fe5d049606979771afedb9dc30aaff1f267  t1/sabang-teh/minum-02.png
 3997cf9ff5333891c83e8ab88189f1422bea866a3bd2b7e09670d31f3b8d12ce  t1/sabang-teh/minum-03.png
 688d1bf65dda3dbb56a437c6fc82a1c7448a930fe8da91fc999678f3686196df  t1/sabang-teh/minum-04.png
+35903323724d500415ecaa0467b64242a139893fcd67bae09f98a6a98b46d16c  t1/sabang-makan/idle-00.png
+4e20bb98c044af2d31ac1240a90c28d78e37602ca14037c46de157402684913d  t1/sabang-makan/idle-01.png
+eef0b0c6daed8c56875b006ae85d2ccdbce4533db0017843dcb209bc662e06a8  t1/sabang-makan/imagegen-location-plate.png
+a79ff4329d25cee0252bebf5a46b69775ea3e962da24f4b2fdb929cfa63a31f3  t1/sabang-makan/imagegen-pose-atlas.png
+eff54f7b4dd5328dac18f7a7a84f94e7c955021ae73fc0e3cc7ce90bc53171f5  t1/sabang-makan/makan-00.png
+86a6b818de825aa6246594a796a6ef98a419916baa2a55dbf7203976d91685c8  t1/sabang-makan/makan-01.png
+723bf628a94244738fd28ae82c5922ff9262a755e263ca5c3c25d0389bb7a18d  t1/sabang-makan/makan-02.png
+60ed720fa60d088e7d3638e71fcb842a06b1f7b9974df942ece3f2591df09c3f  t1/sabang-makan/makan-03.png
+54aa60ce1ee64700558d7035311711b11b5237a1bcb1087137faca2db63417a1  t1/sabang-makan/makan-04.png
+06a18ec410edbc0c621100fd7e936624c4957ee0df56d531beea302363de4b6a  t1/sabang-makan/makan-05.png

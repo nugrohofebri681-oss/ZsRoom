@@ -1,0 +1,961 @@
+{
+ "zona": "bali-gwk",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 3400,
+  "h": 3200
+ },
+ "kanvasLatar": {
+  "w": 3400,
+  "h": 3200,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-gwk/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-gwk-zila-1u1px.png",
+  "posisiReferensi": [
+   1700,
+   3040
+  ]
+ },
+ "walk": [
+  [
+   1150,
+   2780,
+   1100,
+   370
+  ],
+  [
+   650,
+   2250,
+   2100,
+   540
+  ],
+  [
+   1560,
+   1890,
+   240,
+   370
+  ],
+  [
+   1360,
+   1700,
+   440,
+   200
+  ],
+  [
+   1360,
+   1480,
+   240,
+   230
+  ],
+  [
+   700,
+   900,
+   2000,
+   590
+  ],
+  [
+   200,
+   950,
+   510,
+   600
+  ],
+  [
+   2690,
+   950,
+   560,
+   500
+  ],
+  [
+   300,
+   380,
+   900,
+   530
+  ],
+  [
+   1190,
+   820,
+   60,
+   90
+  ],
+  [
+   1560,
+   630,
+   280,
+   280
+  ],
+  [
+   1000,
+   140,
+   1400,
+   500
+  ]
+ ],
+ "solids": [
+  [
+   1350,
+   1020,
+   700,
+   260
+  ],
+  [
+   260,
+   1180,
+   380,
+   26
+  ],
+  [
+   260,
+   1260,
+   380,
+   26
+  ],
+  [
+   260,
+   1340,
+   380,
+   26
+  ]
+ ],
+ "props": [
+  {
+   "id": "gerbang-loket-1",
+   "label": "Gerbang & loket",
+   "jejak": [
+    1450,
+    2800,
+    200,
+    60
+   ],
+   "base": 2860,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gerbang-loket-2",
+   "label": "Gerbang & loket",
+   "jejak": [
+    1750,
+    2800,
+    200,
+    60
+   ],
+   "base": 2860,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-arah",
+   "label": "Papan arah",
+   "jejak": [
+    2120,
+    2960,
+    40,
+    30
+   ],
+   "base": 2990,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-suvenir",
+   "label": "Toko suvenir",
+   "jejak": [
+    700,
+    2290,
+    330,
+    90
+   ],
+   "base": 2380,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": 165
+  },
+  {
+   "id": "kain-ukiran",
+   "label": "Kain & ukiran",
+   "jejak": [
+    700,
+    2520,
+    260,
+    80
+   ],
+   "base": 2600,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": 130
+  },
+  {
+   "id": "kedai-kopi-es-kelapa",
+   "label": "Kedai kopi & es kelapa",
+   "jejak": [
+    2350,
+    2290,
+    360,
+    90
+   ],
+   "base": 2380,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": 180
+  },
+  {
+   "id": "meja-1",
+   "label": "Meja",
+   "jejak": [
+    2380,
+    2520,
+    110,
+    50
+   ],
+   "base": 2570,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-2",
+   "label": "Meja",
+   "jejak": [
+    2560,
+    2600,
+    110,
+    50
+   ],
+   "base": 2650,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "panggung-tari",
+   "label": "Panggung tari",
+   "jejak": [
+    1300,
+    2270,
+    520,
+    120
+   ],
+   "base": 2390,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    1100,
+    2700,
+    40,
+    30
+   ],
+   "base": 2730,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2200,
+    2700,
+    40,
+    30
+   ],
+   "base": 2730,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    800,
+    1420,
+    40,
+    30
+   ],
+   "base": 1450,
+   "tinggiBlockout": 210,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-4",
+   "label": null,
+   "jejak": [
+    2560,
+    1420,
+    40,
+    30
+   ],
+   "base": 1450,
+   "tinggiBlockout": 210,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-5",
+   "label": null,
+   "jejak": [
+    1000,
+    960,
+    40,
+    30
+   ],
+   "base": 990,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-6",
+   "label": null,
+   "jejak": [
+    2380,
+    960,
+    40,
+    30
+   ],
+   "base": 990,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "panggung-amfiteater",
+   "label": "Panggung amfiteater",
+   "jejak": [
+    300,
+    990,
+    300,
+    90
+   ],
+   "base": 1080,
+   "tinggiBlockout": 55,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "patung-garuda",
+   "label": "Patung Garuda",
+   "jejak": [
+    2900,
+    1010,
+    160,
+    90
+   ],
+   "base": 1100,
+   "tinggiBlockout": 420,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bale-bengong",
+   "label": "Bale bengong",
+   "jejak": [
+    950,
+    440,
+    160,
+    110
+   ],
+   "base": 550,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-indraloka",
+   "label": "Kios Indraloka",
+   "jejak": [
+    340,
+    760,
+    200,
+    70
+   ],
+   "base": 830,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-7",
+   "label": null,
+   "jejak": [
+    700,
+    480,
+    40,
+    30
+   ],
+   "base": 510,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-8",
+   "label": null,
+   "jejak": [
+    360,
+    440,
+    40,
+    30
+   ],
+   "base": 470,
+   "tinggiBlockout": 210,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-9",
+   "label": null,
+   "jejak": [
+    1120,
+    760,
+    40,
+    30
+   ],
+   "base": 790,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "monumen-garuda-wisnu-kencana",
+   "label": "Monumen Garuda Wisnu Kencana",
+   "jejak": [
+    1450,
+    170,
+    500,
+    180
+   ],
+   "base": 350,
+   "tinggiBlockout": 1500,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "loket",
+   "nama": "Gerbang & loket",
+   "verb": "Lihat",
+   "rect": [
+    1450,
+    2860,
+    500,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "tari",
+   "nama": "Tari Barong & Legong",
+   "verb": "Nonton",
+   "rect": [
+    1300,
+    2390,
+    520,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "suvenir",
+   "nama": "Toko suvenir",
+   "verb": "Lihat",
+   "rect": [
+    700,
+    2380,
+    330,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "ukiran",
+   "nama": "Kain & ukiran",
+   "verb": "Lihat",
+   "rect": [
+    700,
+    2600,
+    260,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "kedai",
+   "nama": "Kedai kopi & es kelapa",
+   "verb": "Mampir",
+   "rect": [
+    2350,
+    2380,
+    360,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "meja",
+   "nama": "Meja kedai",
+   "verb": "Duduk",
+   "rect": [
+    2370,
+    2570,
+    140,
+    40
+   ],
+   "opsional": true
+  },
+  {
+   "id": "tebing",
+   "nama": "Tebing kapur",
+   "verb": "Lihat",
+   "rect": [
+    1360,
+    1760,
+    440,
+    80
+   ],
+   "opsional": false
+  },
+  {
+   "id": "lotus",
+   "nama": "Lotus Pond",
+   "verb": "Lihat",
+   "rect": [
+    1350,
+    1290,
+    700,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto-lotus",
+   "nama": "Titik foto Lotus Pond",
+   "verb": "Foto",
+   "rect": [
+    1650,
+    1380,
+    100,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "amfiteater",
+   "nama": "Amfiteater",
+   "verb": "Lihat",
+   "rect": [
+    300,
+    1080,
+    300,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "garuda",
+   "nama": "Patung Garuda",
+   "verb": "Lihat",
+   "rect": [
+    2860,
+    1100,
+    240,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bale",
+   "nama": "Bale bengong",
+   "verb": "Istirahat",
+   "rect": [
+    950,
+    550,
+    160,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "indraloka",
+   "nama": "Kios Indraloka",
+   "verb": "Mampir",
+   "rect": [
+    340,
+    830,
+    200,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto-indraloka",
+   "nama": "Titik foto Indraloka",
+   "verb": "Foto",
+   "rect": [
+    560,
+    620,
+    120,
+    80
+   ],
+   "opsional": true
+  },
+  {
+   "id": "wisnu",
+   "nama": "Monumen Garuda Wisnu Kencana",
+   "verb": "Lihat",
+   "rect": [
+    1400,
+    350,
+    600,
+    70
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto-wisnu",
+   "nama": "Titik foto Plaza Wisnu",
+   "verb": "Foto",
+   "rect": [
+    1650,
+    540,
+    100,
+    70
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "parkir",
+   "nama": "Drop-off · atlas Bali",
+   "rect": [
+    1450,
+    3080,
+    500,
+    60
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  },
+  {
+   "id": "uluwatu",
+   "nama": "Papan arah · Uluwatu",
+   "rect": [
+    2160,
+    2900,
+    90,
+    80
+   ],
+   "ke": "bali-uluwatu",
+   "jalanMasuk": false
+  },
+  {
+   "id": "pandawa",
+   "nama": "Papan arah · Pantai Pandawa",
+   "rect": [
+    2160,
+    3010,
+    90,
+    80
+   ],
+   "ke": "bali-pandawa",
+   "jalanMasuk": false
+  },
+  {
+   "id": "kuta",
+   "nama": "Papan arah · Kuta",
+   "rect": [
+    1160,
+    2950,
+    90,
+    90
+   ],
+   "ke": "bali-kuta",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "gerbang": {
+   "x": 1700,
+   "y": 3040,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pemandu",
+   "nama": "Bli Pemandu",
+   "rute": [
+    [
+     900,
+     2700
+    ],
+    [
+     1700,
+     2720
+    ],
+    [
+     2300,
+     2700
+    ]
+   ],
+   "kecepatan": 50,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "penari",
+   "nama": "Penari",
+   "rute": [
+    [
+     1560,
+     2460
+    ],
+    [
+     1600,
+     2460
+    ]
+   ],
+   "kecepatan": 15,
+   "jeda": 2,
+   "solid": false
+  },
+  {
+   "id": "pedagang",
+   "nama": "Mbok Suvenir",
+   "rute": [
+    [
+     1080,
+     2420
+    ],
+    [
+     1080,
+     2470
+    ]
+   ],
+   "kecepatan": 10,
+   "jeda": 3,
+   "solid": false
+  },
+  {
+   "id": "wisatawan",
+   "nama": "Wisatawan",
+   "rute": [
+    [
+     900,
+     1000
+    ],
+    [
+     900,
+     1440
+    ],
+    [
+     2500,
+     1440
+    ],
+    [
+     2500,
+     1000
+    ]
+   ],
+   "kecepatan": 40,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "keluarga",
+   "nama": "Keluarga",
+   "rute": [
+    [
+     400,
+     600
+    ],
+    [
+     800,
+     860
+    ],
+    [
+     1100,
+     600
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "fotografer",
+   "nama": "Fotografer",
+   "rute": [
+    [
+     1150,
+     560
+    ],
+    [
+     2250,
+     560
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "satpam",
+   "nama": "Petugas",
+   "rute": [
+    [
+     1680,
+     2200
+    ],
+    [
+     1680,
+     1950
+    ],
+    [
+     1480,
+     1800
+    ],
+    [
+     1480,
+     1550
+    ]
+   ],
+   "kecepatan": 35,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "gerbang-loket-1",
+    "base": 2860
+   },
+   {
+    "id": "gerbang-loket-2",
+    "base": 2860
+   },
+   {
+    "id": "papan-arah",
+    "base": 2990
+   },
+   {
+    "id": "toko-suvenir",
+    "base": 2380
+   },
+   {
+    "id": "kain-ukiran",
+    "base": 2600
+   },
+   {
+    "id": "kedai-kopi-es-kelapa",
+    "base": 2380
+   },
+   {
+    "id": "panggung-tari",
+    "base": 2390
+   },
+   {
+    "id": "pohon-1",
+    "base": 2730
+   },
+   {
+    "id": "pohon-2",
+    "base": 2730
+   },
+   {
+    "id": "pohon-3",
+    "base": 1450
+   },
+   {
+    "id": "pohon-4",
+    "base": 1450
+   },
+   {
+    "id": "pohon-5",
+    "base": 990
+   },
+   {
+    "id": "pohon-6",
+    "base": 990
+   },
+   {
+    "id": "panggung-amfiteater",
+    "base": 1080
+   },
+   {
+    "id": "patung-garuda",
+    "base": 1100
+   },
+   {
+    "id": "bale-bengong",
+    "base": 550
+   },
+   {
+    "id": "kios-indraloka",
+    "base": 830
+   },
+   {
+    "id": "pohon-7",
+    "base": 510
+   },
+   {
+    "id": "pohon-8",
+    "base": 470
+   },
+   {
+    "id": "pohon-9",
+    "base": 790
+   },
+   {
+    "id": "monumen-garuda-wisnu-kencana",
+    "base": 350
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-gwk/latar.png",
+  "art/dunia/bali-gwk/oklusi/<id>.png",
+  "art/dunia/bali-gwk/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-gwk/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

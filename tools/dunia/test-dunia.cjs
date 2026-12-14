@@ -101,7 +101,7 @@ const PLAN = (zone) => {
   const y0 = await p.evaluate(() => P.y); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(1500); await p.keyboard.up('ArrowUp'); await frames(p, 3);
   const y1 = await p.evaluate(() => P.y);
   // walk straight at the pond from the south lawn: she stops at its edge
-  await p.evaluate(() => { P.x = 1500; P.y = 1200; P.dir = 'up'; }); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(1600); await p.keyboard.up('ArrowUp'); await frames(p, 2);
+  await p.evaluate(() => { P.x = 1700; P.y = 1460; P.dir = 'up'; }); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(1600); await p.keyboard.up('ArrowUp'); await frames(p, 2);
   const pond = await p.evaluate(() => P.y);
   const ex = plans['bali-gwk'].exits.find(e => e.id === 'parkir').at;
   await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, ex); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
@@ -109,7 +109,7 @@ const PLAN = (zone) => {
   await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /Wilayah lain/.test(b.innerText)).click()); await frames(p, 2);
   await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /Pulang ke kamar/.test(b.innerText)).click());
   await p.waitForFunction(() => currentMap === 'room' && !document.querySelector('.zdFade'), null, { timeout: 8000 });
-  ok('D4 kamar → atlas → GWK → jalan → parkir → pulang', !listed.some(t => /GWK|Malioboro|Iboih/.test(t)) && listed.some(t => /Atlas/.test(t)) && a1 && a2 && y1 < y0 - 100 && pond > 1070 && pond < 1200 && a3,
+  ok('D4 kamar → atlas → GWK → jalan → parkir → pulang', !listed.some(t => /GWK|Malioboro|Iboih/.test(t)) && listed.some(t => /Atlas/.test(t)) && a1 && a2 && y1 < y0 - 100 && pond > 1280 && pond < 1330 && a3,
     { listed, a1, a2, walked: Math.round(y0 - y1), pondStop: Math.round(pond), a3 });
 
   // D5 links
@@ -130,7 +130,7 @@ const PLAN = (zone) => {
   ok('D5 pintu pasar, jalan keluar, jeep pp, zona riset menjawab', inPos[1] === 1060 && back[0] === 1400 && back[1] === 2250 && jeep[0] === 760 && later.map === 'bromo-cemoro-lawang' && /nanti/.test(later.line), { inPos, back, jeep, later });
 
   // D6 POIs + save + reload
-  const d6 = {};
+  const d6 = {}, scenes = {};
   for (const z of WAVE1) {
     await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z); let n = 0;
     // NPCs step aside while each POI is probed one by one (they are tested in D8)
@@ -138,7 +138,9 @@ const PLAN = (zone) => {
     for (const s of plans[z].spots) {
       await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; P.moving = false; }, s.at); await frames(p, 3);
       const tgt = await p.evaluate(() => ZLok.target && ZLok.target.id); await p.keyboard.press('KeyE'); await frames(p, 3);
-      if (tgt === s.id && await p.evaluate(() => !!dialog)) n++; await closeDialog(p);
+      const got = await p.evaluate(() => ({ d: !!dialog, scene: ZAdegan.isOpen ? ZAdegan.id : null }));
+      if (tgt === s.id && (got.d || got.scene)) n++; if (got.scene) { (scenes[z] = scenes[z] || []).push(s.id + ':' + got.scene); await p.evaluate(() => ZAdegan.tutup()); await frames(p, 3); }
+      await closeDialog(p);
     }
     await p.evaluate(([z, keep]) => keep.forEach((k, i) => Object.assign(ZDunia.npc[z][i], k)), [z, keep]);
     const steps = await p.evaluate(z => ZLok.defs[z].steps(), z);
@@ -148,7 +150,7 @@ const PLAN = (zone) => {
   await p.reload(); await ready(p);
   const after = await p.evaluate(() => ({ map: currentMap, visited: Object.keys(ZDunia.save.visited).length, poi: Object.keys(ZDunia.save.poi).length }));
   const allSaid = Object.entries(d6).every(([z, v]) => v.said === plans[z].spots.length + '/' + plans[z].spots.length);
-  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres', allSaid && after.map === 'room' && after.visited === 6 && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, after, savedKeys: Object.keys(saved) });
+  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171', allSaid && JSON.stringify(scenes) === JSON.stringify({ 'bromo-cemoro-lawang': ['warung:bromo-teh-manis'], 'bromo-penanjakan': ['warung:bromo-teh-manis'] }) && after.map === 'room' && after.visited === 6 && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, scenes, after, savedKeys: Object.keys(saved) });
 
   // D7 travel button inside a zone
   await p.evaluate(() => ZDunia.enter('sabang-iboih')); await settle(p, 'sabang-iboih');

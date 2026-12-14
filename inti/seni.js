@@ -33,7 +33,10 @@ const ZSeni = (() => {
   // the outfit she is DRAWN in: Jogja and Sabang draw a fixed set (Jogja the Pink walk set, Sabang the beach set
   // 'casual' = vBeachFrames) whatever the wardrobe says; elsewhere the wardrobe (L.outfit). Scene art follows this.
   const PETA = { jogja: 'original', sabang: 'casual' };
-  const outfit = () => (typeof currentMap === 'string' && PETA[currentMap]) || (typeof L === 'object' && L.outfit) || 'original';
+  // Bromo (the old map and the regional bromo-* zones): the location jacket set from the Bromo wardrobe, as
+  // 'bromo-<set>' (bromo-maroon / bromo-cocoa / bromo-blue = the blue windbreaker, not the K2 pyjamas)
+  const bromo = () => typeof currentMap === 'string' && (currentMap === 'bromo' || currentMap.startsWith('bromo-')) ? 'bromo-' + ((typeof bData === 'object' && bData.outfit) || 'maroon') : null;
+  const outfit = () => (typeof currentMap === 'string' && PETA[currentMap]) || bromo() || (typeof L === 'object' && L.outfit) || 'original';
   const scene = id => (manifest && manifest.scenes && manifest.scenes[id]) || null;
   const status = id => { const s = scene(id); return s ? s.status || 'review' : 'belum'; };
   const art = id => { const s = scene(id); return (s && s.outfits && s.outfits[outfit()]) || null; };

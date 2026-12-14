@@ -1,77 +1,146 @@
 /* ZsRoom · Sprint 2 wave-1 zones: walkable BLOCKOUTS (issue #170). Format: dunia/dunia.js header.
- * Units are game units (the bedroom is 1536×1024, Zila stands ≈ 230 tall, walks 110 u/s): a 3000-unit plaza is about
+ * Units are game units (the bedroom is 1536×1024, Zila stands ≈ 95 tall (feet to hair top, as in Bedroom V2 / Mixue), walks 110 u/s): a 3000-unit plaza is about
  * half a minute on foot. Layouts follow the research in docs/sprint2/ATLAS_REGIONAL.md (sources listed there), compressed
  * for play. Shapes and labels are placeholders for Codex's HD art (contracts in docs/sprint2/KONTRAK_ZONA_WAVE1.md); once a
  * zone's art is integrated its `tiles` replace `ground`, while walk / solids / props footprints / spots stay the contract.
  * Sacred places: public paths and viewpoints only, no shops or food inside worship areas.
  */
+// B1 (#171): the sweet-tea scene at the Bromo warungs when its art is playable (inti/bromo-b1.js); else the lines
+const TEH_MANIS = () => typeof ZBromoB1 === 'object' && !!ZBromoB1.buka();
 const ZDUNIA_ZONA = {
-  // ====================================================================== BALI · GWK (flagship)
-  // South gate and parking -> Street Theatre (shops, Barong/Legong stage) -> limestone corridor -> Lotus Pond lawn
-  // (walled by quarried limestone) -> Plaza Garuda (east) and Indraloka Garden (west) -> stairs -> Plaza Wisnu (top).
+  // ====================================================================== BALI · GWK (flagship, v2)
+  // A full exploration area, south to north (compressed from the real park, docs/sprint2/ATLAS_REGIONAL.md §7):
+  // arrival (drop-off, ticket gate, three signposts to the next zones) -> Street Theatre (souvenir row west, food court
+  // with seating east, Barong/Legong stage) -> winding corridor between quarried limestone cliffs -> Lotus Pond lawn
+  // (pond, photo point) with the Amfiteater (west wing) and Plaza Garuda (east wing) -> Indraloka Garden (north-west:
+  // gardens, bale bengong to rest, photo point) -> grand stairs -> Plaza Wisnu with the GWK monument towering out of view.
   'bali-gwk': {
-    world: { w: 3000, h: 2800 }, dasar: '#c9c1a6',
+    world: { w: 3400, h: 3200 }, dasar: '#c9c1a6',
     ground: [
-      { bentuk: 'rect', x: 1100, y: 2350, w: 800, h: 420, warna: '#a7a39a', label: 'Parkir & gerbang' },
-      { bentuk: 'rect', x: 700, y: 1850, w: 1600, h: 500, warna: '#d8c7a4', label: 'Street Theatre', tinta: 'rgba(60,40,40,.3)', besar: 40 },
-      { bentuk: 'rect', x: 1150, y: 1250, w: 700, h: 600, warna: '#e8e0cf', garis: '#bfb39a', tebal: 6 },
-      { bentuk: 'rect', x: 1380, y: 1250, w: 240, h: 600, warna: '#cbbf9f', label: 'Lorong tebing kapur', besar: 18 },
-      { bentuk: 'rect', x: 700, y: 700, w: 1600, h: 550, warna: '#9fbf7e', label: '', },
-      { bentuk: 'elips', x: 1250, y: 820, w: 500, h: 260, warna: '#7fb2c4', garis: '#5b8fa3', label: 'Lotus Pond', tinta: 'rgba(20,50,70,.55)', besar: 26 },
-      { bentuk: 'rect', x: 2300, y: 750, w: 500, h: 450, warna: '#d9cfb8', label: 'Plaza Garuda', besar: 24 },
-      { bentuk: 'rect', x: 250, y: 750, w: 450, h: 500, warna: '#a9c98e', label: 'Indraloka Garden', besar: 22 },
-      { bentuk: 'rect', x: 1420, y: 450, w: 160, h: 250, warna: '#cfc6b0', label: 'Tangga', besar: 18 },
-      { bentuk: 'rect', x: 900, y: 120, w: 1200, h: 330, warna: '#ddd4be', label: '', },
-      { bentuk: 'rect', x: 0, y: 0, w: 3000, h: 110, warna: '#b9d6e6' },
+      { bentuk: 'rect', x: 0, y: 0, w: 3400, h: 140, warna: '#b9d6e6' },
+      // arrival
+      { bentuk: 'rect', x: 1150, y: 2820, w: 1100, h: 360, warna: '#a7a39a', label: 'Kedatangan · drop-off', besar: 26 },
+      { bentuk: 'rect', x: 1150, y: 2780, w: 1100, h: 40, warna: '#8d8a84' },
+      // Street Theatre
+      { bentuk: 'rect', x: 650, y: 2250, w: 2100, h: 530, warna: '#d8c7a4', label: 'Street Theatre', tinta: 'rgba(60,40,40,.28)', besar: 44 },
+      // limestone corridor (winding): cliffs drawn as pale rock masses on both sides
+      { bentuk: 'rect', x: 1100, y: 1480, w: 1000, h: 770, warna: '#e8e0cf', garis: '#bfb39a', tebal: 6 },
+      { bentuk: 'rect', x: 1560, y: 1900, w: 240, h: 360, warna: '#cbbf9f' },
+      { bentuk: 'rect', x: 1360, y: 1700, w: 440, h: 200, warna: '#cbbf9f', label: 'Lorong tebing kapur', besar: 20 },
+      { bentuk: 'rect', x: 1360, y: 1480, w: 240, h: 230, warna: '#cbbf9f' },
+      // Lotus Pond lawn + wings
+      { bentuk: 'rect', x: 700, y: 900, w: 2000, h: 590, warna: '#9fbf7e' },
+      { bentuk: 'elips', x: 1350, y: 1000, w: 700, h: 300, warna: '#7fb2c4', garis: '#5b8fa3', label: 'Lotus Pond', tinta: 'rgba(20,50,70,.55)', besar: 28 },
+      { bentuk: 'rect', x: 200, y: 950, w: 500, h: 600, warna: '#d6c8aa', label: 'Amfiteater', besar: 24 },
+      { bentuk: 'rect', x: 260, y: 1180, w: 380, h: 26, warna: '#bfae8a' }, { bentuk: 'rect', x: 260, y: 1260, w: 380, h: 26, warna: '#bfae8a' },
+      { bentuk: 'rect', x: 260, y: 1340, w: 380, h: 26, warna: '#bfae8a' },
+      { bentuk: 'rect', x: 2700, y: 950, w: 550, h: 500, warna: '#d9cfb8', label: 'Plaza Garuda', besar: 24 },
+      // Indraloka Garden (north-west)
+      { bentuk: 'rect', x: 300, y: 380, w: 900, h: 520, warna: '#a9c98e', label: 'Indraloka Garden', besar: 24 },
+      { bentuk: 'elips', x: 420, y: 520, w: 200, h: 110, warna: '#e7a3b4' }, { bentuk: 'elips', x: 820, y: 720, w: 220, h: 110, warna: '#f1c27d' },
+      // stairs + Plaza Wisnu
+      { bentuk: 'rect', x: 1560, y: 640, w: 280, h: 260, warna: '#cfc6b0', label: 'Tangga', besar: 20 },
+      { bentuk: 'rect', x: 1000, y: 140, w: 1400, h: 500, warna: '#ddd4be' },
     ],
-    walk: [[1100, 2350, 800, 420], [700, 1850, 1600, 500], [1380, 1240, 240, 620], [700, 700, 1600, 550], [2290, 750, 510, 450],
-      [250, 750, 460, 500], [1420, 440, 160, 270], [900, 120, 1200, 330]],
-    solids: [[1250, 840, 500, 230]],   // the pond itself
+    walk: [
+      [1150, 2780, 1100, 370],                           // arrival
+      [650, 2250, 2100, 540],                            // Street Theatre
+      [1560, 1890, 240, 370], [1360, 1700, 440, 200], [1360, 1480, 240, 230],   // corridor (S-bend)
+      [700, 900, 2000, 590],                             // Lotus Pond lawn
+      [200, 950, 510, 600],                              // Amfiteater
+      [2690, 950, 560, 500],                             // Plaza Garuda
+      [300, 380, 900, 530], [1190, 820, 60, 90],         // Indraloka Garden + its link to the lawn
+      [1560, 630, 280, 280],                             // stairs
+      [1000, 140, 1400, 500],                            // Plaza Wisnu
+    ],
+    solids: [[1350, 1020, 700, 260],                      // the pond
+      [260, 1180, 380, 26], [260, 1260, 380, 26], [260, 1340, 380, 26]],   // amphitheatre seat tiers (walk between)
     props: [
-      { label: 'Loket tiket', x: 1180, y: 2380, w: 180, h: 60, tinggi: 150, warna: '#e3d2b4', atap: '#a0522d' },
-      { label: 'Toko suvenir', x: 760, y: 1880, w: 300, h: 80, tinggi: 200, warna: '#ecd9b8', atap: '#8b4a2b', pintu: 150 },
-      { label: 'Kios es kelapa', x: 1940, y: 1880, w: 300, h: 80, tinggi: 200, warna: '#f0dcc0', atap: '#8b4a2b', pintu: 150 },
-      { label: 'Panggung tari', x: 1250, y: 1880, w: 500, h: 120, tinggi: 130, warna: '#b98a5a' },
-      { label: 'Patung Garuda', x: 2480, y: 820, w: 140, h: 80, tinggi: 380, bentuk: 'patung', warna: '#bf9c55' },
-      { label: 'Patung GWK', x: 1400, y: 150, w: 200, h: 110, tinggi: 440, bentuk: 'patung', warna: '#c9a35a' },
-      { label: 'Kios Indraloka', x: 300, y: 790, w: 220, h: 70, tinggi: 170, warna: '#f1e0c6', atap: '#7a4a2a' },
-      { x: 560, y: 1120, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#5f8f4e' },
-      { x: 340, y: 1150, w: 40, h: 30, tinggi: 180, bentuk: 'pohon', warna: '#6f9a5a' },
-      { x: 860, y: 1150, w: 40, h: 30, tinggi: 190, bentuk: 'pohon', warna: '#6f9a5a' },
-      { x: 2140, y: 1150, w: 40, h: 30, tinggi: 190, bentuk: 'pohon', warna: '#5f8f4e' },
-      { x: 1000, y: 2260, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#6f9a5a' },
-      { x: 1960, y: 2260, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#6f9a5a' },
+      // arrival
+      { label: 'Gerbang & loket', x: 1450, y: 2800, w: 200, h: 60, tinggi: 230, warna: '#e3d2b4', atap: '#a0522d' },
+      { label: 'Gerbang & loket', x: 1750, y: 2800, w: 200, h: 60, tinggi: 230, warna: '#e3d2b4', atap: '#a0522d' },
+      { label: 'Papan arah', x: 2120, y: 2960, w: 40, h: 30, tinggi: 170, warna: '#7a5a3c' },
+      // Street Theatre: souvenirs west, food court east, stage north
+      { label: 'Toko suvenir', x: 700, y: 2290, w: 330, h: 90, tinggi: 230, warna: '#ecd9b8', atap: '#8b4a2b', pintu: 165 },
+      { label: 'Kain & ukiran', x: 700, y: 2520, w: 260, h: 80, tinggi: 200, warna: '#e8cfa8', atap: '#8b4a2b', pintu: 130 },
+      { label: 'Kedai kopi & es kelapa', x: 2350, y: 2290, w: 360, h: 90, tinggi: 230, warna: '#f0dcc0', atap: '#7a4a2a', pintu: 180 },
+      { label: 'Meja', x: 2380, y: 2520, w: 110, h: 50, tinggi: 40, warna: '#9a7552' },
+      { label: 'Meja', x: 2560, y: 2600, w: 110, h: 50, tinggi: 40, warna: '#9a7552' },
+      { label: 'Panggung tari', x: 1300, y: 2270, w: 520, h: 120, tinggi: 60, warna: '#b98a5a' },
+      { x: 1100, y: 2700, w: 40, h: 30, tinggi: 220, bentuk: 'pohon', warna: '#6f9a5a' },
+      { x: 2200, y: 2700, w: 40, h: 30, tinggi: 220, bentuk: 'pohon', warna: '#6f9a5a' },
+      // Lotus lawn
+      { x: 800, y: 1420, w: 40, h: 30, tinggi: 210, bentuk: 'pohon', warna: '#5f8f4e' },
+      { x: 2560, y: 1420, w: 40, h: 30, tinggi: 210, bentuk: 'pohon', warna: '#5f8f4e' },
+      { x: 1000, y: 960, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#6f9a5a' },
+      { x: 2380, y: 960, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#6f9a5a' },
+      { label: 'Panggung amfiteater', x: 300, y: 990, w: 300, h: 90, tinggi: 55, warna: '#a8805a' },
+      { label: 'Patung Garuda', x: 2900, y: 1010, w: 160, h: 90, tinggi: 420, bentuk: 'patung', warna: '#5f8f7a' },
+      // Indraloka
+      { label: 'Bale bengong', x: 950, y: 440, w: 160, h: 110, tinggi: 170, warna: '#b5895a', atap: '#6b4a2b' },
+      { label: 'Kios Indraloka', x: 340, y: 760, w: 200, h: 70, tinggi: 170, warna: '#f1e0c6', atap: '#7a4a2a' },
+      { x: 700, y: 480, w: 40, h: 30, tinggi: 230, bentuk: 'pohon', warna: '#4f8a4e' },
+      { x: 360, y: 440, w: 40, h: 30, tinggi: 210, bentuk: 'pohon', warna: '#5f9a5a' },
+      { x: 1120, y: 760, w: 40, h: 30, tinggi: 200, bentuk: 'pohon', warna: '#6f9a5a' },
+      // Plaza Wisnu: the monument (podium + figure) towers above the camera
+      { label: 'Monumen Garuda Wisnu Kencana', x: 1450, y: 170, w: 500, h: 180, tinggi: 1500, bentuk: 'patung', warna: '#5f8f7a', alas: '#c8bba0' },
     ],
     spots: [
-      { id: 'tari', name: 'Tari Barong & Legong', verb: 'Nonton', x: 1250, y: 2000, w: 500, h: 60,
+      { id: 'loket', name: 'Gerbang & loket', verb: 'Lihat', x: 1450, y: 2860, w: 500, h: 40,
+        lines: ['Tiketnya udah dicap, siap masuk!', 'Dari sini udah kelihatan puncak patungnya. Gede kali..'] },
+      { id: 'tari', name: 'Tari Barong & Legong', verb: 'Nonton', x: 1300, y: 2390, w: 520, h: 50,
         lines: ['Waa, Barongnya keren kali.. gerakannya kayak hidup gitu.', 'Penarinya senyum terus, matanya juga ikut nari hehe.'] },
-      { id: 'suvenir', name: 'Toko suvenir', verb: 'Lihat', x: 760, y: 1960, w: 300, h: 50,
+      { id: 'suvenir', name: 'Toko suvenir', verb: 'Lihat', x: 700, y: 2380, w: 330, h: 50,
         lines: ['Ada kain pantai, gantungan kunci, sama miniatur patung.', 'Lihat-lihat dulu yaa, belanjanya nanti hehe.'] },
-      { id: 'tebing', name: 'Tebing kapur', verb: 'Lihat', x: 1380, y: 1500, w: 240, h: 120,
-        lines: ['Dindingnya tinggi kali, dulu ini bukit kapur yang dipahat.', 'Adem jalan di sini, kena bayangan tebing.'] },
-      { id: 'lotus', name: 'Lotus Pond', verb: 'Lihat', x: 1240, y: 1070, w: 520, h: 50,
+      { id: 'ukiran', name: 'Kain & ukiran', verb: 'Lihat', x: 700, y: 2600, w: 260, h: 50, opsional: true,
+        lines: ['Ukirannya halus kali, ada bunga kamboja di pinggirnya.'] },
+      { id: 'kedai', name: 'Kedai kopi & es kelapa', verb: 'Mampir', x: 2350, y: 2380, w: 360, h: 50,
+        lines: ['Es kelapa satu yaa.. seger kali siang-siang gini.', 'Duduk dulu bentar, kakiku minta istirahat hehe.'] },
+      { id: 'meja', name: 'Meja kedai', verb: 'Duduk', x: 2370, y: 2570, w: 140, h: 40, opsional: true,
+        lines: ['Adem di bawah payung.. lihat orang lalu-lalang aja udah seneng.'] },
+      { id: 'tebing', name: 'Tebing kapur', verb: 'Lihat', x: 1360, y: 1760, w: 440, h: 80,
+        lines: ['Dindingnya tinggi kali, dulu ini bukit kapur yang dipahat.', 'Bekas potongannya lurus-lurus gitu.. adem jalan di sini, kena bayangan tebing.'] },
+      { id: 'lotus', name: 'Lotus Pond', verb: 'Lihat', x: 1350, y: 1290, w: 700, h: 50,
         lines: ['Kolamnya tenang, ada bunga teratai kecil-kecil.', 'Rumputnya luas.. enak kali kalau duduk sore di sini.'] },
-      { id: 'garuda', name: 'Patung Garuda', verb: 'Lihat', x: 2440, y: 900, w: 220, h: 60,
+      { id: 'foto-lotus', name: 'Titik foto Lotus Pond', verb: 'Foto', x: 1650, y: 1380, w: 100, h: 60,
+        lines: ['Satu foto dulu.. tebing kapurnya jadi bingkai, cakep!'] },
+      { id: 'amfiteater', name: 'Amfiteater', verb: 'Lihat', x: 300, y: 1080, w: 300, h: 60,
+        lines: ['Kalau sore di sini ada pertunjukan. Duduk di tangga batunya kayak nonton konser hehe.'] },
+      { id: 'garuda', name: 'Patung Garuda', verb: 'Lihat', x: 2860, y: 1100, w: 240, h: 60,
         lines: ['Garudanya gagah kali, sayapnya kayak mau terbang.'] },
-      { id: 'wisnu', name: 'Patung Garuda Wisnu Kencana', verb: 'Lihat', x: 1350, y: 260, w: 300, h: 70,
-        lines: ['Ya ampun tingginya.. leherku sampai pegal lihat ke atas hehe.', 'Katanya lebih dari seratus dua puluh meter. Kecil kali aku di sini.'] },
-      { id: 'indraloka', name: 'Kios Indraloka', verb: 'Mampir', x: 300, y: 860, w: 220, h: 50,
+      { id: 'bale', name: 'Bale bengong', verb: 'Istirahat', x: 950, y: 550, w: 160, h: 50,
+        lines: ['Selonjoran bentar di bale.. anginnya sepoi-sepoi, ngantuk deh hehe.'] },
+      { id: 'indraloka', name: 'Kios Indraloka', verb: 'Mampir', x: 340, y: 830, w: 200, h: 50,
         lines: ['Es teh dulu biar nggak gosong kena matahari Bali hehe.'] },
-      { id: 'foto', name: 'Titik foto Indraloka', verb: 'Foto', x: 420, y: 1040, w: 120, h: 80, opsional: true,
-        lines: ['Satu foto dulu.. patungnya kelihatan dari sini, cakep!'] },
+      { id: 'foto-indraloka', name: 'Titik foto Indraloka', verb: 'Foto', x: 560, y: 620, w: 120, h: 80, opsional: true,
+        lines: ['Bunganya warna-warni, patungnya kelihatan di belakang. Satu lagi yaa!'] },
+      { id: 'wisnu', name: 'Monumen Garuda Wisnu Kencana', verb: 'Lihat', x: 1400, y: 350, w: 600, h: 70,
+        lines: ['Ya ampun tingginya.. leherku sampai pegal lihat ke atas hehe.', 'Katanya lebih dari seratus dua puluh meter. Kecil kali aku di sini.'] },
+      { id: 'foto-wisnu', name: 'Titik foto Plaza Wisnu', verb: 'Foto', x: 1650, y: 540, w: 100, h: 70,
+        lines: ['Mundur dikit.. nah, patungnya masuk semua. Foto paling bagus hari ini!'] },
     ],
     exits: [
-      { id: 'parkir', name: 'Parkiran · atlas Bali', verb: 'Pergi', x: 1300, y: 2700, w: 400, h: 60, to: 'atlas', via: 'motor' },
-      { id: 'uluwatu', name: 'Arah Uluwatu', verb: 'Pergi', x: 1780, y: 2560, w: 110, h: 120, to: 'bali-uluwatu', via: 'motor' },
+      { id: 'parkir', name: 'Drop-off · atlas Bali', verb: 'Pergi', x: 1450, y: 3080, w: 500, h: 60, to: 'atlas', via: 'motor' },
+      { id: 'uluwatu', name: 'Papan arah · Uluwatu', verb: 'Pergi', x: 2160, y: 2900, w: 90, h: 80, to: 'bali-uluwatu', via: 'motor' },
+      { id: 'pandawa', name: 'Papan arah · Pantai Pandawa', verb: 'Pergi', x: 2160, y: 3010, w: 90, h: 80, to: 'bali-pandawa', via: 'motor' },
+      { id: 'kuta', name: 'Papan arah · Kuta', verb: 'Pergi', x: 1160, y: 2950, w: 90, h: 90, to: 'bali-kuta', via: 'motor' },
     ],
-    entries: { gerbang: { x: 1500, y: 2620, dir: 'up' } },
+    entries: { gerbang: { x: 1700, y: 3040, dir: 'up' } },
     npcs: [
-      { id: 'pemandu', name: 'Bli Pemandu', warna: '#6d8fb3', route: [[900, 2150], [1500, 2250], [2100, 2150]], speed: 50,
-        lines: ['Selamat datang di GWK! Pertunjukan tari di Street Theatre, patungnya di plaza paling atas.', 'Jalan aja lewat lorong tebing, nanti ketemu Lotus Pond.'] },
-      { id: 'wisatawan', name: 'Wisatawan', warna: '#c98f9f', route: [[960, 950], [960, 1215], [2050, 1215], [2050, 950]], speed: 40,
+      { id: 'pemandu', name: 'Bli Pemandu', warna: '#6d8fb3', route: [[900, 2700], [1700, 2720], [2300, 2700]], speed: 50,
+        lines: ['Selamat datang di GWK! Pertunjukan di Street Theatre, patungnya di plaza paling atas.', 'Lewat lorong tebing aja, nanti ketemu Lotus Pond.'] },
+      { id: 'penari', name: 'Penari', warna: '#d4a03a', route: [[1560, 2460], [1600, 2460]], speed: 15, jeda: 2,
+        lines: ['Om swastiastu! Nanti jam empat ada tari Kecak di amfiteater.'] },
+      { id: 'pedagang', name: 'Mbok Suvenir', warna: '#b07a8f', route: [[1080, 2420], [1080, 2470]], speed: 10, jeda: 3,
+        lines: ['Kain pantainya, Gek? Warnanya cerah-cerah.'] },
+      { id: 'wisatawan', name: 'Wisatawan', warna: '#c98f9f', route: [[900, 1000], [900, 1440], [2500, 1440], [2500, 1000]], speed: 40,
         lines: ['Hai! Panas ya, tapi pemandangannya bayar semua hehe.'] },
-      { id: 'penjaga', name: 'Petugas plaza', warna: '#7a9a6a', route: [[1000, 380], [1950, 380]], speed: 35,
-        lines: ['Jaga kebersihan ya, Kak. Tangga ke bawah di tengah.'] },
+      { id: 'keluarga', name: 'Keluarga', warna: '#8fb38f', route: [[400, 600], [800, 860], [1100, 600]], speed: 30,
+        lines: ['Anak kami mau foto sama bunga-bunganya dulu, Kak.'] },
+      { id: 'fotografer', name: 'Fotografer', warna: '#4a5a7a', route: [[1150, 560], [2250, 560]], speed: 30,
+        lines: ['Mau difotoin, Kak? Berdiri di titik itu, patungnya pas masuk.'] },
+      { id: 'satpam', name: 'Petugas', warna: '#7a9a6a', route: [[1680, 2200], [1680, 1950], [1480, 1800], [1480, 1550]], speed: 35,
+        lines: ['Hati-hati, Kak, jangan manjat tebingnya ya.'] },
     ],
   },
 
@@ -101,10 +170,10 @@ const ZDUNIA_ZONA = {
       { x: 1440, y: 3600, w: 30, h: 24, tinggi: 230, bentuk: 'pohon', warna: '#5f8f4e' },
       { label: 'Angkringan', x: 330, y: 2560, w: 200, h: 70, tinggi: 150, warna: '#9b6b43', atap: '#5b4a3a' },
       { label: 'Andong', x: 590, y: 1420, w: 110, h: 60, tinggi: 160, warna: '#7a5537' },
-      { label: 'Becak', x: 1100, y: 1720, w: 90, h: 50, tinggi: 120, warna: '#b5463a', tembus: false },
+      { label: 'Becak', x: 1100, y: 1720, w: 90, h: 50, tinggi: 95, warna: '#b5463a', tembus: false },
       { label: 'Monumen Serangan Umum 1 Maret', x: 820, y: 4080, w: 160, h: 70, tinggi: 280, bentuk: 'patung', warna: '#8d8a7a' },
-      { label: 'Kursi trotoar', x: 1360, y: 1300, w: 110, h: 30, tinggi: 50, warna: '#6d5845' },
-      { label: 'Kursi trotoar', x: 330, y: 3350, w: 110, h: 30, tinggi: 50, warna: '#6d5845' },
+      { label: 'Kursi trotoar', x: 1360, y: 1300, w: 110, h: 30, tinggi: 28, warna: '#6d5845' },
+      { label: 'Kursi trotoar', x: 330, y: 3350, w: 110, h: 30, tinggi: 28, warna: '#6d5845' },
     ],
     spots: [
       { id: 'tugu', name: 'Papan Jalan Malioboro', verb: 'Foto', x: 560, y: 70, w: 200, h: 80,
@@ -257,7 +326,7 @@ const ZDUNIA_ZONA = {
       { x: 2420, y: 600, w: 40, h: 30, tinggi: 260, bentuk: 'pohon', warna: '#4f6a4a' },
     ],
     spots: [
-      { id: 'warung', name: 'Warung teh', verb: 'Mampir', x: 250, y: 890, w: 320, h: 50,
+      { id: 'warung', name: 'Warung teh', verb: 'Mampir', x: 250, y: 890, w: 320, h: 50, adegan: TEH_MANIS,
         lines: ['Bu, teh manis anget satu yaa.. dinginnya nembus jaket.', 'Tangan dipeluk gelas dulu, hehe enak kali.'] },
       { id: 'homestay', name: 'Homestay', verb: 'Lihat', x: 650, y: 890, w: 380, h: 50,
         lines: ['Kamarnya sederhana tapi selimutnya tebal. Tidur cepat, jam tiga udah bangun!'] },
@@ -296,8 +365,8 @@ const ZDUNIA_ZONA = {
     walk: [[300, 360, 1400, 640], [500, 990, 1000, 220], [900, 1190, 200, 720], [300, 1900, 1400, 420]],
     solids: [],
     props: [
-      { label: 'Warung kopi & teh', x: 560, y: 1000, w: 300, h: 60, tinggi: 170, warna: '#b98a5a', atap: '#5b3a2a' },
-      { label: 'Bangku', x: 1250, y: 1120, w: 160, h: 30, tinggi: 50, warna: '#6d5845' },
+      { label: 'Warung Bu Rini', x: 560, y: 1000, w: 300, h: 60, tinggi: 170, warna: '#b98a5a', atap: '#5b3a2a' },
+      { label: 'Bangku', x: 1250, y: 1120, w: 160, h: 30, tinggi: 28, warna: '#6d5845' },
       { label: 'Jeep', x: 450, y: 2050, w: 220, h: 90, tinggi: 120, warna: '#4f6a4a' },
       { label: 'Jeep', x: 1300, y: 2100, w: 220, h: 90, tinggi: 120, warna: '#6a3a3a' },
       { x: 350, y: 1600, w: 40, h: 30, tinggi: 240, bentuk: 'pohon', warna: '#4a6a4a' },
@@ -308,8 +377,8 @@ const ZDUNIA_ZONA = {
         lines: ['Langitnya mulai oranye.. awannya kayak lautan kapas.', 'Itu Bromo berasap, Batok di sampingnya, Semeru paling jauh. Masya Allah..'] },
       { id: 'foto', name: 'Titik foto', verb: 'Foto', x: 1450, y: 420, w: 160, h: 90,
         lines: ['Satu foto pakai latar gunung.. senyum walau giginya gemeletuk hehe.'] },
-      { id: 'warung', name: 'Warung kopi & teh', verb: 'Mampir', x: 560, y: 1060, w: 300, h: 50,
-        lines: ['Jahe hangat satu, Pak.. biar badan anget lagi.'] },
+      { id: 'warung', name: 'Warung Bu Rini', verb: 'Mampir', x: 560, y: 1060, w: 300, h: 50, adegan: TEH_MANIS,
+        lines: ['Bu Rini: Pagi, Nak. Teh manis anget dulu?', 'Iyaa Bu, satu yaa.. tanganku beku kali hehe.'] },
       { id: 'bangku', name: 'Bangku', verb: 'Duduk', x: 1230, y: 1060, w: 200, h: 60, opsional: true,
         lines: ['Duduk sebentar, napas dulu.. tangganya lumayan bikin ngos-ngosan.'] },
       { id: 'tangga', name: 'Tangga', verb: 'Lihat', x: 900, y: 1500, w: 200, h: 80, opsional: true,

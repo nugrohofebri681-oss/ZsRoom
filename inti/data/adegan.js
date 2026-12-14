@@ -37,6 +37,8 @@ const ADEGAN = {
     'sabang-main-air': { seni: 'sabang-main-air', klip: { aksi: 'main' }, sfx: [], batch: 'T1 #112' },   // splash is drawn in the frame, no SFX yet
     'sabang-makan':  { seni: 'sabang-makan',  klip: { aksi: 'makan' }, sfx: [[560, 'gigit']], batch: 'T1 #166' },
     'jogja-bakpia':  { seni: 'jogja-bakpia',  klip: { aksi: 'gigit' }, sfx: [[600, 'gigit']], batch: 'T1 #167' },
+    // B1 (Sprint 2, #171): sweet tea at Bu Rini's warung, Bromo jacket sets (inti/bromo-b1.js); bromo-maroon painted first
+    'bromo-teh-manis': { seni: 'bromo-teh-manis', klip: { aksi: 'minum' }, sfx: [[360, 'gelas']], batch: 'B1 #171' },
     // K1 (Codex PR #133-#142, Pink original): the room activities, wired in inti/kamar-k1.js from the room objects
     'oyen-elus':     { seni: 'oyen-elus', klip: { aksi: 'elus' }, sfx: [[700, 'dengkur']], batch: 'K1 #133' },
     'oyen-main':     { seni: 'oyen-main', klip: { aksi: 'main' }, sfx: [[480, 'meong']], batch: 'K1 #133' },

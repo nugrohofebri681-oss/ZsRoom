@@ -25,7 +25,7 @@ const ZDunia = (() => {
   const ON = /[?&]dunia=1\b/.test(q) || (typeof ZSeni === 'object' && ZSeni.mode !== 'pemain');
   const A = ZDUNIA_ATLAS, Z = (typeof ZDUNIA_ZONA === 'object' && ZDUNIA_ZONA) || {};
   const KEY = 'zila-dunia-v1';
-  const save = (() => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') return { visited: v.visited || {}, poi: v.poi || {}, last: v.last || {} }; } catch (e) {} return { visited: {}, poi: {}, last: {} }; })();
+  const save = (() => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') return { visited: v.visited || {}, poi: v.poi || {}, last: v.last || {}, pos: v.pos && typeof v.pos.z === 'string' ? v.pos : null }; } catch (e) {} return { visited: {}, poi: {}, last: {}, pos: null }; })();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
   const hit = (r, x, y) => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3];
   const st = { arrived: 0, fade: null, npc: {} };
@@ -63,7 +63,7 @@ const ZDunia = (() => {
       g.fillStyle = p.warna || '#d8c2a8'; g.fillRect(p.x, top, p.w, h);
       g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(p.x, top, p.w, Math.min(26, h * 0.2));
       if (p.atap) { g.fillStyle = p.atap; g.beginPath(); g.moveTo(p.x - 14, top + 6); g.lineTo(p.x + p.w / 2, top - Math.min(70, p.w * 0.25)); g.lineTo(p.x + p.w + 14, top + 6); g.closePath(); g.fill(); }
-      if (p.pintu) { g.fillStyle = 'rgba(60,40,40,.55)'; g.fillRect(p.x + p.pintu - 28, p.y + p.h - 70, 56, 70); }
+      if (p.pintu) { const dh = Math.min(125, h * 0.62); g.fillStyle = 'rgba(60,40,40,.55)'; g.fillRect(p.x + p.pintu - 32, p.y + p.h - dh, 64, dh); }   // door ≈ 1.3 × Zila
       g.strokeStyle = 'rgba(60,40,50,.35)'; g.lineWidth = 2; g.strokeRect(p.x, top, p.w, h);
     }
     if (p.label) { g.font = font(p.besar || 20); g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.88)';
@@ -74,10 +74,11 @@ const ZDunia = (() => {
   function drawNpc(g, n, s) {
     const x = s.x, y = s.y;
     g.save(); g.fillStyle = 'rgba(30,20,30,.2)'; g.beginPath(); g.ellipse(x, y, 20, 7, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = n.warna || '#8fa7c9'; g.beginPath(); g.roundRect(x - 17, y - 92, 34, 86, 14); g.fill();
-    g.fillStyle = '#e8c4a6'; g.beginPath(); g.arc(x, y - 108, 18, 0, Math.PI * 2); g.fill();
-    g.font = font(15); g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.85)'; const tw = g.measureText(n.name).width + 10;
-    g.fillRect(x - tw / 2, y - 152, tw, 20); g.fillStyle = '#4a3340'; g.fillText(n.name, x, y - 137); g.restore();
+    // NPC blockout at Zila's scale (≈ 95 u tall): body + head; the NPC sprite set is its own art contract
+    g.fillStyle = n.warna || '#8fa7c9'; g.beginPath(); g.roundRect(x - 12, y - 68, 24, 64, 10); g.fill();
+    g.fillStyle = '#e8c4a6'; g.beginPath(); g.arc(x, y - 80, 13, 0, Math.PI * 2); g.fill();
+    g.font = font(13); g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.85)'; const tw = g.measureText(n.name).width + 10;
+    g.fillRect(x - tw / 2, y - 116, tw, 18); g.fillStyle = '#4a3340'; g.fillText(n.name, x, y - 102); g.restore();
   }
   function watermark(g, d) {
     const v = ZLok.view; g.save(); g.font = font(18, 700); g.textAlign = 'left'; g.fillStyle = 'rgba(70,40,60,.55)';
@@ -85,40 +86,63 @@ const ZDunia = (() => {
   }
 
   // ------------------------------------------------------------------ zone -> ZLok location
+  // Codex zone art (tools/dunia/potong_zona.py -> dunia/data/seni-zona.js): one whole painting in chunks + per-pixel
+  // occluders cut from it (the Mixue R2 method). Used when approved, or in review modes (Workflow Q). With art the
+  // blockout shapes, prop bodies and labels are not drawn; walk / solids / footprints / spots / exits stay the contract.
+  const BLANK = new Image();
+  function seniDari(id, e) {
+    if (!e || !(e.approved === true || (typeof ZSeni === 'object' && ZSeni.mode !== 'pemain'))) return null;
+    const occImg = { img: BLANK }, atasImg = { img: BLANK };
+    return {
+      tiles: e.tiles.map(t => ({ src: t.src, x: t.x, y: t.y, w: t.w, h: t.h })),
+      occ: (e.occ || []).map(([n, base, x, y, w, h, sx, sy]) => ({ n, id: n, base, sprite: { get img() { return occImg.img; }, sx, sy, w, h, x, y } })),
+      atas: (e.atas || []).map(([n, x, y, w, h, sx, sy]) => ({ n, x, y, w, h, sx, sy })),
+      masuk() { if (e.oklusiSrc) { occImg.img = new Image(); occImg.img.src = e.oklusiSrc; } if (e.atasSrc) { atasImg.img = new Image(); atasImg.img.src = e.atasSrc; } },
+      keluar() { occImg.img = BLANK; atasImg.img = BLANK; },
+      gambarAtas(g) { const im = atasImg.img; if (!im.complete || !im.naturalWidth) return; for (const a of this.atas) g.drawImage(im, a.sx, a.sy, a.w, a.h, a.x, a.y, a.w, a.h); },
+      get dimuat() { return occImg.img !== BLANK; },
+    };
+  }
+  const seniZona = {};
   function build(id, z) {
+    const art = seniZona[id] = seniDari(id, typeof ZDUNIA_SENI === 'object' ? ZDUNIA_SENI[id] : null);
     const meta = A.zones[id] || {}, propSolid = (z.props || []).filter(p => !p.tembus).map(p => [p.x, p.y, p.w, p.h]);
     const solid = (z.solids || []).concat(propSolid);
     st.npc[id] = (z.npcs || []).map(n => ({ x: n.route[0][0], y: n.route[0][1], i: 1, dir: 1, wait: 0 }));
     const spots = [];
     for (const s of z.spots || []) spots.push({ id: s.id, name: s.name, verb: s.verb || 'Lihat', x: s.x, y: s.y, w: s.w, h: s.h, when: s.when,
-      act: () => { mark(id, s.id); if (s.act) s.act(api); else ZLok.say(s.lines || ['Bagus kali yaa..']); } });
+      act: () => { mark(id, s.id); if (s.act) s.act(api); else if (!(s.adegan && s.adegan())) ZLok.say(s.lines || ['Bagus kali yaa..']); } });
     for (const e of z.exits || []) if (!e.walk) spots.push({ id: 'ke-' + e.id, name: e.name, verb: e.verb || 'Pergi', x: e.x, y: e.y, w: e.w, h: e.h, act: () => go(e) });
     (z.npcs || []).forEach((n, i) => spots.push({ id: 'npc-' + n.id, name: n.name, verb: 'Ngobrol',
       get x() { return st.npc[id][i].x - 26; }, get y() { return st.npc[id][i].y - 40; }, w: 52, h: 46,
       act: () => { st.npc[id][i].wait = 4; ZLok.say(n.lines.map(l => l.includes(':') ? l : n.name + ': ' + l)); } }));
     return ZLok.define({
       id, name: meta.name || z.name, world: z.world, viewH: z.viewH,
-      tiles: z.tiles, bg: z.bg,
-      drawBg: z.tiles || z.bg ? null : g => {
+      tiles: art ? art.tiles : z.tiles, bg: z.bg, occ: art ? art.occ : [],
+      drawBg: art || z.tiles || z.bg ? null : g => {
         g.fillStyle = z.dasar || '#d9cdb5'; g.fillRect(0, 0, z.world.w, z.world.h);
         for (const s of z.ground || []) shape(g, s);
       },
       blocked: (x, y) => !(z.walk || []).some(r => hit(r, x, y)) || solid.some(s => x + 15 > s[0] && x - 15 < s[0] + s[2] && y + 3 > s[1] && y - 14 < s[1] + s[3]),
       spots,
-      actors: () => (z.props || []).map(p => ({ y: p.y + p.h, draw: () => drawProp(X, p) }))
+      actors: () => (art ? [] : (z.props || []).map(p => ({ y: p.y + p.h, draw: () => drawProp(X, p) })))
         .concat((z.npcs || []).map((n, i) => ({ y: st.npc[id][i].y, draw: () => drawNpc(X, n, st.npc[id][i]) }))),
       overlay: g => {
-        for (const o of z.atas || []) { const im = pic(o); if (im) g.drawImage(im, o.x, o.y, o.w, o.h); }   // layer 'atas': canopies, cables above every actor
-        if (!z.tiles && !z.bg) watermark(g, meta.name ? meta : z);
+        if (art) art.gambarAtas(g);                                 // layer 'atas': canopies, cables above every actor
+        else watermark(g, meta.name ? meta : z);
       },
-      leave: () => { for (const o of (z.props || []).concat(z.atas || [])) o._img = null; },   // bounded memory: pictures go with the zone
+      leave: () => { if (!blocked(P.x, P.y)) simpanPos(id); for (const o of z.props || []) o._img = null; if (art) art.keluar(); },   // bounded memory: pictures go with the zone   // bounded memory: pictures go with the zone
       status: () => (A.regions[meta.region] || {}).name + ' · ' + (meta.real || ''),
       steps: () => (z.spots || []).filter(s => !s.opsional).map(s => [s.name, !!save.poi[id + '/' + s.id]]),
       tick: (dt) => tick(id, z, dt),
-      enter: () => { save.visited[id] = 1; save.last[meta.region] = id; persist(); },
+      enter: () => { if (art) art.masuk(); save.visited[id] = 1; save.last[meta.region] = id; persist(); },
     });
   }
+  // location save (brief F): where she stands in a zone, every few seconds and on leaving; reload still starts in the
+  // room (every map does), the atlas then offers "Lanjut di <zona>" back to that exact spot
+  function simpanPos(id) { save.pos = { z: id, x: Math.round(P.x), y: Math.round(P.y), dir: P.dir }; persist(); st.posAt = performance.now(); }
   function tick(id, z, dt) {
+    if (!st.fade && performance.now() - (st.posAt || 0) > 3000 && !blocked(P.x, P.y)) simpanPos(id);
     (z.npcs || []).forEach((n, i) => {
       const s = st.npc[id][i]; if (s.wait > 0) { s.wait -= dt; return; }
       const [tx, ty] = n.route[s.i], dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy), v = (n.speed || 55) * dt;
@@ -139,7 +163,7 @@ const ZDunia = (() => {
   }
   function enter(zone, entry, text) {
     const z = Z[zone]; if (!playable(zone)) return false;
-    const e = (z.entries && (z.entries[entry] || z.entries[Object.keys(z.entries)[0]])) || { x: z.world.w / 2, y: z.world.h / 2, dir: 'down' };
+    const e = (entry && typeof entry === 'object') ? entry : (z.entries && (z.entries[entry] || z.entries[Object.keys(z.entries)[0]])) || { x: z.world.w / 2, y: z.world.h / 2, dir: 'down' };
     fade(text || A.zones[zone].name, () => {
       if (typeof ZLok.close === 'function') ZLok.close();
       if (typeof travelClearKeys === 'function') travelClearKeys();
@@ -166,10 +190,11 @@ const ZDunia = (() => {
     if (!region) {
       return ZUI.sheet({ kicker: 'ATLAS PERJALANAN · PRATINJAU', title: 'Mau jalan-jalan ke mana?', who: 'zila', expr: 'senang',
         line: 'Empat wilayah, banyak tempat. Kita mulai dari yang udah bisa dijelajah yaa.',
-        actions: Object.entries(A.regions).map(([rid, r]) => {
+        actions: (save.pos && playable(save.pos.z) && save.pos.z !== currentMap ? [{ id: 'lanjut', label: 'Lanjut di ' + A.zones[save.pos.z].name, primary: true, icon: 'map',
+          sub: 'kembali ke tempat terakhir', fn: () => { ZUI.sheetApi.close(); enter(save.pos.z, { x: save.pos.x, y: save.pos.y, dir: save.pos.dir || 'down' }, A.zones[save.pos.z].name); } }] : []).concat(Object.entries(A.regions).map(([rid, r]) => {
           const zs = Object.entries(A.zones).filter(([, z]) => z.region === rid && !z.interior);
           return { id: 'r-' + rid, label: r.icon + ' ' + r.name, sub: zs.filter(([k]) => playable(k)).length + '/' + zs.length + ' kawasan bisa dijelajah · ' + r.note, fn: () => atlas(rid) };
-        }).concat([{ id: 'pulang', label: 'Pulang ke kamar', ghost: true, icon: 'back', fn: () => { ZUI.sheetApi.close(); home(); } }]) });
+        })).concat([{ id: 'pulang', label: 'Pulang ke kamar', ghost: true, icon: 'back', fn: () => { ZUI.sheetApi.close(); home(); } }]) });
     }
     const r = A.regions[region];
     const zs = Object.entries(A.zones).filter(([, z]) => z.region === region && !z.interior);
@@ -181,7 +206,9 @@ const ZDunia = (() => {
   }
 
   // ------------------------------------------------------------------ hooks: travel menu, define zones
-  const api = { atlas, enter, go, home, save, playable, mark, get on() { return ON; }, zones: Z, A, npc: st.npc };
+  // pasangSeni(id, entry): (re)build a zone with an art entry (the generated file does it at load; tests use fixtures)
+  const pasangSeni = (id, e) => { if (typeof ZDUNIA_SENI === 'object') ZDUNIA_SENI[id] = e; if (ON && Z[id]) build(id, Z[id]); return !!seniZona[id]; };
+  const api = { atlas, enter, go, home, save, playable, mark, pasangSeni, seni: seniZona, get on() { return ON; }, zones: Z, A, npc: st.npc };
   if (!ON) return api;
   for (const [id, z] of Object.entries(Z)) build(id, z);
   if (typeof travelDestinations === 'object') {

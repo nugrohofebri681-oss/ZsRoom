@@ -38,9 +38,9 @@
  "D3 jangkauan bali-gwk": {
   "pass": true,
   "info": {
-   "cells": 18724,
-   "spots": 8,
-   "exits": 2,
+   "cells": 27855,
+   "spots": 16,
+   "exits": 4,
    "miss": []
   }
  },
@@ -104,7 +104,7 @@
    "a1": true,
    "a2": true,
    "walked": 165,
-   "pondStop": 1085,
+   "pondStop": 1295,
    "a3": true
   }
  },
@@ -130,13 +130,13 @@
    }
   }
  },
- "D6 semua titik menjawab, diingat, reload ke kamar dengan progres": {
+ "D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171": {
   "pass": true,
   "info": {
    "d6": {
     "bali-gwk": {
-     "said": "8/8",
-     "steps": "7/7"
+     "said": "16/16",
+     "steps": "13/13"
     },
     "jogja-malioboro": {
      "said": "7/7",
@@ -159,15 +159,24 @@
      "steps": "3/3"
     }
    },
+   "scenes": {
+    "bromo-cemoro-lawang": [
+     "warung:bromo-teh-manis"
+    ],
+    "bromo-penanjakan": [
+     "warung:bromo-teh-manis"
+    ]
+   },
    "after": {
     "map": "room",
     "visited": 6,
-    "poi": 36
+    "poi": 44
    },
    "savedKeys": [
     "visited",
     "poi",
-    "last"
+    "last",
+    "pos"
    ]
   }
  },
@@ -191,10 +200,10 @@
   "pass": true,
   "info": {
    "medianMs": 16.7,
-   "p95Ms": 16.8,
+   "p95Ms": 50,
    "cam": {
     "cam": true,
-    "camY": 1553,
+    "camY": 1630,
     "y": 2132
    }
   }

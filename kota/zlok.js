@@ -27,9 +27,11 @@
  *     tick(dt, now), enter(), leave(), busy()   busy(): true while the location animates Zila (input waits)
  *   })
  * Large exterior worlds (Sprint 2 regional zones, docs/sprint2/ATLAS_REGIONAL.md):
- *     world: {w, h}                     world bigger than the 1536x1024 room canvas; the camera then follows Zila in
- *                                       every orientation, showing viewH world units in height (default 1024, the same
- *                                       character scale as the rooms); area defaults to the whole world
+ *     world: {w, h}                     world bigger than the 1536x1024 room canvas. FORMAT LOCK (Sprint 2 brief A):
+ *                                       desktop / landscape show exactly the bedroom / Mixue window (1536x1024 units,
+ *                                       same k and letterbox) and only scroll it with Zila; portrait uses the bedroom
+ *                                       portrait camera (viewH, default ROOM_VH = 870, room.js ROOM height). Rooms
+ *                                       without `world` (Bedroom V2, Mixue) are untouched; area defaults to the world
  *     tiles: [{src, x, y, w, h}]        background in chunks: an image is created only when its chunk is in view and
  *                                       released on leave (bounded memory, no giant preload)
  *     drawBg(g, view)                   or a function drawing the ground (blockouts)
@@ -37,6 +39,7 @@
  * ?lok=lama turns the kit off (the old maps run unchanged, for comparison).
  */
 const ZLok = (() => {
+  const ROOM_VH = 870;                             // room.js ROOM.b - ROOM.t: the bedroom portrait camera height
   'use strict';
   const q = new URLSearchParams(location.search);
   const OFF = q.get('lok') === 'lama';
@@ -126,23 +129,31 @@ const ZLok = (() => {
     document.body.classList.add('zl-on');
     document.body.classList.toggle('zl-portrait', portrait);
     const sr = shell.getBoundingClientRect(), cr = C.getBoundingClientRect(), v = st.view;
-    if (portrait || d.world) {
+    if (portrait) {
       const a = d.area, dpr = Math.min(2, window.devicePixelRatio || 1);
       const pw = Math.round(cr.width * dpr), ph = Math.round(cr.height * dpr);
       if (pw > 0 && ph > 0 && (C.width !== pw || C.height !== ph)) { C.width = pw; C.height = ph; }
-      let k = cr.height / (d.world ? Math.min(d.viewH || H, a.b - a.t) : a.b - a.t);
+      let k = cr.height / (d.world ? Math.min(d.viewH || ROOM_VH, a.b - a.t) : a.b - a.t);
       if (cr.width / k > a.r - a.l) k = cr.width / (a.r - a.l);
       const viewW = cr.width / k, viewH = cr.height / k;
       const tx = clamp(P.x - viewW / 2, a.l, Math.max(a.l, a.r - viewW)), ty = clamp(P.y - 60 - viewH / 2, a.t, Math.max(a.t, a.b - viewH));
       const snap = !v.cam || reduced.matches;
       v.camX = snap ? tx : v.camX + (tx - v.camX) * 0.14; v.camY = snap ? ty : v.camY + (ty - v.camY) * 0.14;
-      Object.assign(v, { k, viewW, viewH, ox: cr.left - sr.left, oy: cr.top - sr.top, cam: true });
+      Object.assign(v, { k, viewW, viewH, ox: cr.left - sr.left, oy: cr.top - sr.top, cam: true, scroll: false });
       zilaRenderSizeDirty = false;                 // keep the base configure from undoing the camera
     } else {
       if (v.cam) zilaRenderSizeDirty = true;
       if (zilaRenderSizeDirty) zilaConfigureCanvas();
       const k = Math.min(cr.width / W, cr.height / H);
-      Object.assign(v, { k, camX: 0, camY: 0, viewW: W, viewH: H, ox: cr.left - sr.left + (cr.width - W * k) / 2, oy: cr.top - sr.top + (cr.height - H * k) / 2, cam: false });
+      // a large world is seen through exactly the bedroom / Mixue window (1536x1024, same k, same letterbox); only the
+      // camera scrolls over the world (v.scroll), so framing, zoom and character scale stay identical
+      let camX = 0, camY = 0;
+      if (d.world) {
+        const a = d.area, tx = clamp(P.x - W / 2, a.l, Math.max(a.l, a.r - W)), ty = clamp(P.y - 60 - H / 2, a.t, Math.max(a.t, a.b - H));
+        const snap = !v.scroll || reduced.matches;
+        camX = snap ? tx : v.camX + (tx - v.camX) * 0.14; camY = snap ? ty : v.camY + (ty - v.camY) * 0.14;
+      }
+      Object.assign(v, { k, camX, camY, viewW: W, viewH: H, ox: cr.left - sr.left + (cr.width - W * k) / 2, oy: cr.top - sr.top + (cr.height - H * k) / 2, cam: false, scroll: !!d.world });
     }
     st.portrait = portrait;
   }
@@ -152,7 +163,7 @@ const ZLok = (() => {
       const s = C.width / v.viewW;
       X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height);
       X.setTransform(s, 0, 0, s, -v.camX * s, -v.camY * s);
-    } else { X.setTransform(C.width / W, 0, 0, C.height / H, 0, 0); X.clearRect(0, 0, W, H); }
+    } else { X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(C.width / W, 0, 0, C.height / H, -Math.round(v.camX * C.width / W), -Math.round(v.camY * C.height / H)); }
     X.imageSmoothingEnabled = true; X.imageSmoothingQuality = 'high';
   }
   const toScreen = (x, y) => ({ x: st.view.ox + (x - st.view.camX) * st.view.k, y: st.view.oy + (y - st.view.camY) * st.view.k });
@@ -191,15 +202,40 @@ const ZLok = (() => {
     X.stroke(); X.restore();
   }
   // chunked background: only chunks in view are loaded and drawn; leave() releases them
-  function drawTiles(d) {
-    const v = st.view, l = v.camX - 64, t = v.camY - 64, r = v.camX + v.viewW + 64, b = v.camY + v.viewH + 64;
-    for (const c of d.tiles) {
-      if (c.x > r || c.x + c.w < l || c.y > b || c.y + c.h < t) continue;
-      if (!c.img) { c.img = new Image(); c.img.decoding = 'async'; c.img.src = c.src; }
-      if (c.img.complete && c.img.naturalWidth) X.drawImage(c.img, c.x, c.y, c.w, c.h);
-    }
+  // Painted ground tiles: composited once into a cached canvas a little larger than the view, so each frame is
+  // ONE drawImage (the same cost as Mixue's single painting). The cache is rebuilt only when the camera leaves
+  // its margin or a tile finishes decoding — 9 separate 1024² resamples per frame cost 50 ms on A05 (F8).
+  const TC = { c: null, x: 0, y: 0, w: 0, h: 0, d: null, dirty: true }, TM = 256;
+  function loadTile(c) {
+    const im = c.img = new Image(); im.decoding = 'async';
+    im.onload = () => {
+      if (c.img !== im) return;
+      const done = bm => { if (c.img === im) { c.bm = bm || null; TC.dirty = true; } else if (bm) bm.close(); };
+      if (typeof createImageBitmap === 'function') createImageBitmap(im).then(done, () => done(null)); else done(null);
+    };
+    im.src = c.src;
   }
-  const releaseTiles = d => { if (d && d.tiles) for (const c of d.tiles) c.img = null; };
+  function drawTiles(d) {
+    const v = st.view, vw = v.viewW, vh = v.viewH;
+    if (TC.d !== d || TC.dirty || v.camX < TC.x || v.camY < TC.y || v.camX + vw > TC.x + TC.w || v.camY + vh > TC.y + TC.h) {
+      const w = Math.ceil(vw + TM * 2), h = Math.ceil(vh + TM * 2);
+      if (!TC.c) TC.c = document.createElement('canvas');
+      if (TC.c.width !== w || TC.c.height !== h) { TC.c.width = w; TC.c.height = h; }
+      TC.x = Math.floor(v.camX - TM); TC.y = Math.floor(v.camY - TM); TC.w = w; TC.h = h; TC.d = d; TC.dirty = false;
+      const g = TC.c.getContext('2d'); g.clearRect(0, 0, w, h);
+      for (const c of d.tiles) {
+        if (c.x > TC.x + w || c.x + c.w < TC.x || c.y > TC.y + h || c.y + c.h < TC.y) continue;
+        if (!c.img) loadTile(c);
+        const src = c.bm || (c.img.complete && c.img.naturalWidth ? c.img : null);
+        if (src) g.drawImage(src, c.x - TC.x, c.y - TC.y, c.w, c.h);
+      }
+    }
+    X.drawImage(TC.c, TC.x, TC.y);
+  }
+  const releaseTiles = d => {
+    if (d && d.tiles) for (const c of d.tiles) { if (c.bm) c.bm.close(); c.bm = null; c.img = null; }
+    if (TC.c) { TC.c.width = TC.c.height = 0; } TC.c = null; TC.d = null; TC.dirty = true;
+  };
   function draw(d) {
     begin();
     if (d.drawBg) d.drawBg(X, st.view);
@@ -305,7 +341,7 @@ const ZLok = (() => {
     render = function () {
       const d = cur();
       if (!d) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); releaseTiles(defs[st.on]); leave(); st.on = null; } return prevRender.apply(this, arguments); }
-      if (st.on !== d.id) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); releaseTiles(defs[st.on]); } st.on = d.id; st.view.cam = false; if (d.enter) d.enter(); }
+      if (st.on !== d.id) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); releaseTiles(defs[st.on]); } st.on = d.id; st.view.cam = false; st.view.scroll = false; if (d.enter) d.enter(); }
       if (typeof ZR === 'object' && ZR.layout) ZR.layout();      // lets the bedroom layer notice it is no longer active
       layout(d);
       st.target = resolve(d);
@@ -333,7 +369,7 @@ const ZLok = (() => {
     const prevToWorld = window.zrToWorld;
     window.zrToWorld = (cx, cy) => {
       if (!cur()) return prevToWorld ? prevToWorld(cx, cy) : null;
-      const v = st.view; if (!v.cam) return null;
+      const v = st.view; if (!v.cam && !v.scroll) return null;   // portrait camera, or a large world scrolled in the room window
       const sr = shell.getBoundingClientRect();
       return { x: (cx - sr.left - v.ox) / v.k + v.camX, y: (cy - sr.top - v.oy) / v.k + v.camY };
     };

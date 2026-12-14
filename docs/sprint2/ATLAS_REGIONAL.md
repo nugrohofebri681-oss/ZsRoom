@@ -105,19 +105,19 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 ## 3. Spesifikasi teknis zona
 
 ### 3.1 Kanvas dan kamera
-- Satuan dunia sama dengan kamar (1536×1024). Zila setinggi kira-kira 230 u dan berjalan 110 u/s.
+- Satuan dunia sama dengan kamar (1536×1024). Zila setinggi kira-kira **95 u** (terukur di Bedroom V2) dan berjalan 110 u/s.
 - Ukuran dunia wave 1:
 
   | Zona | Ukuran (u) |
   |---|---|
-  | GWK | 3000×2800 |
+  | GWK | 3400×3200 (v2) |
   | Malioboro | 1800×4300 |
   | Beringharjo | 1600×1200 |
   | Iboih | 3200×2000 |
   | Cemoro Lawang | 2800×1800 |
   | Penanjakan | 2000×2400 |
 
-- Kamera mengikuti Zila di semua orientasi, dengan zoom `tinggi layar / min(viewH, tinggi dunia)`, dan dibatasi oleh tepi dunia. Di ponsel potret, kamera menyesuaikan lebar (uji D9: 390×844).
+- **Kunci format (v2):** landscape/desktop memakai jendela 1536×1024 yang sama dengan kamar (k identik). Kamera hanya menggulir mengikuti Zila dan berhenti di tepi dunia. Portrait memakai tinggi pandang 870 u seperti kamar. Tabel k terukur ada di `KONTRAK_ZONA_WAVE1.md` §0.1. Dijaga uji F1/F2 `tools/dunia/test-dunia-format.cjs`.
 
 ### 3.2 Collision
 - **`walk`** adalah gabungan persegi lantai yang boleh diinjak. Di luar `walk` dianggap terblokir.
@@ -130,13 +130,12 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 
 | Layer | Isi | Aturan |
 |---|---|---|
-| `tanah` | lantai, jalan, air, pasir | tanpa bayangan karakter, tile 1024×1024 |
-| `prop` | bangunan, pohon, patung, kios, kendaraan | satu PNG per prop. Anchor = tengah bawah jejak; y-sort = `y+h` jejak; Zila bisa lewat di depan dan di belakangnya |
-| `atas` | kanopi, atap, kabel, dahan di atas jalan | digambar di atas semua aktor; hanya untuk benda yang memang selalu di atas kepala |
-| `langit` / latar jauh | laut, kaldera, langit | bagian dari tile `tanah` di tepi dunia |
+| `latar.png` | satu lukisan utuh seukuran dunia (1 u = 1 px): lantai, bangunan, pohon, monumen, latar jauh | tanpa karakter. Dipotong otomatis ke tile 1024 WebP yang dimuat lazy |
+| `oklusi/<id>.png` | piksel benda yang bisa dilewati Zila di belakangnya, disalin dari `latar.png` | y-sort per `base` (garis kaki) dari `seni.json`. Format Mixue R2. `potong_zona.py --cek` menolak piksel yang dilukis ulang |
+| `atas/<id>.png` | kanopi, kabel, dahan | opsional; selalu di atas semua aktor |
 
 ### 3.4 Anchor dan skala
-- Pintu: 70 u tinggi pada blockout. Pintu final kira-kira 1,1× tinggi Zila, yaitu sekitar 250 u.
+- Pintu: 70 u tinggi pada blockout. Pintu final kira-kira 1,3× tinggi Zila, yaitu sekitar 125 u. Konter 45–55 u, meja ≈40 u, bangku ≈28 u.
 - Kios: lebar konter 220–340 u.
 - Monumen besar (GWK, Garuda) digambar terpotong layar. Patung GWK tidak digambar 1:1; ilusi skala dibuat lewat perspektif dan latar.
 - Spot interaksi adalah persegi di depan prop. Probe kedekatan diambil 52 u di depan dada Zila, aturan yang sama dengan `room.js`.

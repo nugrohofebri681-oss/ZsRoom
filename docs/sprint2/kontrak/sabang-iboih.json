@@ -1,0 +1,462 @@
+{
+ "zona": "sabang-iboih",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 3200,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 3200,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-iboih/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-iboih-zila-1u1px.png",
+  "posisiReferensi": [
+   320,
+   1000
+  ]
+ },
+ "walk": [
+  [
+   150,
+   500,
+   2900,
+   330
+  ],
+  [
+   1500,
+   180,
+   140,
+   340
+  ],
+  [
+   150,
+   820,
+   2900,
+   340
+  ],
+  [
+   400,
+   1150,
+   200,
+   650
+  ],
+  [
+   1600,
+   1150,
+   200,
+   650
+  ],
+  [
+   2500,
+   1150,
+   200,
+   650
+  ],
+  [
+   400,
+   1500,
+   2300,
+   150
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "kedai-kak-nur",
+   "label": "Kedai Kak Nur",
+   "jejak": [
+    700,
+    760,
+    320,
+    80
+   ],
+   "base": 840,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": 160
+  },
+  {
+   "id": "sewa-snorkel",
+   "label": "Sewa snorkel",
+   "jejak": [
+    1150,
+    760,
+    260,
+    80
+   ],
+   "base": 840,
+   "tinggiBlockout": 180,
+   "solid": true,
+   "pintu": 130
+  },
+  {
+   "id": "kedai-rujak",
+   "label": "Kedai rujak",
+   "jejak": [
+    1900,
+    760,
+    300,
+    80
+   ],
+   "base": 840,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": 150
+  },
+  {
+   "id": "homestay-1",
+   "label": "Homestay",
+   "jejak": [
+    650,
+    1680,
+    360,
+    100
+   ],
+   "base": 1780,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": 180
+  },
+  {
+   "id": "homestay-2",
+   "label": "Homestay",
+   "jejak": [
+    1850,
+    1680,
+    360,
+    100
+   ],
+   "base": 1780,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": 180
+  },
+  {
+   "id": "ayunan",
+   "label": "Ayunan",
+   "jejak": [
+    2600,
+    640,
+    120,
+    30
+   ],
+   "base": 670,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    250,
+    700,
+    40,
+    30
+   ],
+   "base": 730,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2900,
+    700,
+    40,
+    30
+   ],
+   "base": 730,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    2380,
+    700,
+    40,
+    30
+   ],
+   "base": 730,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pantai",
+   "nama": "Bibir pantai",
+   "verb": "Lihat",
+   "rect": [
+    400,
+    500,
+    900,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kedai",
+   "nama": "Kedai Kak Nur",
+   "verb": "Mampir",
+   "rect": [
+    700,
+    840,
+    320,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "snorkel",
+   "nama": "Sewa snorkel",
+   "verb": "Lihat",
+   "rect": [
+    1150,
+    840,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "rujak",
+   "nama": "Kedai rujak",
+   "verb": "Mampir",
+   "rect": [
+    1900,
+    840,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "ayunan",
+   "nama": "Ayunan pantai",
+   "verb": "Main",
+   "rect": [
+    2580,
+    670,
+    160,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "homestay",
+   "nama": "Homestay",
+   "verb": "Lihat",
+   "rect": [
+    650,
+    1600,
+    360,
+    80
+   ],
+   "opsional": false
+  },
+  {
+   "id": "lereng",
+   "nama": "Pemandangan lereng",
+   "verb": "Lihat",
+   "rect": [
+    2500,
+    1650,
+    200,
+    80
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "rubiah",
+   "nama": "Perahu ke Rubiah",
+   "rect": [
+    1500,
+    180,
+    140,
+    70
+   ],
+   "ke": "sabang-rubiah",
+   "jalanMasuk": false
+  },
+  {
+   "id": "km0",
+   "nama": "Arah Kilometer Nol",
+   "rect": [
+    2850,
+    900,
+    200,
+    200
+   ],
+   "ke": "sabang-km0",
+   "jalanMasuk": false
+  },
+  {
+   "id": "ojek",
+   "nama": "Pangkalan ojek · atlas Sabang",
+   "rect": [
+    150,
+    900,
+    160,
+    200
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "jalan": {
+   "x": 320,
+   "y": 1000,
+   "dir": "right"
+  }
+ },
+ "npcs": [
+  {
+   "id": "perahu",
+   "nama": "Bang Perahu",
+   "rute": [
+    [
+     1570,
+     560
+    ],
+    [
+     1570,
+     600
+    ]
+   ],
+   "kecepatan": 10,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "anak",
+   "nama": "Anak pantai",
+   "rute": [
+    [
+     300,
+     640
+    ],
+    [
+     1300,
+     640
+    ],
+    [
+     1300,
+     700
+    ],
+    [
+     300,
+     700
+    ]
+   ],
+   "kecepatan": 70,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "tamu",
+   "nama": "Tamu homestay",
+   "rute": [
+    [
+     1700,
+     1250
+    ],
+    [
+     1700,
+     1570
+    ],
+    [
+     2600,
+     1570
+    ]
+   ],
+   "kecepatan": 40,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "kedai-kak-nur",
+    "base": 840
+   },
+   {
+    "id": "sewa-snorkel",
+    "base": 840
+   },
+   {
+    "id": "kedai-rujak",
+    "base": 840
+   },
+   {
+    "id": "homestay-1",
+    "base": 1780
+   },
+   {
+    "id": "homestay-2",
+    "base": 1780
+   },
+   {
+    "id": "ayunan",
+    "base": 670
+   },
+   {
+    "id": "pohon-1",
+    "base": 730
+   },
+   {
+    "id": "pohon-2",
+    "base": 730
+   },
+   {
+    "id": "pohon-3",
+    "base": 730
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-iboih/latar.png",
+  "art/dunia/sabang-iboih/oklusi/<id>.png",
+  "art/dunia/sabang-iboih/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-iboih/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

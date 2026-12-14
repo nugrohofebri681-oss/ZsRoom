@@ -389,3 +389,15 @@ ZILA_LINES.t1bakpia = {
   ulang: [['Mmm.. lembut kali isinya.', 'senang'], ['Jangan ketawa, pipiku penuh wkwk.', 'ketawa'], ['Satu lagi deh.. eh dua.', 'iseng']],
   puas: [['Udah dulu, sisanya buat oleh-oleh yaa.', 'senang'], ['Kenyang manis hehe. Makasih syg.', 'senang']],
 };
+
+// B1 (Sprint 2, #171): sweet tea at Bu Rini's warung in Bromo, before / after sunrise (inti/bromo-b1.js). Cold
+// morning, Febri next to her: short, warm, same voice.
+ZILA_LINES.b1 = {
+  judul: 'TEH MANIS HANGAT ♡',
+  tombol: 'Teguk lagi',
+  selesai: 'Udah dulu',
+  teguk: 3,
+  buka: [['Dinginnn.. tehnya dateng! Tanganku langsung anget.', 'girang'], ['Tiup dulu yaa syg, masih panas.', 'senang']],
+  teguk_: [['Haaah.. angettt. Manisnya pas kali.', 'senang'], ['Kamu minum jg syg, nanti keburu dingin.', 'iseng'], ['Pelan-pelan.. sambil nunggu mataharinya.', 'senang']],
+  habis: [['Habis! Sekarang udah ga menggigil hehe.', 'ketawa'], ['Makasih yaa udah nemenin minum teh di atas awan.', 'senang']],
+};

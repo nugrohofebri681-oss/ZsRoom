@@ -313,3 +313,5 @@ c7843ca6f602000cc9efee5f5be4f3509d66f883bcca257601d148f57b545fb9  t1/sabang-main
 6852d188152dae86a5e1bf0c09a529c5e623dc9f372a4ab250d1ce84d965dcd8  t1/sabang-main-air/main-03.png
 cef0fa3b1f19d2c5241cfa653c6a7572138ed9e2605c216bc2852cbdc3f67eed  t1/sabang-main-air/main-04.png
 344b302fe18eb618646835c14e787a1713a9d5a271c8c60f1adab2795a1f1d5e  t1/sabang-main-air/main-05.png
+0c9b2395bb44be14cd9d5d0e3662937513d9492b70d45eb1724b2a582da92019  m1/m1-final-lemon-americano/lemon-americano-imagegen-correction.png
+2cf5d3d3dcacb2fc4d1928b96d24fafe81c2292a3714c1b8a283d2bbc4140ac1  m1/m1-final-lemon-americano/lemon-americano-sebagian-r2-512.png

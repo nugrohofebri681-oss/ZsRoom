@@ -1,0 +1,65 @@
+{
+  "method": "ImageGen reference-conditioned painted state atlases and per-SKU alpha registration. Original full artwork remains canonical.",
+  "sourceCatalog": "kota/data/mixue-aset.js",
+  "mastersCommit": "e78a69db1592b3cfb113a01ef70e7e42b058cb3b",
+  "groups": [
+    {
+      "source": "susu-b-imagegen.png",
+      "sha256": "80655b6aa79970d837222733ac499fb1a36812e0be34910266fa88f43f1d29fb",
+      "rowOrder": [
+        "oats-mt",
+        "red-bean-mt"
+      ]
+    },
+    {
+      "source": "besar-a-imagegen.png",
+      "sha256": "2bb6e965a297ec8e7e824124913454e1c38e353a98e7b9fe0f63e2736b022568",
+      "rowOrder": [
+        "pearl-milk-tea@L",
+        "supreme-mixed@L",
+        "coconut-jelly-mt@L"
+      ]
+    },
+    {
+      "source": "besar-b-imagegen.png",
+      "sha256": "9a31e5cf8132cecdad1561e17f69f948c1d7075adff717badc57511a6abd75ef",
+      "rowOrder": [
+        "oats-mt@L",
+        "red-bean-mt@L"
+      ]
+    },
+    {
+      "source": "kopi-imagegen.png",
+      "sha256": "8f4675b0c4e304187dc78a4b9a164a06959ee26dfc0686c3f52d337732dfc9a9",
+      "rowOrder": [
+        "americano",
+        "lemon-americano"
+      ]
+    },
+    {
+      "source": "teh-es-krim-putaran-awal-imagegen.png",
+      "sha256": "ea74852459491662159123a856ee88c9a6a17e37e3da98c325e152231a27f472",
+      "rowOrder": [
+        null,
+        null
+      ]
+    },
+    {
+      "source": "teh-es-krim-koreksi-dome-imagegen.png",
+      "sha256": "6f332e005d3042b18924beb4e133246b524239f0c6a17d2eb54af63dddd030ce",
+      "rowOrder": [
+        "ic-jasmine",
+        "ic-earl-grey"
+      ]
+    },
+    {
+      "source": "susu-a-imagegen.png",
+      "sha256": "c6ded1e9cf52e46964af46af7088a2cb22612d1a844f912b042a914a1c319a10",
+      "rowOrder": [
+        "pearl-milk-tea",
+        "supreme-mixed",
+        "coconut-jelly-mt"
+      ]
+    }
+  ]
+}

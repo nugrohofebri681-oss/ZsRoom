@@ -1,0 +1,32 @@
+{
+  "method": "ImageGen reference-conditioned painted state atlases and per-SKU alpha registration. Original full artwork remains canonical.",
+  "sourceCatalog": "kota/data/mixue-aset.js",
+  "mastersCommit": "308293b2352204ff49b64e78298eb1e02138a909",
+  "groups": [
+    {
+      "source": "shake-source-a-imagegen.png",
+      "sha256": "c87332536fce6b98fbd39e4a10e2c4e399fa97aff67730f0bc706bdb704d62f4",
+      "rowOrder": [
+        null,
+        "creamy-mango-boba",
+        "choco-cookies-smoothie"
+      ]
+    },
+    {
+      "source": "shake-source-b-imagegen.png",
+      "sha256": "80fd4e5639969412e3a01362d867b244e05367c468cbbf6f16f70c6a37c7880c",
+      "rowOrder": [
+        "coffee-smoothie",
+        "kiwi-smoothie",
+        "creamy-taro-boba"
+      ]
+    },
+    {
+      "source": "strawberry-shake-flat-lid-imagegen.png",
+      "sha256": "f76ee88e14ecd022badc53f2de9bfea292033599440c9c9766726d13387ea18b",
+      "rowOrder": [
+        "strawberry-shake"
+      ]
+    }
+  ]
+}

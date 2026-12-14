@@ -1434,6 +1434,57 @@
           }
         }
       }
+    },
+    "sabang-jeruk": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Es jeruk dan camilan, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            180,
+            120,
+            245,
+            255,
+            260,
+            390
+          ],
+          "kunci": 2,
+          "ubah": 800
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-jeruk/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp",
+              "minum-05.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

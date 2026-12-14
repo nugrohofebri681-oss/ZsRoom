@@ -255,3 +255,15 @@ c6ded1e9cf52e46964af46af7088a2cb22612d1a844f912b042a914a1c319a10  m1/m1-tall-lai
 80655b6aa79970d837222733ac499fb1a36812e0be34910266fa88f43f1d29fb  m1/m1-tall-lain/susu-b-imagegen.png
 6f332e005d3042b18924beb4e133246b524239f0c6a17d2eb54af63dddd030ce  m1/m1-tall-lain/teh-es-krim-koreksi-dome-imagegen.png
 ea74852459491662159123a856ee88c9a6a17e37e3da98c325e152231a27f472  m1/m1-tall-lain/teh-es-krim-putaran-awal-imagegen.png
+1d958e9cc19b0ad1768125a46d2204fc0c6b400ceaf8c2e39a8e747aa8565837  m1/m1-shake-revisi/choco-cookies-smoothie-hampir-r2-512.png
+b84e314bd93cba4c248a8ae46a870e1824e4a3d460f8c0a2d599e782d6f2fbf3  m1/m1-shake-revisi/choco-cookies-smoothie-imagegen-correction.png
+7aa1a9d26bb4d9e57eafd8ca6f07bc22f33ee42d648d640cc88f9581a3bca83e  m1/m1-shake-revisi/choco-cookies-smoothie-kosong-r2-512.png
+af657d745da9614154c86e9cdc3b65cc9194f64c2de3c3d99f39a367fd763913  m1/m1-shake-revisi/coffee-smoothie-imagegen-correction.png
+e3d757f3401b10a4997b714b8fdc5e07a711946437fffdc5813a227202673454  m1/m1-shake-revisi/coffee-smoothie-kosong-r2-512.png
+097710f24bcac1f6b0a1548b1cf6ef486e94252dd9799db48463d49521e9f15f  m1/m1-shake-revisi/creamy-mango-boba-hampir-r2-512.png
+333b325582b74becd6297f6ffb45443a155056184ea0ffbc625b4ae400278ae4  m1/m1-shake-revisi/creamy-mango-boba-imagegen-correction.png
+c7cbfc3d5720bff6511f03372e3bdfc1df8cf282f1272c239a462096e2698455  m1/m1-shake-revisi/creamy-mango-boba-kosong-r2-512.png
+32ff1b6948a44b93f2783a15dfcb85dce73ff57d63804fb81494bd6fe6647615  m1/m1-shake-revisi/creamy-taro-boba-hampir-r2-512.png
+d3ca8ec8e60fa44d110f2e98a699aa8e086f54dfef580d45a840fce37f5e5e3c  m1/m1-shake-revisi/creamy-taro-boba-imagegen-correction.png
+0b9a7c07f09c42a92766081735178cd393825b362a14656a71a857bfa55e96af  m1/m1-shake-revisi/creamy-taro-boba-kosong-r2-512.png
+75eed742c8cd6ed2e11c9c5f186bcada1a52a13d184d00949c24af5e5bd91425  m1/m1-shake-revisi/creamy-taro-boba-sebagian-r2-512.png

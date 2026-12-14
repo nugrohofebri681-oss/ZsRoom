@@ -22,9 +22,9 @@ let A = ZToko.Aset(MIXUE_ASET, { kondisi: ZKONDISI.products, cupKosong: 'gelas-n
 const roles = ['catalog', 'held', 'table'];
 const s1 = roles.map(r => [f(A.kondisi('king-cone', r, 1)), f(A.kondisi('king-cone', r, 0.5)), f(A.kondisi('oreo-sundae', r, 0.2))]);
 ok('S1 reviewed packs found per role and stage', s1.every((x, i) => x[0] === `king-cone/${roles[i]}/penuh.png` && x[1] === `king-cone/${roles[i]}/sebagian.png` && x[2] === `oreo-sundae/${roles[i]}/hampir.png`), s1);
-const s2 = { tall: A.kondisi('lemonade', 'table', 0), shake: A.kondisi('strawberry-shake', 'held', 0), own: A.kondisi('mocha-shake', 'held', 0), sundae: f(A.kondisi('oreo-sundae', 'table', 0)), cone: A.kondisi('king-cone', 'table', 0) };
-ok('S2 empty: own packaging where drawn (mocha-shake), else the neutral cup (lemonade, strawberry-shake); sundae -> its own; cone -> none',
-  s2.tall.netral && s2.shake.netral && !s2.own.netral && f(s2.own) === 'mocha-shake/held/kosong.png' && s2.sundae === 'oreo-sundae/table/kosong.png' && !s2.cone, { tall: f(s2.tall), shake: f(s2.shake), own: f(s2.own), sundae: s2.sundae, cone: s2.cone });
+const s2 = { tall: A.kondisi('lemonade', 'table', 0), tall2: A.kondisi('ic-jasmine', 'held', 0), shake: A.kondisi('strawberry-shake', 'held', 0), own: A.kondisi('mocha-shake', 'held', 0), sundae: f(A.kondisi('oreo-sundae', 'table', 0)), cone: A.kondisi('king-cone', 'table', 0) };
+ok('S2 empty: own packaging where drawn (mocha-shake, strawberry-shake from #160), else the neutral cup (lemonade, ic-jasmine); sundae -> its own; cone -> none',
+  s2.tall.netral && s2.tall2.netral && !s2.shake.netral && f(s2.shake) === 'strawberry-shake/held/kosong.png' && !s2.own.netral && f(s2.own) === 'mocha-shake/held/kosong.png' && s2.sundae === 'oreo-sundae/table/kosong.png' && !s2.cone, { tall: f(s2.tall), tall2: f(s2.tall2), shake: f(s2.shake), own: f(s2.own), sundae: s2.sundae, cone: s2.cone });
 const KD = Object.assign({}, ZKONDISI.products, {
   'brown-sugar-pearl': { table: { sebagian: { file: 'M.png', w: 64, h: 64, bbox: [0, 0, 64, 64] } } },
   'brown-sugar-pearl@L': { table: { sebagian: { file: 'L.png', w: 64, h: 64, bbox: [0, 0, 64, 64] } } },
@@ -34,7 +34,7 @@ const s3 = { M: A.kondisi('brown-sugar-pearl', 'table', 0.5, 'M'), L: A.kondisi(
   pmL: A.kondisi('pearl-milk-tea', 'table', 0.5, 'L'), pmM: A.kondisi('pearl-milk-tea', 'table', 0.5, 'M') };
 ok('S3 size L uses "<id>@L", never the M pack; M (and no size) keeps M', s3.M.r.file === 'M.png' && s3.L.r.file === 'L.png' && s3.noSize.r.file === 'M.png' && s3.pmL === null && s3.pmM.r.file === 'PM.png',
   { M: s3.M.r.file, L: s3.L.r.file, noSize: s3.noSize.r.file, pmL: s3.pmL, pmM: s3.pmM.r.file });
-ok('S4 no stage art -> null (stand-in draws): products not yet drawn keep the fallback', A.kondisi('lemonade', 'table', 0.5) === null && A.kondisi('strawberry-shake', 'catalog', 0.2, 'M') === null && A.kondisi('pearl-milk-tea', 'held', 0.5, 'L') === null);
+ok('S4 no stage art -> null (stand-in draws): products not yet drawn keep the fallback', A.kondisi('lemonade', 'table', 0.5) === null && A.kondisi('ic-jasmine', 'catalog', 0.2, 'M') === null && A.kondisi('pearl-milk-tea', 'held', 0.5, 'L') === null);
 // S6: the real registry
 A = ZToko.Aset(MIXUE_ASET, { kondisi: ZKONDISI.products, cupKosong: 'gelas-netral-opak' });
 const png = file => { const b = fs.readFileSync(path.join(ROOT, file)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };

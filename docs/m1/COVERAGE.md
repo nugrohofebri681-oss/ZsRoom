@@ -5,20 +5,20 @@ Dibuat otomatis oleh `node tools/lokasi/m1-coverage.cjs` dari registry produksi 
 Sel ✅ berarti gambar catalog, held, dan table untuk tahap itu ada di disk. `penuh` selalu ada (gambar produk P1.2).
 `kosong` minuman sedotan = kemasan asli produk. Gelas netral hanya untuk popup minum.
 
-**Total: 44/137 sel tahap (32 %) · 15/46 produk-ukuran lengkap.**
+**Total: 62/137 sel tahap (45 %) · 21/46 produk-ukuran lengkap.**
 
 | Keluarga | Lengkap |
 |---|---|
 | cone | 1/1 |
 | sundae | 11/11 |
-| shake | 1/7 |
+| shake | 7/7 |
 | tall | 2/27 |
 
 | Produk | Bentuk | sebagian | hampir | kosong |
 |---|---|---|---|---|
 | `king-cone` | cone | ✅ | ✅ | — (habis = hilang) |
 | `choco-sundae` | sundae | ✅ | ✅ | ✅ |
-| `creamy-mango-boba` | shake | · | · | · |
+| `creamy-mango-boba` | shake | ✅ | ✅ | ✅ |
 | `lemonade` | tall | · | · | · |
 | `brown-sugar-pearl` | tall | ✅ | ✅ | ✅ |
 | `brown-sugar-pearl@L` | tall | ✅ | ✅ | ✅ |
@@ -34,12 +34,12 @@ Sel ✅ berarti gambar catalog, held, dan table untuk tahap itu ada di disk. `pe
 | `cookies-sundae` | sundae | ✅ | ✅ | ✅ |
 | `taro-cookies-sundae` | sundae | ✅ | ✅ | ✅ |
 | `super-sundae` | sundae | ✅ | ✅ | ✅ |
-| `strawberry-shake` | shake | · | · | · |
+| `strawberry-shake` | shake | ✅ | ✅ | ✅ |
 | `mocha-shake` | shake | ✅ | ✅ | ✅ |
-| `choco-cookies-smoothie` | shake | · | · | · |
-| `coffee-smoothie` | shake | · | · | · |
-| `kiwi-smoothie` | shake | · | · | · |
-| `creamy-taro-boba` | shake | · | · | · |
+| `choco-cookies-smoothie` | shake | ✅ | ✅ | ✅ |
+| `coffee-smoothie` | shake | ✅ | ✅ | ✅ |
+| `kiwi-smoothie` | shake | ✅ | ✅ | ✅ |
+| `creamy-taro-boba` | shake | ✅ | ✅ | ✅ |
 | `original-jasmine` | tall | · | · | · |
 | `lemon-jasmine` | tall | · | · | · |
 | `lemon-black-tea` | tall | · | · | · |

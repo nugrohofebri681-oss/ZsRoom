@@ -277,3 +277,12 @@ bb94ca81b2cc2fa9fe294c57dce2cf8f20e5e04e2e339e6e3aaae3671d4e5a9f  t1/sabang-jeru
 43d7e38f67dae0c0ded4a344f2c12f64ec00ab018b138f073829fb2c82814697  t1/sabang-jeruk/minum-03.png
 9bbe07a3259e98688b7bc72ff9c0d98212a2310e38f41132d786d7df925a4368  t1/sabang-jeruk/minum-04.png
 6e6fba36f3ad17e1e4a51f7467d985c9ca060416a952d8e91feb20f8ef7b2ac1  t1/sabang-jeruk/minum-05.png
+55f90bbf83128071b00ba6c97ee5e5356b985f081def47b4a7b0a7246ed535ed  t1/sabang-teh/idle-00.png
+3db929f553a8f74927958cec3f1b1f9707a5be08d43692e053eeffdadb1d55c0  t1/sabang-teh/idle-01.png
+eef0b0c6daed8c56875b006ae85d2ccdbce4533db0017843dcb209bc662e06a8  t1/sabang-teh/imagegen-location-plate.png
+71d6177a2743cbd23d43f9f2cd1eb08b8a16b3176da00b236ba5b87e4d365aac  t1/sabang-teh/imagegen-pose-atlas.png
+f1879f20bd7ff4622bd8958259a4165db81f91245c75f7ee1ac5ba2e1719d458  t1/sabang-teh/minum-00.png
+c78174f76aabf1a0ca40a276705fcef521d5e5250c2fa7c508c020dd0b2c90d7  t1/sabang-teh/minum-01.png
+95cc59f25d581236e29abac400bf7fe5d049606979771afedb9dc30aaff1f267  t1/sabang-teh/minum-02.png
+3997cf9ff5333891c83e8ab88189f1422bea866a3bd2b7e09670d31f3b8d12ce  t1/sabang-teh/minum-03.png
+688d1bf65dda3dbb56a437c6fc82a1c7448a930fe8da91fc999678f3686196df  t1/sabang-teh/minum-04.png

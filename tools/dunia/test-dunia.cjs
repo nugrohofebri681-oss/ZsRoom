@@ -1,0 +1,188 @@
+#!/usr/bin/env node
+// Sprint 2 regional world (issue #170): wave-1 walkable zones on ZLok.   node tools/dunia/test-dunia.cjs  -> docs/sprint2/bukti/
+// D1  players (no ?seni) never see the blockouts: no atlas entry, no zone defined, the old travel menu unchanged
+// D2  atlas: 28 exploration zones (Bali 9, Jogja 7, Sabang 7, Bromo 5) + interiors, every link points to a real zone,
+//     every wave-1 zone has data and is playable in review
+// D3  reachability (per zone, flood fill on the real blocked()): from the entry every POI, NPC route point and exit can
+//     be reached and the proximity probe (52 u in front of Zila, room.js rule) lands on it; every entry stands free
+// D4  travel loop with real input: room -> travel menu -> Atlas -> Bali -> GWK, walk with the keyboard (collision stops at
+//     the pond), parking exit opens the Bali atlas, "Pulang ke kamar" returns to the room
+// D5  zone links: Malioboro -> Beringharjo door -> walk out -> back on Malioboro at the market door; Cemoro Lawang
+//     jeep -> Penanjakan -> jeep back; an exit to a zone still in research answers in Zila's voice and stays
+// D6  every POI answers (dialogue), is remembered, the HUD steps count; reload starts in the room with progress kept
+// D7  inside a zone the travel button opens the region atlas (no crash on unknown map); the old menu never lists zones
+// D8  NPCs walk their routes and stop to talk
+// D9  performance: GWK at 4x CPU throttle (A05 class), frame interval median; portrait phone 390x844 renders
+// D10 no page errors / failed requests anywhere
+const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/bukti/'); fs.mkdirSync(OUT, { recursive: true });
+const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
+const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+const WAVE1 = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-cemoro-lawang', 'bromo-penanjakan'];
+async function ready(p, extra = '') {
+  await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZDunia !== 'undefined' && typeof ZUI === 'object', null, { timeout: 30000 });
+  await p.waitForTimeout(700);
+}
+const settle = (p, z) => p.waitForFunction(z => currentMap === z && !document.querySelector('.zdFade'), z, { timeout: 8000 }).then(() => frames(p, 3));
+const closeDialog = async p => { for (let k = 0; k < 14 && await p.evaluate(() => !!dialog); k++) { await p.keyboard.press('KeyE'); await frames(p, 2); } };
+const sheetOn = p => p.evaluate(() => !!document.getElementById('zuSheet') && document.getElementById('zuSheet').classList.contains('on'));
+const sheetText = p => p.evaluate(() => document.getElementById('zuSheet').innerText);
+const clickAction = (p, id) => p.evaluate(id => { const b = document.querySelector('#zuSheet [data-id="' + id + '"]') || [...document.querySelectorAll('#zuSheet button')].find(b => b.dataset.act === id || b.id === id); if (!b) return false; b.click(); return true; }, id);
+
+// flood fill on the live blocked(): returns for every spot / exit a standing cell + direction from which resolve() reaches it
+const PLAN = (zone) => {
+  const d = ZLok.defs[zone], Z = ZDunia.zones[zone], S = 12;
+  const e = Object.values(Z.entries)[0];
+  const key = (i, j) => i + ',' + j, seen = new Set(), q = [[Math.round(e.x / S), Math.round(e.y / S)]];
+  seen.add(key(...q[0]));
+  while (q.length) { const [i, j] = q.shift(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = key(i + a, j + b); if (seen.has(k)) continue; const x = (i + a) * S, y = (j + b) * S; if (x < 0 || y < 0 || x > d.WW || y > d.WH || blocked(x, y)) continue; seen.add(k); q.push([i + a, j + b]); } }
+  const cells = [...seen].map(k => k.split(',').map(n => n * S));
+  const R = 52, find = (r) => {
+    for (const [x, y] of cells) for (const [dir, fx, fy] of [['up', x, y - 18 - R], ['down', x, y - 18 + R], ['left', x - R, y - 18], ['right', x + R, y - 18]])
+      if (fx > r.x - 25 && fx < r.x + r.w + 25 && fy > r.y - 25 && fy < r.y + r.h + 25) return { x, y, dir };
+    return null;
+  };
+  const inside = (r) => cells.find(([x, y]) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+  const near = (x, y) => cells.some(([a, b]) => Math.abs(a - x) <= S && Math.abs(b - y) <= S);
+  return {
+    cells: cells.length,
+    spots: (Z.spots || []).map(s => ({ id: s.id, at: find(s) })),
+    exits: (Z.exits || []).map(x => ({ id: x.id, walk: !!x.walk, at: x.walk ? (inside(x) ? { x: inside(x)[0], y: inside(x)[1] } : null) : find(x) })),
+    entries: Object.entries(Z.entries).map(([k, v]) => ({ id: k, free: !blocked(v.x, v.y), reach: near(v.x, v.y) })),
+    npc: (Z.npcs || []).map(n => ({ id: n.id, route: n.route.every(([x, y]) => near(x, y) || !blocked(x, y)) })),
+  };
+};
+
+(async () => {
+  const srv = await serve(ROOT), browser = await chromium.launch(), errs = [];
+  const mk = async (q, vp = { width: 1280, height: 800 }) => {
+    const ctx = await browser.newContext({ viewport: vp }), p = await ctx.newPage(); p.ctx = ctx;
+    p.on('pageerror', e => errs.push(e.message)); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
+    await p.goto(srv.url + 'index.html' + q); await ready(p); return p;
+  };
+
+  // D1 player gate
+  const pl = await mk('');
+  const d1 = await pl.evaluate(() => { openTravelMenu(); const t = travelOverlay.innerText; closeTravelMenu();
+    return { on: ZDunia ? ZDunia.on : null, entry: !!travelDestinations.dunia, defs: ['bali-gwk', 'sabang-iboih'].map(z => ZLok.has(z)), atlas: /Atlas/.test(t) }; });
+  ok('D1 pemain tidak melihat blockout', d1.on === false && !d1.entry && !d1.defs.some(Boolean) && !d1.atlas, d1);
+  await pl.ctx.close();
+
+  const p = await mk('?seni=review'); await p.evaluate(() => localStorage.removeItem('zila-dunia-v1'));
+  // D2 atlas
+  const d2 = await p.evaluate(W => { const A = ZDUNIA_ATLAS, zs = Object.entries(A.zones), out = zs.filter(([, z]) => !z.interior);
+    const per = {}; out.forEach(([, z]) => per[z.region] = (per[z.region] || 0) + 1);
+    const bad = zs.flatMap(([k, z]) => (z.ke || []).filter(t => !A.zones[t]).map(t => k + '->' + t)).concat(zs.filter(([, z]) => !A.regions[z.region]).map(([k]) => k + ':region'));
+    const exitBad = Object.entries(ZDunia.zones).flatMap(([k, z]) => (z.exits || []).filter(e => !['atlas', 'rumah'].includes(e.to) && !A.zones[e.to]).map(e => k + '->' + e.to));
+    const hubs = Object.values(A.regions).every(r => A.zones[r.hub]);
+    return { total: out.length, per, interior: zs.length - out.length, bad, exitBad, hubs, playable: W.map(z => ZDunia.playable(z)) }; }, WAVE1);
+  ok('D2 atlas 28 kawasan, tautan valid, wave-1 playable', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
+
+  // D3 reachability per zone
+  const plans = {};
+  for (const z of WAVE1) {
+    await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z);
+    const pl3 = plans[z] = await p.evaluate(PLAN, z);
+    const miss = [...pl3.spots.filter(s => !s.at).map(s => 'spot:' + s.id), ...pl3.exits.filter(s => !s.at).map(s => 'exit:' + s.id), ...pl3.entries.filter(e => !e.free || !e.reach).map(e => 'entry:' + e.id), ...pl3.npc.filter(n => !n.route).map(n => 'npc:' + n.id)];
+    ok('D3 jangkauan ' + z, !miss.length && pl3.cells > 500, { cells: pl3.cells, spots: pl3.spots.length, exits: pl3.exits.length, miss });
+    await p.screenshot({ path: OUT + 'zona-' + z + '.png' });
+  }
+
+  // D4 real travel loop + keyboard walking + collision
+  await p.evaluate(() => { dsSwitch('room'); }); await p.waitForFunction(() => currentMap === 'room'); await frames(p, 4);
+  await p.evaluate(() => openTravelMenu()); await frames(p, 2);
+  const listed = await p.evaluate(() => [...travelOverlay.querySelectorAll('.travelChoice')].map(b => b.innerText.replace(/\s+/g, ' ')));
+  await p.evaluate(() => chooseTravel('dunia')); await frames(p, 3);
+  const a1 = await sheetOn(p) && /Mau jalan-jalan ke mana/.test(await sheetText(p));
+  await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /Bali/.test(b.innerText)).click()); await frames(p, 3);
+  const a2 = /Garuda|GWK/.test(await sheetText(p));
+  await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /GWK/.test(b.innerText)).click());
+  await settle(p, 'bali-gwk');
+  const y0 = await p.evaluate(() => P.y); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(1500); await p.keyboard.up('ArrowUp'); await frames(p, 3);
+  const y1 = await p.evaluate(() => P.y);
+  // walk straight at the pond from the south lawn: she stops at its edge
+  await p.evaluate(() => { P.x = 1500; P.y = 1200; P.dir = 'up'; }); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(1600); await p.keyboard.up('ArrowUp'); await frames(p, 2);
+  const pond = await p.evaluate(() => P.y);
+  const ex = plans['bali-gwk'].exits.find(e => e.id === 'parkir').at;
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, ex); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
+  const a3 = await sheetOn(p) && /ATLAS · BALI/i.test(await sheetText(p));
+  await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /Wilayah lain/.test(b.innerText)).click()); await frames(p, 2);
+  await p.evaluate(() => [...document.querySelectorAll('#zuSheet button')].find(b => /Pulang ke kamar/.test(b.innerText)).click());
+  await p.waitForFunction(() => currentMap === 'room' && !document.querySelector('.zdFade'), null, { timeout: 8000 });
+  ok('D4 kamar → atlas → GWK → jalan → parkir → pulang', !listed.some(t => /GWK|Malioboro|Iboih/.test(t)) && listed.some(t => /Atlas/.test(t)) && a1 && a2 && y1 < y0 - 100 && pond > 1070 && pond < 1200 && a3,
+    { listed, a1, a2, walked: Math.round(y0 - y1), pondStop: Math.round(pond), a3 });
+
+  // D5 links
+  const at = (z, kind, id) => plans[z][kind].find(e => e.id === id).at;
+  await p.evaluate(() => ZDunia.enter('jogja-malioboro')); await settle(p, 'jogja-malioboro');
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('jogja-malioboro', 'exits', 'pasar')); await frames(p, 3); await p.keyboard.press('KeyE');
+  await settle(p, 'jogja-beringharjo'); const inPos = await p.evaluate(() => [P.x, P.y]);
+  await p.waitForTimeout(950); await p.keyboard.down('ArrowDown'); await p.waitForTimeout(1200); await p.keyboard.up('ArrowDown');
+  await settle(p, 'jogja-malioboro'); const back = await p.evaluate(() => [P.x, P.y, P.dir]);
+  await p.evaluate(() => ZDunia.enter('bromo-cemoro-lawang')); await settle(p, 'bromo-cemoro-lawang');
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-cemoro-lawang', 'exits', 'penanjakan')); await frames(p, 3); await p.keyboard.press('KeyE');
+  await settle(p, 'bromo-penanjakan');
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-penanjakan', 'exits', 'pulang')); await frames(p, 3); await p.keyboard.press('KeyE');
+  await settle(p, 'bromo-cemoro-lawang'); const jeep = await p.evaluate(() => [P.x, P.y]);
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-cemoro-lawang', 'exits', 'pasir')); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
+  const later = await p.evaluate(() => ({ map: currentMap, line: dialog ? (dialog[di] || '') + '' : '' }));
+  await closeDialog(p);
+  ok('D5 pintu pasar, jalan keluar, jeep pp, zona riset menjawab', inPos[1] === 1060 && back[0] === 1400 && back[1] === 2250 && jeep[0] === 760 && later.map === 'bromo-cemoro-lawang' && /nanti/.test(later.line), { inPos, back, jeep, later });
+
+  // D6 POIs + save + reload
+  const d6 = {};
+  for (const z of WAVE1) {
+    await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z); let n = 0;
+    // NPCs step aside while each POI is probed one by one (they are tested in D8)
+    const keep = await p.evaluate(z => ZDunia.npc[z].map(s => { const k = { ...s }; s.x = -9999; s.y = -9999; s.wait = 1e9; return k; }), z);
+    for (const s of plans[z].spots) {
+      await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; P.moving = false; }, s.at); await frames(p, 3);
+      const tgt = await p.evaluate(() => ZLok.target && ZLok.target.id); await p.keyboard.press('KeyE'); await frames(p, 3);
+      if (tgt === s.id && await p.evaluate(() => !!dialog)) n++; await closeDialog(p);
+    }
+    await p.evaluate(([z, keep]) => keep.forEach((k, i) => Object.assign(ZDunia.npc[z][i], k)), [z, keep]);
+    const steps = await p.evaluate(z => ZLok.defs[z].steps(), z);
+    d6[z] = { said: n + '/' + plans[z].spots.length, steps: steps.filter(s => s[1]).length + '/' + steps.length };
+  }
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('zila-dunia-v1')));
+  await p.reload(); await ready(p);
+  const after = await p.evaluate(() => ({ map: currentMap, visited: Object.keys(ZDunia.save.visited).length, poi: Object.keys(ZDunia.save.poi).length }));
+  const allSaid = Object.entries(d6).every(([z, v]) => v.said === plans[z].spots.length + '/' + plans[z].spots.length);
+  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres', allSaid && after.map === 'room' && after.visited === 6 && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, after, savedKeys: Object.keys(saved) });
+
+  // D7 travel button inside a zone
+  await p.evaluate(() => ZDunia.enter('sabang-iboih')); await settle(p, 'sabang-iboih');
+  await p.evaluate(() => openTravelMenu()); await frames(p, 3);
+  const d7 = { sheet: await sheetOn(p) && /SABANG/i.test(await sheetText(p)), old: await p.evaluate(() => travelOverlay.classList.contains('on')) };
+  await p.evaluate(() => ZUI.sheetApi.close()); await frames(p, 2);
+  ok('D7 tombol perjalanan di zona membuka atlas wilayah', d7.sheet && !d7.old, d7);
+
+  // D8 NPCs
+  const n0 = await p.evaluate(() => ZDunia.npc['sabang-iboih'].map(s => [s.x, s.y])); await p.waitForTimeout(1500);
+  const n1 = await p.evaluate(() => ZDunia.npc['sabang-iboih'].map(s => [s.x, s.y]));
+  const moved = n0.filter((a, i) => Math.hypot(a[0] - n1[i][0], a[1] - n1[i][1]) > 5).length;
+  const talk = await p.evaluate(() => { const s = ZDunia.npc['sabang-iboih'][1]; P.x = s.x; P.y = s.y + 70; P.dir = 'up'; return true; }); await frames(p, 2);
+  const tid = await p.evaluate(() => ZLok.target && ZLok.target.id); await p.keyboard.press('KeyE'); await frames(p, 2);
+  const said = await p.evaluate(() => dialog ? dialog[di] + '' : ''); const waiting = await p.evaluate(() => ZDunia.npc['sabang-iboih'][1].wait > 0);
+  await closeDialog(p);
+  ok('D8 NPC berjalan dan berhenti saat diajak bicara', moved >= 2 && tid === 'npc-anak' && /Anak pantai/.test(said) && waiting, { moved, tid, said, waiting });
+
+  // D9 performance + portrait
+  await p.evaluate(() => ZDunia.enter('bali-gwk')); await settle(p, 'bali-gwk'); await p.evaluate(() => { P.x = 1500; P.y = 1500; });
+  const cdp = await p.ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await p.keyboard.down('ArrowUp');
+  const fr = await p.evaluate(() => new Promise(r => { const t = []; let last = performance.now(); const f = now => { t.push(now - last); last = now; t.length < 150 ? requestAnimationFrame(f) : r(t); }; requestAnimationFrame(f); }));
+  await p.keyboard.up('ArrowUp'); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  const med = fr.slice(10).sort((a, b) => a - b)[Math.floor((fr.length - 10) / 2)], p95 = fr.slice(10).sort((a, b) => a - b)[Math.floor((fr.length - 10) * 0.95)];
+  const ph = await mk('?seni=review', { width: 390, height: 844 }); await ph.evaluate(() => ZDunia.enter('jogja-malioboro')); await settle(ph, 'jogja-malioboro');
+  await ph.evaluate(() => { P.x = 500; P.y = 2000; }); await frames(ph, 20);
+  await ph.keyboard.down('ArrowDown'); await ph.waitForTimeout(1200); await ph.keyboard.up('ArrowDown'); await frames(ph, 3);
+  const cam = await ph.evaluate(() => ({ cam: ZLok.view.cam, camY: Math.round(ZLok.view.camY), y: Math.round(P.y) }));
+  await ph.screenshot({ path: OUT + 'potret-malioboro.png' }); await ph.ctx.close();
+  ok('D9 performa 4x CPU dan potret ponsel', med < 34 && cam.cam && cam.camY > 1000 && cam.camY < cam.y, { medianMs: +med.toFixed(1), p95Ms: +p95.toFixed(1), cam });
+
+  ok('D10 tanpa error halaman / request gagal', !errs.length, errs.slice(0, 5));
+  fs.writeFileSync(OUT + 'hasil-dunia.json', JSON.stringify(rep, null, 1));
+  console.log(results.filter(Boolean).length + '/' + results.length + ' passed');
+  await browser.close(); srv.close && srv.close(); process.exit(results.every(Boolean) ? 0 : 1);
+})().catch(e => { console.error(e); process.exit(1); });

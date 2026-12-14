@@ -26,6 +26,13 @@
  *     status(): text, steps(): [[label, done]]   HUD / deck content
  *     tick(dt, now), enter(), leave(), busy()   busy(): true while the location animates Zila (input waits)
  *   })
+ * Large exterior worlds (Sprint 2 regional zones, docs/sprint2/ATLAS_REGIONAL.md):
+ *     world: {w, h}                     world bigger than the 1536x1024 room canvas; the camera then follows Zila in
+ *                                       every orientation, showing viewH world units in height (default 1024, the same
+ *                                       character scale as the rooms); area defaults to the whole world
+ *     tiles: [{src, x, y, w, h}]        background in chunks: an image is created only when its chunk is in view and
+ *                                       released on leave (bounded memory, no giant preload)
+ *     drawBg(g, view)                   or a function drawing the ground (blockouts)
  * Helpers for location code: ZLok.say(lines, after), ZLok.bark(text, speaker), ZLok.sheet(opts), ZLok.close().
  * ?lok=lama turns the kit off (the old maps run unchanged, for comparison).
  */
@@ -44,7 +51,10 @@ const ZLok = (() => {
 
   function define(def) {
     if (OFF) return null;
-    def.img = new Image(); def.img.src = def.bg;
+    def.img = new Image(); if (def.bg) def.img.src = def.bg;
+    def.WW = def.world ? def.world.w : W; def.WH = def.world ? def.world.h : H;
+    if (def.world && !def.area) def.area = { l: 0, t: 0, r: def.WW, b: def.WH };
+    if (def.world && !def.walk) def.walk = { l: 0, t: 0, r: def.WW, b: def.WH };
     def.solids = def.solids || []; def.occ = def.occ || []; def.spots = def.spots || []; def.openings = def.openings || [];
     defs[def.id] = def;
     return def;
@@ -116,11 +126,11 @@ const ZLok = (() => {
     document.body.classList.add('zl-on');
     document.body.classList.toggle('zl-portrait', portrait);
     const sr = shell.getBoundingClientRect(), cr = C.getBoundingClientRect(), v = st.view;
-    if (portrait) {
+    if (portrait || d.world) {
       const a = d.area, dpr = Math.min(2, window.devicePixelRatio || 1);
       const pw = Math.round(cr.width * dpr), ph = Math.round(cr.height * dpr);
       if (pw > 0 && ph > 0 && (C.width !== pw || C.height !== ph)) { C.width = pw; C.height = ph; }
-      let k = cr.height / (a.b - a.t);
+      let k = cr.height / (d.world ? Math.min(d.viewH || H, a.b - a.t) : a.b - a.t);
       if (cr.width / k > a.r - a.l) k = cr.width / (a.r - a.l);
       const viewW = cr.width / k, viewH = cr.height / k;
       const tx = clamp(P.x - viewW / 2, a.l, Math.max(a.l, a.r - viewW)), ty = clamp(P.y - 60 - viewH / 2, a.t, Math.max(a.t, a.b - viewH));
@@ -165,7 +175,7 @@ const ZLok = (() => {
     }
     X.save(); X.beginPath();
     for (const [x, y, w, h] of o.rects) X.rect(x, y, w, h);
-    X.clip(); X.drawImage(d.img, 0, 0, W, H); X.restore();
+    X.clip(); X.drawImage(d.img, 0, 0, d.WW, d.WH); X.restore();
   }
   function drawTarget(o) {
     const t = performance.now() / 1000, pulse = reduced.matches ? 0.8 : 0.6 + 0.35 * Math.sin(t * 4);
@@ -180,9 +190,21 @@ const ZLok = (() => {
     X.moveTo(x + c, y + h); X.lineTo(x, y + h); X.lineTo(x, y + h - c);
     X.stroke(); X.restore();
   }
+  // chunked background: only chunks in view are loaded and drawn; leave() releases them
+  function drawTiles(d) {
+    const v = st.view, l = v.camX - 64, t = v.camY - 64, r = v.camX + v.viewW + 64, b = v.camY + v.viewH + 64;
+    for (const c of d.tiles) {
+      if (c.x > r || c.x + c.w < l || c.y > b || c.y + c.h < t) continue;
+      if (!c.img) { c.img = new Image(); c.img.decoding = 'async'; c.img.src = c.src; }
+      if (c.img.complete && c.img.naturalWidth) X.drawImage(c.img, c.x, c.y, c.w, c.h);
+    }
+  }
+  const releaseTiles = d => { if (d && d.tiles) for (const c of d.tiles) c.img = null; };
   function draw(d) {
     begin();
-    if (d.img.complete && d.img.naturalWidth) X.drawImage(d.img, 0, 0, W, H);
+    if (d.drawBg) d.drawBg(X, st.view);
+    if (d.tiles) drawTiles(d);
+    if (d.img.complete && d.img.naturalWidth) X.drawImage(d.img, 0, 0, d.WW, d.WH);
     const list = [{ y: P.y, draw: () => drawPlayer() }];
     if (d.actors) list.push(...d.actors());
     if (typeof ZTempat === 'object') list.push(...ZTempat.aktor(d.id));   // P1.4: items placed on this location's surfaces
@@ -244,7 +266,7 @@ const ZLok = (() => {
     const v = st.view, gutter = (d.area.l) * v.k, w = Math.min(230, Math.max(150, gutter - 16));
     const touch = document.body.classList.contains('zr-touch');
     hud.classList.toggle('compact', touch || gutter < 150);
-    for (const [el, x] of [[$('zlHudL'), v.ox + 8], [$('zlHudR'), v.ox + W * v.k - w - 8]]) {
+    for (const [el, x] of [[$('zlHudL'), v.ox + 8], [$('zlHudR'), v.ox + (v.cam ? v.viewW : W) * v.k - w - 8]]) {
       el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(v.oy + 8) + 'px'; el.style.width = Math.round(w) + 'px';
     }
   }
@@ -282,8 +304,8 @@ const ZLok = (() => {
     const prevRender = render;
     render = function () {
       const d = cur();
-      if (!d) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); leave(); st.on = null; } return prevRender.apply(this, arguments); }
-      if (st.on !== d.id) { if (st.on && defs[st.on].leave) defs[st.on].leave(); st.on = d.id; st.view.cam = false; if (d.enter) d.enter(); }
+      if (!d) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); releaseTiles(defs[st.on]); leave(); st.on = null; } return prevRender.apply(this, arguments); }
+      if (st.on !== d.id) { if (st.on) { if (defs[st.on].leave) defs[st.on].leave(); releaseTiles(defs[st.on]); } st.on = d.id; st.view.cam = false; if (d.enter) d.enter(); }
       if (typeof ZR === 'object' && ZR.layout) ZR.layout();      // lets the bedroom layer notice it is no longer active
       layout(d);
       st.target = resolve(d);

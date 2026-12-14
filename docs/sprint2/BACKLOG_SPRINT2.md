@@ -2,6 +2,14 @@
 
 Sprint 2 berfokus pada renovasi peta secara paralel. Dokumen ini hanya menyusun pekerjaan dan dependensinya. Audit ada di `AUDIT_SPRINT2.md`, kontrak untuk Codex ada di `KONTRAK_CODEX_SPRINT2.md`.
 
+> **Perubahan scope (#170).** Batasan "peta dan geometrinya tidak diubah" untuk Bromo dan Bali pada dokumen ini **digantikan** oleh remake dunia regional. Seluruh destinasi perjalanan dibangun ulang menjadi kawasan yang bisa dijelajahi: 28 kawasan, dengan gelombang 1 yang sudah berupa blockout playable di mode review. Rinciannya ada di `ATLAS_REGIONAL.md` dan `KONTRAK_ZONA_WAVE1.md`.
+>
+> Pekerjaan di bawah tetap berlaku dengan penyesuaian berikut:
+> - adegan popup (B1, L1, L2) tetap boleh diproduksi, dan nanti dipasang di POI zona baru (warung teh Cemoro Lawang / Penanjakan, Sanur, Ubud) setelah zonanya disetujui;
+> - map lama tetap menjadi legacy pemain sampai saat itu;
+> - D'Mentai (D1–D3) tetap mengikuti dependensi Mixue (G2);
+> - K2 tetap berjalan dan tidak memblokir produksi travel.
+
 Yang tetap berlaku:
 - Workflow Q dan Policy R;
 - ZAdegan;

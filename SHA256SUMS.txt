@@ -267,3 +267,13 @@ c7cbfc3d5720bff6511f03372e3bdfc1df8cf282f1272c239a462096e2698455  m1/m1-shake-re
 d3ca8ec8e60fa44d110f2e98a699aa8e086f54dfef580d45a840fce37f5e5e3c  m1/m1-shake-revisi/creamy-taro-boba-imagegen-correction.png
 0b9a7c07f09c42a92766081735178cd393825b362a14656a71a857bfa55e96af  m1/m1-shake-revisi/creamy-taro-boba-kosong-r2-512.png
 75eed742c8cd6ed2e11c9c5f186bcada1a52a13d184d00949c24af5e5bd91425  m1/m1-shake-revisi/creamy-taro-boba-sebagian-r2-512.png
+0f5da2d1d4a48baf88d99059c03d21d3636849330d7f52b4d5b620364574f158  t1/sabang-jeruk/idle-00.png
+695db55d4c07d992fbc67975c123cc4d423e8a25a562e172690b75f044d7ce59  t1/sabang-jeruk/idle-01.png
+eef0b0c6daed8c56875b006ae85d2ccdbce4533db0017843dcb209bc662e06a8  t1/sabang-jeruk/imagegen-location-plate.png
+0deb2f8e32ab68c0a812b72d4d2fb7dbb636fc962e0f4caf6c139111fe5652cc  t1/sabang-jeruk/imagegen-pose-atlas.png
+61e69c5648e02198893f0574f606447836acf1746d9362bc88fc99b01e111715  t1/sabang-jeruk/minum-00.png
+bb94ca81b2cc2fa9fe294c57dce2cf8f20e5e04e2e339e6e3aaae3671d4e5a9f  t1/sabang-jeruk/minum-01.png
+3b7bef1b6be7a87b5b33983b75b7ba8665a8dfd364fc549dcb5b69774253e467  t1/sabang-jeruk/minum-02.png
+43d7e38f67dae0c0ded4a344f2c12f64ec00ab018b138f073829fb2c82814697  t1/sabang-jeruk/minum-03.png
+9bbe07a3259e98688b7bc72ff9c0d98212a2310e38f41132d786d7df925a4368  t1/sabang-jeruk/minum-04.png
+6e6fba36f3ad17e1e4a51f7467d985c9ca060416a952d8e91feb20f8ef7b2ac1  t1/sabang-jeruk/minum-05.png

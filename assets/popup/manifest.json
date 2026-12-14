@@ -1585,6 +1585,55 @@
           }
         }
       }
+    },
+    "jogja-bakpia": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Bakpia di Jogja, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "gigit": {
+          "ms": [
+            185,
+            160,
+            290,
+            280,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 635
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/jogja-bakpia/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "gigit": [
+              "gigit-00.webp",
+              "gigit-01.webp",
+              "gigit-02.webp",
+              "gigit-03.webp",
+              "gigit-04.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

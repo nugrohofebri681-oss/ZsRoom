@@ -200,7 +200,7 @@
   "pass": true,
   "info": {
    "medianMs": 16.7,
-   "p95Ms": 33.3,
+   "p95Ms": 33.4,
    "cam": {
     "cam": true,
     "camY": 1630,

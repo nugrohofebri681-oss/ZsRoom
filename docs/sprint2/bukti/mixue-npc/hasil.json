@@ -1,0 +1,144 @@
+{
+ "data": {
+  "total": 11,
+  "staff": 3,
+  "customers": 8,
+  "seats": [
+   [
+    264,
+    618
+   ],
+   [
+    967,
+    665
+   ],
+   [
+    967,
+    562
+   ]
+  ],
+  "onZilaSeat": 0,
+  "bad": []
+ },
+ "sim": {
+  "mengalah": 51564,
+  "visited": {
+   "antre": 6326,
+   "pesan": 1344,
+   "kursi-tunggu": 8753,
+   "ambil": 11921,
+   "kursi-meja": 13564,
+   "sampah": 3524,
+   "luar": 36048,
+   "hilang": 2520
+  },
+  "fifo": true,
+  "seatDouble": 0,
+  "slotDouble": 0,
+  "stopsNearZila": [],
+  "cycles": 9,
+  "takeAway": 2,
+  "waitedForZila": [
+   "pelanggan-4 menunggu, jarak 119",
+   "pelanggan-5 menunggu, jarak 119"
+  ],
+  "passedThrough": 0,
+  "queueOrder": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0,
+   1,
+   2,
+   5,
+   6,
+   0,
+   5,
+   1,
+   6
+  ]
+ },
+ "standin": {
+  "desktop": {
+   "frames": 11,
+   "walking": 222
+  },
+  "a05-portrait": {
+   "frames": 10,
+   "walking": 178
+  },
+  "a05-landscape": {
+   "frames": 11,
+   "walking": 218,
+   "js": {
+    "median": 0.6,
+    "p90": 1.3
+   },
+   "perf": {
+    "median": 50,
+    "p95": 66.7
+   }
+  }
+ },
+ "gabungan": {
+  "behind": {
+   "order": [
+    "zila",
+    "produk",
+    "occ:kursi-belakang-t1",
+    "npc:rara",
+    "occ:meja-t1"
+   ],
+   "occ": {
+    "kursi-belakang-t1": {
+     "same": 212,
+     "diff": 0
+    },
+    "meja-t1": {
+     "same": 1660,
+     "diff": 0
+    },
+    "kursi-depan-t1": {
+     "same": 371,
+     "diff": 0
+    }
+   },
+   "renderMs": [
+    0.2,
+    0.4
+   ]
+  },
+  "front": {
+   "order": [
+    "npc:rara",
+    "occ:meja-t1",
+    "zila",
+    "produk"
+   ],
+   "occ": {
+    "kursi-belakang-t1": {
+     "same": 212,
+     "diff": 0
+    },
+    "meja-t1": {
+     "same": 1585,
+     "diff": 75
+    },
+    "kursi-depan-t1": {
+     "same": 284,
+     "diff": 87
+    }
+   },
+   "renderMs": [
+    0.1,
+    0.4
+   ]
+  },
+  "carried": 2,
+  "frame": "0:1"
+ }
+}

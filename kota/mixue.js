@@ -298,6 +298,18 @@ const ZMixue = (() => {
   if (occAtlas) occAtlas.src = 'assets/mixue-hd/oklusi-a2-r2.webp';
   const occR2 = OCC_R2.map(([n, base, x, y, w, h, sx, sy, id]) => ({ n, id, base, sprite: { img: occAtlas, sx, sy, w, h, x, y } }));
 
+  // ---------------------------------------------------------------- Living Store (#183): staff + customers on the shared
+  // NPC system (kota/npc.js ZNpc.siklus, data kota/data/mixue-npc.js). Interior, catalog, payment, inventory, eating and
+  // Zila's queue ticket are untouched; the NPCs are y-sorted actors next to her and the painted occluders.
+  const HIDUP = R2 && typeof ZNpc === 'object' && typeof ZMIXUE_NPC === 'object' ? ZNpc.siklus(ZMIXUE_NPC, 0x4d1c5e) : null;
+  const hidupActors = () => HIDUP ? HIDUP.npcs.filter((n, i) => !HIDUP.st[i].sembunyi).map(n => { const i = HIDUP.npcs.indexOf(n); return { y: HIDUP.st[i].y, x: HIDUP.st[i].x, draw: () => ZNpc.gambar(X, n, HIDUP.st[i]) }; }) : [];
+  const hidupIdx = id => HIDUP ? HIDUP.npcs.findIndex(n => n.id === id) : -1;
+  // talk spots only for named customers sitting at the customer tables T1 / T3, far from Zila's own spots
+  const hidupSpots = () => !HIDUP ? [] : HIDUP.npcs.map((n, i) => n.lines ? { id: 'npc-' + n.id, name: n.name, verb: 'Sapa',
+    get x() { return HIDUP.st[i].x - 30; }, get y() { return HIDUP.st[i].y - 70; }, w: 60, h: 70,
+    when: () => { const s = HIDUP.st[i]; return !s.sembunyi && s.fase === 'diam' && (n.id === 'rara' || (s.kursiId && s.kursiId[0] === 'meja')) && (ZNpc.seni(n.rupa) || ZNpc.tinjau()); },
+    act: () => { ZNpc.sapa(n, HIDUP.st[i]); say(n.lines.map(l => l.includes(':') ? l : n.name + ': ' + l)); } } : null).filter(Boolean);
+
   // products in Zila's hand (ZToko.Bawa: held art on the measured grip of her right hand) and on the tables (ZToko.Meja)
   // (the paid order waits on the counter until the pickup: nothing in her hands while it is made / called)
   // P1.4: carry the order out of the shop (cross-map PoC): the carried items go into the bag, then the travel menu
@@ -330,7 +342,7 @@ const ZMixue = (() => {
       { base: 856, rects: [[1148, 768, 66, 88]] },
     ],
     spots: spotsP1, nav: mixueInteractables,
-    actors: () => SHOP ? shopActors() : st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
+    actors: () => SHOP ? shopActors().concat(hidupActors()) : st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
       const s = 34, dx = P.dir === 'left' ? -26 : P.dir === 'right' ? 26 : 20;
       if (P.dir === 'up') return;                       // held in front of her, hidden by her back
       X.drawImage(pics[st.item], P.x + dx - s / 2, P.y - 50, s, s);
@@ -347,6 +359,7 @@ const ZMixue = (() => {
     busy: () => !!st.slide,                                    // sitting down / standing up: input waits
     tick(dt, now) {
       slideTick(now);
+      if (HIDUP) HIDUP.tick(Math.min(dt, 0.1));
       if (st.stage === 'ordered' && now >= st.readyAt) {
         st.stage = 'ready';
         ZLok.bark('Nomor ' + ticket() + ', ' + orderName() + ' sudah siap! ♡', KASIR, 3600);
@@ -371,7 +384,7 @@ const ZMixue = (() => {
     steps: () => [
       ['Pesan di kasir', st.ticket > 0], ['Ambil pesanan', st.ate > 0 || st.stage === 'carry' || st.stage === 'eating'],
       ['Makan / minum di meja', st.ate > 0]].concat(SHOP ? [['Bersihkan meja & buang kemasan', st.thrown > 0]] : [], R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
-    enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; },
+    enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; if (HIDUP) ZNpc.muat(HIDUP.npcs); },
     leave() {
       if (SHOP) {                       // P1.4: nothing is dropped on leaving: carried / in-use items go into the bag,
         if (T.makan.isOpen) T.makan.close();       // what stands on a table stays there (ZTempat, global inventory)
@@ -382,6 +395,7 @@ const ZMixue = (() => {
       }
       if (st.stage !== 'eating' || SHOP) { st.stage = 'none'; st.item = null; }
       mixueSelected = null;
+      if (HIDUP) ZNpc.lepas();
     },
   });
 
@@ -394,8 +408,10 @@ const ZMixue = (() => {
       [905, 560, 124, 68], [947, 634, 40, 34], [947, 530, 40, 28], [1095, 750, 110, 64], [1130, 820, 40, 34], [1130, 720, 40, 28],
       [1290, 585, 60, 50], [170, 372, 50, 40], [1316, 850, 50, 40], [172, 846, 50, 40], [1200, 400, 50, 40], [662, 540, 30, 14]]
       .map(([x, y, w, h]) => ({ x, y, w, h })),
-    occ: occR2, spots: spotsR2,
+    occ: occR2, spots: spotsR2.concat(hidupSpots()),
   });
+  // the cashier NPC turns to Zila when she talks to the till
+  if (HIDUP) { const k = spotsR2.find(o => o.id === 'kasir'), act = k.act; k.act = (...a) => { const i = hidupIdx('kasir'); if (i >= 0) ZNpc.sapa(HIDUP.npcs[i], HIDUP.st[i]); return act(...a); }; }
 
-  return { held: SHOP ? held : null, state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP, toko: T, sit: SHOP ? sit : null, tableSheet: SHOP ? tableSheet : null };
+  return { hidup: HIDUP, held: SHOP ? held : null, state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP, toko: T, sit: SHOP ? sit : null, tableSheet: SHOP ? tableSheet : null };
 })();

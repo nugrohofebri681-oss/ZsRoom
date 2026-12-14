@@ -1,5 +1,6 @@
 /* ZsRoom · Sprint 2 wave-1 NPCs: who lives in the zones (issue #183). Contract: docs/sprint2/KONTRAK_NPC.md.
- * Three tables, read by dunia/dunia.js (no new engine: the existing route / talk / y-sort NPC code):
+ * Three tables, read by the shared NPC system kota/npc.js (ZNpc) through dunia/dunia.js; interiors add their own
+ * rupa (kota/data/mixue-npc.js):
  *   ZDUNIA_RUPA       the shared character library (one master atlas per rupa, reused across zones; art from Codex,
  *                     generated into dunia/data/seni-npc.js by tools/dunia/pasang_npc.py, approved:false until the owner)
  *   ZDUNIA_PERAN      per zone, extra fields for the 18 named NPCs of zona-wave1.js (rupa, standing pose, facing)
@@ -12,10 +13,11 @@
  */
 const ZDUNIA_RUPA = {
   // pilot GWK (#183): guide, souvenir seller, adult tourist, staff/security
-  'bali-pemandu':   { peran: 'Pemandu Bali: udeng, kemeja putih, kamen; papan nama', tinggi: 100, lama: 1 },
-  'bali-pedagang':  { peran: 'Pedagang suvenir Bali: kebaya sederhana, selendang; pose kerja menata kain', tinggi: 94, lama: 2 },
-  'wisatawan-a':    { peran: 'Wisatawan dewasa: topi pantai, kemeja longgar, tas selempang, kamera', tinggi: 98, lama: 0 },
-  'petugas':        { peran: 'Petugas / satpam taman: seragam, topi, HT', tinggi: 102, lama: 1 },
+  // (#184 r2 art, art/npc/<rupa>: heights as in the package metadata)
+  'bali-pemandu':   { peran: 'Pemandu Bali: udeng, kemeja putih, rompi teal, papan nama', tinggi: 100, lama: 1 },
+  'bali-pedagang':  { peran: 'Pedagang suvenir Bali: rambut beruban, kebaya, kamen; pose kerja = menata kain', tinggi: 94, lama: 2 },
+  'wisatawan-a':    { peran: 'Wisatawan muda: topi bundar, kemeja, celana pendek, ransel; pose duduk', tinggi: 98, lama: 0 },
+  'petugas':        { peran: 'Petugas / satpam: seragam zaitun-krem, topi', tinggi: 102, lama: 1 },
   // shared crowd library
   'wisatawan-b':    { peran: 'Wisatawan muda: ransel, kaos, sneakers', tinggi: 100, lama: 1 },
   'wisatawan-c':    { peran: 'Wisatawan berhijab: tunik, tas kecil', tinggi: 95, lama: 0 },

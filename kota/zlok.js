@@ -49,7 +49,7 @@ const ZLok = (() => {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const hit = (r, x, y) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
   const defs = {};
-  const st = { after: null, target: null, cueKey: '', aKey: '', deckKey: '', dlgKey: '', hudKey: '', portrait: false, on: null,
+  const st = { figur: [], after: null, target: null, cueKey: '', aKey: '', deckKey: '', dlgKey: '', hudKey: '', portrait: false, on: null,
     view: { k: 1, camX: 0, camY: 0, viewW: W, viewH: H, ox: 0, oy: 0, cam: false } };
 
   function define(def) {
@@ -180,7 +180,8 @@ const ZLok = (() => {
     if (o.sprite) {                               // per-pixel cut-out (alpha layer, same pixels as the art)
       const s = o.sprite;
       if (!s.img.complete || !s.img.naturalWidth) return;
-      if (s.x > P.x + 90 || s.x + s.w < P.x - 90 || s.y > P.y + 24 || s.y + s.h < P.y - 170) return; // not touching Zila
+      // only where a figure stands behind it: Zila or an actor with a position (NPCs, #183)
+      if (!st.figur.some(f => !(s.x > f.x + 90 || s.x + s.w < f.x - 90 || s.y > f.y + 24 || s.y + s.h < f.y - 170) && f.y < o.base)) return;
       X.drawImage(s.img, s.sx, s.sy, s.w, s.h, s.x, s.y, s.w, s.h);
       return;
     }
@@ -243,6 +244,7 @@ const ZLok = (() => {
     if (d.img.complete && d.img.naturalWidth) X.drawImage(d.img, 0, 0, d.WW, d.WH);
     const list = [{ y: P.y, draw: () => drawPlayer() }];
     if (d.actors) list.push(...d.actors());
+    st.figur = list.filter(a => a.x != null || a === list[0]).map(a => a === list[0] ? P : a);
     if (typeof ZTempat === 'object') list.push(...ZTempat.aktor(d.id));   // P1.4: items placed on this location's surfaces
     for (const o of d.occ) list.push({ y: o.base, occ: true, draw: () => drawOcc(d, o) });
     list.sort((a, b) => a.y - b.y || (a.occ ? 1 : 0) - (b.occ ? 1 : 0)).forEach(a => a.draw());

@@ -1,8 +1,9 @@
 {
- "N10 pasang_npc.py: atlas sah terpasang, kaki di luar pivot ditolak": {
+ "N10 pasang_npc.py (format v1.1): atlas sah terpasang; kaki di luar pivot dan kepala/topi terpotong sel ditolak": {
   "pass": true,
   "info": {
-   "cekRc": 1,
+   "cekKaki": 1,
+   "cekTinggi": 1,
    "terpasang": 20
   }
  },
@@ -30,15 +31,15 @@
   "info": {
    "walking": 90,
    "walkCols": [
-    "5",
+    "4",
+    "1",
     "2",
-    "3",
-    "4"
+    "3"
    ],
    "idle": 0,
    "talk": {
     "during": {
-     "frame": "1:1",
+     "frame": "1:0",
      "hadap": "left",
      "moved": 0
     },
@@ -113,12 +114,292 @@
    "frames": 0
   }
  },
+ "N12 pilot GWK nyata (#184): 4 atlas dari seni Codex, jalan terkunci jarak (1 frame per langkah terukur), pose kerja pedagang, pemandu menghadap Zila, A05 4x CPU < 34 ms": {
+  "pass": true,
+  "info": {
+   "desktop": {
+    "drawn": {
+     "satpam": "0:0",
+     "pedagang": "4:1",
+     "pemandu": "0:0",
+     "wisatawan": "0:0"
+    },
+    "langkah": 10.3,
+    "changes": 33,
+    "dist": 330,
+    "perFrame": 10,
+    "talk": {
+     "hadap": "left",
+     "frame": "1:0",
+     "idleLeft": "[[1,0],[1,1]]"
+    },
+    "sellerFrames": [
+     "4:0",
+     "4:1",
+     "4:2",
+     "4:3"
+    ],
+    "loaded": [
+     "bali-pemandu",
+     "bali-pedagang",
+     "wisatawan-a",
+     "petugas"
+    ]
+   },
+   "a05-portrait": {
+    "drawn": {
+     "satpam": "0:1",
+     "pedagang": "4:2",
+     "pemandu": "0:1",
+     "wisatawan": "0:1"
+    },
+    "langkah": 10.3,
+    "changes": 29,
+    "dist": 330,
+    "perFrame": 11.4,
+    "talk": {
+     "hadap": "left",
+     "frame": "1:0",
+     "idleLeft": "[[1,0],[1,1]]"
+    },
+    "sellerFrames": [
+     "4:1",
+     "4:2",
+     "4:3",
+     "4:0"
+    ],
+    "loaded": [
+     "bali-pemandu",
+     "bali-pedagang",
+     "wisatawan-a",
+     "petugas"
+    ]
+   },
+   "a05-landscape": {
+    "drawn": {
+     "satpam": "0:0",
+     "pedagang": "4:1",
+     "pemandu": "0:0",
+     "wisatawan": "0:0"
+    },
+    "langkah": 10.3,
+    "changes": 33,
+    "dist": 330,
+    "perFrame": 10,
+    "talk": {
+     "hadap": "left",
+     "frame": "1:0",
+     "idleLeft": "[[1,0],[1,1]]"
+    },
+    "sellerFrames": [
+     "4:0",
+     "4:1",
+     "4:2",
+     "4:3"
+    ],
+    "loaded": [
+     "bali-pemandu",
+     "bali-pedagang",
+     "wisatawan-a",
+     "petugas"
+    ],
+    "perf": {
+     "median": 16.7,
+     "p95": 33.4
+    }
+   }
+  }
+ },
+ "kepadatan": {
+  "npc": 22,
+  "digambar": 7,
+  "salinan": 10,
+  "mb": 27.4,
+  "median": 0.9,
+  "p90": 1.6,
+  "atlasBerbeda": 10
+ },
+ "N14 kepadatan Malioboro dengan 10 atlas berbeda (tanpa berbagi): 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU update+render p90 < 8 ms": {
+  "pass": true,
+  "info": {
+   "npc": 22,
+   "digambar": 7,
+   "salinan": 10,
+   "mb": 27.4,
+   "median": 0.9,
+   "p90": 1.6,
+   "atlasBerbeda": 10
+  }
+ },
+ "travel": [
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  },
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  },
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  },
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  },
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  },
+  {
+   "gwk": {
+    "aset": 4,
+    "salinan": 4,
+    "mb": 11.2,
+    "heap": 11.3
+   },
+   "kamar": 0,
+   "mixue": {
+    "aset": 0,
+    "salinan": 0
+   }
+  }
+ ],
+ "N13 travel berulang GWK -> kamar -> Mixue x6: 4 salinan atlas di GWK, 0 di kamar dan Mixue, tidak menumpuk (tanpa kebocoran cache)": {
+  "pass": true,
+  "info": [
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   },
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   },
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   },
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   },
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   },
+   {
+    "gwk": {
+     "aset": 4,
+     "salinan": 4,
+     "mb": 11.2,
+     "heap": 11.3
+    },
+    "kamar": 0,
+    "mixue": {
+     "aset": 0,
+     "salinan": 0
+    }
+   }
+  ]
+ },
  "N9 performa A05 4x CPU, semua NPC beranimasi: median < 34 ms": {
   "pass": true,
   "info": {
    "gwk-landscape": {
     "median": 16.7,
-    "p95": 33.3,
+    "p95": 33.4,
     "npc": 20,
     "digambar": 11
    },
@@ -130,7 +411,7 @@
    },
    "malioboro-landscape": {
     "median": 16.7,
-    "p95": 33.3,
+    "p95": 33.4,
     "npc": 22,
     "digambar": 7
    }

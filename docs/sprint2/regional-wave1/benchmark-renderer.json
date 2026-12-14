@@ -1,0 +1,170 @@
+{
+  "sourceCommit": "3de8e75454c66b644e5880b82bbf2641b97e7ddd",
+  "scope": "reference captures for Bedroom V2 and Mixue R2 only",
+  "mobile": "Chromium emulation using Galaxy A05 user agent, not captured on a physical handset",
+  "spriteMeasurement": "drawImage destination dimensions in canvas pixels, before CSS display scaling",
+  "captures": [
+    {
+      "device": "desktop",
+      "viewportCSS": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "map": "room",
+      "pos": [
+        780,
+        745
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        1536,
+        1024
+      ],
+      "canvasCSS": [
+        1200,
+        800
+      ],
+      "mixueBg": null,
+      "outfit": "original"
+    },
+    {
+      "device": "desktop",
+      "viewportCSS": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "map": "mixue",
+      "pos": [
+        715,
+        704
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        1536,
+        1024
+      ],
+      "canvasCSS": [
+        1200,
+        800
+      ],
+      "mixueBg": "/assets/mixue-hd/latar-a2-r2.webp",
+      "outfit": "original"
+    },
+    {
+      "device": "a05-portrait",
+      "viewportCSS": [
+        360,
+        800
+      ],
+      "dpr": 2,
+      "map": "room",
+      "pos": [
+        780,
+        745
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        720,
+        1152
+      ],
+      "canvasCSS": [
+        360,
+        576
+      ],
+      "mixueBg": null,
+      "outfit": "original"
+    },
+    {
+      "device": "a05-portrait",
+      "viewportCSS": [
+        360,
+        800
+      ],
+      "dpr": 2,
+      "map": "mixue",
+      "pos": [
+        715,
+        704
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        720,
+        1152
+      ],
+      "canvasCSS": [
+        360,
+        576
+      ],
+      "mixueBg": "/assets/mixue-hd/latar-a2-r2.webp",
+      "outfit": "original"
+    },
+    {
+      "device": "a05-landscape",
+      "viewportCSS": [
+        800,
+        360
+      ],
+      "dpr": 2,
+      "map": "room",
+      "pos": [
+        780,
+        745
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        1536,
+        1024
+      ],
+      "canvasCSS": [
+        800,
+        360
+      ],
+      "mixueBg": null,
+      "outfit": "original"
+    },
+    {
+      "device": "a05-landscape",
+      "viewportCSS": [
+        800,
+        360
+      ],
+      "dpr": 2,
+      "map": "mixue",
+      "pos": [
+        715,
+        704
+      ],
+      "sprite": {
+        "width": 98.86178861788618,
+        "height": 105.04065040650406
+      },
+      "canvas": [
+        1536,
+        1024
+      ],
+      "canvasCSS": [
+        800,
+        360
+      ],
+      "mixueBg": "/assets/mixue-hd/latar-a2-r2.webp",
+      "outfit": "original"
+    }
+  ]
+}

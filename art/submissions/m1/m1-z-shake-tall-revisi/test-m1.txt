@@ -1,0 +1,11 @@
+PASS S1 reviewed packs found per role and stage  [["king-cone/catalog/penuh.png","king-cone/catalog/sebagian.png","oreo-sundae/catalog/hampir.png"],["king-cone/held/penuh.png","king-cone/held/sebagian.png","oreo-sundae/held/hampir.png"],["king-cone/table/penuh.png","king-cone/table/sebagian.png","oreo-sundae/table/hampir.png"]]
+PASS S2 production empty state: every straw drink and sundae (M and L) uses its own packaging on catalog / held / table, never the neutral cup; a finished cone has none  []
+PASS S3 size L uses "<id>@L", never the M pack; M (and no size) keeps M  {"M":"M.png","L":"L.png","noSize":"M.png","pmL":null,"pmM":"PM.png"}
+PASS S4 fallback on an isolated fixture: a missing product / stage / role / L pack -> null (stand-in) for that cell only; missing own empty packaging -> neutral cup; production untouched  {"gone":[null,null],"stage":null,"role":null,"L":null,"kosong":"gelas-netral-opak/table/kosong.png","goneK":"gelas-netral-opak/table/kosong.png"}
+PASS S6 production registry: 414 stage x role combinations, 411 resolve to their own file on disk with the product canvas, 3 cone 'habis' resolve to nothing; 137 stage cells  []
+PASS S7 own empty packaging beats the neutral cup  "own.png"
+PASS S8 registry integrity: 423 files, each referenced once and present, 423 PNGs on disk all referenced, keys are catalog products; 54 L cells are their own pictures (not M copies)  []
+PASS S5 a second pack cannot silently overwrite a stage; "revisi" allows a reviewed replacement  {"clash":"AssertionError: /tmp/m1-uC9ciN/art/submissions/m1/b/manifest.json: lemonade/table/sebagian already exists (add \"lemonade\" to \"revisi\" to replace it)"}
+PASS S9 runtime 404 of one stage picture: that drink falls back to the level-canvas stand-in, a drink whose picture loads draws its stage art  {"bad":[true,["canvas"]],"good":[true,["assets/item/konsumsi/ic-jasmine/table/sebagian.png"]],"failed":1}
+
+9/9 passed

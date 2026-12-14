@@ -305,3 +305,11 @@ c4111427d43aa7d2e0a9b698b33d6589de1e3a05160cb519d65da6e16fd66138  t1/jogja-bakpi
 d199316e8529d7f6b01ae2e4fe0f58f8259f937c3b55399a7c17ae1557f2afa0  t1/jogja-bakpia/idle-01.png
 b59b99429a82a8b36e23ef7474e4e3dd8dd9a6901ab776fc1b182004cedd4342  t1/jogja-bakpia/imagegen-location-plate.png
 27cf89ef71528c24601eee6b6b9a4836a0a8d8ccc530415f501ced879c56db9b  t1/jogja-bakpia/imagegen-pose-atlas.png
+8fdd66d214a284667b135d464960f46d2ffb9b12665a65a05e48009d59d7547a  t1/sabang-main-air/imagegen-location-plate.png
+295eb9238031efe35b471369fd2832b27ff838cf3a2df736d0c9da0693ce4bee  t1/sabang-main-air/imagegen-pose-atlas.png
+c7843ca6f602000cc9efee5f5be4f3509d66f883bcca257601d148f57b545fb9  t1/sabang-main-air/main-00.png
+2e0cbdca847608a66f95b51f76504a155e8b246c172fe88f25e48eee5c94f169  t1/sabang-main-air/main-01.png
+4c12b402c2f7e9615c80a51d7cb9cd2755b895b0e6f6f1e1843049526596eb62  t1/sabang-main-air/main-02.png
+6852d188152dae86a5e1bf0c09a529c5e623dc9f372a4ab250d1ce84d965dcd8  t1/sabang-main-air/main-03.png
+cef0fa3b1f19d2c5241cfa653c6a7572138ed9e2605c216bc2852cbdc3f67eed  t1/sabang-main-air/main-04.png
+344b302fe18eb618646835c14e787a1713a9d5a271c8c60f1adab2795a1f1d5e  t1/sabang-main-air/main-05.png

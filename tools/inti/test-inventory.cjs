@@ -239,6 +239,21 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
   ok('F5 no page errors / 404s on desktop', p.errs.length === 0, p.errs.slice(0, 5));
   report.desktopErrs = p.errs;
 
+  // ------------------------------------------------------------- G0. bag title contrast on every map (room + Mixue)
+  const g0 = {};
+  for (const map of ['mixue', 'room']) {
+    await travel(p, map); await p.evaluate(() => vEnd()); await p.waitForTimeout(300);
+    await p.evaluate(() => ZTasUI.buka()); await p.waitForTimeout(400);
+    g0[map] = await p.evaluate(() => {
+      const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+      const t = ZTasUI.el.querySelector('.zuTitle'), card = ZTasUI.el.querySelector('.tasCard'), fg = rgb(getComputedStyle(t).color);
+      const stops = (getComputedStyle(card).backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(rgb);
+      return { color: getComputedStyle(t).color, min: +Math.min(...stops.map(b => ratio(fg, b))).toFixed(2), stops: stops.length };
+    });
+    await p.evaluate(() => ZTasUI.tutup()); await p.waitForTimeout(200);
+  }
+  ok('G0 bag title "Tas Zila" readable on the cream card on every map: contrast >= 4.5:1 in Mixue and in the bedroom', g0.mixue.stops >= 2 && g0.mixue.min >= 4.5 && g0.room.min >= 4.5, g0);
   // ------------------------------------------------------------- G. inventory UI (desktop + A05 emulation)
   const ui = {};
   for (const [tag, vp, mobile] of [['desktop', { width: 1280, height: 800 }, false], ['a05-portrait', { width: 360, height: 800 }, true], ['a05-landscape', { width: 800, height: 360 }, true]]) {
@@ -337,8 +352,8 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
     const f = await page(browser, srv, { seni: mode, manifest: fx });
     await f.evaluate(() => { window.__bust = 0; const b = ZDekat.bust; ZDekat.bust = function () { window.__bust++; return b.apply(this, arguments); };
       window.__drawn = []; const d = CanvasRenderingContext2D.prototype.drawImage;
-      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (this.canvas.closest && this.canvas.closest('#zpPopup') && im && im.src) window.__drawn.push(im.src.split('/').pop()); return d.apply(this, arguments); };
-      const gi = ZItem.gambar; ZItem.gambar = function () { if (ZPopup.isOpen) window.__drawn.push('ITEM'); return gi.apply(this, arguments); }; });
+      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (!window.__inItem && this.canvas.closest && this.canvas.closest('#zpPopup') && im && im.src) window.__drawn.push(im.src.split('/').pop()); return d.apply(this, arguments); };
+      const gi = ZItem.gambar; ZItem.gambar = function () { if (ZPopup.isOpen) window.__drawn.push('ITEM'); window.__inItem = true; try { return gi.apply(this, arguments); } finally { window.__inItem = false; } }; });   // the item layer's own pictures (product / stage art) count as ITEM
     await f.waitForFunction(() => ZSeni.manifest && ZSeni.manifest.scenes, null, { timeout: 5000 });
     const r = await f.evaluate(() => ({ sedotan: ZSeni.boleh('konsumsi-sedotan'), kado: ZSeni.boleh('buka-kado') }));
     const t = await f.evaluate(() => ZTas.buat('mixue.lemonade', { size: 'M' }).uid);

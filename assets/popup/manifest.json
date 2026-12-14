@@ -1047,6 +1047,24 @@
               "ngaca-06.webp"
             ]
           }
+        },
+        "blue": {
+          "dir": "assets/popup/cermin-ngaca/blue/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "ngaca": [
+              "ngaca-00.webp",
+              "ngaca-01.webp",
+              "ngaca-02.webp",
+              "ngaca-03.webp",
+              "ngaca-04.webp",
+              "ngaca-05.webp",
+              "ngaca-06.webp"
+            ]
+          }
         }
       },
       "approved": false

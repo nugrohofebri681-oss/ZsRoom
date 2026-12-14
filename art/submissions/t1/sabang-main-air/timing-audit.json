@@ -1,0 +1,145 @@
+{
+  "canvas": [
+    960,
+    960
+  ],
+  "sourceAtlas": [
+    1536,
+    1024
+  ],
+  "sourceRegistration": [
+    {
+      "frame": "main-00.webp",
+      "rawBox": [
+        50,
+        12,
+        468,
+        500
+      ],
+      "rawHead": [
+        266.0,
+        31,
+        151.0
+      ],
+      "registeredHead": [
+        724,
+        120
+      ],
+      "scale": 2.32
+    },
+    {
+      "frame": "main-01.webp",
+      "rawBox": [
+        44,
+        9,
+        466,
+        497
+      ],
+      "rawHead": [
+        232.0,
+        28,
+        144.0
+      ],
+      "registeredHead": [
+        729,
+        118
+      ],
+      "scale": 2.433
+    },
+    {
+      "frame": "main-02.webp",
+      "rawBox": [
+        43,
+        10,
+        467,
+        496
+      ],
+      "rawHead": [
+        213.0,
+        30,
+        145.0
+      ],
+      "registeredHead": [
+        759,
+        119
+      ],
+      "scale": 2.417
+    },
+    {
+      "frame": "main-03.webp",
+      "rawBox": [
+        49,
+        11,
+        466,
+        497
+      ],
+      "rawHead": [
+        221.0,
+        29,
+        157.0
+      ],
+      "registeredHead": [
+        752,
+        119
+      ],
+      "scale": 2.232
+    },
+    {
+      "frame": "main-04.webp",
+      "rawBox": [
+        47,
+        12,
+        454,
+        499
+      ],
+      "rawHead": [
+        244.0,
+        31,
+        153.0
+      ],
+      "registeredHead": [
+        742,
+        120
+      ],
+      "scale": 2.29
+    },
+    {
+      "frame": "main-05.webp",
+      "rawBox": [
+        47,
+        9,
+        466,
+        498
+      ],
+      "rawHead": [
+        238.0,
+        28,
+        154.0
+      ],
+      "registeredHead": [
+        730,
+        118
+      ],
+      "scale": 2.275
+    }
+  ],
+  "clips": {
+    "idle": {
+      "ms": [
+        1800
+      ],
+      "ulang": true
+    },
+    "main": {
+      "ms": [
+        175,
+        170,
+        200,
+        255,
+        215,
+        395
+      ],
+      "kunci": 3
+    }
+  }
+}

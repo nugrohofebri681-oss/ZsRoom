@@ -1,0 +1,33 @@
+{
+  "zona": "sabang-iboih",
+  "status": "review-arah-visual",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "d93718fdbf583252218e9bfb9b86215246a91847",
+  "dunia": {
+    "w": 3200,
+    "h": 2000
+  },
+  "potongan": {
+    "x": 400,
+    "y": 100,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      860,
+      905
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "f33a58571b52ba92b85f9aac29c8295cdf9867605fc54547b0db5a7a3bc631e5",
+    "kontrak": "b9093ac898bed67e6e5d745f0ac9caec6ffea883707785cc01d8d55bd4573f74"
+  }
+}

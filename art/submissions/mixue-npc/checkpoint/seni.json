@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "status": "checkpoint-kontrak",
+  "background": "assets/mixue-hd/latar-a2-r2.webp",
+  "backgroundSha256": "7fbaabdb061b1e158c7c3e94297e4a37c1a322e1ce713dadb6f0dbfe23360c57",
+  "crop": {
+    "x": 390,
+    "y": 115,
+    "w": 630,
+    "h": 315
+  },
+  "pixelsChangedOnRecomposite": 0,
+  "role": "lossless-crop-of-existing-clean-counter",
+  "engineIntegration": false,
+  "pending": [
+    "anchor kaki staf",
+    "cue produk",
+    "titik duduk pelanggan",
+    "rute dan durasi pose"
+  ]
+}

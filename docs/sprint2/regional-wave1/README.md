@@ -48,3 +48,9 @@ K2 tetap mengikuti review pilot. Pakaian Bromo memiliki ID lokasi sendiri dan ja
 - Master studi GWK mencakup atlas asli dan empat komponen PNG transparan. Keempat komponen memiliki alpha terpisah dan hanya dipakai untuk review material dan siluet. [Master GWK](https://github.com/nugrohofebri681-oss/ZsRoom/tree/155c648e7bd405df74624e7abdae1bf359e3c7f4/sprint2/gwk-study)
 - Pilot B1 mencakup tujuh frame WebP q95. Tiga cue teguk, fitting popup dan pemuatan frame diuji pada desktop serta dua orientasi A05 emulasi. Jalur teknis kedai baru menunggu integrasi Claude. [Draft PR #171](https://github.com/nugrohofebri681-oss/ZsRoom/pull/171)
 - Sprite lock 63 file utuh. Regresi T1 pada cabang pilot lulus 15/15. Checkout arsip terpisah memverifikasi 331 checksum SHA-256. Status tahap ini adalah referensi/eksplorasi GWK dan pilot B1 untuk review. Kesiapan map dan performa fisik A05 menunggu blockout serta integrasi.
+
+## Pembanding dari renderer permainan
+
+Zila memakai sprite Original di Bedroom V2 dan Mixue R2. Kedua adegan direkam dari integrasi `3de8e75` pada desktop 1280 × 800 serta emulasi Galaxy A05 di portrait 360 × 800 dan landscape 800 × 360. Ukuran tujuan gambar sprite di kanvas sekitar 99 × 105 px pada enam tangkapan. Ukuran cetak di layar mengikuti framing dan skala CSS. Angka tersebut menjadi acuan pembanding sampai skala regional ditetapkan. [Desktop](benchmark-desktop.jpg) · [Emulasi A05](benchmark-a05.jpg) · [Data tangkapan](benchmark-renderer.json)
+
+Bedroom V2 memberi acuan cahaya hangat, tepi material yang lembut, dan detail yang terkumpul di sekitar furnitur. Mixue R2 memperlihatkan ruang publik yang terbaca melalui kontras antara jalur terbuka dan kumpulan objek. Pada portrait, sebagian konteks ruang keluar dari viewport. Jalur menuju plaza GWK dan petunjuk arah di koridor kapur perlu diuji pada posisi kamera yang berbeda setelah blockout tersedia.

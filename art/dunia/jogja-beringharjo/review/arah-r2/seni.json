@@ -1,0 +1,33 @@
+{
+  "zona": "jogja-beringharjo",
+  "status": "review-arah-visual-r2",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "299cd40",
+  "dunia": {
+    "w": 1600,
+    "h": 1200
+  },
+  "potongan": {
+    "x": 32,
+    "y": 176,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      800,
+      1040
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "0aea574929e7346e5ea21d92e78d53ddea4f24c2394d8632d9e5b247a723d7ae",
+    "kontrak": "c1718afc117eb17d64a8fb6c7ce094deaf6254c2181a236191c20e9e1ed7036e"
+  }
+}

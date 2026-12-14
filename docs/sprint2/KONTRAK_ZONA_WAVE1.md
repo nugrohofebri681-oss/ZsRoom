@@ -99,7 +99,24 @@ Kalau ada perbedaan antara dokumen ini dan JSON, **JSON yang berlaku**, karena J
   - Logo merek, papan nama toko asli dan wajah orang nyata tidak digambar.
 - **Tempat sakral:** hanya jalur publik. Tidak ada jual-beli di area ibadah. Pakaian NPC sopan.
 
-### 0.5 Paket PR
+### 0.5 Sampel arah gaya → master → integrasi
+
+1. **Sampel:** satu potongan 1536×1024 px pada 1 u = 1 px. Tulis koordinat dunia sudut kiri-atasnya di PR, misalnya `bali-gwk (932,2176)` untuk area kedatangan + Street Theatre.
+2. **Review (Claude):** `python3 tools/dunia/tinjau_sampel.py <sampel.png> <zona> <x0> <y0>` membuat empat lembar:
+   - garis kontrak di atas sampel;
+   - Zila 95 u (`docs/sprint2/kontrak/zila-95u.png`) di setiap titik interaksi;
+   - tampilan A05 portrait dan landscape dalam piksel ponsel asli.
+
+   Yang dinilai: perspektif sama dengan Bedroom V2 / Mixue, ukuran sprite, skala bangunan, cahaya, keterbacaan portrait.
+3. **Owner menyetujui sampel.** Setelah itu Codex melukis master utuh.
+4. **Integrasi (satu koordinator: Claude di `claude/p1_4-adegan-oyen`):**
+   - `potong_zona.py --cek`;
+   - uji `test-dunia` + `test-dunia-format` + regresi map lama;
+   - satu playable terpadu per zona yang masuk.
+
+   Zona berjalan independen: zona yang siap tidak menunggu zona lain.
+
+### 0.6 Paket PR
 
 - Satu zona per PR, Draft, base `claude/p1_4-adegan-oyen`.
 - Isi PR: `latar.png`, `oklusi/`, `atas/` dan `seni.json`.
@@ -109,7 +126,7 @@ Kalau ada perbedaan antara dokumen ini dan JSON, **JSON yang berlaku**, karena J
   - `zila-lock.txt` (intact, 63 file).
 - `approved:false` sampai owner menyetujui. Jangan merge ke main.
 
-### 0.6 Outfit lokasi
+### 0.7 Outfit lokasi
 
 - Awalan `bromo-*`, `bali-*`, `jogja-*`, `sabang-*`.
 - `bromo-blue` = windbreaker, bukan piyama K2.

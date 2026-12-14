@@ -50,5 +50,12 @@
   },
   "coffee-smoothie/kosong": {
     "editedPixels": 5894
+  },
+  "lemon-americano/sebagian": {
+    "fullAxisSlope": -0.15715,
+    "appliedStrawAxisSlope": -0.15715,
+    "originalRimY": 195,
+    "paintedTipRegistrationOffsetPx": -12.63,
+    "editedPixels": 58878
   }
 }

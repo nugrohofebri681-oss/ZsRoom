@@ -315,3 +315,12 @@ cef0fa3b1f19d2c5241cfa653c6a7572138ed9e2605c216bc2852cbdc3f67eed  t1/sabang-main
 344b302fe18eb618646835c14e787a1713a9d5a271c8c60f1adab2795a1f1d5e  t1/sabang-main-air/main-05.png
 0c9b2395bb44be14cd9d5d0e3662937513d9492b70d45eb1724b2a582da92019  m1/m1-final-lemon-americano/lemon-americano-imagegen-correction.png
 2cf5d3d3dcacb2fc4d1928b96d24fafe81c2292a3714c1b8a283d2bbc4140ac1  m1/m1-final-lemon-americano/lemon-americano-sebagian-r2-512.png
+9c8859d3294b1a2c3d0c001e796a95160bd469af85666b6cce03151ae21a25b6  sprint2/bromo-teh-manis/idle-00.png
+1d88bcde14f97668fdba62e35279db95e0cb6d7bb14ac8e0f6afdc2dd6d9e6e4  sprint2/bromo-teh-manis/idle-01.png
+14076c6efd50c2191774a85bac5f966fcc2f7f3d83838e02fca49a295305dc55  sprint2/bromo-teh-manis/imagegen-location-plate.png
+b8ce5643b22de893cef19779891fd0ca444d222e2b99fd397518cbb8dc7b01ea  sprint2/bromo-teh-manis/imagegen-pose-atlas.png
+24570c97d41eb3fe1aa8ed0a55defbdd14fe743171cca1cb18656a0726355d8a  sprint2/bromo-teh-manis/minum-00.png
+b4d0dc80e344d2946c6df5de43d6594d64eaabf23420543c6ef9f540af8a1ef3  sprint2/bromo-teh-manis/minum-01.png
+0af3515d16eada333494a0bb9d66ede0c9cec1fe83754304bfd2619642303abe  sprint2/bromo-teh-manis/minum-02.png
+3dffc807eb5c9afa0cd92306dd15087c28af553937bcc6b8c148deb46a0e16b1  sprint2/bromo-teh-manis/minum-03.png
+e01c85e3015d8d5fa21f0f72b55af2366d057f190bea7dbfb91a2bcf31d8c5f3  sprint2/bromo-teh-manis/minum-04.png

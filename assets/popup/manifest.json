@@ -2,6 +2,55 @@
   "note": "Popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §0: whole frames per clip, played by inti/adegan.js in the Oyen popup). Scenes stay 'review' until Claude's visual review; approved stays false until the owner reviews.",
   "approved": false,
   "scenes": {
+    "bromo-teh-manis": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 170,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex Sprint 2 B1 / Teh manis di kedai Bu Rini, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            190,
+            170,
+            340,
+            300,
+            360
+          ],
+          "kunci": 2,
+          "ubah": 700
+        }
+      },
+      "outfits": {
+        "bromo-maroon": {
+          "dir": "assets/popup/bromo-teh-manis/bromo-maroon/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp"
+            ]
+          }
+        }
+      }
+    },
     "minum-sedotan-gelas": {
       "status": "review",
       "issue": 116,

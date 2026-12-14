@@ -551,6 +551,57 @@
         }
       }
     },
+    "sabang-makan": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Sate dan teh hangat, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "makan": {
+          "ms": [
+            170,
+            150,
+            300,
+            230,
+            240,
+            370
+          ],
+          "kunci": 2,
+          "ubah": 620
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-makan/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "makan": [
+              "makan-00.webp",
+              "makan-01.webp",
+              "makan-02.webp",
+              "makan-03.webp",
+              "makan-04.webp",
+              "makan-05.webp"
+            ]
+          }
+        }
+      }
+    },
     "oyen-elus": {
       "status": "review",
       "issue": 110,

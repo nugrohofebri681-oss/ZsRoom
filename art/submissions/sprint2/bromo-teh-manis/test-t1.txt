@@ -1,0 +1,16 @@
+PASS T1 no art: the old drink card plays, no scene, no popup frame request
+PASS T2 kedai -> talk -> kelapa muda -> the scene in the Oyen popup (one <img>), 3 sips, heart, close; jajan marked; no old card
+PASS T3 Esc mid-sip: popup closes, the sip never counted, the map is free again
+PASS T4 es jeruk removed (fixture), kelapa present: es jeruk keeps the old card, never kelapa art
+PASS T5 beach = beach set: ZSeni.outfit() is casual on the beach (wardrobe original or blue), blue in the room; Pink art never plays on the beach
+PASS T6 players: review art never plays, the old card does
+PASS T8 es jeruk and teh hangat (real art #164/#165) each open their own scene with their own frames, 3 sips, then only "Udah dulu"
+PASS T9 per-scene fallback: teh removed (fixture), jeruk present -> teh hangat keeps the old card, never borrows jeruk
+PASS T10 shore without art: the shore talk ends as before (marked), no popup, no card, no frame request
+PASS T11 shore with art: after the real shore talk the main-air scene opens (one <img>), 2 rounds then only "Udah dulu", closes; shore marked
+PASS T12 owner gate closed (default, review mode, all art present): kedai and angkringan keep exactly their three old answers; no sate / bakpia scene
+PASS T13 sate (#166) in preview: 4th kedai answer, her own line, sabang-makan scene (real art), 3 bites then only "Udah dulu"; a second visit starts at 0; Esc mid-bite closes cleanly
+PASS T14 bakpia (#167) in preview: angkringan keeps its three answers + bakpia as 4th; old answer -> old "Istirahat di Jogja" card (no popup); bakpia -> jogja-bakpia/original, 3 bites, close
+PASS T15 owner switch on -> the sate choice opens its scene in review; players never get the 4th answer while the art is not approved
+PASS T7 no page errors / 404s
+15/15 PASS

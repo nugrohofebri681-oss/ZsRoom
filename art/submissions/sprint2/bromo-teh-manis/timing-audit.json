@@ -1,0 +1,165 @@
+{
+  "canvas": [
+    960,
+    960
+  ],
+  "sourceAtlas": [
+    1774,
+    887
+  ],
+  "sourceRegistration": [
+    {
+      "frame": "idle-00.webp",
+      "rawBox": [
+        12,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        233.0,
+        20,
+        164.0
+      ],
+      "registeredHead": [
+        731,
+        101
+      ],
+      "scale": 2.716
+    },
+    {
+      "frame": "idle-01.webp",
+      "rawBox": [
+        11,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        233.0,
+        21,
+        165.0
+      ],
+      "registeredHead": [
+        731,
+        101
+      ],
+      "scale": 2.7
+    },
+    {
+      "frame": "minum-00.webp",
+      "rawBox": [
+        12,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        234.0,
+        20,
+        164.5599999999995
+      ],
+      "registeredHead": [
+        732,
+        101
+      ],
+      "scale": 2.707
+    },
+    {
+      "frame": "minum-01.webp",
+      "rawBox": [
+        13,
+        7,
+        433,
+        436
+      ],
+      "rawHead": [
+        235.0,
+        21,
+        164.0
+      ],
+      "registeredHead": [
+        732,
+        101
+      ],
+      "scale": 2.716
+    },
+    {
+      "frame": "minum-02.webp",
+      "rawBox": [
+        12,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        234.0,
+        20,
+        163.0
+      ],
+      "registeredHead": [
+        732,
+        101
+      ],
+      "scale": 2.733
+    },
+    {
+      "frame": "minum-03.webp",
+      "rawBox": [
+        12,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        233.0,
+        21,
+        164.0
+      ],
+      "registeredHead": [
+        731,
+        101
+      ],
+      "scale": 2.716
+    },
+    {
+      "frame": "minum-04.webp",
+      "rawBox": [
+        12,
+        7,
+        432,
+        436
+      ],
+      "rawHead": [
+        234.0,
+        20,
+        164.0
+      ],
+      "registeredHead": [
+        732,
+        101
+      ],
+      "scale": 2.716
+    }
+  ],
+  "clips": {
+    "idle": {
+      "ms": [
+        1600,
+        140
+      ],
+      "ulang": true
+    },
+    "minum": {
+      "ms": [
+        190,
+        170,
+        340,
+        300,
+        360
+      ],
+      "kunci": 2,
+      "ubah": 700
+    }
+  }
+}

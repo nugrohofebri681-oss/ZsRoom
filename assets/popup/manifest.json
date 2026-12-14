@@ -1634,6 +1634,54 @@
           }
         }
       }
+    },
+    "sabang-main-air": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Main air di Sabang, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1800
+          ],
+          "ulang": true
+        },
+        "main": {
+          "ms": [
+            175,
+            170,
+            200,
+            255,
+            215,
+            395
+          ],
+          "kunci": 3
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-main-air/casual/",
+          "frames": {
+            "idle": [
+              "main-00.webp"
+            ],
+            "main": [
+              "main-00.webp",
+              "main-01.webp",
+              "main-02.webp",
+              "main-03.webp",
+              "main-04.webp",
+              "main-05.webp"
+            ]
+          }
+        }
+      }
     }
   }
 }

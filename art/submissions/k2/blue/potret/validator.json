@@ -1,0 +1,98 @@
+[
+  {
+    "expression": "netral",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "senang",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "ketawa",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "malu",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "iseng",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "kaget",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "ngantuk",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "expression": "kesal",
+    "originalFaceRowsExact": 329,
+    "runtime": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ]
+  }
+]

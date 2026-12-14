@@ -1,0 +1,13 @@
+{
+  "rupa": "bali-pemandu",
+  "tinggi": 100,
+  "pose": {},
+  "approved": false,
+  "sumber": {
+    "r1": "83992f746aeb84fff9ab6f9728c6646cd882d8422e0cbc8d723a06418d6cb4a6",
+    "poseR2": {
+      "filename": "exec-8468a61c-a97e-469c-ab74-bed00884a6aa.png",
+      "sha256": "7d5b9af825d9c0b2b7ec9e57baad9bee30b22b8f1c63a49609d2b6aea80868a9"
+    }
+  }
+}

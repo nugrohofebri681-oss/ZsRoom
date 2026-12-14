@@ -1,0 +1,34 @@
+{
+  "backgroundCommit": "3054d83b3ae812edadc44ada0bf04dd1d0b0c94c",
+  "backgroundPr": 177,
+  "backgroundSha256": "9d7545799ca07987d999e02072f0a5e355b758f4842ceb1b711c73922129a4cc",
+  "placements": [
+    {
+      "id": "satpam",
+      "x": 1680,
+      "y": 2120,
+      "facing": "down"
+    },
+    {
+      "id": "pedagang",
+      "x": 1080,
+      "y": 2460,
+      "facing": "down"
+    },
+    {
+      "id": "wisatawan",
+      "x": 1950,
+      "y": 2550,
+      "facing": "left"
+    },
+    {
+      "id": "pemandu",
+      "x": 1675,
+      "y": 2700,
+      "facing": "right"
+    }
+  ],
+  "cameraEvidence": "Static crop mockups. Original background, no changes to runtime.",
+  "motionEvidence": "Offline visual proof. Foot locking, turn transitions and gameplay are not certified.",
+  "sourceContract": "9b27c97:docs/sprint2/kontrak/bali-gwk.json"
+}

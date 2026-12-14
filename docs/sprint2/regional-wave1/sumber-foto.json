@@ -1,0 +1,86 @@
+{
+  "approved": false,
+  "date": "2026-12-14",
+  "referencesInspected": [
+    {
+      "name": "gwk7.jpeg",
+      "scope": "GWK",
+      "url": "https://github.com/Stevaniecl/Garuda-Wisnu-Kencana/blob/f49868fc7fe202d87656bce4a415dcdd1abb5992/belajar_html_tabel/gwk7.jpeg",
+      "mirror": "Stevaniecl/Garuda-Wisnu-Kencana",
+      "sha256": "962f16091ed76e9fc8375a8aacafb7216cf7a37f6d48bba241b69cfc4618d58a",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "gwk3.jpeg",
+      "scope": "GWK",
+      "url": "https://github.com/Stevaniecl/Garuda-Wisnu-Kencana/blob/f49868fc7fe202d87656bce4a415dcdd1abb5992/belajar_html_tabel/gwk3.jpeg",
+      "mirror": "Stevaniecl/Garuda-Wisnu-Kencana",
+      "sha256": "77509dd83fa6e2c869ee78237eccb4cdc10ad1b24477d35e708a4608465ab5cd",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "gwk2.jpeg",
+      "scope": "GWK",
+      "url": "https://github.com/Stevaniecl/Garuda-Wisnu-Kencana/blob/f49868fc7fe202d87656bce4a415dcdd1abb5992/belajar_html_tabel/gwk2.jpeg",
+      "mirror": "Stevaniecl/Garuda-Wisnu-Kencana",
+      "sha256": "a8bfff54866837189cc1e0e0ecd98393ee6b2a279a9a24786b75ded63969ac7d",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "te.jpg",
+      "scope": "Malioboro",
+      "url": "https://github.com/tatania14/malborkuy/blob/db4e441f2628469883cc42dfea76b4747120a03c/data/te.jpg",
+      "mirror": "tatania14/malborkuy",
+      "sha256": "752f639f3a9e1390ef6c97ab40221435049d4f238bdb22cc6a4cb0c12f318d14",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "pasar-beringharjo.jpg",
+      "scope": "Beringharjo",
+      "url": "https://github.com/bibyru/map-me/blob/4da9b749b560afee22f0cbae3b7b4ad283b83798/Sauce/Photos/1/44%23Pasar%20Beringharjo.jpg",
+      "mirror": "bibyru/map-me",
+      "sha256": "e12fd603182c1dd6f77d83550607a29f102bccdd35e1830602c2e2c5847c43bf",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "iboih-pantai.jpg",
+      "scope": "Iboih",
+      "url": "https://github.com/fazelmawlaa/ExploreSabang-PenaCompetition/blob/e8e4231475f013a54dc2d193f70a3e78697531bc/static/images/pantai-iboih.jpg",
+      "mirror": "fazelmawlaa/ExploreSabang-PenaCompetition",
+      "sha256": "47c0ddfee061a53f1cf2b49a6abc11ba04c70076831e87ff15fff1be89ac2e6c",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "iboih-alternatif.png",
+      "scope": "Iboih",
+      "url": "https://github.com/fazelmawlaa/ExploreSabang-PenaCompetition/blob/e8e4231475f013a54dc2d193f70a3e78697531bc/static/images/iboih.png",
+      "mirror": "fazelmawlaa/ExploreSabang-PenaCompetition",
+      "sha256": "d44a61c12ce33a9525a21900073c3674f60b0cd0bb8f292fd027fccb0d59c91d",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "pulau-rubiah.png",
+      "scope": "Rubiah",
+      "url": "https://github.com/izmahaerill/pariwisata-aceh/blob/615f1aa9737ac3b3905ccea2d6a9793633465296/public/images/pulau-rubiah.png",
+      "mirror": "izmahaerill/pariwisata-aceh",
+      "sha256": "6d9bde6d5874b3b79aa1ca9faed7a5fdebba813b2d4d5d629d4e2082dffda968",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "bromo-bromo1.jpg",
+      "scope": "Bentang Bromo",
+      "url": "https://github.com/Yudha-Rizky/Bromo-Tourism/blob/c8cab1ad072065abf3ccb9a7e0bd767cdc3cef26/images/bromo1.jpg",
+      "mirror": "Yudha-Rizky/Bromo-Tourism",
+      "sha256": "3db3fd6c8b89cd9d2377f9b7ea048c75622435fdc8e295905f1adccf8e3d8756",
+      "licenseStatus": "unverified; reference only"
+    },
+    {
+      "name": "bromo-image1.jpg",
+      "scope": "Bentang Bromo",
+      "url": "https://github.com/Yudha-Rizky/Bromo-Tourism/blob/c8cab1ad072065abf3ccb9a7e0bd767cdc3cef26/images/image1.jpg",
+      "mirror": "Yudha-Rizky/Bromo-Tourism",
+      "sha256": "c8b17e5a7902be2da7602fd21efdb7f596b32a0dea28e88a2fd1df206e1af493",
+      "licenseStatus": "unverified; reference only"
+    }
+  ]
+}

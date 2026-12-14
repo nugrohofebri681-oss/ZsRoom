@@ -1,0 +1,170 @@
+{
+  "brown-sugar-pearl": {
+    "catalog/kosong": {
+      "alphaBounds": [
+        150,
+        84,
+        361,
+        470
+      ],
+      "registered": [
+        150,
+        84,
+        361,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        24,
+        20,
+        40,
+        50
+      ],
+      "registered": [
+        24,
+        20,
+        40,
+        50
+      ],
+      "anchor": [
+        32,
+        41
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        24,
+        24,
+        40,
+        53
+      ],
+      "registered": [
+        24,
+        24,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "brown-sugar-pearl@L": {
+    "catalog/kosong": {
+      "alphaBounds": [
+        137,
+        36,
+        374,
+        470
+      ],
+      "registered": [
+        137,
+        36,
+        374,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        22,
+        16,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        16,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        39
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        23,
+        20,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        20,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "mocha-shake": {
+    "catalog/kosong": {
+      "alphaBounds": [
+        121,
+        52,
+        390,
+        470
+      ],
+      "registered": [
+        121,
+        52,
+        390,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        21,
+        17,
+        42,
+        50
+      ],
+      "registered": [
+        21,
+        17,
+        42,
+        50
+      ],
+      "anchor": [
+        32,
+        40
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        22,
+        22,
+        42,
+        53
+      ],
+      "registered": [
+        22,
+        22,
+        42,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  }
+}

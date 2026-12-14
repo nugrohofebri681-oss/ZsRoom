@@ -1,0 +1,184 @@
+{
+  "status": "review",
+  "approved": false,
+  "sumber": "Codex Wave 2 m1-s-kosong, issue #101",
+  "products": {
+    "brown-sugar-pearl": {
+      "catalog": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            150,
+            84,
+            361,
+            470
+          ]
+        }
+      },
+      "held": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            41
+          ],
+          "bbox": [
+            24,
+            20,
+            40,
+            50
+          ]
+        }
+      },
+      "table": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            24,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "brown-sugar-pearl@L": {
+      "catalog": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl@L/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            137,
+            36,
+            374,
+            470
+          ]
+        }
+      },
+      "held": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl@L/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            39
+          ],
+          "bbox": [
+            22,
+            16,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "kosong": {
+          "file": "assets/item/konsumsi/brown-sugar-pearl@L/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            20,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "mocha-shake": {
+      "catalog": {
+        "kosong": {
+          "file": "assets/item/konsumsi/mocha-shake/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            121,
+            52,
+            390,
+            470
+          ]
+        }
+      },
+      "held": {
+        "kosong": {
+          "file": "assets/item/konsumsi/mocha-shake/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            21,
+            17,
+            42,
+            50
+          ]
+        }
+      },
+      "table": {
+        "kosong": {
+          "file": "assets/item/konsumsi/mocha-shake/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            42,
+            53
+          ]
+        }
+      }
+    }
+  }
+}

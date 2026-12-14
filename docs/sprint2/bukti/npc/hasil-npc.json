@@ -1,0 +1,143 @@
+{
+ "N10 pasang_npc.py: atlas sah terpasang, kaki di luar pivot ditolak": {
+  "pass": true,
+  "info": {
+   "cekRc": 1,
+   "terpasang": 20
+  }
+ },
+ "N1 populasi per zona sesuai usulan #183 dan sama setelah reload": {
+  "pass": true,
+  "info": {
+   "bali-gwk": "7+13=20",
+   "jogja-malioboro": "3+19=22",
+   "jogja-beringharjo": "1+11=12",
+   "sabang-iboih": "3+8=11",
+   "bromo-penanjakan": "2+8=10",
+   "bromo-cemoro-lawang": "2+8=10"
+  }
+ },
+ "N2 rute di lantai sah; tidak berhenti di exit, pintu masuk, atau titik interaksi": {
+  "pass": true,
+  "info": []
+ },
+ "N3 tidak ada NPC kembar berdampingan": {
+  "pass": true,
+  "info": []
+ },
+ "N4 frame sprite nyata: baris = arah jalan, kolom jalan saat bergerak, menghadap Zila saat diajak bicara lalu lanjut; kaki di pivot": {
+  "pass": true,
+  "info": {
+   "walking": 90,
+   "walkCols": [
+    "5",
+    "2",
+    "3",
+    "4"
+   ],
+   "idle": 0,
+   "talk": {
+    "during": {
+     "frame": "1:1",
+     "hadap": "left",
+     "moved": 0
+    },
+    "after": {
+     "jalan": true,
+     "hadap": null,
+     "moved": true
+    }
+   },
+   "foot": {
+    "bar": [
+     20,
+     20,
+     20
+    ],
+    "body": [
+     220,
+     60,
+     60
+    ],
+    "frame": "0:0"
+   }
+  }
+ },
+ "N5 y-sort: di belakang toko tertutup bangunan, di depan menutupinya": {
+  "pass": true,
+  "info": {
+   "behind": [
+    236,
+    217,
+    184
+   ],
+   "front": [
+    200,
+    60,
+    200
+   ]
+  }
+ },
+ "N6 culling: hanya NPC di layar yang digambar; atlas dimuat saat masuk zona dan dilepas saat keluar": {
+  "pass": true,
+  "info": {
+   "drawn": 10,
+   "total": 20,
+   "atlasDimuat": 11,
+   "rupaZona": 11,
+   "setelahKeluar": 0,
+   "permintaan": 11
+  }
+ },
+ "N8 tidak ada NPC ganda setelah pindah zona dan reload": {
+  "pass": true,
+  "info": {
+   "after": {
+    "gwk": 20,
+    "list": 20,
+    "ids": 20
+   },
+   "reload": {
+    "gwk": 20,
+    "list": 20
+   }
+  }
+ },
+ "N7 mode pemain tanpa seni: tanpa bentuk placeholder, NPC bernama diam dengan sprite lama, kerumunan tidak tampil": {
+  "pass": true,
+  "info": {
+   "mode": "pemain",
+   "placeholder": 0,
+   "legacy": 240,
+   "still": true,
+   "frames": 0
+  }
+ },
+ "N9 performa A05 4x CPU, semua NPC beranimasi: median < 34 ms": {
+  "pass": true,
+  "info": {
+   "gwk-landscape": {
+    "median": 16.7,
+    "p95": 33.3,
+    "npc": 20,
+    "digambar": 11
+   },
+   "gwk-portrait": {
+    "median": 16.7,
+    "p95": 16.8,
+    "npc": 20,
+    "digambar": 8
+   },
+   "malioboro-landscape": {
+    "median": 16.7,
+    "p95": 33.3,
+    "npc": 22,
+    "digambar": 7
+   }
+  }
+ },
+ "N11 tanpa error halaman / request gagal": {
+  "pass": true,
+  "info": []
+ }
+}

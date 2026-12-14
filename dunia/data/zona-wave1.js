@@ -127,7 +127,7 @@ const ZDUNIA_ZONA = {
     ],
     entries: { gerbang: { x: 1700, y: 3040, dir: 'up' } },
     npcs: [
-      { id: 'pemandu', name: 'Bli Pemandu', warna: '#6d8fb3', route: [[900, 2700], [1700, 2720], [2300, 2700]], speed: 50,
+      { id: 'pemandu', name: 'Bli Pemandu', warna: '#6d8fb3', route: [[900, 2760], [1700, 2760], [2300, 2760]], speed: 50,
         lines: ['Selamat datang di GWK! Pertunjukan di Street Theatre, patungnya di plaza paling atas.', 'Lewat lorong tebing aja, nanti ketemu Lotus Pond.'] },
       { id: 'penari', name: 'Penari', warna: '#d4a03a', route: [[1560, 2460], [1600, 2460]], speed: 15, jeda: 2,
         lines: ['Om swastiastu! Nanti jam empat ada tari Kecak di amfiteater.'] },
@@ -202,7 +202,7 @@ const ZDUNIA_ZONA = {
         lines: ['Andong, Mbak? Keliling sampai Keraton.', 'Kudanya namanya Mawar, jinak kok.'] },
       { id: 'pejalan', name: 'Pejalan kaki', warna: '#9db3c9', route: [[1250, 300], [1250, 3800]], speed: 55,
         lines: ['Mau ke Beringharjo? Pintunya di sebelah kanan, sebelum benteng.'] },
-      { id: 'pelajar', name: 'Pelajar', warna: '#c9a96d', route: [[450, 3800], [450, 1400]], speed: 50,
+      { id: 'pelajar', name: 'Pelajar', warna: '#c9a96d', route: [[560, 3800], [560, 1400]], speed: 50,
         lines: ['Sore-sore paling enak di Titik Nol, Kak!'] },
     ],
   },
@@ -297,7 +297,7 @@ const ZDUNIA_ZONA = {
     npcs: [
       { id: 'perahu', name: 'Bang Perahu', warna: '#5f7f9a', route: [[1570, 560], [1570, 600]], speed: 10,
         lines: ['Ke Rubiah, Dek? Perahu kaca juga ada, bisa lihat karang dari atas.', 'Sepuluh menit aja nyeberangnya.'] },
-      { id: 'anak', name: 'Anak pantai', warna: '#d9a25f', route: [[300, 640], [1300, 640], [1300, 700], [300, 700]], speed: 70,
+      { id: 'anak', name: 'Anak pantai', warna: '#d9a25f', route: [[340, 640], [1300, 640], [1300, 700], [340, 700]], speed: 70,
         lines: ['Kak, tadi aku lihat penyu di dekat dermaga!'] },
       { id: 'tamu', name: 'Tamu homestay', warna: '#b58fc9', route: [[1700, 1250], [1700, 1570], [2600, 1570]], speed: 40,
         lines: ['Pagi-pagi airnya paling bening, coba deh besok.'] },
@@ -344,7 +344,7 @@ const ZDUNIA_ZONA = {
     ],
     entries: { gapura: { x: 2480, y: 1040, dir: 'left' }, jeep: { x: 760, y: 1250, dir: 'up' } },
     npcs: [
-      { id: 'sopir', name: 'Pak Sopir Jeep', warna: '#5a5a4a', route: [[450, 1250], [900, 1250]], speed: 35,
+      { id: 'sopir', name: 'Pak Sopir Jeep', warna: '#5a5a4a', route: [[250, 1260], [520, 1260]], speed: 35,
         lines: ['Penanjakan, Mbak? Berangkat subuh, biar dapat tempat di depan.', 'Jaketnya dobel ya, di atas dingin sekali.'] },
       { id: 'warga', name: 'Ibu Tengger', warna: '#8a5a6a', route: [[300, 1020], [1600, 1020]], speed: 30,
         lines: ['Monggo, Nak. Sarungnya dipakai begini biar hangat.'] },

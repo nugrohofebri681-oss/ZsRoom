@@ -190,7 +190,7 @@
  "D8 NPC berjalan dan berhenti saat diajak bicara": {
   "pass": true,
   "info": {
-   "moved": 3,
+   "moved": 7,
    "tid": "npc-anak",
    "said": "Anak pantai: Kak, tadi aku lihat penyu di dekat dermaga!",
    "waiting": true
@@ -200,7 +200,7 @@
   "pass": true,
   "info": {
    "medianMs": 16.7,
-   "p95Ms": 50,
+   "p95Ms": 33.3,
    "cam": {
     "cam": true,
     "camY": 1630,

@@ -1,0 +1,33 @@
+{
+  "zona": "bali-gwk",
+  "status": "review-arah-visual",
+  "approved": false,
+  "kontrakVersi": 2,
+  "basis": "d93718fdbf583252218e9bfb9b86215246a91847",
+  "dunia": {
+    "w": 3400,
+    "h": 3200
+  },
+  "potongan": {
+    "x": 970,
+    "y": 1840,
+    "w": 1536,
+    "h": 1024,
+    "skala": "1 u = 1 px"
+  },
+  "zila": {
+    "titikDunia": [
+      1620,
+      2445
+    ],
+    "outfit": "original",
+    "tinggiAlpha1x": 95,
+    "sumber": "ZV2.debugDraw"
+  },
+  "oklusi": {},
+  "preview": "Komposit statis dengan skala dari kontrak, di area yang sudah dilukis.",
+  "sha256": {
+    "latar.png": "9d7545799ca07987d999e02072f0a5e355b758f4842ceb1b711c73922129a4cc",
+    "kontrak": "620958b605c52d5603d33f716a94b0387dde2d7ac564c5f6b56fc6abda003c8d"
+  }
+}

@@ -1,0 +1,1778 @@
+{
+  "sumber": "Codex Wave 3 · Issue #101 · m1-tall-buah",
+  "status": "review",
+  "approved": false,
+  "products": {
+    "original-jasmine": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/original-jasmine/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            53,
+            379,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/original-jasmine/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            53,
+            379,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/original-jasmine/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            53,
+            379,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/original-jasmine/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/original-jasmine/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/original-jasmine/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/original-jasmine/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/original-jasmine/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/original-jasmine/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "lemonade": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemonade/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            144,
+            52,
+            367,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemonade/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            144,
+            52,
+            367,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemonade/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            144,
+            52,
+            367,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemonade/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            17,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemonade/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            17,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemonade/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            17,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemonade/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            22,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemonade/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            22,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemonade/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            22,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "lemon-jasmine": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-jasmine/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            137,
+            52,
+            375,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-jasmine/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            137,
+            52,
+            375,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-jasmine/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            137,
+            52,
+            375,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-jasmine/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-jasmine/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-jasmine/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-jasmine/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-jasmine/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-jasmine/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "lemon-black-tea": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-black-tea/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            132,
+            52,
+            380,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-black-tea/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            132,
+            52,
+            380,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-black-tea/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            132,
+            52,
+            380,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-black-tea/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-black-tea/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-black-tea/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-black-tea/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/lemon-black-tea/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/lemon-black-tea/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "peach-earl-grey": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-earl-grey/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            52,
+            377,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-earl-grey/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            52,
+            377,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-earl-grey/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            52,
+            377,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-earl-grey/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-earl-grey/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-earl-grey/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-earl-grey/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-earl-grey/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-earl-grey/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "peach-jasmine": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-jasmine/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            134,
+            52,
+            378,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-jasmine/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            134,
+            52,
+            378,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-jasmine/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            134,
+            52,
+            378,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-jasmine/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-jasmine/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-jasmine/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/peach-jasmine/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/peach-jasmine/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/peach-jasmine/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "grape-lemon": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-lemon/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            52,
+            379,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-lemon/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            52,
+            379,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-lemon/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            133,
+            52,
+            379,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-lemon/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-lemon/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-lemon/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-lemon/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-lemon/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-lemon/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "grape-jelly": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-jelly/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            370,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-jelly/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            370,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-jelly/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            370,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-jelly/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-jelly/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-jelly/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/grape-jelly/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/grape-jelly/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/grape-jelly/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "strawberry-peach-jasmine": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/strawberry-peach-jasmine/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "passion-jasmine": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/passion-jasmine/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            142,
+            52,
+            369,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/passion-jasmine/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            142,
+            52,
+            369,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/passion-jasmine/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            142,
+            52,
+            369,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/passion-jasmine/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            40,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/passion-jasmine/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            40,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/passion-jasmine/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            40,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/passion-jasmine/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/passion-jasmine/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/passion-jasmine/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            24,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    },
+    "hawaiian": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/hawaiian/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/hawaiian/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/hawaiian/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            141,
+            52,
+            371,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/hawaiian/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/hawaiian/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/hawaiian/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/hawaiian/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/hawaiian/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/hawaiian/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    }
+  }
+}

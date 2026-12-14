@@ -1,0 +1,42 @@
+{
+  "method": "ImageGen reference-conditioned painted state atlases and per-SKU alpha registration. Original full artwork remains canonical.",
+  "sourceCatalog": "kota/data/mixue-aset.js",
+  "mastersCommit": "ba41f6280bc2636bee0d30fb60c5ae2b04a733a9",
+  "groups": [
+    {
+      "source": "buah-a-imagegen.png",
+      "sha256": "ffa98faf0a83ef86d6de339d289a52f277d48c95bba6c4db57d2cdfc10978d27",
+      "rowOrder": [
+        "original-jasmine",
+        "lemonade",
+        "lemon-jasmine"
+      ]
+    },
+    {
+      "source": "buah-b-imagegen.png",
+      "sha256": "f70b9e351f8a2732d1de725449f3119b2f4f90bcdd784889bc4c45ada1638c8c",
+      "rowOrder": [
+        "lemon-black-tea",
+        "peach-earl-grey",
+        "peach-jasmine"
+      ]
+    },
+    {
+      "source": "buah-c-imagegen.png",
+      "sha256": "380c692f7a49942867cc26f17b7bd182d5e4d03d3ce409a3ec38d597a515a571",
+      "rowOrder": [
+        "grape-lemon",
+        "grape-jelly",
+        "strawberry-peach-jasmine"
+      ]
+    },
+    {
+      "source": "buah-d-imagegen.png",
+      "sha256": "cca65813d3fd99f717e8de333e5eb010c1b3e1ef457f5e3fcc9feb0a945a67c3",
+      "rowOrder": [
+        "passion-jasmine",
+        "hawaiian"
+      ]
+    }
+  ]
+}

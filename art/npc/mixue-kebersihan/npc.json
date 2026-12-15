@@ -1,0 +1,34 @@
+{
+  "rupa": "mixue-kebersihan",
+  "tinggi": 97,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "left"
+      },
+      {
+        "baris": 5,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-b855f0f6-077d-4058-b5e4-fbbc698aa87f.png",
+    "sha256": "782ae330e5e65ce93a3254300d619fed89458ca28e19987837072e01d4f4af6e"
+  }
+}

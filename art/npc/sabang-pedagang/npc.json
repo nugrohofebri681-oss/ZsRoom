@@ -1,0 +1,19 @@
+{
+  "rupa": "sabang-pedagang",
+  "tinggi": 95,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-af069ac7-6db5-4fb8-9107-cf4228408ec9.png",
+    "sha256": "321e829eab376d9e1af33aa72418c0779ce1c86a8a3be49c47b96a50c759cc5a"
+  }
+}

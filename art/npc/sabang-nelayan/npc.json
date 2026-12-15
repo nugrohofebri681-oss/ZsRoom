@@ -1,0 +1,19 @@
+{
+  "rupa": "sabang-nelayan",
+  "tinggi": 100,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-eca92894-f034-4922-927c-42158bd86183.png",
+    "sha256": "89f1d57c9212c5273466bbc7451d3fd10fced3e927b9ed767cb2c4680c7c4337"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "sektor": [
+    {
+      "sektor": "pen-deck",
+      "sumber": "exec-a45be673-00b5-47bc-bd6b-e33e7104e887.png",
+      "sha256": "451a1d80ea589e106527bd25cc3ff677d61655afdbb3fdd2b3c986c68ca488c0",
+      "rectangle": [
+        232,
+        422,
+        1768,
+        1174
+      ],
+      "edge": [
+        115,
+        100,
+        115,
+        100
+      ]
+    },
+    {
+      "sektor": "pen-access",
+      "sumber": "exec-5da94c02-6a10-49b6-97cf-15aa72981c26.png",
+      "sha256": "dd350972486d836de3ee2c82836d5c75cbde815bc8e57f8a6ae309a9e802e56f",
+      "rectangle": [
+        232,
+        850,
+        1768,
+        1874
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    }
+  ],
+  "cek-detail": [
+    {
+      "crop": [
+        710,
+        1080,
+        1310,
+        1480
+      ],
+      "sebelum": 11.176,
+      "sesudah": 19.006
+    },
+    {
+      "crop": [
+        380,
+        540,
+        980,
+        940
+      ],
+      "sebelum": 9.183,
+      "sesudah": 24.6
+    },
+    {
+      "reference": "Bedroom V2",
+      "crop": [
+        310,
+        500,
+        910,
+        900
+      ],
+      "detail": 19.899
+    },
+    {
+      "reference": "Mixue R2",
+      "crop": [
+        400,
+        120,
+        1000,
+        520
+      ],
+      "detail": 22.14
+    }
+  ],
+  "metrik": "Mean absolute Laplacian luminance pada crop berukuran sama. Indikator, bukan penilaian artistik."
+}

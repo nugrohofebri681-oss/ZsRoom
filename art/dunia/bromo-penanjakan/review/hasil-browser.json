@@ -1,0 +1,196 @@
+{
+  "basis": "2c94ec1",
+  "note": "Bukti mekanis flood fill dan framing memakai geometry proposal in-memory, tanpa perubahan source. Penempatan awal tiap screenshot merupakan titik uji fixture.",
+  "viewport": {
+    "desktop": {
+      "zona": {
+        "baseline": {
+          "cells": 16611,
+          "spots": [
+            {
+              "id": "sunrise",
+              "at": {
+                "x": 996,
+                "y": 612,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "foto",
+              "at": {
+                "x": 1536,
+                "y": 660,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "warung",
+              "at": {
+                "x": 768,
+                "y": 1416,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "bangku",
+              "at": {
+                "x": 1332,
+                "y": 1008,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "tangga",
+              "at": {
+                "x": 996,
+                "y": 1668,
+                "dir": "up"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "pulang",
+              "walk": false,
+              "at": {
+                "x": 996,
+                "y": 2160,
+                "dir": "down"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "parkir",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "fotografer",
+              "route": true
+            },
+            {
+              "id": "pendaki",
+              "route": true
+            }
+          ]
+        },
+        "proposed": {
+          "cells": 17205,
+          "spots": [
+            {
+              "id": "sunrise",
+              "at": {
+                "x": 996,
+                "y": 612,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "foto",
+              "at": {
+                "x": 1536,
+                "y": 660,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "warung",
+              "at": {
+                "x": 768,
+                "y": 1416,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "bangku",
+              "at": {
+                "x": 1332,
+                "y": 1008,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "tangga",
+              "at": {
+                "x": 996,
+                "y": 1668,
+                "dir": "up"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "pulang",
+              "walk": false,
+              "at": {
+                "x": 996,
+                "y": 2160,
+                "dir": "down"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "parkir",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "fotografer",
+              "route": true
+            },
+            {
+              "id": "pendaki",
+              "route": true
+            }
+          ]
+        },
+        "jalan-warung": {
+          "start": [
+            1000,
+            1295
+          ],
+          "end": [
+            734.185,
+            1295
+          ],
+          "clear": true,
+          "crossed": true
+        },
+        "jalan-bangku": {
+          "start": [
+            1000,
+            1295
+          ],
+          "end": [
+            1370.314999999996,
+            1295
+          ],
+          "clear": true,
+          "crossed": true
+        },
+        "celah": true,
+        "warung": true,
+        "bangku": true
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "zona": {
+        "celah": true
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "zona": {
+        "celah": true
+      },
+      "errors": []
+    }
+  }
+}

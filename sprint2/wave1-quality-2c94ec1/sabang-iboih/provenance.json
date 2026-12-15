@@ -1,0 +1,142 @@
+{
+  "sektor": [
+    {
+      "sektor": "iboih-dock",
+      "sumber": "exec-4883ac9f-5724-405c-b5e4-2b123741a346.png",
+      "sha256": "7f89df9053647304081fbebe2b0f7fef3e37f9f52db21da48ce62755d3d498fb",
+      "rectangle": [
+        844,
+        145,
+        2380,
+        1169
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "iboih-kedai",
+      "sumber": "exec-5f096d37-e7e0-42da-9e37-d1e0bbf0e739.png",
+      "sha256": "624856d35c9f391dcfe80def970ad0a2674ed21639b8d23fd55f69374c013c7f",
+      "rectangle": [
+        110,
+        300,
+        1646,
+        1324
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "iboih-timur",
+      "sumber": "exec-b0d1692c-c662-4760-a979-253200b14d28.png",
+      "sha256": "0270b0fe96918cb0cafcf94e4ff2c456f1bfdd9e8f3146f5f50913fdaf7f3281",
+      "rectangle": [
+        1664,
+        380,
+        3200,
+        1404
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "iboih-homestay",
+      "sumber": "exec-11d21ce1-0cfb-4161-b742-45e98454032e.png",
+      "sha256": "1a1ccc26f138299f32816a301e506dd48e020e5c0b38bd1ae47772da012d7b60",
+      "rectangle": [
+        360,
+        976,
+        1896,
+        2000
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "iboih-homestay-timur",
+      "sumber": "exec-ae27e117-d149-44be-991e-fe88d8569c8c.png",
+      "sha256": "954743d4589cdab34e0fdf373f21e57373256cd74a2d2191f3c1e27070822f6c",
+      "rectangle": [
+        1664,
+        976,
+        3200,
+        2000
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    }
+  ],
+  "cek-detail": [
+    {
+      "crop": [
+        1300,
+        350,
+        1900,
+        750
+      ],
+      "sebelum": 9.865,
+      "sesudah": 29.685
+    },
+    {
+      "crop": [
+        700,
+        600,
+        1300,
+        1000
+      ],
+      "sebelum": 9.391,
+      "sesudah": 29.745
+    },
+    {
+      "crop": [
+        650,
+        1420,
+        1250,
+        1820
+      ],
+      "sebelum": 9.9,
+      "sesudah": 33.065
+    },
+    {
+      "reference": "Bedroom V2",
+      "crop": [
+        310,
+        500,
+        910,
+        900
+      ],
+      "detail": 19.899
+    },
+    {
+      "reference": "Mixue R2",
+      "crop": [
+        400,
+        120,
+        1000,
+        520
+      ],
+      "detail": 22.14
+    }
+  ],
+  "metrik": "Mean absolute Laplacian luminance pada crop berukuran sama. Indikator, bukan penilaian artistik."
+}

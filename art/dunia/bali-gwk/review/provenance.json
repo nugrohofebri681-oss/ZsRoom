@@ -1,0 +1,244 @@
+{
+  "sektor": [
+    {
+      "sektor": "gwk-kebun",
+      "sumber": "exec-07aad8a6-ff4a-4a80-b7ec-7735c6e45d8b.png",
+      "sha256": "615b2f1848af3c7d2b282c59c3ce762b572992d4a423f6d9366fdf2fd229ef1d",
+      "rectangle": [
+        0,
+        210,
+        1536,
+        1234
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-lotus-barat",
+      "sumber": "exec-5b23a2df-7584-44fb-8132-4445f5e13c67.png",
+      "sha256": "1369f99a23cb6d6f2774f9b495df589476bc1764f44ff922c5e370d7515462b9",
+      "rectangle": [
+        0,
+        730,
+        1536,
+        1754
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-lotus-timur",
+      "sumber": "exec-a350fbf5-156e-47c7-9daa-cde0384e53df.png",
+      "sha256": "c36265b3a3de107d4575cec58c949a57385df5efbd222dd1763f172af54d89de",
+      "rectangle": [
+        1864,
+        690,
+        3400,
+        1714
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-lotus-tengah",
+      "sumber": "exec-127a1491-6e70-43d7-aad1-08c69a95a1cb.png",
+      "sha256": "582aa305bf1526c78569f55b4d8c5bfa970326d22c960438d1d54b74d90b5c5d",
+      "rectangle": [
+        932,
+        830,
+        2468,
+        1854
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-bawah-barat",
+      "sumber": "exec-f8d8f32e-a45b-432a-a98b-01021b9f7366.png",
+      "sha256": "b997afdc0ec78c22be36abd1976e5d7e1625ea2b2560ef9b04b0971d1bbedb38",
+      "rectangle": [
+        0,
+        2100,
+        1536,
+        3124
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-bawah-timur",
+      "sumber": "exec-0587712f-f4b9-491e-a2ee-4338cfbb8823.png",
+      "sha256": "c82f24df7cd1168648fa99d5f2e1d135dfde6f3a6c0222555a16bd273badccae",
+      "rectangle": [
+        1864,
+        2100,
+        3400,
+        3124
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "gwk-kedatangan",
+      "sumber": "exec-836e2ec7-f120-4aef-93cf-f2313cbf829c.png",
+      "sha256": "668b9f24515b52e2a27b0847c73eb5246a29e4d2ec6f1bca0bdc845ab890d055",
+      "rectangle": [
+        1085,
+        2423,
+        2132,
+        3200
+      ],
+      "edge": [
+        95,
+        95,
+        80,
+        0
+      ]
+    },
+    {
+      "sektor": "gwk-monumen",
+      "sumber": "exec-043c9583-dd93-4228-8eb3-c9daadad7f5e.png",
+      "sha256": "8c85b3b392cfcf046e55df4fae04d5837dccbccee5f448b7142aa8cb44f8bde8",
+      "rectangle": [
+        932,
+        0,
+        2468,
+        1024
+      ],
+      "edge": [
+        108,
+        0,
+        108,
+        104
+      ]
+    },
+    {
+      "sektor": "gwk-akses",
+      "sumber": "exec-ffc3bb70-3de2-4292-97fb-da58c6a775c8.png",
+      "sha256": "497ded0aca300113399e85e9c385386b1be737b1dbb2fe09ae9f549852e5f77e",
+      "rectangle": [
+        932,
+        1450,
+        2468,
+        2474
+      ],
+      "edge": [
+        120,
+        74,
+        120,
+        38
+      ]
+    },
+    {
+      "sektor": "gwk-sign-west",
+      "sumber": "exec-d8f4fa48-83bc-412e-8073-5ae77bb6d0e8.png",
+      "sha256": "47359628b5f69c44c89d5840949f4360d7231ec59cb5e7f7bb753a3c0e8cd3d4",
+      "rectangle": [
+        820,
+        2850,
+        1086,
+        3057
+      ],
+      "edge": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "sektor": "gwk-sign-east",
+      "sumber": "exec-0d20a842-620d-45ca-9e7d-0a79a624a63d.png",
+      "sha256": "597621e45701370a80886741b95b7fc43d5909aaab62dce8c38de67348e9c33b",
+      "rectangle": [
+        2354,
+        2826,
+        2944,
+        3084
+      ],
+      "edge": [
+        35,
+        35,
+        35,
+        35
+      ]
+    }
+  ],
+  "cek-detail": [
+    {
+      "crop": [
+        1350,
+        1780,
+        1950,
+        2180
+      ],
+      "sebelum": 8.22,
+      "sesudah": 16.88
+    },
+    {
+      "crop": [
+        1420,
+        20,
+        2020,
+        420
+      ],
+      "sebelum": 8.012,
+      "sesudah": 44.114
+    },
+    {
+      "crop": [
+        2320,
+        2400,
+        2920,
+        2800
+      ],
+      "sebelum": 6.444,
+      "sesudah": 27.853
+    },
+    {
+      "reference": "Bedroom V2",
+      "crop": [
+        310,
+        500,
+        910,
+        900
+      ],
+      "detail": 19.899
+    },
+    {
+      "reference": "Mixue R2",
+      "crop": [
+        400,
+        120,
+        1000,
+        520
+      ],
+      "detail": 22.14
+    }
+  ],
+  "metrik": "Mean absolute Laplacian luminance pada crop berukuran sama. Indikator, bukan penilaian artistik."
+}

@@ -1,0 +1,402 @@
+{
+  "basis": "2c94ec1",
+  "note": "Bukti mekanis flood fill dan framing memakai geometry proposal in-memory, tanpa perubahan source. Penempatan awal tiap screenshot merupakan titik uji fixture.",
+  "viewport": {
+    "desktop": {
+      "zona": {
+        "baseline": {
+          "cells": 18883,
+          "spots": [
+            {
+              "id": "loket",
+              "at": {
+                "x": 1704,
+                "y": 2928,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "tari",
+              "at": {
+                "x": 1692,
+                "y": 2532,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "suvenir",
+              "at": {
+                "x": 300,
+                "y": 2460,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "ukiran",
+              "at": {
+                "x": 1044,
+                "y": 2904,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "kedai",
+              "at": {
+                "x": 3048,
+                "y": 2484,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "meja",
+              "at": {
+                "x": 3012,
+                "y": 2676,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "tebing",
+              "at": null
+            },
+            {
+              "id": "lotus",
+              "at": null
+            },
+            {
+              "id": "foto-lotus",
+              "at": null
+            },
+            {
+              "id": "amfiteater",
+              "at": null
+            },
+            {
+              "id": "garuda",
+              "at": null
+            },
+            {
+              "id": "bale",
+              "at": null
+            },
+            {
+              "id": "foto-indraloka",
+              "at": null
+            },
+            {
+              "id": "wisnu",
+              "at": null
+            },
+            {
+              "id": "foto-wisnu",
+              "at": null
+            }
+          ],
+          "exits": [
+            {
+              "id": "parkir",
+              "walk": false,
+              "at": {
+                "x": 1704,
+                "y": 3096,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "uluwatu",
+              "walk": false,
+              "at": {
+                "x": 2364,
+                "y": 3024,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "pandawa",
+              "walk": false,
+              "at": {
+                "x": 2544,
+                "y": 3024,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "kuta",
+              "walk": false,
+              "at": {
+                "x": 1032,
+                "y": 3024,
+                "dir": "left"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "gerbang",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "pemandu",
+              "route": true
+            },
+            {
+              "id": "penari",
+              "route": true
+            },
+            {
+              "id": "pedagang",
+              "route": true
+            },
+            {
+              "id": "wisatawan",
+              "route": true
+            },
+            {
+              "id": "keluarga",
+              "route": true
+            },
+            {
+              "id": "fotografer",
+              "route": true
+            },
+            {
+              "id": "satpam",
+              "route": true
+            }
+          ]
+        },
+        "proposed": {
+          "cells": 34348,
+          "spots": [
+            {
+              "id": "loket",
+              "at": {
+                "x": 1704,
+                "y": 2928,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "tari",
+              "at": {
+                "x": 1692,
+                "y": 2532,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "suvenir",
+              "at": {
+                "x": 300,
+                "y": 2460,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "ukiran",
+              "at": {
+                "x": 1044,
+                "y": 2904,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "kedai",
+              "at": {
+                "x": 3048,
+                "y": 2484,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "meja",
+              "at": {
+                "x": 3012,
+                "y": 2676,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "tebing",
+              "at": {
+                "x": 1704,
+                "y": 1824,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "lotus",
+              "at": {
+                "x": 1584,
+                "y": 1476,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "foto-lotus",
+              "at": {
+                "x": 2040,
+                "y": 1440,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "amfiteater",
+              "at": {
+                "x": 696,
+                "y": 1380,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "garuda",
+              "at": {
+                "x": 2856,
+                "y": 1332,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "bale",
+              "at": {
+                "x": 624,
+                "y": 816,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "foto-indraloka",
+              "at": {
+                "x": 876,
+                "y": 660,
+                "dir": "left"
+              }
+            },
+            {
+              "id": "wisnu",
+              "at": {
+                "x": 1332,
+                "y": 924,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "foto-wisnu",
+              "at": {
+                "x": 2136,
+                "y": 1032,
+                "dir": "up"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "parkir",
+              "walk": false,
+              "at": {
+                "x": 1704,
+                "y": 3096,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "uluwatu",
+              "walk": false,
+              "at": {
+                "x": 2364,
+                "y": 3024,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "pandawa",
+              "walk": false,
+              "at": {
+                "x": 2544,
+                "y": 3012,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "kuta",
+              "walk": false,
+              "at": {
+                "x": 1032,
+                "y": 3024,
+                "dir": "left"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "gerbang",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "pemandu",
+              "route": true
+            },
+            {
+              "id": "penari",
+              "route": true
+            },
+            {
+              "id": "pedagang",
+              "route": true
+            },
+            {
+              "id": "wisatawan",
+              "route": true
+            },
+            {
+              "id": "keluarga",
+              "route": true
+            },
+            {
+              "id": "fotografer",
+              "route": true
+            },
+            {
+              "id": "satpam",
+              "route": true
+            }
+          ]
+        },
+        "jalanBordes": {
+          "mulai": [
+            1650,
+            2155
+          ],
+          "akhir": [
+            1650,
+            1914.837
+          ],
+          "lewat": true
+        },
+        "bordes": true,
+        "wisnu": true,
+        "lotus": true,
+        "kios": true
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "zona": {
+        "bordes": true
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "zona": {
+        "bordes": true
+      },
+      "errors": []
+    }
+  }
+}

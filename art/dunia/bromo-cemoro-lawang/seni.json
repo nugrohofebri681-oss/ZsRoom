@@ -1,0 +1,24 @@
+{
+  "zona": "bromo-cemoro-lawang",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "warung-teh": 924,
+    "homestay-1": 920,
+    "homestay-2": 920,
+    "toko-jaket-syal": 924,
+    "jeep-1": 1504,
+    "jeep-2": 1668
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    1536,
+    1024
+  ],
+  "masterWorld": [
+    2800,
+    1800
+  ],
+  "sourceSha256": "6eea2602443c7efe0f250e7e916bec0e7519cc3bad1493c7c0a899f10f77b15b",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

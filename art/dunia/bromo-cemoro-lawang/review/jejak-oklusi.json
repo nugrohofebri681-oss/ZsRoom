@@ -1,0 +1,12 @@
+{
+ "referenceSize":[675,450],
+ "notes":"Jalan desa membentang barat–timur, dengan batas kebun dan tempat parkir terbaca. Mobil di gambar adalah jeep parkir. Cabang menuju kaldera melengkung, sedangkan walk kontrak lebih lebar. Bangunan dan base jeep perlu diselaraskan dengan spot serta collision sebelum runtime diaktifkan.",
+ "layers":{
+  "warung-teh":{"poly":[[[22,183],[34,142],[128,138],[135,177],[132,226],[28,231],[22,225]]]},
+  "homestay-1":{"poly":[[[137,177],[170,139],[197,123],[234,144],[266,172],[262,229],[146,230],[143,196]]]},
+  "homestay-2":{"poly":[[[264,178],[304,136],[320,125],[357,146],[383,175],[379,230],[273,230],[273,196]]]},
+  "toko-jaket-syal":{"poly":[[[567,180],[578,149],[657,147],[671,174],[667,225],[575,231],[574,188]]]},
+  "jeep-1":{"poly":[[[51,357],[59,333],[67,325],[103,325],[116,341],[131,346],[136,363],[131,374],[64,376],[51,369]]]},
+  "jeep-2":{"poly":[[[150,388],[167,361],[176,356],[211,356],[226,376],[240,380],[247,395],[241,409],[175,417],[160,413]]]}
+ }
+}

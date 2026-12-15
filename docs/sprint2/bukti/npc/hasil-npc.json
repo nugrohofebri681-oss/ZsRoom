@@ -31,10 +31,10 @@
   "info": {
    "walking": 90,
    "walkCols": [
+    "3",
     "4",
     "1",
-    "2",
-    "3"
+    "2"
    ],
    "idle": 0,
    "talk": {
@@ -44,7 +44,7 @@
      "moved": 0
     },
     "after": {
-     "jalan": true,
+     "jalan": false,
      "hadap": null,
      "moved": true
     }
@@ -56,11 +56,11 @@
      20
     ],
     "body": [
-     220,
      60,
+     200,
      60
     ],
-    "frame": "0:0"
+    "frame": "1:0"
    }
   }
  },
@@ -68,9 +68,9 @@
   "pass": true,
   "info": {
    "behind": [
-    236,
-    217,
-    184
+    237,
+    191,
+    150
    ],
    "front": [
     200,
@@ -82,7 +82,7 @@
  "N6 culling: hanya NPC di layar yang digambar; atlas dimuat saat masuk zona dan dilepas saat keluar": {
   "pass": true,
   "info": {
-   "drawn": 10,
+   "drawn": 7,
    "total": 20,
    "atlasDimuat": 11,
    "rupaZona": 11,
@@ -109,7 +109,7 @@
   "info": {
    "mode": "pemain",
    "placeholder": 0,
-   "legacy": 240,
+   "legacy": 120,
    "still": true,
    "frames": 0
   }
@@ -141,17 +141,24 @@
     ],
     "loaded": [
      "bali-pemandu",
+     "bali-penari",
      "bali-pedagang",
      "wisatawan-a",
-     "petugas"
+     "keluarga-ibu",
+     "wisatawan-b",
+     "petugas",
+     "wisatawan-c",
+     "keluarga-ayah",
+     "anak",
+     "lansia"
     ]
    },
    "a05-portrait": {
     "drawn": {
-     "satpam": "0:1",
-     "pedagang": "4:2",
-     "pemandu": "0:1",
-     "wisatawan": "0:1"
+     "satpam": "0:0",
+     "pedagang": "4:1",
+     "pemandu": "0:0",
+     "wisatawan": "0:0"
     },
     "langkah": 10.3,
     "changes": 29,
@@ -163,16 +170,23 @@
      "idleLeft": "[[1,0],[1,1]]"
     },
     "sellerFrames": [
+     "4:0",
      "4:1",
      "4:2",
-     "4:3",
-     "4:0"
+     "4:3"
     ],
     "loaded": [
      "bali-pemandu",
+     "bali-penari",
      "bali-pedagang",
      "wisatawan-a",
-     "petugas"
+     "keluarga-ibu",
+     "wisatawan-b",
+     "petugas",
+     "wisatawan-c",
+     "keluarga-ayah",
+     "anak",
+     "lansia"
     ]
    },
    "a05-landscape": {
@@ -199,13 +213,20 @@
     ],
     "loaded": [
      "bali-pemandu",
+     "bali-penari",
      "bali-pedagang",
      "wisatawan-a",
-     "petugas"
+     "keluarga-ibu",
+     "wisatawan-b",
+     "petugas",
+     "wisatawan-c",
+     "keluarga-ayah",
+     "anak",
+     "lansia"
     ],
     "perf": {
-     "median": 16.7,
-     "p95": 33.4
+     "median": 33.3,
+     "p95": 50
     }
    }
   }
@@ -214,182 +235,224 @@
   "npc": 22,
   "digambar": 7,
   "salinan": 10,
-  "mb": 27.4,
-  "median": 0.9,
-  "p90": 1.6,
+  "mb": 13.5,
+  "frameDenganNpc": 16.7,
+  "frameTanpaNpc": 13.7,
+  "perNpc": 0.43,
+  "median": 33.3,
+  "p95": 33.4,
   "atlasBerbeda": 10
  },
- "N14 kepadatan Malioboro dengan 10 atlas berbeda (tanpa berbagi): 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU update+render p90 < 8 ms": {
+ "N14 kepadatan Malioboro dengan 10 atlas nyata berbeda: 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU interval frame median < 34 ms": {
   "pass": true,
   "info": {
    "npc": 22,
    "digambar": 7,
    "salinan": 10,
-   "mb": 27.4,
-   "median": 0.9,
-   "p90": 1.6,
+   "mb": 13.5,
+   "frameDenganNpc": 16.7,
+   "frameTanpaNpc": 13.7,
+   "perNpc": 0.43,
+   "median": 33.3,
+   "p95": 33.4,
    "atlasBerbeda": 10
   }
  },
  "travel": [
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   },
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   },
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   },
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   },
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   },
   {
    "gwk": {
-    "aset": 4,
-    "salinan": 4,
-    "mb": 11.2,
-    "heap": 11.3
+    "aset": 11,
+    "salinan": 11,
+    "mb": 14.9,
+    "heap": 9.5,
+    "file": 11
    },
    "kamar": 0,
    "mixue": {
-    "aset": 0,
-    "salinan": 0
+    "aset": 7,
+    "salinan": 7,
+    "mb": 22,
+    "file": 7
    }
   }
  ],
- "N13 travel berulang GWK -> kamar -> Mixue x6: 4 salinan atlas di GWK, 0 di kamar dan Mixue, tidak menumpuk (tanpa kebocoran cache)": {
+ "N13 travel berulang GWK -> kamar -> Mixue x6 (atlas nyata): 1 salinan per file atlas di GWK dan Mixue, 0 di kamar, tidak menumpuk (tanpa kebocoran cache)": {
   "pass": true,
   "info": [
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    },
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    },
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    },
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    },
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    },
    {
     "gwk": {
-     "aset": 4,
-     "salinan": 4,
-     "mb": 11.2,
-     "heap": 11.3
+     "aset": 11,
+     "salinan": 11,
+     "mb": 14.9,
+     "heap": 9.5,
+     "file": 11
     },
     "kamar": 0,
     "mixue": {
-     "aset": 0,
-     "salinan": 0
+     "aset": 7,
+     "salinan": 7,
+     "mb": 22,
+     "file": 7
     }
    }
   ]
@@ -401,17 +464,17 @@
     "median": 16.7,
     "p95": 33.4,
     "npc": 20,
-    "digambar": 11
+    "digambar": 7
    },
    "gwk-portrait": {
     "median": 16.7,
-    "p95": 16.8,
+    "p95": 33.4,
     "npc": 20,
-    "digambar": 8
+    "digambar": 4
    },
    "malioboro-landscape": {
-    "median": 16.7,
-    "p95": 33.4,
+    "median": 33.3,
+    "p95": 50,
     "npc": 22,
     "digambar": 7
    }

@@ -23,22 +23,30 @@ const ZNpc = (() => {
   const seni = r => { const a = r && SENI()[r]; return a && (a.approved === true || tinjau()) ? a : null; };
   const img = {};
   // Runtime only (masters, world-unit size and pivot unchanged; Zila and environment art never pass here): each NPC
-  // atlas file is drawn once into a canvas at 0.625 (2.59 -> ~1.6 px per unit, whole-pixel cells) shared by every rupa
-  // using that file. Several full-size atlases on screen otherwise cost the phone a re-decode per frame (A05 4x CPU,
-  // four R2 atlases: ~6 ms vs ~0.5 ms). An ImageBitmap cache was measured and was slower. Where the screen has more
-  // pixels per unit than the copy (large desktop, DPR 3), the full atlas is drawn instead.
-  const kecil = {}, SKALA = 0.625;
+  // atlas file is drawn once into a reduced canvas shared by every rupa using that file. Several full-size atlases on
+  // screen otherwise cost the phone a re-decode per frame (A05 4x CPU, four R2 atlases: ~6 ms vs ~0.5 ms; an
+  // ImageBitmap cache was measured and was slower). The copy's scale follows the screen: the canvas pixels per unit,
+  // rounded UP to a step that keeps every cell whole pixels (1/gcd(cell w, cell h): 1/64 for 256x320 cells), so each
+  // frame is drawn at ~1:1 (never upscaled). A scaled-down draw is the expensive part on a phone: measured on the Mixue
+  // Living Store (11 X1/X2 NPCs, A05 landscape, 4x CPU) the NPC layer costs ~17 ms per frame from a 0.625 copy (ratio
+  // 0.62), ~16 ms from 0.4375 (ratio 0.88), ~7 ms at ~1:1; the copies also shrink (56 -> 22 MB there). Above 1 (large
+  // desktop, DPR 3) the full atlas is drawn. Rotating the phone rebuilds the copy at the new scale once (one copy per
+  // file at a time).
+  const kecil = {}, gcd = (p, q) => q ? gcd(q, p % q) : p;
+  const pilih = (perlu, a) => { const q = gcd(a.frame[0], a.frame[1]), l = Math.ceil(perlu * q - 1e-6) / q; return l >= 1 ? 1 : Math.max(l, 1 / q); };
+  const layar = () => (typeof C === 'object' && C && typeof ZLok === 'object' && ZLok.view && ZLok.view.viewW ? C.width / ZLok.view.viewW : 1);
+  function salin(src, im, lvl) {
+    if (lvl >= 1) { kecil[src] = { lvl: 1 }; return; }
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * lvl); c.height = Math.round(im.naturalHeight * lvl);
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); kecil[src] = { lvl, c };
+  }
   function muat(list) {
     for (const n of list) {
       const a = seni(n.rupa); if (!a || img[n.rupa]) continue;
       const im = new Image(); im.decoding = 'async'; im.src = a.src; img[n.rupa] = im;
       if (!kecil[a.src]) {
-        kecil[a.src] = 1;
-        im.decode().then(() => {
-          if (!kecil[a.src]) return;
-          const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * SKALA); c.height = Math.round(im.naturalHeight * SKALA);
-          const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); kecil[a.src] = c;
-        }, () => {});
+        kecil[a.src] = { tunggu: true };
+        im.decode().then(() => { if (kecil[a.src]) salin(a.src, im, pilih(layar() / a.pxPerUnit, a)); }, () => {});
       }
     }
   }
@@ -69,7 +77,9 @@ const ZNpc = (() => {
       if (cut != null) { g.beginPath(); g.rect(x - fw, y - fh * k - 10, fw * 2, cut - (y - fh * k - 10)); g.clip(); }
       else { g.fillStyle = 'rgba(30,20,30,.2)'; g.beginPath(); g.ellipse(x, y, 18, 6, 0, 0, Math.PI * 2); g.fill(); }
       // the reduced copy only while it still has at least as many pixels per unit as the screen (never upscaled)
-      const c = kecil[a.src], z = c && c.getContext && g.getTransform().a <= SKALA * a.pxPerUnit ? SKALA : 1;
+      const kc = kecil[a.src], lvl = pilih(g.getTransform().a / a.pxPerUnit, a);
+      if (kc && !kc.tunggu && kc.lvl !== lvl && !kc.ulang) { kc.ulang = true; setTimeout(() => { if (kecil[a.src] === kc) salin(a.src, im, lvl); }, 0); }   // rotated: rebuild once
+      const c = kc && kc.c, z = c && kc.lvl >= lvl ? kc.lvl : 1;
       g.drawImage(z === 1 ? im : c, col * fw * z, row * fh * z, fw * z, fh * z, x - px * k, y - py * k, fw * k, fh * k); g.restore();
       s.frame = row + ':' + col; return;
     }
@@ -156,8 +166,11 @@ const ZNpc = (() => {
       s.fase = 'diam'; s.diamDi = dur(step.lama);
     }
     function selesai(n, s) {
+      const dariKursi = s.kursiId && s.pose;
       if (s.kursiId) { const k = def.kursi[s.kursiId[0]][s.kursiId[1]]; s.keluarLewat = (k.keluar || []).slice(); duduk[s.kursiId[0]][s.kursiId[1]] = null; s.kursiId = null; }
       s.langkahKe = (s.langkahKe + 1) % n.siklus.length; mulaiStep(n, s);
+      // still seated until the first step off the chair (never a standing frame on the seat point, also while waiting for Zila)
+      if (dariKursi && s.fase === 'jalan') { s.pose = dariKursi; s.bangun = true; }
     }
     function tick(dt) {
       npcs.forEach((n, i) => {
@@ -184,6 +197,7 @@ const ZNpc = (() => {
           if (s.jalur.length === 1 && zilaDekat(tgt, step.jauhZila)) { s.jalan = false; return; }   // Zila is there: wait
           if (!boleh) { s.x = tgt[0]; s.y = tgt[1]; s.jalur.shift(); }       // player mode without walk art: never slide
           else if (langkah(n, s, tgt[0], tgt[1], dt)) s.jalur.shift();
+          if (s.bangun && (s.jalan || !boleh)) { s.pose = null; s.bangun = false; }
           if (!s.jalur.length) tiba(n, s);
           return;
         }
@@ -194,5 +208,5 @@ const ZNpc = (() => {
   }
 
   return { seni, muat, lepas, gambar, gerak, sapa, keadaan, arah4, siklus, bolehJalan, tinjau, aset: () => Object.keys(img),
-    cache: () => Object.values(kecil).filter(c => c.getContext).map(c => c.width * c.height * 4) };   // reduced copies held (bytes each)
+    cache: () => Object.values(kecil).filter(k => k.c).map(k => k.c.width * k.c.height * 4), tingkat: () => Object.values(kecil).map(k => k.lvl || null) };   // reduced copies held (bytes each) and their levels
 })();

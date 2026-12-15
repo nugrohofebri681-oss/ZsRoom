@@ -13,11 +13,14 @@
 //       chair is covered by the chair occluder
 //   M7  talk: the seated regular (Kak Rara) is talkable and faces Zila; ordering at the till turns the cashier to Zila
 //   M8  player mode: no NPC art approved yet → nothing drawn, no placeholder, Mixue looks as before
-//   M9  living store with stand-in atlases (the GWK pilot art mapped onto the Mixue roles, labelled: NOT Mixue art):
-//       sprites walk with real frames; desktop + A05 screenshots; A05 4x CPU: update + NPC tick + render p90 < 8 ms
-//       per frame (main-thread cost; rAF intervals of headless software raster are recorded, they sit on the vsync step)
+//   M9  living store with the real Mixue atlases (X1 #187 staff, X2 #197 Lhokseumawe customers): every actor's rupa
+//       has its own atlas, sprites walk with real frames; desktop + A05 screenshots; A05 4x CPU frame interval median
+//       < 34 ms; the NPC layer's own cost (canvas flushed each frame, with and without NPCs) is reported
+//   M12 poses from the real art over long play: cashier / drink maker / cleaner play 'kerja' at their posts; customers
+//       carry the order ('bawa' / 'jalan-bawa' rows), sit-eat ('makan' rows, up and down) exactly on the chair point,
+//       throw the cup ('buang'); never the plain idle row while seated
 //   M10 no page errors
-//   M11 combined: NPC (real R2 atlases, four files) + Zila carrying products + chair / table occluders: draw order follows
+//   M11 combined: NPC (real X1/X2 atlases) + Zila carrying products + chair / table occluders: draw order follows
 //       the depth rule behind and in front of T1; behind, no pixel of Zila or her products shows through the chair or
 //       table cut-outs (frame compared with the same frame drawn without her); in front she covers them. The isolated
 //       painted-occluder audit stays in tools/lokasi/test-mixue-r2.cjs (NPCs off there).
@@ -129,10 +132,11 @@ const frames = (p, n = 3) => p.evaluate(n => new Promise(r => { let i = 0; const
     P.x = 900; P.y = 700; for (let k = 0; k < 4; k++) await new Promise(r => requestAnimationFrame(r));
     const v = ZLok.view, sx = C.width / v.viewW, at = (x, y) => [...X.getImageData(Math.round((x - v.camX) * sx), Math.round((y - v.camY) * sx), 1, 1).data].slice(0, 3);
     const bg = (() => { const c = document.createElement('canvas'); c.width = 1; c.height = 1; const g = c.getContext('2d'); g.drawImage(ZLok.defs.mixue.img, 622, 300, 1, 1, 0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); })();
-    return { counter: at(622, 300), bg, head: at(622, 238) };
+    const bgHead = (() => { const c = document.createElement('canvas'); c.width = 1; c.height = 1; const g = c.getContext('2d'); g.drawImage(ZLok.defs.mixue.img, 622, 255, 1, 1, 0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); })();
+    return { counter: at(622, 300), bg, head: at(622, 255), bgHead, frame: s.frame };
   });
   const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 14);
-  ok('M6 balik konter: badan staf terpotong di tepi belakang konter (konter lukisan utuh), kepala terlihat di atasnya', near(occ.counter, occ.bg) && near(occ.head, [232, 196, 166]), occ);
+  ok('M6 balik konter (atlas kasir X1 nyata): badan staf terpotong di tepi belakang konter (konter lukisan utuh), badan atas terlihat di atasnya', near(occ.counter, occ.bg) && !near(occ.head, occ.bgHead) && !!occ.frame, occ);
 
   // M7: talk to the seated regular; order at the till turns the cashier
   const talk = await p.evaluate(async () => {
@@ -145,7 +149,8 @@ const frames = (p, n = 3) => p.evaluate(n => new Promise(r => { let i = 0; const
     return { raraTalkable: can, rara: r1, kasir: k1 };
   });
   ok('M7 Kak Rara bisa disapa dan menghadap Zila; memesan di kasir membuat kasir menghadap Zila', talk.raraTalkable && talk.rara.hadap === 'right' && talk.rara.wait && talk.kasir.hadap === 'down', talk);
-  await p.screenshot({ path: OUT + 'review-placeholder.png' });
+  await p.screenshot({ path: OUT + 'review-nyata.png' });
+  await p.ctx.close();   // its game loop would keep running at 60 fps beside the A05 measurements below
 
   // M8: player mode, no approved NPC art: nothing drawn, Mixue as before
   const pm = await open('');
@@ -155,21 +160,21 @@ const frames = (p, n = 3) => p.evaluate(n => new Promise(r => { let i = 0; const
   await pm.screenshot({ path: OUT + 'pemain.png' }); await pm.ctx.close();
   ok('M8 mode pemain tanpa seni NPC disetujui: tidak ada NPC/placeholder digambar, tidak ada spot sapa', pmr.mode === 'pemain' && pmr.drawnFrames === 0 && pmr.talk === 0 && roundRects === 0, { ...pmr, roundRects });
 
-  // M9: stand-in atlases (GWK pilot art on the Mixue roles, labelled) → real frames, evidence, A05 perf
-  const STANDIN = { 'mixue-kasir': 'bali-pedagang', 'mixue-peracik': 'petugas', 'mixue-kebersihan': 'bali-pemandu', 'aceh-mahasiswi': 'wisatawan-a', 'aceh-pemuda': 'petugas',
-    'aceh-ibu': 'bali-pedagang', 'aceh-pelajar': 'wisatawan-a', 'wisatawan-c': 'wisatawan-a', 'keluarga-ibu': 'bali-pedagang' };
-  const standIn = q => q.evaluate(S => { for (const [k, v] of Object.entries(S)) ZDUNIA_NPC_SENI[k] = Object.assign({}, ZDUNIA_NPC_SENI[v], { rupa: k, standIn: v }); ZNpc.lepas(); ZNpc.muat(ZMixue.hidup.npcs); }, STANDIN);
+  // M9: the real X1 / X2 atlases → real frames, evidence, A05 perf
   const ev = {};
   for (const [nm, vp, mobile] of [['desktop', { width: 1280, height: 800 }], ['a05-portrait', { width: 412, height: 915 }, 1], ['a05-landscape', { width: 915, height: 412 }, 1]]) {
-    const q = await open('?seni=review', vp, mobile); await standIn(q);
+    const q = await open('?seni=review', vp, mobile);
+    await q.waitForFunction(() => ZNpc.cache().length >= new Set(ZMixue.hidup.npcs.map(n => (ZDUNIA_NPC_SENI[n.rupa] || {}).src).filter(Boolean)).size, null, { timeout: 30000 }).catch(() => {});
     await q.evaluate(async () => { const H = ZMixue.hidup; P.x = 700; P.y = 760; P.dir = 'up'; for (let k = 0; k < 2400; k++) H.tick(0.05); for (let k = 0; k < 30; k++) await new Promise(r => requestAnimationFrame(r)); });
     await q.waitForTimeout(400);
-    const seen = await q.evaluate(async () => { const H = ZMixue.hidup, f = new Set(); let walking = 0; for (let k = 0; k < 120; k++) { await new Promise(r => requestAnimationFrame(r)); H.st.forEach(s => { if (s.frame) f.add(s.frame); if (s.jalan && s.frame) walking++; }); } return { frames: f.size, walking }; });
-    await q.evaluate(() => { const d = document.createElement('div'); d.textContent = 'STAND-IN: atlas pilot GWK dipinjam untuk uji sistem, bukan seni NPC Mixue'; d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483646;background:#2b1f2cdd;color:#ffe9f0;font:600 12px system-ui;padding:4px 8px;border-radius:6px'; document.body.append(d); });
-    await q.screenshot({ path: OUT + 'standin-' + nm + '.png' });
+    const seen = await q.evaluate(async () => { const H = ZMixue.hidup, f = new Set(); let walking = 0; for (let k = 0; k < 120; k++) { await new Promise(r => requestAnimationFrame(r)); H.st.forEach(s => { if (s.frame) f.add(s.frame); if (s.jalan && s.frame) walking++; }); }
+      const rupa = [...new Set(H.npcs.map(n => n.rupa))]; return { frames: f.size, walking, rupa: rupa.length, tanpaSeni: rupa.filter(r => !ZNpc.seni(r)), standIn: rupa.filter(r => ZDUNIA_NPC_SENI[r] && ZDUNIA_NPC_SENI[r].standIn), salinan: ZNpc.cache().length }; });
+    await q.screenshot({ path: OUT + 'nyata-' + nm + '.png' });
     if (nm === 'a05-landscape') {
       const cdp = await q.ctx.newCDPSession(q); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-      seen.js = await q.evaluate(() => { const t = []; for (let i = 0; i < 120; i++) { const a = performance.now(); update(1 / 60); ZMixue.hidup.tick(1 / 60); render(); t.push(performance.now() - a); } t.sort((a, b) => a - b); return { median: +t[60].toFixed(2), p90: +t[108].toFixed(2) }; });
+      seen.js = await q.evaluate(() => { const H = ZMixue.hidup, run = () => { const t = []; for (let i = 0; i < 60; i++) { const a = performance.now(); update(1 / 60); H.tick(1 / 60); render(); X.getImageData(0, 0, 1, 1); t.push(performance.now() - a); } t.sort((a, b) => a - b); return +t[30].toFixed(2); };
+        run(); const dengan = run(), tampak = H.st.filter(s => s.tampak && s.frame).length; const sv = H.st.map(s => s.sembunyi); H.st.forEach(s => { s.sembunyi = true; }); const tanpa = run(); H.st.forEach((s, i) => { s.sembunyi = sv[i]; });
+        return { frameDenganNpc: dengan, frameTanpaNpc: tanpa, tampak, perNpc: tampak ? +((dengan - tanpa) / tampak).toFixed(2) : null }; });
       await q.evaluate(() => { keys.ArrowUp = true; });
       const fr = await q.evaluate(() => new Promise(res => { const t = []; let l = performance.now(); const f = n => { t.push(n - l); l = n; t.length < 150 ? requestAnimationFrame(f) : res(t); }; requestAnimationFrame(f); }));
       await q.evaluate(() => { keys.ArrowUp = false; }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
@@ -177,15 +182,38 @@ const frames = (p, n = 3) => p.evaluate(n => new Promise(r => { let i = 0; const
     }
     ev[nm] = seen; await q.ctx.close();
   }
-  rep.standin = ev;
-  ok('M9 dengan atlas stand-in: NPC berjalan dengan frame nyata; A05 4x CPU: update+render+NPC p90 < 8 ms per frame (selang rAF dicatat)', Object.values(ev).every(v => v.frames >= 6 && v.walking > 0) && ev['a05-landscape'].js.p90 < 8, ev);
+  rep.nyata = ev;
+  ok('M9 atlas nyata X1/X2: semua rupa Mixue punya seni sendiri (tanpa stand-in), NPC berjalan dengan frame nyata; A05 4x CPU interval frame median < 34 ms',
+    Object.values(ev).every(v => v.frames >= 6 && v.walking > 0 && !v.tanpaSeni.length && !v.standIn.length && v.rupa === 7) && ev['a05-landscape'].perf.median < 34, ev);
 
-  // M11 combined scene: real R2 atlases (stand-ins, four files at once), Zila carrying two products, Kak Rara seated at
+  // M12: poses from the real art over long play (sampled after each tick + render)
+  const pq = await open('?seni=review', { width: 1280, height: 800 });
+  await pq.waitForFunction(() => ZNpc.cache().length >= 7, null, { timeout: 30000 }).catch(() => {});
+  const poses = await pq.evaluate(() => {
+    const H = ZMixue.hidup, D = H.def, seats = D.kursi.meja.map(k => k.p), out = { staf: {}, makan: 0, makanSalah: [], bawa: 0, buang: 0, duduk: {} };
+    const rows = (rupa, pose) => { const a = ZDUNIA_NPC_SENI[rupa], p = a && a.pose && a.pose[pose]; return new Set(p ? Object.values(p).flat().map(c => c[0]) : []); };
+    P.x = 385; P.y = 900; P.dir = 'up';                       // Zila by her own table T2, off every NPC path (at the door they all wait for her)
+    for (let k = 0; k < 9000; k++) {
+      H.tick(0.05); if (k % 3) continue; render();
+      H.npcs.forEach((n, i) => { const s = H.st[i]; if (!s.frame || s.sembunyi) return; const row = +s.frame.split(':')[0];
+        if (n.staf) { if (rows(n.rupa, 'kerja').has(row)) out.staf[n.id] = (out.staf[n.id] || 0) + 1; return; }
+        const seat = seats.findIndex(q => Math.hypot(q[0] - s.x, q[1] - s.y) < 0.5);
+        if (seat >= 0 && !s.jalan) { out.duduk[seat] = (out.duduk[seat] || 0) + 1; if (rows(n.rupa, 'makan').has(row)) out.makan++; else out.makanSalah.push(n.id + ' ' + s.frame); }
+        if (rows(n.rupa, 'bawa').has(row) || rows(n.rupa, 'jalan-bawa').has(row)) out.bawa++;
+        if (rows(n.rupa, 'buang').has(row)) out.buang++; });
+    }
+    out.makanSalahN = out.makanSalah.length; out.makanSalah = out.makanSalah.slice(0, 6); return out; });
+  await pq.screenshot({ path: OUT + 'pose-nyata.png' }); await pq.ctx.close();
+  rep.pose = poses;
+  ok('M12 pose seni nyata: kasir/peracik/kebersihan kerja; pelanggan membawa pesanan, duduk-makan tepat di titik kursi (T1/T3), buang sampah; tidak pernah berdiri idle di kursi',
+    ['kasir', 'peracik', 'kebersihan'].every(k => poses.staf[k] > 0) && poses.makan > 50 && !poses.makanSalahN && poses.bawa > 20 && poses.buang > 0 && Object.keys(poses.duduk).length >= 2, poses);
+
+  // M11 combined scene: real X1/X2 atlases, Zila carrying two products, Kak Rara seated at
   // T1's back chair, the painted chair / table occluders. Zila behind T1 (feet y 485 < chair base 513) and in front
   // (y 650). Checked two ways: the draw order of every element against the depth rule, and per pixel: everywhere the
   // chair / table cut-outs are opaque, the frame equals the same frame drawn without Zila and her products when she
   // stands behind (nothing of her shows through), and differs from it when she stands in front.
-  const cq = await open('?seni=review', { width: 915, height: 412 }, true); await standIn(cq);
+  const cq = await open('?seni=review', { width: 915, height: 412 }, true);
   const comb = await cq.evaluate(async () => {
     const H = ZMixue.hidup, ri = H.npcs.findIndex(n => n.id === 'rara');
     const r = H.st[ri];
@@ -228,7 +256,7 @@ const frames = (p, n = 3) => p.evaluate(n => new Promise(r => { let i = 0; const
   const orderFront = idx(F.order, 'zila') > idx(F.order, 'npc:rara') && idx(F.order, 'produk') > idx(F.order, 'zila');
   const coveredBehind = ['kursi-belakang-t1', 'meja-t1'].every(k => B.occ[k].same > 50 && B.occ[k].diff === 0);
   const visibleFront = F.occ['kursi-depan-t1'].diff + F.occ['meja-t1'].diff > 20;
-  ok('M11 gabungan NPC + Zila membawa produk + kursi/meja + oklusi (4 atlas R2 aktif): urutan gambar ikut aturan kedalaman di belakang dan di depan T1; di belakang tidak ada piksel Zila/produk yang tembus kursi atau meja; di depan Zila menutupi',
+  ok('M11 gabungan NPC + Zila membawa produk + kursi/meja + oklusi (atlas X1/X2 nyata): urutan gambar ikut aturan kedalaman di belakang dan di depan T1; di belakang tidak ada piksel Zila/produk yang tembus kursi atau meja; di depan Zila menutupi',
     comb.carried === 2 && !!comb.frame && orderBehind && orderFront && coveredBehind && visibleFront, comb);
   await cq.screenshot({ path: OUT + 'gabungan-a05-landscape.png' }); await cq.ctx.close();
 

@@ -5,16 +5,16 @@
 //    (desktop 1280x800, A05 landscape 915x412, A05 portrait 412x915); Mixue keeps its own values, unchanged
 // F2 camera follows Zila in a large world (landscape scroll, portrait camera), clamps at the world edge, tap-to-walk
 //    converts screen -> world with the camera
-// F3 blockout occlusion: walking behind a building she is covered by it, in front she covers it (y-sort)
+// F3 occlusion on the real GWK painting (#188): behind the kain & ukiran kiosk she is covered, in front she covers it
 // F4 art pipeline (the Mixue method): a whole painting + one occluder cut from it -> tools/dunia/potong_zona.py ->
 //    tiles + occlusion atlas; in game only the chunks in view are requested, the occluder covers her from behind
 //    only, leaving the zone releases every picture; potong_zona --cek rejects a repainted occluder
-// F5 NPCs never block: an NPC standing in the narrow cliff corridor, Zila walks straight through
+// F5 NPCs never block: an NPC standing on the narrow cliff stairs, Zila walks straight through
 // F6 location save: walk somewhere in GWK, reload -> starts in the room, the atlas offers "Lanjut di GWK", which
 //    puts her back on the same spot
 // F7 B1 #171 on the old Bromo map: Bu Rini -> Teh manis -> the scene replaces the last panel step (bromo-maroon);
 //    another drink, the cocoa jacket (not painted) and player mode keep the old panel
-// F8 A05: GWK with the art fixture at 4x CPU, A05 landscape + portrait, frame interval median
+// F8 A05: GWK with the real painting + occluders + NPCs at 4x CPU, A05 landscape + portrait, frame interval median
 // F9 no page errors / failed requests (fixture files excepted after they are deleted)
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
@@ -65,20 +65,27 @@ const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a))
   const tw = await p.evaluate(() => { const c = C.getBoundingClientRect(), v = ZLok.view; const sx = c.left + v.ox + (2400 - v.camX) * v.k, sy = c.top + v.oy + (2600 - v.camY) * v.k; return zrToWorld(sx, sy); });
   ok('F2 kamera mengikuti, berhenti di tepi dunia, ketuk-jalan memakai kamera', c1.camX > c0 + 100 && Math.abs(c1.mid - 0.5) < 0.08 && near(edge, 3400 - 1536, 0.01) && Math.abs(tw.x - 2400) < 2 && Math.abs(tw.y - 2600) < 2, { c0: Math.round(c0), c1, edge: Math.round(edge), tw });
 
-  // F3 blockout occlusion (y-sort) at the souvenir shop: footprint 700..1030 x 2290..2380, body drawn upward 230
+  // F3 occlusion on the real GWK painting (#188): the 'Kain & ukiran' kiosk occluder (base y 2767, opaque at x 905
+  // from y 2495 down to 2768). Her torso is sampled 40 u above the feet: behind the kiosk the painted kiosk shows,
+  // in front she covers it. References are read with Zila out of the way, the camera frozen.
   const px = (wx, wy) => p.evaluate(([wx, wy]) => { const v = ZLok.view, s = C.width / 1536; const d = X.getImageData(Math.round((wx - v.camX) * s), Math.round((wy - v.camY) * s), 1, 1).data; return [d[0], d[1], d[2]]; }, [wx, wy]);
-  const toko = [0xec, 0xd9, 0xb8], sama = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 10);
-  // Zila is ≈ 95 u tall: sample her torso, 40 u above the feet, away from the blockout door (x 833..897)
-  const tinggiZila = await p.evaluate(() => typeof zilaRenderSize === 'object' && zilaRenderSize ? zilaRenderSize.h : null);
-  await p.evaluate(() => { P.x = 760; P.y = 2286; P.dir = 'up'; ZLok.view.scroll = false; }); await frames(p, 4);
-  const behind = await px(760, 2246);
-  await p.evaluate(() => { P.x = 760; P.y = 2400; P.dir = 'up'; }); await frames(p, 4);
-  const front = await px(760, 2360), bare = await px(980, 2360);
-  await p.screenshot({ path: OUT + 'oklusi-blockout.png' });
-  ok('F3 oklusi blockout: di belakang toko tertutup, di depan menutupi', sama(behind, toko) && !sama(front, toko) && sama(bare, toko), { behind, front, besideHerSameRow: bare, tinggiZila });
+  const sama = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 10);
+  const nyata = await p.evaluate(() => !!ZDunia.seni['bali-gwk']);
+  await p.evaluate(() => { P.x = 905; P.y = 2700; P.dir = 'up'; }); await frames(p, 30);
+  await p.evaluate(() => { ZLok.view.scroll = false; ZDunia.npc['bali-gwk'].forEach(s => { s.x = -9999; s.y = -9999; s.wait = 1e9; }); P.x = 905; P.y = 2300; }); await frames(p, 4);
+  const ref = { behind: await px(905, 2660), front: await px(905, 2760) };
+  await p.evaluate(() => { P.x = 905; P.y = 2700; }); await frames(p, 4);
+  const behind = await px(905, 2660);
+  await p.evaluate(() => { P.x = 905; P.y = 2800; }); await frames(p, 4);
+  const front = await px(905, 2760);
+  await p.screenshot({ path: OUT + 'oklusi-seni-gwk.png' });
+  await p.evaluate(() => { ZLok.view.scroll = true; });
+  ok('F3 oklusi lukisan GWK nyata: di belakang kios tertutup, di depan menutupi', nyata && sama(behind, ref.behind) && !sama(front, ref.front), { nyata, ref, behind, front });
 
   // F4 art pipeline with a fixture painting made from the GWK blockout (not art; deleted afterwards)
+  const asli = await p.evaluate(() => ZDUNIA_SENI['bali-gwk']); await room(p); await p.evaluate(() => ZDunia.pasangSeni('bali-gwk', null));
   fs.rmSync(FIX, { recursive: true, force: true }); fs.mkdirSync(path.join(FIX, 'art/oklusi'), { recursive: true });
+  await enter(p, 'bali-gwk', { x: 760, y: 2286, dir: 'up' });
   const shot = await p.evaluate(() => {
     const z = ZDunia.zones['bali-gwk'], c = document.createElement('canvas'); c.width = z.world.w; c.height = z.world.h;
     const g = c.getContext('2d'); ZLok.defs['bali-gwk'].drawBg(g);
@@ -119,12 +126,12 @@ const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a))
     { build: build.out.trim().split('\n').pop(), cek: cek.out.trim().split('\n').slice(-1)[0], tiles: entry.tiles.length, loaded, reqs, artBehind, artFront, painted, released });
 
   // F5 NPCs never block: the guard stands in the corridor, Zila walks straight through him
-  await p.evaluate(() => ZDunia.pasangSeni('bali-gwk', null)); await enter(p, 'bali-gwk', { x: 1680, y: 2240, dir: 'up' });
-  await p.evaluate(() => { const s = ZDunia.npc['bali-gwk'][6]; s.x = 1680; s.y = 2050; s.wait = 1e9; });
-  const solid = await p.evaluate(() => blocked(1680, 2050));
+  await p.evaluate(e => ZDunia.pasangSeni('bali-gwk', e), asli); await enter(p, 'bali-gwk', { x: 1665, y: 1925, dir: 'up' });
+  await p.evaluate(() => { const s = ZDunia.npc['bali-gwk'][6]; s.x = 1665; s.y = 1840; s.wait = 1e9; });
+  const solid = await p.evaluate(() => blocked(1665, 1840));
   await p.keyboard.down('ArrowUp'); await p.waitForTimeout(2600); await p.keyboard.up('ArrowUp'); await frames(p, 2);
   const passed = await p.evaluate(() => P.y);
-  ok('F5 NPC tidak menghalangi (lewat menembus petugas di lorong sempit)', !solid && passed < 2000, { solid, y: Math.round(passed) });
+  ok('F5 NPC tidak menghalangi (lewat menembus petugas di tangga tebing)', !solid && passed < 1790, { solid, y: Math.round(passed) });
 
   // F6 location save
   await p.evaluate(() => { P.x = 2900; P.y = 1300; P.dir = 'left'; }); await p.waitForTimeout(3400); await frames(p, 2);
@@ -157,19 +164,20 @@ const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a))
     coklat.scene === null && coklat.panel === 'coffee' && cocoa.outfit === 'bromo-cocoa' && cocoa.scene === null && cocoa.panel === 'coffee' && pm.scene === null && pm.panel === 'coffee',
     { teh, sips, end: end.line.slice(0, 80), coklat, cocoa, pemain: pm });
 
-  // F8 A05 performance with the art fixture
+  // F8 A05 performance on the real GWK painting
+  await p.ctx.close();   // its game loop would keep running beside the A05 measurements
   const perf = {};
   for (const [nm, vp] of [['a05-landscape', A05L], ['a05-portrait', A05P]]) {
-    const q = await mk('?seni=review', vp, 1); await q.evaluate(e => ZDunia.pasangSeni('bali-gwk', e), entry);
+    const q = await mk('?seni=review', vp, 1);
     await enter(q, 'bali-gwk', { x: 1700, y: 2700, dir: 'up' }); await q.waitForTimeout(800);
     const cdp = await q.ctx.newCDPSession(q); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await q.evaluate(() => { keys.ArrowUp = true; });
     const fr = await q.evaluate(() => new Promise(r => { const t = []; let l = performance.now(); const f = n => { t.push(n - l); l = n; t.length < 150 ? requestAnimationFrame(f) : r(t); }; requestAnimationFrame(f); }));
     await q.evaluate(() => { keys.ArrowUp = false; }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     const srt = fr.slice(10).sort((a, b) => a - b); perf[nm] = { median: +srt[srt.length >> 1].toFixed(1), p95: +srt[Math.floor(srt.length * 0.95)].toFixed(1), tiles: await q.evaluate(() => ZLok.defs['bali-gwk'].tiles.filter(t => t.img).length) };
-    await q.screenshot({ path: OUT + 'a05-' + nm + '-fixture.png' }); await q.ctx.close();
+    await q.screenshot({ path: OUT + 'a05-' + nm + '-gwk.png' }); await q.ctx.close();
   }
-  ok('F8 performa A05 (4x CPU, lukisan fixture 3400x3200, oklusi) median < 34 ms', Object.values(perf).every(v => v.median < 34), perf);
+  ok('F8 performa A05 (4x CPU, lukisan GWK nyata 3400x3200 + 13 oklusi + NPC) median < 34 ms', Object.values(perf).every(v => v.median < 34), perf);
 
   fs.rmSync(FIX, { recursive: true, force: true });
   const realErrs = errs.filter(e => !/tmp-uji-dunia/.test(e));

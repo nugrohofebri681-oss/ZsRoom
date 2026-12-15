@@ -21,23 +21,23 @@
   "bad": []
  },
  "sim": {
-  "mengalah": 51564,
+  "mengalah": 55827,
   "visited": {
-   "antre": 6326,
-   "pesan": 1344,
-   "kursi-tunggu": 8753,
-   "ambil": 11921,
-   "kursi-meja": 13564,
-   "sampah": 3524,
-   "luar": 36048,
-   "hilang": 2520
+   "antre": 6503,
+   "pesan": 1445,
+   "kursi-tunggu": 8938,
+   "ambil": 11953,
+   "kursi-meja": 13680,
+   "sampah": 2446,
+   "luar": 36199,
+   "hilang": 2836
   },
   "fifo": true,
   "seatDouble": 0,
   "slotDouble": 0,
   "stopsNearZila": [],
-  "cycles": 9,
-  "takeAway": 2,
+  "cycles": 10,
+  "takeAway": 3,
   "waitedForZila": [
    "pelanggan-4 menunggu, jarak 119",
    "pelanggan-5 menunggu, jarak 119"
@@ -56,33 +56,65 @@
    2,
    5,
    6,
-   0,
    5,
+   0,
    1,
-   6
+   6,
+   2
   ]
  },
- "standin": {
+ "nyata": {
   "desktop": {
-   "frames": 11,
-   "walking": 222
+   "frames": 13,
+   "walking": 333,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7
   },
   "a05-portrait": {
-   "frames": 10,
-   "walking": 178
+   "frames": 9,
+   "walking": 237,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7
   },
   "a05-landscape": {
-   "frames": 11,
-   "walking": 218,
+   "frames": 14,
+   "walking": 333,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7,
    "js": {
-    "median": 0.6,
-    "p90": 1.3
+    "frameDenganNpc": 15.3,
+    "frameTanpaNpc": 5.9,
+    "tampak": 11,
+    "perNpc": 0.85
    },
    "perf": {
-    "median": 50,
-    "p95": 66.7
+    "median": 16.7,
+    "p95": 33.4
    }
   }
+ },
+ "pose": {
+  "staf": {
+   "kasir": 1668,
+   "peracik": 1066,
+   "kebersihan": 605
+  },
+  "makan": 3561,
+  "makanSalah": [],
+  "bawa": 3474,
+  "buang": 152,
+  "duduk": {
+   "0": 842,
+   "1": 1272,
+   "2": 1447
+  },
+  "makanSalahN": 0
  },
  "gabungan": {
   "behind": {
@@ -108,8 +140,8 @@
     }
    },
    "renderMs": [
-    0.2,
-    0.4
+    0.1,
+    0.3
    ]
   },
   "front": {
@@ -135,10 +167,10 @@
    },
    "renderMs": [
     0.1,
-    0.4
+    0.3
    ]
   },
   "carried": 2,
-  "frame": "0:1"
+  "frame": "12:1"
  }
 }

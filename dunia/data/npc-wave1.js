@@ -54,43 +54,43 @@ const ZDUNIA_PERAN = {
 const TURIS = ['wisatawan-a', 'wisatawan-b', 'wisatawan-c', 'keluarga-ayah', 'keluarga-ibu', 'anak', 'lansia'];
 const ZDUNIA_KERAMAIAN = {
   'bali-gwk': [
-    { titik: [[1390, 2575, 'up'], [1560, 2590, 'up'], [1750, 2570, 'up']], rupa: ['wisatawan-c', 'keluarga-ayah', 'anak'] },   // watching the dance
-    { titik: [[2545, 2665, 'right', 'duduk'], [2690, 2640, 'left', 'duduk']], rupa: ['wisatawan-b', 'lansia'] },              // at the kedai tables
-    { area: [760, 2600, 1900, 160], n: 2, rupa: TURIS, kecepatan: [42, 60] },                                                // Street Theatre
-    { area: [1300, 2880, 800, 120], n: 1, rupa: TURIS, kecepatan: [45, 60] },                                                // arrival
-    { area: [760, 1320, 1880, 140], n: 2, rupa: TURIS, kecepatan: [38, 55] },                                                // Lotus lawn
-    { titik: [[1250, 470, 'up'], [2150, 480, 'up']], rupa: ['wisatawan-a', 'keluarga-ibu'] },                               // looking up at the monument
-    { titik: [[2780, 1260, 'up']], rupa: ['wisatawan-b'] },                                                                  // Plaza Garuda
+    { titik: [[1430, 2500, 'up'], [1890, 2500, 'up'], [1260, 2505, 'up']], rupa: ['wisatawan-c', 'keluarga-ayah', 'anak'] },   // watching the dance
+    { titik: [[2985, 2525, 'right', 'duduk'], [3330, 2525, 'left', 'duduk']], rupa: ['wisatawan-b', 'lansia'] },              // at the kedai tables
+    { area: [300, 2405, 2700, 60], n: 2, rupa: TURIS, kecepatan: [42, 60] },                                                // Street Theatre
+    { area: [1250, 2810, 900, 150], n: 1, rupa: TURIS, kecepatan: [45, 60] },                                                // arrival
+    { area: [720, 1355, 1880, 70], n: 2, rupa: TURIS, kecepatan: [38, 55] },                                                // Lotus lawn
+    { titik: [[1300, 880, 'up'], [2100, 880, 'up']], rupa: ['wisatawan-a', 'keluarga-ibu'] },                               // looking up at the monument
+    { titik: [[2790, 1290, 'up']], rupa: ['wisatawan-b'] },                                                                  // Plaza Garuda
   ],
   'jogja-malioboro': [
-    { area: [330, 300, 340, 3500], n: 5, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [45, 65] },                         // west sidewalk
-    { area: [1130, 300, 340, 3500], n: 5, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [45, 65] },                        // east sidewalk
-    { titik: [[585, 2580, 'left', 'duduk'], [590, 2730, 'left', 'duduk']], rupa: ['jogja-pelajar', 'keluarga-ayah'] },        // angkringan
+    { area: [320, 300, 270, 3450], n: 5, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [45, 65] },                         // west sidewalk
+    { area: [1080, 300, 400, 3450], n: 5, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [45, 65] },                        // east sidewalk
+    { titik: [[470, 2605, 'down'], [470, 2845, 'up']], rupa: ['jogja-pelajar', 'keluarga-ayah'] },                         // ordering at the angkringan
     { titik: [[400, 1150, 'left'], [430, 2000, 'left'], [1460, 1100, 'right'], [1460, 3300, 'right']], rupa: ['wisatawan-c', 'keluarga-ibu', 'wisatawan-a', 'lansia'] },  // browsing shop fronts
-    { area: [400, 3950, 1000, 230], n: 2, rupa: TURIS, kecepatan: [40, 55] },                                               // Titik Nol
-    { titik: [[1150, 4000, 'left']], rupa: ['pedagang'] },                                                                   // street vendor
+    { area: [320, 3830, 1150, 80], n: 2, rupa: TURIS, kecepatan: [40, 55] },                                               // Titik Nol
+    { titik: [[1150, 4190, 'down', 'kerja']], rupa: ['pedagang'] },                                                                   // street vendor
   ],
   'jogja-beringharjo': [
     { titik: [[390, 295, 'down', 'kerja'], [390, 555, 'down', 'kerja'], [390, 815, 'down', 'kerja'], [1210, 295, 'down', 'kerja'], [1210, 555, 'down', 'kerja'], [1210, 815, 'down', 'kerja']],
       rupa: ['jogja-pedagang', 'pedagang', 'jogja-pedagang', 'pedagang', 'jogja-pedagang', 'pedagang'] },                    // sellers behind the counters
-    { titik: [[180, 450, 'up'], [1440, 700, 'left']], rupa: ['keluarga-ibu', 'wisatawan-c'] },                                // browsing
-    { area: [620, 200, 360, 860], n: 3, rupa: TURIS, kecepatan: [35, 50] },                                                 // the aisle
+    { titik: [[180, 520, 'up'], [1440, 700, 'left']], rupa: ['keluarga-ibu', 'wisatawan-c'] },                                // browsing
+    { area: [620, 290, 360, 760], n: 3, rupa: TURIS, kecepatan: [35, 50] },                                                 // the aisle
   ],
   'sabang-iboih': [
-    { titik: [[330, 640, 'up', 'duduk'], [1380, 650, 'up', 'duduk']], rupa: ['wisatawan-a', 'wisatawan-b'] },                 // on the sand, facing the sea
+    { titik: [[380, 720, 'down', 'duduk'], [2290, 720, 'right', 'duduk']], rupa: ['wisatawan-a', 'wisatawan-b'] },              // sitting on the sand
     { area: [200, 540, 1250, 240], n: 2, rupa: TURIS, kecepatan: [40, 55] },
     { area: [1700, 540, 1300, 240], n: 1, rupa: TURIS, kecepatan: [40, 55] },
-    { titik: [[1470, 870, 'left']], rupa: ['sabang-pedagang'] },                                                            // snorkel rental, outside
-    { area: [420, 1520, 2200, 110], n: 2, rupa: TURIS, kecepatan: [35, 50] },                                               // homestay path
+    { titik: [[1480, 880, 'left']], rupa: ['sabang-pedagang'] },                                                            // snorkel rental, outside
+    { area: [420, 1680, 2200, 50], n: 2, rupa: TURIS, kecepatan: [35, 50] },                                                // in front of the homestays
   ],
   'bromo-penanjakan': [
-    { titik: [[380, 430, 'up'], [480, 420, 'up'], [1660, 440, 'up'], [1560, 600, 'up'], [660, 600, 'up'], [1300, 600, 'up']],
+    { titik: [[380, 505, 'up'], [480, 500, 'up'], [1790, 505, 'up'], [1480, 620, 'up'], [900, 560, 'up'], [1240, 735, 'up']],
       rupa: ['wisatawan-dingin', 'keluarga-ayah', 'wisatawan-c', 'wisatawan-dingin', 'lansia', 'wisatawan-a'] },             // sunrise watchers
-    { area: [420, 620, 1160, 320], n: 2, rupa: ['wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 50] },
+    { area: [420, 740, 1160, 230], n: 2, rupa: ['wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 50] },
   ],
   'bromo-cemoro-lawang': [
     { area: [200, 960, 2300, 150], n: 3, rupa: ['bromo-warga', 'wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 55] },
-    { area: [150, 1450, 700, 120], n: 1, rupa: ['bromo-sopir', 'wisatawan-dingin'], kecepatan: [35, 45] },
-    { titik: [[180, 960, 'right', 'duduk'], [1900, 600, 'up'], [2385, 600, 'up'], [2380, 960, 'up']], rupa: ['bromo-warga', 'wisatawan-dingin', 'wisatawan-c', 'wisatawan-a'] },
+    { area: [150, 1190, 800, 200], n: 1, rupa: ['bromo-sopir', 'wisatawan-dingin'], kecepatan: [35, 45] },
+    { titik: [[200, 958, 'right'], [1900, 600, 'up'], [2250, 620, 'up'], [2380, 960, 'up']], rupa: ['bromo-warga', 'wisatawan-dingin', 'wisatawan-c', 'wisatawan-a'] },
   ],
 };

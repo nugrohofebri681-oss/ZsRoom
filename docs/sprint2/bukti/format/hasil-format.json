@@ -54,9 +54,9 @@
   "info": {
    "c0": 232,
    "c1": {
-    "camX": 407.8778835918458,
+    "camX": 407.877918674276,
     "x": 1176,
-    "mid": 0.500079502869892
+    "mid": 0.5000794800297682
    },
    "edge": 1864,
    "tw": {
@@ -65,25 +65,32 @@
    }
   }
  },
- "F3 oklusi blockout: di belakang toko tertutup, di depan menutupi": {
+ "F3 oklusi lukisan GWK nyata: di belakang kios tertutup, di depan menutupi": {
   "pass": true,
   "info": {
+   "nyata": true,
+   "ref": {
+    "behind": [
+     233,
+     137,
+     42
+    ],
+    "front": [
+     0,
+     0,
+     0
+    ]
+   },
    "behind": [
-    236,
-    217,
-    184
+    233,
+    138,
+    38
    ],
    "front": [
-    88,
-    52,
-    58
-   ],
-   "besideHerSameRow": [
-    236,
-    217,
-    184
-   ],
-   "tinggiZila": null
+    89,
+    51,
+    57
+   ]
   }
  },
  "F4 jalur seni: lukisan utuh → tile + atlas oklusi; lazy load; oklusi per-piksel; dilepas saat keluar; --cek menolak oklusi yang dilukis ulang": {
@@ -121,11 +128,11 @@
    }
   }
  },
- "F5 NPC tidak menghalangi (lewat menembus petugas di lorong sempit)": {
+ "F5 NPC tidak menghalangi (lewat menembus petugas di tangga tebing)": {
   "pass": true,
   "info": {
    "solid": false,
-   "y": 1954
+   "y": 1690
   }
  },
  "F6 simpan lokasi: reload ke kamar, atlas menawarkan lanjut di tempat terakhir": {
@@ -171,17 +178,17 @@
    }
   }
  },
- "F8 performa A05 (4x CPU, lukisan fixture 3400x3200, oklusi) median < 34 ms": {
+ "F8 performa A05 (4x CPU, lukisan GWK nyata 3400x3200 + 13 oklusi + NPC) median < 34 ms": {
   "pass": true,
   "info": {
    "a05-landscape": {
-    "median": 16.7,
+    "median": 33.3,
     "p95": 33.4,
     "tiles": 9
    },
    "a05-portrait": {
     "median": 16.7,
-    "p95": 33.4,
+    "p95": 50,
     "tiles": 6
    }
   }

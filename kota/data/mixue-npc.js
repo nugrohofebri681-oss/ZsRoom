@@ -60,8 +60,9 @@ const ZMIXUE_NPC = {
   ];
   const tamu = [
     ['pelanggan-1', 'aceh-mahasiswi', 0], ['fadil', 'aceh-pemuda', 5, 'Bang Fadil', ['Antrinya lumayan ya sore gini.', 'Zila: Iyaa, tapi cepet kok dipanggilnya.', 'Mau pesen sundae buat adek, hehe.']],
-    ['pelanggan-3', 'aceh-ibu', 11], ['pelanggan-4', 'aceh-pelajar', 18], ['pelanggan-5', 'wisatawan-c', 26],
-    ['pelanggan-6', 'aceh-pemuda', 34], ['pelanggan-7', 'keluarga-ibu', 43],
+    ['pelanggan-3', 'aceh-ibu', 11], ['pelanggan-4', 'aceh-pelajar', 18], ['pelanggan-5', 'aceh-ibu', 26],
+    ['pelanggan-6', 'aceh-pemuda', 34], ['pelanggan-7', 'aceh-pelajar', 43],
+    // customers are only the X2 Lhokseumawe rupa (#197): they alone have carry, sit-eat (up/down) and bin poses
   ];
   for (const [id, rupa, mulai, name, lines] of tamu)
     N.aktor.push({ id, rupa, name: name || 'Pelanggan', ambien: !name, lines, speed: 48 + (mulai % 7), mulai, awal: 'luar', siklus: pelanggan });

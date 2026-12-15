@@ -35,58 +35,85 @@
    ]
   }
  },
- "D3 jangkauan bali-gwk": {
+ "D3 jangkauan bali-gwk (level atas menunggu perbaikan seni #188)": {
   "pass": true,
   "info": {
-   "cells": 27855,
-   "spots": 16,
+   "cells": 18883,
+   "spots": 15,
    "exits": 4,
-   "miss": []
+   "miss": [
+    "spot:tebing",
+    "spot:lotus",
+    "spot:foto-lotus",
+    "spot:amfiteater",
+    "spot:garuda",
+    "spot:bale",
+    "spot:foto-indraloka",
+    "spot:wisnu",
+    "spot:foto-wisnu"
+   ],
+   "menungguSeni": [
+    "spot:tebing",
+    "spot:lotus",
+    "spot:foto-lotus",
+    "spot:amfiteater",
+    "spot:garuda",
+    "spot:bale",
+    "spot:foto-indraloka",
+    "spot:wisnu",
+    "spot:foto-wisnu"
+   ],
+   "atasTidakTerjangkau": []
   }
  },
  "D3 jangkauan jogja-malioboro": {
   "pass": true,
   "info": {
-   "cells": 25315,
-   "spots": 7,
+   "cells": 20940,
+   "spots": 6,
    "exits": 3,
-   "miss": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D3 jangkauan jogja-beringharjo": {
   "pass": true,
   "info": {
-   "cells": 8301,
+   "cells": 6645,
    "spots": 4,
    "exits": 1,
-   "miss": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D3 jangkauan sabang-iboih": {
   "pass": true,
   "info": {
-   "cells": 17494,
+   "cells": 23399,
    "spots": 7,
    "exits": 3,
-   "miss": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D3 jangkauan bromo-cemoro-lawang": {
   "pass": true,
   "info": {
-   "cells": 9359,
+   "cells": 9689,
    "spots": 5,
    "exits": 3,
-   "miss": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D3 jangkauan bromo-penanjakan": {
   "pass": true,
   "info": {
-   "cells": 12248,
+   "cells": 16611,
    "spots": 5,
    "exits": 1,
-   "miss": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D4 kamar → atlas → GWK → jalan → parkir → pulang": {
@@ -104,7 +131,7 @@
    "a1": true,
    "a2": true,
    "walked": 165,
-   "pondStop": 1295,
+   "pondStop": 1365,
    "a3": true
   }
  },
@@ -116,9 +143,9 @@
     1060
    ],
    "back": [
-    1400,
-    2250,
-    "left"
+    1390,
+    2320,
+    "down"
    ],
    "jeep": [
     760,
@@ -127,6 +154,23 @@
    "later": {
     "map": "bromo-cemoro-lawang",
     "line": "Ke Lautan Pasir nanti yaa.. jalannya lagi disiapin hehe."
+   },
+   "E": {
+    "pintu": {
+     "x": 800,
+     "y": 1060,
+     "dir": "up"
+    },
+    "pasar": {
+     "x": 1390,
+     "y": 2320,
+     "dir": "down"
+    },
+    "jeep": {
+     "x": 760,
+     "y": 1250,
+     "dir": "up"
+    }
    }
   }
  },
@@ -135,11 +179,11 @@
   "info": {
    "d6": {
     "bali-gwk": {
-     "said": "16/16",
-     "steps": "13/13"
+     "said": "15/15",
+     "steps": "12/12"
     },
     "jogja-malioboro": {
-     "said": "7/7",
+     "said": "6/6",
      "steps": "6/6"
     },
     "jogja-beringharjo": {
@@ -159,6 +203,7 @@
      "steps": "3/3"
     }
    },
+   "d6gagal": {},
    "scenes": {
     "bromo-cemoro-lawang": [
      "warung:bromo-teh-manis"
@@ -170,7 +215,7 @@
    "after": {
     "map": "room",
     "visited": 6,
-    "poi": 44
+    "poi": 42
    },
    "savedKeys": [
     "visited",

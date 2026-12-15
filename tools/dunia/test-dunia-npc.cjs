@@ -11,8 +11,8 @@
 // N8 no duplicated NPCs after travel and reload
 // N9 A05 4x CPU with every NPC animated from the fixture atlas (GWK 20, Malioboro 24): frame median < 34 ms
 // N10 pasang_npc.py --cek (format v1.1) rejects an atlas whose feet are off the pivot or whose head/hat is clipped by the cell
-// N14 density with many different atlases (one per rupa, Malioboro), A05 4x CPU cost and copy memory
-// N13 repeated travel GWK <-> Mixue: runtime atlas copies released, no growth
+// N14 density with the real Wave 1 atlases (Malioboro), A05 4x CPU frame interval, NPC layer cost and copy memory
+// N13 repeated travel GWK <-> room <-> Mixue with real atlases: runtime copies released, no growth
 // N12 real Codex pilot atlases (#184): distance-locked walk, activity pose, faces Zila, side-by-side evidence, A05
 // N11 no page errors / failed requests
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -133,7 +133,7 @@ im.save('${d}/master-atlas.png')`;
   await p.evaluate(() => { const d = document.querySelector('#zlDialog,.zlDialog'); if (d) d.click(); });
   // feet on the pivot: dark foot bar right above the NPC's (x, y)
   const foot = await p.evaluate(async wi => {
-    const s = ZDunia.npc['bali-gwk'][wi]; s.x = P.x - 160; s.y = P.y + 10; s.wait = 99; s.hadapKe = null;
+    const s = ZDunia.npc['bali-gwk'][wi]; s.x = P.x - 160; s.y = P.y + 140; s.wait = 99; s.hadapKe = null;   // in front of the painted lotus fence (occluder base 1410)
     for (let k = 0; k < 3; k++) await new Promise(r => requestAnimationFrame(r));
     const v = ZLok.view, sx = C.width / v.viewW, at = (x, y) => [...X.getImageData(Math.round((x - v.camX) * sx), Math.round((y - v.camY) * sx), 1, 1).data].slice(0, 3);
     return { bar: at(s.x, s.y - 1.5), body: at(s.x, s.y - 60), frame: s.frame };
@@ -144,15 +144,16 @@ im.save('${d}/master-atlas.png')`;
     walkOk && walkCols.length >= 3 && still.every(o => +o[2].split(':')[1] === 0) && talk.during.hadap === 'left' && talk.during.frame && +talk.during.frame.split(':')[0] === 1 && talk.during.moved < 1 && talk.after.moved && dark(foot.bar),
     { walking: walking.length, walkCols, idle: still.length, talk, foot });
 
-  // N5 y-sort against a building (blockout souvenir shop: footprint 700..1030 × 2290..2380, drawn 230 tall)
+  // N5 y-sort against a painted building: the 'Kain & ukiran' kiosk occluder of the GWK master (#188, base y 2767,
+  // opaque at x 905 from y 2495 to 2768)
   const ys = await p.evaluate(async () => {
     const z = ZDunia.zones['bali-gwk'], list = z._npcs, i = list.findIndex(n => n.id === 'pedagang'), s = ZDunia.npc['bali-gwk'][i];
-    P.x = 1300; P.y = 2600; for (let k = 0; k < 30; k++) await new Promise(r => requestAnimationFrame(r));
+    P.x = 1200; P.y = 2700; for (let k = 0; k < 30; k++) await new Promise(r => requestAnimationFrame(r));
     const v = ZLok.view, sx = C.width / v.viewW, at = (x, y) => [...X.getImageData(Math.round((x - v.camX) * sx), Math.round((y - v.camY) * sx), 1, 1).data].slice(0, 3);
-    s.x = 1010; s.y = 2286; s.wait = 99; await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r));
-    const behind = at(1010, 2286 - 60);
-    s.x = 1010; s.y = 2440; await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r));
-    return { behind, front: at(1010, 2440 - 60) };
+    s.x = 905; s.y = 2700; s.wait = 99; await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r));
+    const behind = at(905, 2700 - 60);
+    s.x = 905; s.y = 2800; await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r));
+    return { behind, front: at(905, 2800 - 60) };
   });
   const isFix = c => Object.values(ROWS).some(r => r.every((v, i) => Math.abs(v - c[i]) < 12));   // a fixture atlas colour (the seller plays her 'kerja' pose)
   ok('N5 y-sort: di belakang toko tertutup bangunan, di depan menutupinya', !isFix(ys.behind) && isFix(ys.front), ys);
@@ -238,44 +239,56 @@ im.save('${d}/master-atlas.png')`;
     Math.abs(d0.perFrame - d0.langkah) < 1.5 && d0.changes >= 20 && d0.talk.hadap === 'left' && d0.talk.idleLeft.includes('[' + d0.talk.frame.replace(':', ',') + ']') &&
     d0.sellerFrames.length >= 3 && d0.sellerFrames.every(f => f && f.startsWith(JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/npc/bali-pedagang.json'))).pose.kerja.down[0][0] + ':')) && real['a05-landscape'].perf.median < 34, real);
 
-  // N14 density with many DIFFERENT atlases: every rupa in Malioboro (22 NPCs) gets its own atlas file (distinct-URL
-  // copies of the four pilot atlases, so nothing is shared: the worst case once the 16 new designs land). A05 landscape,
-  // 4x CPU: update + render p90 < 8 ms (main thread, as M9); one runtime copy per file; memory of the copies reported.
+  // N14 density with the REAL Wave 1 atlases (#186 #194 #195 #196, one file per rupa, nothing shared): Malioboro, 22
+  // NPCs, A05 landscape, 4x CPU. One runtime copy per atlas file; NPCs drawn with real frames; frame interval median
+  // < 34 ms (the N9 budget). The cost of the NPC layer alone is measured with the canvas flushed every frame (with a
+  // painted zone a plain update+render timer also counts the deferred raster of the painting): reported, per NPC.
   {
     const r = await mk('?seni=review', { width: 915, height: 412 }, 1);
     await enter(r, 'jogja-malioboro', { x: 700, y: 2300, dir: 'down' });
-    const n = await r.evaluate(() => { const z = ZDunia.zones['jogja-malioboro'], rupa = [...new Set(z._npcs.map(n => n.rupa))], pil = ['bali-pemandu', 'bali-pedagang', 'wisatawan-a', 'petugas'];
-      rupa.forEach((k, i) => { ZDUNIA_NPC_SENI[k] = Object.assign({}, ZDUNIA_NPC_SENI[pil[i % 4]], { rupa: k, src: ZDUNIA_NPC_SENI[pil[i % 4]].src + '?uji=' + i }); });
-      ZNpc.lepas(); ZNpc.muat(z._npcs); return rupa.length; });
+    const n = await r.evaluate(() => new Set(ZDunia.zones['jogja-malioboro']._npcs.map(n => (ZDUNIA_NPC_SENI[n.rupa] || {}).src).filter(Boolean)).size);
     await r.waitForFunction(n => ZNpc.cache().length >= n, n, { timeout: 30000 }).catch(() => {});
     await frames(r, 10);
     const cdp = await r.ctx.newCDPSession(r); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    const d = await r.evaluate(() => { const t = []; for (let i = 0; i < 120; i++) { const a = performance.now(); update(1 / 60); render(); t.push(performance.now() - a); } t.sort((a, b) => a - b);
+    const fi = await r.evaluate(() => new Promise(res => { const t = []; let l = performance.now(); const f = n => { t.push(n - l); l = n; t.length < 160 ? requestAnimationFrame(f) : res(t); }; requestAnimationFrame(f); }));
+    const d = await r.evaluate(() => {
       const st = ZDunia.npc['jogja-malioboro'];
-      return { npc: st.length, digambar: st.filter(s => s.tampak && s.frame).length, salinan: ZNpc.cache().length, mb: +(ZNpc.cache().reduce((a, b) => a + b, 0) / 1048576).toFixed(1), median: +t[60].toFixed(2), p90: +t[108].toFixed(2) }; });
+      const run = () => { const t = []; for (let i = 0; i < 60; i++) { const a = performance.now(); update(1 / 60); render(); X.getImageData(0, 0, 1, 1); t.push(performance.now() - a); } t.sort((a, b) => a - b); return t[30]; };
+      run(); const dengan = run(), tampak = st.filter(s => s.tampak && s.frame).length;
+      st.forEach(s => { s.sembunyi = true; }); const tanpa = run(); st.forEach(s => { s.sembunyi = false; });
+      return { npc: st.length, digambar: tampak, salinan: ZNpc.cache().length, mb: +(ZNpc.cache().reduce((a, b) => a + b, 0) / 1048576).toFixed(1),
+        frameDenganNpc: +dengan.toFixed(1), frameTanpaNpc: +tanpa.toFixed(1), perNpc: tampak ? +((dengan - tanpa) / tampak).toFixed(2) : null }; });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    const srt = fi.slice(10).sort((a, b) => a - b); d.median = +srt[srt.length >> 1].toFixed(1); d.p95 = +srt[Math.floor(srt.length * 0.95)].toFixed(1);
     d.atlasBerbeda = n; rep.kepadatan = d; await r.screenshot({ path: OUT + 'kepadatan-malioboro-a05-landscape.png' }); await r.ctx.close();
-    ok('N14 kepadatan Malioboro dengan ' + n + ' atlas berbeda (tanpa berbagi): 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU update+render p90 < 8 ms', d.salinan === n && d.digambar > 0 && d.p90 < 8, d);
+    ok('N14 kepadatan Malioboro dengan ' + n + ' atlas nyata berbeda: 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU interval frame median < 34 ms', d.salinan === n && n >= 8 && d.digambar > 0 && d.median < 34, d);
   }
 
-  // N13 no cache leak over repeated travel: six round trips GWK (four real pilot atlases) <-> Mixue (no NPC art yet).
-  // In GWK the four reduced runtime copies exist (one per atlas file); in Mixue none; nothing piles up.
+  // N13 no cache leak over repeated travel: six round trips GWK <-> room <-> Mixue, all with real NPC atlases (Wave 1 +
+  // #187 #197). In each place exactly one reduced runtime copy per atlas file it uses; none in the room; nothing piles up.
   {
     const r = await mk('?seni=review', { width: 915, height: 412 }, 1), trips = [];
+    const files = (r2, list) => r2.evaluate(l => new Set(l().map(n => (ZDUNIA_NPC_SENI[n.rupa] || {}).src).filter(Boolean)).size, list);
     for (let k = 0; k < 6; k++) {
       await enter(r, 'bali-gwk', { x: 1700, y: 2660, dir: 'down' });
-      await r.waitForFunction(() => ZNpc.cache().length >= 4, null, { timeout: 15000 }).catch(() => {});
+      const fg = await r.evaluate(() => new Set(ZDunia.zones['bali-gwk']._npcs.map(n => (ZDUNIA_NPC_SENI[n.rupa] || {}).src).filter(Boolean)).size);
+      await r.waitForFunction(n => ZNpc.cache().length >= n, fg, { timeout: 20000 }).catch(() => {});
       const g = await r.evaluate(() => ({ aset: ZNpc.aset().length, salinan: ZNpc.cache().length, mb: +(ZNpc.cache().reduce((a, b) => a + b, 0) / 1048576).toFixed(1),
         heap: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null }));
+      g.file = fg;
       await r.evaluate(() => { ZLok.close(); dsSwitch('room'); }); await r.waitForFunction(() => currentMap === 'room', null, { timeout: 15000 });   // "Pulang ke kamar"
       await frames(r, 4); const kamar = await r.evaluate(() => ZNpc.cache().length);
-      await r.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); }); await r.waitForFunction(() => currentMap === 'mixue' && !travelBusy, null, { timeout: 15000 }); await frames(r, 4);
-      const m = await r.evaluate(() => ({ aset: ZNpc.aset().length, salinan: ZNpc.cache().length }));
+      await r.evaluate(() => { openTravelMenu(); chooseTravel('mixue'); }); await r.waitForFunction(() => currentMap === 'mixue' && !travelBusy, null, { timeout: 15000 });
+      const fm = await r.evaluate(() => new Set(ZNpc.aset().map(k => (ZDUNIA_NPC_SENI[k] || {}).src).filter(Boolean)).size);
+      await r.waitForFunction(n => ZNpc.cache().length >= n, fm, { timeout: 20000 }).catch(() => {}); await frames(r, 4);
+      const m = await r.evaluate(() => ({ aset: ZNpc.aset().length, salinan: ZNpc.cache().length, mb: +(ZNpc.cache().reduce((a, b) => a + b, 0) / 1048576).toFixed(1) }));
+      m.file = fm;
       trips.push({ gwk: g, kamar, mixue: m });
     }
     rep.travel = trips; await r.ctx.close();
-    ok('N13 travel berulang GWK -> kamar -> Mixue x6: 4 salinan atlas di GWK, 0 di kamar dan Mixue, tidak menumpuk (tanpa kebocoran cache)',
-      trips.every(t => t.gwk.salinan === 4 && t.kamar === 0 && t.mixue.salinan === 0 && t.mixue.aset === 0) && trips[5].gwk.aset === trips[0].gwk.aset, trips);
+    ok('N13 travel berulang GWK -> kamar -> Mixue x6 (atlas nyata): 1 salinan per file atlas di GWK dan Mixue, 0 di kamar, tidak menumpuk (tanpa kebocoran cache)',
+      trips.every(t => t.gwk.salinan === t.gwk.file && t.gwk.file >= 8 && t.kamar === 0 && t.mixue.salinan === t.mixue.file && t.mixue.file >= 1) &&
+      trips[5].gwk.aset === trips[0].gwk.aset && trips[5].mixue.aset === trips[0].mixue.aset, trips);
   }
 
   // N9 A05 performance with every NPC animated

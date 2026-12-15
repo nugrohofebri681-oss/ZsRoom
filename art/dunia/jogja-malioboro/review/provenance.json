@@ -1,0 +1,142 @@
+{
+  "sektor": [
+    {
+      "sektor": "mali-north",
+      "sumber": "exec-695f556e-a0d5-4205-a38c-bb7ffce19f29.png",
+      "sha256": "8d796525ebba38a88f5cb474d5ce04dd164d96d4c7ef8cdcce1e3de9b949b675",
+      "rectangle": [
+        125,
+        10,
+        1661,
+        1034
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "mali-crossing",
+      "sumber": "exec-018ad5d7-ee5c-4477-be80-fbd10f65925e.png",
+      "sha256": "bfb72aec9b90912d2a563ccc26dcde02f64634233ae26949b85b6a22ed5b2cd9",
+      "rectangle": [
+        125,
+        800,
+        1661,
+        1824
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "mali-market",
+      "sumber": "exec-26ee8acd-5b53-4147-9c34-f5c9e4461d24.png",
+      "sha256": "a6716baaa461c994701985e47838033400b32d0cf77e6d9ae7aa8a1b9a5afedb",
+      "rectangle": [
+        165,
+        1550,
+        1701,
+        2574
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "mali-angkringan",
+      "sumber": "exec-5e1a30aa-ca47-4fb5-b634-faa38afbf39f.png",
+      "sha256": "7e80a6f0d9b53855b72cc824ffed95934cf439f67fcf907903c431c4697bfdd0",
+      "rectangle": [
+        100,
+        2430,
+        1636,
+        3454
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    {
+      "sektor": "mali-nol",
+      "sumber": "exec-875c22d0-3d66-4326-a20b-cc9205f9bdea.png",
+      "sha256": "a87159bb8bcae0cafe58d1d161039b286776a046b4844c8c416fd8db1f776b4b",
+      "rectangle": [
+        135,
+        3276,
+        1671,
+        4300
+      ],
+      "edge": [
+        112,
+        112,
+        112,
+        112
+      ]
+    }
+  ],
+  "cek-detail": [
+    {
+      "crop": [
+        1100,
+        1820,
+        1700,
+        2220
+      ],
+      "sebelum": 5.037,
+      "sesudah": 22.866
+    },
+    {
+      "crop": [
+        200,
+        2380,
+        800,
+        2780
+      ],
+      "sebelum": 4.365,
+      "sesudah": 20.92
+    },
+    {
+      "crop": [
+        600,
+        3880,
+        1200,
+        4280
+      ],
+      "sebelum": 5.447,
+      "sesudah": 30.601
+    },
+    {
+      "reference": "Bedroom V2",
+      "crop": [
+        310,
+        500,
+        910,
+        900
+      ],
+      "detail": 19.899
+    },
+    {
+      "reference": "Mixue R2",
+      "crop": [
+        400,
+        120,
+        1000,
+        520
+      ],
+      "detail": 22.14
+    }
+  ],
+  "metrik": "Mean absolute Laplacian luminance pada crop berukuran sama. Indikator, bukan penilaian artistik."
+}

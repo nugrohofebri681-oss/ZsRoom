@@ -1,0 +1,241 @@
+{
+  "basis": "2c94ec1",
+  "note": "Bukti mekanis flood fill dan framing memakai geometry proposal in-memory, tanpa perubahan source. Penempatan awal tiap screenshot merupakan titik uji fixture.",
+  "viewport": {
+    "desktop": {
+      "zona": {
+        "baseline": {
+          "cells": 20940,
+          "spots": [
+            {
+              "id": "tugu",
+              "at": {
+                "x": 540,
+                "y": 240,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "teras",
+              "at": {
+                "x": 384,
+                "y": 768,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "andong",
+              "at": {
+                "x": 516,
+                "y": 1368,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "angkringan",
+              "at": {
+                "x": 516,
+                "y": 2604,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "vredeburg",
+              "at": {
+                "x": 1416,
+                "y": 2712,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "titiknol",
+              "at": {
+                "x": 624,
+                "y": 4188,
+                "dir": "right"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "pasar",
+              "walk": false,
+              "at": {
+                "x": 1224,
+                "y": 2232,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "stasiun",
+              "walk": false,
+              "at": {
+                "x": 1080,
+                "y": 180,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "keraton",
+              "walk": false,
+              "at": {
+                "x": 1284,
+                "y": 4044,
+                "dir": "down"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "utara",
+              "free": true,
+              "reach": true
+            },
+            {
+              "id": "pasar",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "kusir",
+              "route": true
+            },
+            {
+              "id": "pejalan",
+              "route": true
+            },
+            {
+              "id": "pelajar",
+              "route": true
+            }
+          ]
+        },
+        "proposed": {
+          "cells": 20899,
+          "spots": [
+            {
+              "id": "tugu",
+              "at": {
+                "x": 540,
+                "y": 240,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "teras",
+              "at": {
+                "x": 384,
+                "y": 768,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "andong",
+              "at": {
+                "x": 516,
+                "y": 1368,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "angkringan",
+              "at": {
+                "x": 516,
+                "y": 2604,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "vredeburg",
+              "at": {
+                "x": 1416,
+                "y": 2712,
+                "dir": "down"
+              }
+            },
+            {
+              "id": "titiknol",
+              "at": {
+                "x": 624,
+                "y": 4188,
+                "dir": "right"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "pasar",
+              "walk": false,
+              "at": {
+                "x": 1224,
+                "y": 2232,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "stasiun",
+              "walk": false,
+              "at": {
+                "x": 1080,
+                "y": 180,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "keraton",
+              "walk": false,
+              "at": {
+                "x": 1284,
+                "y": 4044,
+                "dir": "down"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "utara",
+              "free": true,
+              "reach": true
+            },
+            {
+              "id": "pasar",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "kusir",
+              "route": true
+            },
+            {
+              "id": "pejalan",
+              "route": true
+            },
+            {
+              "id": "pelajar",
+              "route": true
+            }
+          ]
+        },
+        "pasar": true,
+        "angkringan": true
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "zona": {
+        "pasar": true
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "zona": {
+        "pasar": true
+      },
+      "errors": []
+    }
+  }
+}

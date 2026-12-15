@@ -1,0 +1,24 @@
+{
+  "zona": "bromo-penanjakan",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "pagar-dek": 487,
+    "warung-bu-rini": 1273,
+    "teropong": 700,
+    "papan-informasi": 713,
+    "jeep-1": 2103,
+    "jeep-2": 2103
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    1145,
+    1374
+  ],
+  "masterWorld": [
+    2000,
+    2400
+  ],
+  "sourceSha256": "89ce9557e1287eeab71dc8f88c5f9c751e5441fbd76040340d60bd1194c2c19c",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

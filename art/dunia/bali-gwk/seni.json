@@ -1,0 +1,31 @@
+{
+  "zona": "bali-gwk",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "gerbang-loket-1": 2794,
+    "gerbang-loket-2": 2794,
+    "toko-suvenir": 2329,
+    "kain-ukiran": 2767,
+    "kedai-kopi-es-kelapa": 2340,
+    "panggung-tari": 2399,
+    "pohon-1": 2773,
+    "pohon-2": 2778,
+    "panggung-amfiteater": 1442,
+    "patung-garuda": 1186,
+    "monumen-garuda-wisnu-kencana": 785,
+    "pagar-lotus-barat": 1410,
+    "pagar-lotus-timur": 1410
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    1293,
+    1216
+  ],
+  "masterWorld": [
+    3400,
+    3200
+  ],
+  "sourceSha256": "881a1c581907dffb8656a3ff2c9690cfa590c156a7b27a359260f6fc01ea577f",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

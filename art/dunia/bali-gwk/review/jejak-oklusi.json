@@ -1,0 +1,19 @@
+{
+ "referenceSize":[637,599],
+ "notes":"Plaza Wisnu menampilkan podium dan bagian bawah Garuda-Wisnu terpotong di tepi utara. Referensi R2 memandu bentuk; lukisan utuh ini bukan tempelan komponen. Temuan yang perlu dibereskan sebelum integrasi: kaki podium visual sekitar y786, sedangkan base kontrak y350. Ujung lorong juga perlu pencocokan akses di belakang panggung dan tangga. Kaki panggung sekitar y2390. Sebagian kios dan pohon plaza bergeser dari jejak lama. Nilai base manifest berasal dari batas visual, sehingga perubahan data besar pada podium dan lorong memerlukan koordinasi Claude. Jangan pakai collision lama tanpa pemeriksaan.",
+ "layers":{
+  "gerbang-loket-1":{"poly":[[[242,496],[249,478],[265,469],[275,460],[285,468],[298,478],[310,493],[304,521],[250,523],[245,508]]]},
+  "gerbang-loket-2":{"poly":[[[321,494],[330,480],[345,467],[351,461],[361,469],[375,478],[385,496],[380,521],[328,523]]]},
+  "toko-suvenir":{"poly":[[[0,379],[7,354],[50,351],[55,378],[52,435],[0,436]]]},
+  "kain-ukiran":{"poly":[[[145,486],[152,468],[188,467],[194,485],[188,516],[149,518]]]},
+  "kedai-kopi-es-kelapa":{"poly":[[[573,382],[591,354],[632,352],[637,375],[637,436],[579,438]]]},
+  "panggung-tari":{"poly":[[[210,396],[218,379],[234,393],[265,387],[290,380],[307,370],[325,382],[343,391],[381,397],[394,379],[405,393],[415,427],[414,445],[208,449]]]},
+  "pohon-1":{"poly":[[[58,446],[65,422],[92,407],[134,402],[157,421],[150,440],[130,449],[116,471],[119,488],[140,495],[140,519],[91,519],[91,494],[108,486],[108,465],[94,448]]]},
+  "pohon-2":{"poly":[[[446,438],[457,418],[484,405],[518,403],[543,411],[563,429],[555,445],[536,453],[507,447],[505,475],[510,486],[533,492],[535,519],[481,520],[481,495],[496,485],[497,456],[474,448]]]},
+  "panggung-amfiteater":{"poly":[[[13,258],[19,208],[41,190],[69,191],[96,211],[105,235],[106,260],[75,269],[26,270]]]},
+  "patung-garuda":{"poly":[[[538,222],[538,205],[553,198],[553,172],[548,149],[551,133],[562,142],[575,134],[585,133],[588,150],[580,174],[577,199],[588,205],[592,222]]]},
+  "monumen-garuda-wisnu-kencana":{"poly":[[[205,147],[206,86],[238,82],[239,50],[395,50],[399,80],[427,85],[429,147]]]},
+  "pagar-lotus-barat":{"poly":[[[149,264],[151,202],[162,193],[169,202],[170,264]]]},
+  "pagar-lotus-timur":{"poly":[[[429,264],[431,205],[442,195],[453,205],[453,264]]]}
+ }
+}

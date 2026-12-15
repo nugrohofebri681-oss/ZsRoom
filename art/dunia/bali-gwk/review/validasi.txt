@@ -1,0 +1,3 @@
+bali-gwk: latar 3400x3200, 13 oklusi, 0 atas
+cek OK
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

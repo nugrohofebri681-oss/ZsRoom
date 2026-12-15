@@ -1,0 +1,28 @@
+{
+  "rupa": "wisatawan-c",
+  "tinggi": 95,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "duduk": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 2,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-4d4570a6-437b-4209-a3a6-9c6be083c8c3.png",
+    "sha256": "89921c603fa15671d23a941950d19a23e9020008d71c59f2bc79ef62e618b9b2"
+  }
+}

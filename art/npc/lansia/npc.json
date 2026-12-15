@@ -1,0 +1,28 @@
+{
+  "rupa": "lansia",
+  "tinggi": 92,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "duduk": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 2,
+        "arah": "left"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-475bf6bc-fe25-4c63-9be5-88c120967f58.png",
+    "sha256": "10edd8896a66c084b42b1e02a22dad98d014416422cd868eff5e7b1e9911ad16"
+  }
+}

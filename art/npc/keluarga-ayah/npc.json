@@ -1,0 +1,28 @@
+{
+  "rupa": "keluarga-ayah",
+  "tinggi": 104,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "duduk": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 2,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-32c81987-22c5-458d-b6d2-bdd2319f406c.png",
+    "sha256": "4c266ffd398f4ee1301517dfd5f926d0e8deb927e7a5cbf71925a5c4805fab57"
+  }
+}

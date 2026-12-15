@@ -1,0 +1,5 @@
+keluarga-ayah: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 10.6 u/frame, pose ['duduk']
+anak: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 8.6 u/frame, pose []
+lansia: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 10.1 u/frame, pose ['duduk']
+pedagang: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah None u/frame, pose ['kerja']
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

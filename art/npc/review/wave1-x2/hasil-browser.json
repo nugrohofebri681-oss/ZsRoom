@@ -1,0 +1,79 @@
+{
+  "basis": "ce8cdf3",
+  "mode": "seni=review",
+  "note": "Production atlases loaded by route fixture. No runtime files changed. Combined fixture with N1, X1 and X2.",
+  "checks": {
+    "desktop": {
+      "gwk": {
+        "bali-penari.webp": 200,
+        "keluarga-ibu.webp": 200,
+        "wisatawan-c.webp": 200,
+        "wisatawan-b.webp": 200
+      },
+      "mixue": {
+        "keluarga-ibu.webp": 200,
+        "wisatawan-c.webp": 200,
+        "aceh-mahasiswi.webp": 200,
+        "mixue-peracik.webp": 200,
+        "aceh-pemuda.webp": 200,
+        "aceh-ibu.webp": 200,
+        "aceh-pelajar.webp": 200,
+        "mixue-kasir.webp": 200,
+        "mixue-kebersihan.webp": 200
+      },
+      "counts": {
+        "npc": 11,
+        "staf": 3
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "gwk": {
+        "keluarga-ibu.webp": 200,
+        "wisatawan-b.webp": 200,
+        "wisatawan-c.webp": 200,
+        "bali-penari.webp": 200
+      },
+      "mixue": {
+        "aceh-mahasiswi.webp": 200,
+        "mixue-kasir.webp": 200,
+        "mixue-kebersihan.webp": 200,
+        "keluarga-ibu.webp": 200,
+        "wisatawan-c.webp": 200,
+        "aceh-pelajar.webp": 200,
+        "aceh-ibu.webp": 200,
+        "aceh-pemuda.webp": 200,
+        "mixue-peracik.webp": 200
+      },
+      "counts": {
+        "npc": 11,
+        "staf": 3
+      },
+      "errors": []
+    },
+    "a05-landskap": {
+      "gwk": {
+        "bali-penari.webp": 200,
+        "keluarga-ibu.webp": 200,
+        "wisatawan-b.webp": 200,
+        "wisatawan-c.webp": 200
+      },
+      "mixue": {
+        "keluarga-ibu.webp": 200,
+        "mixue-peracik.webp": 200,
+        "mixue-kasir.webp": 200,
+        "aceh-mahasiswi.webp": 200,
+        "aceh-pelajar.webp": 200,
+        "wisatawan-c.webp": 200,
+        "mixue-kebersihan.webp": 200,
+        "aceh-pemuda.webp": 200,
+        "aceh-ibu.webp": 200
+      },
+      "counts": {
+        "npc": 11,
+        "staf": 3
+      },
+      "errors": []
+    }
+  }
+}

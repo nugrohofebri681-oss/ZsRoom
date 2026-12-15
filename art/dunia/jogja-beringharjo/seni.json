@@ -1,0 +1,26 @@
+{
+  "zona": "jogja-beringharjo",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "batik-tulis": 402,
+    "batik-cap": 628,
+    "kain-kaos": 868,
+    "jamu": 402,
+    "jajanan-pasar": 628,
+    "bakpia": 868,
+    "tiang-kiri": 671,
+    "tiang-kanan": 673
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    1448,
+    1086
+  ],
+  "masterWorld": [
+    1600,
+    1200
+  ],
+  "sourceSha256": "03bcd47e5149e59845f94147689d818e1a97d9f7bcf9fdc0bca3d134261bb979",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

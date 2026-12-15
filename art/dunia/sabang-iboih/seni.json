@@ -1,0 +1,24 @@
+{
+  "zona": "sabang-iboih",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "kedai-kak-nur": 849,
+    "sewa-snorkel": 845,
+    "kedai-rujak": 849,
+    "homestay-1": 1667,
+    "homestay-2": 1662,
+    "ayunan": 689
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    1586,
+    992
+  ],
+  "masterWorld": [
+    3200,
+    2000
+  ],
+  "sourceSha256": "7cc9a39a7d6cbd8a165f8a83b24e4e889a7f1d41c80ea5072aa24302d719e409",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

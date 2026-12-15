@@ -1,0 +1,28 @@
+{
+  "rupa": "mixue-kasir",
+  "tinggi": 94,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-16047a99-66bb-45cd-b15a-078e93164905.png",
+    "sha256": "329cd20d6206b15edbd4606fff44ee9656950cee59538050d02646baeede4d28"
+  }
+}

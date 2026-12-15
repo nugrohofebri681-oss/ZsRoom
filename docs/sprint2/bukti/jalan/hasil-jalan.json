@@ -1,0 +1,163 @@
+{
+ "rep": {
+  "J1 GWK: 15 POI + papan arah dengan kontrol pemain, NPC sampai lantai atas": {
+   "pass": true,
+   "info": {
+    "poi": [
+     "loket",
+     "ukiran",
+     "suvenir",
+     "tari",
+     "kedai",
+     "meja",
+     "tebing",
+     "lotus",
+     "foto-lotus",
+     "amfiteater",
+     "bale",
+     "foto-indraloka",
+     "wisnu",
+     "foto-wisnu",
+     "garuda"
+    ],
+    "papan": [
+     "kuta",
+     "uluwatu",
+     "pandawa"
+    ],
+    "detik": 198,
+    "satpamY": {
+     "lo": 1420,
+     "hi": 2130
+    },
+    "wisnu": {
+     "camX": 1540,
+     "camY": 0,
+     "viewW": 1536,
+     "viewH": 1024,
+     "P": [
+      2308,
+      565
+     ],
+     "tampak": true,
+     "sayapTampak": 0.73
+    },
+    "audit": {
+     "n": 20,
+     "duduk": 0,
+     "bad": []
+    }
+   }
+  },
+  "J2 Malioboro: semua POI, duduk di bangku, pintu pasar dua arah dengan kontrol pemain": {
+   "pass": true,
+   "info": {
+    "poi": [
+     "tugu",
+     "teras",
+     "andong",
+     "angkringan",
+     "bangku",
+     "vredeburg",
+     "titiknol"
+    ],
+    "duduk": {
+     "siap": true,
+     "di": true,
+     "P": [
+      1532,
+      2240
+     ]
+    },
+    "berdiri": true,
+    "pintu": true,
+    "keluar": true,
+    "balik": {
+     "map": "jogja-malioboro",
+     "P": [
+      1390,
+      2320
+     ]
+    },
+    "audit": {
+     "n": 22,
+     "duduk": 0,
+     "bad": []
+    }
+   }
+  },
+  "J3 Iboih: 7 POI dengan kontrol pemain; tidak ada NPC di atap, di dalam bangunan atau duduk tanpa kursi": {
+   "pass": true,
+   "info": {
+    "poi": [
+     "kedai",
+     "snorkel",
+     "pantai",
+     "rujak",
+     "ayunan",
+     "lereng",
+     "homestay"
+    ],
+    "audit": {
+     "n": 11,
+     "duduk": 0,
+     "bad": []
+    },
+    "audit2": []
+   }
+  },
+  "J4 Penanjakan: celah balustrade ke warung dan bangku teras dengan kontrol pemain, NPC lewat celah": {
+   "pass": true,
+   "info": {
+    "poi": [
+     "tangga",
+     "warung",
+     "bangku-teras",
+     "bangku",
+     "sunrise",
+     "foto"
+    ],
+    "duduk": {
+     "outfit": "bromo-maroon",
+     "siap": false,
+     "di": false,
+     "aktif": false,
+     "verb": "Istirahat",
+     "P": [
+      1271,
+      1305
+     ],
+     "ok": true
+    },
+    "npc": {
+     "route": [
+      [
+       1408,
+       1299
+      ],
+      [
+       904,
+       1301
+      ],
+      [
+       1458,
+       1297
+      ],
+      [
+       1029,
+       1313
+      ]
+     ],
+     "barat": true,
+     "timur": true
+    },
+    "audit": {
+     "n": 10,
+     "duduk": 0,
+     "bad": []
+    }
+   }
+  }
+ },
+ "errs": []
+}

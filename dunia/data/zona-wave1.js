@@ -7,6 +7,16 @@
  */
 // B1 (#171): the sweet-tea scene at the Bromo warungs when its art is playable (inti/bromo-b1.js); else the lines
 const TEH_MANIS = () => typeof ZBromoB1 === 'object' && !!ZBromoB1.buka();
+// a painted bench seen from the front: Zila sits with the existing seated pose 'down' (ZDuduk, the Mixue chairs). Her
+// floor point (x, y) is the paving right in front of the bench; the hip is drawn `angkat` higher, on the seat. Walking
+// off ends the seated drawing (ZDuduk.di). Without the pose (players before the owner approves it) she only talks.
+const DUDUK = (x, y, angkat, lines) => () => {
+  if (typeof ZDuduk === 'object' && ZDuduk.siap('down')) { P.x = x; P.y = y; P.dir = 'down'; P.moving = false; ZDuduk.duduk({ dir: 'down', angkat }); }
+  ZLok.say(lines);
+};
+// the bench says "Duduk" only where the seated pose exists for her current outfit (original / blue, #124); in another
+// outfit (Bromo's maroon jacket) she rests standing at the bench and the verb says so: no borrowed or floating pose
+const DUDUK_VERB = () => (typeof ZDuduk === 'object' && ZDuduk.siap('down') ? 'Duduk' : 'Istirahat');
 const ZDUNIA_ZONA = {
   // ====================================================================== BALI · GWK (flagship, v2)
   // A full exploration area, south to north (compressed from the real park, docs/sprint2/ATLAS_REGIONAL.md §7):
@@ -42,14 +52,14 @@ const ZDUNIA_ZONA = {
       { bentuk: 'rect', x: 1560, y: 640, w: 280, h: 260, warna: '#cfc6b0', label: 'Tangga', besar: 20 },
       { bentuk: 'rect', x: 1000, y: 140, w: 1400, h: 500, warna: '#ddd4be' },
     ],
-    // Geometry follows master #188 (the painting is the truth; old contract values are gone). Lower level: arrival and the
-    // Street Theatre plaza (stage base 2399, kiosk bases 2767-2795). Upper level: Plaza Wisnu (podium base 785), the Lotus
-    // Pond plaza with its lawns, Indraloka Garden, the Amfiteater and Plaza Garuda. The stairs down the limestone cliff end
-    // at the back of the stage in the painting: the two levels are NOT linked until Codex opens a landing there (#188).
+    // Geometry follows the repainted master #198 (the painting is the truth). Lower level: arrival and the Street Theatre
+    // plaza (stage 2250-2415, kiosk bases 2767-2795). Upper level: Plaza Wisnu (podium base 814), the Lotus Pond plaza with
+    // its lawns, Indraloka Garden, the Amfiteater and Plaza Garuda. The cliff stairs (dog-leg, then a straight flight)
+    // now land on a ~200 u paved landing in front of the stage, so the two levels are linked on foot (#198).
     walk: [
       [40, 1965, 3320, 830],                              // Street Theatre plaza
       [300, 2795, 2800, 235], [1225, 2795, 950, 400],     // arrival: side terraces and the central gate path
-      [1440, 1435, 200, 85], [1400, 1520, 190, 90], [1385, 1605, 150, 90], [1400, 1690, 370, 50], [1580, 1735, 170, 240],   // cliff stairs (dead end at the stage back)
+      [1440, 1435, 200, 85], [1400, 1520, 190, 90], [1385, 1605, 150, 90], [1400, 1690, 370, 50], [1580, 1735, 170, 240], [1570, 1926, 194, 173],   // cliff stairs down to the landing
       [830, 500, 1680, 290], [830, 790, 1760, 210],      // Plaza Wisnu, its east link to Plaza Garuda
       [660, 1000, 2080, 440],                             // Lotus Pond plaza + lawns
       [150, 500, 680, 470], [150, 965, 520, 70],          // Indraloka Garden, its edge above the Amfiteater
@@ -57,10 +67,14 @@ const ZDUNIA_ZONA = {
     ],
     solids: [
       [1300, 1100, 820, 230], [1370, 1075, 680, 25], [1370, 1330, 680, 20],   // Lotus Pond
-      [1100, 490, 1190, 297],                             // monument podium (the building itself)
+      [1100, 490, 1190, 322],                             // monument podium (the building itself, base 814)
       [70, 1040, 540, 400],                               // Amfiteater bowl and stage
-      [1112, 1995, 1104, 404],                            // Street Theatre stage, backdrop to front steps
-      [1060, 1935, 1210, 62],                             // cliff foot behind the stage: no floor there in the painting
+      [1167, 2250, 977, 165],                             // Street Theatre stage, backdrop to front steps
+      [1060, 1950, 483, 102], [1776, 1940, 494, 96],      // cliff foot either side of the stairs (decorative steps, rock)
+      [1517, 1990, 47, 62], [1757, 1990, 46, 62],         // lantern posts at the foot of the stairs
+      [640, 1000, 570, 40], [2180, 1010, 520, 40],        // hedges between Plaza Wisnu and the Lotus Pond plaza
+      [1520, 960, 110, 60], [1760, 960, 110, 60],         // planters beside the central stairs (the wide steps between are open)
+      [1130, 2990, 85, 30], [2185, 2990, 85, 30],         // candi lantern shrines at the gate
       [1000, 3040, 225, 160], [2175, 3040, 260, 160],     // candi bentar gate pillars
       [737, 640, 40, 25], [895, 800, 55, 25], [2450, 800, 55, 25], [2570, 975, 50, 25], [785, 962, 50, 25], [1112, 1112, 45, 25],
       [2245, 1112, 45, 25], [757, 1412, 40, 25], [1105, 1425, 40, 25], [2255, 1425, 40, 25], [2605, 1412, 40, 25], [322, 550, 45, 25],
@@ -72,13 +86,16 @@ const ZDUNIA_ZONA = {
       { label: 'Gerbang & loket', x: 1715, y: 2700, w: 340, h: 95, tinggi: 230, warna: '#e3d2b4', atap: '#a0522d' },
       { label: 'Toko suvenir', x: 0, y: 2240, w: 295, h: 90, tinggi: 230, warna: '#ecd9b8', atap: '#8b4a2b' },
       { label: 'Kain & ukiran', x: 776, y: 2690, w: 258, h: 78, tinggi: 200, warna: '#e8cfa8', atap: '#8b4a2b' },
-      { label: 'Kios timur', x: 2322, y: 2520, w: 256, h: 250, tinggi: 200, warna: '#e8cfa8', atap: '#8b4a2b' },   // no occlusion layer yet: kept solid
+      { label: 'Kios timur', x: 2322, y: 2692, w: 256, h: 78, tinggi: 200, warna: '#e8cfa8', atap: '#8b4a2b' },   // occluder kios-timur (#198)
       { label: 'Kedai kopi & es kelapa', x: 3058, y: 2250, w: 342, h: 92, tinggi: 230, warna: '#f0dcc0', atap: '#7a4a2a' },
       { label: 'Papan menu', x: 3025, y: 2245, w: 90, h: 30, tinggi: 100, warna: '#5a4a3a' },
       { label: 'Meja', x: 3030, y: 2500, w: 255, h: 48, tinggi: 40, warna: '#9a7552' },
       { x: 480, y: 2690, w: 300, h: 85, tinggi: 220, bentuk: 'pohon', warna: '#6f9a5a' },
       { x: 2575, y: 2700, w: 240, h: 78, tinggi: 220, bentuk: 'pohon', warna: '#6f9a5a' },
       { label: 'Patung Garuda', x: 2900, y: 1110, w: 260, h: 77, tinggi: 420, bentuk: 'patung', warna: '#5f8f7a' },
+      { label: 'Papan Kuta', x: 901, y: 2992, w: 68, h: 18, tinggi: 110, warna: '#5a4a3a' },
+      { label: 'Papan Uluwatu', x: 2483, y: 3018, w: 43, h: 18, tinggi: 170, warna: '#5a4a3a' },
+      { label: 'Papan Pandawa', x: 2720, y: 3018, w: 43, h: 18, tinggi: 170, warna: '#5a4a3a' },
     ],
     spots: [
       { id: 'loket', name: 'Gerbang & loket', verb: 'Lihat', x: 1300, y: 2795, w: 755, h: 40,
@@ -91,7 +108,7 @@ const ZDUNIA_ZONA = {
         lines: ['Ukirannya halus kali, ada bunga kamboja di pinggirnya.'] },
       { id: 'kedai', name: 'Kedai kopi & es kelapa', verb: 'Mampir', x: 3070, y: 2345, w: 300, h: 45,
         lines: ['Es kelapa satu yaa.. seger kali siang-siang gini.', 'Duduk dulu bentar, kakiku minta istirahat hehe.'] },
-      { id: 'meja', name: 'Meja kedai', verb: 'Duduk', x: 3030, y: 2550, w: 255, h: 40, opsional: true,
+      { id: 'meja', name: 'Meja kedai', verb: 'Lihat', x: 3030, y: 2550, w: 255, h: 40, opsional: true,
         lines: ['Adem di bawah payung.. lihat orang lalu-lalang aja udah seneng.'] },
       { id: 'tebing', name: 'Tebing kapur', verb: 'Lihat', x: 1480, y: 1690, w: 200, h: 45,
         lines: ['Dindingnya tinggi kali, dulu ini bukit kapur yang dipahat.', 'Bekas potongannya lurus-lurus gitu.. adem jalan di sini, kena bayangan tebing.'] },
@@ -107,16 +124,16 @@ const ZDUNIA_ZONA = {
         lines: ['Selonjoran bentar di bale.. anginnya sepoi-sepoi, ngantuk deh hehe.'] },
       { id: 'foto-indraloka', name: 'Titik foto Indraloka', verb: 'Foto', x: 680, y: 560, w: 120, h: 60, opsional: true,
         lines: ['Bunganya warna-warni, patungnya kelihatan di belakang. Satu lagi yaa!'] },
-      { id: 'wisnu', name: 'Monumen Garuda Wisnu Kencana', verb: 'Lihat', x: 1350, y: 790, w: 700, h: 40,
+      { id: 'wisnu', name: 'Monumen Garuda Wisnu Kencana', verb: 'Lihat', x: 1350, y: 815, w: 700, h: 40,
         lines: ['Ya ampun tingginya.. leherku sampai pegal lihat ke atas hehe.', 'Katanya lebih dari seratus dua puluh meter. Kecil kali aku di sini.'] },
-      { id: 'foto-wisnu', name: 'Titik foto Plaza Wisnu', verb: 'Foto', x: 2140, y: 880, w: 100, h: 60,
+      { id: 'foto-wisnu', name: 'Titik foto Plaza Wisnu', verb: 'Foto', x: 2300, y: 470, w: 70, h: 30,   // top edge of the plaza against the podium's east side: Zila stands at y < 578 and x ~2310, so the camera is at the map top and the crown (y 40) and the whole Wisnu figure (x 1640-1780) are in frame; only the tip of Garuda's west wing (x < ~1550) stays outside a 1536 u view
         lines: ['Mundur dikit.. nah, patungnya masuk semua. Foto paling bagus hari ini!'] },
     ],
     exits: [
       { id: 'parkir', name: 'Drop-off · atlas Bali', verb: 'Pergi', x: 1450, y: 3140, w: 500, h: 55, to: 'atlas', via: 'motor' },
-      { id: 'uluwatu', name: 'Papan arah · Uluwatu', verb: 'Pergi', x: 2440, y: 2960, w: 140, h: 60, to: 'bali-uluwatu', via: 'motor' },
-      { id: 'pandawa', name: 'Papan arah · Pantai Pandawa', verb: 'Pergi', x: 2620, y: 2960, w: 140, h: 60, to: 'bali-pandawa', via: 'motor' },
-      { id: 'kuta', name: 'Papan arah · Kuta', verb: 'Pergi', x: 820, y: 2960, w: 140, h: 60, to: 'bali-kuta', via: 'motor' },
+      { id: 'uluwatu', name: 'Papan arah · Uluwatu', verb: 'Pergi', x: 2435, y: 2960, w: 140, h: 55, to: 'bali-uluwatu', via: 'motor' },
+      { id: 'pandawa', name: 'Papan arah · Pantai Pandawa', verb: 'Pergi', x: 2670, y: 2960, w: 140, h: 55, to: 'bali-pandawa', via: 'motor' },
+      { id: 'kuta', name: 'Papan arah · Kuta', verb: 'Pergi', x: 865, y: 2935, w: 140, h: 55, to: 'bali-kuta', via: 'motor' },
     ],
     entries: { gerbang: { x: 1700, y: 3100, dir: 'up' } },
     npcs: [
@@ -126,13 +143,13 @@ const ZDUNIA_ZONA = {
         lines: ['Om swastiastu! Nanti jam empat ada tari Kecak di amfiteater.'] },
       { id: 'pedagang', name: 'Mbok Suvenir', warna: '#b07a8f', route: [[1065, 2745], [1065, 2745]], speed: 1,
         lines: ['Kain pantainya, Gek? Warnanya cerah-cerah.'] },
-      { id: 'wisatawan', name: 'Wisatawan', warna: '#c98f9f', route: [[1050, 1050], [1050, 1400], [2185, 1400], [2185, 1050]], speed: 40,
+      { id: 'wisatawan', name: 'Wisatawan', warna: '#c98f9f', route: [[1050, 1075], [1050, 1400], [2150, 1400], [2150, 1075]], speed: 40,
         lines: ['Hai! Panas ya, tapi pemandangannya bayar semua hehe.'] },
       { id: 'keluarga', name: 'Keluarga', warna: '#8fb38f', route: [[400, 650], [700, 880], [1000, 880]], speed: 30,
         lines: ['Anak kami mau foto sama bunga-bunganya dulu, Kak.'] },
       { id: 'fotografer', name: 'Fotografer', warna: '#4a5a7a', route: [[900, 900], [2400, 900]], speed: 30,
         lines: ['Mau difotoin, Kak? Berdiri di titik itu, patungnya pas masuk.'] },
-      { id: 'satpam', name: 'Petugas', warna: '#7a9a6a', route: [[1660, 1900], [1660, 1760], [1480, 1712], [1450, 1560], [1540, 1460]], speed: 35,
+      { id: 'satpam', name: 'Petugas', warna: '#7a9a6a', route: [[2250, 2130], [1660, 2130], [1660, 1760], [1480, 1712], [1450, 1560], [1540, 1460], [1540, 1420]], speed: 35,
         lines: ['Hati-hati, Kak, jangan manjat tebingnya ya.'] },
     ],
   },
@@ -157,8 +174,11 @@ const ZDUNIA_ZONA = {
     // master #191: west sidewalk to the bollards (x 300-605), east sidewalk from the bollards (x 1060-1500), narrowed to
     // x 1280 along the Beringharjo porch (y 1500-2235), the two zebra crossings, the north end and Titik Nol plaza.
     walk: [[300, 160, 1200, 50], [300, 160, 305, 3760], [1060, 160, 440, 1340], [1060, 1490, 222, 760], [1060, 2235, 440, 1690],
-      [600, 1205, 470, 120], [600, 3060, 470, 90], [300, 3800, 1200, 440]],
-    solids: [[600, 3920, 475, 250]],   // Titik Nol: the monument inside its chain fence
+      [600, 1205, 470, 120], [600, 3060, 470, 90], [300, 3800, 1200, 440],
+      [1500, 2228, 60, 16]],                                 // the paving right in front of the bench by the market (#200)
+    solids: [[600, 3920, 475, 250],   // Titik Nol: the monument inside its chain fence
+      [1482, 2125, 128, 100],          // bench by the market porch (#200), seat facing south-west
+      [1440, 2860, 65, 160]],          // bench on the east sidewalk (#200), seen from the side: its whole length is solid
     props: [
       { x: 445, y: 578, w: 50, h: 28, tinggi: 380, warna: '#3f5a4a' }, { x: 1130, y: 690, w: 50, h: 28, tinggi: 380, warna: '#3f5a4a' },   // street lamps
       { x: 417, y: 1395, w: 50, h: 28, tinggi: 380, warna: '#3f5a4a' }, { x: 1127, y: 1868, w: 50, h: 28, tinggi: 380, warna: '#3f5a4a' },
@@ -178,6 +198,10 @@ const ZDUNIA_ZONA = {
         lines: ['Kudanya lucu, pakai topi kecil.. Bapak kusirnya senyum terus.', 'Naik andong nanti yaa, rutenya lagi disiapin.'] },
       { id: 'angkringan', name: 'Angkringan', verb: 'Mampir', x: 450, y: 2660, w: 60, h: 120,
         lines: ['Bu, wedang jahenya satu yaa.. dingin-dingin enak.', 'Nasi kucingnya kecil-kecil tapi bikin nagih hehe.'] },
+      // the painted bench by the market faces south-west: the seated pose 'down' fits it (the east-sidewalk bench is
+      // seen from the side, no pose for that, so it is only an obstacle)
+      { id: 'bangku', name: 'Bangku depan pasar', verb: DUDUK_VERB, x: 1482, y: 2125, w: 128, h: 100, opsional: true,
+        act: DUDUK(1532, 2240, 42, ['Duduk bentar di sini.. lihat orang keluar masuk pasar, rame kali.', 'Kakiku istirahat dulu yaa, habis itu lanjut jalan hehe.']) },
       { id: 'vredeburg', name: 'Benteng Vredeburg', verb: 'Lihat', x: 1440, y: 2760, w: 60, h: 300,
         lines: ['Bentengnya tua kali, putih-putih gitu. Dari luar aja udah kerasa sejarahnya.'] },
       { id: 'titiknol', name: 'Titik Nol Kilometer', verb: 'Lihat', x: 700, y: 4172, w: 280, h: 50,
@@ -251,9 +275,14 @@ const ZDUNIA_ZONA = {
       { bentuk: 'rect', x: 2500, y: 1150, w: 200, h: 650, warna: '#b99f74' },
       { bentuk: 'rect', x: 400, y: 1500, w: 2300, h: 150, warna: '#b99f74', label: 'Jalan lereng homestay', besar: 20 },
     ],
-    // master #189: beach, jetty, the sand path behind the kiosks, the lawns and paths down to the homestays (houses solid)
+    // master #199: beach, jetty, the sand path in front of the kiosks, the lawns and paths down to the homestays. In the 3/4
+    // painting the strip between the shore and a kiosk front (and above a homestay porch) is the ROOF of that building, so
+    // it is solid: nobody may walk or stand there (an NPC behind a kiosk showed above its roof, #199 review).
     walk: [[150, 495, 2900, 335], [1515, 180, 135, 340], [150, 820, 2900, 920]],
-    solids: [[575, 1540, 575, 125], [1780, 1540, 530, 120]],   // homestay bodies and porches (bases 1667 / 1662)
+    solids: [[575, 1540, 575, 125], [1780, 1540, 530, 120],   // homestay bodies and porches (bases 1667 / 1662)
+      [555, 1278, 600, 262], [1778, 1278, 530, 262],          // homestay roofs
+      [545, 495, 460, 280], [1040, 495, 420, 280], [1790, 495, 435, 280],   // kiosk roofs back to the shore
+      [2510, 600, 215, 55]],                                  // swing frame
     props: [
       { label: 'Kedai Kak Nur', x: 560, y: 775, w: 430, h: 72, tinggi: 200, warna: '#d8a46a', atap: '#6b4a2b', pintu: 160 },
       { label: 'Sewa snorkel', x: 1055, y: 775, w: 390, h: 70, tinggi: 180, warna: '#7ab0c0', atap: '#2f6a7a', pintu: 130 },
@@ -265,7 +294,7 @@ const ZDUNIA_ZONA = {
       { x: 2380, y: 1275, w: 40, h: 30, tinggi: 260, bentuk: 'pohon', warna: '#4f8a4e' }, { x: 2780, y: 1255, w: 40, h: 30, tinggi: 260, bentuk: 'pohon', warna: '#4f8a4e' },
     ],
     spots: [
-      { id: 'pantai', name: 'Bibir pantai', verb: 'Lihat', x: 400, y: 500, w: 900, h: 40,
+      { id: 'pantai', name: 'Bibir pantai', verb: 'Lihat', x: 180, y: 500, w: 340, h: 40,
         lines: ['Airnya bening kali.. ikannya kelihatan dari sini!', 'Pulau Rubiah dekat kali, kayak bisa direnangin hehe. Nggak deh, naik perahu aja.'] },
       { id: 'kedai', name: 'Kedai Kak Nur', verb: 'Mampir', x: 620, y: 850, w: 320, h: 50,
         lines: ['Kak, es jeruknya satu yaa.. panasnya Sabang nggak main-main.', 'Duduk sini sambil lihat laut, nikmat kali.'] },
@@ -289,7 +318,7 @@ const ZDUNIA_ZONA = {
     npcs: [
       { id: 'perahu', name: 'Bang Perahu', warna: '#5f7f9a', route: [[1585, 560], [1585, 600]], speed: 10,
         lines: ['Ke Rubiah, Dek? Perahu kaca juga ada, bisa lihat karang dari atas.', 'Sepuluh menit aja nyeberangnya.'] },
-      { id: 'anak', name: 'Anak pantai', warna: '#d9a25f', route: [[340, 640], [1300, 640], [1300, 700], [340, 700]], speed: 70,
+      { id: 'anak', name: 'Anak pantai', warna: '#d9a25f', route: [[2250, 560], [2950, 560], [2950, 760], [2250, 760]], speed: 70,
         lines: ['Kak, tadi aku lihat penyu di dekat dermaga!'] },
       { id: 'tamu', name: 'Tamu homestay', warna: '#b58fc9', route: [[1660, 1250], [1660, 1700], [2600, 1700]], speed: 40,
         lines: ['Pagi-pagi airnya paling bening, coba deh besok.'] },
@@ -354,12 +383,14 @@ const ZDUNIA_ZONA = {
       { bentuk: 'rect', x: 300, y: 1900, w: 1400, h: 420, warna: '#8f8a80', label: 'Parkir jeep', tinta: 'rgba(255,255,255,.55)', besar: 24 },
       { bentuk: 'rect', x: 300, y: 330, w: 1400, h: 16, warna: '#6a5a4a' },
     ],
-    // master #192: deck inside the railing (y 490-1010), the central path down to the head of the stairs, the stairs
-    // between their balustrades, the lower landing on both sides, the full-width steps and the jeep park. The warung and
-    // bench terraces are closed by the stair balustrade in the painting: not walkable until Codex opens them (#192).
+    // master #201: deck inside the railing (y 490-1010), the central path down to the head of the stairs, the stairs
+    // between their balustrades, the lower landing on both sides, the full-width steps and the jeep park. The stair
+    // balustrades now start at y 1336: between y 1190 and 1336 (146 u each side) the paving of the stair head runs
+    // level into the warung terrace (west) and the bench terrace (east).
     walk: [[140, 490, 1720, 520], [840, 1000, 320, 150], [905, 1140, 195, 700], [120, 1400, 740, 380], [1150, 1400, 730, 380],
-      [120, 1770, 1760, 90], [120, 1850, 1760, 450]],
-    solids: [[857, 1140, 48, 700], [1100, 1140, 48, 700]],   // stair balustrades
+      [120, 1770, 1760, 90], [120, 1850, 1760, 450],
+      [390, 1275, 530, 53], [820, 1190, 100, 146], [1080, 1190, 470, 145]],   // the two openings and the terraces (#201)
+    solids: [[857, 1336, 48, 504], [1100, 1336, 48, 504]],   // stair balustrades below the openings
     props: [
       { label: 'Warung Bu Rini', x: 340, y: 1040, w: 481, h: 234, tinggi: 170, warna: '#b98a5a', atap: '#5b3a2a' },
       { label: 'Bangku', x: 1274, y: 1190, w: 180, h: 48, tinggi: 28, warna: '#6d5845' },
@@ -380,8 +411,10 @@ const ZDUNIA_ZONA = {
         lines: ['Satu foto pakai latar gunung.. senyum walau giginya gemeletuk hehe.'] },
       { id: 'warung', name: 'Warung Bu Rini', verb: 'Mampir', x: 420, y: 1275, w: 330, h: 50, adegan: TEH_MANIS,
         lines: ['Bu Rini: Pagi, Nak. Teh manis anget dulu?', 'Iyaa Bu, satu yaa.. tanganku beku kali hehe.'] },
-      { id: 'bangku', name: 'Bangku', verb: 'Duduk', x: 1405, y: 975, w: 226, h: 45, opsional: true,
-        lines: ['Duduk sebentar, napas dulu.. tangganya lumayan bikin ngos-ngosan.'] },
+      { id: 'bangku', name: 'Bangku dek', verb: DUDUK_VERB, x: 1405, y: 930, w: 226, h: 45, opsional: true,
+        act: DUDUK(1518, 990, 72, ['Duduk sebentar, napas dulu.. tangganya lumayan bikin ngos-ngosan.']) },
+      { id: 'bangku-teras', name: 'Bangku teras', verb: DUDUK_VERB, x: 1274, y: 1190, w: 180, h: 48,
+        act: DUDUK(1364, 1254, 46, ['Dari teras ini awannya kelihatan turun pelan-pelan.. adem kali.', 'Habis ini balik ke dek lagi yaa, mataharinya hampir naik.']) },
       { id: 'tangga', name: 'Tangga', verb: 'Lihat', x: 905, y: 1500, w: 195, h: 80, opsional: true,
         lines: ['Pelan-pelan aja, gelap dan licin. Senternya dinyalain.'] },
     ],

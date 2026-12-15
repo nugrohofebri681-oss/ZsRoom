@@ -21,16 +21,16 @@
   "bad": []
  },
  "sim": {
-  "mengalah": 55827,
+  "mengalah": 56108,
   "visited": {
-   "antre": 6503,
-   "pesan": 1445,
-   "kursi-tunggu": 8938,
-   "ambil": 11953,
-   "kursi-meja": 13680,
-   "sampah": 2446,
-   "luar": 36199,
-   "hilang": 2836
+   "antre": 6415,
+   "pesan": 1440,
+   "kursi-tunggu": 9277,
+   "ambil": 12191,
+   "kursi-meja": 13898,
+   "sampah": 2328,
+   "luar": 35695,
+   "hilang": 2756
   },
   "fifo": true,
   "seatDouble": 0,
@@ -39,6 +39,7 @@
   "cycles": 10,
   "takeAway": 3,
   "waitedForZila": [
+   "fadil menunggu, jarak 119",
    "pelanggan-4 menunggu, jarak 119",
    "pelanggan-5 menunggu, jarak 119"
   ],
@@ -56,16 +57,16 @@
    2,
    5,
    6,
-   5,
    0,
-   1,
+   5,
+   2,
    6,
-   2
+   1
   ]
  },
  "nyata": {
   "desktop": {
-   "frames": 13,
+   "frames": 14,
    "walking": 333,
    "rupa": 7,
    "tanpaSeni": [],
@@ -81,21 +82,21 @@
    "salinan": 7
   },
   "a05-landscape": {
-   "frames": 14,
+   "frames": 13,
    "walking": 333,
    "rupa": 7,
    "tanpaSeni": [],
    "standIn": [],
    "salinan": 7,
    "js": {
-    "frameDenganNpc": 15.3,
-    "frameTanpaNpc": 5.9,
+    "frameDenganNpc": 9.8,
+    "frameTanpaNpc": 3.7,
     "tampak": 11,
-    "perNpc": 0.85
+    "perNpc": 0.55
    },
    "perf": {
     "median": 16.7,
-    "p95": 33.4
+    "p95": 33.3
    }
   }
  },
@@ -141,7 +142,7 @@
    },
    "renderMs": [
     0.1,
-    0.3
+    0.2
    ]
   },
   "front": {
@@ -167,7 +168,7 @@
    },
    "renderMs": [
     0.1,
-    0.3
+    0.2
    ]
   },
   "carried": 2,

@@ -68,9 +68,9 @@
   "pass": true,
   "info": {
    "behind": [
-    237,
-    191,
-    150
+    231,
+    180,
+    131
    ],
    "front": [
     200,
@@ -82,7 +82,7 @@
  "N6 culling: hanya NPC di layar yang digambar; atlas dimuat saat masuk zona dan dilepas saat keluar": {
   "pass": true,
   "info": {
-   "drawn": 7,
+   "drawn": 8,
    "total": 20,
    "atlasDimuat": 11,
    "rupaZona": 11,
@@ -109,7 +109,7 @@
   "info": {
    "mode": "pemain",
    "placeholder": 0,
-   "legacy": 120,
+   "legacy": 180,
    "still": true,
    "frames": 0
   }
@@ -225,8 +225,8 @@
      "lansia"
     ],
     "perf": {
-     "median": 33.3,
-     "p95": 50
+     "median": 16.7,
+     "p95": 33.4
     }
    }
   }
@@ -236,10 +236,10 @@
   "digambar": 7,
   "salinan": 10,
   "mb": 13.5,
-  "frameDenganNpc": 16.7,
-  "frameTanpaNpc": 13.7,
-  "perNpc": 0.43,
-  "median": 33.3,
+  "frameDenganNpc": 17.8,
+  "frameTanpaNpc": 9.1,
+  "perNpc": 1.24,
+  "median": 16.7,
   "p95": 33.4,
   "atlasBerbeda": 10
  },
@@ -250,10 +250,10 @@
    "digambar": 7,
    "salinan": 10,
    "mb": 13.5,
-   "frameDenganNpc": 16.7,
-   "frameTanpaNpc": 13.7,
-   "perNpc": 0.43,
-   "median": 33.3,
+   "frameDenganNpc": 17.8,
+   "frameTanpaNpc": 9.1,
+   "perNpc": 1.24,
+   "median": 16.7,
    "p95": 33.4,
    "atlasBerbeda": 10
   }
@@ -461,22 +461,22 @@
   "pass": true,
   "info": {
    "gwk-landscape": {
-    "median": 16.7,
+    "median": 33.3,
     "p95": 33.4,
     "npc": 20,
-    "digambar": 7
+    "digambar": 8
    },
    "gwk-portrait": {
     "median": 16.7,
-    "p95": 33.4,
+    "p95": 16.8,
     "npc": 20,
     "digambar": 4
    },
    "malioboro-landscape": {
-    "median": 33.3,
-    "p95": 50,
+    "median": 16.7,
+    "p95": 33.4,
     "npc": 22,
-    "digambar": 7
+    "digambar": 6
    }
   }
  },

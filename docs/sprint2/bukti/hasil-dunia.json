@@ -35,42 +35,21 @@
    ]
   }
  },
- "D3 jangkauan bali-gwk (level atas menunggu perbaikan seni #188)": {
+ "D3 jangkauan bali-gwk": {
   "pass": true,
   "info": {
-   "cells": 18883,
+   "cells": 33746,
    "spots": 15,
    "exits": 4,
-   "miss": [
-    "spot:tebing",
-    "spot:lotus",
-    "spot:foto-lotus",
-    "spot:amfiteater",
-    "spot:garuda",
-    "spot:bale",
-    "spot:foto-indraloka",
-    "spot:wisnu",
-    "spot:foto-wisnu"
-   ],
-   "menungguSeni": [
-    "spot:tebing",
-    "spot:lotus",
-    "spot:foto-lotus",
-    "spot:amfiteater",
-    "spot:garuda",
-    "spot:bale",
-    "spot:foto-indraloka",
-    "spot:wisnu",
-    "spot:foto-wisnu"
-   ],
-   "atasTidakTerjangkau": []
+   "miss": [],
+   "atasTidakTerjangkau": null
   }
  },
  "D3 jangkauan jogja-malioboro": {
   "pass": true,
   "info": {
-   "cells": 20940,
-   "spots": 6,
+   "cells": 20847,
+   "spots": 7,
    "exits": 3,
    "miss": [],
    "atasTidakTerjangkau": null
@@ -89,7 +68,7 @@
  "D3 jangkauan sabang-iboih": {
   "pass": true,
   "info": {
-   "cells": 23399,
+   "cells": 18440,
    "spots": 7,
    "exits": 3,
    "miss": [],
@@ -109,8 +88,8 @@
  "D3 jangkauan bromo-penanjakan": {
   "pass": true,
   "info": {
-   "cells": 16611,
-   "spots": 5,
+   "cells": 17205,
+   "spots": 6,
    "exits": 1,
    "miss": [],
    "atasTidakTerjangkau": null
@@ -183,7 +162,7 @@
      "steps": "12/12"
     },
     "jogja-malioboro": {
-     "said": "6/6",
+     "said": "7/7",
      "steps": "6/6"
     },
     "jogja-beringharjo": {
@@ -199,8 +178,8 @@
      "steps": "5/5"
     },
     "bromo-penanjakan": {
-     "said": "5/5",
-     "steps": "3/3"
+     "said": "6/6",
+     "steps": "4/4"
     }
    },
    "d6gagal": {},
@@ -215,7 +194,7 @@
    "after": {
     "map": "room",
     "visited": 6,
-    "poi": 42
+    "poi": 44
    },
    "savedKeys": [
     "visited",

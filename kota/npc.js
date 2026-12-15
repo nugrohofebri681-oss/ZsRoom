@@ -72,15 +72,17 @@ const ZNpc = (() => {
         cells = (wb && wb[dir]) || a.walk[dir]; f = s.jarak / (a.langkah || 10); }                 // distance-locked: one frame per langkah u walked
       else { const ib = s.bawa && a.pose && a.pose.bawa; cells = (ib && ib[dir]) || a.idle[dir] || a.idle.down; f = s.t * 2; }
       const [row, col] = cells[Math.floor(f) % cells.length];
-      g.save();
+      // save / clip / restore only for a figure cut at a counter: on the A05 profile (portrait DPR 2, 4x CPU, Mixue
+      // Living Store) a save/restore pair around every NPC was ~60 % of the frame's CPU samples; the shadow and the
+      // sprite need no saved state (transform and smoothing are untouched), so the pixels are identical without it
       const cut = s.potong != null ? s.potong : n.potong;          // behind a counter: nothing below its back edge (no shadow)
-      if (cut != null) { g.beginPath(); g.rect(x - fw, y - fh * k - 10, fw * 2, cut - (y - fh * k - 10)); g.clip(); }
+      if (cut != null) { g.save(); g.beginPath(); g.rect(x - fw, y - fh * k - 10, fw * 2, cut - (y - fh * k - 10)); g.clip(); }
       else { g.fillStyle = 'rgba(30,20,30,.2)'; g.beginPath(); g.ellipse(x, y, 18, 6, 0, 0, Math.PI * 2); g.fill(); }
       // the reduced copy only while it still has at least as many pixels per unit as the screen (never upscaled)
       const kc = kecil[a.src], lvl = pilih(g.getTransform().a / a.pxPerUnit, a);
       if (kc && !kc.tunggu && kc.lvl !== lvl && !kc.ulang) { kc.ulang = true; setTimeout(() => { if (kecil[a.src] === kc) salin(a.src, im, lvl); }, 0); }   // rotated: rebuild once
       const c = kc && kc.c, z = c && kc.lvl >= lvl ? kc.lvl : 1;
-      g.drawImage(z === 1 ? im : c, col * fw * z, row * fh * z, fw * z, fh * z, x - px * k, y - py * k, fw * k, fh * k); g.restore();
+      g.drawImage(z === 1 ? im : c, col * fw * z, row * fh * z, fw * z, fh * z, x - px * k, y - py * k, fw * k, fh * k); if (cut != null) g.restore();
       s.frame = row + ':' + col; return;
     }
     s.frame = null;

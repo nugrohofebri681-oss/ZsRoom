@@ -129,8 +129,8 @@ const ZDUNIA_SENI = {
     2457,
     364,
     338,
-    131,
-    1606
+    1043,
+    628
    ],
    [
     "gerbang-loket-2",
@@ -139,8 +139,8 @@ const ZDUNIA_SENI = {
     2463,
     343,
     332,
-    497,
-    1606
+    1409,
+    628
    ],
    [
     "kain-ukiran",
@@ -149,8 +149,8 @@ const ZDUNIA_SENI = {
     2495,
     262,
     273,
-    842,
-    1606
+    1472,
+    1085
    ],
    [
     "kedai-kopi-es-kelapa",
@@ -159,18 +159,28 @@ const ZDUNIA_SENI = {
     1880,
     342,
     461,
-    1490,
-    628
+    1449,
+    0
+   ],
+   [
+    "kios-timur",
+    2770,
+    2315,
+    2475,
+    270,
+    298,
+    1200,
+    1085
    ],
    [
     "monumen-garuda-wisnu-kencana",
-    785,
-    1094,
-    267,
-    1197,
-    519,
+    814,
+    1090,
+    483,
+    1198,
+    332,
     0,
-    628
+    1085
    ],
    [
     "pagar-lotus-barat",
@@ -179,8 +189,8 @@ const ZDUNIA_SENI = {
     1031,
     113,
     380,
-    1905,
-    1149
+    797,
+    628
    ],
    [
     "pagar-lotus-timur",
@@ -189,8 +199,8 @@ const ZDUNIA_SENI = {
     1042,
     129,
     369,
-    0,
-    1606
+    912,
+    628
    ],
    [
     "panggung-amfiteater",
@@ -200,17 +210,47 @@ const ZDUNIA_SENI = {
     498,
     428,
     297,
-    1149
+    628
    ],
    [
     "panggung-tari",
-    2399,
-    1110,
-    1977,
-    1106,
-    423,
-    797,
-    1149
+    2414,
+    1167,
+    2232,
+    972,
+    183,
+    0,
+    1419
+   ],
+   [
+    "papan-kuta",
+    3005,
+    859,
+    2896,
+    180,
+    112,
+    1375,
+    1419
+   ],
+   [
+    "papan-pandawa",
+    3037,
+    2642,
+    2862,
+    201,
+    177,
+    974,
+    1419
+   ],
+   [
+    "papan-uluwatu",
+    3037,
+    2395,
+    2862,
+    196,
+    177,
+    1177,
+    1419
    ],
    [
     "patung-garuda",
@@ -219,8 +259,8 @@ const ZDUNIA_SENI = {
     711,
     289,
     476,
-    1199,
-    628
+    1158,
+    0
    ],
    [
     "pohon-1",
@@ -250,12 +290,12 @@ const ZDUNIA_SENI = {
     295,
     455,
     0,
-    1149
+    628
    ]
   ],
   "atas": [],
-  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
-  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint.",
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay.",
   "oklusiSrc": "assets/dunia/bali-gwk/oklusi.webp"
  },
  "jogja-malioboro": {
@@ -410,8 +450,8 @@ const ZDUNIA_SENI = {
    ]
   ],
   "atas": [],
-  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
-  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint.",
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay.",
   "oklusiSrc": "assets/dunia/jogja-malioboro/oklusi.webp"
  },
  "jogja-beringharjo": {
@@ -666,8 +706,8 @@ const ZDUNIA_SENI = {
    ]
   ],
   "atas": [],
-  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
-  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint.",
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay.",
   "oklusiSrc": "assets/dunia/sabang-iboih/oklusi.webp"
  },
  "bromo-penanjakan": {
@@ -784,8 +824,8 @@ const ZDUNIA_SENI = {
    ]
   ],
   "atas": [],
-  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
-  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint.",
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay.",
   "oklusiSrc": "assets/dunia/bromo-penanjakan/oklusi.webp"
  },
  "bromo-cemoro-lawang": {

@@ -49,7 +49,7 @@ const ZLok = (() => {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const hit = (r, x, y) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
   const defs = {};
-  const st = { figur: [], after: null, target: null, cueKey: '', aKey: '', deckKey: '', dlgKey: '', hudKey: '', portrait: false, on: null,
+  const st = { figur: [], after: null, target: null, cueKey: '', aKey: '', deckKey: '', deckCtxKey: null, dlgKey: '', hudKey: '', portrait: false, on: null,
     view: { k: 1, camX: 0, camY: 0, viewW: W, viewH: H, ox: 0, oy: 0, cam: false } };
 
   function define(def) {
@@ -162,7 +162,7 @@ const ZLok = (() => {
     if (v.cam) {
       const s = C.width / v.viewW;
       X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height);
-      X.setTransform(s, 0, 0, s, -v.camX * s, -v.camY * s);
+      X.setTransform(s, 0, 0, s, -Math.round(v.camX * s), -Math.round(v.camY * s));   // whole device pixels, like the landscape path
     } else { X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(C.width / W, 0, 0, C.height / H, -Math.round(v.camX * C.width / W), -Math.round(v.camY * C.height / H)); }
     X.imageSmoothingEnabled = true; X.imageSmoothingQuality = 'high';
   }
@@ -170,7 +170,7 @@ const ZLok = (() => {
   function leave() {
     document.body.classList.remove('zl-on', 'zl-portrait');
     zilaRenderSizeDirty = true; st.view.cam = false;
-    hideCue(); if (ZDialog.open) ZDialog.hide(); st.dlgKey = ''; st.after = null;
+    hideCue(); if (ZDialog.open) ZDialog.hide(); st.dlgKey = ''; st.deckKey = ''; st.deckCtxKey = null;   // the bedroom writes the same deck st.after = null;
     const a = $('interactBtn'); if (a) a.textContent = 'A'; st.aKey = '';
     hud.hidden = true; st.hudKey = '';
   }
@@ -233,15 +233,34 @@ const ZLok = (() => {
     }
     X.drawImage(TC.c, TC.x, TC.y);
   }
+  // Portrait camera: the single painting (Mixue) is resampled ONCE into a canvas at the screen's pixels per unit and then
+  // copied 1:1 each frame. Resampling the whole 1536x1024 painting at 1.265 px/u every frame was the A05 portrait cost
+  // (controlled runs, 360x800 DPR 2, 4x CPU, carrying 6 products: 27.5-38 fps with it, 56-60 fps without the painting).
+  // Same filter ('high'), same pixels on screen, the art is untouched; rebuilt only when the scale changes (rotation).
+  const BG = { c: null, s: 0, src: null };
+  function drawPainting(d) {
+    const v = st.view, s = C.width / v.viewW;
+    if (!v.cam) { X.drawImage(d.img, 0, 0, d.WW, d.WH); return; }
+    if (BG.src !== d.img || BG.s !== s) {
+      if (!BG.c) BG.c = document.createElement('canvas');
+      BG.c.width = Math.round(d.WW * s); BG.c.height = Math.round(d.WH * s);
+      const g = BG.c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.drawImage(d.img, 0, 0, BG.c.width, BG.c.height); BG.src = d.img; BG.s = s;
+    }
+    X.setTransform(1, 0, 0, 1, 0, 0);
+    X.drawImage(BG.c, -Math.round(v.camX * s), -Math.round(v.camY * s));
+    X.setTransform(s, 0, 0, s, -Math.round(v.camX * s), -Math.round(v.camY * s));
+  }
   const releaseTiles = d => {
     if (d && d.tiles) for (const c of d.tiles) { if (c.bm) c.bm.close(); c.bm = null; c.img = null; }
     if (TC.c) { TC.c.width = TC.c.height = 0; } TC.c = null; TC.d = null; TC.dirty = true;
+    if (BG.c) { BG.c.width = BG.c.height = 0; } BG.c = null; BG.src = null; BG.s = 0;
   };
   function draw(d) {
     begin();
     if (d.drawBg) d.drawBg(X, st.view);
     if (d.tiles) drawTiles(d);
-    if (d.img.complete && d.img.naturalWidth) X.drawImage(d.img, 0, 0, d.WW, d.WH);
+    if (d.img.complete && d.img.naturalWidth) drawPainting(d);
     const list = [{ y: P.y, draw: () => drawPlayer() }];
     if (d.actors) list.push(...d.actors());
     st.figur = list.filter(a => a.x != null || a === list[0]).map(a => a === list[0] ? P : a);
@@ -283,8 +302,14 @@ const ZLok = (() => {
       deckInfo.innerHTML = '<div class="who"></div><div class="txt"></div>';
       deckInfo.firstChild.textContent = who; deckInfo.lastChild.textContent = txt;
     }
-    if (deckCtx) deckCtx.innerHTML = t ? '<b></b>' + '' : 'joystick untuk jalan<br>ketuk lantai juga bisa';
-    if (t && deckCtx) { deckCtx.firstChild.textContent = label(t); deckCtx.append(verb(t)); }
+    // only when it changes: rewriting it every frame re-laid-out and repainted the portrait deck 60x a second (the A05
+    // portrait regression of the Mixue Living Store, profiled: innerHTML from here was the top DOM cost per frame)
+    const ctxKey = t ? label(t) + '|' + verb(t) : '';
+    if (deckCtx && ctxKey !== st.deckCtxKey) {
+      st.deckCtxKey = ctxKey;
+      deckCtx.innerHTML = t ? '<b></b>' : 'joystick untuk jalan<br>ketuk lantai juga bisa';
+      if (t) { deckCtx.firstChild.textContent = label(t); deckCtx.append(verb(t)); }
+    }
   }
   // desktop / landscape HUD: location card (left) and today's steps here (right), bedroom panel style
   const hud = document.createElement('div'); hud.id = 'zlHud'; hud.hidden = true;

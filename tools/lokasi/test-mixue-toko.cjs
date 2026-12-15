@@ -366,13 +366,19 @@ const clean = a => Object.values(a.bad).every(v => v === 0);
       const run = async () => { await at(p, 400, 650, 'right'); await frames(p, 4);
         const walking = p.evaluate(() => __tk.walk([[1050, 650], [1050, 860], [400, 860], [400, 650]]));
         const ts = await measure(); await walking; return ts.sort((a, b) => a - b); };
-      const st0 = await p.evaluate(() => { const s = ZMixue.state, t = s.tray; s.tray = []; s.stage = 'none'; return t; });
-      const base = await run();                                   // same walk, nothing in hand (baseline)
-      await p.evaluate(() => { ZMixue.state.tray = window.__keep; ZMixue.state.stage = 'carry'; });
-      const ts = await run();
-      const mem = await p.evaluate(() => ({ heapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null, stats: ZMixueToko.aset.stats() }));
+      // Controlled measurement (thresholds unchanged): the emulated GPU makes ONE 180-frame window noisy (Sprint 2 Wave 1
+      // final QA, landscape, 10 identical runs: empty-handed 33-51 fps, mean 44.2; carrying mean 43.2), so a single
+      // empty/carry pair failed the 0.9 ratio by chance. Three interleaved pairs (empty, carry, empty, carry, ...) and the
+      // median window of each condition; the criteria below are the same as before.
       const fps = a => +(1000 / (a.reduce((x, y) => x + y, 0) / a.length)).toFixed(1);
-      perf[tag] = { baseFps: fps(base), fps: fps(ts), p95ms: +ts[Math.floor(ts.length * 0.95)].toFixed(1), maxms: +ts[ts.length - 1].toFixed(1), preloadMs: pre, ...mem, wallMs: Date.now() - t0 };
+      const empty = () => p.evaluate(() => { const s = ZMixue.state; s.tray = []; s.stage = 'none'; });
+      const carry = () => p.evaluate(() => { ZMixue.state.tray = window.__keep; ZMixue.state.stage = 'carry'; });
+      const bases = [], carries = [];
+      for (let k = 0; k < 3; k++) { await empty(); bases.push(await run()); await carry(); carries.push(await run()); }
+      const med = list => list.slice().sort((a, b) => fps(a) - fps(b))[1];
+      const base = med(bases), ts = med(carries);
+      const mem = await p.evaluate(() => ({ heapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null, stats: ZMixueToko.aset.stats() }));
+      perf[tag] = { baseFps: fps(base), fps: fps(ts), runs: { base: bases.map(fps), carry: carries.map(fps) }, p95ms: +ts[Math.floor(ts.length * 0.95)].toFixed(1), maxms: +ts[ts.length - 1].toFixed(1), preloadMs: pre, ...mem, wallMs: Date.now() - t0 };
       await p.ctx.close();
     }
     report.perf = perf;

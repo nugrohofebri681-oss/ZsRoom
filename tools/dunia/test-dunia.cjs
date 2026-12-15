@@ -37,17 +37,27 @@ const PLAN = (zone, from) => {
   seen.add(key(...q[0]));
   while (q.length) { const [i, j] = q.shift(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = key(i + a, j + b); if (seen.has(k)) continue; const x = (i + a) * S, y = (j + b) * S; if (x < 0 || y < 0 || x > d.WW || y > d.WH || blocked(x, y)) continue; seen.add(k); q.push([i + a, j + b]); } }
   const cells = [...seen].map(k => k.split(',').map(n => n * S));
-  const R = 52, find = (r) => {
+  // a standing cell counts only where ZLok's resolve() (same probe, same distance rule) picks THIS spot / exit, not a
+  // neighbour (the Malioboro bench is 2 u from the market door, #200)
+  const bestAt = (fx, fy) => { let best = null, bd = 1e9;
+    for (const o of d.spots) {
+      if (o.when && !o.when()) continue;
+      if (!(fx > o.x - 25 && fx < o.x + o.w + 25 && fy > o.y - 25 && fy < o.y + o.h + 25)) continue;
+      const d2 = Math.hypot(Math.max(o.x - fx, 0, fx - o.x - o.w), Math.max(o.y - fy, 0, fy - o.y - o.h)) + o.w * o.h * 1e-6;
+      if (d2 < bd) { bd = d2; best = o; }
+    }
+    return best && best.id; };
+  const R = 52, find = (r, id) => {
     for (const [x, y] of cells) for (const [dir, fx, fy] of [['up', x, y - 18 - R], ['down', x, y - 18 + R], ['left', x - R, y - 18], ['right', x + R, y - 18]])
-      if (fx > r.x - 25 && fx < r.x + r.w + 25 && fy > r.y - 25 && fy < r.y + r.h + 25) return { x, y, dir };
+      if (fx > r.x - 25 && fx < r.x + r.w + 25 && fy > r.y - 25 && fy < r.y + r.h + 25 && bestAt(fx, fy) === id) return { x, y, dir };
     return null;
   };
   const inside = (r) => cells.find(([x, y]) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
   const near = (x, y) => cells.some(([a, b]) => Math.abs(a - x) <= S && Math.abs(b - y) <= S);
   return {
     cells: cells.length,
-    spots: (Z.spots || []).map(s => ({ id: s.id, at: find(s) })),
-    exits: (Z.exits || []).map(x => ({ id: x.id, walk: !!x.walk, at: x.walk ? (inside(x) ? { x: inside(x)[0], y: inside(x)[1] } : null) : find(x) })),
+    spots: (Z.spots || []).map(s => ({ id: s.id, at: find(s, s.id) })),
+    exits: (Z.exits || []).map(x => ({ id: x.id, walk: !!x.walk, at: x.walk ? (inside(x) ? { x: inside(x)[0], y: inside(x)[1] } : null) : find(x, 'ke-' + x.id) })),
     entries: Object.entries(Z.entries).map(([k, v]) => ({ id: k, free: !blocked(v.x, v.y), reach: near(v.x, v.y) })),
     npc: (Z.npcs || []).map(n => ({ id: n.id, route: n.route.every(([x, y]) => near(x, y) || !blocked(x, y)) })),
   };
@@ -80,11 +90,10 @@ const PLAN = (zone, from) => {
 
   await p.evaluate(src => { window.PLAN_ = eval('(' + src + ')'); }, PLAN.toString());
   // D3 reachability per zone
-  // GWK master #188: the cliff stairs end at the back of the Street Theatre stage, so the upper level (Lotus Pond, Plaza
-  // Wisnu, Indraloka, Amfiteater, Plaza Garuda) cannot be walked to from the arrival. That is an art fix requested from
-  // Codex, not something the data may paper over. Until it lands the test demands EXACTLY this list as unreachable from the
-  // entry, and every one of them reachable from inside the upper level (so the data is ready the day the landing opens).
-  const MENUNGGU_SENI = { 'bali-gwk': { dari: { x: 1700, y: 900 }, miss: ['spot:tebing', 'spot:lotus', 'spot:foto-lotus', 'spot:amfiteater', 'spot:garuda', 'spot:bale', 'spot:foto-indraloka', 'spot:wisnu', 'spot:foto-wisnu'] } };
+  // Every spot, exit, entry and named-NPC route must be reachable from the zone entry on foot. GWK (#198): the cliff stairs
+  // land in front of the stage, so the upper level (Lotus Pond, Plaza Wisnu, Indraloka, Amfiteater, Plaza Garuda) is
+  // part of the same walkable floor; no list of exceptions is allowed any more.
+  const MENUNGGU_SENI = {};
   const plans = {};
   const missing = pl3 => [...pl3.spots.filter(s => !s.at).map(s => 'spot:' + s.id), ...pl3.exits.filter(s => !s.at).map(s => 'exit:' + s.id), ...pl3.entries.filter(e => !e.free || !e.reach).map(e => 'entry:' + e.id), ...pl3.npc.filter(n => !n.route).map(n => 'npc:' + n.id)];
   for (const z of WAVE1) {

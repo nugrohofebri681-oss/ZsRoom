@@ -55,7 +55,7 @@ const TURIS = ['wisatawan-a', 'wisatawan-b', 'wisatawan-c', 'keluarga-ayah', 'ke
 const ZDUNIA_KERAMAIAN = {
   'bali-gwk': [
     { titik: [[1430, 2500, 'up'], [1890, 2500, 'up'], [1260, 2505, 'up']], rupa: ['wisatawan-c', 'keluarga-ayah', 'anak'] },   // watching the dance
-    { titik: [[2985, 2525, 'right', 'duduk'], [3330, 2525, 'left', 'duduk']], rupa: ['wisatawan-b', 'lansia'] },              // at the kedai tables
+    { titik: [[2990, 2520, 'right'], [3325, 2520, 'left']], rupa: ['wisatawan-b', 'lansia'] },                              // standing at the low kedai table (no chairs painted)
     { area: [300, 2405, 2700, 60], n: 2, rupa: TURIS, kecepatan: [42, 60] },                                                // Street Theatre
     { area: [1250, 2810, 900, 150], n: 1, rupa: TURIS, kecepatan: [45, 60] },                                                // arrival
     { area: [720, 1355, 1880, 70], n: 2, rupa: TURIS, kecepatan: [38, 55] },                                                // Lotus lawn
@@ -77,16 +77,17 @@ const ZDUNIA_KERAMAIAN = {
     { area: [620, 290, 360, 760], n: 3, rupa: TURIS, kecepatan: [35, 50] },                                                 // the aisle
   ],
   'sabang-iboih': [
-    { titik: [[380, 720, 'down', 'duduk'], [2290, 720, 'right', 'duduk']], rupa: ['wisatawan-a', 'wisatawan-b'] },              // sitting on the sand
-    { area: [200, 540, 1250, 240], n: 2, rupa: TURIS, kecepatan: [40, 55] },
-    { area: [1700, 540, 1300, 240], n: 1, rupa: TURIS, kecepatan: [40, 55] },
+    { titik: [[380, 600, 'up'], [2290, 590, 'up']], rupa: ['wisatawan-a', 'wisatawan-b'] },                                  // looking at the sea (no seat painted on the sand)
+    { area: [200, 860, 2700, 45], n: 2, rupa: TURIS, kecepatan: [40, 55] },                                                 // sand path in front of the kiosks
+    { area: [2250, 540, 700, 240], n: 1, rupa: ['aceh-mahasiswi'], kecepatan: [40, 55] },                                       // open east beach: a local Sabang student (not a twin of the sand-path tourists)
     { titik: [[1480, 880, 'left']], rupa: ['sabang-pedagang'] },                                                            // snorkel rental, outside
     { area: [420, 1680, 2200, 50], n: 2, rupa: TURIS, kecepatan: [35, 50] },                                                // in front of the homestays
   ],
   'bromo-penanjakan': [
     { titik: [[380, 505, 'up'], [480, 500, 'up'], [1790, 505, 'up'], [1480, 620, 'up'], [900, 560, 'up'], [1240, 735, 'up']],
       rupa: ['wisatawan-dingin', 'keluarga-ayah', 'wisatawan-c', 'wisatawan-dingin', 'lansia', 'wisatawan-a'] },             // sunrise watchers
-    { area: [420, 740, 1160, 230], n: 2, rupa: ['wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 50] },
+    { area: [420, 740, 1160, 230], n: 1, rupa: ['wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 50] },
+    { area: [790, 1290, 760, 30], n: 1, rupa: ['keluarga-ibu', 'wisatawan-dingin'], kecepatan: [35, 50] },                 // terraces, through both balustrade openings (#201)
   ],
   'bromo-cemoro-lawang': [
     { area: [200, 960, 2300, 150], n: 3, rupa: ['bromo-warga', 'wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu'], kecepatan: [35, 55] },

@@ -1,0 +1,16 @@
+{
+  "zona": "sabang-iboih",
+  "approved": false,
+  "status": "review",
+  "basis": "2c94ec1621a5c3a286406c5ea2901b5920f5086a",
+  "oklusi": {
+    "ayunan": 689,
+    "homestay-1": 1667,
+    "homestay-2": 1662,
+    "kedai-kak-nur": 849,
+    "kedai-rujak": 849,
+    "sewa-snorkel": 845
+  },
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay."
+}

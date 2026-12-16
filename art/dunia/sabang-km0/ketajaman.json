@@ -1,0 +1,26 @@
+[
+  {
+    "file": "c0r0.png",
+    "luminanceHalfResidual": 7.17
+  },
+  {
+    "file": "c1r0.png",
+    "luminanceHalfResidual": 7.12
+  },
+  {
+    "file": "c0r1.png",
+    "luminanceHalfResidual": 6.91
+  },
+  {
+    "file": "c1r1.png",
+    "luminanceHalfResidual": 6.73
+  },
+  {
+    "file": "c0r2.png",
+    "luminanceHalfResidual": 7.01
+  },
+  {
+    "file": "c1r2.png",
+    "luminanceHalfResidual": 6.75
+  }
+]

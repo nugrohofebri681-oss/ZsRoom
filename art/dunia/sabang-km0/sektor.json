@@ -1,0 +1,93 @@
+{
+  "ukuranDunia": [
+    2600,
+    2200
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1064,
+      "y": 0,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 896,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1064,
+      "y": 896,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1176,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1064,
+      "y": 1176,
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "sumber": [
+    {
+      "id": "tugu",
+      "raw": "exec-1f1b798d-75b4-4867-a704-d5b4b2587d2c.png",
+      "sha256": "eccb32c9591d3ea4e28e2c1e4fded7e78f1e18eb215e4f89369ed886f1873752"
+    },
+    {
+      "id": "nw",
+      "raw": "exec-404a2643-8ded-4d28-82c6-6c2a76fa1729.png",
+      "sha256": "2989966cd77d845059f1c5ad122b75100f5e05bbde72e45ce09a1a8c0b29b5ba"
+    },
+    {
+      "id": "ne",
+      "raw": "exec-1df6d4ae-0750-4604-83cd-415cf8c7dc7d.png",
+      "sha256": "667a865d20aec3c0dc60f432e16205aaf931ba78ae1f5870a7b6d5f8b339cd22"
+    },
+    {
+      "id": "mw",
+      "raw": "exec-8605e7ff-0c1d-4b72-9745-c542cbe8b80d.png",
+      "sha256": "d20acf5c447a0a289eece2252a99f6daac06d0005be6cf1b3dd14003f223b04b"
+    },
+    {
+      "id": "me",
+      "raw": "exec-2e375798-e530-4f03-86af-c9973cf2b89e.png",
+      "sha256": "558be3dcf5555ef93cc6b846cccdf17926a5c5c5f732e28bf0815e8f4885eb53"
+    },
+    {
+      "id": "sw",
+      "raw": "exec-190d1000-5481-4146-ab30-380a8602612c.png",
+      "sha256": "f0383e07b4c6c4d743745e3506e17e5c05de038b674a1c29717164bd8481c295"
+    },
+    {
+      "id": "se",
+      "raw": "exec-845113a5-583e-4206-a072-f29a8ff82b7f.png",
+      "sha256": "b1c847ef12f7f9195dec9cde7bbd28cf5c0b1f75509982b9b821d17720e1ff33"
+    },
+    {
+      "id": "floor",
+      "raw": "exec-ca6ed9b7-d538-4660-9a2e-2ed5421bc2c9.png",
+      "sha256": "24601b9da313d7ce2f433b04df304550dae6824c38eaa0e78b187867041d075e"
+    }
+  ]
+}

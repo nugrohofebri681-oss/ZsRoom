@@ -2,8 +2,8 @@
  * dunia/dunia.js, contract docs/sprint2/KONTRAK_NPC.md): this file only ADDS entries. The 27 existing designs (20 regional
  * + 7 Mixue/Aceh) are reused first; new rupa only for local roles that did not exist yet (KONTRAK_NPC.md §9). Until
  * Codex's art is integrated a new rupa falls back to the legacy standing sheet (`lama`) in player mode, like wave 1.
- * Population (named + ambient): Sanur 12, Uluwatu 17, Pandawa 11, Keraton 13, Prambanan 13, Rubiah 10, KM0 9,
- * Lautan Pasir 10 = 95; tune after the A05 test with real art.
+ * Population (named + ambient): Sanur 12, Uluwatu 17, Pandawa 11, Keraton 13, Prambanan 12, Rubiah 10, KM0 9,
+ * Lautan Pasir 10 = 94; tune after the A05 test with real art.
  */
 Object.assign(ZDUNIA_RUPA, {
   // Bali

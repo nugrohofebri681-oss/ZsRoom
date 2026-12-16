@@ -15,7 +15,15 @@
    "jogja-beringharjo": "1+11=12",
    "sabang-iboih": "3+8=11",
    "bromo-penanjakan": "2+8=10",
-   "bromo-cemoro-lawang": "2+8=10"
+   "bromo-cemoro-lawang": "2+8=10",
+   "bali-sanur": "3+9=12",
+   "bali-uluwatu": "2+15=17",
+   "bali-pandawa": "2+9=11",
+   "jogja-keraton": "3+10=13",
+   "jogja-prambanan": "3+9=12",
+   "sabang-rubiah": "3+7=10",
+   "sabang-km0": "2+7=9",
+   "bromo-lautan-pasir": "2+8=10"
   }
  },
  "N2 rute di lantai sah; tidak berhenti di exit, pintu masuk, atau titik interaksi": {
@@ -225,8 +233,8 @@
      "lansia"
     ],
     "perf": {
-     "median": 16.7,
-     "p95": 33.4
+     "median": 33.3,
+     "p95": 50.1
     }
    }
   }
@@ -236,10 +244,10 @@
   "digambar": 7,
   "salinan": 10,
   "mb": 13.5,
-  "frameDenganNpc": 17.8,
-  "frameTanpaNpc": 9.1,
-  "perNpc": 1.24,
-  "median": 16.7,
+  "frameDenganNpc": 21.5,
+  "frameTanpaNpc": 14.2,
+  "perNpc": 1.04,
+  "median": 33.3,
   "p95": 33.4,
   "atlasBerbeda": 10
  },
@@ -250,10 +258,10 @@
    "digambar": 7,
    "salinan": 10,
    "mb": 13.5,
-   "frameDenganNpc": 17.8,
-   "frameTanpaNpc": 9.1,
-   "perNpc": 1.24,
-   "median": 16.7,
+   "frameDenganNpc": 21.5,
+   "frameTanpaNpc": 14.2,
+   "perNpc": 1.04,
+   "median": 33.3,
    "p95": 33.4,
    "atlasBerbeda": 10
   }
@@ -468,15 +476,15 @@
    },
    "gwk-portrait": {
     "median": 16.7,
-    "p95": 16.8,
+    "p95": 33.4,
     "npc": 20,
-    "digambar": 4
+    "digambar": 5
    },
    "malioboro-landscape": {
-    "median": 16.7,
-    "p95": 33.4,
+    "median": 33.3,
+    "p95": 50,
     "npc": 22,
-    "digambar": 6
+    "digambar": 7
    }
   }
  },

@@ -1,0 +1,58 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "kuda",
+          "rupa": "bromo-penyewa-kuda"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bromo-penyewa-kuda",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bromo-penyewa-kuda.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "kuda",
+          "rupa": "bromo-penyewa-kuda"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bromo-penyewa-kuda",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bromo-penyewa-kuda.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "kuda",
+          "rupa": "bromo-penyewa-kuda"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bromo-penyewa-kuda",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bromo-penyewa-kuda.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

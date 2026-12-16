@@ -1,0 +1,43 @@
+{
+  "rupa": "bali-kecak",
+  "tinggi": 98,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      },
+      {
+        "baris": 5,
+        "n": 4,
+        "fps": 4,
+        "arah": "left"
+      },
+      {
+        "baris": 6,
+        "n": 4,
+        "fps": 4,
+        "arah": "right"
+      },
+      {
+        "baris": 7,
+        "n": 4,
+        "fps": 4,
+        "arah": "up"
+      }
+    ]
+  },
+  "approved": false,
+  "status": "review"
+}

@@ -1,0 +1,13 @@
+{
+ "referenceSize":[326,780],
+ "notes":"Jalan utara–selatan, dua penyeberangan, pintu pasar di timur, angkringan dan Titik Nol terlukis sebagai satu latar. Ramp depan pasar melewati sisi timur trotoar pada beberapa titik. Claude perlu menilai ambang dan exit pada overlay. Slot becak dan andong tetap tanpa kendaraan yang dilukis permanen. Overlay juga menampilkan penanda lama prop/aktor yang tidak menjadi oklusi.",
+ "layers":{
+  "fasad-pasar":{"poly":[[[245,129],[326,128],[326,405],[299,403],[275,397],[253,384],[237,376],[233,302],[245,278]]]},
+  "angkringan":{"poly":[[[25,450],[71,445],[81,461],[78,492],[76,510],[22,514],[20,480]]]},
+  "monumen-serangan-umum-1-maret":{"poly":[[[150,663],[154,669],[157,702],[158,725],[177,735],[174,748],[124,749],[124,741],[137,732],[146,729],[148,699]]]},
+  "lampu-1":{"poly":[[[74,46],[78,40],[88,40],[96,48],[95,56],[90,56],[90,97],[94,107],[81,110],[78,102],[84,96],[84,56],[76,59]]]},
+  "lampu-2":{"poly":[[[198,66],[204,59],[216,62],[220,70],[219,82],[213,82],[213,118],[219,130],[200,129],[204,118],[205,79],[198,79]]]},
+  "lampu-3":{"poly":[[[67,194],[74,185],[88,187],[93,196],[92,211],[86,209],[85,243],[90,258],[77,258],[72,251],[77,242],[77,207],[68,208]]]},
+  "lampu-4":{"poly":[[[198,268],[204,264],[216,269],[220,278],[219,289],[213,290],[212,330],[215,342],[199,344],[197,337],[203,327],[203,289],[199,291]]]}
+ }
+}

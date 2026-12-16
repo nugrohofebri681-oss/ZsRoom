@@ -1,0 +1,108 @@
+{
+  "rupa": "aceh-pelajar",
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "tinggi": 97,
+  "approved": false,
+  "pose": {
+    "bawa": [
+      {
+        "baris": 4,
+        "n": 1,
+        "fps": 2,
+        "arah": "down"
+      },
+      {
+        "baris": 5,
+        "n": 1,
+        "fps": 2,
+        "arah": "left"
+      },
+      {
+        "baris": 6,
+        "n": 1,
+        "fps": 2,
+        "arah": "right"
+      },
+      {
+        "baris": 7,
+        "n": 1,
+        "fps": 2,
+        "arah": "up"
+      }
+    ],
+    "jalan-bawa": [
+      {
+        "baris": 8,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      },
+      {
+        "baris": 9,
+        "n": 4,
+        "fps": 4,
+        "arah": "left"
+      },
+      {
+        "baris": 10,
+        "n": 4,
+        "fps": 4,
+        "arah": "right"
+      },
+      {
+        "baris": 11,
+        "n": 4,
+        "fps": 4,
+        "arah": "up"
+      }
+    ],
+    "makan": [
+      {
+        "baris": 12,
+        "n": 4,
+        "fps": 2,
+        "arah": "down"
+      },
+      {
+        "baris": 13,
+        "n": 4,
+        "fps": 2,
+        "arah": "up"
+      }
+    ],
+    "buang": [
+      {
+        "baris": 14,
+        "n": 3,
+        "fps": 4,
+        "arah": "up"
+      }
+    ]
+  },
+  "source": [
+    {
+      "name": "exec-c9103851-6d85-4920-b368-705a5ef28411.png",
+      "sha256": "37223cea632dc10b2a8716b2cd16b7d33c3fd692041b49b182185377aa674eb0"
+    },
+    {
+      "name": "exec-cbc51bf9-0349-44ed-8fc8-7ba212b84fc1.png",
+      "sha256": "40cfa40a0f5ac7acea1a9102c1bdd71153148a7adc89a943d108b478f30a2969"
+    },
+    {
+      "name": "exec-0c8f013d-8d6e-4e96-90f7-03d30372c18e.png",
+      "sha256": "e595babc278d7fee90bb4bc829a6184e0c8117a1616b430be8f0241d322376f1"
+    },
+    {
+      "name": "exec-170f06d8-8d1d-4c2a-b485-538a39f214da.png",
+      "sha256": "4edc4405dcc970703c4bdf8eb01bb3a93363624b64f067836905d8fcb42bf738"
+    }
+  ]
+}

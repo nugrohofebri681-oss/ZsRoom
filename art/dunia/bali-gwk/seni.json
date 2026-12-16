@@ -1,0 +1,27 @@
+{
+  "zona": "bali-gwk",
+  "approved": false,
+  "status": "review",
+  "basis": "2c94ec1621a5c3a286406c5ea2901b5920f5086a",
+  "oklusi": {
+    "gerbang-loket-1": 2794,
+    "gerbang-loket-2": 2794,
+    "kain-ukiran": 2767,
+    "kedai-kopi-es-kelapa": 2340,
+    "monumen-garuda-wisnu-kencana": 814,
+    "pagar-lotus-barat": 1410,
+    "pagar-lotus-timur": 1410,
+    "panggung-amfiteater": 1442,
+    "panggung-tari": 2414,
+    "patung-garuda": 1186,
+    "pohon-1": 2773,
+    "pohon-2": 2778,
+    "toko-suvenir": 2329,
+    "kios-timur": 2770,
+    "papan-kuta": 3005,
+    "papan-uluwatu": 3037,
+    "papan-pandawa": 3037
+  },
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay."
+}

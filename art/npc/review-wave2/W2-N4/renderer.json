@@ -1,0 +1,58 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "pemandu",
+          "rupa": "sabang-pemandu-snorkel"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-snorkel"
+        }
+      ],
+      "responses": {
+        "wisatawan-snorkel.webp": 200,
+        "sabang-pemandu-snorkel.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "pemandu",
+          "rupa": "sabang-pemandu-snorkel"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-snorkel"
+        }
+      ],
+      "responses": {
+        "sabang-pemandu-snorkel.webp": 200,
+        "wisatawan-snorkel.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "pemandu",
+          "rupa": "sabang-pemandu-snorkel"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-snorkel"
+        }
+      ],
+      "responses": {
+        "sabang-pemandu-snorkel.webp": 200,
+        "wisatawan-snorkel.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

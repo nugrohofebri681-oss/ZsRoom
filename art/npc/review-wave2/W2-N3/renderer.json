@@ -1,0 +1,88 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "kayak",
+          "rupa": "bali-peselancar"
+        },
+        {
+          "id": "petani",
+          "rupa": "bali-nelayan"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-pantai"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "wisatawan-pantai",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-nelayan.webp": 200,
+        "bali-peselancar.webp": 200,
+        "wisatawan-pantai.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "kayak",
+          "rupa": "bali-peselancar"
+        },
+        {
+          "id": "petani",
+          "rupa": "bali-nelayan"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-pantai"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "wisatawan-pantai",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-nelayan.webp": 200,
+        "wisatawan-pantai.webp": 200,
+        "bali-peselancar.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "kayak",
+          "rupa": "bali-peselancar"
+        },
+        {
+          "id": "petani",
+          "rupa": "bali-nelayan"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "wisatawan-pantai"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "wisatawan-pantai",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-peselancar.webp": 200,
+        "bali-nelayan.webp": 200,
+        "wisatawan-pantai.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "referenceSize":[680,510],
+ "notes":"Posisi dinding, pusat lorong dan enam los mengikuti arah R2. Uji kesesuaian ambang selatan terhadap exit, serta ukur selisih base los dari overlay. Base pada manifest mengikuti kaki visual di hasil arsitektur ini, sementara data tetap di checkpoint.",
+ "layers":{
+  "batik-tulis":{"poly":[[[76,105],[87,76],[222,76],[239,99],[236,169],[81,171],[81,107]]]},
+  "batik-cap":{"poly":[[[76,205],[88,181],[228,181],[243,203],[239,267],[82,267]]]},
+  "kain-kaos":{"poly":[[[77,312],[84,287],[232,287],[243,311],[238,369],[81,369]]]},
+  "jamu":{"poly":[[[440,106],[451,77],[595,77],[609,100],[602,169],[446,171]]]},
+  "jajanan-pasar":{"poly":[[[440,203],[450,182],[594,182],[608,203],[603,267],[446,267]]]},
+  "bakpia":{"poly":[[[438,314],[451,286],[597,285],[608,309],[604,369],[443,369]]]},
+  "tiang-kiri":{"poly":[[[13,24],[42,24],[42,51],[35,51],[35,263],[41,263],[41,284],[20,285],[19,272],[19,51],[13,51]]]},
+  "tiang-kanan":{"poly":[[[641,26],[665,26],[665,53],[660,53],[660,267],[663,267],[663,286],[646,286],[640,272],[646,268],[646,54],[640,53]]]}
+ }
+}

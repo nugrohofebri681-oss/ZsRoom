@@ -1,0 +1,19 @@
+{
+  "rupa": "wisatawan-dingin",
+  "tinggi": 98,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-a9abf4bf-5b4f-4a1d-af5d-1f847e7f0f23.png",
+    "sha256": "13b9a5de9bb73f0e5c12d6b405dc69c6b31d3761a8b89033837992f773f472f9"
+  }
+}

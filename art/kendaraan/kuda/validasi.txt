@@ -1,0 +1,2 @@
+kuda: OK  sel [512, 384] pivot [256, 368] 2.5894736842105264 px/u, langkah 25 u/frame, pose []
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

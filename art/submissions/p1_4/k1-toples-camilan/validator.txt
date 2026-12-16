@@ -1,0 +1,2 @@
+PASS: 3 alpha WEBP lossless bit-identical with rendered export canvas. Each 64 × 64 px, alpha bounds y [8,56), one main connected silhouette at alpha ≥14. Anchors [32,56] and visible height 48 px (official art brief 40–56). The jar states share size and center. Sprite lock validated separately. Placement composite is static.
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

@@ -1,0 +1,5 @@
+meja-ketik
+  sheet art/submissions/p1_4/k1-meja-ketik/review-meja-ketik-original.jpg
+NOTE meja-ketik/original/ketik: head top jumps 37 px between frame 2 and 3
+NOTE meja-ketik/original/ketik: head top jumps 48 px between frame 3 and 4
+1 scene(s), 0 hard failure(s), 2 note(s) for the visual review

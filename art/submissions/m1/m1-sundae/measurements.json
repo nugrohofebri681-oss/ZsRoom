@@ -1,0 +1,1478 @@
+{
+  "sundae-original": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        111,
+        155,
+        400,
+        470
+      ],
+      "registered": [
+        111,
+        71,
+        400,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        111,
+        155,
+        400,
+        470
+      ],
+      "registered": [
+        111,
+        71,
+        400,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        111,
+        155,
+        400,
+        470
+      ],
+      "registered": [
+        111,
+        71,
+        400,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        22,
+        29,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        22,
+        29,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        22,
+        29,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "boba-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        106,
+        134,
+        406,
+        470
+      ],
+      "registered": [
+        106,
+        71,
+        406,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        106,
+        135,
+        406,
+        470
+      ],
+      "registered": [
+        106,
+        71,
+        406,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        106,
+        136,
+        406,
+        470
+      ],
+      "registered": [
+        106,
+        71,
+        406,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        22,
+        28,
+        42,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        42,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        22,
+        28,
+        42,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        42,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        22,
+        28,
+        42,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        42,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        23,
+        33,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        23,
+        33,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        23,
+        33,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "mango-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        113,
+        161,
+        399,
+        470
+      ],
+      "registered": [
+        113,
+        72,
+        399,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        113,
+        162,
+        399,
+        470
+      ],
+      "registered": [
+        113,
+        72,
+        399,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        113,
+        162,
+        399,
+        470
+      ],
+      "registered": [
+        113,
+        72,
+        399,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        23,
+        34,
+        40,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "choco-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        122,
+        139,
+        390,
+        470
+      ],
+      "registered": [
+        122,
+        80,
+        390,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        122,
+        139,
+        390,
+        470
+      ],
+      "registered": [
+        122,
+        80,
+        390,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        122,
+        139,
+        390,
+        470
+      ],
+      "registered": [
+        122,
+        80,
+        390,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        23,
+        28,
+        41,
+        50
+      ],
+      "registered": [
+        23,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        23,
+        28,
+        41,
+        50
+      ],
+      "registered": [
+        23,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        23,
+        28,
+        41,
+        50
+      ],
+      "registered": [
+        23,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        24,
+        33,
+        40,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        24,
+        33,
+        40,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        24,
+        33,
+        40,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        40,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "coffee-boba-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        107,
+        157,
+        404,
+        470
+      ],
+      "registered": [
+        107,
+        71,
+        404,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        107,
+        157,
+        404,
+        470
+      ],
+      "registered": [
+        107,
+        71,
+        404,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        107,
+        157,
+        404,
+        470
+      ],
+      "registered": [
+        107,
+        71,
+        404,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        22,
+        30,
+        41,
+        50
+      ],
+      "registered": [
+        22,
+        24,
+        41,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        23,
+        34,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        23,
+        34,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        23,
+        34,
+        41,
+        53
+      ],
+      "registered": [
+        23,
+        29,
+        41,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "berry-bean-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        74,
+        113,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        74,
+        113,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        74,
+        113,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "cookies-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        74,
+        118,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        74,
+        117,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        74,
+        118,
+        437,
+        470
+      ],
+      "registered": [
+        74,
+        71,
+        437,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        20,
+        27,
+        44,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        44,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        21,
+        32,
+        43,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        43,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "taro-cookies-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        81,
+        106,
+        431,
+        470
+      ],
+      "registered": [
+        81,
+        71,
+        431,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        81,
+        107,
+        431,
+        470
+      ],
+      "registered": [
+        81,
+        71,
+        431,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        81,
+        106,
+        431,
+        470
+      ],
+      "registered": [
+        81,
+        71,
+        431,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        20,
+        26,
+        43,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        43,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        20,
+        26,
+        43,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        43,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        20,
+        26,
+        43,
+        50
+      ],
+      "registered": [
+        20,
+        24,
+        43,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        21,
+        31,
+        42,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        42,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        21,
+        31,
+        42,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        42,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        21,
+        31,
+        42,
+        53
+      ],
+      "registered": [
+        21,
+        29,
+        42,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  },
+  "super-sundae": {
+    "catalog/sebagian": {
+      "alphaBounds": [
+        131,
+        94,
+        380,
+        470
+      ],
+      "registered": [
+        131,
+        71,
+        380,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/hampir": {
+      "alphaBounds": [
+        131,
+        94,
+        380,
+        470
+      ],
+      "registered": [
+        131,
+        71,
+        380,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "catalog/kosong": {
+      "alphaBounds": [
+        131,
+        94,
+        380,
+        470
+      ],
+      "registered": [
+        131,
+        71,
+        380,
+        470
+      ],
+      "anchor": [
+        256,
+        470
+      ]
+    },
+    "held/sebagian": {
+      "alphaBounds": [
+        24,
+        25,
+        40,
+        50
+      ],
+      "registered": [
+        24,
+        24,
+        40,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/hampir": {
+      "alphaBounds": [
+        24,
+        25,
+        40,
+        50
+      ],
+      "registered": [
+        24,
+        24,
+        40,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "held/kosong": {
+      "alphaBounds": [
+        24,
+        25,
+        40,
+        50
+      ],
+      "registered": [
+        24,
+        24,
+        40,
+        50
+      ],
+      "anchor": [
+        32,
+        42
+      ]
+    },
+    "table/sebagian": {
+      "alphaBounds": [
+        24,
+        30,
+        39,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        39,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/hampir": {
+      "alphaBounds": [
+        24,
+        30,
+        39,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        39,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    },
+    "table/kosong": {
+      "alphaBounds": [
+        24,
+        30,
+        39,
+        53
+      ],
+      "registered": [
+        24,
+        29,
+        39,
+        53
+      ],
+      "anchor": [
+        32,
+        53
+      ]
+    }
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "clips": {
+    "idle": {
+      "ms": 700,
+      "ulang": true
+    },
+    "idle@penuh": {
+      "ms": [
+        2200,
+        120
+      ],
+      "ulang": true
+    },
+    "idle@sebagian": {
+      "ms": 900,
+      "ulang": true
+    },
+    "idle@hampir": {
+      "ms": 900,
+      "ulang": true
+    },
+    "idle@habis": {
+      "ms": 900,
+      "ulang": true
+    },
+    "suap@penuh": {
+      "ms": [
+        170,
+        210,
+        210,
+        210,
+        290,
+        185,
+        175,
+        250
+      ],
+      "kunci": 4
+    },
+    "suap@sebagian": {
+      "ms": [
+        170,
+        210,
+        210,
+        210,
+        290,
+        185,
+        175,
+        250
+      ],
+      "kunci": 4
+    },
+    "suap@hampir": {
+      "ms": [
+        170,
+        210,
+        210,
+        210,
+        290,
+        185,
+        175,
+        250
+      ],
+      "kunci": 4
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        36,
+        3,
+        389,
+        396
+      ],
+      "renderBounds": [
+        187,
+        53,
+        772,
+        704
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:0"
+    },
+    "idle-penuh-01.webp": {
+      "cropInGridCell": [
+        295,
+        82,
+        1188,
+        1061
+      ],
+      "renderBounds": [
+        184,
+        53,
+        778,
+        704
+      ],
+      "scale": 0.66394,
+      "sheet": "blink-source.png",
+      "sheetCell": "B:0"
+    },
+    "idle-sebagian-00.webp": {
+      "cropInGridCell": [
+        32,
+        4,
+        389,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        704
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:0"
+    },
+    "idle-hampir-00.webp": {
+      "cropInGridCell": [
+        32,
+        3,
+        386,
+        394
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        704
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:0"
+    },
+    "idle-habis-00.webp": {
+      "cropInGridCell": [
+        32,
+        6,
+        386,
+        396
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        702
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:8"
+    },
+    "suap-penuh-00.webp": {
+      "cropInGridCell": [
+        36,
+        3,
+        389,
+        396
+      ],
+      "renderBounds": [
+        188,
+        53,
+        773,
+        704
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:1"
+    },
+    "suap-penuh-01.webp": {
+      "cropInGridCell": [
+        36,
+        3,
+        389,
+        396
+      ],
+      "renderBounds": [
+        187,
+        53,
+        773,
+        704
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:2"
+    },
+    "suap-penuh-02.webp": {
+      "cropInGridCell": [
+        36,
+        4,
+        389,
+        396
+      ],
+      "renderBounds": [
+        187,
+        53,
+        772,
+        702
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:3"
+    },
+    "suap-penuh-03.webp": {
+      "cropInGridCell": [
+        36,
+        4,
+        389,
+        396
+      ],
+      "renderBounds": [
+        187,
+        53,
+        772,
+        702
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:4"
+    },
+    "suap-penuh-04.webp": {
+      "cropInGridCell": [
+        36,
+        4,
+        389,
+        396
+      ],
+      "renderBounds": [
+        187,
+        53,
+        772,
+        702
+      ],
+      "scale": 1.65394,
+      "sheet": "penuh.png",
+      "sheetCell": "F:5"
+    },
+    "suap-penuh-05.webp": {
+      "cropInGridCell": [
+        33,
+        5,
+        390,
+        402
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        705
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:6"
+    },
+    "suap-penuh-06.webp": {
+      "cropInGridCell": [
+        33,
+        5,
+        390,
+        402
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        705
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:7"
+    },
+    "suap-sebagian-00.webp": {
+      "cropInGridCell": [
+        32,
+        4,
+        389,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        704
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:1"
+    },
+    "suap-sebagian-01.webp": {
+      "cropInGridCell": [
+        33,
+        4,
+        390,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        704
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:2"
+    },
+    "suap-sebagian-02.webp": {
+      "cropInGridCell": [
+        33,
+        5,
+        390,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        702
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:3"
+    },
+    "suap-sebagian-03.webp": {
+      "cropInGridCell": [
+        33,
+        5,
+        390,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        702
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:4"
+    },
+    "suap-sebagian-04.webp": {
+      "cropInGridCell": [
+        33,
+        5,
+        391,
+        400
+      ],
+      "renderBounds": [
+        186,
+        53,
+        773,
+        702
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:5"
+    },
+    "suap-sebagian-07.webp": {
+      "cropInGridCell": [
+        33,
+        6,
+        391,
+        402
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        703
+      ],
+      "scale": 1.64141,
+      "sheet": "sebagian.png",
+      "sheetCell": "S:8"
+    },
+    "suap-hampir-00.webp": {
+      "cropInGridCell": [
+        32,
+        3,
+        386,
+        394
+      ],
+      "renderBounds": [
+        185,
+        53,
+        774,
+        704
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:1"
+    },
+    "suap-hampir-01.webp": {
+      "cropInGridCell": [
+        32,
+        3,
+        386,
+        394
+      ],
+      "renderBounds": [
+        185,
+        53,
+        774,
+        704
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:2"
+    },
+    "suap-hampir-02.webp": {
+      "cropInGridCell": [
+        32,
+        5,
+        386,
+        396
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        704
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:3"
+    },
+    "suap-hampir-03.webp": {
+      "cropInGridCell": [
+        32,
+        5,
+        386,
+        396
+      ],
+      "renderBounds": [
+        185,
+        53,
+        774,
+        704
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:4"
+    },
+    "suap-hampir-04.webp": {
+      "cropInGridCell": [
+        32,
+        5,
+        386,
+        396
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        703
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:5"
+    },
+    "suap-hampir-05.webp": {
+      "cropInGridCell": [
+        32,
+        6,
+        386,
+        396
+      ],
+      "renderBounds": [
+        186,
+        53,
+        774,
+        702
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:6"
+    },
+    "suap-hampir-06.webp": {
+      "cropInGridCell": [
+        32,
+        6,
+        386,
+        396
+      ],
+      "renderBounds": [
+        185,
+        53,
+        774,
+        702
+      ],
+      "scale": 1.6624,
+      "sheet": "hampir.png",
+      "sheetCell": "H:7"
+    }
+  },
+  "actingAddendum": {
+    "timingUnchanged": true,
+    "source": "expressive-source.png",
+    "frames": {
+      "suap-penuh-00.webp": {
+        "beforeBBox": [
+          191,
+          55,
+          769,
+          703
+        ],
+        "afterBBox": [
+          180,
+          56,
+          779,
+          701
+        ],
+        "nativeSourceBoundsInCell": [
+          58,
+          30,
+          831,
+          862
+        ],
+        "silhouetteIoU": 0.954,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      },
+      "suap-penuh-05.webp": {
+        "beforeBBox": [
+          188,
+          58,
+          769,
+          704
+        ],
+        "afterBBox": [
+          179,
+          59,
+          778,
+          702
+        ],
+        "nativeSourceBoundsInCell": [
+          59,
+          30,
+          834,
+          862
+        ],
+        "silhouetteIoU": 0.964,
+        "headTopDifference": 1,
+        "wholeIllustratedFrame": true
+      }
+    }
+  }
+}

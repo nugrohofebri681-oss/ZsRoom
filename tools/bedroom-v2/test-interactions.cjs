@@ -18,10 +18,18 @@ const EXPECT = {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = await serve(), browser = await chromium.launch(), errs = [];
   const p = await browser.newPage({ viewport: { width: 1536, height: 1024 }, deviceScaleFactor: 1 });
+  // Deterministic date (P1.4 N1): the three daily goals are picked from the date (room.js pickGoals). On days where
+  // opening the objects in this order completes the third goal at the desk, the "Hari yang manis" moment (a real
+  // feature, kept) opens instead of the desk sheet and the desk check failed depending on the calendar day.
+  // 7 Dec 2026, 10:00 -> goals wardrobe, lamp, tea; tea needs the drink action, so the moment cannot fire mid-run.
+  // Only Date is fixed (timers and performance.now run normally). Override: ZS_TEST_DATE=2026-12-03T10:00:00
+  const DATE = process.env.ZS_TEST_DATE || '2026-12-07T10:00:00';
+  await p.clock.setFixedTime(new Date(DATE));
   p.on('pageerror', e => errs.push(e.message));
   await p.goto(srv.url + 'index.html'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof L === 'object' && L.ready && typeof ZV2 === 'object' && ZV2.manifest && typeof ZR === 'object', null, { timeout: 30000 });
   await p.evaluate(() => ZV2.ready); await p.waitForTimeout(1500);
+  console.log('tanggal uji ' + DATE + ' · target harian ' + JSON.stringify(await p.evaluate(() => ZR.goals().map(g => g.id))));
   ok('mode bawaan v2 (sprite D)', await p.evaluate(() => ZCHAR.mode === 'v2' && !(typeof ZF1 === 'object' && ZF1.on)));
   // helpers in page
   await p.evaluate(() => {
@@ -36,8 +44,10 @@ const EXPECT = {
     window.__sil = () => {   // the player alone on a cleared canvas: feet line, head top, height (world px = canvas px at 1x)
       const v = ZR.view; X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.restore();
       X.save(); X.setTransform(v.scale || 1, 0, 0, v.scale || 1, -(v.camX || 0) * (v.scale || 1), -(v.camY || 0) * (v.scale || 1)); drawPlayer(); X.restore();
+      // only a column around her: room props drawn in the player's depth pass (the treat jar, placed items) are not her
+      const sc = v.scale || 1, px = (P.x - (v.camX || 0)) * sc, x0 = Math.max(0, Math.round(px - 110 * sc)), x1 = Math.min(C.width, Math.round(px + 110 * sc));
       const a = X.getImageData(0, 0, C.width, C.height).data, w = C.width; let top = 1e9, bot = -1, l = 1e9, r = -1;
-      for (let i = 3; i < a.length; i += 4 * 2) if (a[i] > 160) { const y = ((i - 3) / 4 / w) | 0, x = ((i - 3) / 4) % w; if (y < top) top = y; if (y > bot) bot = y; if (x < l) l = x; if (x > r) r = x; }
+      for (let i = 3; i < a.length; i += 4 * 2) if (a[i] > 160) { const y = ((i - 3) / 4 / w) | 0, x = ((i - 3) / 4) % w; if (x < x0 || x >= x1) continue; if (y < top) top = y; if (y > bot) bot = y; if (x < l) l = x; if (x > r) r = x; }
       render(); return { top, bot, h: bot - top + 1, w: r - l + 1 };
     };
     window.__vis = () => { const out = []; for (const el of document.querySelectorAll('body *')) { if (!el.id) continue; const cs = getComputedStyle(el);

@@ -1,0 +1,313 @@
+{
+ "zona": "bromo-penanjakan",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 2000,
+  "h": 2400
+ },
+ "kanvasLatar": {
+  "w": 2000,
+  "h": 2400,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bromo-penanjakan/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bromo-penanjakan-zila-1u1px.png",
+  "posisiReferensi": [
+   1000,
+   2000
+  ]
+ },
+ "walk": [
+  [
+   300,
+   360,
+   1400,
+   640
+  ],
+  [
+   500,
+   990,
+   1000,
+   220
+  ],
+  [
+   900,
+   1190,
+   200,
+   720
+  ],
+  [
+   300,
+   1900,
+   1400,
+   420
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-bu-rini",
+   "label": "Warung Bu Rini",
+   "jejak": [
+    560,
+    1000,
+    300,
+    60
+   ],
+   "base": 1060,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku",
+   "label": "Bangku",
+   "jejak": [
+    1250,
+    1120,
+    160,
+    30
+   ],
+   "base": 1150,
+   "tinggiBlockout": 28,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-1",
+   "label": "Jeep",
+   "jejak": [
+    450,
+    2050,
+    220,
+    90
+   ],
+   "base": 2140,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-2",
+   "label": "Jeep",
+   "jejak": [
+    1300,
+    2100,
+    220,
+    90
+   ],
+   "base": 2190,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    350,
+    1600,
+    40,
+    30
+   ],
+   "base": 1630,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    1600,
+    1500,
+    40,
+    30
+   ],
+   "base": 1530,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "sunrise",
+   "nama": "Pagar dek · sunrise",
+   "verb": "Lihat",
+   "rect": [
+    600,
+    360,
+    800,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto",
+   "nama": "Titik foto",
+   "verb": "Foto",
+   "rect": [
+    1450,
+    420,
+    160,
+    90
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung Bu Rini",
+   "verb": "Mampir",
+   "rect": [
+    560,
+    1060,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Bangku",
+   "verb": "Duduk",
+   "rect": [
+    1230,
+    1060,
+    200,
+    60
+   ],
+   "opsional": true
+  },
+  {
+   "id": "tangga",
+   "nama": "Tangga",
+   "verb": "Lihat",
+   "rect": [
+    900,
+    1500,
+    200,
+    80
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "pulang",
+   "nama": "Jeep ke Cemoro Lawang",
+   "rect": [
+    800,
+    2200,
+    400,
+    100
+   ],
+   "ke": "bromo-cemoro-lawang",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1000,
+   "y": 2000,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "fotografer",
+   "nama": "Fotografer",
+   "rute": [
+    [
+     400,
+     500
+    ],
+    [
+     900,
+     500
+    ]
+   ],
+   "kecepatan": 25,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pendaki",
+   "nama": "Rombongan",
+   "rute": [
+    [
+     1000,
+     1880
+    ],
+    [
+     1000,
+     1250
+    ],
+    [
+     1000,
+     900
+    ]
+   ],
+   "kecepatan": 45,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-bu-rini",
+    "base": 1060
+   },
+   {
+    "id": "jeep-1",
+    "base": 2140
+   },
+   {
+    "id": "jeep-2",
+    "base": 2190
+   },
+   {
+    "id": "pohon-1",
+    "base": 1630
+   },
+   {
+    "id": "pohon-2",
+    "base": 1530
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bromo-penanjakan/latar.png",
+  "art/dunia/bromo-penanjakan/oklusi/<id>.png",
+  "art/dunia/bromo-penanjakan/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bromo-penanjakan/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

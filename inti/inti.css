@@ -10,6 +10,7 @@
 #zpPopup .zuAct.ghost,#tasPanel .zuAct.ghost{background:transparent;box-shadow:0 0 0 1px var(--zu-line2);color:var(--zu-soft)}
 #zpPopup .zuAct:disabled{opacity:.55;cursor:default}
 #zpPopup .zuClose,#tasPanel .zuClose{background:#2a172012;color:var(--zu-ink)}
+#zpPopup .zuTitle,#tasPanel .zuTitle{color:var(--zu-ink)}   /* cream panel on every map: the dark-theme white title was ~1.1:1 on cream outside the room */
 
 /* ---------------------------------------------------------------- popup */
 #zpPopup{position:absolute;inset:0;z-index:16470;display:none;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%);touch-action:none}

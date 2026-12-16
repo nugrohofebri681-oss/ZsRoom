@@ -1,0 +1,368 @@
+{
+ "D1 pemain tidak melihat blockout": {
+  "pass": true,
+  "info": {
+   "on": false,
+   "entry": false,
+   "defs": [
+    false,
+    false
+   ],
+   "atlas": false
+  }
+ },
+ "D2 atlas 28 kawasan, tautan valid, wave-1 + wave-2 playable": {
+  "pass": true,
+  "info": {
+   "total": 28,
+   "per": {
+    "bali": 9,
+    "jogja": 7,
+    "sabang": 7,
+    "bromo": 5
+   },
+   "interior": 1,
+   "bad": [],
+   "exitBad": [],
+   "hubs": true,
+   "playable": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "D3 jangkauan bali-gwk": {
+  "pass": true,
+  "info": {
+   "cells": 33746,
+   "spots": 15,
+   "exits": 4,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-malioboro": {
+  "pass": true,
+  "info": {
+   "cells": 20847,
+   "spots": 7,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-beringharjo": {
+  "pass": true,
+  "info": {
+   "cells": 6645,
+   "spots": 4,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-iboih": {
+  "pass": true,
+  "info": {
+   "cells": 18440,
+   "spots": 7,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bromo-cemoro-lawang": {
+  "pass": true,
+  "info": {
+   "cells": 9689,
+   "spots": 5,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bromo-penanjakan": {
+  "pass": true,
+  "info": {
+   "cells": 17205,
+   "spots": 6,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-sanur": {
+  "pass": true,
+  "info": {
+   "cells": 21998,
+   "spots": 8,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-uluwatu": {
+  "pass": true,
+  "info": {
+   "cells": 15491,
+   "spots": 7,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-pandawa": {
+  "pass": true,
+  "info": {
+   "cells": 16663,
+   "spots": 8,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-keraton": {
+  "pass": true,
+  "info": {
+   "cells": 30831,
+   "spots": 10,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-prambanan": {
+  "pass": true,
+  "info": {
+   "cells": 36754,
+   "spots": 8,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-rubiah": {
+  "pass": true,
+  "info": {
+   "cells": 11554,
+   "spots": 8,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-km0": {
+  "pass": true,
+  "info": {
+   "cells": 15726,
+   "spots": 6,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bromo-lautan-pasir": {
+  "pass": true,
+  "info": {
+   "cells": 39051,
+   "spots": 7,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D4 kamar → atlas → GWK → jalan → parkir → pulang": {
+  "pass": true,
+  "info": {
+   "listed": [
+    "🍦 Mixue Mampir beli yang manis",
+    "🥟 D’mentai Berangkat ke toko dimsum",
+    "✈ Jogja · ketemu Febri Perjalanan ke Jawa dan jalan sore berdua",
+    "⛵ Sabang · ke pantai berdua Febri dari Jawa ke Aceh, lalu ke Sabang bersama",
+    "🌋 Bromo · sunrise berdua Jaket hangat, jeep, dan satu pagi yang kamu pengenin",
+    "🌺 Bali · tiga cap perjalanan Sanur, Ubud, dan Uluwatu dalam satu perjalanan",
+    "🗺️ Atlas perjalanan (pratinjau) Dunia regional Sprint 2 · review"
+   ],
+   "a1": true,
+   "a2": true,
+   "walked": 167,
+   "pondStop": 1365,
+   "a3": true
+  }
+ },
+ "D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, zona riset menjawab": {
+  "pass": true,
+  "info": {
+   "inPos": [
+    800,
+    1060
+   ],
+   "back": [
+    1390,
+    2320,
+    "down"
+   ],
+   "jeep": [
+    760,
+    1250
+   ],
+   "pasir": [
+    1250,
+    2120
+   ],
+   "later": {
+    "map": "bromo-lautan-pasir",
+    "line": "Ke Jalur pandang kawah nanti yaa.. jalannya lagi disiapin hehe."
+   },
+   "E": {
+    "pintu": {
+     "x": 800,
+     "y": 1060,
+     "dir": "up"
+    },
+    "pasar": {
+     "x": 1390,
+     "y": 2320,
+     "dir": "down"
+    },
+    "jeep": {
+     "x": 760,
+     "y": 1250,
+     "dir": "up"
+    },
+    "pasir": {
+     "x": 1250,
+     "y": 2120,
+     "dir": "up"
+    }
+   }
+  }
+ },
+ "D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171": {
+  "pass": true,
+  "info": {
+   "d6": {
+    "bali-gwk": {
+     "said": "15/15",
+     "steps": "12/12"
+    },
+    "jogja-malioboro": {
+     "said": "7/7",
+     "steps": "6/6"
+    },
+    "jogja-beringharjo": {
+     "said": "4/4",
+     "steps": "4/4"
+    },
+    "sabang-iboih": {
+     "said": "7/7",
+     "steps": "6/6"
+    },
+    "bromo-cemoro-lawang": {
+     "said": "5/5",
+     "steps": "5/5"
+    },
+    "bromo-penanjakan": {
+     "said": "6/6",
+     "steps": "4/4"
+    },
+    "bali-sanur": {
+     "said": "8/8",
+     "steps": "7/7"
+    },
+    "bali-uluwatu": {
+     "said": "7/7",
+     "steps": "5/5"
+    },
+    "bali-pandawa": {
+     "said": "8/8",
+     "steps": "7/7"
+    },
+    "jogja-keraton": {
+     "said": "10/10",
+     "steps": "7/7"
+    },
+    "jogja-prambanan": {
+     "said": "8/8",
+     "steps": "5/5"
+    },
+    "sabang-rubiah": {
+     "said": "8/8",
+     "steps": "7/7"
+    },
+    "sabang-km0": {
+     "said": "6/6",
+     "steps": "6/6"
+    },
+    "bromo-lautan-pasir": {
+     "said": "7/7",
+     "steps": "7/7"
+    }
+   },
+   "d6gagal": {},
+   "scenes": {
+    "bromo-cemoro-lawang": [
+     "warung:bromo-teh-manis"
+    ],
+    "bromo-penanjakan": [
+     "warung:bromo-teh-manis"
+    ]
+   },
+   "after": {
+    "map": "room",
+    "visited": 14,
+    "poi": 106
+   },
+   "savedKeys": [
+    "visited",
+    "poi",
+    "last",
+    "pos"
+   ]
+  }
+ },
+ "D7 tombol perjalanan di zona membuka atlas wilayah": {
+  "pass": true,
+  "info": {
+   "sheet": true,
+   "old": false
+  }
+ },
+ "D8 NPC berjalan dan berhenti saat diajak bicara": {
+  "pass": true,
+  "info": {
+   "moved": 7,
+   "tid": "npc-anak",
+   "said": "Anak pantai: Kak, tadi aku lihat penyu di dekat dermaga!",
+   "waiting": true
+  }
+ },
+ "D9 performa 4x CPU dan potret ponsel": {
+  "pass": true,
+  "info": {
+   "medianMs": 16.7,
+   "p95Ms": 33.4,
+   "cam": {
+    "cam": true,
+    "camY": 1630,
+    "y": 2132
+   }
+  }
+ },
+ "D10 tanpa error halaman / request gagal": {
+  "pass": true,
+  "info": []
+ }
+}

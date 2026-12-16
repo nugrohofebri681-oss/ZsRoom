@@ -1,0 +1,237 @@
+{
+  "status": "reference",
+  "approved": false,
+  "sources": {
+    "assets/popup/sabang-main-air/casual/main-00.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-00.webp",
+      "bytes": 377082,
+      "sha256": "b30b90ee1386ba1ae3aa62c2b177ca2b637164723fcf1e814848f935d862a87d",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-00.webp"
+    },
+    "assets/popup/sabang-main-air/casual/main-01.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-01.webp",
+      "bytes": 376810,
+      "sha256": "f37e369c344da3a0b90e23239793145e385161554625d1f8967a4ba941a31de2",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-01.webp"
+    },
+    "assets/popup/sabang-main-air/casual/main-02.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-02.webp",
+      "bytes": 384434,
+      "sha256": "ddbb6c37ccec78ea2b01acd54ac9a7259aa6d74398cab0aced0e0165cb108d42",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-02.webp"
+    },
+    "assets/popup/sabang-main-air/casual/main-03.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-03.webp",
+      "bytes": 391702,
+      "sha256": "3ba4a8120311d1281db819a711d51e88cdcd43077f033f3040ec3e2c2e4a5971",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-03.webp"
+    },
+    "assets/popup/sabang-main-air/casual/main-04.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-04.webp",
+      "bytes": 385660,
+      "sha256": "30423cc8b0e346753038cedd7e69067e17380016a8853f7724ac0dc5a238e0ed",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-04.webp"
+    },
+    "assets/popup/sabang-main-air/casual/main-05.webp": {
+      "commit": "646208c6b50bc64ced2260f950edc423ba3eeb2b",
+      "file": "assets/popup/sabang-main-air/casual/main-05.webp",
+      "bytes": 379994,
+      "sha256": "334c97ef0263c078ea56789d247ccea12eb66b99e3f13c32570991d9bdfe9f96",
+      "size": [
+        960,
+        960
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/646208c6b50bc64ced2260f950edc423ba3eeb2b/assets/popup/sabang-main-air/casual/main-05.webp"
+    },
+    "assets/bromo/spot-drink.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/spot-drink.webp",
+      "bytes": 207440,
+      "sha256": "5e15ead40ee211d6c695e357275700657f09f392956c13a604050c768b0ac827",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/spot-drink.webp"
+    },
+    "assets/bromo/spot-sand.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/spot-sand.webp",
+      "bytes": 249756,
+      "sha256": "c466ae201e520e9c278fd0d142a0263b116634fdefedffcb94ca7b5c2bf12321",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/spot-sand.webp"
+    },
+    "assets/bromo/spot-sunrise.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/spot-sunrise.webp",
+      "bytes": 241584,
+      "sha256": "5508c5b25e88b4435b6f32b5dbc75eb27c1960025ccd989511483ab8dfa11327",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/spot-sunrise.webp"
+    },
+    "assets/bromo/blue-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/blue-z-down.webp",
+      "bytes": 131448,
+      "sha256": "df4ca5c580dd41035f1c41d25f03c412753bd38a28ce15bfa371fb1fee37fbb5",
+      "size": [
+        287,
+        440
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/blue-z-down.webp"
+    },
+    "assets/bromo/cocoa-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/cocoa-z-down.webp",
+      "bytes": 134460,
+      "sha256": "50a08ca6901dbebd1be31fa09417f6a7da8f6a6b933f5920213f06c5a3989c32",
+      "size": [
+        282,
+        440
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/cocoa-z-down.webp"
+    },
+    "assets/bromo/maroon-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bromo/maroon-z-down.webp",
+      "bytes": 127068,
+      "sha256": "7b2fe69b13411fabff65db8fff06df4933039fe9783836289a4c2343a1be5dc0",
+      "size": [
+        275,
+        440
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bromo/maroon-z-down.webp"
+    },
+    "assets/bali/spot-sanur-kite.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/spot-sanur-kite.webp",
+      "bytes": 258360,
+      "sha256": "c9a069fc5a6d8913b07812f2bb87f5a066d505273bbedbbc3c730ae0f5cf2c7c",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/spot-sanur-kite.webp"
+    },
+    "assets/bali/sanur-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/sanur-z-down.webp",
+      "bytes": 30944,
+      "sha256": "7c935ebbe9e27cf899f6897d570a07613d104d47d8b7a9b362b7d448a0abba4e",
+      "size": [
+        186,
+        320
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/sanur-z-down.webp"
+    },
+    "assets/bali/spot-ubud-water.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/spot-ubud-water.webp",
+      "bytes": 308844,
+      "sha256": "87ac14bfa4519e31d6dde802b3ce8fa29da178bf304ed5a43558c3402fa32a9a",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/spot-ubud-water.webp"
+    },
+    "assets/bali/ubud-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/ubud-z-down.webp",
+      "bytes": 33342,
+      "sha256": "0662d4ac3e972393de24fe92b629c4d3616c92b06467503ac89362d0a6a3b4d1",
+      "size": [
+        192,
+        320
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/ubud-z-down.webp"
+    },
+    "assets/bali/spot-uluwatu-aside.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/spot-uluwatu-aside.webp",
+      "bytes": 279422,
+      "sha256": "80ae3fb7d4f720792d14958778f28c16217b79b7ece9e8ce236c04d424d67384",
+      "size": [
+        1200,
+        800
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/spot-uluwatu-aside.webp"
+    },
+    "assets/bali/uluwatu-z-down.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/bali/uluwatu-z-down.webp",
+      "bytes": 34998,
+      "sha256": "34c1573d9e52a82a5f364cc4c440a025c4dc71ef81d791f560e99d262017fc2f",
+      "size": [
+        191,
+        320
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/bali/uluwatu-z-down.webp"
+    },
+    "assets/dimsum/latar-dmentai.webp": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "assets/dimsum/latar-dmentai.webp",
+      "bytes": 1273964,
+      "sha256": "0874a748e712efefa2a1b812238d4adcebda537f3d536fbe51f1851fa935cdea",
+      "size": [
+        1536,
+        1024
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/assets/dimsum/latar-dmentai.webp"
+    },
+    "docs/lhokseumawe/bukti/p0/dimsum-desk.jpg": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "docs/lhokseumawe/bukti/p0/dimsum-desk.jpg",
+      "bytes": 229315,
+      "sha256": "ea9c48d218c6bf9d3b3aeebe4340ad07b9ebcb93ffe916915b096a5606e80862",
+      "size": [
+        1536,
+        1024
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/docs/lhokseumawe/bukti/p0/dimsum-desk.jpg"
+    },
+    "docs/lhokseumawe/bukti/p0/dimsum-land.jpg": {
+      "commit": "bd479bb0c16403731c2109418da86ac98122b084",
+      "file": "docs/lhokseumawe/bukti/p0/dimsum-land.jpg",
+      "bytes": 52210,
+      "sha256": "d6721056497f6df18d96d55e3b6b379aaf50e1dadda02b815bdc78abec6a6d16",
+      "size": [
+        800,
+        360
+      ],
+      "url": "https://github.com/nugrohofebri681-oss/ZsRoom/blob/bd479bb0c16403731c2109418da86ac98122b084/docs/lhokseumawe/bukti/p0/dimsum-land.jpg"
+    }
+  }
+}

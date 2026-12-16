@@ -239,6 +239,21 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
   ok('F5 no page errors / 404s on desktop', p.errs.length === 0, p.errs.slice(0, 5));
   report.desktopErrs = p.errs;
 
+  // ------------------------------------------------------------- G0. bag title contrast on every map (room + Mixue)
+  const g0 = {};
+  for (const map of ['mixue', 'room']) {
+    await travel(p, map); await p.evaluate(() => vEnd()); await p.waitForTimeout(300);
+    await p.evaluate(() => ZTasUI.buka()); await p.waitForTimeout(400);
+    g0[map] = await p.evaluate(() => {
+      const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+      const t = ZTasUI.el.querySelector('.zuTitle'), card = ZTasUI.el.querySelector('.tasCard'), fg = rgb(getComputedStyle(t).color);
+      const stops = (getComputedStyle(card).backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(rgb);
+      return { color: getComputedStyle(t).color, min: +Math.min(...stops.map(b => ratio(fg, b))).toFixed(2), stops: stops.length };
+    });
+    await p.evaluate(() => ZTasUI.tutup()); await p.waitForTimeout(200);
+  }
+  ok('G0 bag title "Tas Zila" readable on the cream card on every map: contrast >= 4.5:1 in Mixue and in the bedroom', g0.mixue.stops >= 2 && g0.mixue.min >= 4.5 && g0.room.min >= 4.5, g0);
   // ------------------------------------------------------------- G. inventory UI (desktop + A05 emulation)
   const ui = {};
   for (const [tag, vp, mobile] of [['desktop', { width: 1280, height: 800 }, false], ['a05-portrait', { width: 360, height: 800 }, true], ['a05-landscape', { width: 800, height: 360 }, true]]) {
@@ -326,7 +341,7 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
   await pl.ctx.close();
 
   // reviewed art plays, frame by frame, with the item layer and the finger layer over it (fixture manifest, test only)
-  const D = 'assets/kamar/', fx = { approved: false, scenes: { 'konsumsi-sedotan': { status: 'lolos', kanvas: [480, 360], fps: 12, item: 'layer', itemUkuran: 120,
+  const D = 'assets/kamar/', fx = { approved: false, scenes: { 'konsumsi-sedotan': { status: 'lolos', approved: true, kanvas: [480, 360], fps: 12, item: 'layer', itemUkuran: 120,
     fase: { angkat: [0, 525], minum: [525, 1510], turun: [1510, 2100] },
     outfits: { original: { dir: D, frames: { idle: ['makeup-blush.webp'], angkat: ['makeup-brush.webp', 'makeup-brush.webp'], minum: ['makeup-concealer.webp', 'makeup-concealer.webp'], turun: ['makeup-cushion.webp'] },
       jari: { angkat: ['makeup-liner.webp', 'makeup-liner.webp'], minum: ['makeup-liner.webp', 'makeup-liner.webp'], turun: ['makeup-liner.webp'] },
@@ -337,8 +352,8 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
     const f = await page(browser, srv, { seni: mode, manifest: fx });
     await f.evaluate(() => { window.__bust = 0; const b = ZDekat.bust; ZDekat.bust = function () { window.__bust++; return b.apply(this, arguments); };
       window.__drawn = []; const d = CanvasRenderingContext2D.prototype.drawImage;
-      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (this.canvas.closest && this.canvas.closest('#zpPopup') && im && im.src) window.__drawn.push(im.src.split('/').pop()); return d.apply(this, arguments); };
-      const gi = ZItem.gambar; ZItem.gambar = function () { if (ZPopup.isOpen) window.__drawn.push('ITEM'); return gi.apply(this, arguments); }; });
+      CanvasRenderingContext2D.prototype.drawImage = function (im) { if (!window.__inItem && this.canvas.closest && this.canvas.closest('#zpPopup') && im && im.src) window.__drawn.push(im.src.split('/').pop()); return d.apply(this, arguments); };
+      const gi = ZItem.gambar; ZItem.gambar = function () { if (ZPopup.isOpen) window.__drawn.push('ITEM'); window.__inItem = true; try { return gi.apply(this, arguments); } finally { window.__inItem = false; } }; });   // the item layer's own pictures (product / stage art) count as ITEM
     await f.waitForFunction(() => ZSeni.manifest && ZSeni.manifest.scenes, null, { timeout: 5000 });
     const r = await f.evaluate(() => ({ sedotan: ZSeni.boleh('konsumsi-sedotan'), kado: ZSeni.boleh('buka-kado') }));
     const t = await f.evaluate(() => ZTas.buat('mixue.lemonade', { size: 'M' }).uid);
@@ -353,7 +368,7 @@ async function drinkSteps(p, n) { for (let k = 0; k < n; k++) { await waitIdle(p
     r.errs = f.errs; fr[mode || 'pemain'] = r; await f.ctx.close();
   }
   const sq = fr.pemain.seq.join(' ');
-  ok('Q5 reviewed scene (status "lolos") plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn',
+  ok('Q5 reviewed and owner-approved scene (status "lolos", approved true) plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn',
     fr.pemain.sedotan && /makeup-brush\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-concealer\.webp ITEM makeup-liner\.webp/.test(sq) && /makeup-cushion\.webp/.test(sq) && sq.indexOf('makeup-brush') < sq.indexOf('makeup-concealer') && sq.indexOf('makeup-concealer') < sq.indexOf('makeup-cushion') && Math.abs(fr.pemain.lvl - 0.8) < 1e-6 && fr.pemain.bust === 0 && !fr.pemain.errs.length, fr.pemain);
   ok('Q6 a delivery under review (status "review") is hidden from players and plays only in ?seni=review; an outfit without delivered frames gets the short form, never another outfit',
     !fr.pemain.kado && fr.review.kado && fr.review.sedotan && !fr.pemain.black.boleh && !fr.pemain.black.popup && fr.pemain.black.opened === 0, { pemain: { kado: fr.pemain.kado, black: fr.pemain.black }, review: { kado: fr.review.kado } });

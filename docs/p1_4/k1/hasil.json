@@ -1,0 +1,507 @@
+{
+ "when": "2026-12-13T13:15:26.611Z",
+ "results": [
+  {
+   "name": "K1 player mode: no K1 scene is playable (status review, approved:false), Oyen opens the original popup, the desk sheet has no K1-only rows",
+   "pass": true,
+   "info": {
+    "siap": [],
+    "cat": {
+     "za": false,
+     "page": "cat",
+     "bubble": true
+    },
+    "tidur": false,
+    "rias": false,
+    "k1sheet": [
+     null,
+     "laptop",
+     "journal",
+     "photos",
+     "focus"
+    ]
+   }
+  },
+  {
+   "name": "K2 every activity opens from its room object (cat, bed sheet, desk sheet, mirror, vanity) in the Oyen popup shell, one <img>, no canvas",
+   "pass": true,
+   "info": {
+    "routes": {
+     "oyen": "oyen-elus",
+     "oyenMain": "oyen-main",
+     "tidur": "tidur",
+     "hp": "main-hp",
+     "belajar": "belajar",
+     "rapikan": "rapikan-meja",
+     "surat": "baca-surat",
+     "jurnal": "jurnal",
+     "laptop": "komputer",
+     "cermin": "ngaca",
+     "rias": "skincare"
+    },
+    "dom": {
+     "imgs": 1,
+     "canvas": 0,
+     "inShell": true
+    }
+   }
+  },
+  {
+   "name": "K3 Esc mid-clip, before the cue, changes nothing (tidur, rapikan, surat, rias, jurnal, belajar)",
+   "pass": true,
+   "info": {
+    "c": {
+     "tidur": true,
+     "rapikan": true,
+     "surat": true,
+     "rias": true,
+     "jurnal": true,
+     "belajar": true
+    },
+    "before": {
+     "meja": null,
+     "surat": [],
+     "study": 0,
+     "journal": false,
+     "pel": 0,
+     "bed": 0,
+     "skin": false,
+     "toples": 6,
+     "tas": 3,
+     "treatStacks": 1,
+     "kondisi": "penuh",
+     "ev": "{}"
+    },
+    "after": {
+     "meja": null,
+     "surat": [],
+     "study": 0,
+     "journal": false,
+     "pel": 0,
+     "bed": 0,
+     "skin": false,
+     "toples": 6,
+     "tas": 3,
+     "treatStacks": 1,
+     "kondisi": "penuh",
+     "ev": "{}"
+    }
+   }
+  },
+  {
+   "name": "K4 continuity: desk tidy stays tidy (idle@rapi, \"Selesai\" only), letter stays opened after reload (idle@dibuka, \"Baca\"), pelembap counted once at the cue, journal and study never twice, studying makes the desk messy again, woke up -> idle@bangun",
+   "pass": true,
+   "info": {
+    "rapi": "rapi",
+    "reopen": {
+     "id": "rapikan-meja",
+     "title": "RAPIKAN MEJA",
+     "line": "Udah rapi kok. Jangan diberantakin lagi.",
+     "src": "http://localhost:37935/assets/popup/meja-rapikan/original/idle-rapi-00.webp",
+     "btn": [
+      "selesai"
+     ]
+    },
+    "surat1": [
+     "sahabat"
+    ],
+    "pel1": 1,
+    "jurnal2": {
+     "id": "jurnal",
+     "title": "JURNAL",
+     "line": "Udah nulis hari ini. Besok lagi.",
+     "src": "http://localhost:37935/assets/popup/jurnal-tulis/original/idle-selesai-00.webp",
+     "btn": [
+      "baca",
+      "selesai"
+     ]
+    },
+    "study": 3,
+    "beres": {
+     "id": "belajar",
+     "title": "BELAJAR",
+     "line": "Yehhh beres! Ternyata bisa hehe.",
+     "src": "http://localhost:37935/assets/popup/meja-belajar/original/idle-selesai-00.webp",
+     "btn": [
+      "selesai",
+      "rapikan"
+     ]
+    },
+    "belajar2": {
+     "id": "belajar",
+     "title": "BELAJAR",
+     "line": "Udah beres hari ini. Sisanya besok aja.",
+     "src": "http://localhost:37935/assets/popup/meja-belajar/original/idle-selesai-00.webp",
+     "btn": [
+      "selesai",
+      "rapikan"
+     ]
+    },
+    "study2": 3,
+    "mejaAfterStudy": "berantakan",
+    "reload": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 6,
+     "tas": 3,
+     "treatStacks": 1,
+     "kondisi": "penuh",
+     "ev": "{}"
+    },
+    "suratReload": {
+     "id": "baca-surat",
+     "title": "SURAT · dari Ibu",
+     "line": "Eh, ada surat! Dari siapa yaa..",
+     "src": "http://localhost:37935/assets/popup/baca-surat/original/idle-00.webp",
+     "btn": [
+      "buka",
+      "nanti"
+     ]
+    },
+    "suratLama": {
+     "id": "baca-surat",
+     "title": "SURAT · dari sahabat",
+     "line": "Baca lagi ahh.",
+     "src": "http://localhost:37935/assets/popup/baca-surat/original/idle-dibuka-00.webp",
+     "btn": [
+      "baca",
+      "simpan"
+     ]
+    },
+    "semua": [
+     "sahabat",
+     "ibu",
+     "febri"
+    ],
+    "tidurSrc": "original/idle-tidur-00.webp",
+    "bangunSrc": "original/bangun-06.webp"
+   }
+  },
+  {
+   "name": "K5 treat jar: 6 -> 3 into the bag, a second press with a full bag takes nothing, feeding Oyen uses exactly one, stock + bag kept after reload, picture follows stock (penuh / sedikit / kosong)",
+   "pass": true,
+   "info": {
+    "awal": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 6,
+     "tas": 0,
+     "treatStacks": 0,
+     "kondisi": "penuh",
+     "ev": "{}"
+    },
+    "dekat": true,
+    "ambil": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 3,
+     "tas": 3,
+     "treatStacks": 1,
+     "kondisi": "sedikit",
+     "ev": "{}"
+    },
+    "cue": "Toples camilan · ambilE",
+    "ambil2": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 3,
+     "tas": 3,
+     "treatStacks": 1,
+     "kondisi": "sedikit",
+     "ev": "{}"
+    },
+    "oyenBtns": [
+     "elus",
+     "main",
+     "kasih-camilan",
+     "ngobrol"
+    ],
+    "feedBtns": [
+     "kasih"
+    ],
+    "feed": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 3,
+     "tas": 2,
+     "treatStacks": 1,
+     "kondisi": "sedikit",
+     "ev": "{}"
+    },
+    "reload": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 3,
+     "tas": 2,
+     "treatStacks": 1,
+     "kondisi": "sedikit",
+     "ev": "{}"
+    },
+    "pics": {
+     "0": [
+      0,
+      "kosong"
+     ],
+     "1": [
+      1,
+      "sedikit"
+     ],
+     "3": [
+      3,
+      "sedikit"
+     ],
+     "6": [
+      6,
+      "penuh"
+     ]
+    }
+   }
+  },
+  {
+   "name": "K6 repeats rotate: three HP opens and three pets each give different lines",
+   "pass": true,
+   "info": {
+    "lines6": [
+     "Scroll bentar.. bentar doang.",
+     "Ada apa yaa hari ini..",
+     "Rebahan sambil liat video. Healing."
+    ],
+    "elus6": [
+     "Isss lembut kaliii bulunya.",
+     "Purrr.. nyaman yaa? Gemes kali kamu.",
+     "Eh, dia nyender! Hehe, manja."
+    ]
+   }
+  },
+  {
+   "name": "K7 map change: popup open = busy (travel menu stays shut), Mixue has no K1 scene, back in the room everything is kept",
+   "pass": true,
+   "info": {
+    "busy": {
+     "b": true,
+     "menu": false,
+     "za": true,
+     "y": 860
+    },
+    "pre": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 6,
+     "tas": 0,
+     "treatStacks": 0,
+     "kondisi": "penuh",
+     "ev": "{}"
+    },
+    "mixue": {
+     "siap": false,
+     "oyen": false
+    },
+    "back": {
+     "meja": "berantakan",
+     "surat": [
+      "sahabat",
+      "ibu",
+      "febri"
+     ],
+     "study": 3,
+     "journal": true,
+     "pel": 1,
+     "bed": 0,
+     "skin": true,
+     "toples": 6,
+     "tas": 0,
+     "treatStacks": 0,
+     "kondisi": "penuh",
+     "ev": "{}"
+    },
+    "siapBack": true
+   }
+  },
+  {
+   "name": "K8 close by the X button and by Esc frees the game; Oyen elus <-> main switches inside one popup (one <img>)",
+   "pass": true,
+   "info": {
+    "button": true,
+    "esc": true,
+    "switch": {
+     "id": "oyen-elus",
+     "opened": 2,
+     "bubbles": 1,
+     "imgs": 1
+    }
+   }
+  },
+  {
+   "name": "K10 performance (desktop): first open shows a frame quickly, clip frames on time, 20x open/close leaves nothing open, image cache bounded to one pack, heap stable",
+   "pass": true,
+   "info": {
+    "heap0": 8.3,
+    "firstOpen": 25,
+    "frames": 132,
+    "late": 0,
+    "worst": 17,
+    "avg": 16.6,
+    "reopenAvg": 61,
+    "maxCache": 16,
+    "cache": 9,
+    "heap1": 8.5,
+    "open": false,
+    "busy": false
+   }
+  },
+  {
+   "name": "K12 world state: nothing listed -> nothing requested or drawn; listed patches follow the state at the cue (not on cancel), load lazily, survive a reload, the bed resets on a new day, players see only approved patches",
+   "pass": true,
+   "info": {
+    "kosong": [],
+    "kosongReq": 0,
+    "awal": [
+     "surat-tertutup"
+    ],
+    "batalTidur": [
+     "surat-tertutup"
+    ],
+    "tidur": [
+     "kasur-kusut",
+     "surat-tertutup"
+    ],
+    "rapi": [
+     "kasur-kusut",
+     "meja-rapi",
+     "surat-tertutup"
+    ],
+    "surat": [
+     "kasur-kusut",
+     "meja-rapi",
+     "surat-terbuka"
+    ],
+    "belajar": [
+     "kasur-kusut",
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "lazy": true,
+    "reload": [
+     "kasur-kusut",
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "hariBaru": [
+     "meja-berantakan",
+     "surat-terbuka"
+    ],
+    "pemain": [
+     "kasur-kusut"
+    ]
+   }
+  },
+  {
+   "name": "K9 A05 portrait + landscape (DPR 2, CPU 4x): every K1 popup fits the screen with its buttons, opens < 2 s, clip frames mostly on time",
+   "pass": true,
+   "info": {
+    "portrait": {
+     "fit": [],
+     "oyen": true,
+     "tidur": true,
+     "hp": true,
+     "belajar": true,
+     "rapikan": true,
+     "surat": true,
+     "jurnal": true,
+     "ketik": true,
+     "ngaca": true,
+     "rias": true,
+     "late": 0,
+     "frames": 115,
+     "worst": 33,
+     "maxOpen": 114,
+     "buttons": []
+    },
+    "landscape": {
+     "fit": [],
+     "oyen": true,
+     "tidur": true,
+     "hp": true,
+     "belajar": true,
+     "rapikan": true,
+     "surat": true,
+     "jurnal": true,
+     "ketik": true,
+     "ngaca": true,
+     "rias": true,
+     "late": 0,
+     "frames": 132,
+     "worst": 33,
+     "maxOpen": 74,
+     "buttons": []
+    }
+   }
+  },
+  {
+   "name": "K11 no page errors / 404s",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

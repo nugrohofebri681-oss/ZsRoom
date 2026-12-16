@@ -1,0 +1,500 @@
+{
+ "zona": "jogja-keraton",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 3200,
+  "h": 3000
+ },
+ "kanvasLatar": {
+  "w": 3200,
+  "h": 3000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-keraton/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-keraton-zila-1u1px.png",
+  "posisiReferensi": [
+   1600,
+   280
+  ]
+ },
+ "walk": [
+  [
+   300,
+   140,
+   2900,
+   870
+  ],
+  [
+   2300,
+   1000,
+   300,
+   200
+  ],
+  [
+   1800,
+   1150,
+   1200,
+   700
+  ],
+  [
+   300,
+   1000,
+   300,
+   1300
+  ],
+  [
+   300,
+   2080,
+   500,
+   220
+  ],
+  [
+   700,
+   2080,
+   1600,
+   820
+  ]
+ ],
+ "solids": [
+  [
+   1300,
+   450,
+   160,
+   160
+  ],
+  [
+   1740,
+   450,
+   160,
+   160
+  ],
+  [
+   900,
+   2250,
+   500,
+   250
+  ],
+  [
+   1500,
+   2250,
+   500,
+   250
+  ],
+  [
+   1150,
+   2600,
+   700,
+   180
+  ]
+ ],
+ "props": [
+  {
+   "id": "pagelaran",
+   "label": "Pagelaran",
+   "jejak": [
+    1000,
+    1000,
+    1200,
+    150
+   ],
+   "base": 1150,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pendopo-gamelan",
+   "label": "Pendopo gamelan",
+   "jejak": [
+    2100,
+    1300,
+    600,
+    250
+   ],
+   "base": 1550,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "loket-keraton",
+   "label": "Loket keraton",
+   "jejak": [
+    2620,
+    1160,
+    220,
+    60
+   ],
+   "base": 1220,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pangkalan-andong",
+   "label": "Pangkalan andong",
+   "jejak": [
+    2550,
+    230,
+    420,
+    80
+   ],
+   "base": 310,
+   "tinggiBlockout": 130,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "bengkel-batik-1",
+   "label": "Bengkel batik",
+   "jejak": [
+    80,
+    1200,
+    220,
+    140
+   ],
+   "base": 1340,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": 1270
+  },
+  {
+   "id": "bengkel-batik-2",
+   "label": "Bengkel batik",
+   "jejak": [
+    80,
+    1650,
+    220,
+    140
+   ],
+   "base": 1790,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": 1720
+  },
+  {
+   "id": "gapura-agung-1",
+   "label": "Gapura Agung",
+   "jejak": [
+    1000,
+    2000,
+    140,
+    80
+   ],
+   "base": 2080,
+   "tinggiBlockout": 320,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gapura-agung-2",
+   "label": "Gapura Agung",
+   "jejak": [
+    1260,
+    2000,
+    140,
+    80
+   ],
+   "base": 2080,
+   "tinggiBlockout": 320,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "menara-taman-sari",
+   "label": "Menara Taman Sari",
+   "jejak": [
+    2050,
+    2120,
+    200,
+    100
+   ],
+   "base": 2220,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "beringin",
+   "nama": "Beringin kembar",
+   "verb": "Lihat",
+   "rect": [
+    1470,
+    620,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "andong",
+   "nama": "Pangkalan andong",
+   "verb": "Lihat",
+   "rect": [
+    2550,
+    312,
+    420,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pagelaran",
+   "nama": "Pagelaran",
+   "verb": "Lihat",
+   "rect": [
+    1300,
+    1152,
+    500,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "loket",
+   "nama": "Loket keraton",
+   "verb": "Lihat",
+   "rect": [
+    2620,
+    1222,
+    220,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gamelan",
+   "nama": "Pendopo gamelan",
+   "verb": "Nonton",
+   "rect": [
+    2150,
+    1640,
+    500,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "batik",
+   "nama": "Bengkel batik",
+   "verb": "Lihat",
+   "rect": [
+    305,
+    1260,
+    120,
+    80
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gapura",
+   "nama": "Gapura Agung",
+   "verb": "Lihat",
+   "rect": [
+    1140,
+    2085,
+    120,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kolam",
+   "nama": "Umbul Pasiraman",
+   "verb": "Lihat",
+   "rect": [
+    1200,
+    2505,
+    500,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "menara",
+   "nama": "Menara Taman Sari",
+   "verb": "Lihat",
+   "rect": [
+    2050,
+    2222,
+    200,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "gumuling",
+   "nama": "Lorong ke Sumur Gumuling",
+   "verb": "Lihat",
+   "rect": [
+    2250,
+    2820,
+    60,
+    80
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "malioboro",
+   "nama": "Andong ke Malioboro",
+   "rect": [
+    1450,
+    140,
+    300,
+    60
+   ],
+   "ke": "jogja-malioboro",
+   "jalanMasuk": false
+  },
+  {
+   "id": "kotagede",
+   "nama": "Becak ke Kotagede",
+   "rect": [
+    3100,
+    600,
+    100,
+    200
+   ],
+   "ke": "jogja-kotagede",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "utara": {
+   "x": 1600,
+   "y": 280,
+   "dir": "down"
+  }
+ },
+ "npcs": [
+  {
+   "id": "abdi",
+   "nama": "Abdi dalem",
+   "rute": [
+    [
+     1900,
+     1700
+    ],
+    [
+     2900,
+     1700
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pembatik",
+   "nama": "Bu Sri (pembatik)",
+   "rute": [
+    [
+     400,
+     1300
+    ],
+    [
+     400,
+     1700
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pemandu",
+   "nama": "Pemandu Taman Sari",
+   "rute": [
+    [
+     900,
+     2160
+    ],
+    [
+     1950,
+     2160
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pagelaran",
+    "base": 1150
+   },
+   {
+    "id": "pendopo-gamelan",
+    "base": 1550
+   },
+   {
+    "id": "loket-keraton",
+    "base": 1220
+   },
+   {
+    "id": "pangkalan-andong",
+    "base": 310
+   },
+   {
+    "id": "bengkel-batik-1",
+    "base": 1340
+   },
+   {
+    "id": "bengkel-batik-2",
+    "base": 1790
+   },
+   {
+    "id": "gapura-agung-1",
+    "base": 2080
+   },
+   {
+    "id": "gapura-agung-2",
+    "base": 2080
+   },
+   {
+    "id": "menara-taman-sari",
+    "base": 2220
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-keraton/latar.png",
+  "art/dunia/jogja-keraton/oklusi/<id>.png",
+  "art/dunia/jogja-keraton/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-keraton/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

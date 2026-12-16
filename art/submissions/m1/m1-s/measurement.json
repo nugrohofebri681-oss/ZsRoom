@@ -1,0 +1,488 @@
+{
+  "brown-sugar-pearl/catalog/sebagian": {
+    "actualAlphaBounds": [
+      150,
+      84,
+      361,
+      470
+    ],
+    "registeredProductBounds": [
+      150,
+      84,
+      361,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "brown-sugar-pearl/catalog/hampir": {
+    "actualAlphaBounds": [
+      150,
+      84,
+      361,
+      470
+    ],
+    "registeredProductBounds": [
+      150,
+      84,
+      361,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "brown-sugar-pearl/held/sebagian": {
+    "actualAlphaBounds": [
+      24,
+      20,
+      40,
+      50
+    ],
+    "registeredProductBounds": [
+      24,
+      20,
+      40,
+      50
+    ],
+    "anchor": [
+      32,
+      41
+    ]
+  },
+  "brown-sugar-pearl/held/hampir": {
+    "actualAlphaBounds": [
+      24,
+      20,
+      40,
+      50
+    ],
+    "registeredProductBounds": [
+      24,
+      20,
+      40,
+      50
+    ],
+    "anchor": [
+      32,
+      41
+    ]
+  },
+  "brown-sugar-pearl/table/sebagian": {
+    "actualAlphaBounds": [
+      24,
+      24,
+      40,
+      53
+    ],
+    "registeredProductBounds": [
+      24,
+      24,
+      40,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "brown-sugar-pearl/table/hampir": {
+    "actualAlphaBounds": [
+      24,
+      24,
+      40,
+      53
+    ],
+    "registeredProductBounds": [
+      24,
+      24,
+      40,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "brown-sugar-pearl@L/catalog/sebagian": {
+    "actualAlphaBounds": [
+      137,
+      36,
+      374,
+      470
+    ],
+    "registeredProductBounds": [
+      137,
+      36,
+      374,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "brown-sugar-pearl@L/catalog/hampir": {
+    "actualAlphaBounds": [
+      137,
+      36,
+      374,
+      470
+    ],
+    "registeredProductBounds": [
+      137,
+      36,
+      374,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "brown-sugar-pearl@L/held/sebagian": {
+    "actualAlphaBounds": [
+      22,
+      16,
+      41,
+      50
+    ],
+    "registeredProductBounds": [
+      22,
+      16,
+      41,
+      50
+    ],
+    "anchor": [
+      32,
+      39
+    ]
+  },
+  "brown-sugar-pearl@L/held/hampir": {
+    "actualAlphaBounds": [
+      22,
+      16,
+      41,
+      50
+    ],
+    "registeredProductBounds": [
+      22,
+      16,
+      41,
+      50
+    ],
+    "anchor": [
+      32,
+      39
+    ]
+  },
+  "brown-sugar-pearl@L/table/sebagian": {
+    "actualAlphaBounds": [
+      23,
+      20,
+      41,
+      53
+    ],
+    "registeredProductBounds": [
+      23,
+      20,
+      41,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "brown-sugar-pearl@L/table/hampir": {
+    "actualAlphaBounds": [
+      23,
+      20,
+      41,
+      53
+    ],
+    "registeredProductBounds": [
+      23,
+      20,
+      41,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "mocha-shake/catalog/sebagian": {
+    "actualAlphaBounds": [
+      121,
+      52,
+      390,
+      470
+    ],
+    "registeredProductBounds": [
+      121,
+      52,
+      390,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "mocha-shake/catalog/hampir": {
+    "actualAlphaBounds": [
+      121,
+      52,
+      390,
+      470
+    ],
+    "registeredProductBounds": [
+      121,
+      52,
+      390,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "mocha-shake/held/sebagian": {
+    "actualAlphaBounds": [
+      21,
+      17,
+      42,
+      50
+    ],
+    "registeredProductBounds": [
+      21,
+      17,
+      42,
+      50
+    ],
+    "anchor": [
+      32,
+      40
+    ]
+  },
+  "mocha-shake/held/hampir": {
+    "actualAlphaBounds": [
+      21,
+      17,
+      42,
+      50
+    ],
+    "registeredProductBounds": [
+      21,
+      17,
+      42,
+      50
+    ],
+    "anchor": [
+      32,
+      40
+    ]
+  },
+  "mocha-shake/table/sebagian": {
+    "actualAlphaBounds": [
+      22,
+      22,
+      42,
+      53
+    ],
+    "registeredProductBounds": [
+      22,
+      22,
+      42,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "mocha-shake/table/hampir": {
+    "actualAlphaBounds": [
+      22,
+      22,
+      42,
+      53
+    ],
+    "registeredProductBounds": [
+      22,
+      22,
+      42,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "strawberry-sundae/catalog/sebagian": {
+    "actualAlphaBounds": [
+      104,
+      156,
+      407,
+      470
+    ],
+    "registeredProductBounds": [
+      104,
+      71,
+      407,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "strawberry-sundae/catalog/hampir": {
+    "actualAlphaBounds": [
+      104,
+      155,
+      407,
+      470
+    ],
+    "registeredProductBounds": [
+      104,
+      71,
+      407,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "strawberry-sundae/catalog/kosong": {
+    "actualAlphaBounds": [
+      104,
+      156,
+      407,
+      470
+    ],
+    "registeredProductBounds": [
+      104,
+      71,
+      407,
+      470
+    ],
+    "anchor": [
+      256,
+      470
+    ]
+  },
+  "strawberry-sundae/held/sebagian": {
+    "actualAlphaBounds": [
+      22,
+      30,
+      42,
+      50
+    ],
+    "registeredProductBounds": [
+      22,
+      24,
+      42,
+      50
+    ],
+    "anchor": [
+      32,
+      42
+    ]
+  },
+  "strawberry-sundae/held/hampir": {
+    "actualAlphaBounds": [
+      22,
+      29,
+      42,
+      50
+    ],
+    "registeredProductBounds": [
+      22,
+      24,
+      42,
+      50
+    ],
+    "anchor": [
+      32,
+      42
+    ]
+  },
+  "strawberry-sundae/held/kosong": {
+    "actualAlphaBounds": [
+      22,
+      30,
+      42,
+      50
+    ],
+    "registeredProductBounds": [
+      22,
+      24,
+      42,
+      50
+    ],
+    "anchor": [
+      32,
+      42
+    ]
+  },
+  "strawberry-sundae/table/sebagian": {
+    "actualAlphaBounds": [
+      23,
+      34,
+      41,
+      53
+    ],
+    "registeredProductBounds": [
+      23,
+      29,
+      41,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "strawberry-sundae/table/hampir": {
+    "actualAlphaBounds": [
+      23,
+      34,
+      41,
+      53
+    ],
+    "registeredProductBounds": [
+      23,
+      29,
+      41,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  },
+  "strawberry-sundae/table/kosong": {
+    "actualAlphaBounds": [
+      23,
+      34,
+      41,
+      53
+    ],
+    "registeredProductBounds": [
+      23,
+      29,
+      41,
+      53
+    ],
+    "anchor": [
+      32,
+      53
+    ]
+  }
+}

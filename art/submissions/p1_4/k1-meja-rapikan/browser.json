@@ -1,0 +1,95 @@
+[
+  {
+    "device": "desktop",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "rapikan",
+        "seen": [
+          "rapikan-00.webp",
+          "rapikan-01.webp",
+          "rapikan-02.webp",
+          "rapikan-03.webp",
+          "rapikan-04.webp",
+          "rapikan-05.webp",
+          "rapikan-06.webp",
+          "idle-rapi-00.webp"
+        ],
+        "cue": 1480,
+        "observedCue": 1512,
+        "ending": "idle-rapi-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "rapikan",
+        "seen": [
+          "rapikan-00.webp",
+          "rapikan-01.webp",
+          "rapikan-02.webp",
+          "rapikan-03.webp",
+          "rapikan-04.webp",
+          "rapikan-05.webp",
+          "rapikan-06.webp",
+          "idle-rapi-00.webp"
+        ],
+        "cue": 1480,
+        "observedCue": 1490,
+        "ending": "idle-rapi-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "rapikan",
+        "seen": [
+          "rapikan-00.webp",
+          "rapikan-01.webp",
+          "rapikan-02.webp",
+          "rapikan-03.webp",
+          "rapikan-04.webp",
+          "rapikan-05.webp",
+          "rapikan-06.webp",
+          "idle-rapi-00.webp"
+        ],
+        "cue": 1480,
+        "observedCue": 1483,
+        "ending": "idle-rapi-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

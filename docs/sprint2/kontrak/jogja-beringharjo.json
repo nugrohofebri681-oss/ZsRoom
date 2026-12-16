@@ -1,0 +1,272 @@
+{
+ "zona": "jogja-beringharjo",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 1600,
+  "h": 1200
+ },
+ "kanvasLatar": {
+  "w": 1600,
+  "h": 1200,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-beringharjo/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 1024,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-beringharjo-zila-1u1px.png",
+  "posisiReferensi": [
+   800,
+   1060
+  ]
+ },
+ "walk": [
+  [
+   100,
+   160,
+   1400,
+   1000
+  ],
+  [
+   690,
+   1100,
+   220,
+   90
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "batik-tulis",
+   "label": "Batik tulis",
+   "jejak": [
+    220,
+    260,
+    340,
+    80
+   ],
+   "base": 340,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batik-cap",
+   "label": "Batik cap",
+   "jejak": [
+    220,
+    520,
+    340,
+    80
+   ],
+   "base": 600,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kain-kaos",
+   "label": "Kain & kaos",
+   "jejak": [
+    220,
+    780,
+    340,
+    80
+   ],
+   "base": 860,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jamu",
+   "label": "Jamu",
+   "jejak": [
+    1040,
+    260,
+    340,
+    80
+   ],
+   "base": 340,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jajanan-pasar",
+   "label": "Jajanan pasar",
+   "jejak": [
+    1040,
+    520,
+    340,
+    80
+   ],
+   "base": 600,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bakpia",
+   "label": "Bakpia",
+   "jejak": [
+    1040,
+    780,
+    340,
+    80
+   ],
+   "base": 860,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "batik",
+   "nama": "Lorong batik",
+   "verb": "Lihat",
+   "rect": [
+    220,
+    340,
+    340,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "jamu",
+   "nama": "Kedai jamu",
+   "verb": "Mampir",
+   "rect": [
+    1040,
+    340,
+    340,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "jajanan",
+   "nama": "Jajanan pasar",
+   "verb": "Lihat",
+   "rect": [
+    1040,
+    600,
+    340,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bakpia",
+   "nama": "Kios bakpia",
+   "verb": "Lihat",
+   "rect": [
+    1040,
+    860,
+    340,
+    60
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "keluar",
+   "nama": "Keluar ke Malioboro",
+   "rect": [
+    690,
+    1150,
+    220,
+    40
+   ],
+   "ke": "jogja-malioboro",
+   "jalanMasuk": true
+  }
+ ],
+ "entries": {
+  "pintu": {
+   "x": 800,
+   "y": 1060,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "ibu",
+   "nama": "Ibu pedagang",
+   "rute": [
+    [
+     700,
+     420
+    ],
+    [
+     700,
+     960
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "batik-tulis",
+    "base": 340
+   },
+   {
+    "id": "batik-cap",
+    "base": 600
+   },
+   {
+    "id": "kain-kaos",
+    "base": 860
+   },
+   {
+    "id": "jamu",
+    "base": 340
+   },
+   {
+    "id": "jajanan-pasar",
+    "base": 600
+   },
+   {
+    "id": "bakpia",
+    "base": 860
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-beringharjo/latar.png",
+  "art/dunia/jogja-beringharjo/oklusi/<id>.png",
+  "art/dunia/jogja-beringharjo/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-beringharjo/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

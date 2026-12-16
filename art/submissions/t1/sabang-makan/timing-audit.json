@@ -1,0 +1,185 @@
+{
+  "canvas": [
+    960,
+    960
+  ],
+  "sourceAtlas": [
+    1774,
+    887
+  ],
+  "sourceRegistration": [
+    {
+      "frame": "idle-00.webp",
+      "rawBox": [
+        16,
+        6,
+        428,
+        432
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        155.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.795
+    },
+    {
+      "frame": "idle-01.webp",
+      "rawBox": [
+        16,
+        6,
+        427,
+        432
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        157.0
+      ],
+      "registeredHead": [
+        719,
+        101
+      ],
+      "scale": 2.759
+    },
+    {
+      "frame": "makan-00.webp",
+      "rawBox": [
+        16,
+        7,
+        427,
+        433
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        154.0
+      ],
+      "registeredHead": [
+        719,
+        101
+      ],
+      "scale": 2.813
+    },
+    {
+      "frame": "makan-01.webp",
+      "rawBox": [
+        17,
+        6,
+        428,
+        433
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        160.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.708
+    },
+    {
+      "frame": "makan-02.webp",
+      "rawBox": [
+        16,
+        6,
+        428,
+        431
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        157.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.759
+    },
+    {
+      "frame": "makan-03.webp",
+      "rawBox": [
+        16,
+        6,
+        427,
+        431
+      ],
+      "rawHead": [
+        212.0,
+        22,
+        160.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.708
+    },
+    {
+      "frame": "makan-04.webp",
+      "rawBox": [
+        16,
+        6,
+        428,
+        431
+      ],
+      "rawHead": [
+        212.0,
+        22,
+        157.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.759
+    },
+    {
+      "frame": "makan-05.webp",
+      "rawBox": [
+        17,
+        6,
+        429,
+        431
+      ],
+      "rawHead": [
+        213.0,
+        22,
+        162.0
+      ],
+      "registeredHead": [
+        718,
+        101
+      ],
+      "scale": 2.674
+    }
+  ],
+  "clips": {
+    "idle": {
+      "ms": [
+        1600,
+        140
+      ],
+      "ulang": true
+    },
+    "makan": {
+      "ms": [
+        170,
+        150,
+        300,
+        230,
+        240,
+        370
+      ],
+      "kunci": 2,
+      "ubah": 620
+    }
+  }
+}

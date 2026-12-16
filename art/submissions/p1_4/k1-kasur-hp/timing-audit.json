@@ -1,0 +1,313 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "idle@ngantuk": {
+      "ms": 900,
+      "ulang": true
+    },
+    "ketawa": {
+      "ms": [
+        220,
+        250,
+        300,
+        330,
+        350,
+        370,
+        400
+      ],
+      "kunci": 4
+    },
+    "kaget": {
+      "ms": [
+        220,
+        250,
+        330,
+        350,
+        350,
+        410,
+        450
+      ],
+      "kunci": 2
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        2,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        852,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        3,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        110,
+        53,
+        850,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "idle-ngantuk-00.webp": {
+      "cropInGridCell": [
+        2,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        852,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:15"
+    },
+    "ketawa-00.webp": {
+      "cropInGridCell": [
+        2,
+        11,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        51,
+        852,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "ketawa-01.webp": {
+      "cropInGridCell": [
+        2,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        852,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "ketawa-02.webp": {
+      "cropInGridCell": [
+        2,
+        11,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        50,
+        852,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "ketawa-03.webp": {
+      "cropInGridCell": [
+        3,
+        11,
+        325,
+        293
+      ],
+      "renderBounds": [
+        110,
+        53,
+        850,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "ketawa-04.webp": {
+      "cropInGridCell": [
+        3,
+        11,
+        325,
+        294
+      ],
+      "renderBounds": [
+        110,
+        50,
+        850,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "ketawa-05.webp": {
+      "cropInGridCell": [
+        2,
+        11,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        50,
+        852,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:7"
+    },
+    "ketawa-06.webp": {
+      "cropInGridCell": [
+        3,
+        11,
+        325,
+        293
+      ],
+      "renderBounds": [
+        109,
+        53,
+        850,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    },
+    "kaget-00.webp": {
+      "cropInGridCell": [
+        3,
+        11,
+        325,
+        293
+      ],
+      "renderBounds": [
+        110,
+        53,
+        850,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:9"
+    },
+    "kaget-01.webp": {
+      "cropInGridCell": [
+        3,
+        8,
+        325,
+        293
+      ],
+      "renderBounds": [
+        110,
+        45,
+        851,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:10"
+    },
+    "kaget-02.webp": {
+      "cropInGridCell": [
+        3,
+        8,
+        325,
+        293
+      ],
+      "renderBounds": [
+        110,
+        46,
+        851,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:11"
+    },
+    "kaget-03.webp": {
+      "cropInGridCell": [
+        2,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        852,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:12"
+    },
+    "kaget-04.webp": {
+      "cropInGridCell": [
+        3,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        850,
+        701
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:13"
+    },
+    "kaget-05.webp": {
+      "cropInGridCell": [
+        3,
+        12,
+        325,
+        294
+      ],
+      "renderBounds": [
+        109,
+        53,
+        850,
+        702
+      ],
+      "scale": 2.29825,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:14"
+    }
+  }
+}

@@ -1,0 +1,372 @@
+{
+ "zona": "bromo-cemoro-lawang",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 2800,
+  "h": 1800
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 1800,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bromo-cemoro-lawang/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bromo-cemoro-lawang-zila-1u1px.png",
+  "posisiReferensi": [
+   2480,
+   1040
+  ]
+ },
+ "walk": [
+  [
+   1700,
+   400,
+   700,
+   510
+  ],
+  [
+   100,
+   900,
+   2600,
+   250
+  ],
+  [
+   100,
+   1140,
+   900,
+   460
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-teh",
+   "label": "Warung teh",
+   "jejak": [
+    250,
+    800,
+    320,
+    90
+   ],
+   "base": 890,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": 160
+  },
+  {
+   "id": "homestay-1",
+   "label": "Homestay",
+   "jejak": [
+    650,
+    800,
+    380,
+    90
+   ],
+   "base": 890,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": 190
+  },
+  {
+   "id": "homestay-2",
+   "label": "Homestay",
+   "jejak": [
+    1100,
+    800,
+    380,
+    90
+   ],
+   "base": 890,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": 190
+  },
+  {
+   "id": "toko-jaket-syal",
+   "label": "Toko jaket & syal",
+   "jejak": [
+    2450,
+    800,
+    250,
+    90
+   ],
+   "base": 890,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": 125
+  },
+  {
+   "id": "jeep-1",
+   "label": "Jeep",
+   "jejak": [
+    300,
+    1300,
+    220,
+    90
+   ],
+   "base": 1390,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-2",
+   "label": "Jeep",
+   "jejak": [
+    650,
+    1420,
+    220,
+    90
+   ],
+   "base": 1510,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    1600,
+    870,
+    40,
+    30
+   ],
+   "base": 900,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2420,
+    600,
+    40,
+    30
+   ],
+   "base": 630,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "warung",
+   "nama": "Warung teh",
+   "verb": "Mampir",
+   "rect": [
+    250,
+    890,
+    320,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "homestay",
+   "nama": "Homestay",
+   "verb": "Lihat",
+   "rect": [
+    650,
+    890,
+    380,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "jaket",
+   "nama": "Toko jaket & syal",
+   "verb": "Lihat",
+   "rect": [
+    2450,
+    890,
+    250,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kaldera",
+   "nama": "Pandangan kaldera",
+   "verb": "Lihat",
+   "rect": [
+    1920,
+    410,
+    460,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "jeep",
+   "nama": "Pangkalan jeep",
+   "verb": "Lihat",
+   "rect": [
+    280,
+    1220,
+    280,
+    60
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "penanjakan",
+   "nama": "Jeep ke Penanjakan",
+   "rect": [
+    600,
+    1300,
+    320,
+    100
+   ],
+   "ke": "bromo-penanjakan",
+   "jalanMasuk": false
+  },
+  {
+   "id": "pasir",
+   "nama": "Turun ke Lautan Pasir",
+   "rect": [
+    1710,
+    420,
+    110,
+    120
+   ],
+   "ke": "bromo-lautan-pasir",
+   "jalanMasuk": false
+  },
+  {
+   "id": "gapura",
+   "nama": "Gapura desa · atlas Bromo",
+   "rect": [
+    2600,
+    950,
+    100,
+    180
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "gapura": {
+   "x": 2480,
+   "y": 1040,
+   "dir": "left"
+  },
+  "jeep": {
+   "x": 760,
+   "y": 1250,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "sopir",
+   "nama": "Pak Sopir Jeep",
+   "rute": [
+    [
+     450,
+     1250
+    ],
+    [
+     900,
+     1250
+    ]
+   ],
+   "kecepatan": 35,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warga",
+   "nama": "Ibu Tengger",
+   "rute": [
+    [
+     300,
+     1020
+    ],
+    [
+     1600,
+     1020
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-teh",
+    "base": 890
+   },
+   {
+    "id": "homestay-1",
+    "base": 890
+   },
+   {
+    "id": "homestay-2",
+    "base": 890
+   },
+   {
+    "id": "toko-jaket-syal",
+    "base": 890
+   },
+   {
+    "id": "jeep-1",
+    "base": 1390
+   },
+   {
+    "id": "jeep-2",
+    "base": 1510
+   },
+   {
+    "id": "pohon-1",
+    "base": 900
+   },
+   {
+    "id": "pohon-2",
+    "base": 630
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bromo-cemoro-lawang/latar.png",
+  "art/dunia/bromo-cemoro-lawang/oklusi/<id>.png",
+  "art/dunia/bromo-cemoro-lawang/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bromo-cemoro-lawang/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "results": [
+  {
+   "name": "P1 Oyen via E: blue oyen-elus, Elus plays only blue frames, no \"Ajak main\"",
+   "pass": true,
+   "info": {
+    "o1": {
+     "id": "oyen-elus",
+     "img": "assets/popup/oyen-elus/blue/idle-00.webp",
+     "btn": [
+      "elus",
+      "kasih-camilan",
+      "ngobrol"
+     ],
+     "face": "assets/potret/ui/blue/zila-senang.webp"
+    },
+    "frames": 8
+   }
+  },
+  {
+   "name": "P2 mirror via E: blue cermin-ngaca, \"Coba pose\" plays only blue ngaca frames",
+   "pass": true,
+   "info": {
+    "o2": {
+     "id": "ngaca",
+     "img": "assets/popup/cermin-ngaca/blue/idle-00.webp",
+     "btn": [
+      "pose",
+      "baju",
+      "selesai"
+     ]
+    },
+    "frames": 8
+   }
+  },
+  {
+   "name": "P3 bed via E -> Tidur: blue kasur-tidur, Bobo plays blue tidur frames, Bangunin plays blue bangun frames (with 04b), Selesai frees her",
+   "pass": true,
+   "info": {
+    "o3": {
+     "id": "tidur",
+     "img": "assets/popup/kasur-tidur/blue/idle-00.webp",
+     "btn": [
+      "tidur",
+      "nanti"
+     ]
+    },
+    "tidur": 7,
+    "bangun": 8,
+    "end3": {
+     "open": false,
+     "pose": "stand",
+     "kasur": [
+      "surat-tertutup",
+      "kasur-kusut"
+     ]
+    }
+   }
+  },
+  {
+   "name": "P4 popup portraits come from the blue set only (8 core faces)",
+   "pass": true,
+   "info": [
+    "assets/potret/ui/blue/zila-senang.webp",
+    "assets/potret/ui/blue/zila-ketawa.webp",
+    "assets/potret/ui/blue/zila-malu.webp"
+   ]
+  },
+  {
+   "name": "P5 desk via E: she sits with the blue seated pose (duduk/blue/)",
+   "pass": true,
+   "info": {
+    "seat": {
+     "pose": "sit",
+     "seat": "desk",
+     "siap": true
+    },
+    "seatReq": [
+     "assets/duduk/blue/up.webp",
+     "assets/duduk/blue/down.webp"
+    ]
+   }
+  },
+  {
+   "name": "P6 not one request for Pink art of these scenes, Pink portraits or the Pink seated pose while blue is on",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "P7 player mode: blue scenes under review stay hidden (old popups), no Pink or blue K1 frames requested",
+   "pass": true,
+   "info": {
+    "g1": {
+     "id": false,
+     "page": "cat"
+    },
+    "g2": {
+     "id": false
+    },
+    "req": []
+   }
+  },
+  {
+   "name": "P8 A05 portrait: the blue tidur popup fits the screen",
+   "pass": true,
+   "info": {
+    "id": "tidur",
+    "img": "assets/popup/kasur-tidur/blue/idle-00.webp",
+    "fit": true
+   }
+  },
+  {
+   "name": "P9 no page errors / 404s",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

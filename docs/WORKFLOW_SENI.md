@@ -18,7 +18,7 @@ Peran:
 4. Sebelum produksi, Claude menyusun:
    - kebutuhan aset;
    - brief visual;
-   - kontrak teknis (kanvas, anchor, layer, format);
+   - kontrak teknis (kanvas dan format frame utuh; layer/anchor hanya bila memberi manfaat visual yang jelas);
    - urutan fase animasi dan timing;
    - spesifikasi integrasi.
 5. Codex memproduksi aset premium sesuai brief, lalu mengirimnya sebagai PR art. Kirim **Draft PR, `approved:false`**.
@@ -30,11 +30,14 @@ Peran:
 
 ## 2. Gerbang di engine (`inti/seni.js`, ZSeni)
 
+Sejak P1.4 R semua adegan memakai **satu popup universal**, ZAdegan (`inti/adegan.js`). Popup ini memakai wadah dan gaya popup mengelus Oyen (`#lBubble`) dan memutar **frame utuh** secara frame-by-frame. Artwork dan timing ada di manifest. Teks, suara, aksi dan cue state ada di `inti/data/adegan.js`. Lihat `docs/p1_4/AUDIT_POPUP_OYEN.md`.
+
+
 | Mode | Cara | Yang tampil |
 |---|---|---|
 | `pemain` (default) | URL biasa | Hanya adegan dengan status `lolos` dan frame untuk outfit yang sedang dipakai. Selain itu dipakai **bentuk ringkas**: state tetap berubah, satu baris di bar dialog dan suara pelan, tanpa gambar dipaksakan. |
 | `review` | `?seni=review` | Ditambah adegan berstatus `review` (kiriman Codex yang sedang ditinjau Claude). |
-| `sementara` | `?seni=sementara` | Uji engine internal: semua adegan termasuk stand-in, berlabel "ART SEMENTARA · uji internal". |
+| `sementara` | `?seni=sementara` | Uji engine internal: semua adegan termasuk stand-in, berlabel "ART SEMENTARA · uji internal". Adegan frame utuh yang masih `review` tidak tampil di sini. |
 
 - Outfit yang frame-nya belum dikirim **tidak pernah dipinjami outfit lain**; adegan itu memakai bentuk ringkas.
 - Status per adegan ada di `assets/popup/manifest.json` (`review` / `lolos` / `revisi`). Status diubah Claude setelah review; **`approved:false` tetap milik pemilik.**
@@ -44,8 +47,8 @@ Peran:
 2. **Brief dan kontrak.** Claude menulis issue batch:
    - daftar adegan;
    - fase dan timing dari engine;
-   - kanvas dan anchor (`tangan`, `mulut`, pinggul);
-   - layer (`badan`, `lengan`, `jari`, item `layer` atau `dalam-frame`);
+   - kanvas, klip per aksi, durasi, dan frame tempat kontak/telan terjadi;
+   - frame utuh (`dalam-frame`) sebagai bawaan; layer hanya dengan alasan visual;
    - aturan identitas;
    - acuan visual;
    - dependensi.

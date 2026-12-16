@@ -1,0 +1,362 @@
+{
+  "status": "review",
+  "approved": false,
+  "issue": 131,
+  "character": "zila",
+  "outfit": "original",
+  "canvas": [
+    512,
+    512
+  ],
+  "runtimeMappingPending": true,
+  "expressions": {
+    "netral": {
+      "runtime": "assets/potret/zila-netral.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/netral.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 77,
+      "sourcePath": "art/submissions/p1-portrait/zila/r2/netral.png",
+      "preservedPngSHA256": "bcae46d6af2e683434f57c01eb0a668a80bbba934aeaf360be5d07c52c521c92"
+    },
+    "senang": {
+      "runtime": "assets/potret/zila-senang.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/senang.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 83,
+      "sourcePath": "art/submissions/p1-portrait/zila/expressions-v1/senang.png",
+      "preservedPngSHA256": "3df2bce5074e2140a9ef02111dc7465eb2a6d4f53d55838aff77341c8b0a8fb3"
+    },
+    "antusias": {
+      "runtime": "assets/potret/zila-antusias.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/antusias.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/joy.png",
+      "sheetCell": 0,
+      "sourceCelBounds": [
+        25,
+        14,
+        700,
+        708
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        1.9413,
+        3.5158,
+        1.0164
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "girang": {
+      "runtime": "assets/potret/zila-girang.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/girang.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/joy.png",
+      "sheetCell": 1,
+      "sourceCelBounds": [
+        25,
+        14,
+        700,
+        708
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        1.757,
+        3.9132,
+        1.0164
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "iseng": {
+      "runtime": "assets/potret/zila-iseng.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/iseng.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/play.png",
+      "sheetCell": 0,
+      "sourceCelBounds": [
+        34,
+        18,
+        694,
+        709
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        8.3908,
+        1.2173,
+        1.0011
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "ketawa": {
+      "runtime": "assets/potret/zila-ketawa.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/ketawa.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/joy.png",
+      "sheetCell": 2,
+      "sourceCelBounds": [
+        25,
+        14,
+        700,
+        708
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        2.1892,
+        3.8248,
+        1.0173
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "penasaran": {
+      "runtime": "assets/potret/zila-penasaran.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/penasaran.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/play.png",
+      "sheetCell": 2,
+      "sourceCelBounds": [
+        28,
+        18,
+        690,
+        709
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        13.3446,
+        2.5348,
+        1.0136
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "kaget": {
+      "runtime": "assets/potret/zila-kaget.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/kaget.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 83,
+      "sourcePath": "art/submissions/p1-portrait/zila/expressions-v1/kaget.png",
+      "preservedPngSHA256": "0afb4646bb7604a3885e2d9dc9bfbd1dc83101f8623fc29d62664505d14c5b22"
+    },
+    "malu": {
+      "runtime": "assets/potret/zila-malu.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/malu.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 83,
+      "sourcePath": "art/submissions/p1-portrait/zila/expressions-v1/malu.png",
+      "preservedPngSHA256": "b6e91e5c5d1f8bb44825ac1723a83486c5d7ada53d4a500d8d8a080a160563ac"
+    },
+    "kesal": {
+      "runtime": "assets/potret/zila-kesal.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/kesal.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/quiet.png",
+      "sheetCell": 0,
+      "sourceCelBounds": [
+        26,
+        14,
+        699,
+        697
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        5.8079,
+        1.5189,
+        1.012
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "puas": {
+      "runtime": "assets/potret/zila-puas.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/puas.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/quiet.png",
+      "sheetCell": 1,
+      "sourceCelBounds": [
+        26,
+        14,
+        699,
+        697
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        5.9967,
+        0.9163,
+        1.007
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "fokus": {
+      "runtime": "assets/potret/zila-fokus.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/fokus.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 85,
+      "sourcePath": "art/submissions/p1-portrait/zila/expressions-v2/fokus.png",
+      "preservedPngSHA256": "7268e88232f38288a85eeab41739c1b4d3cde4853419c0eab00175702717ae22"
+    },
+    "jahil": {
+      "runtime": "assets/potret/zila-jahil.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/jahil.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/play.png",
+      "sheetCell": 1,
+      "sourceCelBounds": [
+        32,
+        17,
+        690,
+        709
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        9.6724,
+        0.318,
+        1.0002
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    },
+    "capek": {
+      "runtime": "assets/potret/zila-capek.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/capek.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "sourcePR": 83,
+      "sourcePath": "art/submissions/p1-portrait/zila/expressions-v1/capek.png",
+      "preservedPngSHA256": "a877284d6429de3a850601ae422a59e758108dba558a29874fe94ae5e1824a1f"
+    },
+    "ngantuk": {
+      "runtime": "assets/potret/zila-ngantuk.webp",
+      "master": "art/submissions/p1_4/ekspresi-zila/masters/ngantuk.png",
+      "bbox": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "source": "art/submissions/p1_4/ekspresi-zila/sources/quiet.png",
+      "sheetCell": 2,
+      "sourceCelBounds": [
+        26,
+        14,
+        700,
+        697
+      ],
+      "matchedFraming": [
+        18,
+        39,
+        492,
+        512
+      ],
+      "alignmentDxDyScale": [
+        5.6038,
+        0.8247,
+        1.0033
+      ],
+      "unchangedPixelsOutsideControlledFaceZone": true
+    }
+  }
+}

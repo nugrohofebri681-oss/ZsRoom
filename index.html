@@ -851,7 +851,7 @@ function mixueInteract(){
   if(o.id==='counter'){
     dialog=[
       "Karyawan Mixue: Selamat datang di Mixue! Mau pesan apa hari ini? ♡",
-      "Zila: Mmm... pilih yang mana yaa..."
+      "Zila: Emmm.. mau yang mana yaa.."
     ];di=0;mixueAfterDialog='menu';
   }else if(o.id==='exit'){
     dialog=["Udah selesai di Mixue.","Balik kamar dulu ya."];di=0;mixueAfterDialog='room';
@@ -1224,7 +1224,7 @@ jl('Zila','Yang beneran aku pikirin sekarang. Tapi jangan heboh dulu 😭'),
 jl('Febri','Aku belum heboh. Cuma dari tadi senyum sendiri. Itu beda wkwk.','call','happy'),
 jl('Zila','Iya iya, paling sekarang udah duduk tegak. Tadi suaranya masih ngantuk.'),
 jl('Febri','Ketahuan. Jadi… mau ke mana?'),
-jl('Zila','Jogja. Aku pengen jalan sore, liat lampu-lampu, jajan. Yang santai aja, ga usah buru-buru pindah tempat.'),
+jl('Zila','Jogjaaa! Jalan sore, liat lampu-lampu, jajan. Santai aja yaa, ga usah buru-buru.'),
 jl('Febri','Boleh. Kita cari yang enak buat jalan pelan. Kalau capek, duduk. Kalau lapar, berhenti jajan.'),
 jl('Zila','Terus kamu jemput aku kan? Jangan cuma ngasih titik lokasi terus bilang “sini sendiri” 🙄'),
 jl('Febri','Ya aku jemput lah sayangg 😭 Nanti kita tentuin titik ketemunya yang jelas. Aku tunggu sampai kamu lihat aku.'),
@@ -1232,7 +1232,7 @@ jl('Zila','Awas ya kalau pas ketemu malah pura-pura ga kenal gara-gara malu.'),
 {scene:'call',who:'Zila',text:'Mmm… sebenarnya aku juga agak gugup. Tapi ngomongnya gimana ya?',choice:'call',options:['Godain Febri dulu','Ngaku kalau gugup','Minta dia jangan jauh-jauh']},
 {scene:'call',who:'Zila',variant:{key:'call',texts:['Jangan-jangan nanti kamu cuma berdiri sambil senyum, terus aku yang harus nyapa duluan wkwk.','Aku seneng sih… tapi gugup juga. Aneh ga? Kita biasa ngobrol lama, tapi ini beda.','Nanti kalau udah ketemu, jangan jalan jauh-jauh dari aku dulu yaa. Aku belum hafal tempatnya.']}},
 {scene:'call',who:'Febri',variant:{key:'call',texts:['Kalau aku bengong, panggil aja “sayangg”. Harusnya langsung sadar 😭','Ga aneh. Aku juga gugup, kok. Nanti kita ga harus langsung jago ngobrol pas ketemu. Pelan-pelan aja.','Iyaa. Aku jalan di dekat kamu. Kita bisa berhenti kapan pun kamu mau.']}},
-jl('Zila','Okee… tapi jangan bikin jadwal yang penuh ya. Aku mau ketemu kamu, bukan ikut lomba keliling kota.'),
+jl('Zila','Okee.. tapi jadwalnya jangan penuh kali yaa. Mau ketemu kamu, bukan lomba keliling kota 🙄'),
 jl('Febri','Siap. Agenda utamanya: ketemu Zila. Yang lain bonus.'),
 jl('Zila','Ishh, mulai. Tapi… aku seneng dengernya. Dikit.','call','shy'),
 jl('Febri','Dikit ya? Oke, aku simpan yang dikit itu dulu.'),
@@ -1286,11 +1286,11 @@ jl('Febri','Siap. Aku ada di dekat kamu. Mau ngobrol, panggil aja.','meet'),
 jl('Zila · dalam hati','Kami mulai berjalan. Tidak ada kalimat besar yang perlu kuucapkan. Untuk sore ini, bisa berjalan di tempat yang sama saja sudah membuatku senang.','meet'),
 jl('Narasi','Sekarang waktunya jalan bareng. Dekati angkringan, bangku, atau lampu untuk berfoto. Febri akan mengikuti langkah Zila.','meet')
 ];
-const jSnack=[jl('Bu Sari','Monggo, mau jajan apa? Masih hangat ini.','town'),jl('Zila','Sayangg, tadi niatnya cuma lihat-lihat. Tapi wanginya curang banget 😭','town'),jl('Febri','Baru juga jalan sebentar wkwk. Pilih aja, aku nemenin.','town'),{scene:'town',who:'Zila',text:'Enaknya pilih yang mana ya?',choice:'snack',options:['Sate dan teh hangat','Gorengan dan es teh','Nasi kucing, biar sekalian makan']},jl('Bu Sari','Siap, ditunggu sebentar ya.','town'),jl('Zila','Kalau di telepon biasanya kita cuma saling nanya udah makan apa. Sekarang bisa pilih bareng.','town'),jl('Febri','Dan akhirnya aku bisa lihat ekspresi kamu pas nemu jajanan.','town'),jl('Zila','Ekspresi yang mana? Jangan difoto pas aku lagi ngunyah yaa 🙄','town'),jl('Febri','Iya, janji. Foto nanti kalau udah siap sama-sama.','town'),jl('Bu Sari','Ini pesanannya. Pelan-pelan, masih hangat.','town'),jl('Zila','Makasih, Bu. Sayangg, nih… kamu juga.','town'),jl('Febri','Makasih. Kita nikmatin dulu, ga usah buru-buru.','town')];
-const jBench=[jl('Zila','Nah, ini. Duduk dulu di sini yuk.','bench'),jl('Febri','Boleh. Tasnya taruh dekat kamu aja. Capek?','bench'),jl('Zila','Dikit. Tapi aku suka suasananya. Lampunya hangat, terus orang-orang lewat pelan.','bench'),jl('Febri','Biasanya kita denger suasana tempat masing-masing dari telepon. Sekarang dengernya sama.','bench'),jl('Zila','Iyaa… tadi aku mau bilang “kamu denger ga?”, terus baru inget kamu duduk di sebelahku wkwk.','bench'),jl('Febri','Denger kok. Bahkan sebelum kamu cerita.','bench'),{scene:'bench',who:'Zila',text:'Sore ini rasanya ingin dibuat sedikit lebih lama.',choice:'bench',options:['Sandar sebentar','Cerita hal kecil hari ini','Diam sambil lihat jalan']},
+const jSnack=[jl('Bu Sari','Monggo, mau jajan apa? Masih hangat ini.','town'),jl('Zila','Sayangg, tadi niatnya cuma lihat-lihat. Tapi wanginya curang banget 😭','town'),jl('Febri','Baru juga jalan sebentar wkwk. Pilih aja, aku nemenin.','town'),{scene:'town',who:'Zila',text:'Enaknya pilih yang mana ya?',choice:'snack',options:['Sate dan teh hangat','Gorengan dan es teh','Nasi kucing, biar sekalian makan']},jl('Bu Sari','Siap, ditunggu sebentar ya.','town'),jl('Zila','Biasanya cuma nanya “udah makan?” lewat telpon. Sekarang bisa pilih bareng! Hehe.','town'),jl('Febri','Dan akhirnya aku bisa lihat ekspresi kamu pas nemu jajanan.','town'),jl('Zila','Ekspresi yang mana? Jangan difoto pas aku lagi ngunyah yaa 🙄','town'),jl('Febri','Iya, janji. Foto nanti kalau udah siap sama-sama.','town'),jl('Bu Sari','Ini pesanannya. Pelan-pelan, masih hangat.','town'),jl('Zila','Makasih, Bu. Sayangg, nih… kamu juga.','town'),jl('Febri','Makasih. Kita nikmatin dulu, ga usah buru-buru.','town')];
+const jBench=[jl('Zila','Nah, ini. Duduk dulu di sini yuk.','bench'),jl('Febri','Boleh. Tasnya taruh dekat kamu aja. Capek?','bench'),jl('Zila','Dikit. Tapi suka suasananya.. lampunya anget kaliii.','bench'),jl('Febri','Biasanya kita denger suasana tempat masing-masing dari telepon. Sekarang dengernya sama.','bench'),jl('Zila','Iyaa… tadi aku mau bilang “kamu denger ga?”, terus baru inget kamu duduk di sebelahku wkwk.','bench'),jl('Febri','Denger kok. Bahkan sebelum kamu cerita.','bench'),{scene:'bench',who:'Zila',text:'Sore ini rasanya ingin dibuat sedikit lebih lama.',choice:'bench',options:['Sandar sebentar','Cerita hal kecil hari ini','Diam sambil lihat jalan']},
 {scene:'bench',who:'Zila',variant:{key:'bench',texts:['Aku sandar sebentar yaa. Ga usah ngomong apa-apa dulu juga gapapa.','Tadi pas nyari kamu, aku sok tenang. Padahal udah mikir, masa aku salah orang 😭','Kita diam sebentar aja yaa. Aku mau nikmatin duduk di sini sama kamu.']}},
 {scene:'bench',who:'Febri',variant:{key:'bench',texts:['Iyaa, sini. Istirahat dulu. Aku ga ke mana-mana.','Wkwk. Makanya tadi aku angkat tangan. Untung kamu ga malah nyapa yang lain.','Iya, sayangg. Ga harus diisi obrolan terus. Aku seneng kamu ada di sini.']}},jl('Narasi','Kalian duduk sebentar. Lampu menyala, langkah-langkah berlalu, dan kali ini jedanya terasa nyaman.','bench'),jl('Zila','Mmm… nanti kalau kita balik telepon lagi, aku bakal inget bangku ini.','bench'),jl('Febri','Aku juga. Tapi sekarang kita masih di sini. Mau duduk lebih lama juga boleh.','bench')];
-const jPhoto=[jl('Zila','Lampunya bagus di sini. Foto berdua yuk?','town'),jl('Febri','Boleh. Mau gaya yang normal dulu atau langsung aneh?','town'),jl('Zila','Normal dulu lah 😭 Satu yang bener dulu baru boleh aneh.','town'),jl('Febri','Siap. Deket sedikit, biar masuk semua.','town'),jl('Zila','Udah? Jangan malah cuma rambutku yang masuk.','town'),jl('Febri','Udah, sayangg. Satu… dua…','town'),jl('Zila','Tiga!','town','happy')];
+const jPhoto=[jl('Zila','Lampunya bagus kali di sini! Foto berdua yuk?','town'),jl('Febri','Boleh. Mau gaya yang normal dulu atau langsung aneh?','town'),jl('Zila','Normal dulu lah 😭 Satu yang bener dulu baru boleh aneh.','town'),jl('Febri','Siap. Deket sedikit, biar masuk semua.','town'),jl('Zila','Udah? Jangan malah cuma rambutku yang masuk.','town'),jl('Febri','Udah, sayangg. Satu… dua…','town'),jl('Zila','Tiga!','town','happy')];
 const jTalks=[
 [jl('Febri','Kenapa, sayangg?','town'),jl('Zila','Ga kenapa-kenapa. Cuma pengen manggil aja.','town'),jl('Febri','Iyaa, aku di sini.','town'),jl('Zila','Hehe. Biasanya jawaban itu datang dari speaker.','town')],
 [jl('Zila','Kamu udah pernah ngebayangin kita jalan kayak gini?','town'),jl('Febri','Pernah. Tapi di bayanganku kamu ga berhenti tiap lihat jajanan wkwk.','town'),jl('Zila','Berarti bayanganmu kurang akurat 🙄','town'),jl('Febri','Iyaa, yang ini lebih seru.','town')],
@@ -1321,7 +1321,7 @@ travelDestinations.jogja={name:'Jogja · ketemu Febri',icon:'✈',desc:'Perjalan
 const jOldOpenTravel=openTravelMenu;
 openTravelMenu=function(){if(J.active||J.photoOpen)return;jOldOpenTravel();const small=travelOverlay.querySelectorAll('.travelSmall');if(small[1])small[1].textContent=currentMap==='jogja'?'Selesai jalan? Pulang dengan perjalanan singkat.':'Pilih tujuan. Ke Jogja dimulai dengan cerita perjalanan ♡';};
 const jOldChooseTravel=chooseTravel;
-chooseTravel=function(dest){if(!travelMenuOpen||travelBusy)return;if(dest==='jogja'){closeTravelMenu();jStartTrip();return}if(currentMap==='jogja'){closeTravelMenu();travelBusy=true;jClear();jRunVN([jl('Zila','Sayangg, kita pulang dulu yaa. Makasih buat sore ini.','town'),jl('Febri','Iyaa. Nanti kabarin kalau udah sampai. Kita masih bisa jalan bareng lagi kapan-kapan di sini.','town'),jl('Narasi','Perjalanan pulang berlalu. Kenangan sore ini tetap tersimpan.','flight')],{kind:'return',end:()=>{travelBusy=false;jBaseSwitch(dest);jSync()}});return}jOldChooseTravel(dest)};
+chooseTravel=function(dest){if(!travelMenuOpen||travelBusy)return;if(dest==='jogja'){closeTravelMenu();jStartTrip();return}if(currentMap==='jogja'){closeTravelMenu();travelBusy=true;jClear();jRunVN([jl('Zila','Udah ahh, kaki pegel kali. Pulang yuk, sayangg. Makasih buat sore ini.','town'),jl('Febri','Iyaa. Nanti kabarin kalau udah sampai. Kita masih bisa jalan bareng lagi kapan-kapan di sini.','town'),jl('Narasi','Perjalanan pulang berlalu. Kenangan sore ini tetap tersimpan.','flight')],{kind:'return',end:()=>{travelBusy=false;jBaseSwitch(dest);jSync()}});return}jOldChooseTravel(dest)};
 async function jStartTrip(replay=false){await jAssets;if(!jAssetsReady)return;if(J.active||J.photoOpen)return;if(jData.met&&!replay){jRunVN([jl('Febri','Main ke Jogja lagi, sayangg? Aku siap nemenin.','call'),{who:'Zila',scene:'call',text:'Mau lanjut jalan atau baca ulang perjalanan pertama kita?',choice:'visit',options:['Langsung jalan bareng','Baca ulang cerita pertama']}],{kind:'visit',end:()=>{if(jData.answers.visit===1){jData.introIndex=0;jStartIntro()}else{jEnter();jToast('Selamat datang lagi. Febri ikut langkahmu ♡')}}});return}if(replay)jData.introIndex=0;jStartIntro();}
 function jStartIntro(){jRunVN(jIntro,{kind:'intro',index:jData.introIndex,end:()=>{jData.met=true;jData.introIndex=0;jPersist();if(currentMap!=='jogja')jEnter();P.x=770;P.y=820;F.x=837;F.y=824;J.trail=[];J.lastTrail={x:P.x,y:P.y};jSync();jToast('E / A untuk berinteraksi. Febri mengikuti dari dekat ♡')}})}
 function jRunVN(nodes,{kind='talk',index=0,end=null}={}){if(J.active)return;clearTimeout(J.toastTimer);j$('jToast').style.display='none';J.active=true;J.nodes=nodes;J.index=index;J.kind=kind;J.end=end;J.history=[];dialog=null;di=0;jClear();j$('jVN').classList.add('on');document.body.classList.add('jStory');j$('jPause').classList.remove('on');j$('jLog').classList.remove('on');jSync();jShowLine();j$('jNext').focus();}
@@ -1352,7 +1352,7 @@ function jTalk(){if(currentMap!=='jogja'||J.active||J.photoOpen||travelMenuOpen|
 function jMark(key){jData[key]=true;jPersist();jSync()}
 function jRestoreSeats(){if(!J.seated)return;J.seated=false;if(J.seatReturn){Object.assign(P,J.seatReturn.p);Object.assign(F,J.seatReturn.f)}J.seatReturn=null;J.trail=[];J.lastTrail={x:P.x,y:P.y};}
 function jSeat(){J.seatReturn={p:{x:P.x,y:P.y,dir:P.dir},f:{x:F.x,y:F.y,dir:F.dir}};J.seated=true;P.x=1210;P.y=752;F.x=1271;F.y=752;P.dir=F.dir='down';jRunVN(jBench,{kind:'bench',end:()=>{jMark('bench');jRestoreSeats();jToast('Duduk sebentar, di tempat yang sama. ♡')}})}
-const jOldInteract=interact;interact=function(){if(J.active){jAdvance();return}if(J.photoOpen)return;if(currentMap!=='jogja'){jOldInteract();return}if(travelBusy||travelMenuOpen)return;const o=jNearest();if(!o)return;jClear();if(o.id==='exit'){openTravelMenu();return}if(o.id==='febri'){jTalk();return}if(o.id==='snack'){jFace();jRunVN(jSnack,{kind:'snack',end:()=>{jMark('snack');jToast('Jajan berdua selesai. Mau duduk sebentar?')}});return}if(o.id==='bench'){jSeat();return}if(o.id==='photo'){jFace();jRunVN(jPhoto,{kind:'photo',end:jTakePhoto});return}if(o.id==='batik'){jRunVN([jl('Mbak Laras','Silakan lihat-lihat, Mbak, Mas. Santai saja.','town'),jl('Zila','Motif yang ini cantik yaa. Kamu suka yang mana?','town'),jl('Febri','Yang kamu pegang itu bagus. Tapi jangan tanya aku nama motifnya, nanti aku sok tahu 😭','town'),jl('Zila','Wkwk. Yaudah, kita lihat-lihat dulu aja.','town')]);return}jRunVN([jl('Pengunjung','Sore begini enak buat jalan pelan, ya.','town'),jl('Zila','Iyaa. Apalagi jalannya ditemenin.','town'),jl('Febri','Hehe. Yuk, sayangg. Masih ada yang mau dilihat?','town')])};
+const jOldInteract=interact;interact=function(){if(J.active){jAdvance();return}if(J.photoOpen)return;if(currentMap!=='jogja'){jOldInteract();return}if(travelBusy||travelMenuOpen)return;const o=jNearest();if(!o)return;jClear();if(o.id==='exit'){openTravelMenu();return}if(o.id==='febri'){jTalk();return}if(o.id==='snack'){jFace();jRunVN(jSnack,{kind:'snack',end:()=>{jMark('snack');jToast('Jajan berdua selesai. Mau duduk sebentar?')}});return}if(o.id==='bench'){jSeat();return}if(o.id==='photo'){jFace();jRunVN(jPhoto,{kind:'photo',end:jTakePhoto});return}if(o.id==='batik'){jRunVN([jl('Mbak Laras','Silakan lihat-lihat, Mbak, Mas. Santai saja.','town'),jl('Zila','Waw, motif ini cantik kaliii. Kamu suka yang mana? Jangan jawab “terserah”.','town'),jl('Febri','Yang kamu pegang itu bagus. Tapi jangan tanya aku nama motifnya, nanti aku sok tahu 😭','town'),jl('Zila','Wkwk. Yaudah, kita lihat-lihat dulu aja.','town')]);return}jRunVN([jl('Pengunjung','Sore begini enak buat jalan pelan, ya.','town'),jl('Zila','Iyaa. Apalagi jalannya ditemenin.','town'),jl('Febri','Hehe. Yuk, sayangg. Masih ada yang mau dilihat?','town')])};
 j$('jTalkBtn').onclick=jTalk;j$('jJournalBtn').onclick=()=>{if(!J.active&&!J.photoOpen&&!travelMenuOpen)jStartTrip(true)};
 const jOldUpdate=update;update=function(dt){if(J.active||J.photoOpen){P.moving=false;F.moving=false;return}if(currentMap!=='jogja'){jOldUpdate(dt);return}if(travelMenuOpen||travelBusy){jClear();return}jOldUpdate(dt);jFollow(dt)};
 function jFollow(dt){if(!J.lastTrail)J.lastTrail={x:P.x,y:P.y};if(Math.hypot(P.x-J.lastTrail.x,P.y-J.lastTrail.y)>=7){J.trail.push({x:P.x,y:P.y});J.lastTrail={x:P.x,y:P.y}}if(!J.trail.length){F.moving=false;return}let distance=Math.hypot(F.x-J.trail[0].x,F.y-J.trail[0].y);for(let i=1;i<J.trail.length;i++)distance+=Math.hypot(J.trail[i].x-J.trail[i-1].x,J.trail[i].y-J.trail[i-1].y);const gap=jData.answers.meeting===2?52:72;F.moving=false;if(distance<=gap)return;let budget=Math.min(distance-gap,dt*295),iterations=0,replanned=false;while(budget>0&&J.trail.length&&iterations++<64){const n=J.trail[0],dx=n.x-F.x,dy=n.y-F.y,d=Math.hypot(dx,dy);if(d<1){J.trail.shift();continue}const move=Math.min(d,budget);const nx=F.x+dx/d*move,ny=F.y+dy/d*move;if(jBlocked(nx,ny)){// A short grid path connects Febri to Zila's proven walkable trail.
@@ -1424,7 +1424,7 @@ sl('Febri','Iyaa. Dari ketemu sampai ke pantainya kita jalan bareng.'),
 {who:'Zila',scene:'call',text:'Aku mulai membayangkan perjalanan itu. Yang paling ingin kubilang…',choice:'call',options:['Aku pengen kamu lihat lautnya juga','Aku pengen ditemenin seharian','Awas kalau kamu batal ikut 😤']},
 {who:'Zila',scene:'call',variant:{key:'call',texts:['Aku pengen kamu lihat lautnya juga. Biar nanti kalau aku bilang “yang waktu itu”, kamu tau yang mana.','Aku pengen ada waktu lama sama kamu. Ga buru-buru, ga cuma ketemu sebentar terus udah.','Awas ya kalau udah bikin aku semangat terus kamu batal ikut. Aku udah mikirin mau ngajak ke mana aja nih 🙄']}},
 {who:'Febri',scene:'call',variant:{key:'call',texts:['Iyaa. Nanti kamu ga perlu kirim foto buat nunjukin aku. Tinggal panggil, aku nengok.','Kita atur waktunya yang lega, sayangg. Biar bisa istirahat juga, ga habis di perjalanan doang.','Wkwk. Sini, ceritain rencananya dulu. Aku dengerin, calon pemandu jalanku.']}},
-sl('Zila','Tapi aku bukan pemandu yang hafal semuanya ya. Kalau ada yang belum tau, kita cari bareng.'),
+sl('Zila','Tapi aku bukan tour guide yaa. Kalau nyasar, nyasar bareng hehe.'),
 sl('Febri','Justru seru. Kamu ajak aku, terus kita sama-sama nemuin hal baru.'),
 sl('Zila','Satu lagi. Kalau udah lihat laut terus aku heboh, jangan diketawain.'),
 sl('Febri','Kalau aku senyum karena kamu seneng, boleh?'),
@@ -1443,7 +1443,7 @@ sl('Zila','Itu memastikan 🙄 Beda.','pack'),
 sl('Febri','Baik, sayangg. Besok aku kabarin kalau udah sampai dan udah selesai urus barang.','pack'),
 sl('Zila','Iyaa. Kita ketemu di tempat yang tadi disepakati. Kalau belum ketemu, telepon aja.','pack'),
 sl('Febri','Siap. Kamu ga perlu buru-buru. Aku tunggu.','pack'),
-sl('Zila','Kamu yang datang jauh-jauh, nanti aku yang nungguin. Sekarang tidur dulu, calon teman main ke pantai.','pack','happy'),
+sl('Zila','Kamu yang datang jauh-jauh, nanti aku yang nungguin. Udah sana bobo, calon temen main pantai.','pack','happy'),
 sl('Febri','Hehe. Sampai ketemu, sayangg.','pack'),
 sl('Narasi','Jawa → Aceh. Febri berangkat membawa tas dan kabar-kabar singkat. Zila menunggu di pulau yang selama ini terasa jauh dari kesehariannya.','flight'),
 sl('Febri · dalam hati','Biasanya aku cuma mendengar cerita tempatnya. Sekarang, perjalanan ini benar-benar membawaku ke sana.','flight'),
@@ -1477,7 +1477,7 @@ sl('Zila','Sayangg, sini. Kita duduk dekat jendela aja dulu.','boat'),
 sl('Febri','Boleh. Tasnya aku taruh sini, ya. Kamu nyaman?','boat'),
 sl('Zila','Nyaman. Lihat deh, airnya… kita beneran berangkat bareng.','boat','happy'),
 sl('Febri','Iyaa. Dari Jawa ke Aceh aku sendiri. Yang bagian ini, kamu di sebelahku.','boat'),
-sl('Zila','Kalau nanti aku ngantuk, bangunin pas udah dekat yaa. Tapi sekarang aku masih pengen lihat keluar.','boat'),
+sl('Zila','Kalau aku ketiduran, bangunin pas udah deket yaa. Tapi sekarang mau liat laut duluuu.','boat'),
 sl('Febri','Siap. Aku ikut lihat dulu.','boat'),
 {who:'Zila',scene:'boat',text:'Kapal bergerak. Kamu ingin menikmati perjalanan ini dengan cara apa?',choice:'boat',options:['Tunjukin pemandangan ke Febri','Cerita kenapa pengen banget ke pantai','Duduk dekat, nikmatin laut dulu']},
 {who:'Zila',scene:'boat',variant:{key:'boat',texts:['Lihat yang sana, sayangg. Yang airnya kena cahaya itu. Bagus banget yaa.','Aku pengen ke pantai tuh kadang cuma pengen duduk, dengar ombak. Ga harus ngapa-ngapain dulu.','Aku duduk dekat sini yaa. Kita lihat keluar dulu aja. Nanti kalau kepikiran sesuatu, baru cerita.']}},
@@ -1492,7 +1492,7 @@ sl('Zila · dalam hati','Begitu laut terlihat dari jalan, aku langsung duduk leb
 sl('Zila','Sayanggg… itu! Udah kelihatan pantainya.','coast','happy'),
 sl('Febri','Iyaa, aku lihat. Pelan-pelan, tasmu jangan ketinggalan gara-gara fokus ke laut 😭','coast'),
 sl('Narasi','Jalan menuju pasir terbuka di depan kalian. Suara ombak terdengar lebih jelas daripada yang pernah keluar dari speaker ponsel.','beach'),
-sl('Zila','Akhirnyaaa. Aku pengen banget ke pantai, dan sekarang kamu ikut di sini.','beach','happy'),
+sl('Zila','AKHIRNYAAA! Pantaiii! Dan kamu beneran ikut.','beach','happy'),
 sl('Febri','Iyaa, sayangg. Mau mulai dari mana?','beach'),
 sl('Zila','Ke dekat air dulu. Habis itu kalau haus, kita beli minum. Terus duduk. Terus foto.','beach'),
 sl('Febri','Katanya santai, tapi daftarnya udah banyak wkwk.','beach'),
@@ -1503,7 +1503,7 @@ sl('Narasi','Jelajahi pantai bersama Febri. Dekati tepi air, kedai, bangku, atau
 ];
 const sSnack=[
 sl('Kak Rani','Selamat datang. Mau minum apa? Duduk santai dulu juga boleh.','beach'),
-sl('Zila','Sayangg, habis lihat laut aku langsung haus. Pilih minum dulu yuk.','beach'),
+sl('Zila','Sayangg, abis liat laut langsung haus. Minum duluuu!','beach'),
 sl('Febri','Iyaa. Dari tadi senyumnya belum selesai tuh.','beach'),
 {who:'Zila',scene:'beach',text:'Mau pesan apa buat menemani istirahat?',choice:'snack',options:['Kelapa muda berdua','Es jeruk dan camilan','Teh hangat, santai dulu']},
 {who:'Zila',scene:'beach',variant:{key:'snack',texts:['Kak, kelapa mudanya dua yaa. Satu buat aku, satu buat teman jalanku ini.','Kak, es jeruk dua sama camilan yaa. Nanti kita bagi aja, sayangg.','Teh hangat dua ya, Kak. Aku pengen minum pelan-pelan dulu.']}},
@@ -1518,18 +1518,18 @@ sl('Febri','Makasih. Setelah ini mau duduk atau main ke tepi air lagi?','beach')
 sl('Zila','Kita lihat nanti aja. Sekarang nikmatin yang ini dulu.','beach')
 ];
 const sBench=[
-sl('Zila','Di sini aja yuk, sayangg. Duduk sebentar.','bench'),
+sl('Zila','Di sini aja yuk, sayangg. Duduk bntr, kaki pegel.','bench'),
 sl('Febri','Iyaa. Kakimu udah capek jalan di pasir?','bench'),
 sl('Zila','Dikit. Tapi aku belum pengen pulang. Enak banget dengar ombaknya.','bench'),
 sl('Febri','Kita masih bisa di sini. Tasnya aku geser dulu biar kamu enak duduknya.','bench'),
-sl('Zila','Aku seneng kamu ikut. Kalau sendiri mungkin tetep bagus, tapi aku ga bisa nyolek kamu tiap lihat sesuatu.','bench'),
+sl('Zila','Seneng kamu ikut. Kalau sendiri, aku nyolek siapa tiap liat yang lucu? Hehe.','bench'),
 sl('Febri','Hari ini bahuku resmi jadi tombol “lihat sana”, ya?','bench'),
 sl('Zila','Iyaa. Tombolnya responsif juga, aku puas wkwk.','bench'),
 {who:'Zila',scene:'bench',text:'Angin lewat pelan. Sore ini ingin kamu isi dengan…',choice:'bench',options:['Sandar sambil dengar ombak','Cerita hal yang bikin seneng hari ini','Diam sebentar, tetap ditemenin']},
 {who:'Zila',scene:'bench',variant:{key:'bench',texts:['Aku sandar sebentar yaa. Kalau rambutku kena kamu, bilang aja.','Yang paling bikin aku seneng tuh tadi pas manggil kamu, kamu langsung nengok. Biasanya harus nunggu suara dari HP.','Kita diam dulu sebentar, boleh? Aku nyaman kok. Cuma pengen denger laut sambil duduk di sini.']}},
 {who:'Febri',scene:'bench',variant:{key:'bench',texts:['Iyaa, sini. Nyamanin dulu duduknya. Aku temenin.','Aku juga seneng. Hari ini kalau kamu bilang “lihat”, aku bisa lihat hal yang sama.','Boleh, sayangg. Kamu ga perlu ngomong terus buat bikin aku betah.']}},
 sl('Narasi','Kalian memberi ruang untuk suara ombak. Tidak ada layar yang perlu didekatkan, tidak ada suara yang perlu diulang karena terputus.','bench'),
-sl('Zila','Nanti kalau udah di tempat masing-masing lagi, aku pasti cerita soal hari ini.','bench'),
+sl('Zila','Nanti pas udah pulang, aku ceritain hari ini ke semua orang. Semuaa.','bench'),
 sl('Febri','Iyaa. Aku bakal tau bagian yang kamu maksud. Soalnya kali ini aku ada di ceritanya.','bench'),
 sl('Zila','Mmm… kita duduk sedikit lagi yaa.','bench'),
 sl('Febri','Boleh. Aku di sebelah kamu.','bench')
@@ -1561,7 +1561,7 @@ const sTalks=[
 [sl('Zila','Kalau aku berhenti tiap beberapa langkah, kamu bosen ga?','beach'),sl('Febri','Engga. Aku sekalian lihat yang bikin kamu berhenti.','beach'),sl('Zila','Bagus. Soalnya ini kayaknya aku mau berhenti lagi wkwk.','beach'),sl('Febri','Yaudah, sini. Mau lihat yang mana?','beach')],
 [sl('Febri','Ada yang masih pengen kamu lakuin?','beach'),sl('Zila','Jalan sedikit lagi aja. Ga harus ada tujuannya.','beach'),sl('Febri','Boleh. Nanti kalau capek kita balik duduk.','beach'),sl('Zila','Okee. Ikut aku yaa, sayangg.','beach')]
 ];
-const sReturn=[sl('Zila','Sayangg… kita pulang dulu yuk. Aku masih pengen di sini, tapi hari ini udah seneng banget.','sunset'),sl('Febri','Iyaa. Cek barang dulu. HP, tas, semuanya udah?','sunset'),sl('Zila','Udah. Kamu juga jangan ketinggalan yaa wkwk.','sunset'),sl('Febri','Aku ikut, sayangg. Sampai perjalanan balik pun kita masih bareng.','sunset'),sl('Narasi','Kalian meninggalkan pantai bersama. Perjalanan kembali dari Sabang ke daratan Aceh berlalu dengan obrolan yang lebih pelan.','returnboat'),sl('Zila','Makasih buat hari ini. Nanti kalau aku cerita ulang, dengerin lagi yaa.','returnboat'),sl('Febri','Iyaa. Walaupun aku ada di sana, aku tetep mau dengar versi kamu.','returnboat'),sl('Narasi','Satu hari di pantai selesai. Ceritanya tetap bisa dikunjungi lagi.','returnboat')];
+const sReturn=[sl('Zila','Sayangg.. pulang yuk. Masih pengen di sini sih, tapi kaki udah pegel kali 😭','sunset'),sl('Febri','Iyaa. Cek barang dulu. HP, tas, semuanya udah?','sunset'),sl('Zila','Udah. Kamu juga jangan ketinggalan yaa wkwk.','sunset'),sl('Febri','Aku ikut, sayangg. Sampai perjalanan balik pun kita masih bareng.','sunset'),sl('Narasi','Kalian meninggalkan pantai bersama. Perjalanan kembali dari Sabang ke daratan Aceh berlalu dengan obrolan yang lebih pelan.','returnboat'),sl('Zila','Makasih buat hari ini. Nanti kalau aku cerita ulang, dengerin lagi yaa.','returnboat'),sl('Febri','Iyaa. Walaupun aku ada di sana, aku tetep mau dengar versi kamu.','returnboat'),sl('Narasi','Satu hari di pantai selesai. Ceritanya tetap bisa dikunjungi lagi.','returnboat')];
 
 /* SABANG: a fictional shared afternoon. No external services or photo uploads. */
 const s$=id=>document.getElementById(id),sSaveKey='zila-sabang-v1';
@@ -1617,7 +1617,7 @@ function sTalk(){if(currentMap!=='sabang'||S.active||S.photoOpen||travelMenuOpen
 function sMark(key){sData[key]=true;sPersist();sSync()}
 function sRestoreSeats(){if(!S.seated)return;S.seated=false;if(S.seatReturn){Object.assign(P,S.seatReturn.p);Object.assign(SF,S.seatReturn.f)}S.seatReturn=null;S.trail=[];S.lastTrail={x:P.x,y:P.y};}
 function sSeat(){S.seatReturn={p:{x:P.x,y:P.y,dir:P.dir},f:{x:SF.x,y:SF.y,dir:SF.dir}};S.seated=true;P.x=1268;P.y=747;SF.x=1380;SF.y=747;P.dir=SF.dir='down';sRunVN(sBench,{kind:'bench',end:()=>{sMark('bench');sRestoreSeats();sToast('Suara ombak, dan kamu di sebelahku. ♡')}})}
-const sOldInteract=interact;interact=function(){if(S.active){sAdvance();return}if(S.photoOpen)return;if(currentMap!=='sabang'){sOldInteract();return}if(travelBusy||travelMenuOpen)return;const o=sNearest();if(!o)return;sClear();if(o.id==='exit'){openTravelMenu();return}if(o.id==='febri'){sTalk();return}if(o.id==='snack'){sFace();sRunVN(sSnack,{kind:'snack',end:()=>{sMark('snack');sToast('Minum dulu, lalu lanjut nikmatin pantainya ♡')}});return}if(o.id==='bench'){sSeat();return}if(o.id==='photo'){sFace();sRunVN(sPhoto,{kind:'photo',end:sTakePhoto});return}if(o.id==='shore'){sFace();sRunVN(sShore,{kind:'shore',end:()=>{sMark('shore');sToast('Ombaknya datang lagi. Kita masih di sini ♡')}});return}sRunVN([sl('Pengunjung','Bagus ya lautnya. Lagi jalan berdua?','beach'),sl('Zila','Iyaa. Aku udah pengen banget ke pantai, akhirnya bisa ke sini bareng.','beach'),sl('Febri','Hehe. Yuk, sayangg. Mau lihat sebelah sana?','beach')])};
+const sOldInteract=interact;interact=function(){if(S.active){sAdvance();return}if(S.photoOpen)return;if(currentMap!=='sabang'){sOldInteract();return}if(travelBusy||travelMenuOpen)return;const o=sNearest();if(!o)return;sClear();if(o.id==='exit'){openTravelMenu();return}if(o.id==='febri'){sTalk();return}if(o.id==='snack'){sFace();sRunVN(sSnack,{kind:'snack',end:()=>{sMark('snack');sToast('Minum dulu, lalu lanjut nikmatin pantainya ♡')}});return}if(o.id==='bench'){sSeat();return}if(o.id==='photo'){sFace();sRunVN(sPhoto,{kind:'photo',end:sTakePhoto});return}if(o.id==='shore'){sFace();sRunVN(sShore,{kind:'shore',end:()=>{sMark('shore');sToast('Ombaknya datang lagi. Kita masih di sini ♡')}});return}sRunVN([sl('Pengunjung','Bagus ya lautnya. Lagi jalan berdua?','beach'),sl('Zila','Iyaa! Udah pengen kali ke pantai. Akhirnyaaa.','beach'),sl('Febri','Hehe. Yuk, sayangg. Mau lihat sebelah sana?','beach')])};
 s$('sTalkBtn').onclick=sTalk;s$('sJournalBtn').onclick=()=>{if(!S.active&&!S.photoOpen&&!travelMenuOpen)sStartTrip(true)};
 const sOldUpdate=update;update=function(dt){if(S.active||S.photoOpen){P.moving=false;SF.moving=false;return}if(currentMap!=='sabang'){sOldUpdate(dt);return}if(travelMenuOpen||travelBusy){sClear();return}sOldUpdate(dt);sFollow(dt)};
 function sFollow(dt){if(!S.lastTrail)S.lastTrail={x:P.x,y:P.y};if(Math.hypot(P.x-S.lastTrail.x,P.y-S.lastTrail.y)>=7){S.trail.push({x:P.x,y:P.y});S.lastTrail={x:P.x,y:P.y}}if(!S.trail.length){SF.moving=false;return}let distance=Math.hypot(SF.x-S.trail[0].x,SF.y-S.trail[0].y);for(let i=1;i<S.trail.length;i++)distance+=Math.hypot(S.trail[i].x-S.trail[i-1].x,S.trail[i].y-S.trail[i-1].y);const gap=sData.answers.meeting===2?52:72;SF.moving=false;if(distance<=gap)return;let budget=Math.min(distance-gap,dt*295),iterations=0,replanned=false;while(budget>0&&S.trail.length&&iterations++<64){const n=S.trail[0],dx=n.x-SF.x,dy=n.y-SF.y,d=Math.hypot(dx,dy);if(d<1){S.trail.shift();continue}const move=Math.min(d,budget);const nx=SF.x+dx/d*move,ny=SF.y+dy/d*move;if(sBlocked(nx,ny)){// A short grid path connects Febri to Zila's proven walkable trail.
@@ -1983,13 +1983,17 @@ tQuizQuestions.splice(0,tQuizQuestions.length,
 <script src="kamar/zila-v2.js"></script>
 <script src="kamar/zila-f1-core.js"></script>
 <script src="kamar/zila-f1.js"></script>
+<script src="inti/data/item-kondisi.js"></script>
 <script src="inti/item.js"></script>
 <script src="inti/tas.js"></script>
 <script src="inti/suara.js"></script>
 <script src="inti/tempat.js"></script>
 <script src="inti/seni.js"></script>
+<script src="inti/duduk.js"></script>
 <script src="inti/dekat.js"></script>
 <script src="inti/popup.js"></script>
+<script src="inti/adegan.js"></script>
+<script src="inti/data/adegan.js"></script>
 <script src="inti/konsumsi.js"></script>
 <script src="inti/aksi.js"></script>
 <script src="inti/data/item-dasar.js"></script>
@@ -2002,9 +2006,23 @@ tQuizQuestions.splice(0,tQuizQuestions.length,
 <script src="kota/toko/bawa.js"></script>
 <script src="kota/toko/meja.js"></script>
 <script src="kota/toko/konsumsi.js"></script>
+<script src="dunia/data/npc-wave1.js"></script>
+<script src="dunia/data/npc-wave2.js"></script>
+<script src="dunia/data/seni-npc.js"></script>
+<script src="kota/npc.js"></script>
+<script src="kota/data/mixue-npc.js"></script>
 <script src="kota/mixue-toko.js"></script>
 <script src="kota/mixue.js"></script>
+<script src="dunia/data/atlas.js"></script>
+<script src="dunia/data/zona-wave1.js"></script>
+<script src="dunia/data/zona-wave2.js"></script>
+<script src="dunia/data/seni-zona.js"></script>
+<script src="dunia/dunia.js"></script>
 <script src="inti/kamar.js"></script>
+<script src="inti/kamar-k1.js"></script>
+<script src="inti/pantai-t1.js"></script>
+<script src="inti/bromo-b1.js"></script>
 <script src="inti/tas-ui.js"></script>
+<script src="aktivitas-seni.js"></script>
 </body>
 </html>

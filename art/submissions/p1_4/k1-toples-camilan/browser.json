@@ -1,0 +1,32 @@
+[
+  {
+    "device": "desktop",
+    "originalPopup": true,
+    "initialStock": 6,
+    "carryLimit": 3,
+    "persistedAfterReload": true,
+    "emptyStock": true,
+    "refillBridge": true,
+    "runtimeHTTP200": 3
+  },
+  {
+    "device": "android-portrait",
+    "originalPopup": true,
+    "initialStock": 6,
+    "carryLimit": 3,
+    "persistedAfterReload": true,
+    "emptyStock": true,
+    "refillBridge": true,
+    "runtimeHTTP200": 3
+  },
+  {
+    "device": "android-landscape",
+    "originalPopup": true,
+    "initialStock": 6,
+    "carryLimit": 3,
+    "persistedAfterReload": true,
+    "emptyStock": true,
+    "refillBridge": true,
+    "runtimeHTTP200": 3
+  }
+]

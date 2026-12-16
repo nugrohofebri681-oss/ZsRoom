@@ -1,0 +1,437 @@
+{
+ "zona": "bali-uluwatu",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 3000,
+  "h": 2600
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2600,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-uluwatu/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-uluwatu-zila-1u1px.png",
+  "posisiReferensi": [
+   1650,
+   2300
+  ]
+ },
+ "walk": [
+  [
+   300,
+   700,
+   1800,
+   410
+  ],
+  [
+   1900,
+   400,
+   960,
+   760
+  ],
+  [
+   1100,
+   1100,
+   400,
+   820
+  ],
+  [
+   1250,
+   1900,
+   300,
+   320
+  ],
+  [
+   700,
+   2200,
+   1600,
+   360
+  ]
+ ],
+ "solids": [
+  [
+   2360,
+   610,
+   40,
+   30
+  ],
+  [
+   1990,
+   860,
+   360,
+   40
+  ],
+  [
+   2420,
+   860,
+   360,
+   40
+  ],
+  [
+   1990,
+   960,
+   360,
+   40
+  ],
+  [
+   2420,
+   960,
+   360,
+   40
+  ]
+ ],
+ "props": [
+  {
+   "id": "gapura",
+   "label": "Gapura",
+   "jejak": [
+    1250,
+    1880,
+    300,
+    20
+   ],
+   "base": 1900,
+   "tinggiBlockout": 260,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "loket-sarung",
+   "label": "Loket sarung",
+   "jejak": [
+    1560,
+    1880,
+    150,
+    50
+   ],
+   "base": 1930,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-tebing",
+   "label": "Pagar tebing",
+   "jejak": [
+    300,
+    690,
+    1600,
+    20
+   ],
+   "base": 710,
+   "tinggiBlockout": 70,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "papan-awas-kera",
+   "label": "Papan: awas kera",
+   "jejak": [
+    1520,
+    1300,
+    60,
+    30
+   ],
+   "base": 1330,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-batu",
+   "label": "Bangku batu",
+   "jejak": [
+    520,
+    760,
+    180,
+    45
+   ],
+   "base": 805,
+   "tinggiBlockout": 28,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    1050,
+    1300,
+    40,
+    30
+   ],
+   "base": 1330,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    1520,
+    1600,
+    40,
+    30
+   ],
+   "base": 1630,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    2200,
+    1120,
+    40,
+    30
+   ],
+   "base": 1150,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-mobil",
+   "label": "Jeep / mobil",
+   "jejak": [
+    800,
+    2380,
+    330,
+    70
+   ],
+   "base": 2450,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "sarung",
+   "nama": "Loket & pinjam sarung",
+   "verb": "Lihat",
+   "rect": [
+    1400,
+    1935,
+    150,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kera",
+   "nama": "Papan: awas kera",
+   "verb": "Baca",
+   "rect": [
+    1480,
+    1332,
+    140,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "tebing",
+   "nama": "Pagar tebing",
+   "verb": "Lihat",
+   "rect": [
+    900,
+    712,
+    700,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pura",
+   "nama": "Pandangan ke pura",
+   "verb": "Lihat",
+   "rect": [
+    320,
+    712,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "senja",
+   "nama": "Titik senja",
+   "verb": "Lihat",
+   "rect": [
+    520,
+    805,
+    180,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kecak",
+   "nama": "Tari Kecak",
+   "verb": "Nonton",
+   "rect": [
+    2200,
+    1010,
+    360,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "panggung",
+   "nama": "Obor Kecak",
+   "verb": "Lihat",
+   "rect": [
+    2330,
+    645,
+    100,
+    40
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "gwk",
+   "nama": "Motor ke GWK",
+   "rect": [
+    1900,
+    2470,
+    300,
+    80
+   ],
+   "ke": "bali-gwk",
+   "jalanMasuk": false
+  },
+  {
+   "id": "pandawa",
+   "nama": "Motor ke Pandawa",
+   "rect": [
+    1400,
+    2470,
+    300,
+    80
+   ],
+   "ke": "bali-pandawa",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1650,
+   "y": 2300,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "petugas",
+   "nama": "Ibu petugas sarung",
+   "rute": [
+    [
+     1300,
+     2000
+    ],
+    [
+     1500,
+     2000
+    ]
+   ],
+   "kecepatan": 25,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pemandu",
+   "nama": "Pemandu",
+   "rute": [
+    [
+     700,
+     900
+    ],
+    [
+     1700,
+     900
+    ]
+   ],
+   "kecepatan": 35,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "gapura",
+    "base": 1900
+   },
+   {
+    "id": "loket-sarung",
+    "base": 1930
+   },
+   {
+    "id": "pagar-tebing",
+    "base": 710
+   },
+   {
+    "id": "papan-awas-kera",
+    "base": 1330
+   },
+   {
+    "id": "pohon-1",
+    "base": 1330
+   },
+   {
+    "id": "pohon-2",
+    "base": 1630
+   },
+   {
+    "id": "pohon-3",
+    "base": 1150
+   },
+   {
+    "id": "jeep-mobil",
+    "base": 2450
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-uluwatu/latar.png",
+  "art/dunia/bali-uluwatu/oklusi/<id>.png",
+  "art/dunia/bali-uluwatu/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-uluwatu/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

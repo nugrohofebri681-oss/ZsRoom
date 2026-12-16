@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11T04:32:08.886Z",
+ "when": "2026-12-13T06:14:19.260Z",
  "note": "A05 = Chromium emulation (360x800 / 800x360, touch, Android UA, CPU x4). Not a physical phone.",
  "results": [
   {
@@ -102,7 +102,7 @@
      0.25,
      0
     ],
-    "eaten": "imxihmsx5bnof",
+    "eaten": "imxlg5xhlbjcw",
     "after": null,
     "count": [
      1,
@@ -122,7 +122,7 @@
      0.2,
      0
     ],
-    "eaten": "imxihmzapcsed",
+    "eaten": "imxlg63thctux",
     "after": {
      "lvl": 0,
      "kat": "sampah",
@@ -147,7 +147,7 @@
      0.2,
      0
     ],
-    "eaten": "imxihn6s6d29e",
+    "eaten": "imxlg6b9xda3d",
     "after": {
      "lvl": 0,
      "kat": "sampah",
@@ -258,17 +258,17 @@
       "buang"
      ],
      "on": [
-      "imxihmh607gd9",
-      "imxihmh6016hl",
-      "imxihmzapcsed"
+      "imxlg5lxu7cej",
+      "imxlg5lxu14sn",
+      "imxlg63thctux"
      ],
      "total": 13
     },
     "e1": {
      "on": [
-      "imxihmh607gd9",
-      "imxihmh6016hl",
-      "imxihmzapcsed"
+      "imxlg5lxu7cej",
+      "imxlg5lxu14sn",
+      "imxlg63thctux"
      ],
      "total": 13,
      "cek": []
@@ -333,9 +333,8 @@
    "name": "F4 audio cues fired by the timelines (straw, glass, unwrap, paper, makeup, meow, into the bag)",
    "pass": true,
    "info": [
-    "jilat",
-    "gelas",
     "gigit",
+    "gelas",
     "sendok",
     "sedot",
     "klik",
@@ -439,7 +438,6 @@
     "small": [],
     "n": 10,
     "acts": [
-     "minum",
      "buang"
     ],
     "flt": [
@@ -469,7 +467,7 @@
      "room": 60.3
     },
     "fps-a05-landscape": {
-     "popup": 51.3,
+     "popup": 52.7,
      "room": 60.7
     },
     "ui": {
@@ -537,7 +535,6 @@
       "small": [],
       "n": 10,
       "acts": [
-       "minum",
        "buang"
       ],
       "flt": [
@@ -569,14 +566,14 @@
       false,
       false
      ],
-     "uid": "imxihokfu8fft"
+     "uid": "imxlg7oep835n"
     },
     "q1": {
      "lvl": 0.8,
      "at": "tas",
      "popup": false,
      "opened": 0,
-     "dialog": "Segerr (sisa 80%)",
+     "dialog": "WAW, segerr kaliii! (sisa 80%)",
      "sfx": [
       "buka",
       "klik",
@@ -593,10 +590,10 @@
      "gift": true,
      "giftCond": "dibuka",
      "clip": 1,
-     "l1": "Isinya jepit rambut pita! Lucu bangett 😭♡ (masuk koleksi)",
+     "l1": "WAW, jepit pita! Lucu kaliii, langsung pake ahh 😭 (masuk koleksi)",
      "lip": true,
      "lipOn": true,
-     "l2": "Lipstik tipis-tipis aja... nah, cantik ✨"
+     "l2": "Tipis-tipis.. nah, cakep. Baguss ga si? ✨"
     },
     "q3": {
      "cat": true,
@@ -604,9 +601,9 @@
       3,
       2
      ],
-     "l3": "Oyen makan camilannya. Nyam nyam ♡ (sisa 2)",
+     "l3": "Hahaha lahap kali kamu, Oyen. (sisa 2)",
      "flower": true,
-     "l4": "Hmm... wangi banget ♡",
+     "l4": "Emmm.. wangi kaliii. Suka bunga ituuu ♡",
      "opened": 0,
      "bust": 0,
      "busy": false
@@ -622,7 +619,7 @@
     "put": {
      "ringkas": true,
      "shown": true,
-     "line": "Satu sendok dulu (sisa 80%)"
+     "line": "Topping dulu dong, yang paling enak. (sisa 80%)"
     },
     "popup": false,
     "opened": 0
@@ -634,7 +631,7 @@
    "info": []
   },
   {
-   "name": "Q5 reviewed scene (status \"lolos\") plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn",
+   "name": "Q5 reviewed and owner-approved scene (status \"lolos\", approved true) plays for players frame by frame: idle -> angkat -> minum -> turun, the engine draws the item layer at the hand anchor and the finger layer over it, the level drops; the stand-in is never drawn",
    "pass": true,
    "info": {
     "sedotan": true,
@@ -763,7 +760,7 @@
      "ITEM",
      "lemonade.webp",
      "makeup-liner.webp",
-     "makeup-concealer.webp",
+     "makeup-brush.webp",
      "ITEM",
      "lemonade.webp",
      "makeup-liner.webp",
@@ -1097,7 +1094,7 @@
    "room": 60.3
   },
   "fps-a05-landscape": {
-   "popup": 51.3,
+   "popup": 52.7,
    "room": 60.7
   },
   "ui": {
@@ -1165,7 +1162,6 @@
     "small": [],
     "n": 10,
     "acts": [
-     "minum",
      "buang"
     ],
     "flt": [

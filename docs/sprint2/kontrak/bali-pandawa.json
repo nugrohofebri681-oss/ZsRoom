@@ -1,0 +1,464 @@
+{
+ "zona": "bali-pandawa",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 2800,
+  "h": 3000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 3000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-pandawa/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-pandawa-zila-1u1px.png",
+  "posisiReferensi": [
+   1400,
+   2760
+  ]
+ },
+ "walk": [
+  [
+   150,
+   600,
+   2500,
+   530
+  ],
+  [
+   1200,
+   1120,
+   400,
+   1490
+  ],
+  [
+   500,
+   2600,
+   1800,
+   350
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-tenda-1",
+   "label": "Warung tenda",
+   "jejak": [
+    450,
+    980,
+    300,
+    80
+   ],
+   "base": 1060,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-tenda-2",
+   "label": "Warung tenda",
+   "jejak": [
+    850,
+    980,
+    300,
+    80
+   ],
+   "base": 1060,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "payung-kursi-1",
+   "label": "Payung & kursi",
+   "jejak": [
+    1350,
+    720,
+    160,
+    60
+   ],
+   "base": 780,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "payung-kursi-2",
+   "label": "Payung & kursi",
+   "jejak": [
+    1650,
+    760,
+    160,
+    60
+   ],
+   "base": 820,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rak-kayak",
+   "label": "Rak kayak",
+   "jejak": [
+    2150,
+    660,
+    260,
+    60
+   ],
+   "base": 720,
+   "tinggiBlockout": 80,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jemuran-rumput-laut",
+   "label": "Jemuran rumput laut",
+   "jejak": [
+    1900,
+    1000,
+    300,
+    60
+   ],
+   "base": 1060,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "patung-pandawa-ceruk-1",
+   "label": "Patung Pandawa (ceruk)",
+   "jejak": [
+    1170,
+    1350,
+    30,
+    160
+   ],
+   "base": 1510,
+   "tinggiBlockout": 260,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "patung-pandawa-ceruk-2",
+   "label": "Patung Pandawa (ceruk)",
+   "jejak": [
+    1600,
+    1650,
+    30,
+    160
+   ],
+   "base": 1810,
+   "tinggiBlockout": 260,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "patung-pandawa-ceruk-3",
+   "label": "Patung Pandawa (ceruk)",
+   "jejak": [
+    1170,
+    1950,
+    30,
+    160
+   ],
+   "base": 2110,
+   "tinggiBlockout": 260,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "patung-pandawa-ceruk-4",
+   "label": "Patung Pandawa (ceruk)",
+   "jejak": [
+    1600,
+    2250,
+    30,
+    160
+   ],
+   "base": 2410,
+   "tinggiBlockout": 260,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "pagar-pandang",
+   "label": "Pagar pandang",
+   "jejak": [
+    900,
+    2600,
+    1000,
+    20
+   ],
+   "base": 2620,
+   "tinggiBlockout": 70,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "mobil",
+   "label": "Mobil",
+   "jejak": [
+    600,
+    2820,
+    330,
+    70
+   ],
+   "base": 2890,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pandang",
+   "nama": "Titik pandang tebing",
+   "verb": "Lihat",
+   "rect": [
+    1150,
+    2620,
+    500,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "patung-1",
+   "nama": "Patung Yudistira & Bima",
+   "verb": "Lihat",
+   "rect": [
+    1210,
+    1420,
+    120,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "patung-2",
+   "nama": "Patung Arjuna",
+   "verb": "Lihat",
+   "rect": [
+    1470,
+    1720,
+    120,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "patung-3",
+   "nama": "Patung Nakula & Sadewa",
+   "verb": "Lihat",
+   "rect": [
+    1210,
+    2020,
+    120,
+    60
+   ],
+   "opsional": true
+  },
+  {
+   "id": "warung",
+   "nama": "Warung kelapa muda",
+   "verb": "Mampir",
+   "rect": [
+    470,
+    1062,
+    640,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kayak",
+   "nama": "Sewa kayak",
+   "verb": "Lihat",
+   "rect": [
+    2150,
+    722,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "rumput-laut",
+   "nama": "Jemuran rumput laut",
+   "verb": "Lihat",
+   "rect": [
+    1900,
+    1062,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pantai",
+   "nama": "Bibir pantai",
+   "verb": "Main air",
+   "rect": [
+    700,
+    610,
+    600,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "gwk",
+   "nama": "Motor ke GWK",
+   "rect": [
+    1900,
+    2860,
+    300,
+    80
+   ],
+   "ke": "bali-gwk",
+   "jalanMasuk": false
+  },
+  {
+   "id": "uluwatu",
+   "nama": "Motor ke Uluwatu",
+   "rect": [
+    1500,
+    2860,
+    300,
+    80
+   ],
+   "ke": "bali-uluwatu",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1400,
+   "y": 2760,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "kayak",
+   "nama": "Bli Kadek (kayak)",
+   "rute": [
+    [
+     1950,
+     800
+    ],
+    [
+     2450,
+     800
+    ]
+   ],
+   "kecepatan": 35,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "petani",
+   "nama": "Pak Ketut",
+   "rute": [
+    [
+     1850,
+     1090
+    ],
+    [
+     2250,
+     1090
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-tenda-1",
+    "base": 1060
+   },
+   {
+    "id": "warung-tenda-2",
+    "base": 1060
+   },
+   {
+    "id": "payung-kursi-1",
+    "base": 780
+   },
+   {
+    "id": "payung-kursi-2",
+    "base": 820
+   },
+   {
+    "id": "rak-kayak",
+    "base": 720
+   },
+   {
+    "id": "jemuran-rumput-laut",
+    "base": 1060
+   },
+   {
+    "id": "patung-pandawa-ceruk-1",
+    "base": 1510
+   },
+   {
+    "id": "patung-pandawa-ceruk-2",
+    "base": 1810
+   },
+   {
+    "id": "patung-pandawa-ceruk-3",
+    "base": 2110
+   },
+   {
+    "id": "patung-pandawa-ceruk-4",
+    "base": 2410
+   },
+   {
+    "id": "pagar-pandang",
+    "base": 2620
+   },
+   {
+    "id": "mobil",
+    "base": 2890
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-pandawa/latar.png",
+  "art/dunia/bali-pandawa/oklusi/<id>.png",
+  "art/dunia/bali-pandawa/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-pandawa/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

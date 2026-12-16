@@ -1,0 +1,6 @@
+oyen-main
+  sheet art/submissions/p1_4/k1-oyen-main/review-oyen-main-original.jpg
+NOTE oyen-main/original/main: head top jumps 44 px between frame 0 and 1
+NOTE oyen-main/original/main: head top jumps 48 px between frame 4 and 5
+NOTE oyen-main/original/main: head top jumps 39 px between frame 5 and 6
+1 scene(s), 0 hard failure(s), 3 note(s) for the visual review

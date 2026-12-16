@@ -1,0 +1,86 @@
+{
+ "rupa": "bali-pedagang",
+ "src": "assets/npc/bali-pedagang.webp",
+ "tinggi": 94,
+ "frame": [
+  256,
+  272
+ ],
+ "pivot": [
+  128,
+  264
+ ],
+ "pxPerUnit": 2.5895,
+ "langkah": 10,
+ "idle": {
+  "down": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "left": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "right": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "up": [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ]
+ },
+ "walk": {},
+ "pose": {
+  "kerja": {
+   "down": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ]
+  }
+ },
+ "fpsPose": {
+  "kerja": 4
+ },
+ "paket": null,
+ "status": "review",
+ "approved": false
+}

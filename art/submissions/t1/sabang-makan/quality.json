@@ -1,0 +1,87 @@
+{
+  "q": 95,
+  "alphaIdentical": true,
+  "samples": [
+    {
+      "frame": "idle-00.webp",
+      "width": 960,
+      "psnrDb": 42.55
+    },
+    {
+      "frame": "idle-00.webp",
+      "width": 640,
+      "psnrDb": 43.18
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 960,
+      "psnrDb": 42.53
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 640,
+      "psnrDb": 43.15
+    },
+    {
+      "frame": "makan-00.webp",
+      "width": 960,
+      "psnrDb": 42.6
+    },
+    {
+      "frame": "makan-00.webp",
+      "width": 640,
+      "psnrDb": 43.22
+    },
+    {
+      "frame": "makan-01.webp",
+      "width": 960,
+      "psnrDb": 42.41
+    },
+    {
+      "frame": "makan-01.webp",
+      "width": 640,
+      "psnrDb": 43.04
+    },
+    {
+      "frame": "makan-02.webp",
+      "width": 960,
+      "psnrDb": 42.51
+    },
+    {
+      "frame": "makan-02.webp",
+      "width": 640,
+      "psnrDb": 43.13
+    },
+    {
+      "frame": "makan-03.webp",
+      "width": 960,
+      "psnrDb": 42.41
+    },
+    {
+      "frame": "makan-03.webp",
+      "width": 640,
+      "psnrDb": 43.04
+    },
+    {
+      "frame": "makan-04.webp",
+      "width": 960,
+      "psnrDb": 42.51
+    },
+    {
+      "frame": "makan-04.webp",
+      "width": 640,
+      "psnrDb": 43.13
+    },
+    {
+      "frame": "makan-05.webp",
+      "width": 960,
+      "psnrDb": 42.4
+    },
+    {
+      "frame": "makan-05.webp",
+      "width": 640,
+      "psnrDb": 43.02
+    }
+  ],
+  "runtimeBytes": 1794410
+}

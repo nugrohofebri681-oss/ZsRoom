@@ -6,7 +6,7 @@
  * state changes, a line and a quiet sound, no picture is forced. Better no animation than a forced one.
  *
  * Modes (URL ?seni=<mode>, or ZSeni.mode = '...' at runtime):
- *   pemain      (default) scenes whose manifest status is 'lolos' (passed review) for the outfit she wears
+ *   pemain      (default) scenes 'lolos' (passed Claude's review) AND "approved": true (the owner) for her outfit
  *   review      also status 'review' (a Codex delivery under review: Claude looks at it in the game)
  *   sementara   internal engine tests: every scene plays, stand-ins included, marked "ART SEMENTARA · uji internal"
  *
@@ -30,14 +30,21 @@ const ZSeni = (() => {
   const q = typeof location === 'object' ? new URLSearchParams(location.search).get('seni') : null;
   let mode = ['pemain', 'review', 'sementara'].includes(q) ? q : 'pemain';
   let manifest = null; const ready = fetch('assets/popup/manifest.json').then(r => (r.ok ? r.json() : null)).then(m => { manifest = m; return m; }).catch(() => null);
-  const outfit = () => (typeof L === 'object' && L.outfit) || 'original';
+  // the outfit she is DRAWN in: Jogja and Sabang draw a fixed set (Jogja the Pink walk set, Sabang the beach set
+  // 'casual' = vBeachFrames) whatever the wardrobe says; elsewhere the wardrobe (L.outfit). Scene art follows this.
+  const PETA = { jogja: 'original', sabang: 'casual' };
+  // Bromo (the old map and the regional bromo-* zones): the location jacket set from the Bromo wardrobe, as
+  // 'bromo-<set>' (bromo-maroon / bromo-cocoa / bromo-blue = the blue windbreaker, not the K2 pyjamas)
+  const bromo = () => typeof currentMap === 'string' && (currentMap === 'bromo' || currentMap.startsWith('bromo-')) ? 'bromo-' + ((typeof bData === 'object' && bData.outfit) || 'maroon') : null;
+  const outfit = () => (typeof currentMap === 'string' && PETA[currentMap]) || bromo() || (typeof L === 'object' && L.outfit) || 'original';
   const scene = id => (manifest && manifest.scenes && manifest.scenes[id]) || null;
   const status = id => { const s = scene(id); return s ? s.status || 'review' : 'belum'; };
   const art = id => { const s = scene(id); return (s && s.outfits && s.outfits[outfit()]) || null; };
   // playable with real art: delivered for this outfit, and passed review (or under review in review mode)
   function siap(id) {
     const s = scene(id), o = art(id); if (!s || !o || !o.frames) return false;
-    return s.status === 'lolos' || (mode !== 'pemain' && s.status === 'review');
+    // players: passed by Claude AND approved by the owner (scene "approved": true, set only by the owner); review modes: all
+    return (s.status === 'lolos' && s.approved === true) || (mode !== 'pemain' && (s.status === 'review' || s.status === 'lolos'));
   }
   const boleh = id => siap(id) || mode === 'sementara';
   // ------------------------------------------------------------- frames

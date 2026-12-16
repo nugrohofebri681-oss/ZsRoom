@@ -1,0 +1,2340 @@
+{
+  "oats-mt": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 117,
+        "editedCellSizePx": [
+          247,
+          440
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 116,
+        "editedCellSizePx": [
+          247,
+          440
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 117,
+        "editedCellSizePx": [
+          247,
+          440
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "red-bean-mt": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 116,
+        "editedCellSizePx": [
+          248,
+          443
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 247
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 117,
+        "editedCellSizePx": [
+          247,
+          443
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 117,
+        "editedCellSizePx": [
+          247,
+          443
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 217,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "pearl-milk-tea@L": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          210,
+          377
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 245,
+        "donorRimWidthPx": 209
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 106,
+        "editedCellSizePx": [
+          210,
+          378
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 245,
+        "donorRimWidthPx": 209
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 106,
+        "editedCellSizePx": [
+          212,
+          377
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 245,
+        "donorRimWidthPx": 211
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "supreme-mixed@L": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 159,
+        "donorRimLocalPx": 106,
+        "editedCellSizePx": [
+          213,
+          377
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 190,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 212
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 159,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          210,
+          377
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 190,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 209
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 159,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          211,
+          376
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 190,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 210
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "coconut-jelly-mt@L": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          211,
+          378
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 243,
+        "donorRimWidthPx": 210
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          211,
+          378
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 243,
+        "donorRimWidthPx": 210
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 105,
+        "editedCellSizePx": [
+          213,
+          377
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 243,
+        "donorRimWidthPx": 212
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "oats-mt@L": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 127,
+        "editedCellSizePx": [
+          250,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 248
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 127,
+        "editedCellSizePx": [
+          249,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 248
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 128,
+        "editedCellSizePx": [
+          248,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 247
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            132,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "red-bean-mt@L": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 127,
+        "editedCellSizePx": [
+          249,
+          453
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 248
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 127,
+        "editedCellSizePx": [
+          249,
+          453
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 248
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 158,
+        "donorRimLocalPx": 127,
+        "editedCellSizePx": [
+          247,
+          452
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 189,
+        "originalRimWidthPx": 244,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            133,
+            36,
+            379,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            22,
+            20,
+            41,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "americano": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 198,
+        "donorRimLocalPx": 139,
+        "editedCellSizePx": [
+          269,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 141,
+        "originalRimWidthPx": 235,
+        "donorRimWidthPx": 268
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            138,
+            64,
+            374,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 198,
+        "donorRimLocalPx": 139,
+        "editedCellSizePx": [
+          268,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 141,
+        "originalRimWidthPx": 235,
+        "donorRimWidthPx": 267
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            138,
+            64,
+            374,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 198,
+        "donorRimLocalPx": 137,
+        "editedCellSizePx": [
+          268,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 141,
+        "originalRimWidthPx": 235,
+        "donorRimWidthPx": 267
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            138,
+            64,
+            374,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "lemon-americano": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 195,
+        "donorRimLocalPx": 137,
+        "editedCellSizePx": [
+          268,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 138,
+        "originalRimWidthPx": 240,
+        "donorRimWidthPx": 267
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            135,
+            52,
+            376,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 195,
+        "donorRimLocalPx": 138,
+        "editedCellSizePx": [
+          268,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 138,
+        "originalRimWidthPx": 240,
+        "donorRimWidthPx": 267
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            135,
+            52,
+            376,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 195,
+        "donorRimLocalPx": 139,
+        "editedCellSizePx": [
+          268,
+          451
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 138,
+        "originalRimWidthPx": 240,
+        "donorRimWidthPx": 267
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            135,
+            52,
+            376,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "ic-jasmine": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 187,
+        "donorRimLocalPx": 145,
+        "editedCellSizePx": [
+          248,
+          460
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 77,
+        "originalRimWidthPx": 224,
+        "donorRimWidthPx": 247
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            143,
+            46,
+            369,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            21,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 187,
+        "donorRimLocalPx": 143,
+        "editedCellSizePx": [
+          247,
+          460
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 77,
+        "originalRimWidthPx": 224,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            143,
+            46,
+            369,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            21,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 187,
+        "donorRimLocalPx": 141,
+        "editedCellSizePx": [
+          247,
+          460
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 77,
+        "originalRimWidthPx": 224,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            143,
+            46,
+            369,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            16,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            39
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            21,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "ic-earl-grey": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 144,
+        "editedCellSizePx": [
+          248,
+          459
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 80,
+        "originalRimWidthPx": 236,
+        "donorRimWidthPx": 247
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            137,
+            52,
+            375,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 141,
+        "editedCellSizePx": [
+          247,
+          459
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 80,
+        "originalRimWidthPx": 236,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            137,
+            52,
+            375,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 141,
+        "editedCellSizePx": [
+          247,
+          459
+        ],
+        "exactOriginalAlpha": false,
+        "originalTopThroughRowPx": 80,
+        "originalRimWidthPx": 236,
+        "donorRimWidthPx": 246
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            137,
+            52,
+            375,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            18,
+            41,
+            50
+          ],
+          "anchor": [
+            32,
+            40
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": false,
+          "bounds": [
+            23,
+            23,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "pearl-milk-tea": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 111,
+        "editedCellSizePx": [
+          223,
+          394
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 218,
+        "donorRimWidthPx": 222
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 111,
+        "editedCellSizePx": [
+          223,
+          394
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 218,
+        "donorRimWidthPx": 222
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 110,
+        "editedCellSizePx": [
+          223,
+          393
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 218,
+        "donorRimWidthPx": 222
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            366,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "supreme-mixed": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 112,
+        "editedCellSizePx": [
+          225,
+          397
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 224
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            147,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 112,
+        "editedCellSizePx": [
+          223,
+          396
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 222
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            147,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 193,
+        "donorRimLocalPx": 109,
+        "editedCellSizePx": [
+          224,
+          393
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 221,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 223
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            147,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  },
+  "coconut-jelly-mt": {
+    "sebagian": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 109,
+        "editedCellSizePx": [
+          225,
+          393
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 224
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "hampir": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 110,
+        "editedCellSizePx": [
+          223,
+          394
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 222
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    },
+    "kosong": {
+      "registered": {
+        "originalRimPx": 192,
+        "donorRimLocalPx": 109,
+        "editedCellSizePx": [
+          224,
+          392
+        ],
+        "exactOriginalAlpha": true,
+        "originalTopThroughRowPx": 220,
+        "originalRimWidthPx": 216,
+        "donorRimWidthPx": 223
+      },
+      "roles": {
+        "catalog": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            146,
+            84,
+            365,
+            470
+          ],
+          "anchor": [
+            256,
+            470
+          ]
+        },
+        "held": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            23,
+            20,
+            40,
+            50
+          ],
+          "anchor": [
+            32,
+            41
+          ]
+        },
+        "table": {
+          "alphaMatchesFull": true,
+          "bounds": [
+            24,
+            24,
+            40,
+            53
+          ],
+          "anchor": [
+            32,
+            53
+          ]
+        }
+      }
+    }
+  }
+}

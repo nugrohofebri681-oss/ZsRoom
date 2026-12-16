@@ -1,0 +1,41 @@
+[
+  {
+    "device": "desktop",
+    "resources": {
+      "surat-tertutup.webp": 200,
+      "kasur-kusut.webp": 200,
+      "meja-rapi.webp": 200,
+      "surat-terbuka.webp": 200,
+      "meja-berantakan.webp": 200
+    },
+    "persisted": true,
+    "playerGate": true,
+    "desktopGameplayCues": true,
+    "bedReset": true,
+    "lazyLoad": true
+  },
+  {
+    "device": "android-portrait",
+    "resources": {
+      "surat-tertutup.webp": 200,
+      "meja-berantakan.webp": 200,
+      "surat-terbuka.webp": 200,
+      "kasur-kusut.webp": 200
+    },
+    "persisted": true,
+    "playerGate": true,
+    "mobileStateFixture": true
+  },
+  {
+    "device": "android-landscape",
+    "resources": {
+      "surat-tertutup.webp": 200,
+      "meja-berantakan.webp": 200,
+      "surat-terbuka.webp": 200,
+      "kasur-kusut.webp": 200
+    },
+    "persisted": true,
+    "playerGate": true,
+    "mobileStateFixture": true
+  }
+]

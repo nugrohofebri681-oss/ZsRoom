@@ -8,12 +8,15 @@
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/kontrak/'); fs.mkdirSync(OUT, { recursive: true });
 const WAVE1 = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-penanjakan', 'bromo-cemoro-lawang'];
+const WAVE2 = ['bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir'];
+// node tools/dunia/kontrak-zona.cjs [zone,zone,...]   (default: every wave-1 and wave-2 zone)
+const ZONES = process.argv[2] ? process.argv[2].split(',') : WAVE1.concat(WAVE2);
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 (async () => {
   const srv = await serve(ROOT), b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   await p.goto(srv.url + 'index.html?seni=review');
   await p.waitForFunction(() => typeof ZDunia !== 'undefined' && ZDunia.on && typeof ZR === 'object'); await p.waitForTimeout(700);
-  for (const id of WAVE1) {
+  for (const id of ZONES) {
     const z = await p.evaluate(id => JSON.parse(JSON.stringify(ZDunia.zones[id], (k, v) => typeof v === 'function' ? undefined : v)), id);
     const seen = {}, props = (z.props || []).map(pr => {
       let n = slug(pr.label || pr.bentuk || 'prop'); seen[n] = (seen[n] || 0) + 1; if (seen[n] > 1 || (z.props.filter(q => slug(q.label || q.bentuk || 'prop') === n).length > 1)) n += '-' + seen[n];
@@ -25,7 +28,7 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
     const shot = await p.evaluate(() => ({ url: C.toDataURL('image/png'), w: C.width, h: C.height, cam: [ZLok.view.camX, ZLok.view.camY], P: [P.x, P.y] }));
     fs.writeFileSync(OUT + id + '-zila-1u1px.png', Buffer.from(shot.url.split(',')[1], 'base64'));
     const c = {
-      zona: id, versi: 2, status: 'kontrak produksi · seni approved:false sampai owner menyetujui', sumberData: 'dunia/data/zona-wave1.js',
+      zona: id, versi: 2, status: 'kontrak produksi · seni approved:false sampai owner menyetujui', sumberData: WAVE2.includes(id) ? 'dunia/data/zona-wave2.js' : 'dunia/data/zona-wave1.js', gelombang: WAVE2.includes(id) ? 2 : 1,
       dunia: z.world, kanvasLatar: { w: z.world.w, h: z.world.h, satuan: '1 u = 1 px', file: `art/dunia/${id}/latar.png` },
       kamera: { jendelaLandscapeDesktop: [1536, 1024], tinggiPandangPotret: z.viewH || 870, catatan: 'sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia', kTerukur: { 'desktop 1280×800': 0.7813, 'A05 landscape 915×412': 0.4023, 'A05 potret 412×915': 0.7572 } },
       zila: { tinggi: 95, kakiKotak: { kiri: -15, kanan: 15, atas: -14, bawah: 3 }, jalan: 110, lari: 165, probeInteraksi: '52 u di depan dada (y-18), kotak ±25', referensi: `docs/sprint2/kontrak/${id}-zila-1u1px.png`, posisiReferensi: shot.P },

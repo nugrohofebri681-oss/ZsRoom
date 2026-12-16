@@ -22,8 +22,10 @@ const FIX = path.join(ROOT, 'tmp-uji-npc');
 const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
 const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 const settle = (p, z) => p.waitForFunction(z => currentMap === z && !document.querySelector('.zdFade'), z, { timeout: 8000 }).then(() => frames(p, 4));
-const ZONES = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-penanjakan', 'bromo-cemoro-lawang'];
-const TARGET = { 'bali-gwk': [16, 24], 'jogja-malioboro': [22, 32], 'jogja-beringharjo': [12, 18], 'sabang-iboih': [10, 16], 'bromo-penanjakan': [10, 16], 'bromo-cemoro-lawang': [10, 16] };
+const ZONES = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-penanjakan', 'bromo-cemoro-lawang',
+  'bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir'];
+const TARGET = { 'bali-gwk': [16, 24], 'jogja-malioboro': [22, 32], 'jogja-beringharjo': [12, 18], 'sabang-iboih': [10, 16], 'bromo-penanjakan': [10, 16], 'bromo-cemoro-lawang': [10, 16],
+  'bali-sanur': [9, 16], 'bali-uluwatu': [14, 20], 'bali-pandawa': [8, 14], 'jogja-keraton': [10, 16], 'jogja-prambanan': [10, 16], 'sabang-rubiah': [7, 13], 'sabang-km0': [6, 12], 'bromo-lautan-pasir': [7, 13] };
 const ROWS = { down: [220, 60, 60], left: [60, 200, 60], right: [60, 90, 230], up: [230, 210, 40], pose: [200, 60, 200] };
 
 function fixtureAtlas(rupa, bad) {

@@ -7,13 +7,13 @@ const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/
 (async () => {
   const srv = await serve(ROOT), b = await chromium.launch(), p = await (await b.newContext()).newPage();
   await p.goto(srv.url + 'index.html?seni=review'); await p.waitForFunction(() => typeof ZDunia !== 'undefined' && ZDunia && ZDunia.on); await p.waitForTimeout(500);
-  const ids = await p.evaluate(() => Object.keys(ZDunia.zones));
+  const ids = process.argv[2] ? process.argv[2].split(',') : await p.evaluate(() => Object.keys(ZDunia.zones));   // optional comma list
   for (const id of ids) {
     const url = await p.evaluate(id => {
       const z = ZDunia.zones[id], d = ZLok.defs[id], k = Math.min(1, 1400 / Math.max(z.world.w, z.world.h));
       const c = document.createElement('canvas'); c.width = Math.round(z.world.w * k); c.height = Math.round(z.world.h * k) + 40;
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.save(); g.scale(k, k);
-      d.drawBg(g);
+      if (d.drawBg) d.drawBg(g);   // zones with installed art have no blockout background
       g.fillStyle = 'rgba(60,180,90,.18)'; for (const r of z.walk) g.fillRect(...r);
       g.fillStyle = 'rgba(220,40,40,.35)'; for (const r of z.solids || []) g.fillRect(...r);
       for (const pr of (z.props || []).slice().sort((a, b) => a.y + a.h - b.y - b.h)) { g.fillStyle = 'rgba(240,140,30,.55)'; g.fillRect(pr.x, pr.y, pr.w, pr.h); g.strokeStyle = 'rgba(120,70,20,.7)'; g.lineWidth = 2 / k; g.strokeRect(pr.x, pr.y - (pr.tinggi || 120) + pr.h, pr.w, pr.tinggi || 120); if (pr.label) { g.fillStyle = '#5a3a10'; g.font = `600 ${16 / k * 0.8}px system-ui`; g.fillText(pr.label, pr.x, pr.y - 4); } }

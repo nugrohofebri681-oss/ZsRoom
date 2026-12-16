@@ -19,6 +19,9 @@ const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/
 const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
 const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 const WAVE1 = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-cemoro-lawang', 'bromo-penanjakan'];
+// Wave 2 blockouts (docs/sprint2/KONTRAK_ZONA_WAVE2.md): the same checks D3 (reachability) and D6 (every POI answers)
+const WAVE2 = ['bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir'];
+const WAVE = WAVE1.concat(WAVE2);
 async function ready(p, extra = '') {
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZDunia !== 'undefined' && typeof ZUI === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(700);
@@ -85,8 +88,8 @@ const PLAN = (zone, from) => {
     const bad = zs.flatMap(([k, z]) => (z.ke || []).filter(t => !A.zones[t]).map(t => k + '->' + t)).concat(zs.filter(([, z]) => !A.regions[z.region]).map(([k]) => k + ':region'));
     const exitBad = Object.entries(ZDunia.zones).flatMap(([k, z]) => (z.exits || []).filter(e => !['atlas', 'rumah'].includes(e.to) && !A.zones[e.to]).map(e => k + '->' + e.to));
     const hubs = Object.values(A.regions).every(r => A.zones[r.hub]);
-    return { total: out.length, per, interior: zs.length - out.length, bad, exitBad, hubs, playable: W.map(z => ZDunia.playable(z)) }; }, WAVE1);
-  ok('D2 atlas 28 kawasan, tautan valid, wave-1 playable', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
+    return { total: out.length, per, interior: zs.length - out.length, bad, exitBad, hubs, playable: W.map(z => ZDunia.playable(z)) }; }, WAVE);
+  ok('D2 atlas 28 kawasan, tautan valid, wave-1 + wave-2 playable', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
 
   await p.evaluate(src => { window.PLAN_ = eval('(' + src + ')'); }, PLAN.toString());
   // D3 reachability per zone
@@ -96,7 +99,7 @@ const PLAN = (zone, from) => {
   const MENUNGGU_SENI = {};
   const plans = {};
   const missing = pl3 => [...pl3.spots.filter(s => !s.at).map(s => 'spot:' + s.id), ...pl3.exits.filter(s => !s.at).map(s => 'exit:' + s.id), ...pl3.entries.filter(e => !e.free || !e.reach).map(e => 'entry:' + e.id), ...pl3.npc.filter(n => !n.route).map(n => 'npc:' + n.id)];
-  for (const z of WAVE1) {
+  for (const z of WAVE) {
     await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z);
     const pl3 = plans[z] = await p.evaluate(PLAN, z);
     const miss = missing(pl3), tunggu = MENUNGGU_SENI[z];
@@ -147,15 +150,17 @@ const PLAN = (zone, from) => {
   await settle(p, 'bromo-penanjakan');
   await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-penanjakan', 'exits', 'pulang')); await frames(p, 3); await p.keyboard.press('KeyE');
   await settle(p, 'bromo-cemoro-lawang'); const jeep = await p.evaluate(() => [P.x, P.y]);
-  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-cemoro-lawang', 'exits', 'pasir')); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-cemoro-lawang', 'exits', 'pasir')); await frames(p, 3); await p.keyboard.press('KeyE');
+  await settle(p, 'bromo-lautan-pasir'); const pasir = await p.evaluate(() => [P.x, P.y]);
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-lautan-pasir', 'exits', 'kawah')); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
   const later = await p.evaluate(() => ({ map: currentMap, line: dialog ? (dialog[di] || '') + '' : '' }));
   await closeDialog(p);
-  const E = await p.evaluate(() => ({ pintu: ZDunia.zones['jogja-beringharjo'].entries.pintu, pasar: ZDunia.zones['jogja-malioboro'].entries.pasar, jeep: ZDunia.zones['bromo-cemoro-lawang'].entries.jeep }));
-  ok('D5 pintu pasar, jalan keluar, jeep pp, zona riset menjawab', inPos[0] === E.pintu.x && inPos[1] === E.pintu.y && back[0] === E.pasar.x && back[1] === E.pasar.y && jeep[0] === E.jeep.x && jeep[1] === E.jeep.y && later.map === 'bromo-cemoro-lawang' && /nanti/.test(later.line), { inPos, back, jeep, later, E });
+  const E = await p.evaluate(() => ({ pintu: ZDunia.zones['jogja-beringharjo'].entries.pintu, pasar: ZDunia.zones['jogja-malioboro'].entries.pasar, jeep: ZDunia.zones['bromo-cemoro-lawang'].entries.jeep, pasir: ZDunia.zones['bromo-lautan-pasir'].entries.jeep }));
+  ok('D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, zona riset menjawab', inPos[0] === E.pintu.x && inPos[1] === E.pintu.y && back[0] === E.pasar.x && back[1] === E.pasar.y && jeep[0] === E.jeep.x && jeep[1] === E.jeep.y && pasir[0] === E.pasir.x && pasir[1] === E.pasir.y && later.map === 'bromo-lautan-pasir' && /nanti/.test(later.line), { inPos, back, jeep, pasir, later, E });
 
   // D6 POIs + save + reload
   const d6 = {}, scenes = {}, d6gagal = {};
-  for (const z of WAVE1) {
+  for (const z of WAVE) {
     await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z); let n = 0;
     // NPCs step aside while each POI is probed one by one (they are tested in D8)
     const keep = await p.evaluate(z => ZDunia.npc[z].map(s => { const k = { ...s }; s.x = -9999; s.y = -9999; s.wait = 1e9; return k; }), z);
@@ -174,7 +179,7 @@ const PLAN = (zone, from) => {
   await p.reload(); await ready(p);
   const after = await p.evaluate(() => ({ map: currentMap, visited: Object.keys(ZDunia.save.visited).length, poi: Object.keys(ZDunia.save.poi).length }));
   const allSaid = Object.entries(d6).every(([z, v]) => v.said === plans[z].spots.length + '/' + plans[z].spots.length);
-  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171', allSaid && JSON.stringify(scenes) === JSON.stringify({ 'bromo-cemoro-lawang': ['warung:bromo-teh-manis'], 'bromo-penanjakan': ['warung:bromo-teh-manis'] }) && after.map === 'room' && after.visited === 6 && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, d6gagal, scenes, after, savedKeys: Object.keys(saved) });
+  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171', allSaid && JSON.stringify(scenes) === JSON.stringify({ 'bromo-cemoro-lawang': ['warung:bromo-teh-manis'], 'bromo-penanjakan': ['warung:bromo-teh-manis'] }) && after.map === 'room' && after.visited === WAVE.length && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, d6gagal, scenes, after, savedKeys: Object.keys(saved) });
 
   // D7 travel button inside a zone
   await p.evaluate(() => ZDunia.enter('sabang-iboih')); await settle(p, 'sabang-iboih');

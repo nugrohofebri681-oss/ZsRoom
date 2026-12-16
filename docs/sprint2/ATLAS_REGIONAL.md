@@ -46,9 +46,9 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | Zona | Inspirasi nyata | Jenis | Gelombang | Tahap | Isi | Yang dipertahankan | Terhubung ke |
 |---|---|---|---|---|---|---|---|
 | `bali-gwk` | Taman Budaya Garuda Wisnu Kencana | baru | 1 | blockout | gerbang & parkir; Street Theatre (toko, tari Barong/Legong); lorong tebing kapur; Lotus Pond; Plaza Garuda; Plaza Wisnu & patung GWK; Indraloka Garden | — | `bali-uluwatu`, `bali-pandawa`, `bali-kuta` |
-| `bali-uluwatu` | tebing & area pertunjukan Kecak (publik) | bangun-ulang | 2 | riset | jalur tebing; titik pandang senja; amfiteater Kecak (penonton) | spot-uluwatu-aside.webp (momen senja, dipertahankan) | `bali-gwk`, `bali-pandawa` |
-| `bali-pandawa` | jalan tebing kapur & patung Pandawa, Desa Kutuh | baru | 2 | riset | jalan tebing kapur; pantai; kayak (opsional) | — | `bali-gwk`, `bali-uluwatu` |
-| `bali-sanur` | promenade pantai Sanur | bangun-ulang | 2 | riset | promenade; pantai pagi; layangan; sunrise | S02 Sanur (referensi kualitas, tidak digambar ulang), layangan | `bali-kuta`, `bali-ubud` |
+| `bali-uluwatu` | tebing & area pertunjukan Kecak (publik) | bangun-ulang | 2 | blockout | jalur tebing; titik pandang senja; amfiteater Kecak (penonton) | spot-uluwatu-aside.webp (momen senja, dipertahankan) | `bali-gwk`, `bali-pandawa` |
+| `bali-pandawa` | jalan tebing kapur & patung Pandawa, Desa Kutuh | baru | 2 | blockout | jalan tebing kapur; pantai; kayak (opsional) | — | `bali-gwk`, `bali-uluwatu` |
+| `bali-sanur` | promenade pantai Sanur | bangun-ulang | 2 | blockout | promenade; pantai pagi; layangan; sunrise | S02 Sanur dipakai ulang sebagai sektor pantai tengah (840,300), layangan | `bali-gwk`, `bali-kuta`, `bali-ubud` |
 | `bali-kuta` | promenade & pantai Kuta | baru | 3 | riset | promenade pantai; deretan toko; senja | — | `bali-gwk`, `bali-sanur`, `bali-tanah-lot` |
 | `bali-tanah-lot` | titik pandang pantai publik | baru | 3 | riset | jalur pandang publik; suara pasang; senja | — | `bali-kuta` |
 | `bali-ubud` | pasar seni, desa, sungai | bangun-ulang | 3 | riset | pasar seni; jalan desa; sungai & puzzle pintu air; kafe | puzzle tiga pintu air, ubud-aside | `bali-sanur`, `bali-tegallalang`, `bali-bedugul` |
@@ -61,8 +61,8 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 |---|---|---|---|---|---|---|---|
 | `jogja-malioboro` | Jl. Malioboro: Tugu → Titik Nol, Pasar Beringharjo, Benteng Vredeburg (luar) | bangun-ulang | 1 | blockout | trotoar & toko; Teras Malioboro; andong & becak; pintu Pasar Beringharjo; Benteng Vredeburg (luar); Titik Nol; angkringan | angkringan Bu Sari + tiga menu, #167 bakpia (gerbang owner) | `jogja-beringharjo`, `jogja-keraton`, `jogja-kotagede` |
 | `jogja-beringharjo` (interior) | interior pasar: batik, jamu, jajanan | baru | 1 | blockout | lorong batik; jamu; jajanan & bakpia | — | `jogja-malioboro` |
-| `jogja-keraton` | halaman & jalur sejarah publik | baru | 2 | riset | alun-alun; halaman publik; Taman Sari | — | `jogja-malioboro`, `jogja-kotagede` |
-| `jogja-prambanan` | taman & pandangan candi | baru | 3 | riset | taman; titik pandang candi | — | `jogja-merapi` |
+| `jogja-keraton` | halaman & jalur sejarah publik | baru | 2 | blockout | alun-alun; halaman publik; Taman Sari | — | `jogja-malioboro`, `jogja-kotagede` |
+| `jogja-prambanan` | taman & pandangan candi | baru | 2 | blockout | taman; titik pandang candi | — | `jogja-malioboro`, `jogja-merapi` |
 | `jogja-merapi` | rute jeep & pandangan gunung | baru | 3 | riset | rute jeep; titik pandang | — | `jogja-prambanan` |
 | `jogja-parangtritis` | pantai & senja | baru | 3 | riset | pantai; senja | — | `jogja-keraton` |
 | `jogja-kotagede` | gang heritage & kerajinan perak | baru | 2 | riset | gang heritage; toko kerajinan | — | `jogja-malioboro`, `jogja-keraton` |
@@ -75,8 +75,8 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `sabang-balohan` | pelabuhan kedatangan | baru | 2 | riset | dermaga kapal cepat; transportasi | — | `sabang-kota`, `sabang-iboih` |
 | `sabang-kota` | tepi laut, toko, kuliner | baru | 2 | riset | tepi laut; toko; kuliner | — | `sabang-balohan`, `sabang-anoi-itam`, `sabang-iboih` |
 | `sabang-iboih` | Desa Wisata Iboih: pantai, kedai, homestay, dermaga ke Rubiah | bangun-ulang | 1 | blockout | pantai; deretan kedai; homestay di lereng; sewa snorkel; dermaga ke Rubiah | T1 #153/#164/#165/#168 (kedai & main air), map Sabang lama tetap legacy | `sabang-rubiah`, `sabang-km0`, `sabang-kota` |
-| `sabang-rubiah` | pulau kecil ±350 m dari Iboih, snorkeling | baru | 2 | riset | dermaga; pantai; snorkeling aman (opsional) | — | `sabang-iboih` |
-| `sabang-km0` | Tugu Kilometer Nol Indonesia | baru | 2 | riset | tugu; suvenir; sertifikat (opsional) | — | `sabang-iboih` |
+| `sabang-rubiah` | pulau kecil ±350 m dari Iboih, snorkeling | baru | 2 | blockout | dermaga; pantai; snorkeling aman (opsional) | — | `sabang-iboih` |
+| `sabang-km0` | Tugu Kilometer Nol Indonesia | baru | 2 | blockout | tugu; suvenir; sertifikat (opsional) | — | `sabang-iboih` |
 | `sabang-anoi-itam` | pasir hitam & benteng (pandangan publik) | baru | 3 | riset | pantai pasir hitam; benteng | — | `sabang-kota`, `sabang-gua-sarang` |
 | `sabang-gua-sarang` | titik pandang tebing publik | baru | 3 | riset | titik pandang | — | `sabang-anoi-itam` |
 
@@ -86,7 +86,7 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 |---|---|---|---|---|---|---|---|
 | `bromo-cemoro-lawang` | desa basis di bibir kaldera: homestay, warung, jeep | bangun-ulang | 1 | blockout | jalan desa; homestay; warung teh; pangkalan jeep; pandangan kaldera | lemari jaket Bromo (maroon/cocoa/windbreaker biru), kedai Bu Rini | `bromo-penanjakan`, `bromo-lautan-pasir` |
 | `bromo-penanjakan` | titik pandang sunrise ±2.700 mdpl | bangun-ulang | 1 | blockout | parkir jeep; tangga; dek pandang sunrise; warung teh; titik foto | panggung sunrise & foto sunrise photo-<set>-1/2 (dipertahankan) | `bromo-cemoro-lawang` |
-| `bromo-lautan-pasir` | Pasir Berbisik, pandangan publik Pura Luhur Poten | bangun-ulang | 2 | riset | pemberhentian jeep; jelajah pasir; hati di pasir | mini-game hati di pasir | `bromo-cemoro-lawang`, `bromo-kawah`, `bromo-savana` |
+| `bromo-lautan-pasir` | Pasir Berbisik, pandangan publik Pura Luhur Poten | bangun-ulang | 2 | blockout | pemberhentian jeep; jelajah pasir; hati di pasir | mini-game hati di pasir | `bromo-cemoro-lawang`, `bromo-kawah`, `bromo-savana` |
 | `bromo-kawah` | jalur publik (fiksi aman, tanpa akses terlarang) | baru | 3 | riset | jalur aman; titik pandang | — | `bromo-lautan-pasir` |
 | `bromo-savana` | bukit hijau | baru | 3 | riset | bukit hijau; piknik; foto | — | `bromo-lautan-pasir` |
 
@@ -170,7 +170,7 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 - Pengukuran A05 kelas 4× CPU (uji D9, GWK sambil berjalan): median 16,7 ms, p95 ≤ 33,4 ms (dua kali ukur).
 - Ulangi pengukuran ini setelah seni HD masuk. Batasnya median < 34 ms.
 
-## 4. Status per zona (gelombang 1)
+## 4. Status per zona (gelombang 1 dan 2)
 
 | Zona | Riset | Blockout | Seni HD | Playable | QA | Owner |
 |---|---|---|---|---|---|---|
@@ -180,7 +180,16 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `sabang-iboih` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `bromo-penanjakan` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `bromo-cemoro-lawang` (persiapan) | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| 22 kawasan lain | daftar isi dan tautan di atlas | — | — | — | — | — |
+| **Gelombang 2** (`KONTRAK_ZONA_WAVE2.md`) | | | | | | |
+| `bali-sanur` | ✔ | ✔ | menunggu Codex (S02 dipakai ulang) | blockout (review) | ✔ D3/D6, N1–N3 | belum |
+| `bali-uluwatu` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `bali-pandawa` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `jogja-keraton` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `jogja-prambanan` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `sabang-rubiah` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `sabang-km0` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `bromo-lautan-pasir` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| 14 kawasan lain | daftar isi dan tautan di atlas | — | — | — | — | — |
 
 Sebuah zona dihitung sebagai kawasan regional baru setelah mencapai tahap `playable` dengan seni HD. Popup saja tidak membuat sebuah zona dihitung.
 

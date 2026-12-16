@@ -1,0 +1,403 @@
+{
+ "zona": "sabang-rubiah",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-rubiah/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-rubiah-zila-1u1px.png",
+  "posisiReferensi": [
+   1970,
+   560
+  ]
+ },
+ "walk": [
+  [
+   1900,
+   300,
+   140,
+   420
+  ],
+  [
+   200,
+   700,
+   2400,
+   610
+  ],
+  [
+   1100,
+   1300,
+   250,
+   360
+  ],
+  [
+   800,
+   1650,
+   900,
+   260
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung",
+   "label": "Warung",
+   "jejak": [
+    400,
+    1050,
+    360,
+    90
+   ],
+   "base": 1140,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "sewa-alat-snorkel",
+   "label": "Sewa alat snorkel",
+   "jejak": [
+    900,
+    1050,
+    320,
+    90
+   ],
+   "base": 1140,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bale-pantai",
+   "label": "Bale pantai",
+   "jejak": [
+    2150,
+    1050,
+    260,
+    110
+   ],
+   "base": 1160,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "ayunan",
+   "label": "Ayunan",
+   "jejak": [
+    2450,
+    780,
+    120,
+    40
+   ],
+   "base": 820,
+   "tinggiBlockout": 180,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "reruntuhan",
+   "label": "Reruntuhan",
+   "jejak": [
+    950,
+    1660,
+    500,
+    90
+   ],
+   "base": 1750,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    300,
+    900,
+    40,
+    30
+   ],
+   "base": 930,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    1700,
+    1150,
+    40,
+    30
+   ],
+   "base": 1180,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    2550,
+    1200,
+    40,
+    30
+   ],
+   "base": 1230,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "dermaga",
+   "nama": "Ujung dermaga",
+   "verb": "Lihat",
+   "rect": [
+    1900,
+    410,
+    140,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "snorkel",
+   "nama": "Snorkeling (dangkal)",
+   "verb": "Lihat",
+   "rect": [
+    500,
+    710,
+    600,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kaca",
+   "nama": "Perahu kaca",
+   "verb": "Lihat",
+   "rect": [
+    1760,
+    640,
+    140,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "alat",
+   "nama": "Sewa alat snorkel",
+   "verb": "Lihat",
+   "rect": [
+    920,
+    1142,
+    280,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung",
+   "verb": "Mampir",
+   "rect": [
+    420,
+    1142,
+    320,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bale",
+   "nama": "Bale pantai",
+   "verb": "Lihat",
+   "rect": [
+    2150,
+    1162,
+    260,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "ayunan",
+   "nama": "Ayunan",
+   "verb": "Main",
+   "rect": [
+    2430,
+    822,
+    160,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "reruntuhan",
+   "nama": "Reruntuhan karantina haji",
+   "verb": "Lihat",
+   "rect": [
+    1000,
+    1752,
+    400,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "iboih",
+   "nama": "Perahu ke Iboih",
+   "rect": [
+    1900,
+    300,
+    140,
+    40
+   ],
+   "ke": "sabang-iboih",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "dermaga": {
+   "x": 1970,
+   "y": 560,
+   "dir": "down"
+  }
+ },
+ "npcs": [
+  {
+   "id": "perahu",
+   "nama": "Bang Rizal (perahu)",
+   "rute": [
+    [
+     2100,
+     760
+    ],
+    [
+     2140,
+     800
+    ]
+   ],
+   "kecepatan": 15,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pemandu",
+   "nama": "Pemandu snorkel",
+   "rute": [
+    [
+     400,
+     800
+    ],
+    [
+     1150,
+     800
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kak-nur",
+   "nama": "Kak Ani (warung)",
+   "rute": [
+    [
+     450,
+     1180
+    ],
+    [
+     720,
+     1180
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung",
+    "base": 1140
+   },
+   {
+    "id": "sewa-alat-snorkel",
+    "base": 1140
+   },
+   {
+    "id": "bale-pantai",
+    "base": 1160
+   },
+   {
+    "id": "ayunan",
+    "base": 820
+   },
+   {
+    "id": "reruntuhan",
+    "base": 1750
+   },
+   {
+    "id": "pohon-1",
+    "base": 930
+   },
+   {
+    "id": "pohon-2",
+    "base": 1180
+   },
+   {
+    "id": "pohon-3",
+    "base": 1230
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-rubiah/latar.png",
+  "art/dunia/sabang-rubiah/oklusi/<id>.png",
+  "art/dunia/sabang-rubiah/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-rubiah/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

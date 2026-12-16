@@ -220,3 +220,51 @@ Diuji `tools/lokasi/test-mixue-npc.cjs` (M1–M10).
 - Zona HD **tidak** dinyatakan selesai sebelum seni NPC fungsional terintegrasi dan diuji.
 - Semua aset `approved:false`, Draft PR, checksum di arsip, sprite lock 63, tanpa merge ke main.
 - Persetujuan gaya map dan gaya aktor adalah keputusan owner yang terpisah.
+
+## 9. Wave 2: rupa baru dan pemakaian ulang
+
+Format sama dengan §2 (sel 256 × 320, pivot (128, 304), 2,5895 px/u, idle + jalan 4 arah + pose). Data ada di `dunia/data/npc-wave2.js`. Gaya mengikuti NPC Wave 1. Harmonisasi gaya NPC ke chibi anime Zila adalah backlog terpisah (`BACKLOG_SPRINT2.md`), bukan syarat batch ini.
+
+**Pemakaian ulang lebih dulu.** 27 desain yang ada dipakai di zona Wave 2:
+
+| Zona | Desain lama yang dipakai |
+|---|---|
+| Sanur | bali-pedagang (Bli Wayan, pasar seni), pedagang, lansia, keluarga-ibu, keluarga-ayah, anak, wisatawan-a/b/c |
+| Uluwatu | bali-pedagang (petugas sarung), bali-pemandu, wisatawan-c, keluarga-ayah |
+| Pandawa | bali-pedagang (warung), wisatawan-a, keluarga-ibu |
+| Keraton | jogja-pedagang (Bu Sri pembatik), jogja-pelajar, lansia, wisatawan-c |
+| Prambanan | petugas, pedagang, jogja-pelajar, keluarga-ayah |
+| Rubiah | sabang-nelayan (Bang Rizal), sabang-pedagang (Kak Ani), aceh-mahasiswi, aceh-pemuda, keluarga-ibu/ayah, anak |
+| KM0 | petugas, aceh-pemuda (Bang Fikri), aceh-mahasiswi, sabang-pedagang, lansia |
+| Lautan Pasir | bromo-sopir, bromo-warga, wisatawan-dingin, lansia |
+
+**Rupa baru (14)** hanya untuk peran lokal yang belum ada:
+
+| Rupa | Tinggi | Peran | Pose wajib |
+|---|---|---|---|
+| `bali-kecak` | 98 u | Penari Kecak, kain poleng, bertelanjang dada | `kerja` duduk bersila, tangan bergetar "cak" (4 frame); boleh tanpa jalan |
+| `bali-kecak-b` | 96 u | Varian lebih tua, berkumis, udeng putih | sama |
+| `bali-kecak-c` | 94 u | Varian remaja, bunga kamboja | sama |
+| `bali-peselancar` | 100 u | Peselancar / penyewa kayak / sepeda | jalan + `bawa` (papan/dayung) |
+| `bali-nelayan` | 98 u | Nelayan jukung / petani rumput laut | `kerja` menata jaring/rumput laut |
+| `wisatawan-pantai` | 97 u | Wisatawan pantai | jalan |
+| `jogja-abdi-dalem` | 100 u | Abdi dalem: surjan biru, blangkon, jarik, tanpa alas kaki | jalan pelan |
+| `jogja-pengrawit` | 98 u | Penabuh gamelan, beskap | `kerja` duduk menabuh; boleh tanpa jalan |
+| `jogja-pengrawit-b` | 96 u | Varian tua, surjan lurik | sama |
+| `jogja-penari` | 96 u | Penari Ramayana, kemben dan jarik prada | `kerja` menari halus |
+| `jogja-pemandu` | 100 u | Pemandu candi/keraton, kemeja batik | jalan + idle menghadap Zila |
+| `sabang-pemandu-snorkel` | 100 u | Pemandu snorkel, rash guard lengan panjang | jalan |
+| `wisatawan-snorkel` | 95 u | Wisatawan snorkel **berhijab**, baju renang muslimah, pelampung | jalan |
+| `bromo-penyewa-kuda` | 100 u | Penyewa kuda Tengger: sarung, kupluk | jalan + idle memegang tali (kuda = aktor kendaraan, `KONTRAK_KENDARAAN.md`) |
+
+Varian Kecak dan pengrawit dibuat karena satu kelompok pertunjukan yang seluruhnya kembar gagal uji N3 (NPC kembar berdampingan). Pakaian tetap seragam; wajah, umur dan postur berbeda.
+
+**Urutan:**
+
+1. Kecak (3);
+2. pengrawit (2) + abdi dalem + pemandu Jogja;
+3. pantai Bali (peselancar, nelayan, wisatawan-pantai);
+4. Sabang (2);
+5. penari Jogja + penyewa kuda.
+
+Rupa yang selesai langsung dipasang. Sampai saat itu, mode pemain memakai sprite lama (`lama`) seperti Wave 1.

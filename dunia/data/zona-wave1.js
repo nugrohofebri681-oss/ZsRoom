@@ -131,11 +131,11 @@ const ZDUNIA_ZONA = {
     ],
     exits: [
       { id: 'parkir', name: 'Drop-off · atlas Bali', verb: 'Pergi', x: 1450, y: 3140, w: 500, h: 55, to: 'atlas', via: 'motor' },
-      { id: 'uluwatu', name: 'Papan arah · Uluwatu', verb: 'Pergi', x: 2435, y: 2960, w: 140, h: 55, to: 'bali-uluwatu', via: 'motor' },
-      { id: 'pandawa', name: 'Papan arah · Pantai Pandawa', verb: 'Pergi', x: 2670, y: 2960, w: 140, h: 55, to: 'bali-pandawa', via: 'motor' },
+      { id: 'uluwatu', name: 'Papan arah · Uluwatu', verb: 'Pergi', x: 2435, y: 2960, w: 140, h: 55, to: 'bali-uluwatu', entry: 'parkir', via: 'motor' },
+      { id: 'pandawa', name: 'Papan arah · Pantai Pandawa', verb: 'Pergi', x: 2670, y: 2960, w: 140, h: 55, to: 'bali-pandawa', entry: 'parkir', via: 'motor' },
       { id: 'kuta', name: 'Papan arah · Kuta', verb: 'Pergi', x: 865, y: 2935, w: 140, h: 55, to: 'bali-kuta', via: 'motor' },
     ],
-    entries: { gerbang: { x: 1700, y: 3100, dir: 'up' } },
+    entries: { gerbang: { x: 1700, y: 3100, dir: 'up' }, papan: { x: 2550, y: 2900, dir: 'up' } },
     npcs: [
       { id: 'pemandu', name: 'Bli Pemandu', warna: '#6d8fb3', route: [[400, 2440], [1700, 2440], [3000, 2440]], speed: 50,
         lines: ['Selamat datang di GWK! Pertunjukan di Street Theatre, patungnya di plaza paling atas.', 'Lewat lorong tebing aja, nanti ketemu Lotus Pond.'] },
@@ -210,9 +210,9 @@ const ZDUNIA_ZONA = {
     exits: [
       { id: 'pasar', name: 'Pasar Beringharjo', verb: 'Masuk', x: 1300, y: 2236, w: 180, h: 50, to: 'jogja-beringharjo', entry: 'pintu', via: 'masuk' },
       { id: 'stasiun', name: 'Stasiun Tugu · atlas Jogja', verb: 'Pergi', x: 1150, y: 60, w: 300, h: 80, to: 'atlas', via: 'jalan' },
-      { id: 'keraton', name: 'Arah Keraton', verb: 'Pergi', x: 1300, y: 4100, w: 180, h: 120, to: 'jogja-keraton', via: 'andong' },
+      { id: 'keraton', name: 'Arah Keraton', verb: 'Pergi', x: 1300, y: 4100, w: 180, h: 120, to: 'jogja-keraton', entry: 'utara', via: 'andong' },
     ],
-    entries: { utara: { x: 450, y: 260, dir: 'down' }, pasar: { x: 1390, y: 2320, dir: 'down' } },
+    entries: { utara: { x: 450, y: 260, dir: 'down' }, pasar: { x: 1390, y: 2320, dir: 'down' }, selatan: { x: 1390, y: 4000, dir: 'up' } },
     npcs: [
       { id: 'kusir', name: 'Pak Kusir', warna: '#7a6a55', route: [[570, 1460], [570, 1460]], speed: 1,
         lines: ['Andong, Mbak? Keliling sampai Keraton.', 'Kudanya namanya Mawar, jinak kok.'] },
@@ -310,11 +310,11 @@ const ZDUNIA_ZONA = {
         lines: ['Dari atas sini lautnya kelihatan dua warna, hijau sama biru tua.'] },
     ],
     exits: [
-      { id: 'rubiah', name: 'Perahu ke Rubiah', verb: 'Naik', x: 1500, y: 180, w: 140, h: 70, to: 'sabang-rubiah', via: 'perahu' },
-      { id: 'km0', name: 'Arah Kilometer Nol', verb: 'Pergi', x: 2850, y: 900, w: 200, h: 200, to: 'sabang-km0', via: 'motor' },
+      { id: 'rubiah', name: 'Perahu ke Rubiah', verb: 'Naik', x: 1500, y: 180, w: 140, h: 70, to: 'sabang-rubiah', entry: 'dermaga', via: 'perahu' },
+      { id: 'km0', name: 'Arah Kilometer Nol', verb: 'Pergi', x: 2850, y: 900, w: 200, h: 200, to: 'sabang-km0', entry: 'parkir', via: 'motor' },
       { id: 'ojek', name: 'Pangkalan ojek · atlas Sabang', verb: 'Pergi', x: 150, y: 900, w: 160, h: 200, to: 'atlas', via: 'motor' },
     ],
-    entries: { jalan: { x: 320, y: 1000, dir: 'right' } },
+    entries: { jalan: { x: 320, y: 1000, dir: 'right' }, dermaga: { x: 1580, y: 420, dir: 'down' }, timur: { x: 2780, y: 1000, dir: 'left' } },
     npcs: [
       { id: 'perahu', name: 'Bang Perahu', warna: '#5f7f9a', route: [[1585, 560], [1585, 600]], speed: 10,
         lines: ['Ke Rubiah, Dek? Perahu kaca juga ada, bisa lihat karang dari atas.', 'Sepuluh menit aja nyeberangnya.'] },
@@ -360,7 +360,7 @@ const ZDUNIA_ZONA = {
     ],
     exits: [
       { id: 'penanjakan', name: 'Jeep ke Penanjakan', verb: 'Naik', x: 650, y: 1664, w: 340, h: 40, to: 'bromo-penanjakan', entry: 'parkir', via: 'jeep' },
-      { id: 'pasir', name: 'Turun ke Lautan Pasir', verb: 'Pergi', x: 1710, y: 420, w: 110, h: 120, to: 'bromo-lautan-pasir', via: 'jeep' },
+      { id: 'pasir', name: 'Turun ke Lautan Pasir', verb: 'Pergi', x: 1710, y: 420, w: 110, h: 120, to: 'bromo-lautan-pasir', entry: 'jeep', via: 'jeep' },
       { id: 'gapura', name: 'Gapura desa · atlas Bromo', verb: 'Pergi', x: 2600, y: 950, w: 100, h: 180, to: 'atlas', via: 'motor' },
     ],
     entries: { gapura: { x: 2480, y: 1040, dir: 'left' }, jeep: { x: 760, y: 1250, dir: 'up' } },

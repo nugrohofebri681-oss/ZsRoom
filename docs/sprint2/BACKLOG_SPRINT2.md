@@ -75,3 +75,17 @@ S02 Sanur tidak diubah.
 | Jogja | menu angkringan tetap; bakpia siap dengan gerbang owner | #167 | menunggu |
 | Bromo / Bali | tanpa perubahan | Sprint 2 (B1, L1, L2) | — |
 | D'Mentai | tanpa perubahan | Sprint 2 setelah G2 | — |
+
+## 6. Backlog terpisah setelah Wave 1 (dicatat saat Wave 2 dibuka)
+
+Wave 1 diterima sebagai dasar produksi lanjutan (uji owner di Samsung A05 tanpa gangguan performa berarti). Ini **bukan** persetujuan final semua aset runtime. Butir di bawah dikerjakan sebagai lajur sendiri. **Wave 1 tidak diulang hanya untuk menyelesaikan backlog ini.**
+
+| ID | Butir | Catatan |
+|---|---|---|
+| BK-1 | **NPC Visual Harmonization** | Gaya NPC didekatkan ke chibi anime Zila. Dikerjakan **setelah renovasi regional**. Sprite Zila tidak diubah. NPC tidak digambar ulang seluruhnya sekarang. Perbedaan gaya NPC–Zila saat ini diterima. |
+| BK-2 | K9 + render Bedroom V2 di bawah popup | Pre-existing. A/B terkontrol Wave 1: 0/8 gagal lama dan baru (`HASIL_WAVE1_FINAL.md`). |
+| BK-3 | Pose duduk outfit Bromo | Pose duduk untuk outfit lokasi Bromo di adegan popup. |
+| BK-4 | Varian subuh Penanjakan | Latar subuh sebelum sunrise untuk zona Penanjakan. |
+| BK-5 | Uji fisik formal A05 | Protokol tertulis di perangkat nyata: fps, memori, panas, waktu muat per zona. |
+
+Tetap dengan gerbangnya sendiri: **K2** dan **D'Mentai** (mengikuti dependensi G2/Mixue).

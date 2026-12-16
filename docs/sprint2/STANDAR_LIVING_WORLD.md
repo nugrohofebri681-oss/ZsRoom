@@ -40,7 +40,7 @@ Kalimat Zila tetap mengikuti Policy R (`docs/ZILA_VOICE.md`, `ZILA_LINES`).
 
 Setiap interior memakai pola yang sama: titik, antre, kursi, dan siklus pelanggan sebagai data, plus rupa yang dipakai ulang lintas lokasi (`aceh-mahasiswi`, `aceh-pemuda`, `aceh-ibu`, `aceh-pelajar`).
 
-## 4. Backlog kendaraan bergerak
+## 4. Kendaraan bergerak (lajur produksi dibuka di Wave 2: `KONTRAK_KENDARAAN.md`)
 
 Kendaraan adalah **aktor terpisah**, bukan bagian lukisan latar. Kendaraan memakai rute `ZNpc` dengan atlas sendiri (4 arah, jalan dikunci ke jarak seperti NPC), tidak solid bagi Zila, dan di-y-sort. Kendaraan tidak dikendarai Zila kecuali sebagai node transport yang sudah ada.
 
@@ -52,7 +52,7 @@ Kendaraan adalah **aktor terpisah**, bukan bagian lukisan latar. Kendaraan memak
 | Perahu | Iboih, Balohan, Rubiah | Bergoyang di dermaga; sesekali berangkat menuju luar layar | Air tetap di latar; perahu dengan offset gelombang |
 | Kapal feri (opsional) | Balohan | Datang dan pergi di batas layar | Skala besar, dipotong tepi layar |
 
-Urutan: becak dan andong dulu (zona Malioboro sudah blockout), lalu jeep, lalu perahu. Pekerjaan seni kendaraan dimulai setelah 16 rupa NPC tambahan selesai.
+Urutan: becak dan andong dulu, lalu jeep, lalu perahu dan jukung, lalu kuda (opsional). **Status Wave 2: dibuka.** Kontrak atlas (sel besar, pivot, 2,5895 px/u), rute, pangkalan dan cara naik lewat exit `via` yang sudah ada ada di `KONTRAK_KENDARAAN.md`. Tidak ada simulator mengemudi.
 
 ## 5. Gerbang
 

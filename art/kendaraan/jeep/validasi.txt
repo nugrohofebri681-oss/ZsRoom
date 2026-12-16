@@ -1,0 +1,2 @@
+jeep: OK  sel [768, 384] pivot [384, 368] 2.5894736842105264 px/u, langkah 30 u/frame, pose ['parkir']
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

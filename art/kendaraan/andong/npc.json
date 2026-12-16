@@ -1,0 +1,30 @@
+{
+  "rupa": "andong",
+  "tinggi": 145,
+  "frame": [
+    768,
+    448
+  ],
+  "pivotKaki": [
+    384,
+    432
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "langkahU": 25,
+  "status": "review",
+  "approved": false,
+  "measure": {
+    "lebarU": 237.5,
+    "tinggiU": 144.4
+  },
+  "pose": {
+    "parkir": [
+      {
+        "baris": 4,
+        "n": 2,
+        "fps": 2,
+        "arah": "left"
+      }
+    ]
+  }
+}

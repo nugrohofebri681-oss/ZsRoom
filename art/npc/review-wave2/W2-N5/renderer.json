@@ -1,0 +1,61 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "penari",
+          "rupa": "jogja-penari"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "jogja-penari",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "penari",
+          "rupa": "jogja-penari"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "jogja-penari",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "penari",
+          "rupa": "jogja-penari"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "jogja-penari",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

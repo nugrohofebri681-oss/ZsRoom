@@ -1,0 +1,40 @@
+{
+  "propsAdd": [
+    {
+      "x": 1480,
+      "y": 2202,
+      "w": 117,
+      "h": 42,
+      "tinggi": 30,
+      "label": "Bangku depan pasar"
+    },
+    {
+      "x": 1439,
+      "y": 3010,
+      "w": 76,
+      "h": 37,
+      "tinggi": 27,
+      "label": "Bangku trotoar timur"
+    }
+  ],
+  "routes": {
+    "trotoar timur": [
+      [
+        1190,
+        1955
+      ],
+      [
+        1190,
+        2300
+      ],
+      [
+        1260,
+        2650
+      ],
+      [
+        1260,
+        3060
+      ]
+    ]
+  }
+}

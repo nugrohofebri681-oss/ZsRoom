@@ -1,0 +1,17 @@
+{
+  "zona": "jogja-malioboro",
+  "approved": false,
+  "status": "review",
+  "basis": "2c94ec1621a5c3a286406c5ea2901b5920f5086a",
+  "oklusi": {
+    "angkringan": 2834,
+    "fasad-pasar": 2233,
+    "lampu-1": 606,
+    "lampu-2": 717,
+    "lampu-3": 1422,
+    "lampu-4": 1896,
+    "monumen-serangan-umum-1-maret": 4129
+  },
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay."
+}

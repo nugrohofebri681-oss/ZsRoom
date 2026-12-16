@@ -1,0 +1,19 @@
+{
+  "rupa": "jogja-kusir",
+  "tinggi": 100,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-140a1838-6e0f-488d-8571-442d809acf5f.png",
+    "sha256": "ab65c587e00f868ea45da0e9d0c0988678c0c5adeb23e11cf8e30111b42ebbff"
+  }
+}

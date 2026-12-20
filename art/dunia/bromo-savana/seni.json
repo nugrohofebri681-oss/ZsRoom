@@ -1,0 +1,14 @@
+{
+  "zona": "bromo-savana",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "warung-tenda-1": 1580,
+    "warung-tenda-2": 1580,
+    "batu": 980,
+    "tikar-piknik": 1100,
+    "pohon-1": 730,
+    "pohon-2": 730
+  }
+}

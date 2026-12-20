@@ -1,9 +1,9 @@
 {
-  "ukuran": [
+  "ukuranDunia": [
     3400,
     3000
   ],
-  "overlapMin": 365,
+  "overlapMin": 128,
   "sektor": [
     {
       "file": "c0r0.png",
@@ -13,7 +13,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.88
+      "detail": 3.45
     },
     {
       "file": "c1r0.png",
@@ -23,7 +23,7 @@
         1536,
         1024
       ],
-      "detailLuma": 5.56
+      "detail": 5.169
     },
     {
       "file": "c2r0.png",
@@ -33,37 +33,37 @@
         1536,
         1024
       ],
-      "detailLuma": 3.94
+      "detail": 3.492
     },
     {
       "file": "c0r1.png",
       "x": 0,
-      "y": 659,
+      "y": 658,
       "ukuran": [
         1536,
         1024
       ],
-      "detailLuma": 3.94
+      "detail": 3.615
     },
     {
       "file": "c1r1.png",
       "x": 932,
-      "y": 659,
+      "y": 658,
       "ukuran": [
         1536,
         1024
       ],
-      "detailLuma": 5.21
+      "detail": 5.168
     },
     {
       "file": "c2r1.png",
       "x": 1864,
-      "y": 659,
+      "y": 658,
       "ukuran": [
         1536,
         1024
       ],
-      "detailLuma": 4.03
+      "detail": 3.77
     },
     {
       "file": "c0r2.png",
@@ -73,7 +73,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.33
+      "detail": 3.291
     },
     {
       "file": "c1r2.png",
@@ -83,7 +83,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.26
+      "detail": 3.233
     },
     {
       "file": "c2r2.png",
@@ -93,7 +93,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.82
+      "detail": 3.769
     },
     {
       "file": "c0r3.png",
@@ -103,7 +103,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.44
+      "detail": 3.362
     },
     {
       "file": "c1r3.png",
@@ -113,7 +113,7 @@
         1536,
         1024
       ],
-      "detailLuma": 3.46
+      "detail": 3.416
     },
     {
       "file": "c2r3.png",
@@ -123,59 +123,17 @@
         1536,
         1024
       ],
-      "detailLuma": 3.71
+      "detail": 3.446
     }
   ],
-  "sumberNative": [
-    {
-      "file": "neutral-jogja-stone.png",
-      "asal": "exec-dfe0cea1-5141-46f9-9795-688d5e97b7c9.png",
-      "sha256": "d4d17c2f206b2ca252b2094ce4eea06236b0171e864a18bc014b08ffc9bf1817"
-    },
-    {
-      "file": "jogja-grass-plain.png",
-      "asal": "exec-8987ff6a-cc6f-4459-a2cb-3e6034260f6c.png",
+  "sumber": {
+    "grass": {
+      "file": "exec-8987ff6a-cc6f-4459-a2cb-3e6034260f6c.png",
       "sha256": "d8bdd72c32b3a714375ef36219b1364978667613a25217246f405b93c44f3fee"
     },
-    {
-      "file": "31.png",
-      "asal": "exec-36c0ad98-63dc-4997-bd6e-a9b3711c9a2a.png",
-      "sha256": "d1669620f005c54c38588f69339d83e0cb3e6520780fdf64428e2e5b88c29520"
-    },
-    {
-      "file": "prambanan-complex.png",
-      "asal": "exec-cf0b59fd-b8a2-4d15-8be6-9667d2880a77.png",
-      "sha256": "909c829caf382ee9861dd6ab948376b0dbfad18c5286c0b5da3b5980436e8756"
-    },
-    {
-      "file": "36.png",
-      "asal": "exec-0108b60a-75f2-408a-b138-8acfb015a17f.png",
-      "sha256": "f354575ce63952dd183970c9d2618ce6a831073504ed8ac8b41f3a205d7d3a1d"
-    },
-    {
-      "file": "26.png",
-      "asal": "exec-295ec069-3a85-4085-a6bf-dd5836c45394.png",
-      "sha256": "17fce8b768bf5f277a827d22babfb93e659ee6f0a89dde6b9c9c52ec153b97a5"
-    },
-    {
-      "file": "prambanan-deer.png",
-      "asal": "exec-d0277771-971a-4fc4-b9ec-3fea327c2497.png",
-      "sha256": "3884985ad36e0c9240a5250cb91cc266e85d2bcd46cbf761c52c5f796f4f5172"
-    },
-    {
-      "file": "prambanan-ramayana.png",
-      "asal": "exec-0fecbf26-4e07-4c90-84bc-15bef770a362.png",
-      "sha256": "99f3a265963ada13ba83406593a584fc2ac94360606d91e625179f51da80d09a"
-    },
-    {
-      "file": "37.png",
-      "asal": "exec-2bfbd434-32ad-4408-b8e1-4c9e8ef85fca.png",
-      "sha256": "f78be09a345c75499bcee67402bbe477da955045b893a49dbdda408a0ec54a7e"
-    },
-    {
-      "file": "jogja-banyan.png",
-      "asal": "exec-62d64602-0d3a-4b16-b7e8-60ee6d1bbec3.png",
-      "sha256": "f406a8df83c05d96a8545fbee7b9076063f975a0784b7892aca2c98b303f04e7"
+    "paving": {
+      "file": "exec-dfe0cea1-5141-46f9-9795-688d5e97b7c9.png",
+      "sha256": "d4d17c2f206b2ca252b2094ce4eea06236b0171e864a18bc014b08ffc9bf1817"
     }
-  ]
+  }
 }

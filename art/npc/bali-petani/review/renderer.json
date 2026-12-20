@@ -1,0 +1,94 @@
+{
+  "basis": "0aaa72c",
+  "mode": "seni=review",
+  "fixture": true,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "petani",
+          "rupa": "bali-petani"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-petani",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bali-petani.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "petani",
+          "rupa": "bali-petani"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-petani",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bali-petani.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "petani",
+          "rupa": "bali-petani"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "bali-petani",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-petani",
+          "arah": "left"
+        }
+      ],
+      "responses": {
+        "bali-petani.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+bali-petani: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 12.0 u/frame, pose ['kerja']

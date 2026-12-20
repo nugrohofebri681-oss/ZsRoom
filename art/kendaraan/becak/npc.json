@@ -1,0 +1,30 @@
+{
+  "rupa": "becak",
+  "tinggi": 103,
+  "frame": [
+    512,
+    384
+  ],
+  "pivotKaki": [
+    256,
+    368
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "langkahU": 24,
+  "status": "review",
+  "approved": false,
+  "measure": {
+    "lebarU": 142.1,
+    "tinggiU": 103.1
+  },
+  "pose": {
+    "parkir": [
+      {
+        "baris": 4,
+        "n": 2,
+        "fps": 2,
+        "arah": "left"
+      }
+    ]
+  }
+}

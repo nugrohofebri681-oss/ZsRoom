@@ -1,0 +1,46 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": true,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "wave2-art-fixture",
+          "rupa": "becak",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "becak.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "wave2-art-fixture",
+          "rupa": "becak",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "becak.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "wave2-art-fixture",
+          "rupa": "becak",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "becak.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

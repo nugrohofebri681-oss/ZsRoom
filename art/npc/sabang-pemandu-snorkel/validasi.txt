@@ -1,0 +1,2 @@
+sabang-pemandu-snorkel: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 13.0 u/frame, pose []
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

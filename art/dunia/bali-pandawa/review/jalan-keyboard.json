@@ -1,0 +1,32 @@
+{
+  "zone": "bali-pandawa",
+  "basis": "5c50a55",
+  "viewports": {
+    "desktop": {
+      "evidence": [
+        {
+          "tag": "parkir-ke-jalan",
+          "mulai": [
+            1400,
+            2700
+          ],
+          "akhir": [
+            1400,
+            2388.4249999999997
+          ],
+          "inWalk": true
+        }
+      ],
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

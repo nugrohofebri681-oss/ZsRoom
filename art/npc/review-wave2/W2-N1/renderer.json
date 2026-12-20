@@ -1,0 +1,199 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "amb-0",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "right"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-5",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-8",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-kecak-c.webp": 200,
+        "bali-kecak.webp": 200,
+        "bali-kecak-b.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "amb-0",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "right"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-5",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-8",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-kecak-c.webp": 200,
+        "bali-kecak-b.webp": 200,
+        "bali-kecak.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "amb-0",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "right"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-4",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-5",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "left"
+        },
+        {
+          "id": "amb-6",
+          "rupa": "bali-kecak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-7",
+          "rupa": "bali-kecak-b",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-8",
+          "rupa": "bali-kecak-c",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "bali-kecak-c.webp": 200,
+        "bali-kecak-b.webp": 200,
+        "bali-kecak.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

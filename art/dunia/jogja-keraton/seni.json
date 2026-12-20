@@ -1,0 +1,20 @@
+{
+  "zona": "jogja-keraton",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "beringin-barat": 610,
+    "beringin-timur": 610,
+    "pagelaran": 1150,
+    "pendopo-gamelan": 1550,
+    "loket-keraton": 1220,
+    "pangkalan-andong": 310,
+    "bengkel-batik-1": 1340,
+    "bengkel-batik-2": 1790,
+    "gapura-agung-1": 2080,
+    "gapura-agung-2": 2080,
+    "menara-taman-sari": 2220
+  },
+  "basis": "5c50a55",
+  "catatan": "Area publik melewati alun-alun, workshop batik, pendopo gamelan dan kolam Taman Sari. Tiga kolam ditahan pada solid kontrak; celah pada gapura tetap terbuka."
+}

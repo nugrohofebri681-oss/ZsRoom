@@ -377,7 +377,7 @@ cddcf830861a0e9b20ea418112e12bc1ff2a0df881d6b5b3704f2374ecf3d70f  sprint2/wave2-
 35d3bcfb5e179bef3bcde135fe42bf1a2f7ad04dab49b7479ca6149ccc282421  sprint2/wave2-final-65cab73/sabang-rubiah/sumber/rub-heliconia.png
 20ecbb078a15b6f788ffa69010d7fe1fc99da9e4cc59b582986ddcd9f102929b  sprint2/wave2-final-65cab73/sabang-rubiah/sumber/rub-left.png
 21d4579c69da3edc847ca19aae9fd8b7abd0cfbd7a4325fdbda645849ac97574  sprint2/wave2-final-65cab73/sabang-rubiah/sumber/rub-right.png
-bd895ddaad1ce7c4e8454866681603b0880253ceaa5303506cd68cb4c0c31ba8  sprint2/wave3-production-0aaa72c/README.md
+2311094c8a9ca035dd3edb9275aa1b212cefcdaad37d250fd1490eccea061c4f  sprint2/wave3-production-0aaa72c/README.md
 771d07d4c14076552f584804bf0244268673e281cf2ebf4b4fee0bd3920e967c  sprint2/wave3-production-0aaa72c/maps/bromo-savana/latar.png
 88295dfd0182f2af366b0ff15936823d71a7c81d49bf218d38b25d910c799d91  sprint2/wave3-production-0aaa72c/maps/bromo-savana/raw/bromo-savana-c0r0.png
 f73aef13e28ae56c06413a84e4089c77044d5d1418740b33360d09431363064c  sprint2/wave3-production-0aaa72c/maps/bromo-savana/raw/bromo-savana-c0r1.png

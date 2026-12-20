@@ -1,3 +1,3 @@
 # Wave 3 · master lossless
 
-Arsip sumber dari checkpoint 0aaa72c. Batch pertama mencakup Savana Bromo serta NPC petani Bali dan pengrajin perak Kotagede.
+Arsip master, sumber PNG, dan metadata dari checkpoint 0aaa72c. Paket runtime dan bukti review ada di Draft PR masing-masing.

@@ -1,0 +1,131 @@
+{
+  "ukuran": [
+    2800,
+    3000
+  ],
+  "overlapMin": 272,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.02
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.72
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 659,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.22
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 659,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.57
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.01
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.94
+    },
+    {
+      "file": "c0r3.png",
+      "x": 0,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.18
+    },
+    {
+      "file": "c1r3.png",
+      "x": 1264,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.97
+    }
+  ],
+  "sumberNative": [
+    {
+      "file": "sand.png",
+      "asal": "exec-efec0ddc-cddf-47d5-b13d-cb67d4631d1b.png",
+      "sha256": "e88580761f22bfa55e41648232c34bf3fadd2eb6d0b921ea8dec24566c7228b2"
+    },
+    {
+      "file": "waves.png",
+      "asal": "exec-285e401b-2724-4448-8aed-0f5deb308be0.png",
+      "sha256": "d188484e0c4eb6572f561a1a8b4ed5fc8eb05715a51bac880959a8d4d3f1c2f2"
+    },
+    {
+      "file": "pandawa-walls.png",
+      "asal": "exec-24b93cb7-254c-4dab-a921-6b9dd1bc198c.png",
+      "sha256": "41236e2a94128f64d1e800e168036f1d9bcb32cc75f84e5f2026bf72c05369ac"
+    },
+    {
+      "file": "neutral-paving-bali.png",
+      "asal": "exec-f08bb55d-8341-4865-abae-521208f46af6.png",
+      "sha256": "2c26d4346d9b1e55edd29831d24cfbbb90b8aa876b4e05e39026e2226ae06f43"
+    },
+    {
+      "file": "pandawa-statues.png",
+      "asal": "exec-59ee9981-d4f9-4ab6-ae46-9a7bbf1cc635.png",
+      "sha256": "519ee7a307f139042c2030410e510f2bc877a41bd9406205db33848b7df5e381"
+    },
+    {
+      "file": "pandawa-beach.png",
+      "asal": "exec-cf7df0f9-d037-4ae8-97f6-fa145e403489.png",
+      "sha256": "0db4f7bd8ff37c184dcf24cb26d4c548225077e15f5cc70df4ae9625b912b6de"
+    },
+    {
+      "file": "1.png",
+      "asal": "exec-075bd9d2-8302-48ae-bb18-26c67f921ccb.png",
+      "sha256": "2e5eebebab04cf7c5c2e32f5708425d569fd9488b565b7dc429fd4854a4b7144"
+    },
+    {
+      "file": "13.png",
+      "asal": "exec-3c65c35c-0c8b-439d-bc3a-1c2596af9604.png",
+      "sha256": "4e4d07dcbac8465990e338f371c4d6e5245fe20e2c5123f862677e91f9aad63b"
+    }
+  ]
+}

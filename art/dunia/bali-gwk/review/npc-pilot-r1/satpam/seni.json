@@ -1,0 +1,160 @@
+{
+  "npcId": "satpam",
+  "nama": "Petugas",
+  "approved": false,
+  "status": "review",
+  "zona": "bali-gwk",
+  "frame": [
+    256,
+    256
+  ],
+  "pivotKaki": [
+    128,
+    224
+  ],
+  "pixelPerUnit": 2,
+  "tinggiTargetU": 102,
+  "tinggiTerukurU": [
+    [
+      102.5,
+      102.5,
+      101.5,
+      102.5,
+      102.5
+    ],
+    [
+      102.0,
+      99.5,
+      99.0,
+      99.5,
+      99.0
+    ],
+    [
+      101.5,
+      99.5,
+      99.5,
+      99.5,
+      99.5
+    ],
+    [
+      102.0,
+      101.5,
+      98.5,
+      101.5,
+      101.5
+    ]
+  ],
+  "speedKontrak": 35,
+  "rows": 4,
+  "cols": 5,
+  "layout": {
+    "idle": {
+      "down": [
+        0,
+        0
+      ],
+      "left": [
+        1,
+        0
+      ],
+      "right": [
+        2,
+        0
+      ],
+      "up": [
+        3,
+        0
+      ]
+    },
+    "walk": {
+      "down": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "left": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "right": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "up": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "atlas": "atlas.webp",
+  "master": "master-atlas.png",
+  "dimensiReferensi": "provisional, Issue #183",
+  "previewTiming": {
+    "walkCycleU": 40,
+    "vendorMs": [
+      360,
+      440,
+      500,
+      420
+    ]
+  },
+  "source": {
+    "imagegen": "exec-c1cda524-008d-44ad-8e57-88e06107dc7b.png",
+    "sha256": "ccc515ffe7e152a3d68acf8fbbdd7b2e06b316383f5b71d8cfda1233b72bb67e"
+  }
+}

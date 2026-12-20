@@ -1,0 +1,19 @@
+{
+  "rupa": "wisatawan-a",
+  "tinggi": 98,
+  "pose": {
+    "duduk": {
+      "baris": 4,
+      "n": 4,
+      "fps": 2
+    }
+  },
+  "approved": false,
+  "sumber": {
+    "r1": "ee4f692d5e400b3b195519358f2b746c87f86aaca0ddf90f13842b4b67ea2e84",
+    "poseR2": {
+      "filename": "exec-5ff9adbc-7d91-41e7-9344-940476bbf270.png",
+      "sha256": "ee900e1b8b760c02bba457710184d6bc09fa7fd159d788fd047936564480ba5a"
+    }
+  }
+}

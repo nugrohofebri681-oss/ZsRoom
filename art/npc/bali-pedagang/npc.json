@@ -1,0 +1,19 @@
+{
+  "rupa": "bali-pedagang",
+  "tinggi": 94,
+  "pose": {
+    "kerja": {
+      "baris": 4,
+      "n": 4,
+      "fps": 4
+    }
+  },
+  "approved": false,
+  "sumber": {
+    "r1": "6fc3e0122ede51be1c2b830830122f3e13b81a668e65f2334317d7673e90074c",
+    "poseR2": {
+      "filename": "exec-debdc636-62ef-4f18-a204-b17c4ccc912a.png",
+      "sha256": "44483a5c83a9606d89a37600bb1db341be0d8b954a186c8cc4b0d8d3d9fb88a5"
+    }
+  }
+}

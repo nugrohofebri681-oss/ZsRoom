@@ -1,0 +1,20 @@
+{
+  "rupa": "kuda",
+  "tinggi": 105,
+  "frame": [
+    512,
+    384
+  ],
+  "pivotKaki": [
+    256,
+    368
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "langkahU": 25,
+  "status": "review",
+  "approved": false,
+  "measure": {
+    "lebarU": 127.4,
+    "tinggiU": 108.9
+  }
+}

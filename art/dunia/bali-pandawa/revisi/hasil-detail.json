@@ -1,0 +1,22 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        1874,
+        852,
+        2394,
+        1202
+      ],
+      "sebelum": 4.757,
+      "sesudah": 4.746
+    }
+  ],
+  "sektor": [],
+  "sumber": {
+    "native-sand": {
+      "file": "native-sand.png",
+      "sha256": "c93d4a306338c9d92debe7abc97904fdd47634a282dfc932068f4833ae1b825c"
+    }
+  }
+}

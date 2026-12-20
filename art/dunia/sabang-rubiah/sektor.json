@@ -1,0 +1,88 @@
+{
+  "ukuranDunia": [
+    2800,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 848,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 848,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 976,
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "sumber": [
+    {
+      "file": "sand.png",
+      "sha256": "e88580761f22bfa55e41648232c34bf3fadd2eb6d0b921ea8dec24566c7228b2",
+      "sumber": "exec-efec0ddc-cddf-47d5-b13d-cb67d4631d1b.png"
+    },
+    {
+      "file": "0.png",
+      "sha256": "d188484e0c4eb6572f561a1a8b4ed5fc8eb05715a51bac880959a8d4d3f1c2f2",
+      "sumber": "exec-285e401b-2724-4448-8aed-0f5deb308be0.png"
+    },
+    {
+      "file": "1.png",
+      "sha256": "f0da9341cd44ca20ff102b8204ee090af538f0016b22b4951796c6dcc2e30095",
+      "sumber": "exec-9459827b-46f6-455c-a7c0-216a614fea0d.png"
+    },
+    {
+      "file": "2.png",
+      "sha256": "c4359108b1cb2e5dfe06cfce42178c923ffe21e8bcce4e84c0a6117584395a55",
+      "sumber": "exec-a26e69ca-cd22-4ec1-9cc5-c805863ea4e0.png"
+    },
+    {
+      "file": "3.png",
+      "sha256": "0a35803649795971e67cbe2d18ee8281d960f8308a9456889d27d9feec4c46e1",
+      "sumber": "exec-88cfaffc-2817-412c-8805-9e2e76f2d6c5.png"
+    },
+    {
+      "file": "4.png",
+      "sha256": "3e2d7354aa9bde45f5ae78524a8734950b01cbf232ce89a114189838626d8d36",
+      "sumber": "exec-a5b7db64-2a0a-4711-8faa-0436bef1f7db.png"
+    },
+    {
+      "file": "5.png",
+      "sha256": "959d99938311b1f89734ba007651e2c6c84291eeadb6c5b20300f4279983a2ca",
+      "sumber": "exec-e96deeb3-9002-44d1-a9f4-c4eb89058c2c.png"
+    }
+  ]
+}

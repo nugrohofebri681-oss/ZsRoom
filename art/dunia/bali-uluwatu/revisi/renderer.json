@@ -1,0 +1,346 @@
+{
+  "zone": "bali-uluwatu",
+  "basis": "65cab73",
+  "fixtureSanur": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 15491,
+        "spots": [
+          {
+            "id": "sarung",
+            "at": {
+              "x": 1548,
+              "y": 2076,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kera",
+            "at": {
+              "x": 1500,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tebing",
+            "at": {
+              "x": 1500,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 744,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 696,
+              "y": 924,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kecak",
+            "at": {
+              "x": 2124,
+              "y": 1092,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "panggung",
+            "at": {
+              "x": 2256,
+              "y": 720,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1884,
+              "y": 2412,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pandawa",
+            "walk": false,
+            "at": {
+              "x": 1656,
+              "y": 2412,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 15491,
+        "spots": [
+          {
+            "id": "sarung",
+            "at": {
+              "x": 1548,
+              "y": 2076,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kera",
+            "at": {
+              "x": 1500,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tebing",
+            "at": {
+              "x": 1500,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 744,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 696,
+              "y": 924,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kecak",
+            "at": {
+              "x": 2124,
+              "y": 1092,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "panggung",
+            "at": {
+              "x": 2256,
+              "y": 720,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1884,
+              "y": 2412,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pandawa",
+            "walk": false,
+            "at": {
+              "x": 1656,
+              "y": 2412,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 15491,
+        "spots": [
+          {
+            "id": "sarung",
+            "at": {
+              "x": 1548,
+              "y": 2076,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kera",
+            "at": {
+              "x": 1500,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tebing",
+            "at": {
+              "x": 1500,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 744,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 696,
+              "y": 924,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kecak",
+            "at": {
+              "x": 2124,
+              "y": 1092,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "panggung",
+            "at": {
+              "x": 2256,
+              "y": 720,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1884,
+              "y": 2412,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pandawa",
+            "walk": false,
+            "at": {
+              "x": 1656,
+              "y": 2412,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

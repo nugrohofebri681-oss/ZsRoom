@@ -1,0 +1,12 @@
+{
+ "referenceSize":[600,720],
+ "notes":"Deck sunrise mengikuti R2 dengan jalur tengah terang, bangku, papan, teropong dan panorama yang masih jelas. Anak tangga tengah sangat terbaca. Cocokkan footprint pagar, kursi, bingkai papan dan posisi lintasan pusat. Varian subuh disiapkan dengan grading, sehingga geometri dan mask sama.",
+ "layers":{
+  "pagar-dek":{"poly":[[[30,114],[43,114],[43,128],[560,128],[560,114],[574,114],[574,146],[32,146]]]},
+  "warung-bu-rini":{"poly":[[[102,342],[114,315],[226,312],[246,339],[242,382],[110,381],[110,345]]]},
+  "teropong":{"poly":[[[389,149],[420,152],[417,169],[408,169],[411,197],[421,200],[420,209],[391,210],[390,198],[398,192],[399,169],[391,163]]]},
+  "papan-informasi":{"poly":[[[161,201],[171,176],[238,172],[247,197],[243,210],[166,214]]]},
+  "jeep-1":{"poly":[[[103,603],[106,583],[162,577],[176,595],[194,598],[200,620],[192,630],[115,631],[104,624]]]},
+  "jeep-2":{"poly":[[[379,601],[389,583],[443,579],[457,595],[473,598],[479,620],[467,631],[392,631],[379,621]]]}
+ }
+}

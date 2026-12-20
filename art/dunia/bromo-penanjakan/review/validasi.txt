@@ -1,0 +1,3 @@
+bromo-penanjakan: latar 2000x2400, 6 oklusi, 0 atas
+cek OK
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

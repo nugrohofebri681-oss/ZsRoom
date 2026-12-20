@@ -1,0 +1,4 @@
+mixue-kasir: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 12.5 u/frame, pose ['kerja']
+mixue-peracik: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 10.5 u/frame, pose ['kerja']
+mixue-kebersihan: OK  sel [256, 320] pivot [128, 304] 2.5894736842105264 px/u, langkah 13.5 u/frame, pose ['kerja']
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

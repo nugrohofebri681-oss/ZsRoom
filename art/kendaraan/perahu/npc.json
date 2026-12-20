@@ -1,0 +1,44 @@
+{
+  "rupa": "perahu",
+  "tinggi": 125,
+  "frame": [
+    768,
+    384
+  ],
+  "pivotKaki": [
+    384,
+    368
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "langkahU": 7,
+  "pose": {
+    "parkir": [
+      {
+        "baris": 4,
+        "n": 2,
+        "fps": 2,
+        "arah": "right"
+      }
+    ]
+  },
+  "approved": false,
+  "status": "review",
+  "water": {
+    "yPivot": 368,
+    "amplitudePx": 2,
+    "leftRightOnly": true,
+    "speedU": 40
+  },
+  "parkir": {
+    "sabang-rubiah": [
+      1760,
+      330,
+      "right"
+    ],
+    "sabang-iboih": [
+      1340,
+      215,
+      "right"
+    ]
+  }
+}

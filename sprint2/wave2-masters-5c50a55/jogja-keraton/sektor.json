@@ -1,0 +1,181 @@
+{
+  "ukuran": [
+    3200,
+    3000
+  ],
+  "overlapMin": 365,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.46
+    },
+    {
+      "file": "c1r0.png",
+      "x": 832,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.99
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1664,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.44
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 659,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.82
+    },
+    {
+      "file": "c1r1.png",
+      "x": 832,
+      "y": 659,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.24
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1664,
+      "y": 659,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.88
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.85
+    },
+    {
+      "file": "c1r2.png",
+      "x": 832,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.88
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1664,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.58
+    },
+    {
+      "file": "c0r3.png",
+      "x": 0,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.59
+    },
+    {
+      "file": "c1r3.png",
+      "x": 832,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.69
+    },
+    {
+      "file": "c2r3.png",
+      "x": 1664,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.5
+    }
+  ],
+  "sumberNative": [
+    {
+      "file": "neutral-jogja-stone.png",
+      "asal": "exec-dfe0cea1-5141-46f9-9795-688d5e97b7c9.png",
+      "sha256": "d4d17c2f206b2ca252b2094ce4eea06236b0171e864a18bc014b08ffc9bf1817"
+    },
+    {
+      "file": "jogja-grass-plain.png",
+      "asal": "exec-8987ff6a-cc6f-4459-a2cb-3e6034260f6c.png",
+      "sha256": "d8bdd72c32b3a714375ef36219b1364978667613a25217246f405b93c44f3fee"
+    },
+    {
+      "file": "19.png",
+      "asal": "exec-503185b6-7c0b-423f-81ff-dcab43fa1e90.png",
+      "sha256": "6b4a9e45a260bff6871a27f651fe1e3dcca65087cf75c7fc9efbf18f1bf1fb48"
+    },
+    {
+      "file": "25.png",
+      "asal": "exec-340280c4-b717-4565-964e-4839b3a0f4f0.png",
+      "sha256": "34e96fd889f55312cdca91eb8fc06dbdb862e265a28e22a1ea23846621c7f4df"
+    },
+    {
+      "file": "34.png",
+      "asal": "exec-72be291a-d4ec-4c32-b869-fe75eb8490e5.png",
+      "sha256": "7e68e402ee80e0515c3c76fbb68aa6dd1e870860830b0063b451f67fa4406a2b"
+    },
+    {
+      "file": "jogja-banyan.png",
+      "asal": "exec-62d64602-0d3a-4b16-b7e8-60ee6d1bbec3.png",
+      "sha256": "f406a8df83c05d96a8545fbee7b9076063f975a0784b7892aca2c98b303f04e7"
+    },
+    {
+      "file": "keraton-pagelaran.png",
+      "asal": "exec-9f72c74c-1533-4102-bfb1-7d458bd4ece8.png",
+      "sha256": "3115fd6936faf1e8d0e9d2e629c4fa25a4d3b11257b3b20011714fcbc5aabc6f"
+    },
+    {
+      "file": "23.png",
+      "asal": "exec-ef50d8e2-6078-4a56-840f-eb68df030c60.png",
+      "sha256": "8ee10b64dbc1802808ed69ff29e4ec66bc0f9bee75172a86a473dbc7d8b901eb"
+    },
+    {
+      "file": "17.png",
+      "asal": "exec-1c793aed-ed96-4cf5-8d26-55eaf1326926.png",
+      "sha256": "0b479b663ba7a7bb77156cd4b10ee88ec8119460e9f9505eb2b164deab2b3894"
+    },
+    {
+      "file": "20.png",
+      "asal": "exec-8a1ad0b8-043d-46dd-9eea-5c1c08b0f407.png",
+      "sha256": "4941d3ac4c12d033ed87e906cf8467d9599f872e7805b328008810d36407cd69"
+    }
+  ]
+}

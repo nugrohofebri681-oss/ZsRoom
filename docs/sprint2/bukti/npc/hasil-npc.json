@@ -23,7 +23,15 @@
    "jogja-prambanan": "3+9=12",
    "sabang-rubiah": "3+7=10 +1 kendaraan",
    "sabang-km0": "2+7=9",
-   "bromo-lautan-pasir": "2+8=10 +3 kendaraan"
+   "bromo-lautan-pasir": "2+8=10 +3 kendaraan",
+   "bali-ubud": "3+8=11",
+   "bali-tegallalang": "2+6=8",
+   "bali-kuta": "3+10=13 +1 kendaraan",
+   "jogja-kotagede": "3+7=10 +2 kendaraan",
+   "jogja-merapi": "2+5=7 +3 kendaraan",
+   "bromo-savana": "2+6=8 +2 kendaraan",
+   "sabang-balohan": "3+6=9 +1 kendaraan",
+   "sabang-kota": "3+7=10"
   }
  },
  "N2 rute di lantai sah; tidak berhenti di exit, pintu masuk, atau titik interaksi": {
@@ -234,7 +242,7 @@
     ],
     "perf": {
      "median": 16.7,
-     "p95": 33.4
+     "p95": 16.8
     }
    }
   }
@@ -244,11 +252,11 @@
   "digambar": 7,
   "salinan": 12,
   "mb": 23,
-  "frameDenganNpc": 17,
-  "frameTanpaNpc": 11.5,
-  "perNpc": 0.79,
+  "frameDenganNpc": 11.5,
+  "frameTanpaNpc": 8.9,
+  "perNpc": 0.37,
   "median": 16.7,
-  "p95": 33.4,
+  "p95": 16.7,
   "atlasBerbeda": 12
  },
  "N14 kepadatan Malioboro dengan 12 atlas nyata berbeda: 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU interval frame median < 34 ms": {
@@ -258,11 +266,11 @@
    "digambar": 7,
    "salinan": 12,
    "mb": 23,
-   "frameDenganNpc": 17,
-   "frameTanpaNpc": 11.5,
-   "perNpc": 0.79,
+   "frameDenganNpc": 11.5,
+   "frameTanpaNpc": 8.9,
+   "perNpc": 0.37,
    "median": 16.7,
-   "p95": 33.4,
+   "p95": 16.7,
    "atlasBerbeda": 12
   }
  },
@@ -272,7 +280,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -288,7 +296,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -304,7 +312,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -320,7 +328,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -336,7 +344,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -352,7 +360,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 12.1,
+    "heap": 9.5,
     "file": 11
    },
    "kamar": 0,
@@ -372,7 +380,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -388,7 +396,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -404,7 +412,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -420,7 +428,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -436,7 +444,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -452,7 +460,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 12.1,
+     "heap": 9.5,
      "file": 11
     },
     "kamar": 0,
@@ -476,15 +484,15 @@
    },
    "gwk-portrait": {
     "median": 16.7,
-    "p95": 16.7,
+    "p95": 16.8,
     "npc": 20,
     "digambar": 4
    },
    "malioboro-landscape": {
     "median": 16.7,
-    "p95": 33.4,
+    "p95": 33.3,
     "npc": 26,
-    "digambar": 6
+    "digambar": 5
    }
   }
  },

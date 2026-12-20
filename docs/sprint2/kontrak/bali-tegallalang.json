@@ -1,0 +1,315 @@
+{
+ "zona": "bali-tegallalang",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2400,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2400,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-tegallalang/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-tegallalang-zila-1u1px.png",
+  "posisiReferensi": [
+   1200,
+   1860
+  ]
+ },
+ "walk": [
+  [
+   0,
+   1700,
+   2400,
+   300
+  ],
+  [
+   300,
+   1500,
+   1800,
+   200
+  ],
+  [
+   1100,
+   600,
+   140,
+   900
+  ],
+  [
+   500,
+   500,
+   1400,
+   100
+  ],
+  [
+   500,
+   600,
+   140,
+   500
+  ],
+  [
+   1760,
+   600,
+   140,
+   500
+  ],
+  [
+   500,
+   1000,
+   1400,
+   100
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-pandang",
+   "label": "Warung pandang",
+   "jejak": [
+    360,
+    1430,
+    420,
+    70
+   ],
+   "base": 1500,
+   "tinggiBlockout": 180,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "ayunan",
+   "label": "Ayunan",
+   "jejak": [
+    1700,
+    1440,
+    160,
+    60
+   ],
+   "base": 1500,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gubuk-petani",
+   "label": "Gubuk petani",
+   "jejak": [
+    1300,
+    860,
+    180,
+    80
+   ],
+   "base": 940,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    250,
+    1660,
+    40,
+    30
+   ],
+   "base": 1690,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2150,
+    1660,
+    40,
+    30
+   ],
+   "base": 1690,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pandang",
+   "nama": "Titik pandang terasering",
+   "verb": "Lihat",
+   "rect": [
+    900,
+    1502,
+    500,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung pandang",
+   "verb": "Mampir",
+   "rect": [
+    400,
+    1502,
+    340,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "ayunan",
+   "nama": "Ayunan",
+   "verb": "Lihat",
+   "rect": [
+    1700,
+    1502,
+    160,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "gubuk",
+   "nama": "Gubuk petani",
+   "verb": "Lihat",
+   "rect": [
+    1300,
+    942,
+    180,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pematang",
+   "nama": "Jalan pematang",
+   "verb": "Lihat",
+   "rect": [
+    520,
+    520,
+    400,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "ubud",
+   "nama": "Jalan ke Ubud",
+   "rect": [
+    1000,
+    1940,
+    400,
+    60
+   ],
+   "ke": "bali-ubud",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "bawah": {
+   "x": 1200,
+   "y": 1860,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "petani",
+   "nama": "Pak Wayan (petani)",
+   "rute": [
+    [
+     540,
+     550
+    ],
+    [
+     1860,
+     550
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warung",
+   "nama": "Bu Nyoman (warung)",
+   "rute": [
+    [
+     450,
+     1620
+    ],
+    [
+     850,
+     1620
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-pandang",
+    "base": 1500
+   },
+   {
+    "id": "ayunan",
+    "base": 1500
+   },
+   {
+    "id": "gubuk-petani",
+    "base": 940
+   },
+   {
+    "id": "pohon-1",
+    "base": 1690
+   },
+   {
+    "id": "pohon-2",
+    "base": 1690
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-tegallalang/latar.png",
+  "art/dunia/bali-tegallalang/oklusi/<id>.png",
+  "art/dunia/bali-tegallalang/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-tegallalang/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

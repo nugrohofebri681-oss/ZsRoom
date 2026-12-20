@@ -72,10 +72,10 @@ Object.assign(ZDUNIA_ZONA, {
     ],
     exits: [
       { id: 'gwk', name: 'Parkir · taksi ke GWK', verb: 'Pergi', x: 578, y: 1840, w: 348, h: 55, to: 'bali-gwk', entry: 'papan', via: 'motor' },
-      { id: 'kuta', name: 'Jalan ke Kuta', verb: 'Pergi', x: 0, y: 640, w: 60, h: 220, to: 'bali-kuta', via: 'motor' },
+      { id: 'kuta', name: 'Jalan ke Kuta', verb: 'Pergi', x: 0, y: 640, w: 60, h: 220, to: 'bali-kuta', entry: 'timur', via: 'motor' },
       { id: 'ubud', name: 'Jalan ke Ubud', verb: 'Pergi', x: 1476, y: 610, w: 60, h: 220, to: 'bali-ubud', via: 'motor' },
     ],
-    entries: { parkir: { x: 752, y: 1790, dir: 'up' }, barat: { x: 110, y: 760, dir: 'right' } },
+    entries: { parkir: { x: 752, y: 1790, dir: 'up' }, barat: { x: 110, y: 760, dir: 'right' }, timur: { x: 1400, y: 660, dir: 'left' } },  // timur = arriving from Ubud (wave 3)
     npcs: [
       { id: 'layangan', name: 'Bli Wayan', warna: '#7a5a3a', route: [[620, 770], [900, 770]], speed: 30,
         lines: ['Layangan, Gek? Pagi begini anginnya dari laut, pas sekali.', 'Suksma, sudah mampir.'] },
@@ -259,7 +259,7 @@ Object.assign(ZDUNIA_ZONA, {
       { id: 'malioboro', name: 'Andong ke Malioboro', verb: 'Naik', x: 1450, y: 140, w: 300, h: 60, to: 'jogja-malioboro', entry: 'selatan', via: 'andong' },
       { id: 'kotagede', name: 'Becak ke Kotagede', verb: 'Pergi', x: 3100, y: 600, w: 100, h: 200, to: 'jogja-kotagede', via: 'andong' },
     ],
-    entries: { utara: { x: 1600, y: 280, dir: 'down' } },
+    entries: { utara: { x: 1600, y: 280, dir: 'down' }, timur: { x: 3000, y: 700, dir: 'left' } },  // timur = arriving from Kotagede (wave 3)
     npcs: [
       { id: 'abdi', name: 'Abdi dalem', warna: '#3a4a6a', route: [[1900, 1700], [2900, 1700]], speed: 22,
         lines: ['Monggo, Mbak. Pelan-pelan nggih, ikuti jalur tamu.', 'Gamelan ini dimainkan setiap pagi untuk tamu.'] },

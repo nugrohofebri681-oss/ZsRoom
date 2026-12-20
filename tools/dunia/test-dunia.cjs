@@ -23,7 +23,9 @@ const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const
 const WAVE1 = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-cemoro-lawang', 'bromo-penanjakan'];
 // Wave 2 blockouts (docs/sprint2/KONTRAK_ZONA_WAVE2.md): the same checks D3 (reachability) and D6 (every POI answers)
 const WAVE2 = ['bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir'];
-const WAVE = WAVE1.concat(WAVE2);
+// Wave 3 blockouts (docs/sprint2/KONTRAK_ZONA_WAVE3.md): same D3 / D6 / D11 checks
+const WAVE3 = ['bali-ubud', 'bali-tegallalang', 'bali-kuta', 'jogja-kotagede', 'jogja-merapi', 'bromo-savana', 'sabang-balohan', 'sabang-kota'];
+const WAVE = WAVE1.concat(WAVE2, WAVE3);
 async function ready(p, extra = '') {
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZDunia !== 'undefined' && typeof ZUI === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(700);

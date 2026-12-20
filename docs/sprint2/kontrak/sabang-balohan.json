@@ -1,0 +1,351 @@
+{
+ "zona": "sabang-balohan",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2400,
+  "h": 1800
+ },
+ "kanvasLatar": {
+  "w": 2400,
+  "h": 1800,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-balohan/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-balohan-zila-1u1px.png",
+  "posisiReferensi": [
+   1150,
+   520
+  ]
+ },
+ "walk": [
+  [
+   1000,
+   200,
+   300,
+   400
+  ],
+  [
+   100,
+   600,
+   2200,
+   800
+  ],
+  [
+   600,
+   1400,
+   1400,
+   360
+  ]
+ ],
+ "lajur": [
+  [
+   1320,
+   80,
+   900,
+   300
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "kapal-cepat-bersandar",
+   "label": "Kapal cepat (bersandar)",
+   "jejak": [
+    600,
+    250,
+    380,
+    120
+   ],
+   "base": 370,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "loket-tiket",
+   "label": "Loket tiket",
+   "jejak": [
+    300,
+    880,
+    300,
+    90
+   ],
+   "base": 970,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "terminal-penumpang",
+   "label": "Terminal penumpang",
+   "jejak": [
+    1500,
+    860,
+    600,
+    140
+   ],
+   "base": 1000,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": 1800
+  },
+  {
+   "id": "warung-kopi",
+   "label": "Warung kopi",
+   "jejak": [
+    300,
+    1200,
+    360,
+    90
+   ],
+   "base": 1290,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-tunggu",
+   "label": "Bangku tunggu",
+   "jejak": [
+    800,
+    1100,
+    200,
+    40
+   ],
+   "base": 1140,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "kapal",
+   "nama": "Kapal cepat",
+   "verb": "Lihat",
+   "rect": [
+    1000,
+    300,
+    40,
+    120
+   ],
+   "opsional": false
+  },
+  {
+   "id": "papan",
+   "nama": "Papan selamat datang",
+   "verb": "Lihat",
+   "rect": [
+    1320,
+    610,
+    220,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "loket",
+   "nama": "Loket tiket",
+   "verb": "Lihat",
+   "rect": [
+    320,
+    972,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "terminal",
+   "nama": "Ruang tunggu",
+   "verb": "Lihat",
+   "rect": [
+    1600,
+    1002,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kopi",
+   "nama": "Warung kopi",
+   "verb": "Mampir",
+   "rect": [
+    320,
+    1292,
+    320,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Bangku tunggu",
+   "rect": [
+    800,
+    1100,
+    200,
+    40
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "kota",
+   "nama": "Ojek ke Kota Sabang",
+   "rect": [
+    2340,
+    900,
+    60,
+    200
+   ],
+   "ke": "sabang-kota",
+   "jalanMasuk": false
+  },
+  {
+   "id": "iboih",
+   "nama": "Labi-labi ke Iboih",
+   "rect": [
+    1100,
+    1740,
+    400,
+    60
+   ],
+   "ke": "sabang-iboih",
+   "jalanMasuk": false
+  },
+  {
+   "id": "kapal",
+   "nama": "Kapal ke Banda Aceh",
+   "rect": [
+    1000,
+    200,
+    300,
+    40
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "dermaga": {
+   "x": 1150,
+   "y": 520,
+   "dir": "down"
+  },
+  "parkir": {
+   "x": 1300,
+   "y": 1660,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "petugas",
+   "nama": "Petugas pelabuhan",
+   "rute": [
+    [
+     1400,
+     700
+    ],
+    [
+     2100,
+     700
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "ojek",
+   "nama": "Bang Rizal (ojek)",
+   "rute": [
+    [
+     700,
+     1580
+    ],
+    [
+     1000,
+     1580
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warung",
+   "nama": "Kak Cut (warung)",
+   "rute": [
+    [
+     300,
+     1380
+    ],
+    [
+     700,
+     1380
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "kapal-cepat-bersandar",
+    "base": 370
+   },
+   {
+    "id": "loket-tiket",
+    "base": 970
+   },
+   {
+    "id": "terminal-penumpang",
+    "base": 1000
+   },
+   {
+    "id": "warung-kopi",
+    "base": 1290
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-balohan/latar.png",
+  "art/dunia/sabang-balohan/oklusi/<id>.png",
+  "art/dunia/sabang-balohan/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-balohan/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

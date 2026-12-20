@@ -1,0 +1,380 @@
+{
+ "zona": "jogja-kotagede",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2400,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2400,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-kotagede/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-kotagede-zila-1u1px.png",
+  "posisiReferensi": [
+   140,
+   1040
+  ]
+ },
+ "walk": [
+  [
+   0,
+   900,
+   2400,
+   250
+  ],
+  [
+   500,
+   300,
+   140,
+   600
+  ],
+  [
+   1700,
+   600,
+   600,
+   300
+  ],
+  [
+   1300,
+   1150,
+   140,
+   600
+  ],
+  [
+   900,
+   1750,
+   1300,
+   200
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "gapura-masjid-dilihat-dari-luar",
+   "label": "Gapura masjid (dilihat dari luar)",
+   "jejak": [
+    420,
+    200,
+    300,
+    100
+   ],
+   "base": 300,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rumah-joglo",
+   "label": "Rumah joglo",
+   "jejak": [
+    100,
+    760,
+    360,
+    130
+   ],
+   "base": 890,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rumah-kalang",
+   "label": "Rumah Kalang",
+   "jejak": [
+    1600,
+    1160,
+    500,
+    100
+   ],
+   "base": 1260,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "los-pasar",
+   "label": "Los pasar",
+   "jejak": [
+    1750,
+    520,
+    500,
+    80
+   ],
+   "base": 600,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bengkel-perak",
+   "label": "Bengkel perak",
+   "jejak": [
+    950,
+    1660,
+    300,
+    90
+   ],
+   "base": 1750,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-perak",
+   "label": "Toko perak",
+   "jejak": [
+    1500,
+    1660,
+    300,
+    90
+   ],
+   "base": 1750,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon",
+   "label": null,
+   "jejak": [
+    860,
+    860,
+    40,
+    30
+   ],
+   "base": 890,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "gapura",
+   "nama": "Gapura Masjid Gedhe",
+   "verb": "Lihat",
+   "rect": [
+    470,
+    302,
+    200,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "joglo",
+   "nama": "Rumah joglo",
+   "verb": "Lihat",
+   "rect": [
+    120,
+    900,
+    320,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kalang",
+   "nama": "Rumah Kalang",
+   "verb": "Lihat",
+   "rect": [
+    1650,
+    1108,
+    400,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pasar",
+   "nama": "Pasar Kotagede",
+   "verb": "Lihat",
+   "rect": [
+    1780,
+    602,
+    440,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "perak",
+   "nama": "Bengkel perak",
+   "verb": "Lihat",
+   "rect": [
+    960,
+    1752,
+    280,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "toko-perak",
+   "nama": "Toko perak",
+   "verb": "Lihat",
+   "rect": [
+    1510,
+    1752,
+    280,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "keraton",
+   "nama": "Andong ke Keraton",
+   "rect": [
+    0,
+    950,
+    60,
+    160
+   ],
+   "ke": "jogja-keraton",
+   "jalanMasuk": false
+  },
+  {
+   "id": "parkir",
+   "nama": "Parkir · atlas Jogja",
+   "rect": [
+    2340,
+    950,
+    60,
+    160
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "barat": {
+   "x": 140,
+   "y": 1040,
+   "dir": "right"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pengrajin",
+   "nama": "Pak Harjo (perak)",
+   "rute": [
+    [
+     960,
+     1860
+    ],
+    [
+     1700,
+     1860
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pemandu",
+   "nama": "Mas Bayu (pemandu)",
+   "rute": [
+    [
+     600,
+     1060
+    ],
+    [
+     1500,
+     1060
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kipo",
+   "nama": "Bu Sri (kipo)",
+   "rute": [
+    [
+     1780,
+     760
+    ],
+    [
+     2220,
+     760
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "gapura-masjid-dilihat-dari-luar",
+    "base": 300
+   },
+   {
+    "id": "rumah-joglo",
+    "base": 890
+   },
+   {
+    "id": "rumah-kalang",
+    "base": 1260
+   },
+   {
+    "id": "los-pasar",
+    "base": 600
+   },
+   {
+    "id": "bengkel-perak",
+    "base": 1750
+   },
+   {
+    "id": "toko-perak",
+    "base": 1750
+   },
+   {
+    "id": "pohon",
+    "base": 890
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-kotagede/latar.png",
+  "art/dunia/jogja-kotagede/oklusi/<id>.png",
+  "art/dunia/jogja-kotagede/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-kotagede/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

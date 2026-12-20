@@ -1,0 +1,322 @@
+{
+ "zona": "jogja-merapi",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 3000,
+  "h": 2200
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2200,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-merapi/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-merapi-zila-1u1px.png",
+  "posisiReferensi": [
+   1500,
+   2050
+  ]
+ },
+ "walk": [
+  [
+   200,
+   1800,
+   2600,
+   350
+  ],
+  [
+   1300,
+   700,
+   300,
+   1100
+  ],
+  [
+   400,
+   1000,
+   2200,
+   250
+  ],
+  [
+   400,
+   700,
+   300,
+   300
+  ],
+  [
+   2300,
+   700,
+   300,
+   300
+  ]
+ ],
+ "lajur": [],
+ "solids": [
+  [
+   2000,
+   1040,
+   180,
+   90
+  ]
+ ],
+ "props": [
+  {
+   "id": "pos-sewa-jeep",
+   "label": "Pos sewa jeep",
+   "jejak": [
+    400,
+    1700,
+    400,
+    100
+   ],
+   "base": 1800,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung",
+   "label": "Warung",
+   "jejak": [
+    1900,
+    1700,
+    400,
+    100
+   ],
+   "base": 1800,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rumah-sisa-erupsi-museum",
+   "label": "Rumah sisa erupsi (museum)",
+   "jejak": [
+    450,
+    600,
+    300,
+    100
+   ],
+   "base": 700,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bunker-dilihat-dari-luar",
+   "label": "Bunker (dilihat dari luar)",
+   "jejak": [
+    2350,
+    600,
+    200,
+    100
+   ],
+   "base": 700,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu-besar",
+   "label": "Batu besar",
+   "jejak": [
+    2000,
+    1040,
+    180,
+    90
+   ],
+   "base": 1130,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pandang",
+   "nama": "Pandang Merapi",
+   "verb": "Lihat",
+   "rect": [
+    1300,
+    702,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "museum",
+   "nama": "Rumah sisa erupsi",
+   "verb": "Lihat",
+   "rect": [
+    470,
+    702,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bunker",
+   "nama": "Bunker",
+   "verb": "Lihat",
+   "rect": [
+    2370,
+    702,
+    160,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "batu",
+   "nama": "Batu besar",
+   "verb": "Lihat",
+   "rect": [
+    2000,
+    1132,
+    180,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "jeep",
+   "nama": "Pos sewa jeep",
+   "verb": "Lihat",
+   "rect": [
+    420,
+    1802,
+    360,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung",
+   "verb": "Mampir",
+   "rect": [
+    1920,
+    1802,
+    360,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "prambanan",
+   "nama": "Jeep ke Prambanan",
+   "rect": [
+    1300,
+    2140,
+    400,
+    60
+   ],
+   "ke": "jogja-prambanan",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "jeep": {
+   "x": 1500,
+   "y": 2050,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "sopir",
+   "nama": "Mas Joko (sopir jeep)",
+   "rute": [
+    [
+     600,
+     1940
+    ],
+    [
+     1200,
+     1940
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pemandu",
+   "nama": "Mbak Ratri (pemandu)",
+   "rute": [
+    [
+     500,
+     1200
+    ],
+    [
+     1900,
+     1200
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pos-sewa-jeep",
+    "base": 1800
+   },
+   {
+    "id": "warung",
+    "base": 1800
+   },
+   {
+    "id": "rumah-sisa-erupsi-museum",
+    "base": 700
+   },
+   {
+    "id": "bunker-dilihat-dari-luar",
+    "base": 700
+   },
+   {
+    "id": "batu-besar",
+    "base": 1130
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-merapi/latar.png",
+  "art/dunia/jogja-merapi/oklusi/<id>.png",
+  "art/dunia/jogja-merapi/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-merapi/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

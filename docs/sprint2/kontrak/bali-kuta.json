@@ -1,0 +1,435 @@
+{
+ "zona": "bali-kuta",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 3000,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-kuta/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-kuta-zila-1u1px.png",
+  "posisiReferensi": [
+   1500,
+   1880
+  ]
+ },
+ "walk": [
+  [
+   0,
+   520,
+   3000,
+   480
+  ],
+  [
+   0,
+   1000,
+   3000,
+   770
+  ],
+  [
+   1100,
+   1770,
+   800,
+   230
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "rak-papan-selancar",
+   "label": "Rak papan selancar",
+   "jejak": [
+    600,
+    700,
+    200,
+    40
+   ],
+   "base": 740,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "payung",
+   "label": "Payung",
+   "jejak": [
+    1400,
+    760,
+    40,
+    30
+   ],
+   "base": 790,
+   "tinggiBlockout": 130,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kursi-pantai",
+   "label": "Kursi pantai",
+   "jejak": [
+    1460,
+    790,
+    120,
+    40
+   ],
+   "base": 830,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pos-penjaga-pantai",
+   "label": "Pos penjaga pantai",
+   "jejak": [
+    2300,
+    620,
+    200,
+    100
+   ],
+   "base": 720,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-suvenir",
+   "label": "Toko suvenir",
+   "jejak": [
+    200,
+    1310,
+    400,
+    90
+   ],
+   "base": 1400,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kafe-pantai",
+   "label": "Kafe pantai",
+   "jejak": [
+    800,
+    1310,
+    500,
+    90
+   ],
+   "base": 1400,
+   "tinggiBlockout": 210,
+   "solid": true,
+   "pintu": 1050
+  },
+  {
+   "id": "toko-papan-selancar",
+   "label": "Toko papan selancar",
+   "jejak": [
+    1500,
+    1310,
+    400,
+    90
+   ],
+   "base": 1400,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung",
+   "label": "Warung",
+   "jejak": [
+    2100,
+    1310,
+    400,
+    90
+   ],
+   "base": 1400,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    100,
+    1200,
+    40,
+    30
+   ],
+   "base": 1230,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2850,
+    1200,
+    40,
+    30
+   ],
+   "base": 1230,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "senja",
+   "nama": "Senja di Kuta",
+   "verb": "Lihat",
+   "rect": [
+    1000,
+    522,
+    800,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "selancar",
+   "nama": "Rak papan selancar",
+   "verb": "Lihat",
+   "rect": [
+    600,
+    742,
+    200,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "penjaga",
+   "nama": "Pos penjaga pantai",
+   "verb": "Lihat",
+   "rect": [
+    2300,
+    722,
+    200,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "toko",
+   "nama": "Toko suvenir",
+   "verb": "Lihat",
+   "rect": [
+    220,
+    1402,
+    360,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kafe",
+   "nama": "Kafe pantai",
+   "verb": "Mampir",
+   "rect": [
+    850,
+    1402,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung",
+   "verb": "Mampir",
+   "rect": [
+    2140,
+    1402,
+    320,
+    50
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "sanur",
+   "nama": "Motor ke Sanur",
+   "rect": [
+    2940,
+    1600,
+    60,
+    160
+   ],
+   "ke": "bali-sanur",
+   "jalanMasuk": false
+  },
+  {
+   "id": "gwk",
+   "nama": "Taksi ke GWK",
+   "rect": [
+    1300,
+    1940,
+    400,
+    60
+   ],
+   "ke": "bali-gwk",
+   "jalanMasuk": false
+  },
+  {
+   "id": "tanah-lot",
+   "nama": "Jalan ke Tanah Lot",
+   "rect": [
+    0,
+    1600,
+    60,
+    160
+   ],
+   "ke": "bali-tanah-lot",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1500,
+   "y": 1880,
+   "dir": "up"
+  },
+  "timur": {
+   "x": 2860,
+   "y": 1680,
+   "dir": "left"
+  }
+ },
+ "npcs": [
+  {
+   "id": "peselancar",
+   "nama": "Bli Gede (selancar)",
+   "rute": [
+    [
+     400,
+     900
+    ],
+    [
+     1300,
+     900
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "penjaga",
+   "nama": "Penjaga pantai",
+   "rute": [
+    [
+     2100,
+     860
+    ],
+    [
+     2750,
+     860
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pedagang",
+   "nama": "Bu Made (suvenir)",
+   "rute": [
+    [
+     300,
+     1520
+    ],
+    [
+     1100,
+     1520
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "rak-papan-selancar",
+    "base": 740
+   },
+   {
+    "id": "payung",
+    "base": 790
+   },
+   {
+    "id": "pos-penjaga-pantai",
+    "base": 720
+   },
+   {
+    "id": "toko-suvenir",
+    "base": 1400
+   },
+   {
+    "id": "kafe-pantai",
+    "base": 1400
+   },
+   {
+    "id": "toko-papan-selancar",
+    "base": 1400
+   },
+   {
+    "id": "warung",
+    "base": 1400
+   },
+   {
+    "id": "pohon-1",
+    "base": 1230
+   },
+   {
+    "id": "pohon-2",
+    "base": 1230
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-kuta/latar.png",
+  "art/dunia/bali-kuta/oklusi/<id>.png",
+  "art/dunia/bali-kuta/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-kuta/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "zona": "sabang-kota",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-kota/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-kota-zila-1u1px.png",
+  "posisiReferensi": [
+   2660,
+   1000
+  ]
+ },
+ "walk": [
+  [
+   0,
+   520,
+   2800,
+   380
+  ],
+  [
+   0,
+   900,
+   2800,
+   600
+  ],
+  [
+   1000,
+   1500,
+   800,
+   500
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "pagar-tepi-laut",
+   "label": "Pagar tepi laut",
+   "jejak": [
+    0,
+    505,
+    2800,
+    20
+   ],
+   "base": 525,
+   "tinggiBlockout": 70,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "bangku-taman",
+   "label": "Bangku taman",
+   "jejak": [
+    700,
+    700,
+    200,
+    40
+   ],
+   "base": 740,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gazebo",
+   "label": "Gazebo",
+   "jejak": [
+    1600,
+    620,
+    240,
+    120
+   ],
+   "base": 740,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-kelontong",
+   "label": "Toko kelontong",
+   "jejak": [
+    200,
+    1410,
+    400,
+    90
+   ],
+   "base": 1500,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kedai-kopi",
+   "label": "Kedai kopi",
+   "jejak": [
+    700,
+    1410,
+    300,
+    90
+   ],
+   "base": 1500,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-sate-gurita",
+   "label": "Warung sate gurita",
+   "jejak": [
+    1900,
+    1410,
+    400,
+    90
+   ],
+   "base": 1500,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-oleh-oleh",
+   "label": "Toko oleh-oleh",
+   "jejak": [
+    2400,
+    1410,
+    350,
+    90
+   ],
+   "base": 1500,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    300,
+    860,
+    40,
+    30
+   ],
+   "base": 890,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2500,
+    860,
+    40,
+    30
+   ],
+   "base": 890,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "teluk",
+   "nama": "Teluk Sabang",
+   "verb": "Lihat",
+   "rect": [
+    1000,
+    525,
+    500,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Bangku taman",
+   "rect": [
+    700,
+    700,
+    200,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gazebo",
+   "nama": "Gazebo",
+   "verb": "Lihat",
+   "rect": [
+    1600,
+    742,
+    240,
+    50
+   ],
+   "opsional": true
+  },
+  {
+   "id": "kopi",
+   "nama": "Kedai kopi",
+   "verb": "Mampir",
+   "rect": [
+    720,
+    1355,
+    260,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "sate",
+   "nama": "Sate gurita",
+   "verb": "Mampir",
+   "rect": [
+    1950,
+    1355,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "oleh",
+   "nama": "Toko oleh-oleh",
+   "verb": "Lihat",
+   "rect": [
+    2420,
+    1355,
+    300,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "balohan",
+   "nama": "Ojek ke Pelabuhan Balohan",
+   "rect": [
+    2740,
+    920,
+    60,
+    160
+   ],
+   "ke": "sabang-balohan",
+   "jalanMasuk": false
+  },
+  {
+   "id": "iboih",
+   "nama": "Motor ke Iboih",
+   "rect": [
+    0,
+    920,
+    60,
+    160
+   ],
+   "ke": "sabang-iboih",
+   "jalanMasuk": false
+  },
+  {
+   "id": "anoi",
+   "nama": "Jalan ke Anoi Itam",
+   "rect": [
+    1200,
+    1940,
+    400,
+    60
+   ],
+   "ke": "sabang-anoi-itam",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "pelabuhan": {
+   "x": 2660,
+   "y": 1000,
+   "dir": "left"
+  },
+  "barat": {
+   "x": 140,
+   "y": 1000,
+   "dir": "right"
+  },
+  "selatan": {
+   "x": 1400,
+   "y": 1880,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "sate",
+   "nama": "Bang Udin (sate gurita)",
+   "rute": [
+    [
+     1900,
+     1250
+    ],
+    [
+     2300,
+     1250
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "nelayan",
+   "nama": "Pak Usman (nelayan)",
+   "rute": [
+    [
+     200,
+     640
+    ],
+    [
+     600,
+     640
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kedai",
+   "nama": "Bang Fadil (kedai kopi)",
+   "rute": [
+    [
+     700,
+     1250
+    ],
+    [
+     1100,
+     1250
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pagar-tepi-laut",
+    "base": 525
+   },
+   {
+    "id": "gazebo",
+    "base": 740
+   },
+   {
+    "id": "toko-kelontong",
+    "base": 1500
+   },
+   {
+    "id": "kedai-kopi",
+    "base": 1500
+   },
+   {
+    "id": "warung-sate-gurita",
+    "base": 1500
+   },
+   {
+    "id": "toko-oleh-oleh",
+    "base": 1500
+   },
+   {
+    "id": "pohon-1",
+    "base": 890
+   },
+   {
+    "id": "pohon-2",
+    "base": 890
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-kota/latar.png",
+  "art/dunia/sabang-kota/oklusi/<id>.png",
+  "art/dunia/sabang-kota/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-kota/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

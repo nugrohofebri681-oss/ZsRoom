@@ -39,6 +39,14 @@
     true,
     true,
     true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
     true
    ]
   }
@@ -183,6 +191,86 @@
    "atasTidakTerjangkau": null
   }
  },
+ "D3 jangkauan bali-ubud": {
+  "pass": true,
+  "info": {
+   "cells": 15668,
+   "spots": 6,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-tegallalang": {
+  "pass": true,
+  "info": {
+   "cells": 11004,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-kuta": {
+  "pass": true,
+  "info": {
+   "cells": 25414,
+   "spots": 6,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-kotagede": {
+  "pass": true,
+  "info": {
+   "cells": 8276,
+   "spots": 6,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-merapi": {
+  "pass": true,
+  "info": {
+   "cells": 13019,
+   "spots": 6,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bromo-savana": {
+  "pass": true,
+  "info": {
+   "cells": 27430,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-balohan": {
+  "pass": true,
+  "info": {
+   "cells": 15291,
+   "spots": 6,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-kota": {
+  "pass": true,
+  "info": {
+   "cells": 20450,
+   "spots": 6,
+   "exits": 3,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
  "D4 kamar → atlas → GWK → jalan → parkir → pulang": {
   "pass": true,
   "info": {
@@ -309,6 +397,38 @@
     "bromo-lautan-pasir": {
      "said": "7/7",
      "steps": "7/7"
+    },
+    "bali-ubud": {
+     "said": "6/6",
+     "steps": "6/6"
+    },
+    "bali-tegallalang": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "bali-kuta": {
+     "said": "6/6",
+     "steps": "5/5"
+    },
+    "jogja-kotagede": {
+     "said": "6/6",
+     "steps": "6/6"
+    },
+    "jogja-merapi": {
+     "said": "6/6",
+     "steps": "5/5"
+    },
+    "bromo-savana": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "sabang-balohan": {
+     "said": "6/6",
+     "steps": "6/6"
+    },
+    "sabang-kota": {
+     "said": "6/6",
+     "steps": "5/5"
     }
    },
    "d6gagal": {},
@@ -322,8 +442,8 @@
    },
    "after": {
     "map": "room",
-    "visited": 14,
-    "poi": 107
+    "visited": 22,
+    "poi": 153
    },
    "savedKeys": [
     "visited",
@@ -352,7 +472,7 @@
  "D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas": {
   "pass": true,
   "info": {
-   "n": 20,
+   "n": 38,
    "bad": []
   }
  },
@@ -369,7 +489,7 @@
   "pass": true,
   "info": {
    "medianMs": 16.7,
-   "p95Ms": 16.8,
+   "p95Ms": 33.4,
    "cam": {
     "cam": true,
     "camY": 1630,

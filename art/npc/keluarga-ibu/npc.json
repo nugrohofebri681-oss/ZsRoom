@@ -1,0 +1,19 @@
+{
+  "rupa": "keluarga-ibu",
+  "tinggi": 96,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-b090a42c-3931-4b51-b3b6-311ab1c87456.png",
+    "sha256": "861fd82a70b413b9a7aebe6abe8a060852417e9e1d28ea932878417dc31ca685"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "zone": "jogja-prambanan",
+  "basis": "5c50a55",
+  "viewports": {
+    "desktop": {
+      "evidence": [
+        {
+          "tag": "masuk-gerbang-publik",
+          "mulai": [
+            1700,
+            2730
+          ],
+          "akhir": [
+            1700,
+            2407.7659999999987
+          ],
+          "inWalk": true
+        }
+      ],
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

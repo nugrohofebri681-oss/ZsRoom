@@ -1,0 +1,136 @@
+{
+  "basis": "5c50a55",
+  "mode": "seni=review",
+  "fixture": false,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "abdi",
+          "rupa": "jogja-abdi-dalem"
+        },
+        {
+          "id": "pemandu",
+          "rupa": "jogja-pemandu"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "jogja-pemandu.webp": 200,
+        "jogja-abdi-dalem.webp": 200,
+        "jogja-pengrawit.webp": 200,
+        "jogja-pengrawit-b.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "abdi",
+          "rupa": "jogja-abdi-dalem"
+        },
+        {
+          "id": "pemandu",
+          "rupa": "jogja-pemandu"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "jogja-pemandu.webp": 200,
+        "jogja-abdi-dalem.webp": 200,
+        "jogja-pengrawit.webp": 200,
+        "jogja-pengrawit-b.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "abdi",
+          "rupa": "jogja-abdi-dalem"
+        },
+        {
+          "id": "pemandu",
+          "rupa": "jogja-pemandu"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-2",
+          "rupa": "jogja-pengrawit",
+          "pose": "kerja",
+          "arah": "down"
+        },
+        {
+          "id": "amb-3",
+          "rupa": "jogja-pengrawit-b",
+          "pose": "kerja",
+          "arah": "down"
+        }
+      ],
+      "responses": {
+        "jogja-abdi-dalem.webp": 200,
+        "jogja-pemandu.webp": 200,
+        "jogja-pengrawit.webp": 200,
+        "jogja-pengrawit-b.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

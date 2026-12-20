@@ -1,0 +1,16 @@
+{
+  "rupa": "jogja-abdi-dalem",
+  "tinggi": 100,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "status": "review"
+}

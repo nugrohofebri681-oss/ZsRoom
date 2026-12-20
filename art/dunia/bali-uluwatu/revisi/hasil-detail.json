@@ -1,0 +1,32 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        910,
+        267,
+        1430,
+        617
+      ],
+      "sebelum": 6.664,
+      "sesudah": 6.518
+    },
+    {
+      "rect": [
+        1310,
+        345,
+        1830,
+        695
+      ],
+      "sebelum": 8.439,
+      "sesudah": 7.226
+    }
+  ],
+  "sektor": [],
+  "sumber": {
+    "ulu-sea-targeted": {
+      "file": "exec-3d6a4b1f-16a0-4140-8b80-d36cc3b70b9f.png",
+      "sha256": "18921b2471e12bced0d19994f6f1eaa583faf2c06b83a787a0c9fd10752b9f78"
+    }
+  }
+}

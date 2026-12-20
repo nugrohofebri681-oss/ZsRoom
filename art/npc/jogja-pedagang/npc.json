@@ -1,0 +1,28 @@
+{
+  "rupa": "jogja-pedagang",
+  "tinggi": 94,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-04fb5313-9bc0-4976-a90e-8143e72907cc.png",
+    "sha256": "8ebeda3e765071a80d7393a42c104d7228fca02d5121696d31a48bb20630be3f"
+  }
+}

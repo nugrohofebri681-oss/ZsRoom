@@ -1,0 +1,28 @@
+{
+  "rupa": "jogja-pelajar",
+  "tinggi": 100,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "duduk": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 2,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-f324fe60-4013-4e84-bb5d-163990223fd6.png",
+    "sha256": "22d34ad6ce0ae42a113b036d3361950290271bac76a7cea121b8203413212e3c"
+  }
+}

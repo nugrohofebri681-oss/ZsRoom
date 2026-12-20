@@ -1,0 +1,12 @@
+{
+  "zona": "sabang-balohan",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "kapal-cepat-bersandar": 370,
+    "loket-tiket": 970,
+    "terminal-penumpang": 1000,
+    "warung-kopi": 1290
+  }
+}

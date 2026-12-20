@@ -1,0 +1,247 @@
+{
+  "basis": "2c94ec1",
+  "note": "Bukti mekanis flood fill dan framing memakai geometry proposal in-memory, tanpa perubahan source. Penempatan awal tiap screenshot merupakan titik uji fixture.",
+  "viewport": {
+    "desktop": {
+      "zona": {
+        "baseline": {
+          "cells": 23399,
+          "spots": [
+            {
+              "id": "pantai",
+              "at": {
+                "x": 324,
+                "y": 576,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "kedai",
+              "at": {
+                "x": 600,
+                "y": 984,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "snorkel",
+              "at": {
+                "x": 1092,
+                "y": 984,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "rujak",
+              "at": {
+                "x": 1776,
+                "y": 936,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "ayunan",
+              "at": {
+                "x": 2508,
+                "y": 828,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "homestay",
+              "at": {
+                "x": 684,
+                "y": 1680,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "lereng",
+              "at": {
+                "x": 2496,
+                "y": 1584,
+                "dir": "down"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "rubiah",
+              "walk": false,
+              "at": {
+                "x": 1524,
+                "y": 336,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "km0",
+              "walk": false,
+              "at": {
+                "x": 2784,
+                "y": 996,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "ojek",
+              "walk": false,
+              "at": {
+                "x": 324,
+                "y": 996,
+                "dir": "up"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "jalan",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "perahu",
+              "route": true
+            },
+            {
+              "id": "anak",
+              "route": true
+            },
+            {
+              "id": "tamu",
+              "route": true
+            }
+          ]
+        },
+        "proposed": {
+          "cells": 23399,
+          "spots": [
+            {
+              "id": "pantai",
+              "at": {
+                "x": 324,
+                "y": 576,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "kedai",
+              "at": {
+                "x": 600,
+                "y": 984,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "snorkel",
+              "at": {
+                "x": 1092,
+                "y": 984,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "rujak",
+              "at": {
+                "x": 1776,
+                "y": 936,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "ayunan",
+              "at": {
+                "x": 2508,
+                "y": 828,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "homestay",
+              "at": {
+                "x": 684,
+                "y": 1680,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "lereng",
+              "at": {
+                "x": 2496,
+                "y": 1584,
+                "dir": "down"
+              }
+            }
+          ],
+          "exits": [
+            {
+              "id": "rubiah",
+              "walk": false,
+              "at": {
+                "x": 1524,
+                "y": 336,
+                "dir": "up"
+              }
+            },
+            {
+              "id": "km0",
+              "walk": false,
+              "at": {
+                "x": 2784,
+                "y": 996,
+                "dir": "right"
+              }
+            },
+            {
+              "id": "ojek",
+              "walk": false,
+              "at": {
+                "x": 324,
+                "y": 996,
+                "dir": "up"
+              }
+            }
+          ],
+          "entries": [
+            {
+              "id": "jalan",
+              "free": true,
+              "reach": true
+            }
+          ],
+          "npc": [
+            {
+              "id": "perahu",
+              "route": true
+            },
+            {
+              "id": "anak",
+              "route": true
+            },
+            {
+              "id": "tamu",
+              "route": true
+            }
+          ]
+        },
+        "dermaga": true,
+        "kedai": true
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "zona": {
+        "dermaga": true
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "zona": {
+        "dermaga": true
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "rupa": "bromo-warga",
+  "tinggi": 98,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-f29925e5-5512-4a7c-8a97-effa6704dc77.png",
+    "sha256": "bf2c8119b09fba6358ee4b674b7a455c105ee3bcba9ba9ec22092da53abfa87e"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "rupa": "bromo-sopir",
+  "tinggi": 102,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-508e6c84-5e47-439c-825d-a5168a0c7bf0.png",
+    "sha256": "67d0b1b70a2f7f3d94a3ce071f0553b41a529a70c2cf9dac16524be5835d0a2c"
+  }
+}

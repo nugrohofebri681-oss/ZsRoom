@@ -1,0 +1,28 @@
+{
+  "rupa": "pedagang",
+  "tinggi": 96,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "source": {
+    "name": "exec-cbe0f3dd-f05c-4f73-93a6-8a0c124fae7a.png",
+    "sha256": "993df1581103f1a183828cce084c050e94419c27dcfb97f9ffc67b2b2621fd61"
+  }
+}

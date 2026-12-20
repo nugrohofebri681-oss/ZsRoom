@@ -1,0 +1,19 @@
+{
+  "rupa": "anak",
+  "tinggi": 70,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {},
+  "approved": false,
+  "source": {
+    "name": "exec-74ae9e5b-35f5-465d-ae5d-1a83ca1a5e10.png",
+    "sha256": "3a8acb90eefacbf6b4e9e580bf0bc3869afe3e6f4edbab5decca68e14b2d8687"
+  }
+}

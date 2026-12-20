@@ -1,0 +1,187 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        660,
+        675,
+        1180,
+        1025
+      ],
+      "sebelum": 2.58,
+      "sesudah": 3.262
+    },
+    {
+      "rect": [
+        1540,
+        1175,
+        2060,
+        1525
+      ],
+      "sebelum": 2.718,
+      "sesudah": 3.125
+    },
+    {
+      "rect": [
+        1400,
+        1745,
+        1920,
+        2095
+      ],
+      "sebelum": 3.196,
+      "sesudah": 2.888
+    },
+    {
+      "rect": [
+        1200,
+        2465,
+        1720,
+        2815
+      ],
+      "sebelum": 4.994,
+      "sesudah": 4.956
+    },
+    {
+      "rect": [
+        2270,
+        335,
+        2790,
+        685
+      ],
+      "sebelum": 3.082,
+      "sesudah": 2.641
+    }
+  ],
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.296
+    },
+    {
+      "file": "c1r0.png",
+      "x": 832,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.053
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1664,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.482
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.547
+    },
+    {
+      "file": "c1r1.png",
+      "x": 832,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.313
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1664,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.272
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.346
+    },
+    {
+      "file": "c1r2.png",
+      "x": 832,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.669
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1664,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.538
+    },
+    {
+      "file": "c0r3.png",
+      "x": 0,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.249
+    },
+    {
+      "file": "c1r3.png",
+      "x": 832,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.771
+    },
+    {
+      "file": "c2r3.png",
+      "x": 1664,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.216
+    }
+  ],
+  "sumber": {
+    "grass": {
+      "file": "exec-8987ff6a-cc6f-4459-a2cb-3e6034260f6c.png",
+      "sha256": "d8bdd72c32b3a714375ef36219b1364978667613a25217246f405b93c44f3fee"
+    },
+    "paving": {
+      "file": "exec-dfe0cea1-5141-46f9-9795-688d5e97b7c9.png",
+      "sha256": "d4d17c2f206b2ca252b2094ce4eea06236b0171e864a18bc014b08ffc9bf1817"
+    }
+  }
+}

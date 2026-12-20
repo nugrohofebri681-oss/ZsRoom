@@ -1,0 +1,7 @@
+jogja-keraton: latar 3200x3000, 11 oklusi, 0 atas
+cek OK
+Zila lock intact: 63 files, default mode v2 (f06bdc2)
+desktop: 10 POI + 2 exit dapat dicapai.
+a05-potret: 10 POI + 2 exit dapat dicapai.
+a05-lanskap: 10 POI + 2 exit dapat dicapai.
+RGB oklusi identik dengan master pada semua piksel dengan alpha > 0.

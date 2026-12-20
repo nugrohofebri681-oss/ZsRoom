@@ -1,0 +1,25 @@
+{
+  "zona": "jogja-malioboro",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "fasad-pasar": 2233,
+    "angkringan": 2834,
+    "monumen-serangan-umum-1-maret": 4129,
+    "lampu-1": 606,
+    "lampu-2": 717,
+    "lampu-3": 1422,
+    "lampu-4": 1896
+  },
+  "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
+  "masterNative": [
+    811,
+    1938
+  ],
+  "masterWorld": [
+    1800,
+    4300
+  ],
+  "sourceSha256": "7af0d3b22caede59f6de02483609973a06e23008e1be2a331c045f6e2762ff8b",
+  "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint."
+}

@@ -1,0 +1,441 @@
+{
+  "zone": "bali-sanur",
+  "basis": "65cab73",
+  "fixtureSanur": true,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 11506,
+        "spots": [
+          {
+            "id": "sunrise",
+            "at": {
+              "x": 708,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 252,
+              "y": 708,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "layangan",
+            "at": {
+              "x": 708,
+              "y": 816,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1080,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jukung",
+            "at": {
+              "x": 984,
+              "y": 936,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1236,
+              "y": 684,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni-s03",
+            "at": {
+              "x": 624,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "sepeda-s03",
+            "at": {
+              "x": 708,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kopi-s03",
+            "at": {
+              "x": 1140,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 612,
+              "y": 1788,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 876,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 864,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "layangan",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "sepeda",
+            "route": true
+          }
+        ],
+        "keyboard": {
+          "x": 965,
+          "y": 1190.3260000000002,
+          "walkable": true
+        }
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "atas.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 11506,
+        "spots": [
+          {
+            "id": "sunrise",
+            "at": {
+              "x": 708,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 252,
+              "y": 708,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "layangan",
+            "at": {
+              "x": 708,
+              "y": 816,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1080,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jukung",
+            "at": {
+              "x": 984,
+              "y": 936,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1236,
+              "y": 684,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni-s03",
+            "at": {
+              "x": 624,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "sepeda-s03",
+            "at": {
+              "x": 708,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kopi-s03",
+            "at": {
+              "x": 1140,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 612,
+              "y": 1788,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 876,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 864,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "layangan",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "sepeda",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "atas.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 11506,
+        "spots": [
+          {
+            "id": "sunrise",
+            "at": {
+              "x": 708,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 252,
+              "y": 708,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "layangan",
+            "at": {
+              "x": 708,
+              "y": 816,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1080,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jukung",
+            "at": {
+              "x": 984,
+              "y": 936,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1236,
+              "y": 684,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni-s03",
+            "at": {
+              "x": 624,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "sepeda-s03",
+            "at": {
+              "x": 708,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kopi-s03",
+            "at": {
+              "x": 1140,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 612,
+              "y": 1788,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 876,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 864,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "layangan",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "sepeda",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "atas.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

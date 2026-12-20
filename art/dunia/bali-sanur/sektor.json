@@ -1,0 +1,35 @@
+{
+  "ukuranDunia": [
+    1536,
+    1920
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 7.372
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 896,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 9.084
+    }
+  ],
+  "sumber": {
+    "sanur": {
+      "file": "exec-82393e28-8b00-41c0-9af6-e40f78cf207a.png",
+      "sha256": "b14ff4b3e307e3b2a5e76871d1b52cbd1737999307e07b85d31f771908e7b429"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        500,
+        849,
+        1020,
+        1199
+      ],
+      "sebelum": null,
+      "sesudah": 6.038
+    },
+    {
+      "rect": [
+        182,
+        1160,
+        702,
+        1510
+      ],
+      "sebelum": null,
+      "sesudah": 10.185
+    },
+    {
+      "rect": [
+        520,
+        1200,
+        1040,
+        1550
+      ],
+      "sebelum": null,
+      "sesudah": 8.329
+    },
+    {
+      "rect": [
+        970,
+        1225,
+        1490,
+        1575
+      ],
+      "sebelum": null,
+      "sesudah": 10.638
+    },
+    {
+      "rect": [
+        490,
+        1570,
+        1010,
+        1920
+      ],
+      "sebelum": null,
+      "sesudah": 6.965
+    }
+  ],
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 7.372
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 896,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 9.084
+    }
+  ],
+  "sumber": {
+    "sanur": {
+      "file": "exec-82393e28-8b00-41c0-9af6-e40f78cf207a.png",
+      "sha256": "b14ff4b3e307e3b2a5e76871d1b52cbd1737999307e07b85d31f771908e7b429"
+    }
+  }
+}

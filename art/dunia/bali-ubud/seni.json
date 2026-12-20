@@ -1,0 +1,19 @@
+{
+  "zona": "bali-ubud",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "pura-desa-dilihat-dari-jalan": 660,
+    "pintu-air-1": 810,
+    "pintu-air-2": 810,
+    "pintu-air-3": 810,
+    "lapak-seni-1": 1210,
+    "lapak-seni-2": 1210,
+    "lapak-seni-3": 1210,
+    "kafe": 1230,
+    "pohon-1": 1090,
+    "pohon-2": 1590,
+    "pohon-3": 1090
+  }
+}

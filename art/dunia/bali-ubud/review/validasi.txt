@@ -1,0 +1,2 @@
+bali-ubud: latar 2800x2000, 11 oklusi, 0 atas
+cek OK

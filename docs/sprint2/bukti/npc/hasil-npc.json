@@ -234,7 +234,7 @@
     ],
     "perf": {
      "median": 33.3,
-     "p95": 50
+     "p95": 33.4
     }
    }
   }
@@ -244,10 +244,10 @@
   "digambar": 7,
   "salinan": 12,
   "mb": 23,
-  "frameDenganNpc": 24.5,
-  "frameTanpaNpc": 14,
-  "perNpc": 1.5,
-  "median": 33.3,
+  "frameDenganNpc": 16.9,
+  "frameTanpaNpc": 11.7,
+  "perNpc": 0.74,
+  "median": 16.7,
   "p95": 33.4,
   "atlasBerbeda": 12
  },
@@ -258,10 +258,10 @@
    "digambar": 7,
    "salinan": 12,
    "mb": 23,
-   "frameDenganNpc": 24.5,
-   "frameTanpaNpc": 14,
-   "perNpc": 1.5,
-   "median": 33.3,
+   "frameDenganNpc": 16.9,
+   "frameTanpaNpc": 11.7,
+   "perNpc": 0.74,
+   "median": 16.7,
    "p95": 33.4,
    "atlasBerbeda": 12
   }
@@ -469,22 +469,22 @@
   "pass": true,
   "info": {
    "gwk-landscape": {
-    "median": 33.4,
-    "p95": 50.1,
+    "median": 16.7,
+    "p95": 33.4,
     "npc": 20,
     "digambar": 8
    },
    "gwk-portrait": {
     "median": 16.7,
-    "p95": 33.4,
+    "p95": 16.7,
     "npc": 20,
-    "digambar": 5
+    "digambar": 4
    },
    "malioboro-landscape": {
-    "median": 33.3,
+    "median": 16.8,
     "p95": 33.4,
     "npc": 26,
-    "digambar": 8
+    "digambar": 7
    }
   }
  },

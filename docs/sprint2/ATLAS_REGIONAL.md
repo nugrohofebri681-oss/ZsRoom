@@ -182,13 +182,13 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `bromo-cemoro-lawang` (persiapan) | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | **Gelombang 2** (`KONTRAK_ZONA_WAVE2.md`) | | | | | | |
 | `bali-sanur` | ✔ | ✔ | S02 terpasang utuh (1536×1024); perluasan S03 menunggu Codex | seni review | ✔ D3/D6, N1–N3 | belum |
-| `bali-uluwatu` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| `bali-pandawa` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| `jogja-keraton` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| `jogja-prambanan` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `bali-uluwatu` | ✔ | ✔ | #233 terpasang; ghosting laut kanan atas diminta revisi | seni review | ✔ | belum |
+| `bali-pandawa` | ✔ | ✔ | #231 terpasang; petak pasir dekat jemuran diminta revisi | seni review | ✔ | belum |
+| `jogja-keraton` | ✔ | ✔ | #230 ditahan: revisi (tepi rumput/paving blur mengikuti kotak blockout) | blockout (review) | ✔ | belum |
+| `jogja-prambanan` | ✔ | ✔ | #232 ditahan: revisi (tepi rumput/paving blur mengikuti kotak blockout) | blockout (review) | ✔ | belum |
 | `sabang-rubiah` | ✔ | ✔ | #228 terpasang; revisi tepi/stempel diminta | seni review | ✔ | belum |
 | `sabang-km0` | ✔ | ✔ | #227 terpasang; revisi stempel vegetasi & kotak abu diminta | seni review | ✔ | belum |
-| `bromo-lautan-pasir` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `bromo-lautan-pasir` | ✔ | ✔ | #229 ditahan: revisi (tekstur pasir dicerminkan, ketajaman 3,1) | blockout (review) | ✔ | belum |
 | 14 kawasan lain | daftar isi dan tautan di atlas | — | — | — | — | — |
 
 Sebuah zona dihitung sebagai kawasan regional baru setelah mencapai tahap `playable` dengan seni HD. Popup saja tidak membuat sebuah zona dihitung.

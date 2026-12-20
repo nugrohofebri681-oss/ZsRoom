@@ -1403,5 +1403,393 @@ const ZDUNIA_SENI = {
   "catatan": "Geometri zona dijiplak dari lukisan S02 (revisi kontrak #206). Sektor perluasan S03 menyusul.",
   "oklusiSrc": "assets/dunia/bali-sanur/oklusi.webp",
   "atasSrc": "assets/dunia/bali-sanur/atas.webp"
+ },
+ "bali-uluwatu": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2600
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 552
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 552
+   },
+   {
+    "src": "assets/dunia/bali-uluwatu/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 952,
+    "h": 552
+   }
+  ],
+  "occ": [
+   [
+    "gapura-kanan",
+    1900,
+    1446,
+    1699,
+    101,
+    201,
+    0,
+    0
+   ],
+   [
+    "gapura-kiri",
+    1900,
+    1240,
+    1732,
+    110,
+    168,
+    303,
+    0
+   ],
+   [
+    "jeep-mobil",
+    2450,
+    842,
+    2326,
+    247,
+    124,
+    983,
+    0
+   ],
+   [
+    "loket-sarung",
+    1930,
+    1552,
+    1769,
+    166,
+    161,
+    815,
+    0
+   ],
+   [
+    "pagar-tebing-a",
+    710,
+    347,
+    623,
+    816,
+    87,
+    0,
+    203
+   ],
+   [
+    "pagar-tebing-b",
+    710,
+    1170,
+    628,
+    769,
+    82,
+    818,
+    203
+   ],
+   [
+    "papan-awas-kera",
+    1330,
+    1512,
+    1206,
+    76,
+    124,
+    1232,
+    0
+   ],
+   [
+    "pohon-1",
+    1330,
+    971,
+    1167,
+    198,
+    163,
+    615,
+    0
+   ],
+   [
+    "pohon-2",
+    1630,
+    1441,
+    1454,
+    198,
+    176,
+    103,
+    0
+   ],
+   [
+    "pohon-3",
+    1150,
+    2121,
+    982,
+    198,
+    168,
+    415,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "Pura di tanjung barat dilihat dari jalur publik. Arena pasir terbuka dari selatan, dengan lapisan png untuk gapura dan pagar. Cocokkan titik kursi penonton/posisi obor hasil fixture dalam review visual.",
+  "oklusiSrc": "assets/dunia/bali-uluwatu/oklusi.webp"
+ },
+ "bali-pandawa": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   3000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/bali-pandawa/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 752,
+    "h": 952
+   }
+  ],
+  "occ": [
+   [
+    "jemuran-rumput-laut",
+    1060,
+    1905,
+    984,
+    290,
+    76,
+    742,
+    256
+   ],
+   [
+    "mobil",
+    2890,
+    656,
+    2780,
+    219,
+    110,
+    0,
+    256
+   ],
+   [
+    "pagar-pandang-barat",
+    2620,
+    918,
+    2526,
+    251,
+    94,
+    221,
+    256
+   ],
+   [
+    "pagar-pandang-timur",
+    2620,
+    1614,
+    2538,
+    266,
+    82,
+    474,
+    256
+   ],
+   [
+    "patung-pandawa-ceruk-1",
+    1510,
+    983,
+    1259,
+    206,
+    251,
+    208,
+    0
+   ],
+   [
+    "patung-pandawa-ceruk-2",
+    1810,
+    1612,
+    1564,
+    206,
+    246,
+    416,
+    0
+   ],
+   [
+    "patung-pandawa-ceruk-3",
+    2110,
+    983,
+    1856,
+    206,
+    254,
+    0,
+    0
+   ],
+   [
+    "patung-pandawa-ceruk-4",
+    2410,
+    1612,
+    2169,
+    206,
+    241,
+    624,
+    0
+   ],
+   [
+    "payung-kursi-1",
+    780,
+    1348,
+    633,
+    164,
+    147,
+    1561,
+    0
+   ],
+   [
+    "payung-kursi-2",
+    820,
+    1669,
+    670,
+    123,
+    150,
+    1436,
+    0
+   ],
+   [
+    "rak-kayak",
+    720,
+    2150,
+    573,
+    260,
+    147,
+    1727,
+    0
+   ],
+   [
+    "warung-tenda-1",
+    1060,
+    450,
+    837,
+    300,
+    223,
+    832,
+    0
+   ],
+   [
+    "warung-tenda-2",
+    1060,
+    850,
+    842,
+    300,
+    218,
+    1134,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "Pesisir siang dan tebing kapur dicat pada skala native. Ceruk menempel pada sisi luar koridor. Patung dan detail kios ditinjau sebagai penggambaran lokasi bergaya ZsRoom.",
+  "oklusiSrc": "assets/dunia/bali-pandawa/oklusi.webp"
  }
 };

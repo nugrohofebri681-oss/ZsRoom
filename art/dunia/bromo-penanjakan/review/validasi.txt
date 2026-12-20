@@ -1,0 +1,7 @@
+bromo-penanjakan: latar 2000x2400, 6 oklusi, 0 atas
+cek OK
+Zila lock intact: 63 files, default mode v2 (f06bdc2)
+Seluruh RGB piksel oklusi yang alpha >0 sama dengan warna master.
+Palet subuh: dimensi, semua alpha dan posisi mask identik dengan sunrise. RGB mask identik dengan latar-subuh pada piksel beralpha.
+Flood fill renderer sebelum 0 POI terputus. Fixture geometri usulan 0 POI terputus. Daftar dan koordinat ada di hasil-browser.json.
+Tiga konfigurasi browser review tanpa error halaman atau permintaan aset.

@@ -1,0 +1,86 @@
+{
+  "walkAdd": [
+    [
+      390,
+      1275,
+      530,
+      53
+    ],
+    [
+      820,
+      1190,
+      100,
+      146
+    ],
+    [
+      1080,
+      1190,
+      470,
+      145
+    ]
+  ],
+  "solidsReplace": [
+    [
+      857,
+      1336,
+      48,
+      504
+    ],
+    [
+      1100,
+      1336,
+      48,
+      504
+    ]
+  ],
+  "routes": {
+    "warung": [
+      [
+        1000,
+        1450
+      ],
+      [
+        1000,
+        1295
+      ],
+      [
+        800,
+        1295
+      ],
+      [
+        680,
+        1295
+      ]
+    ],
+    "bangku": [
+      [
+        1000,
+        1450
+      ],
+      [
+        1000,
+        1295
+      ],
+      [
+        1320,
+        1295
+      ],
+      [
+        1400,
+        1260
+      ]
+    ]
+  },
+  "measurement": {
+    "leftClearY": [
+      1190,
+      1336
+    ],
+    "rightClearY": [
+      1190,
+      1336
+    ],
+    "clearLengthU": 146,
+    "description": "Jalur diukur pada posisi kedua balustrade lama. Di atas bibir tangga baru kedua sisi menyatu dengan paving. Oklusi dan perubahan collision diterapkan pada fixture review."
+  }
+}

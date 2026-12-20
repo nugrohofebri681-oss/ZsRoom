@@ -1,0 +1,16 @@
+{
+  "zona": "bromo-penanjakan",
+  "approved": false,
+  "status": "review",
+  "basis": "2c94ec1621a5c3a286406c5ea2901b5920f5086a",
+  "oklusi": {
+    "jeep-1": 2103,
+    "jeep-2": 2103,
+    "pagar-dek": 487,
+    "papan-informasi": 713,
+    "teropong": 700,
+    "warung-bu-rini": 1273
+  },
+  "sumber": "Produksi lukis ulang per sektor ImageGen di skala dunia",
+  "catatan": "Layer RGB berasal dari latar master ini. Perubahan geometri di review hanya fixture/usulan dan tidak mengubah gameplay."
+}

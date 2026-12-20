@@ -1,0 +1,19 @@
+{
+  "zona": "bali-uluwatu",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "pagar-tebing-a": 710,
+    "pagar-tebing-b": 710,
+    "gapura-kiri": 1900,
+    "gapura-kanan": 1900,
+    "loket-sarung": 1930,
+    "papan-awas-kera": 1330,
+    "jeep-mobil": 2450,
+    "pohon-1": 1330,
+    "pohon-2": 1630,
+    "pohon-3": 1150
+  },
+  "basis": "65cab73",
+  "catatan": "Laut lepas dicat ulang secara terarah. Pagar, tribun, lampu, horizon dan aset interaktif dipertahankan."
+}

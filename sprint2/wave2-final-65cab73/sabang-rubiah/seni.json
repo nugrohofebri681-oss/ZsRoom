@@ -1,0 +1,18 @@
+{
+  "zona": "sabang-rubiah",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "dermaga-papan": 720,
+    "warung": 1140,
+    "sewa-alat-snorkel": 1140,
+    "bale-pantai": 1160,
+    "ayunan": 820,
+    "reruntuhan": 1750,
+    "pohon-1": 930,
+    "pohon-2": 1180,
+    "pohon-3": 1230
+  },
+  "basis": "65cab73",
+  "catatan": "Heliconia dan vegetasi pantai disambungkan dengan siluet organik. Jalur pasir, reruntuhan dan footprint tetap."
+}

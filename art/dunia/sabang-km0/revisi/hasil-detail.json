@@ -1,0 +1,88 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        0,
+        1735,
+        520,
+        2085
+      ],
+      "sebelum": 8.156,
+      "sesudah": 10.755
+    },
+    {
+      "rect": [
+        520,
+        1850,
+        1040,
+        2200
+      ],
+      "sebelum": 6.919,
+      "sesudah": 9.628
+    },
+    {
+      "rect": [
+        2020,
+        1325,
+        2540,
+        1675
+      ],
+      "sebelum": 7.393,
+      "sesudah": 7.905
+    },
+    {
+      "rect": [
+        345,
+        975,
+        865,
+        1325
+      ],
+      "sebelum": 7.93,
+      "sesudah": 7.777
+    },
+    {
+      "rect": [
+        1140,
+        840,
+        1660,
+        1190
+      ],
+      "sebelum": 5.803,
+      "sesudah": 5.849
+    },
+    {
+      "rect": [
+        1152,
+        1495,
+        1672,
+        1845
+      ],
+      "sebelum": 5.963,
+      "sesudah": 5.847
+    }
+  ],
+  "sektor": [],
+  "sumber": {
+    "km-low-left": {
+      "file": "exec-60d92768-5aa3-4916-af17-31d68be5062a.png",
+      "sha256": "9b006e16a18dd33a139753f1809b8c0a506918b339392d5af2e21a27ef14a1ec"
+    },
+    "km-low-right": {
+      "file": "exec-187b8a53-3833-4e55-b933-a3a053325f4a.png",
+      "sha256": "d46d98243b22d742df4b9340ee0d9e389c9315380ea4584b05a3df83fb3b27e6"
+    },
+    "km-middle": {
+      "file": "exec-1299a8fb-d88a-4388-ad58-92c77f216501.png",
+      "sha256": "82e2250048c4bddf9baf11e952dcc7d7f2538f5b07c7e2dc0fd8ab1ae356492e"
+    },
+    "native-paving-north": {
+      "file": "native-paving-north.png",
+      "sha256": "318dc42070655747c230678c0112fbe3b6161e55c8e87f24a5786ff5aee68e8f"
+    },
+    "native-paving-south": {
+      "file": "native-paving-south.png",
+      "sha256": "f493ef51f161150245af5d3066cca8c110989c14b0bfa3e8cc0693dcaa03e763"
+    }
+  }
+}

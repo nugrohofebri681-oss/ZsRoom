@@ -1,0 +1,295 @@
+{
+  "zone": "sabang-km0",
+  "basis": "65cab73",
+  "fixtureSanur": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 22614,
+        "spots": [
+          {
+            "id": "tugu",
+            "at": {
+              "x": 1464,
+              "y": 996,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 1476,
+              "y": 1200,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 1476,
+              "y": 600,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sertifikat",
+            "at": {
+              "x": 1704,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1236,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2220,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1824,
+              "y": 2076,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "fotografer",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 22614,
+        "spots": [
+          {
+            "id": "tugu",
+            "at": {
+              "x": 1464,
+              "y": 996,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 1476,
+              "y": 1200,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 1476,
+              "y": 600,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sertifikat",
+            "at": {
+              "x": 1704,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1236,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2220,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1824,
+              "y": 2076,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "fotografer",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 22614,
+        "spots": [
+          {
+            "id": "tugu",
+            "at": {
+              "x": 1464,
+              "y": 996,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 1476,
+              "y": 1200,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "senja",
+            "at": {
+              "x": 1476,
+              "y": 600,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sertifikat",
+            "at": {
+              "x": 1704,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1236,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2220,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1824,
+              "y": 2076,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "fotografer",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-2.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

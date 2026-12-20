@@ -24,6 +24,14 @@ Object.assign(ZDUNIA_RUPA, {
   'wisatawan-snorkel':      { peran: 'Wisatawan snorkeling berhijab: hijab sport, baju renang muslimah, pelampung oranye, masker di tangan', tinggi: 95, lama: 0 },
   // Bromo
   'bromo-penyewa-kuda':     { peran: 'Penyewa kuda Tengger: sarung diselempang, kupluk, sepatu bot, tali kuda di tangan (kuda = aktor kendaraan terpisah)', tinggi: 100, lama: 1 },
+  // vehicles (KONTRAK_KENDARAAN.md, #216-#218, #221-#223): separate actors on the same renderer, no legacy sheet (lama),
+  // so they are never drawn in player mode until approved; never solid for Zila
+  'becak':  { peran: 'Becak dengan pengayuh (kendaraan)', tinggi: 103, kendaraan: true },
+  'andong': { peran: 'Andong: kuda, kereta dan kusir (kendaraan)', tinggi: 145, kendaraan: true },
+  'jeep':   { peran: 'Jeep 4x4 Tengger dengan sopir (kendaraan)', tinggi: 122, kendaraan: true },
+  'perahu': { peran: 'Perahu kayu Sabang dengan tukang perahu (kendaraan, di air)', tinggi: 125, kendaraan: true },
+  'jukung': { peran: 'Jukung Bali bercadik (kendaraan, di pasir/air dangkal)', tinggi: 70, kendaraan: true },
+  'kuda':   { peran: 'Kuda tunggang Tengger (kendaraan)', tinggi: 105, kendaraan: true },
 });
 
 Object.assign(ZDUNIA_PERAN, {
@@ -42,12 +50,11 @@ const PANTAI = ['wisatawan-pantai', 'wisatawan-c', 'keluarga-ayah', 'anak', 'wis
 const KECAK = [[2240, 625, 'right'], [2270, 560, 'down'], [2350, 535, 'down'], [2430, 545, 'down'], [2500, 585, 'left'],
   [2520, 660, 'left'], [2470, 720, 'up'], [2380, 735, 'up'], [2290, 715, 'up']].map(([x, y, h]) => [x, y, h, 'kerja']);
 Object.assign(ZDUNIA_KERAMAIAN, {
-  'bali-sanur': [
-    { titik: [[1150, 600, 'up'], [2150, 600, 'up']], rupa: ['lansia', 'keluarga-ibu'] },                                   // watching the sunrise
-    { area: [200, 900, 2800, 120], n: 3, rupa: PANTAI.concat('lansia'), kecepatan: [45, 65] },                             // promenade walkers / joggers
-    { area: [300, 620, 2600, 120], n: 1, rupa: PANTAI, kecepatan: [35, 50] },                                             // beach
-    { titik: [[310, 1222, 'down', 'kerja'], [550, 1222, 'down', 'kerja']], rupa: ['bali-pedagang', 'pedagang'] },               // art-market sellers
-    { titik: [[2600, 1560, 'left']], rupa: ['wisatawan-b'] },                                                              // at the warung tables
+  'bali-sanur': [                                                                                                   // S02 screen (#206 revision)
+    { titik: [[450, 560, 'up'], [1200, 580, 'up']], rupa: ['lansia', 'keluarga-ibu'] },                                     // watching the sunrise
+    { area: [100, 640, 1300, 220], n: 3, rupa: PANTAI.concat('lansia'), kecepatan: [45, 65] },                             // promenade walkers / joggers
+    { area: [260, 560, 640, 36], n: 1, rupa: PANTAI, kecepatan: [35, 50] },                                               // wet sand
+    { titik: [[1340, 760, 'left']], rupa: ['wisatawan-b'] },                                                              // resting by the payung
   ],
   'bali-uluwatu': [
     { titik: KECAK, rupa: ['bali-kecak', 'bali-kecak-b', 'bali-kecak-c'] },                                                                                // the Kecak ring
@@ -96,3 +103,28 @@ Object.assign(ZDUNIA_KERAMAIAN, {
     { titik: [[1800, 1700, 'left']], rupa: ['bromo-penyewa-kuda'] },                                                       // a second horse man waiting
   ],
 });
+
+// Vehicles (#216-#223): parked on the pose 'parkir' next to the existing travel exits, or driving a fixed route
+// (gr.rute). Appended after the people so the seeded crowd above is unchanged.
+const KENDARAAN = {
+  'jogja-malioboro': [
+    { rute: [[700, 420], [700, 3700]], rupa: ['becak'], kecepatan: 45 },                     // southbound lane
+    { rute: [[900, 3700], [900, 420]], rupa: ['andong'], kecepatan: 55 },
+    { titik: [[1200, 3960, 'left', 'parkir']], rupa: ['andong'] },                            // south plaza, east of Titik Nol (clear of planters and the Tugu fence)
+    { titik: [[450, 3900, 'left', 'parkir']], rupa: ['becak'] },                              // south plaza
+  ],
+  'jogja-keraton': [
+    { titik: [[1880, 240, 'left', 'parkir'], [2640, 345, 'left', 'parkir'], [2890, 345, 'left', 'parkir']], rupa: ['andong'] },
+    { titik: [[500, 900, 'left', 'parkir']], rupa: ['becak'] },                               // edge of the alun-alun
+  ],
+  'bromo-cemoro-lawang': [{ titik: [[1920, 520, 'left', 'parkir']], rupa: ['jeep'] }],
+  'bromo-lautan-pasir': [
+    { titik: [[1900, 2300, 'left', 'parkir']], rupa: ['jeep'] },                             // by the exits to Cemoro and the savana
+    { rute: [[1700, 2120], [3300, 1100]], rupa: ['jeep'], kecepatan: 90, jeda: 4 },          // a jeep crossing the sand
+    { titik: [[1000, 1690, 'right']], rupa: ['kuda'] },                                       // horse waiting by the rental
+  ],
+  'sabang-iboih': [{ titik: [[1340, 215, 'right', 'parkir']], rupa: ['perahu'] }],          // west of the jetty, on water
+  'sabang-rubiah': [{ titik: [[1760, 330, 'right', 'parkir']], rupa: ['perahu'] }],
+  'bali-pandawa': [{ titik: [[2580, 640, 'left', 'parkir']], rupa: ['jukung'] }],
+};
+for (const [z, g] of Object.entries(KENDARAAN)) (ZDUNIA_KERAMAIAN[z] = ZDUNIA_KERAMAIAN[z] || []).push(...g);

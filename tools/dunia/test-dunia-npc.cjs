@@ -83,27 +83,30 @@ im.save('${d}/master-atlas.png')`;
       const z = ZDunia.zones[id], list = z._npcs;
       const inR = (r, x, y, m) => x > r[0] - m && x < r[0] + r[2] + m && y > r[1] - m && y < r[1] + r[3] + m;
       const solid = (z.solids || []).concat((z.props || []).filter(q => !q.tembus).map(q => [q.x, q.y, q.w, q.h]));
+      const lajur = (x, y) => (z.lajur || []).some(r => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]);   // vehicle lanes (road, water)
       const floor = (x, y) => (z.walk || []).some(r => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) && !solid.some(s => x + 15 > s[0] && x - 15 < s[0] + s[2] && y + 3 > s[1] && y - 14 < s[1] + s[3]);
       const bad = [];
       for (const n of list) {
         const behindCounter = n.pose === 'kerja' && n.diam;     // sellers stand behind their counter (inside the footprint)
+        const kend = ((ZDUNIA_RUPA[n.rupa] || {}).kendaraan), lantai = (x, y) => floor(x, y) || (kend && lajur(x, y));
         n.route.forEach((q, i) => {
-          if (!behindCounter && !floor(q[0], q[1])) bad.push(n.id + ' titik ' + i + ' bukan lantai ' + q);
+          if (!behindCounter && !lantai(q[0], q[1])) bad.push(n.id + ' titik ' + i + ' bukan lantai ' + q);
           if ((z.exits || []).some(e => inR([e.x, e.y, e.w, e.h], q[0], q[1], 60))) bad.push(n.id + ' berhenti di exit ' + q);
           if (Object.values(z.entries || {}).some(e => Math.hypot(e.x - q[0], e.y - q[1]) < 90)) bad.push(n.id + ' berhenti di pintu masuk ' + q);
           if ((z.spots || []).some(s => inR([s.x, s.y, s.w, s.h], q[0], q[1], 40)) && n.ambien) bad.push(n.id + ' berhenti di titik interaksi ' + q);
-          if (i) { const a = n.route[i - 1], k = Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 20); for (let j = 1; j < k; j++) { const x = a[0] + (q[0] - a[0]) * j / k, y = a[1] + (q[1] - a[1]) * j / k; if (!floor(x, y)) { bad.push(n.id + ' segmen ' + i + ' menembus ' + [Math.round(x), Math.round(y)]); break; } } }
+          if (i) { const a = n.route[i - 1], k = Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 20); for (let j = 1; j < k; j++) { const x = a[0] + (q[0] - a[0]) * j / k, y = a[1] + (q[1] - a[1]) * j / k; if (!lantai(x, y)) { bad.push(n.id + ' segmen ' + i + ' menembus ' + [Math.round(x), Math.round(y)]); break; } } }
         });
       }
       const amb = list.filter(n => n.ambien), twins = [];
       for (let i = 0; i < amb.length; i++) for (let j = i + 1; j < amb.length; j++) {
         const a = amb[i].route[0], b = amb[j].route[0]; if (amb[i].rupa === amb[j].rupa && Math.hypot(a[0] - b[0], a[1] - b[1]) < 160) twins.push(amb[i].id + '=' + amb[j].id);
       }
-      out[id] = { named: list.filter(n => !n.ambien).length, ambient: amb.length, total: list.length, bad, twins, sig: JSON.stringify(list.map(n => [n.rupa, n.route])).length + ':' + list.map(n => n.route.flat().join(',')).join('|').slice(0, 80) };
+      const kendaraan = list.filter(n => (ZDUNIA_RUPA[n.rupa] || {}).kendaraan).length;   // vehicles are not population
+      out[id] = { named: list.filter(n => !n.ambien).length, ambient: amb.length - kendaraan, kendaraan, total: list.length - kendaraan, bad, twins, sig: JSON.stringify(list.map(n => [n.rupa, n.route])).length + ':' + list.map(n => n.route.flat().join(',')).join('|').slice(0, 80) };
     }
     return out;
   }, ZONES);
-  const pop = Object.fromEntries(ZONES.map(z => [z, data[z].named + '+' + data[z].ambient + '=' + data[z].total]));
+  const pop = Object.fromEntries(ZONES.map(z => [z, data[z].named + '+' + data[z].ambient + '=' + data[z].total + (data[z].kendaraan ? ' +' + data[z].kendaraan + ' kendaraan' : '')]));
   const p2 = await mk('?seni=review'); const sig2 = await p2.evaluate(ZONES => ZONES.map(id => { const l = ZDunia.zones[id]._npcs; return JSON.stringify(l.map(n => [n.rupa, n.route])).length + ':' + l.map(n => n.route.flat().join(',')).join('|').slice(0, 80); }), ZONES); await p2.ctx.close();
   ok('N1 populasi per zona sesuai usulan #183 dan sama setelah reload', ZONES.every((z, i) => data[z].total >= TARGET[z][0] && data[z].total <= TARGET[z][1] && sig2[i] === data[z].sig), pop);
   const bad = ZONES.flatMap(z => data[z].bad.map(b => z + ': ' + b));

@@ -32,7 +32,7 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
       dunia: z.world, kanvasLatar: { w: z.world.w, h: z.world.h, satuan: '1 u = 1 px', file: `art/dunia/${id}/latar.png` },
       kamera: { jendelaLandscapeDesktop: [1536, 1024], tinggiPandangPotret: z.viewH || 870, catatan: 'sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia', kTerukur: { 'desktop 1280×800': 0.7813, 'A05 landscape 915×412': 0.4023, 'A05 potret 412×915': 0.7572 } },
       zila: { tinggi: 95, kakiKotak: { kiri: -15, kanan: 15, atas: -14, bawah: 3 }, jalan: 110, lari: 165, probeInteraksi: '52 u di depan dada (y-18), kotak ±25', referensi: `docs/sprint2/kontrak/${id}-zila-1u1px.png`, posisiReferensi: shot.P },
-      walk: z.walk, solids: z.solids || [], props,
+      walk: z.walk, lajur: z.lajur || [], solids: z.solids || [], props,
       spots: (z.spots || []).map(s => ({ id: s.id, nama: s.name, verb: s.verb, rect: [s.x, s.y, s.w, s.h], opsional: !!s.opsional })),
       exits: (z.exits || []).map(e => ({ id: e.id, nama: e.name, rect: [e.x, e.y, e.w, e.h], ke: e.to, jalanMasuk: !!e.walk })),
       entries: z.entries,

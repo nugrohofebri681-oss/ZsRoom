@@ -5,12 +5,12 @@
  "sumberData": "dunia/data/zona-wave2.js",
  "gelombang": 2,
  "dunia": {
-  "w": 3200,
-  "h": 2000
+  "w": 1536,
+  "h": 1024
  },
  "kanvasLatar": {
-  "w": 3200,
-  "h": 2000,
+  "w": 1536,
+  "h": 1024,
   "satuan": "1 u = 1 px",
   "file": "art/dunia/bali-sanur/latar.png"
  },
@@ -40,125 +40,154 @@
   "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
   "referensi": "docs/sprint2/kontrak/bali-sanur-zila-1u1px.png",
   "posisiReferensi": [
-   1650,
-   1780
+   710,
+   920
   ]
  },
  "walk": [
   [
-   100,
-   560,
-   3000,
-   310
+   244,
+   500,
+   456,
+   100
+  ],
+  [
+   700,
+   515,
+   550,
+   85
+  ],
+  [
+   1250,
+   565,
+   286,
+   35
   ],
   [
    0,
-   860,
-   3200,
-   340
+   600,
+   1536,
+   284
   ],
   [
-   180,
-   1190,
-   760,
-   610
-  ],
-  [
-   1300,
-   1190,
-   700,
-   710
-  ],
-  [
-   2300,
-   1190,
-   800,
-   610
+   300,
+   884,
+   936,
+   116
   ]
  ],
+ "lajur": [],
  "solids": [],
  "props": [
   {
-   "id": "warung-layangan-s02",
-   "label": "Warung layangan (S02)",
+   "id": "warung-layangan",
+   "label": "Warung layangan",
    "jejak": [
-    850,
-    860,
-    230,
+    10,
+    560,
+    224,
     40
    ],
-   "base": 900,
+   "base": 600,
    "tinggiBlockout": 234,
    "solid": true,
    "pintu": null
   },
   {
-   "id": "jukung-1",
-   "label": "Jukung",
+   "id": "pagar-bambu",
+   "label": "Pagar bambu",
    "jejak": [
+    240,
+    506,
+    144,
+    16
+   ],
+   "base": 522,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lampu-batu-1",
+   "label": "Lampu batu",
+   "jejak": [
+    400,
+    506,
+    36,
+    18
+   ],
+   "base": 524,
+   "tinggiBlockout": 122,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lampu-batu-2",
+   "label": "Lampu batu",
+   "jejak": [
+    948,
+    542,
+    36,
+    18
+   ],
+   "base": 560,
+   "tinggiBlockout": 122,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lampu-batu-3",
+   "label": "Lampu batu",
+   "jejak": [
+    1192,
+    527,
+    36,
+    18
+   ],
+   "base": 545,
+   "tinggiBlockout": 122,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "taman-bunga",
+   "label": "Taman bunga",
+   "jejak": [
+    1252,
     520,
-    640,
-    300,
-    60
+    280,
+    40
    ],
-   "base": 700,
-   "tinggiBlockout": 70,
+   "base": 560,
+   "tinggiBlockout": 90,
    "solid": true,
    "pintu": null
   },
   {
-   "id": "jukung-2",
-   "label": "Jukung",
+   "id": "alas-layangan",
+   "label": "Alas layangan",
    "jejak": [
-    2420,
-    660,
-    320,
-    60
+    724,
+    650,
+    88,
+    39
    ],
-   "base": 720,
-   "tinggiBlockout": 70,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "lampu-taman-1",
-   "label": "Lampu taman",
-   "jejak": [
-    1236,
-    820,
-    40,
-    30
-   ],
-   "base": 850,
-   "tinggiBlockout": 122,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "lampu-taman-2",
-   "label": "Lampu taman",
-   "jejak": [
-    1784,
-    856,
-    40,
-    30
-   ],
-   "base": 886,
-   "tinggiBlockout": 122,
-   "solid": true,
+   "base": 689,
+   "tinggiBlockout": 120,
+   "solid": false,
    "pintu": null
   },
   {
    "id": "payung",
    "label": "Payung",
    "jejak": [
-    2110,
-    970,
-    50,
-    30
+    1280,
+    690,
+    20,
+    14
    ],
-   "base": 1000,
-   "tinggiBlockout": 130,
+   "base": 704,
+   "tinggiBlockout": 148,
    "solid": true,
    "pintu": null
   },
@@ -166,167 +195,27 @@
    "id": "bangku",
    "label": "Bangku",
    "jejak": [
-    1938,
-    995,
-    98,
-    40
+    1100,
+    718,
+    96,
+    26
    ],
-   "base": 1035,
+   "base": 744,
    "tinggiBlockout": 28,
    "solid": true,
    "pintu": null
   },
   {
-   "id": "kios-seni-1",
-   "label": "Kios seni",
+   "id": "jukung",
+   "label": "Jukung",
    "jejak": [
-    220,
-    1200,
-    180,
-    70
-   ],
-   "base": 1270,
-   "tinggiBlockout": 190,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "kios-seni-2",
-   "label": "Kios seni",
-   "jejak": [
-    460,
-    1200,
-    180,
-    70
-   ],
-   "base": 1270,
-   "tinggiBlockout": 190,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "kios-seni-3",
-   "label": "Kios seni",
-   "jejak": [
-    700,
-    1200,
-    180,
-    70
-   ],
-   "base": 1270,
-   "tinggiBlockout": 190,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "rak-sepeda",
-   "label": "Rak sepeda",
-   "jejak": [
-    1350,
-    1210,
-    240,
+    1050,
+    890,
+    296,
     50
    ],
-   "base": 1260,
-   "tinggiBlockout": 90,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "bale-bengong",
-   "label": "Bale bengong",
-   "jejak": [
-    1600,
-    1460,
-    220,
-    120
-   ],
-   "base": 1580,
-   "tinggiBlockout": 170,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "warung-kopi",
-   "label": "Warung kopi",
-   "jejak": [
-    2350,
-    1200,
-    520,
-    90
-   ],
-   "base": 1290,
-   "tinggiBlockout": 220,
-   "solid": true,
-   "pintu": 200
-  },
-  {
-   "id": "meja-1",
-   "label": "Meja",
-   "jejak": [
-    2450,
-    1460,
-    90,
-    50
-   ],
-   "base": 1510,
-   "tinggiBlockout": 40,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "meja-2",
-   "label": "Meja",
-   "jejak": [
-    2720,
-    1460,
-    90,
-    50
-   ],
-   "base": 1510,
-   "tinggiBlockout": 40,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "pohon-1",
-   "label": null,
-   "jejak": [
-    60,
-    1160,
-    40,
-    30
-   ],
-   "base": 1190,
-   "tinggiBlockout": 260,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "pohon-2",
-   "label": null,
-   "jejak": [
-    3100,
-    1160,
-    40,
-    30
-   ],
-   "base": 1190,
-   "tinggiBlockout": 260,
-   "solid": true,
-   "pintu": null
-  },
-  {
-   "id": "pohon-3",
-   "label": null,
-   "jejak": [
-    1880,
-    1750,
-    40,
-    30
-   ],
-   "base": 1780,
-   "tinggiBlockout": 240,
+   "base": 940,
+   "tinggiBlockout": 70,
    "solid": true,
    "pintu": null
   }
@@ -337,22 +226,45 @@
    "nama": "Bibir pantai · sunrise",
    "verb": "Lihat",
    "rect": [
-    1300,
-    580,
-    700,
-    50
+    540,
+    515,
+    300,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung layangan",
+   "verb": "Lihat",
+   "rect": [
+    20,
+    600,
+    210,
+    40
    ],
    "opsional": false
   },
   {
    "id": "layangan",
-   "nama": "Warung layangan",
+   "nama": "Layangan",
    "verb": "Lihat",
    "rect": [
-    860,
-    900,
-    220,
-    50
+    722,
+    689,
+    92,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Bangku promenade",
+   "rect": [
+    1100,
+    718,
+    96,
+    30
    ],
    "opsional": false
   },
@@ -361,82 +273,35 @@
    "nama": "Jukung",
    "verb": "Lihat",
    "rect": [
-    2420,
-    720,
-    320,
-    50
-   ],
-   "opsional": false
-  },
-  {
-   "id": "bangku",
-   "nama": "Bangku promenade",
-   "rect": [
-    1938,
-    995,
-    98,
+    1060,
+    940,
+    280,
     40
    ],
    "opsional": false
   },
   {
-   "id": "pasar-seni",
-   "nama": "Pasar seni",
+   "id": "taman",
+   "nama": "Taman bunga",
    "verb": "Lihat",
    "rect": [
-    230,
-    1272,
-    640,
-    50
-   ],
-   "opsional": false
-  },
-  {
-   "id": "sepeda",
-   "nama": "Sewa sepeda",
-   "verb": "Lihat",
-   "rect": [
-    1350,
-    1262,
-    240,
-    50
-   ],
-   "opsional": false
-  },
-  {
-   "id": "bale",
-   "nama": "Bale bengong",
-   "verb": "Lihat",
-   "rect": [
-    1600,
-    1582,
-    220,
-    50
+    1260,
+    565,
+    260,
+    35
    ],
    "opsional": true
-  },
-  {
-   "id": "kopi",
-   "nama": "Warung kopi",
-   "verb": "Mampir",
-   "rect": [
-    2420,
-    1292,
-    380,
-    50
-   ],
-   "opsional": false
   }
  ],
  "exits": [
   {
    "id": "gwk",
-   "nama": "Taksi ke GWK",
+   "nama": "Ke parkir · taksi ke GWK",
    "rect": [
-    1500,
-    1840,
+    560,
+    960,
     300,
-    60
+    40
    ],
    "ke": "bali-gwk",
    "jalanMasuk": false
@@ -446,8 +311,8 @@
    "nama": "Jalan ke Kuta",
    "rect": [
     0,
-    900,
-    70,
+    640,
+    60,
     220
    ],
    "ke": "bali-kuta",
@@ -457,9 +322,9 @@
    "id": "ubud",
    "nama": "Jalan ke Ubud",
    "rect": [
-    3130,
-    900,
-    70,
+    1476,
+    610,
+    60,
     220
    ],
    "ke": "bali-ubud",
@@ -468,13 +333,13 @@
  ],
  "entries": {
   "parkir": {
-   "x": 1650,
-   "y": 1780,
+   "x": 710,
+   "y": 920,
    "dir": "up"
   },
   "barat": {
-   "x": 140,
-   "y": 1010,
+   "x": 110,
+   "y": 760,
    "dir": "right"
   }
  },
@@ -484,12 +349,12 @@
    "nama": "Bli Wayan",
    "rute": [
     [
-     900,
-     1080
+     620,
+     770
     ],
     [
-     1200,
-     1080
+     900,
+     770
     ]
    ],
    "kecepatan": 30,
@@ -501,12 +366,12 @@
    "nama": "Pak Nyoman",
    "rute": [
     [
-     2350,
-     800
+     1000,
+     850
     ],
     [
-     2800,
-     800
+     1400,
+     850
     ]
    ],
    "kecepatan": 25,
@@ -518,12 +383,12 @@
    "nama": "Penyewa sepeda",
    "rute": [
     [
-     1400,
-     1320
+     200,
+     700
     ],
     [
-     1700,
-     1320
+     460,
+     700
     ]
    ],
    "kecepatan": 30,
@@ -535,64 +400,36 @@
   "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
   "kandidat": [
    {
-    "id": "warung-layangan-s02",
-    "base": 900
+    "id": "warung-layangan",
+    "base": 600
    },
    {
-    "id": "jukung-1",
-    "base": 700
+    "id": "lampu-batu-1",
+    "base": 524
    },
    {
-    "id": "jukung-2",
-    "base": 720
+    "id": "lampu-batu-2",
+    "base": 560
    },
    {
-    "id": "lampu-taman-1",
-    "base": 850
+    "id": "lampu-batu-3",
+    "base": 545
    },
    {
-    "id": "lampu-taman-2",
-    "base": 886
+    "id": "taman-bunga",
+    "base": 560
+   },
+   {
+    "id": "alas-layangan",
+    "base": 689
    },
    {
     "id": "payung",
-    "base": 1000
+    "base": 704
    },
    {
-    "id": "kios-seni-1",
-    "base": 1270
-   },
-   {
-    "id": "kios-seni-2",
-    "base": 1270
-   },
-   {
-    "id": "kios-seni-3",
-    "base": 1270
-   },
-   {
-    "id": "rak-sepeda",
-    "base": 1260
-   },
-   {
-    "id": "bale-bengong",
-    "base": 1580
-   },
-   {
-    "id": "warung-kopi",
-    "base": 1290
-   },
-   {
-    "id": "pohon-1",
-    "base": 1190
-   },
-   {
-    "id": "pohon-2",
-    "base": 1190
-   },
-   {
-    "id": "pohon-3",
-    "base": 1780
+    "id": "jukung",
+    "base": 940
    }
   ]
  },

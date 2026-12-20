@@ -1,0 +1,18 @@
+{
+  "zona": "bali-sanur",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "warung": 600,
+    "lampu-kiri": 524,
+    "lampu-tengah": 560,
+    "lampu-kanan": 545,
+    "taman": 560,
+    "payung": 704,
+    "bangku": 744,
+    "jukung": 940,
+    "pagar-kiri": 522
+  },
+  "sumber": "art/submissions/sanur-s02 (Codex, issue #67), dipasang utuh di (0,0)",
+  "catatan": "Geometri zona dijiplak dari lukisan S02 (revisi kontrak #206). Sektor perluasan S03 menyusul."
+}

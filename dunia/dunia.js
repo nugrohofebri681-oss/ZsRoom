@@ -83,6 +83,8 @@ const ZDunia = (() => {
     groups.forEach((gr, gi) => {
       const pick = i => gr.rupa[(i + gi) % gr.rupa.length];
       if (gr.titik) gr.titik.forEach(([x, y, hadap, pose], i) => out.push({ id: 'amb-' + (k++), ambien: true, rupa: pick(i), route: [[x, y]], diam: true, hadap, pose }));
+      // a vehicle (KONTRAK_KENDARAAN.md) drives a fixed route back and forth; gr.rute may leave the walk for the zone's lajur
+      if (gr.rute) out.push({ id: 'amb-' + (k++), ambien: true, rupa: pick(0), route: gr.rute, speed: gr.kecepatan || 50, jeda: gr.jeda || 2.5 });
       for (let i = 0; i < (gr.n || 0); i++) {
         const [ax, ay, aw, ah] = gr.area, route = [];
         for (let tries = 0; route.length < 4 && tries < 200; tries++) {

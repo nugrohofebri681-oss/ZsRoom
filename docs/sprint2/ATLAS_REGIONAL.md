@@ -48,7 +48,7 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `bali-gwk` | Taman Budaya Garuda Wisnu Kencana | baru | 1 | blockout | gerbang & parkir; Street Theatre (toko, tari Barong/Legong); lorong tebing kapur; Lotus Pond; Plaza Garuda; Plaza Wisnu & patung GWK; Indraloka Garden | — | `bali-uluwatu`, `bali-pandawa`, `bali-kuta` |
 | `bali-uluwatu` | tebing & area pertunjukan Kecak (publik) | bangun-ulang | 2 | blockout | jalur tebing; titik pandang senja; amfiteater Kecak (penonton) | spot-uluwatu-aside.webp (momen senja, dipertahankan) | `bali-gwk`, `bali-pandawa` |
 | `bali-pandawa` | jalan tebing kapur & patung Pandawa, Desa Kutuh | baru | 2 | blockout | jalan tebing kapur; pantai; kayak (opsional) | — | `bali-gwk`, `bali-uluwatu` |
-| `bali-sanur` | promenade pantai Sanur | bangun-ulang | 2 | blockout | promenade; pantai pagi; layangan; sunrise | S02 Sanur dipakai ulang sebagai sektor pantai tengah (840,300), layangan | `bali-gwk`, `bali-kuta`, `bali-ubud` |
+| `bali-sanur` | promenade pantai Sanur | bangun-ulang | 2 | blockout | promenade; pantai pagi; layangan; sunrise | S02 Sanur adalah inti zona di (0,0), geometri dijiplak dari lukisan (#206), layangan | `bali-gwk`, `bali-kuta`, `bali-ubud` |
 | `bali-kuta` | promenade & pantai Kuta | baru | 3 | riset | promenade pantai; deretan toko; senja | — | `bali-gwk`, `bali-sanur`, `bali-tanah-lot` |
 | `bali-tanah-lot` | titik pandang pantai publik | baru | 3 | riset | jalur pandang publik; suara pasang; senja | — | `bali-kuta` |
 | `bali-ubud` | pasar seni, desa, sungai | bangun-ulang | 3 | riset | pasar seni; jalan desa; sungai & puzzle pintu air; kafe | puzzle tiga pintu air, ubud-aside | `bali-sanur`, `bali-tegallalang`, `bali-bedugul` |
@@ -181,13 +181,13 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `bromo-penanjakan` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `bromo-cemoro-lawang` (persiapan) | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | **Gelombang 2** (`KONTRAK_ZONA_WAVE2.md`) | | | | | | |
-| `bali-sanur` | ✔ | ✔ | menunggu Codex (S02 dipakai ulang) | blockout (review) | ✔ D3/D6, N1–N3 | belum |
+| `bali-sanur` | ✔ | ✔ | S02 terpasang utuh (1536×1024); perluasan S03 menunggu Codex | seni review | ✔ D3/D6, N1–N3 | belum |
 | `bali-uluwatu` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `bali-pandawa` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `jogja-keraton` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | `jogja-prambanan` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| `sabang-rubiah` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
-| `sabang-km0` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
+| `sabang-rubiah` | ✔ | ✔ | #228 terpasang; revisi tepi/stempel diminta | seni review | ✔ | belum |
+| `sabang-km0` | ✔ | ✔ | #227 terpasang; revisi stempel vegetasi & kotak abu diminta | seni review | ✔ | belum |
 | `bromo-lautan-pasir` | ✔ | ✔ | menunggu Codex | blockout (review) | ✔ | belum |
 | 14 kawasan lain | daftar isi dan tautan di atlas | — | — | — | — | — |
 

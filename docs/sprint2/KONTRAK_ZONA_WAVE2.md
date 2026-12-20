@@ -4,7 +4,7 @@ Kontrak seni dan produksi untuk Sprint 2 "Wave 2 Regional Expansion" (roadmap #1
 
 | Wilayah | Zona | Ukuran dunia (u = px) | Sektor 1536×1024 |
 |---|---|---|---|
-| Bali | `bali-sanur` | 3200×2000 | 3×3 = 9 |
+| Bali | `bali-sanur` | 1536×1024 = S02 (revisi #206); 1536×1920 bila S03 | 1 (S02) + 1 (S03) |
 | Bali | `bali-uluwatu` | 3000×2600 | 3×3 = 9 |
 | Bali | `bali-pandawa` | 2800×3000 | 2×4 = 8 |
 | Jogja | `jogja-keraton` (Keraton–Taman Sari) | 3200×3000 | 3×4 = 12 |
@@ -93,32 +93,25 @@ Berlaku untuk Uluwatu, Pandawa, Keraton, Prambanan dan Pura Luhur Poten:
 - Kecak, gamelan dan Ramayana adalah pertunjukan untuk umum. Tidak ada adegan ritual.
 - Tidak ada logo merek, papan nama asli atau wajah orang nyata.
 
-## 1. `bali-sanur`: pesisir sunrise
+## 1. `bali-sanur`: pesisir sunrise (revisi #206: geometri mengikuti S02)
 
-- **Cahaya:** pagi, matahari terbit di timur laut atas laut. Bayangan panjang ke barat daya.
-- **Komposisi** (utara → selatan):
-  - laut dan langit sunrise;
-  - bibir pantai dengan jukung;
-  - promenade paving;
-  - deretan warung, kios seni dan rak sepeda;
-  - parkir di selatan.
-- **POI (8):** Bibir pantai · sunrise; Warung layangan; Jukung; Bangku promenade (duduk); Pasar seni; Sewa sepeda; Bale bengong (opsional); Warung kopi.
-- **Aktivitas:**
-  - lihat sunrise;
-  - layangan bersama Bli Wayan (memakai ulang `spot-sanur-kite.webp`);
-  - duduk di promenade;
-  - sewa sepeda;
-  - mampir kopi.
-- **NPC bernama:** Bli Wayan (layangan), Pak Nyoman (nelayan), Penyewa sepeda.
-- **Keramaian:** penonton sunrise, pejalan dan pelari promenade, pedagang pasar seni, wisatawan pantai. Total 12.
-- **Koneksi:**
-  - motor ke GWK (entry `papan`);
-  - Kuta dan Ubud tahap riset, menjawab "nanti yaa..".
-- **Pakai ulang S02:**
-  - Lukisan Sanur S02 (`art/submissions/sanur-s02/`, 1536×1024, ketajaman 7,37) adalah **sektor garis pantai tengah** pada posisi dunia **(840,300)**. Data blockout sudah menyisakan kotak itu.
-  - Codex melanjutkan gaya, cahaya dan horizon S02 ke sektor lain, lalu memadukan sambungannya.
-  - Prop S02 yang bisa dipakai: warung, lampu, payung, bangku, jukung, semak, taman.
-  - Jangan melukis ulang sektor S02 kecuali sambungannya butuh retouch tepi.
+Revisi ini menggantikan blockout 3200×2000. Blockout lama menaruh S02 di (840,300) dengan susunan promenade yang tidak cocok dengan lukisan. Sekarang **lukisan S02 menjadi kebenaran**: geometri dijiplak dari lukisan, bukan lukisan yang dipaksa mengikuti blockout.
+
+- **Tahap A (terpasang, review):** zona = layar S02 utuh, **1536×1024**, S02 di (0,0), tidak dilukis ulang.
+  - Seni dikemas `tools/dunia/sanur_s02_paket.py`: latar = `sanur-full-clean.png`; 9 prop y-sort menjadi oklusi (piksel lukisan sendiri, alpha dari layer prop); bunga depan = lapisan `atas`.
+  - Kontrak data: `docs/sprint2/kontrak/bali-sanur.json` dan peta `docs/sprint2/kontrak/peta-bali-sanur.png`.
+- **Geometri (u = px S02):**
+  - `walk`: pasir basah/kering x 244–1250 mulai y 500–515 (di selatan buih); pasir di bawah taman y ≥ 565; paving utama y 600–884 selebar layar; paving bawah x 300–1236 sampai y 1000 (sudut bunga depan tidak dijalani).
+  - Jejak solid di garis kaki manifest: warung (10,560,224,40) foot 600; pagar bambu (240,506,144,16) foot 522; lampu batu foot 524 / 560 / 545; taman foot 560; tiang payung (1280,690,20,14) foot 704; bangku (1100,718,96,26) foot 744; jukung darat (1050,890,296,50) foot 940. Alas layangan = decal, tembus.
+  - POI: sunrise (540,515); warung layangan (20,600); layangan di alas (722,689) — hotspot lama (768,700); bangku duduk, Zila duduk di (1148,760); jukung (1060,940) — hotspot lama (1190,960); taman bunga (opsional).
+  - Exit: `gwk` bawah tengah (560,960,300,40) via motor; `kuta` tepi kiri (0,640); `ubud` tepi kanan (1476,610) — sesuai hotspot S02 lama. Entry `parkir` (710,920), `barat` (110,760).
+  - NPC bernama: Bli Wayan di dekat alas layangan, Pak Nyoman di belakang jukung darat, penyewa sepeda di dekat warung. Keramaian 7 + 3 bernama.
+- **Tahap B (tugas Codex, sektor S03, opsional):** perluasan **ke selatan** untuk pasar seni, sewa sepeda, warung kopi dan parkir.
+  - Kanvas baru 1536×(1024+896) = **1536×1920**. Baris y 0–1024 adalah S02 byte-identik; Codex hanya melukis y 1024–1920 dan boleh retouch tepi sambungan paling banyak 64 px di atas y 1024 (di antara bunga depan).
+  - Bunga depan S02 (sudut kiri/kanan bawah) tetap layer `atas` dan menjadi gerbang ke perluasan; jalur paving tengah x 330–1206 berlanjut ke selatan.
+  - Cahaya, horizon, bayangan kelapa dan palet sama dengan S02. Kios seni, rak sepeda, warung kopi dengan meja, parkir motor/taksi di tepi selatan.
+  - Setelah S03 diterima, exit `gwk` pindah ke tepi selatan baru dan POI pasar seni / sewa sepeda / kopi dikembalikan. Geometri S02 di atas tidak berubah.
+- **Tetap:** layangan bersama Bli Wayan; sunrise; duduk; jukung. Tidak ada wajah orang nyata atau merek.
 
 ## 2. `bali-uluwatu`: tebing, pura dan Kecak
 
@@ -200,6 +193,8 @@ Berlaku untuk Uluwatu, Pandawa, Keraton, Prambanan dan Pura Luhur Poten:
 - **NPC:** Bang Rizal (perahu), Pemandu snorkel, Kak Ani (warung). Keramaian 10. Perempuan Aceh berhijab, termasuk wisatawan snorkel.
 - **Koneksi:** perahu ke Iboih (entry `dermaga`).
 
+- **Integrasi #228 (seni review):** `walk` dijiplak ulang dari lukisan yang diserahkan (lantai paving/pasir yang benar-benar terlukis), jejak prop tetap. Data dan peta kontrak sudah diperbarui.
+
 ## 7. `sabang-km0`: Tugu Kilometer Nol
 
 - **Cahaya:** sore menjelang senja di atas Samudra Hindia dan hutan.
@@ -212,6 +207,8 @@ Berlaku untuk Uluwatu, Pandawa, Keraton, Prambanan dan Pura Luhur Poten:
 - **Aktivitas:** foto di tugu bersama Bang Fikri, ambil sertifikat, lihat senja, kopi.
 - **NPC:** Petugas info, Bang Fikri (fotografer). Keramaian 9.
 - **Koneksi:** motor ke Iboih (entry `timur`).
+
+- **Integrasi #227 (seni review):** `walk` dijiplak ulang dari lukisan yang diserahkan (lantai paving/pasir yang benar-benar terlukis), jejak prop tetap. Data dan peta kontrak sudah diperbarui.
 
 ## 8. `bromo-lautan-pasir`: Lautan Pasir dan Pasir Berbisik
 
@@ -239,7 +236,7 @@ Berlaku untuk Uluwatu, Pandawa, Keraton, Prambanan dan Pura Luhur Poten:
 
 Zona berjalan paralel. Zona yang selesai langsung diintegrasikan tanpa menunggu zona lain.
 
-1. `bali-sanur`: sektor S02 sudah ada; paling cepat.
+1. `bali-sanur`: S02 sudah terpasang sebagai zona (tahap A); S03 perluasan selatan opsional.
 2. `sabang-km0` dan `sabang-rubiah`: 6 sektor.
 3. `bromo-lautan-pasir`, `bali-uluwatu`, `bali-pandawa`.
 4. `jogja-keraton` dan `jogja-prambanan`: 12 sektor dan arsitektur terbanyak.

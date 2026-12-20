@@ -16,7 +16,7 @@ Lajur ini membuka backlog kendaraan dari `STANDAR_LIVING_WORLD.md` §4. Prinsipn
 | 2 | `andong` (kuda + kereta + kusir) | Malioboro, Keraton | Melintas pelan; parkir di pangkalan dengan kuda idle (kepala, ekor) | Keraton: prop "Pangkalan andong" (spot `andong`); Malioboro: dekat entry `selatan` |
 | 3 | `jeep` (jeep 4×4 + sopir) | Cemoro Lawang, Lautan Pasir, Penanjakan (parkir) | Datang dan berangkat berkala; parkir berjajar | Lautan Pasir: prop Jeep (250,2150) dan (700,2200), spot `jeep`; Cemoro: entry `jeep` |
 | 4 | `perahu` (perahu kayu Sabang) | Iboih, Rubiah | Bergoyang di dermaga; sesekali berangkat ke luar layar dan kembali | Rubiah: ujung dermaga (1900–2040, 300–720); Iboih: entry `dermaga` |
-| 4b | `jukung` (jukung Bali bercadik) | Sanur, Pandawa | Diam di pasir atau bergoyang di air dangkal | Sanur: dua prop Jukung (sebagai aktor, bukan lukisan) |
+| 4b | `jukung` (jukung Bali bercadik) | Sanur, Pandawa | Diam di pasir atau bergoyang di air dangkal | Sanur: jukung darat sudah dilukis di S02 (prop y-sort, foot 940), jadi tidak ada aktor jukung di Sanur; Pandawa: (2580, 640) |
 | 5 (opsional) | `kuda` (kuda tunggang Tengger) | Lautan Pasir | Berjalan bersama `bromo-penyewa-kuda`; idle di spot `kuda` | Lautan Pasir: spot `kuda` (1100,1700) |
 
 Urutan produksi: becak → andong → jeep → perahu + jukung → kuda.
@@ -51,9 +51,9 @@ Kalau ukuran sementara di PR dipakai, becak setinggi 136 u, atau 1,43× Zila. Un
 | Zona | Exit (`via`) | Parkir aktor (pivot, u) | Hadap |
 |---|---|---|---|
 | `jogja-keraton` | `malioboro` (andong) [1450,140,300,60] | (1880, 240) | `left` |
-| `jogja-keraton` | pangkalan andong, prop [2550,230,420,80] | (2700, 300) dan (2880, 300) | `left` |
-| `jogja-malioboro` | `keraton` (andong) [1300,4100,180,120] | (1560, 4120) | `up` |
-| `bromo-lautan-pasir` | `cemoro` (jeep) [1050,2260,300,90] | (1500, 2300) | `left` |
+| `jogja-keraton` | pangkalan andong, prop [2550,230,420,80] | (2640, 345) dan (2890, 345), di depan kotak pangkalan; spot `andong` turun ke y 400 | `left` |
+| `jogja-malioboro` | `keraton` (andong) [1300,4100,180,120] | (1200, 3960) plaza timur Titik Nol, bebas dari pot dan pagar Tugu | `left` (pose `parkir` hanya ada untuk kiri) |
+| `bromo-lautan-pasir` | `cemoro` (jeep) [1050,2260,300,90] | (1900, 2300); (1500, 2300) terlalu dekat exit `savana` | `left` |
 | `bromo-cemoro-lawang` | `pasir` (jeep) [1710,420,110,120] | (1920, 520) | `left` |
 | `sabang-rubiah` | `iboih` (perahu) [1900,300,140,40] | (1760, 330) di air sisi barat dermaga | `right` |
 | `sabang-iboih` | `rubiah` (perahu) [1500,180,140,70] | (1340, 215) di air sisi barat dermaga | `right` |
@@ -100,7 +100,8 @@ Perilaku:
 - **Jalur kendaraan** adalah walk rect yang sudah ada.
   - Becak dan andong lewat jalan.
   - Jeep lewat pasir dan parkir.
-  - Perahu dan jukung punya rute hanya di area air, ditandai `air: true`. Ini satu-satunya tambahan data kecil: pemeriksa lantai mengabaikan `walk` untuk aktor air. Ditambahkan hanya kalau integrasi perahu membutuhkannya.
+  - Perahu dan jukung berada di air. Zona punya field data `lajur: [[x,y,w,h],...]` (jalan atau air) yang hanya dibaca `test-dunia-npc`: titik dan rute aktor `kendaraan:true` boleh di `walk` **atau** `lajur`. Terpasang di Malioboro (jalan), Iboih, Rubiah (air).
+  - Rute kendaraan memakai grup keramaian `{ rute: [[x,y],...], rupa, kecepatan, jeda }`: bolak-balik di rute tetap (satu baris di `keramaian()` `dunia/dunia.js`).
 - **Naik kendaraan** tetap lewat exit `via`:
 
   | Exit | Kendaraan |
@@ -122,3 +123,18 @@ Perilaku:
   - perbandingan skala dengan Zila 95 u (`docs/sprint2/kontrak/zila-95u.png`) dan dengan satu NPC dewasa.
 - Claude memasang dengan `pasang_npc.py`. Validator memeriksa pivot dan tepi sel, `test-dunia-npc` dijalankan, lalu kendaraan diletakkan di zona.
 - `approved:false` sampai owner menyetujui. Tanpa merge ke main. Sprite lock Zila 63 file utuh.
+
+## 5. Status integrasi (Wave 2)
+
+Keenam atlas (#216–#226) terpasang lewat `pasang_npc.py` dengan `approved:false`. Data di `dunia/data/npc-wave2.js` (blok `KENDARAAN`).
+
+| Zona | Kendaraan |
+|---|---|
+| Malioboro | becak melintas utara–selatan x 700 (45 u/s), andong x 900 (55 u/s); parkir andong (1200,3960), becak (450,3900) |
+| Keraton | tiga andong parkir (1880,240), (2640,345), (2890,345); becak (500,900) |
+| Cemoro Lawang | jeep parkir (1920,520) |
+| Lautan Pasir | jeep parkir (1900,2300); jeep melintas (1700,2120)↔(3300,1100), 90 u/s, jeda 4 s; kuda (1000,1690) |
+| Iboih / Rubiah | perahu di air (1340,215) / (1760,330) |
+| Pandawa | jukung (2580,640) |
+
+Skala yang dipakai (tinggi u): becak 103, andong 145, jeep 122, perahu 125, jukung 70, kuda 105. Diperiksa pada kamera gameplay terhadap Zila 95 u.

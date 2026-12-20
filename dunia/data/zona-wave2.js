@@ -15,70 +15,59 @@ Object.assign(ZDUNIA_ZONA, {
   // south of it the art-market kiosks (west), bike rental + garden with a bale (centre) and a coffee warung (east).
   // REUSE: the S02 Sanur shoreline (codex/art/sanur-s02, 1536×1024, sharpness 7.37) is the centre sector at (840, 300):
   // its warung layangan, lamps, bench, umbrella and jukung keep their art; Codex extends the painting around it.
+  // Geometry traced FROM the Sanur S02 painting (art/submissions/sanur-s02, 1536x1024, 1 u = 1 px, placed at 0,0 unchanged):
+  // sea + sunrise north of the foam line, wet sand with three carved lamps and the left bamboo rail, the warung layangan
+  // in the west, the flower garden in the east, then the open paving promenade (kite mat, payung, bench, beached jukung)
+  // and foreground flowers in the bottom corners. Pasar seni / sewa sepeda / warung kopi move to the southern extension
+  // sector S03 (KONTRAK_ZONA_WAVE2.md §1, revision #206); until it is painted the zone is the S02 screen alone.
   'bali-sanur': {
-    world: { w: 3200, h: 2000 }, dasar: '#e2cfa5',
+    world: { w: 1536, h: 1024 }, dasar: '#e2c08e',
     ground: [
-      { bentuk: 'rect', x: 0, y: 0, w: 3200, h: 560, warna: '#8fc6d8', label: 'Laut · sunrise di timur · jukung tambat', tinta: 'rgba(20,60,80,.5)', besar: 30 },
-      { bentuk: 'rect', x: 0, y: 560, w: 3200, h: 300, warna: '#efdcae', label: 'Pantai pasir', besar: 22 },
-      { bentuk: 'rect', x: 0, y: 860, w: 3200, h: 200, warna: '#d4b98c', label: 'Promenade pantai Sanur', besar: 26 },
-      { bentuk: 'rect', x: 840, y: 300, w: 1536, h: 1024, warna: 'rgba(255,255,255,0)', garis: '#c0504d', tebal: 6, label: 'Sektor S02 (dipakai ulang)', tinta: 'rgba(160,40,40,.55)', besar: 18 },
-      { bentuk: 'rect', x: 180, y: 1200, w: 760, h: 600, warna: '#d9c39c', label: 'Pasar seni', besar: 22 },
-      { bentuk: 'rect', x: 1300, y: 1200, w: 700, h: 700, warna: '#a9c98e', label: 'Taman & sewa sepeda', besar: 22 },
-      { bentuk: 'rect', x: 2300, y: 1200, w: 800, h: 600, warna: '#d6c4a4', label: 'Warung kopi', besar: 22 },
+      { bentuk: 'rect', x: 0, y: 0, w: 1536, h: 470, warna: '#8fc6d8', label: 'Laut · sunrise · tiga jukung', tinta: 'rgba(20,60,80,.5)', besar: 26 },
+      { bentuk: 'rect', x: 0, y: 470, w: 1536, h: 110, warna: '#efdcae', label: 'Pasir basah & kering', besar: 18 },
+      { bentuk: 'rect', x: 0, y: 580, w: 1536, h: 444, warna: '#d9b27c', label: 'Promenade paving (S02)', besar: 24 },
     ],
-    walk: [[100, 560, 3000, 310], [0, 860, 3200, 340], [180, 1190, 760, 610], [1300, 1190, 700, 710], [2300, 1190, 800, 610]],
+    walk: [[244, 500, 456, 100], [700, 515, 550, 85], [1250, 565, 286, 35], [0, 600, 1536, 284], [300, 884, 936, 116]],
     solids: [],
     props: [
-      { label: 'Warung layangan (S02)', x: 850, y: 860, w: 230, h: 40, tinggi: 234, warna: '#c89a5a', atap: '#8a6a3a' },
-      { label: 'Jukung', x: 520, y: 640, w: 300, h: 60, tinggi: 70, warna: '#e7e2d6' },
-      { label: 'Jukung', x: 2420, y: 660, w: 320, h: 60, tinggi: 70, warna: '#d9e2e7' },
-      { label: 'Lampu taman', x: 1236, y: 820, w: 40, h: 30, tinggi: 122, warna: '#7a6a5a' },
-      { label: 'Lampu taman', x: 1784, y: 856, w: 40, h: 30, tinggi: 122, warna: '#7a6a5a' },
-      { label: 'Payung', x: 2110, y: 970, w: 50, h: 30, tinggi: 130, warna: '#c8a060' },
-      { label: 'Bangku', x: 1938, y: 995, w: 98, h: 40, tinggi: 28, warna: '#6d5845' },
-      { label: 'Kios seni', x: 220, y: 1200, w: 180, h: 70, tinggi: 190, warna: '#b98a5a', atap: '#6a3a2a' },
-      { label: 'Kios seni', x: 460, y: 1200, w: 180, h: 70, tinggi: 190, warna: '#c4955f', atap: '#5b3a2a' },
-      { label: 'Kios seni', x: 700, y: 1200, w: 180, h: 70, tinggi: 190, warna: '#b07d55', atap: '#6a3a2a' },
-      { label: 'Rak sepeda', x: 1350, y: 1210, w: 240, h: 50, tinggi: 90, warna: '#5a7a8a' },
-      { label: 'Bale bengong', x: 1600, y: 1460, w: 220, h: 120, tinggi: 170, warna: '#b08a5a', atap: '#6a4a2a' },
-      { label: 'Warung kopi', x: 2350, y: 1200, w: 520, h: 90, tinggi: 220, warna: '#c79a6a', atap: '#5b3a2a', pintu: 200 },
-      { label: 'Meja', x: 2450, y: 1460, w: 90, h: 50, tinggi: 40, warna: '#8a6a4a' },
-      { label: 'Meja', x: 2720, y: 1460, w: 90, h: 50, tinggi: 40, warna: '#8a6a4a' },
-      { x: 60, y: 1160, w: 40, h: 30, tinggi: 260, bentuk: 'pohon', warna: '#4f7a4a' },
-      { x: 3100, y: 1160, w: 40, h: 30, tinggi: 260, bentuk: 'pohon', warna: '#4f7a4a' },
-      { x: 1880, y: 1750, w: 40, h: 30, tinggi: 240, bentuk: 'pohon', warna: '#4f7a4a' },
+      { label: 'Warung layangan', x: 10, y: 560, w: 224, h: 40, tinggi: 234, warna: '#c89a5a', atap: '#8a6a3a' },
+      { label: 'Pagar bambu', x: 240, y: 506, w: 144, h: 16, tinggi: 30, warna: '#a07a4a' },
+      { label: 'Lampu batu', x: 400, y: 506, w: 36, h: 18, tinggi: 122, warna: '#7a6a5a' },
+      { label: 'Lampu batu', x: 948, y: 542, w: 36, h: 18, tinggi: 122, warna: '#7a6a5a' },
+      { label: 'Lampu batu', x: 1192, y: 527, w: 36, h: 18, tinggi: 122, warna: '#7a6a5a' },
+      { label: 'Taman bunga', x: 1252, y: 520, w: 280, h: 40, tinggi: 90, warna: '#6f9a5a' },
+      { label: 'Alas layangan', x: 724, y: 650, w: 88, h: 39, tinggi: 0, warna: '#c8925a', tembus: true },
+      { label: 'Payung', x: 1280, y: 690, w: 20, h: 14, tinggi: 148, warna: '#c8a060' },
+      { label: 'Bangku', x: 1100, y: 718, w: 96, h: 26, tinggi: 28, warna: '#6d5845' },
+      { label: 'Jukung', x: 1050, y: 890, w: 296, h: 50, tinggi: 70, warna: '#e7e2d6' },
     ],
     spots: [
-      { id: 'sunrise', name: 'Bibir pantai · sunrise', verb: 'Lihat', x: 1300, y: 580, w: 700, h: 50,
+      { id: 'sunrise', name: 'Bibir pantai · sunrise', verb: 'Lihat', x: 540, y: 515, w: 300, h: 40,
         lines: ['Mataharinya naik dari laut.. jingga terus kuning. Pagi di Sanur tenang kali.', 'Perahu-perahu jukungnya kayak siluet kecil. Cantik.'] },
-      { id: 'layangan', name: 'Warung layangan', verb: 'Lihat', x: 860, y: 900, w: 220, h: 50,
-        lines: ['Layangannya warna-warni! Ada yang bentuk ikan juga.', 'Anginnya pas buat naikin layangan pagi-pagi.'] },
-      { id: 'jukung', name: 'Jukung', verb: 'Lihat', x: 2420, y: 720, w: 320, h: 50,
+      { id: 'warung', name: 'Warung layangan', verb: 'Lihat', x: 20, y: 600, w: 210, h: 40,
+        lines: ['Layangannya warna-warni! Ada yang bentuk ikan juga.'] },
+      { id: 'layangan', name: 'Layangan', verb: 'Lihat', x: 722, y: 689, w: 92, h: 40,
+        lines: ['Anginnya pas buat naikin layangan pagi-pagi.', 'Benangnya panjang kali.. pegangin gulungannya yaa.'] },
+      { id: 'bangku', name: 'Bangku promenade', verb: DUDUK_VERB, x: 1100, y: 718, w: 96, h: 30,
+        act: DUDUK(1148, 760, 42, ['Duduk dulu lihat orang lari pagi.. damai kali.']) },
+      { id: 'jukung', name: 'Jukung', verb: 'Lihat', x: 1060, y: 940, w: 280, h: 40,
         lines: ['Perahu jukung, cadiknya dua kayak sayap. Dicat biru putih, ada matanya di depan.'] },
-      { id: 'bangku', name: 'Bangku promenade', verb: DUDUK_VERB, x: 1938, y: 995, w: 98, h: 40,
-        act: DUDUK(1987, 1050, 42, ['Duduk dulu lihat orang lari pagi sama sepedaan.. damai kali.']) },
-      { id: 'pasar-seni', name: 'Pasar seni', verb: 'Lihat', x: 230, y: 1272, w: 640, h: 50,
-        lines: ['Ada kain pantai, gelang, lukisan kecil.. lihat-lihat aja dulu yaa.'] },
-      { id: 'sepeda', name: 'Sewa sepeda', verb: 'Lihat', x: 1350, y: 1262, w: 240, h: 50,
-        lines: ['Sepeda buat keliling jalur pantai. Nanti yaa, sekarang jalan kaki dulu.'] },
-      { id: 'bale', name: 'Bale bengong', verb: 'Lihat', x: 1600, y: 1582, w: 220, h: 50, opsional: true,
-        lines: ['Bale kayu buat santai.. anginnya masuk dari semua sisi.'] },
-      { id: 'kopi', name: 'Warung kopi', verb: 'Mampir', x: 2420, y: 1292, w: 380, h: 50,
-        lines: ['Kopi Bali satu yaa.. wangi kali.', 'Pagi-pagi ngopi lihat laut, enak hidup hehe.'] },
+      { id: 'taman', name: 'Taman bunga', verb: 'Lihat', x: 1260, y: 565, w: 260, h: 35, opsional: true,
+        lines: ['Bunga kamboja.. wangi kali kena angin pagi.'] },
     ],
     exits: [
-      { id: 'gwk', name: 'Taksi ke GWK', verb: 'Pergi', x: 1500, y: 1840, w: 300, h: 60, to: 'bali-gwk', entry: 'papan', via: 'motor' },
-      { id: 'kuta', name: 'Jalan ke Kuta', verb: 'Pergi', x: 0, y: 900, w: 70, h: 220, to: 'bali-kuta', via: 'motor' },
-      { id: 'ubud', name: 'Jalan ke Ubud', verb: 'Pergi', x: 3130, y: 900, w: 70, h: 220, to: 'bali-ubud', via: 'motor' },
+      { id: 'gwk', name: 'Ke parkir · taksi ke GWK', verb: 'Pergi', x: 560, y: 960, w: 300, h: 40, to: 'bali-gwk', entry: 'papan', via: 'motor' },
+      { id: 'kuta', name: 'Jalan ke Kuta', verb: 'Pergi', x: 0, y: 640, w: 60, h: 220, to: 'bali-kuta', via: 'motor' },
+      { id: 'ubud', name: 'Jalan ke Ubud', verb: 'Pergi', x: 1476, y: 610, w: 60, h: 220, to: 'bali-ubud', via: 'motor' },
     ],
-    entries: { parkir: { x: 1650, y: 1780, dir: 'up' }, barat: { x: 140, y: 1010, dir: 'right' } },
+    entries: { parkir: { x: 710, y: 920, dir: 'up' }, barat: { x: 110, y: 760, dir: 'right' } },
     npcs: [
-      { id: 'layangan', name: 'Bli Wayan', warna: '#7a5a3a', route: [[900, 1080], [1200, 1080]], speed: 30,
+      { id: 'layangan', name: 'Bli Wayan', warna: '#7a5a3a', route: [[620, 770], [900, 770]], speed: 30,
         lines: ['Layangan, Gek? Pagi begini anginnya dari laut, pas sekali.', 'Suksma, sudah mampir.'] },
-      { id: 'nelayan', name: 'Pak Nyoman', warna: '#4a6a7a', route: [[2350, 800], [2800, 800]], speed: 25,
+      { id: 'nelayan', name: 'Pak Nyoman', warna: '#4a6a7a', route: [[1000, 850], [1400, 850]], speed: 25,
         lines: ['Jukung ini baru pulang melaut. Ikannya sudah dijual di pantai tadi subuh.'] },
-      { id: 'sepeda', name: 'Penyewa sepeda', warna: '#5a7a8a', route: [[1400, 1320], [1700, 1320]], speed: 30,
-        lines: ['Sepedanya per jam, Mbak. Jalur pantainya panjang, sampai ke utara.'] },
+      { id: 'sepeda', name: 'Penyewa sepeda', warna: '#5a7a8a', route: [[200, 700], [460, 700]], speed: 30,
+        lines: ['Sepedanya di parkiran selatan, Mbak. Jalur pantainya panjang, sampai ke utara.'] },
     ],
   },
 
@@ -232,7 +221,7 @@ Object.assign(ZDUNIA_ZONA, {
     spots: [
       { id: 'beringin', name: 'Beringin kembar', verb: 'Lihat', x: 1470, y: 620, w: 260, h: 50,
         lines: ['Dua beringin di tengah alun-alun, dipagari. Katanya dulu tempat rakyat menunggu menghadap raja.'] },
-      { id: 'andong', name: 'Pangkalan andong', verb: 'Lihat', x: 2550, y: 312, w: 420, h: 50,
+      { id: 'andong', name: 'Pangkalan andong', verb: 'Lihat', x: 2550, y: 400, w: 420, h: 50,   // in front of the parked andongs (y 345)
         lines: ['Kudanya lagi istirahat.. ada becak juga. Mau keliling kota pelan-pelan enak naik andong.'] },
       { id: 'pagelaran', name: 'Pagelaran', verb: 'Lihat', x: 1300, y: 1152, w: 500, h: 45, opsional: true,
         lines: ['Pendopo besar di depan keraton. Tiangnya banyak, atapnya bertingkat.'] },
@@ -334,6 +323,7 @@ Object.assign(ZDUNIA_ZONA, {
   // short forest path to the old hajj-quarantine ruins (colonial era, history only).
   'sabang-rubiah': {
     world: { w: 2800, h: 2000 }, dasar: '#ecdfbd',
+    lajur: [[0, 0, 2800, 640]],         // water: boats only
     ground: [
       { bentuk: 'rect', x: 0, y: 0, w: 2800, h: 700, warna: '#5fc0c8', label: 'Taman laut · terumbu karang', tinta: 'rgba(10,60,70,.5)', besar: 30 },
       { bentuk: 'rect', x: 300, y: 450, w: 900, h: 220, warna: '#8fd8d8', garis: '#e0a040', tebal: 4, label: 'Zona snorkel dangkal (pelampung)', tinta: 'rgba(10,60,70,.55)', besar: 16 },
@@ -342,7 +332,8 @@ Object.assign(ZDUNIA_ZONA, {
       { bentuk: 'rect', x: 1100, y: 1300, w: 250, h: 400, warna: '#7a9a5a', label: 'Jalan hutan', besar: 16 },
       { bentuk: 'rect', x: 800, y: 1650, w: 900, h: 260, warna: '#8aa86a', label: 'Reruntuhan karantina haji', besar: 18 },
     ],
-    walk: [[1900, 300, 140, 420], [200, 700, 2400, 610], [1100, 1300, 250, 360], [800, 1650, 900, 260]],
+    // walk traced from the installed painting (#228): sand and jetty, eroded 20 u off foliage; jetty kept from the contract
+    walk: [[1900, 300, 140, 420], [740, 700, 2020, 300], [1420, 1560, 700, 440], [620, 1160, 1780, 160], [640, 1320, 780, 180], [1760, 1000, 700, 160], [1200, 1000, 460, 160], [20, 1140, 600, 120], [1180, 1720, 240, 280], [500, 700, 240, 260], [720, 1000, 200, 160], [1240, 1520, 800, 40], [2120, 1560, 100, 320], [500, 1700, 160, 200], [2040, 1320, 360, 60], [40, 700, 460, 40], [2420, 1460, 340, 40], [600, 1540, 80, 160], [1240, 1480, 180, 60]],   // last rect: sand neck south of the beach (between the bush strip and the ruin forest)
     solids: [],
     props: [
       { label: 'Warung', x: 400, y: 1050, w: 360, h: 90, tinggi: 200, warna: '#c79a6a', atap: '#3a6a7a' },
@@ -369,7 +360,7 @@ Object.assign(ZDUNIA_ZONA, {
         lines: ['Berteduh di bale dulu.. anginnya sepoi, ombaknya pelan.'] },
       { id: 'ayunan', name: 'Ayunan', verb: 'Main', x: 2430, y: 822, w: 160, h: 50,
         lines: ['Ayunan menghadap laut lepas.. kakinya hampir kena air. Bahagia kali.'] },
-      { id: 'reruntuhan', name: 'Reruntuhan karantina haji', verb: 'Lihat', x: 1000, y: 1752, w: 400, h: 50,
+      { id: 'reruntuhan', name: 'Reruntuhan karantina haji', verb: 'Lihat', x: 1180, y: 1762, w: 240, h: 50,
         lines: ['Dulu, zaman Belanda, jemaah haji dikarantina di pulau ini. Tinggal dindingnya, ditumbuhi akar.'] },
     ],
     exits: [
@@ -379,7 +370,7 @@ Object.assign(ZDUNIA_ZONA, {
     npcs: [
       { id: 'perahu', name: 'Bang Rizal (perahu)', warna: '#4a6a7a', route: [[2100, 760], [2140, 800]], speed: 15,
         lines: ['Perahu balik ke Iboih tiap sebentar, Kak. Panggil saja kalau sudah puas.'] },
-      { id: 'pemandu', name: 'Pemandu snorkel', warna: '#3a7a8a', route: [[400, 800], [1150, 800]], speed: 30,
+      { id: 'pemandu', name: 'Pemandu snorkel', warna: '#3a7a8a', route: [[560, 800], [1150, 800]], speed: 30,
         lines: ['Masker dirapatkan dulu, Kak. Napas pelan lewat mulut, jangan injak karang ya.'] },
       { id: 'kak-nur', name: 'Kak Ani (warung)', warna: '#7a4a6a', route: [[450, 1180], [720, 1180]], speed: 22,
         lines: ['Mie Aceh-nya pedas sedang, Kak. Mau pakai telur?'] },
@@ -400,7 +391,8 @@ Object.assign(ZDUNIA_ZONA, {
       { bentuk: 'rect', x: 1600, y: 1590, w: 300, h: 350, warna: '#8f8a80', label: 'Jalan hutan', besar: 16 },
       { bentuk: 'rect', x: 1100, y: 1900, w: 1300, h: 260, warna: '#a7a39a', label: 'Parkir', tinta: 'rgba(255,255,255,.55)', besar: 22 },
     ],
-    walk: [[500, 500, 1700, 810], [2190, 800, 310, 400], [300, 1300, 2000, 290], [1600, 1580, 300, 330], [1100, 1900, 1300, 260]],
+    // walk traced from the installed painting (#227): paving south of the railing, eroded 20 u off planting
+    walk: [[180, 540, 2100, 540], [340, 1360, 1600, 540], [980, 1900, 1500, 300], [680, 1080, 1400, 140], [2280, 840, 320, 520], [1940, 1740, 520, 160], [0, 640, 180, 400], [20, 1520, 320, 220], [260, 1080, 240, 280], [1940, 1240, 160, 340], [1220, 1220, 340, 140], [2280, 540, 280, 140], [220, 2040, 180, 160], [2180, 1080, 100, 280], [1640, 1220, 140, 140], [340, 1900, 320, 60], [220, 1380, 120, 140], [2040, 1680, 280, 60], [2500, 680, 100, 160], [2480, 2000, 100, 160], [820, 1220, 100, 140], [920, 1900, 60, 220]],
     solids: [[1150, 640, 300, 220]],
     props: [
       { label: 'Tugu Kilometer Nol', x: 1150, y: 640, w: 300, h: 220, tinggi: 640, warna: '#eeeeea' },

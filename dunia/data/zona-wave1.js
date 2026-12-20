@@ -159,6 +159,7 @@ const ZDUNIA_ZONA = {
   // the angkringan on the west, Pasar Beringharjo (door to the interior) and Benteng Vredeburg (outside) on the east.
   'jogja-malioboro': {
     world: { w: 1800, h: 4300 }, dasar: '#cdbfa6',
+    lajur: [[605, 160, 455, 3760]],     // road: becak and andong only (KONTRAK_KENDARAAN.md), never Zila's floor
     ground: [
       { bentuk: 'rect', x: 700, y: 0, w: 400, h: 4300, warna: '#8d8a86', label: '' },
       { bentuk: 'rect', x: 0, y: 150, w: 300, h: 3700, warna: '#d6b98e' },
@@ -263,6 +264,7 @@ const ZDUNIA_ZONA = {
   // paths up the slope. The old Sabang map and the T1 kedai scenes stay as legacy until this zone takes them over.
   'sabang-iboih': {
     world: { w: 3200, h: 2000 }, dasar: '#d9cfa8',
+    lajur: [[0, 0, 3200, 480]],         // water: boats only
     ground: [
       { bentuk: 'rect', x: 0, y: 0, w: 3200, h: 520, warna: '#6fb5c9', label: 'Selat ke Pulau Rubiah', tinta: 'rgba(255,255,255,.7)', besar: 30 },
       { bentuk: 'rect', x: 0, y: 440, w: 3200, h: 90, warna: '#9fd3dc' },

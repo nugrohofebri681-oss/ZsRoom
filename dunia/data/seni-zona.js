@@ -945,5 +945,463 @@ const ZDUNIA_SENI = {
   "sumber": "ImageGen berdasarkan arah visual R2 dan rujukan pada kontrak ce8cdf3",
   "catatan": "Overlay menandai selisih geometri untuk review Claude. Data runtime tetap pada checkpoint.",
   "oklusiSrc": "assets/dunia/bromo-cemoro-lawang/oklusi.webp"
+ },
+ "sabang-km0": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2600,
+   2200
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-km0/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 552,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 552,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 152
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 152
+   },
+   {
+    "src": "assets/dunia/sabang-km0/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 552,
+    "h": 152
+   }
+  ],
+  "occ": [
+   [
+    "kantor-info-sertifikat",
+    1390,
+    1500,
+    1157,
+    420,
+    233,
+    1248,
+    0
+   ],
+   [
+    "kios-suvenir-1",
+    1390,
+    500,
+    1144,
+    340,
+    246,
+    906,
+    0
+   ],
+   [
+    "kios-suvenir-2",
+    1390,
+    900,
+    1140,
+    340,
+    250,
+    564,
+    0
+   ],
+   [
+    "meja",
+    1070,
+    2300,
+    1022,
+    90,
+    48,
+    1702,
+    612
+   ],
+   [
+    "pagar-pandang",
+    515,
+    500,
+    440,
+    1700,
+    72,
+    0,
+    612
+   ],
+   [
+    "pohon-1",
+    1280,
+    525,
+    1141,
+    110,
+    139,
+    1878,
+    0
+   ],
+   [
+    "pohon-2",
+    1280,
+    2073,
+    1052,
+    95,
+    228,
+    1670,
+    0
+   ],
+   [
+    "pohon-3",
+    1730,
+    1916,
+    1534,
+    109,
+    196,
+    1767,
+    0
+   ],
+   [
+    "tugu-kilometer-nol",
+    860,
+    1150,
+    250,
+    300,
+    610,
+    0,
+    0
+   ],
+   [
+    "warung-kopi",
+    890,
+    2230,
+    619,
+    260,
+    271,
+    302,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "Native ImageGen painting and local physical alignment from seven paintings; raw preserved.",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-km0/oklusi.webp"
+ },
+ "sabang-rubiah": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-rubiah/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "ayunan",
+    820,
+    2450,
+    709,
+    120,
+    111,
+    0,
+    422
+   ],
+   [
+    "bale-pantai",
+    1160,
+    2150,
+    991,
+    260,
+    169,
+    1452,
+    0
+   ],
+   [
+    "dermaga-papan",
+    720,
+    1881,
+    300,
+    178,
+    420,
+    0,
+    0
+   ],
+   [
+    "pohon-1",
+    930,
+    266,
+    775,
+    109,
+    155,
+    1714,
+    0
+   ],
+   [
+    "pohon-2",
+    1180,
+    1676,
+    974,
+    89,
+    206,
+    677,
+    0
+   ],
+   [
+    "pohon-3",
+    1230,
+    2538,
+    1080,
+    147,
+    151,
+    1825,
+    0
+   ],
+   [
+    "reruntuhan",
+    1750,
+    953,
+    1520,
+    495,
+    230,
+    180,
+    0
+   ],
+   [
+    "sewa-alat-snorkel",
+    1140,
+    900,
+    948,
+    320,
+    192,
+    1130,
+    0
+   ],
+   [
+    "warung",
+    1140,
+    400,
+    937,
+    360,
+    203,
+    768,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-rubiah/oklusi.webp"
+ },
+ "bali-sanur": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   1536,
+   1024
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-sanur/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-sanur/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 512,
+    "h": 1024
+   }
+  ],
+  "occ": [
+   [
+    "bangku",
+    744,
+    1098,
+    696,
+    100,
+    47,
+    1084,
+    0
+   ],
+   [
+    "jukung",
+    940,
+    1042,
+    842,
+    308,
+    97,
+    774,
+    0
+   ],
+   [
+    "lampu-kanan",
+    545,
+    1188,
+    424,
+    44,
+    120,
+    636,
+    0
+   ],
+   [
+    "lampu-kiri",
+    524,
+    396,
+    403,
+    44,
+    120,
+    682,
+    0
+   ],
+   [
+    "lampu-tengah",
+    560,
+    944,
+    439,
+    44,
+    120,
+    728,
+    0
+   ],
+   [
+    "pagar-kiri",
+    522,
+    240,
+    492,
+    142,
+    29,
+    1186,
+    0
+   ],
+   [
+    "payung",
+    704,
+    1227,
+    557,
+    125,
+    146,
+    227,
+    0
+   ],
+   [
+    "taman",
+    560,
+    1252,
+    429,
+    280,
+    130,
+    354,
+    0
+   ],
+   [
+    "warung",
+    600,
+    9,
+    367,
+    225,
+    232,
+    0,
+    0
+   ]
+  ],
+  "atas": [
+   [
+    "bunga-depan",
+    2,
+    885,
+    1531,
+    138,
+    0,
+    0
+   ]
+  ],
+  "sumber": "art/submissions/sanur-s02 (Codex, issue #67), dipasang utuh di (0,0)",
+  "catatan": "Geometri zona dijiplak dari lukisan S02 (revisi kontrak #206). Sektor perluasan S03 menyusul.",
+  "oklusiSrc": "assets/dunia/bali-sanur/oklusi.webp",
+  "atasSrc": "assets/dunia/bali-sanur/atas.webp"
  }
 };

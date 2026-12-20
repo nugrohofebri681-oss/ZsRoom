@@ -106,8 +106,8 @@
  "D3 jangkauan bali-sanur": {
   "pass": true,
   "info": {
-   "cells": 21998,
-   "spots": 8,
+   "cells": 4232,
+   "spots": 6,
    "exits": 3,
    "miss": [],
    "atasTidakTerjangkau": null
@@ -156,7 +156,7 @@
  "D3 jangkauan sabang-rubiah": {
   "pass": true,
   "info": {
-   "cells": 11554,
+   "cells": 12968,
    "spots": 8,
    "exits": 1,
    "miss": [],
@@ -166,7 +166,7 @@
  "D3 jangkauan sabang-km0": {
   "pass": true,
   "info": {
-   "cells": 15726,
+   "cells": 22614,
    "spots": 6,
    "exits": 1,
    "miss": [],
@@ -197,7 +197,7 @@
    ],
    "a1": true,
    "a2": true,
-   "walked": 167,
+   "walked": 165,
    "pondStop": 1365,
    "a3": true
   }
@@ -279,8 +279,8 @@
      "steps": "4/4"
     },
     "bali-sanur": {
-     "said": "8/8",
-     "steps": "7/7"
+     "said": "6/6",
+     "steps": "5/5"
     },
     "bali-uluwatu": {
      "said": "7/7",
@@ -323,7 +323,7 @@
    "after": {
     "map": "room",
     "visited": 14,
-    "poi": 106
+    "poi": 104
    },
    "savedKeys": [
     "visited",

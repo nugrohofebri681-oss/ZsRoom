@@ -1,0 +1,14 @@
+{
+  "zona": "bromo-lautan-pasir",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "tembok-pura": 650,
+    "warung-tenda-1": 1900,
+    "warung-tenda-2": 1900,
+    "batu-1": 1220,
+    "batu-2": 1640
+  },
+  "basis": "5c50a55",
+  "catatan": "Asap, kaldera, dan pasir vulkanik dicat pada resolusi native. Pura dibaca dari luar tembok; area di dalamnya tetap solid. Dua ruang parkir dan kendaraannya memakai kontrak aktor terpisah. Mask jeep ditunda sampai Claude memasang atlas #221."
+}

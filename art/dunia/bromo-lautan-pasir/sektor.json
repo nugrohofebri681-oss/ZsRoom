@@ -1,0 +1,136 @@
+{
+  "ukuran": [
+    3600,
+    2400
+  ],
+  "overlapMin": 336,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.77
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1032,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.47
+    },
+    {
+      "file": "c2r0.png",
+      "x": 2064,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.26
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 1.97
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1032,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 1.78
+    },
+    {
+      "file": "c2r1.png",
+      "x": 2064,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.1
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.41
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1032,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 1.86
+    },
+    {
+      "file": "c2r2.png",
+      "x": 2064,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 1.87
+    }
+  ],
+  "sumberNative": [
+    {
+      "file": "2.png",
+      "asal": "exec-5563786e-fc4f-420c-927c-b2f791086cb8.png",
+      "sha256": "e4e1098e95f538ccec91de34d68d4df8765ca8be876826aad60c5d323e43ad58"
+    },
+    {
+      "file": "0.png",
+      "asal": "exec-8308e438-863b-4fc3-8a78-c8a15c2efb29.png",
+      "sha256": "8900fa4842a4ca2c9102a050cce107f01196a468252680342cb33ebca871426c"
+    },
+    {
+      "file": "bromo-west.png",
+      "asal": "exec-3186cde0-a73f-45cf-9430-dcde015d8a92.png",
+      "sha256": "1d8f99f1b53ec85055321b6eb2313645834fc49b249b2e09025e611d31d39d20"
+    },
+    {
+      "file": "bromo-east.png",
+      "asal": "exec-ff66e20b-4dfb-495c-ba5e-604b2672610b.png",
+      "sha256": "2a8d6c709350c45c5d284dddc8f77ae17cc1604489a845ddae7d7a9cc04114d6"
+    },
+    {
+      "file": "4.png",
+      "asal": "exec-192373ff-b8a2-4e30-bb72-bff081083782.png",
+      "sha256": "4ab8e6866db4f986d8bb435aaca43d4f50c73cd2b4bff1dd66728de0339a030a"
+    },
+    {
+      "file": "bromo-tents-scene.png",
+      "asal": "exec-f6ae5e7b-75c2-4877-ab22-12deba31f0c7.png",
+      "sha256": "7cd1ca0c067246b2b859f236363759c3462598984574c367e3bc22be56d38d2f"
+    },
+    {
+      "file": "bromo-local-rock.png",
+      "asal": "exec-0eec4d14-ceaa-426e-8ffb-8890d1111c8f.png",
+      "sha256": "4490c61dbf4d4ca089f6ef9edf1dd8be4cc10c32da5cdd82553984758ea1972d"
+    }
+  ]
+}

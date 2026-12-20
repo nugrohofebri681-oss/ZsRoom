@@ -1,0 +1,378 @@
+{
+  "zone": "bromo-lautan-pasir",
+  "basis": "5c50a55",
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 39051,
+        "spots": [
+          {
+            "id": "jeep",
+            "at": {
+              "x": 648,
+              "y": 2124,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 924,
+              "y": 2040,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1248,
+              "y": 1848,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "berbisik",
+            "at": {
+              "x": 1680,
+              "y": 1344,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "hati",
+            "at": {
+              "x": 2028,
+              "y": 1716,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 2580,
+              "y": 804,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bromo",
+            "at": {
+              "x": 1476,
+              "y": 804,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "cemoro",
+            "walk": false,
+            "at": {
+              "x": 1248,
+              "y": 2208,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kawah",
+            "walk": false,
+            "at": {
+              "x": 3216,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "savana",
+            "walk": false,
+            "at": {
+              "x": 1428,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "kuda",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-3-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 39051,
+        "spots": [
+          {
+            "id": "jeep",
+            "at": {
+              "x": 648,
+              "y": 2124,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 924,
+              "y": 2040,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1248,
+              "y": 1848,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "berbisik",
+            "at": {
+              "x": 1680,
+              "y": 1344,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "hati",
+            "at": {
+              "x": 2028,
+              "y": 1716,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 2580,
+              "y": 804,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bromo",
+            "at": {
+              "x": 1476,
+              "y": 804,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "cemoro",
+            "walk": false,
+            "at": {
+              "x": 1248,
+              "y": 2208,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kawah",
+            "walk": false,
+            "at": {
+              "x": 3216,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "savana",
+            "walk": false,
+            "at": {
+              "x": 1428,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "kuda",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 39051,
+        "spots": [
+          {
+            "id": "jeep",
+            "at": {
+              "x": 648,
+              "y": 2124,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 924,
+              "y": 2040,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1248,
+              "y": 1848,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "berbisik",
+            "at": {
+              "x": 1680,
+              "y": 1344,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "hati",
+            "at": {
+              "x": 2028,
+              "y": 1716,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 2580,
+              "y": 804,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bromo",
+            "at": {
+              "x": 1476,
+              "y": 804,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "cemoro",
+            "walk": false,
+            "at": {
+              "x": 1248,
+              "y": 2208,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kawah",
+            "walk": false,
+            "at": {
+              "x": 3216,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "savana",
+            "walk": false,
+            "at": {
+              "x": 1428,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "kuda",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-2.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

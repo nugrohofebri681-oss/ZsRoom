@@ -1,0 +1,146 @@
+{
+  "ukuran": [
+    3000,
+    2600
+  ],
+  "overlapMin": 236,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.55
+    },
+    {
+      "file": "c1r0.png",
+      "x": 732,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.13
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1464,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.58
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 788,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.22
+    },
+    {
+      "file": "c1r1.png",
+      "x": 732,
+      "y": 788,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.97
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1464,
+      "y": 788,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.89
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1576,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.87
+    },
+    {
+      "file": "c1r2.png",
+      "x": 732,
+      "y": 1576,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.02
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1464,
+      "y": 1576,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.29
+    }
+  ],
+  "sumberNative": [
+    {
+      "file": "neutral-paving-bali.png",
+      "asal": "exec-f08bb55d-8341-4865-abae-521208f46af6.png",
+      "sha256": "2c26d4346d9b1e55edd29831d24cfbbb90b8aa876b4e05e39026e2226ae06f43"
+    },
+    {
+      "file": "uluwatu-forest-plain.png",
+      "asal": "exec-25f56641-ac8f-47b3-875b-9def3d9cb157.png",
+      "sha256": "bda835be010f21fc3fb0508144bc009323e3c4cceb04ef763c4b6730cbee3103"
+    },
+    {
+      "file": "uluwatu-temple.png",
+      "asal": "exec-7009066a-0c03-4fd4-8194-69f41c1f4b51.png",
+      "sha256": "84063e0562ddac4233fdba56638e2dcf3b8bba0119a0d7f1641ccfb9eb9c5470"
+    },
+    {
+      "file": "9.png",
+      "asal": "exec-117320d0-69d2-4ab0-9106-ec1d476f2c52.png",
+      "sha256": "e1a0e85d1eea9ce51eae9021d8758dcad65631f100471d9bf9426d21f49c2b42"
+    },
+    {
+      "file": "uluwatu-arena.png",
+      "asal": "exec-7853cc17-ba8c-4da2-8bdf-6908169cdc2b.png",
+      "sha256": "ccd107bf3a6692ffd1acc738f06c1e2471fc01838cdc64407ee7405709ad1751"
+    },
+    {
+      "file": "5.png",
+      "asal": "exec-45f8f178-c3ca-4aef-8978-88fa04e45631.png",
+      "sha256": "5ec5b7289ebd4a40ea681d7d098a4d7dfa81e4711e8a1073172d4ca88895162c"
+    },
+    {
+      "file": "uluwatu-scout.png",
+      "asal": "exec-4e01b646-1ad5-4aec-a798-bf8e4592b2fc.png",
+      "sha256": "d1a0e45776f76ab7e5d22e7577bba3f108a775192cc44622db274f048e440e23"
+    },
+    {
+      "file": "13.png",
+      "asal": "exec-3c65c35c-0c8b-439d-bc3a-1c2596af9604.png",
+      "sha256": "4e4d07dcbac8465990e338f371c4d6e5245fe20e2c5123f862677e91f9aad63b"
+    },
+    {
+      "file": "uluwatu-trees.png",
+      "asal": "exec-e5b09ccd-4d12-4886-936b-95298a174393.png",
+      "sha256": "4dbb51921be575cf9cd54bb2414c901acb4ef4a91c003d6ed935465bd3940fbc"
+    }
+  ]
+}

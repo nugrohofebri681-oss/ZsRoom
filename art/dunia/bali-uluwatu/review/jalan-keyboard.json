@@ -1,0 +1,32 @@
+{
+  "zone": "bali-uluwatu",
+  "basis": "5c50a55",
+  "viewports": {
+    "desktop": {
+      "evidence": [
+        {
+          "tag": "celah-gapura",
+          "mulai": [
+            1397,
+            2060
+          ],
+          "akhir": [
+            1397,
+            1759.348
+          ],
+          "inWalk": true
+        }
+      ],
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rupa": "jogja-pengrajin-perak",
+  "tinggi": 98,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      },
+      {
+        "baris": 5,
+        "n": 4,
+        "fps": 4,
+        "arah": "up"
+      }
+    ]
+  },
+  "approved": false,
+  "status": "review",
+  "sumber": {
+    "master": {
+      "file": "master.png",
+      "sha256": "155e8368d78c74dfdf2f256308bcce5cfe82c4936008d794cb9b537cdf547895"
+    },
+    "walk-dl": {
+      "file": "walk-dl.png",
+      "sha256": "9b6ff315bd34745804409cef6ea0561275ec5ffe5c7a09457971e26daa92e0c2"
+    },
+    "walk-ru": {
+      "file": "walk-ru.png",
+      "sha256": "78a7ef3af3c76c2e6f5e46199ba296934f18272e8b9e84dd27c0ca0c9f3b7e09"
+    },
+    "work": {
+      "file": "work.png",
+      "sha256": "553baa9eea452427e7cb2cbb5621f4c2ee68140b0c5e6d05c1bd56beafe9fb5a"
+    },
+    "work-up": {
+      "file": "work-up.png",
+      "sha256": "c06ecb2ddea527468529e009e36b484a4b13f524763c5193872895f29167dae3"
+    }
+  }
+}

@@ -55,6 +55,9 @@ Object.assign(ZDUNIA_KERAMAIAN, {
     { area: [100, 640, 1300, 220], n: 3, rupa: PANTAI.concat('lansia'), kecepatan: [45, 65] },                             // promenade walkers / joggers
     { area: [260, 560, 640, 36], n: 1, rupa: PANTAI, kecepatan: [35, 50] },                                               // wet sand
     { titik: [[1340, 760, 'left']], rupa: ['wisatawan-b'] },                                                              // resting by the payung
+    { titik: [[200, 1482, 'down'], [520, 1482, 'down']], rupa: ['bali-pedagang', 'pedagang'] },                         // S03 art-market sellers in front of their stalls (a seller behind the counter is hidden by the stall occluder)
+    { titik: [[1100, 1470, 'left'], [1320, 1560, 'up']], rupa: ['wisatawan-c', 'keluarga-ayah'] },                       // S03 coffee guests
+    { area: [200, 1560, 1100, 120], n: 1, rupa: PANTAI, kecepatan: [40, 60] },                                           // S03 promenade south
   ],
   'bali-uluwatu': [
     { titik: KECAK, rupa: ['bali-kecak', 'bali-kecak-b', 'bali-kecak-c'] },                                                                                // the Kecak ring
@@ -114,8 +117,8 @@ const KENDARAAN = {
     { titik: [[450, 3900, 'left', 'parkir']], rupa: ['becak'] },                              // south plaza
   ],
   'jogja-keraton': [
-    { titik: [[1880, 240, 'left', 'parkir'], [2640, 345, 'left', 'parkir'], [2890, 345, 'left', 'parkir']], rupa: ['andong'] },
-    { titik: [[500, 900, 'left', 'parkir']], rupa: ['becak'] },                               // edge of the alun-alun
+    { titik: [[2100, 230, 'left', 'parkir'], [2640, 345, 'left', 'parkir'], [2890, 345, 'left', 'parkir']], rupa: ['andong'] },
+    { titik: [[450, 1100, 'left', 'parkir']], rupa: ['becak'] },                               // edge of the alun-alun
   ],
   'bromo-cemoro-lawang': [{ titik: [[1920, 520, 'left', 'parkir']], rupa: ['jeep'] }],
   'bromo-lautan-pasir': [

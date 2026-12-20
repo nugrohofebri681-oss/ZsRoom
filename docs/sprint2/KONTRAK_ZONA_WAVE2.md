@@ -4,7 +4,7 @@ Kontrak seni dan produksi untuk Sprint 2 "Wave 2 Regional Expansion" (roadmap #1
 
 | Wilayah | Zona | Ukuran dunia (u = px) | Sektor 1536×1024 |
 |---|---|---|---|
-| Bali | `bali-sanur` | 1536×1024 = S02 (revisi #206); 1536×1920 bila S03 | 1 (S02) + 1 (S03) |
+| Bali | `bali-sanur` | 1536×1920 = S02 (y 0–1024) + S03 (#234) | 1 (S02) + 1 (S03) |
 | Bali | `bali-uluwatu` | 3000×2600 | 3×3 = 9 |
 | Bali | `bali-pandawa` | 2800×3000 | 2×4 = 8 |
 | Jogja | `jogja-keraton` (Keraton–Taman Sari) | 3200×3000 | 3×4 = 12 |
@@ -106,11 +106,12 @@ Revisi ini menggantikan blockout 3200×2000. Blockout lama menaruh S02 di (840,3
   - POI: sunrise (540,515); warung layangan (20,600); layangan di alas (722,689) — hotspot lama (768,700); bangku duduk, Zila duduk di (1148,760); jukung (1060,940) — hotspot lama (1190,960); taman bunga (opsional).
   - Exit: `gwk` bawah tengah (560,960,300,40) via motor; `kuta` tepi kiri (0,640); `ubud` tepi kanan (1476,610) — sesuai hotspot S02 lama. Entry `parkir` (710,920), `barat` (110,760).
   - NPC bernama: Bli Wayan di dekat alas layangan, Pak Nyoman di belakang jukung darat, penyewa sepeda di dekat warung. Keramaian 7 + 3 bernama.
-- **Tahap B (tugas Codex, sektor S03, opsional):** perluasan **ke selatan** untuk pasar seni, sewa sepeda, warung kopi dan parkir.
-  - Kanvas baru 1536×(1024+896) = **1536×1920**. Baris y 0–1024 adalah S02 byte-identik; Codex hanya melukis y 1024–1920 dan boleh retouch tepi sambungan paling banyak 64 px di atas y 1024 (di antara bunga depan).
-  - Bunga depan S02 (sudut kiri/kanan bawah) tetap layer `atas` dan menjadi gerbang ke perluasan; jalur paving tengah x 330–1206 berlanjut ke selatan.
-  - Cahaya, horizon, bayangan kelapa dan palet sama dengan S02. Kios seni, rak sepeda, warung kopi dengan meja, parkir motor/taksi di tepi selatan.
-  - Setelah S03 diterima, exit `gwk` pindah ke tepi selatan baru dan POI pasar seni / sewa sepeda / kopi dikembalikan. Geometri S02 di atas tidak berubah.
+- **Tahap B (selesai, #234, seni review):** S03 terpasang di bawah S02; kanvas 1536×1920, baris y 0–1024 diverifikasi byte-identik dengan S02.
+  - `walk` S03: paving tengah x 330–1206 dari y 884; promenade x 116–1426 y 1034–1609; parkir x 35–1493 y 1468–1730; koridor exit x 560–940 sampai y 1918. Bedeng bunga sudut dan pot lentera tidak dijalani.
+  - Jejak: kios seni (34,1326) dan (350,1331), rak sepeda (632,1327), warung kopi (1102,1328), dua meja kopi, dua motor, taksi, dua lentera — dari `revisi/geometri-usulan.json` dan dicek pada lukisan.
+  - POI kembali: pasar seni (245,1396), sewa sepeda (644,1370), warung kopi `Mampir` (1212,1400). Exit `gwk` pindah ke parkir selatan (578,1840,348,55); entry `parkir` (752,1790).
+  - Pedagang pasar seni berdiri di depan lapak (di belakang konter tertutup penuh oleh oklusi kios). Penyewa sepeda berpatroli di depan rak. Keramaian 13 + 3 bernama.
+  - Catatan seni kecil: sambungan y 1024 terbaca sebagai garis lurus perubahan skala paving pada kamera gameplay. Retouch hanya di sisi S03 (y 1024–1088) bila Codex sempat; S02 tetap tidak disentuh.
 - **Tetap:** layangan bersama Bli Wayan; sunrise; duduk; jukung. Tidak ada wajah orang nyata atau merek.
 
 ## 2. `bali-uluwatu`: tebing, pura dan Kecak
@@ -165,6 +166,7 @@ Revisi ini menggantikan blockout 3200×2000. Blockout lama menaruh S02 di (840,3
   - andong ke Malioboro (entry `selatan`);
   - Kotagede tahap riset.
 - **Batas:** halaman dalam Keraton tidak bisa dimasuki; hanya Pagelaran dan halaman wisata yang publik.
+- **Integrasi #230 final (seni review):** `walk` dijiplak ulang dari kanstin dan paving lukisan final (120 rect). Spot `pagelaran` pindah ke paving depan sisi barat (1000,1150). Andong parkir (2100,230), (2640,345), (2890,345); becak (450,1100).
 
 ## 5. `jogja-prambanan`: halaman candi
 
@@ -180,6 +182,7 @@ Revisi ini menggantikan blockout 3200×2000. Blockout lama menaruh S02 di (840,3
 - **Koneksi:**
   - motor ke Malioboro (entry `utara`);
   - Merapi tahap riset.
+- **Integrasi #232 final (seni review):** `walk` dijiplak ulang dari kanstin dan paving lukisan final (88 rect + leher plaza–koridor [1660,1520,400,60]). Spot `rusa` pindah ke jalur timur pagar (2905,1880,60,300). Rute petugas di pita selatan y 2850.
 
 ## 6. `sabang-rubiah`: pulau snorkeling
 
@@ -231,6 +234,7 @@ Revisi ini menggantikan blockout 3200×2000. Blockout lama menaruh S02 di (840,3
   - jeep ke Cemoro Lawang (entry `jeep`);
   - kawah dan savana tahap riset.
 - **Debu:** efek runtime, bukan dilukis.
+- **Integrasi #229 final (seni review):** Pasir dilukis ulang tanpa cermin; geometri dan rute kendaraan tidak berubah.
 
 ## 9. Urutan kerja yang disarankan
 

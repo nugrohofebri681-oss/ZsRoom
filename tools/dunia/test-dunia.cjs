@@ -13,7 +13,9 @@
 // D7  inside a zone the travel button opens the region atlas (no crash on unknown map); the old menu never lists zones
 // D8  NPCs walk their routes and stop to talk
 // D9  performance: GWK at 4x CPU throttle (A05 class), frame interval median; portrait phone 390x844 renders
+// D9b the same 4x CPU frame check in the heaviest wave-2 zones (Sanur S02+S03, Keraton, Prambanan, Lautan Pasir)
 // D10 no page errors / failed requests anywhere
+// D11 normal travel through every exit between two playable HD zones lands on the target entry
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
@@ -198,6 +200,25 @@ const PLAN = (zone, from) => {
   await closeDialog(p);
   ok('D8 NPC berjalan dan berhenti saat diajak bicara', moved >= 2 && tid === 'npc-anak' && /Anak pantai/.test(said) && waiting, { moved, tid, said, waiting });
 
+  // D11 normal travel: every exit between two playable HD zones, used with E from its standing cell, lands on the target
+  //     entry (exit.entry, else the target's first entry) on free floor; exits to research zones answer and stay
+  const d11 = { ok: [], bad: [] };
+  for (const z of WAVE) {
+    const ex = await p.evaluate(z => ZDunia.zones[z].exits.map(e => ({ id: e.id, to: e.to, entry: e.entry || null })), z);
+    for (const e of ex) {
+      if (!WAVE.includes(e.to)) continue;
+      await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z);
+      const pl = plans[z].exits.find(x => x.id === e.id);
+      if (!pl || !pl.at) { d11.bad.push(z + ':' + e.id + ' tanpa titik berdiri'); continue; }
+      await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; P.moving = false; }, pl.at); await frames(p, 3); await p.keyboard.press('KeyE');
+      try { await settle(p, e.to); } catch (_) { d11.bad.push(z + ':' + e.id + ' tidak sampai ' + e.to); await closeDialog(p); continue; }
+      const r = await p.evaluate(([to, en]) => { const Z = ZDunia.zones[to], E = (en && Z.entries[en]) || Z.entries[Object.keys(Z.entries)[0]];
+        return { at: [Math.round(P.x), Math.round(P.y)], E: [E.x, E.y], free: !ZLok.defs[to].blocked(P.x, P.y) }; }, [e.to, e.entry]);
+      if (r.at[0] === r.E[0] && r.at[1] === r.E[1] && r.free) d11.ok.push(z + '>' + e.to); else d11.bad.push(z + ':' + e.id + ' ' + JSON.stringify(r));
+    }
+  }
+  ok('D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas', d11.bad.length === 0 && d11.ok.length >= 19, { n: d11.ok.length, bad: d11.bad });
+
   // D9 performance + portrait
   await p.evaluate(() => ZDunia.enter('bali-gwk')); await settle(p, 'bali-gwk'); await p.evaluate(() => { P.x = 1500; P.y = 1500; });
   const cdp = await p.ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -210,6 +231,15 @@ const PLAN = (zone, from) => {
   await ph.keyboard.down('ArrowDown'); await ph.waitForTimeout(1200); await ph.keyboard.up('ArrowDown'); await frames(ph, 3);
   const cam = await ph.evaluate(() => ({ cam: ZLok.view.cam, camY: Math.round(ZLok.view.camY), y: Math.round(P.y) }));
   await ph.screenshot({ path: OUT + 'potret-malioboro.png' }); await ph.ctx.close();
+  const d9b = {};
+  for (const [z, x, y] of [['bali-sanur', 760, 1100], ['jogja-keraton', 1600, 600], ['jogja-prambanan', 1750, 1300], ['bromo-lautan-pasir', 1800, 1500]]) {
+    await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z); await p.evaluate(([x, y]) => { P.x = x; P.y = y; }, [x, y]); await frames(p, 10);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.keyboard.down('ArrowDown');
+    const t = await p.evaluate(() => new Promise(r => { const t = []; let last = performance.now(); const f = now => { t.push(now - last); last = now; t.length < 150 ? requestAnimationFrame(f) : r(t); }; requestAnimationFrame(f); }));
+    await p.keyboard.up('ArrowDown'); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    const v = t.slice(10).sort((a, b) => a - b); d9b[z] = +v[Math.floor(v.length / 2)].toFixed(1);
+  }
+  ok('D9b performa 4x CPU di zona Wave 2 terberat (median < 34 ms)', Object.values(d9b).every(m => m < 34), d9b);
   ok('D9 performa 4x CPU dan potret ponsel', med < 34 && cam.cam && cam.camY > 1000 && cam.camY < cam.y, { medianMs: +med.toFixed(1), p95Ms: +p95.toFixed(1), cam });
 
   ok('D10 tanpa error halaman / request gagal', !errs.length, errs.slice(0, 5));

@@ -50,7 +50,7 @@ Kalau ukuran sementara di PR dipakai, becak setinggi 136 u, atau 1,43× Zila. Un
 
 | Zona | Exit (`via`) | Parkir aktor (pivot, u) | Hadap |
 |---|---|---|---|
-| `jogja-keraton` | `malioboro` (andong) [1450,140,300,60] | (1880, 240) | `left` |
+| `jogja-keraton` | `malioboro` (andong) [1450,140,300,60] | (2100, 230) di paving lukisan final | `left` |
 | `jogja-keraton` | pangkalan andong, prop [2550,230,420,80] | (2640, 345) dan (2890, 345), di depan kotak pangkalan; spot `andong` turun ke y 400 | `left` |
 | `jogja-malioboro` | `keraton` (andong) [1300,4100,180,120] | (1200, 3960) plaza timur Titik Nol, bebas dari pot dan pagar Tugu | `left` (pose `parkir` hanya ada untuk kiri) |
 | `bromo-lautan-pasir` | `cemoro` (jeep) [1050,2260,300,90] | (1900, 2300); (1500, 2300) terlalu dekat exit `savana` | `left` |
@@ -131,7 +131,7 @@ Keenam atlas (#216–#226) terpasang lewat `pasang_npc.py` dengan `approved:fals
 | Zona | Kendaraan |
 |---|---|
 | Malioboro | becak melintas utara–selatan x 700 (45 u/s), andong x 900 (55 u/s); parkir andong (1200,3960), becak (450,3900) |
-| Keraton | tiga andong parkir (1880,240), (2640,345), (2890,345); becak (500,900) |
+| Keraton | tiga andong parkir (2100,230), (2640,345), (2890,345); becak (450,1100) — di paving lukisan final #230 |
 | Cemoro Lawang | jeep parkir (1920,520) |
 | Lautan Pasir | jeep parkir (1900,2300); jeep melintas (1700,2120)↔(3300,1100), 90 u/s, jeda 4 s; kuda (1000,1690) |
 | Iboih / Rubiah | perahu di air (1340,215) / (1760,330) |

@@ -6,11 +6,11 @@
  "gelombang": 2,
  "dunia": {
   "w": 1536,
-  "h": 1024
+  "h": 1920
  },
  "kanvasLatar": {
   "w": 1536,
-  "h": 1024,
+  "h": 1920,
   "satuan": "1 u = 1 px",
   "file": "art/dunia/bali-sanur/latar.png"
  },
@@ -40,8 +40,8 @@
   "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
   "referensi": "docs/sprint2/kontrak/bali-sanur-zila-1u1px.png",
   "posisiReferensi": [
-   710,
-   920
+   752,
+   1790
   ]
  },
  "walk": [
@@ -70,10 +70,28 @@
    284
   ],
   [
-   300,
+   330,
    884,
-   936,
-   116
+   876,
+   362
+  ],
+  [
+   116,
+   1034,
+   1310,
+   575
+  ],
+  [
+   35,
+   1468,
+   1458,
+   262
+  ],
+  [
+   560,
+   1700,
+   380,
+   218
   ]
  ],
  "lajur": [],
@@ -218,6 +236,160 @@
    "tinggiBlockout": 70,
    "solid": true,
    "pintu": null
+  },
+  {
+   "id": "kios-seni-1",
+   "label": "Kios seni",
+   "jejak": [
+    34,
+    1326,
+    270,
+    39
+   ],
+   "base": 1365,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-seni-2",
+   "label": "Kios seni",
+   "jejak": [
+    350,
+    1331,
+    209,
+    47
+   ],
+   "base": 1378,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rak-sepeda",
+   "label": "Rak sepeda",
+   "jejak": [
+    632,
+    1327,
+    288,
+    43
+   ],
+   "base": 1370,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-kopi",
+   "label": "Warung kopi",
+   "jejak": [
+    1102,
+    1328,
+    379,
+    54
+   ],
+   "base": 1382,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-kopi-1",
+   "label": "Meja kopi",
+   "jejak": [
+    1023,
+    1404,
+    135,
+    32
+   ],
+   "base": 1436,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-kopi-2",
+   "label": "Meja kopi",
+   "jejak": [
+    1231,
+    1464,
+    159,
+    44
+   ],
+   "base": 1508,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "motor-1",
+   "label": "Motor",
+   "jejak": [
+    118,
+    1676,
+    65,
+    40
+   ],
+   "base": 1716,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "motor-2",
+   "label": "Motor",
+   "jejak": [
+    246,
+    1674,
+    62,
+    47
+   ],
+   "base": 1721,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "taksi",
+   "label": "Taksi",
+   "jejak": [
+    1095,
+    1667,
+    135,
+    71
+   ],
+   "base": 1738,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-1",
+   "label": "Lentera",
+   "jejak": [
+    471,
+    1720,
+    46,
+    40
+   ],
+   "base": 1760,
+   "tinggiBlockout": 110,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-2",
+   "label": "Lentera",
+   "jejak": [
+    959,
+    1720,
+    53,
+    40
+   ],
+   "base": 1760,
+   "tinggiBlockout": 110,
+   "solid": true,
+   "pintu": null
   }
  ],
  "spots": [
@@ -281,6 +453,42 @@
    "opsional": false
   },
   {
+   "id": "pasar-seni",
+   "nama": "Pasar seni",
+   "verb": "Lihat",
+   "rect": [
+    245,
+    1396,
+    380,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "sepeda",
+   "nama": "Sewa sepeda",
+   "verb": "Lihat",
+   "rect": [
+    644,
+    1370,
+    270,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kopi",
+   "nama": "Warung kopi",
+   "verb": "Mampir",
+   "rect": [
+    1212,
+    1400,
+    240,
+    50
+   ],
+   "opsional": false
+  },
+  {
    "id": "taman",
    "nama": "Taman bunga",
    "verb": "Lihat",
@@ -296,12 +504,12 @@
  "exits": [
   {
    "id": "gwk",
-   "nama": "Ke parkir · taksi ke GWK",
+   "nama": "Parkir · taksi ke GWK",
    "rect": [
-    560,
-    960,
-    300,
-    40
+    578,
+    1840,
+    348,
+    55
    ],
    "ke": "bali-gwk",
    "jalanMasuk": false
@@ -333,8 +541,8 @@
  ],
  "entries": {
   "parkir": {
-   "x": 710,
-   "y": 920,
+   "x": 752,
+   "y": 1790,
    "dir": "up"
   },
   "barat": {
@@ -383,12 +591,12 @@
    "nama": "Penyewa sepeda",
    "rute": [
     [
-     200,
-     700
+     640,
+     1440
     ],
     [
-     460,
-     700
+     900,
+     1440
     ]
    ],
    "kecepatan": 30,
@@ -430,6 +638,50 @@
    {
     "id": "jukung",
     "base": 940
+   },
+   {
+    "id": "kios-seni-1",
+    "base": 1365
+   },
+   {
+    "id": "kios-seni-2",
+    "base": 1378
+   },
+   {
+    "id": "rak-sepeda",
+    "base": 1370
+   },
+   {
+    "id": "warung-kopi",
+    "base": 1382
+   },
+   {
+    "id": "meja-kopi-1",
+    "base": 1436
+   },
+   {
+    "id": "meja-kopi-2",
+    "base": 1508
+   },
+   {
+    "id": "motor-1",
+    "base": 1716
+   },
+   {
+    "id": "motor-2",
+    "base": 1721
+   },
+   {
+    "id": "taksi",
+    "base": 1738
+   },
+   {
+    "id": "lentera-1",
+    "base": 1760
+   },
+   {
+    "id": "lentera-2",
+    "base": 1760
    }
   ]
  },

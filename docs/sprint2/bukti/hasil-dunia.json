@@ -106,8 +106,8 @@
  "D3 jangkauan bali-sanur": {
   "pass": true,
   "info": {
-   "cells": 4232,
-   "spots": 6,
+   "cells": 10733,
+   "spots": 9,
    "exits": 3,
    "miss": [],
    "atasTidakTerjangkau": null
@@ -136,7 +136,7 @@
  "D3 jangkauan jogja-keraton": {
   "pass": true,
   "info": {
-   "cells": 30831,
+   "cells": 25334,
    "spots": 10,
    "exits": 2,
    "miss": [],
@@ -146,7 +146,7 @@
  "D3 jangkauan jogja-prambanan": {
   "pass": true,
   "info": {
-   "cells": 36754,
+   "cells": 22348,
    "spots": 8,
    "exits": 2,
    "miss": [],
@@ -166,7 +166,7 @@
  "D3 jangkauan sabang-km0": {
   "pass": true,
   "info": {
-   "cells": 22614,
+   "cells": 22524,
    "spots": 6,
    "exits": 1,
    "miss": [],
@@ -279,8 +279,8 @@
      "steps": "4/4"
     },
     "bali-sanur": {
-     "said": "6/6",
-     "steps": "5/5"
+     "said": "9/9",
+     "steps": "8/8"
     },
     "bali-uluwatu": {
      "said": "7/7",
@@ -323,7 +323,7 @@
    "after": {
     "map": "room",
     "visited": 14,
-    "poi": 104
+    "poi": 107
    },
    "savedKeys": [
     "visited",
@@ -349,11 +349,27 @@
    "waiting": true
   }
  },
+ "D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas": {
+  "pass": true,
+  "info": {
+   "n": 20,
+   "bad": []
+  }
+ },
+ "D9b performa 4x CPU di zona Wave 2 terberat (median < 34 ms)": {
+  "pass": true,
+  "info": {
+   "bali-sanur": 16.7,
+   "jogja-keraton": 16.7,
+   "jogja-prambanan": 16.7,
+   "bromo-lautan-pasir": 16.7
+  }
+ },
  "D9 performa 4x CPU dan potret ponsel": {
   "pass": true,
   "info": {
    "medianMs": 16.7,
-   "p95Ms": 33.4,
+   "p95Ms": 16.8,
    "cam": {
     "cam": true,
     "camY": 1630,

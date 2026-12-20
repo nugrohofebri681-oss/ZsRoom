@@ -1122,7 +1122,7 @@ const ZDUNIA_SENI = {
   ],
   "atas": [],
   "sumber": "Native ImageGen painting and local physical alignment from seven paintings; raw preserved.",
-  "catatan": "",
+  "catatan": "Taman kaki kelapa, kanstin, sambungan paving dan bidang atap dibersihkan secara lokal. Objek serta jejak interaksi dipertahankan.",
   "oklusiSrc": "assets/dunia/sabang-km0/oklusi.webp"
  },
  "sabang-rubiah": {
@@ -1194,7 +1194,7 @@ const ZDUNIA_SENI = {
     991,
     260,
     169,
-    1452,
+    1508,
     0
    ],
    [
@@ -1214,16 +1214,16 @@ const ZDUNIA_SENI = {
     775,
     109,
     155,
-    1714,
+    1770,
     0
    ],
    [
     "pohon-2",
     1180,
-    1676,
-    974,
-    89,
-    206,
+    1645,
+    973,
+    145,
+    208,
     677,
     0
    ],
@@ -1234,7 +1234,7 @@ const ZDUNIA_SENI = {
     1080,
     147,
     151,
-    1825,
+    1881,
     0
    ],
    [
@@ -1254,7 +1254,7 @@ const ZDUNIA_SENI = {
     948,
     320,
     192,
-    1130,
+    1186,
     0
    ],
    [
@@ -1264,13 +1264,13 @@ const ZDUNIA_SENI = {
     937,
     360,
     203,
-    768,
+    824,
     0
    ]
   ],
   "atas": [],
   "sumber": "",
-  "catatan": "",
+  "catatan": "Heliconia dan vegetasi pantai disambungkan dengan siluet organik. Jalur pasir, reruntuhan dan footprint tetap.",
   "oklusiSrc": "assets/dunia/sabang-rubiah/oklusi.webp"
  },
  "bali-sanur": {
@@ -1278,7 +1278,7 @@ const ZDUNIA_SENI = {
   "approved": false,
   "world": [
    1536,
-   1024
+   1920
   ],
   "tiles": [
    {
@@ -1294,6 +1294,20 @@ const ZDUNIA_SENI = {
     "y": 0,
     "w": 512,
     "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-sanur/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 896
+   },
+   {
+    "src": "assets/dunia/bali-sanur/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 512,
+    "h": 896
    }
   ],
   "occ": [
@@ -1304,8 +1318,8 @@ const ZDUNIA_SENI = {
     696,
     100,
     47,
-    1084,
-    0
+    1293,
+    287
    ],
    [
     "jukung",
@@ -1314,7 +1328,27 @@ const ZDUNIA_SENI = {
     842,
     308,
     97,
-    774,
+    983,
+    287
+   ],
+   [
+    "kios-seni-barat",
+    1365,
+    0,
+    1109,
+    332,
+    272,
+    491,
+    0
+   ],
+   [
+    "kios-seni-tengah",
+    1378,
+    320,
+    1176,
+    257,
+    205,
+    1052,
     0
    ],
    [
@@ -1324,8 +1358,8 @@ const ZDUNIA_SENI = {
     424,
     44,
     120,
-    636,
-    0
+    678,
+    287
    ],
    [
     "lampu-kiri",
@@ -1334,8 +1368,8 @@ const ZDUNIA_SENI = {
     403,
     44,
     120,
-    682,
-    0
+    724,
+    287
    ],
    [
     "lampu-tengah",
@@ -1344,7 +1378,67 @@ const ZDUNIA_SENI = {
     439,
     44,
     120,
-    728,
+    770,
+    287
+   ],
+   [
+    "lentera-selatan-kanan",
+    1760,
+    954,
+    1598,
+    69,
+    156,
+    1708,
+    0
+   ],
+   [
+    "lentera-selatan-kiri",
+    1760,
+    472,
+    1604,
+    60,
+    155,
+    1779,
+    0
+   ],
+   [
+    "meja-kopi-barat",
+    1436,
+    1005,
+    1336,
+    165,
+    103,
+    816,
+    287
+   ],
+   [
+    "meja-kopi-timur",
+    1508,
+    1210,
+    1325,
+    237,
+    182,
+    1311,
+    0
+   ],
+   [
+    "motor-1",
+    1716,
+    109,
+    1585,
+    82,
+    131,
+    0,
+    287
+   ],
+   [
+    "motor-2",
+    1721,
+    245,
+    1592,
+    78,
+    133,
+    1968,
     0
    ],
    [
@@ -1354,8 +1448,8 @@ const ZDUNIA_SENI = {
     492,
     142,
     29,
-    1186,
-    0
+    1395,
+    287
    ],
    [
     "payung",
@@ -1364,7 +1458,27 @@ const ZDUNIA_SENI = {
     557,
     125,
     146,
-    227,
+    1841,
+    0
+   ],
+   [
+    "rak-sepeda",
+    1370,
+    610,
+    1246,
+    310,
+    122,
+    366,
+    287
+   ],
+   [
+    "taksi",
+    1738,
+    1080,
+    1562,
+    156,
+    178,
+    1550,
     0
    ],
    [
@@ -1374,7 +1488,17 @@ const ZDUNIA_SENI = {
     429,
     280,
     130,
-    354,
+    84,
+    287
+   ],
+   [
+    "warung-kopi",
+    1382,
+    1035,
+    1107,
+    489,
+    285,
+    0,
     0
    ],
    [
@@ -1384,7 +1508,7 @@ const ZDUNIA_SENI = {
     367,
     225,
     232,
-    0,
+    825,
     0
    ]
   ],
@@ -1399,8 +1523,8 @@ const ZDUNIA_SENI = {
     0
    ]
   ],
-  "sumber": "art/submissions/sanur-s02 (Codex, issue #67), dipasang utuh di (0,0)",
-  "catatan": "Geometri zona dijiplak dari lukisan S02 (revisi kontrak #206). Sektor perluasan S03 menyusul.",
+  "sumber": "S02 asli dan S03 ImageGen 1536 × 1024. Irisan S03 dari y128 digunakan sebagai perluasan 896 px.",
+  "catatan": "S02 dan alpha lapisan bunga S02 utuh. Master bawah melukis pasar seni, sepeda, kopi dan parkir. Jejak S03 diuji dengan fixture, dan usulan koordinat berada di revisi/geometri-usulan.json.",
   "oklusiSrc": "assets/dunia/bali-sanur/oklusi.webp",
   "atasSrc": "assets/dunia/bali-sanur/atas.webp"
  },
@@ -1580,7 +1704,7 @@ const ZDUNIA_SENI = {
   ],
   "atas": [],
   "sumber": "",
-  "catatan": "Pura di tanjung barat dilihat dari jalur publik. Arena pasir terbuka dari selatan, dengan lapisan png untuk gapura dan pagar. Cocokkan titik kursi penonton/posisi obor hasil fixture dalam review visual.",
+  "catatan": "Laut lepas dicat ulang secara terarah. Pagar, tribun, lampu, horizon dan aset interaktif dipertahankan.",
   "oklusiSrc": "assets/dunia/bali-uluwatu/oklusi.webp"
  },
  "bali-pandawa": {
@@ -1789,7 +1913,587 @@ const ZDUNIA_SENI = {
   ],
   "atas": [],
   "sumber": "",
-  "catatan": "Pesisir siang dan tebing kapur dicat pada skala native. Ceruk menempel pada sisi luar koridor. Patung dan detail kios ditinjau sebagai penggambaran lokasi bergaya ZsRoom.",
+  "catatan": "Pengecatan lokal pasir dari sumber Pandawa native, footprint rak 180 u dipertahankan, approved:false.",
   "oklusiSrc": "assets/dunia/bali-pandawa/oklusi.webp"
+ },
+ "bromo-lautan-pasir": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3600,
+   2400
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-3-0.webp",
+    "x": 3072,
+    "y": 0,
+    "w": 528,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-3-1.webp",
+    "x": 3072,
+    "y": 1024,
+    "w": 528,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/bromo-lautan-pasir/tanah-3-2.webp",
+    "x": 3072,
+    "y": 2048,
+    "w": 528,
+    "h": 352
+   }
+  ],
+  "occ": [
+   [
+    "batu-1",
+    1220,
+    699,
+    1131,
+    202,
+    89,
+    1571,
+    0
+   ],
+   [
+    "batu-2",
+    1640,
+    2907,
+    1516,
+    247,
+    124,
+    1322,
+    0
+   ],
+   [
+    "tembok-pura",
+    650,
+    2490,
+    356,
+    720,
+    294,
+    0,
+    0
+   ],
+   [
+    "warung-tenda-1",
+    1900,
+    219,
+    1697,
+    283,
+    203,
+    722,
+    0
+   ],
+   [
+    "warung-tenda-2",
+    1900,
+    604,
+    1697,
+    313,
+    203,
+    1007,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "Enam lukisan pasir native dan sapuan riak unik. Luminans antarsektor diselaraskan lalu sambungan mengikuti jalur organik. Panorama, pura, tenda dan batu dipertahankan pada piksel asli. Lintasan kendaraan tetap.",
+  "oklusiSrc": "assets/dunia/bromo-lautan-pasir/oklusi.webp"
+ },
+ "jogja-keraton": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3200,
+   3000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-3-0.webp",
+    "x": 3072,
+    "y": 0,
+    "w": 128,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-3-1.webp",
+    "x": 3072,
+    "y": 1024,
+    "w": 128,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-keraton/tanah-3-2.webp",
+    "x": 3072,
+    "y": 2048,
+    "w": 128,
+    "h": 952
+   }
+  ],
+  "occ": [
+   [
+    "bengkel-batik-1",
+    1340,
+    95,
+    1088,
+    190,
+    252,
+    1008,
+    390
+   ],
+   [
+    "bengkel-batik-2",
+    1790,
+    98,
+    1545,
+    184,
+    245,
+    1401,
+    390
+   ],
+   [
+    "beringin-barat",
+    610,
+    1176,
+    291,
+    408,
+    319,
+    410,
+    390
+   ],
+   [
+    "beringin-timur",
+    610,
+    1616,
+    236,
+    408,
+    374,
+    0,
+    390
+   ],
+   [
+    "gapura-agung-1",
+    2080,
+    995,
+    1884,
+    150,
+    196,
+    1587,
+    390
+   ],
+   [
+    "gapura-agung-2",
+    2080,
+    1256,
+    1889,
+    148,
+    191,
+    1739,
+    390
+   ],
+   [
+    "loket-keraton",
+    1220,
+    2631,
+    969,
+    199,
+    251,
+    1200,
+    390
+   ],
+   [
+    "menara-taman-sari",
+    2220,
+    2057,
+    1929,
+    186,
+    291,
+    820,
+    390
+   ],
+   [
+    "pagelaran",
+    1150,
+    990,
+    775,
+    1220,
+    375,
+    549,
+    0
+   ],
+   [
+    "pangkalan-andong",
+    310,
+    2609,
+    138,
+    302,
+    172,
+    0,
+    766
+   ],
+   [
+    "pendopo-gamelan",
+    1550,
+    2127,
+    1162,
+    547,
+    388,
+    0,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "Tepi taman ditata ulang secara organik dengan paving, kanstin beruas dan bayangan kontak. Bangunan, pohon bermasker dan landmark dipertahankan. Simpan overlay untuk penelusuran batas walk oleh Claude.",
+  "oklusiSrc": "assets/dunia/jogja-keraton/oklusi.webp"
+ },
+ "jogja-prambanan": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3400,
+   3000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-3-0.webp",
+    "x": 3072,
+    "y": 0,
+    "w": 328,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-3-1.webp",
+    "x": 3072,
+    "y": 1024,
+    "w": 328,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 1024,
+    "h": 952
+   },
+   {
+    "src": "assets/dunia/jogja-prambanan/tanah-3-2.webp",
+    "x": 3072,
+    "y": 2048,
+    "w": 328,
+    "h": 952
+   }
+  ],
+  "occ": [
+   [
+    "candi-utama",
+    1097,
+    940,
+    247,
+    1520,
+    850,
+    0,
+    0
+   ],
+   [
+    "gapura",
+    2580,
+    1583,
+    2338,
+    235,
+    242,
+    604,
+    852
+   ],
+   [
+    "kios-suvenir-1",
+    2700,
+    408,
+    2466,
+    285,
+    234,
+    841,
+    852
+   ],
+   [
+    "kios-suvenir-2",
+    2700,
+    767,
+    2466,
+    287,
+    234,
+    1128,
+    852
+   ],
+   [
+    "loket-1",
+    2610,
+    1385,
+    2416,
+    110,
+    194,
+    0,
+    1129
+   ],
+   [
+    "loket-2",
+    2610,
+    1899,
+    2427,
+    122,
+    183,
+    112,
+    1129
+   ],
+   [
+    "pagar-taman-rusa",
+    2200,
+    2399,
+    1813,
+    502,
+    387,
+    1522,
+    0
+   ],
+   [
+    "panggung-ramayana",
+    1950,
+    145,
+    1785,
+    410,
+    165,
+    236,
+    1129
+   ],
+   [
+    "pohon-1",
+    1730,
+    770,
+    1496,
+    300,
+    234,
+    1417,
+    852
+   ],
+   [
+    "pohon-2",
+    1630,
+    1870,
+    1355,
+    300,
+    275,
+    0,
+    852
+   ],
+   [
+    "pohon-3",
+    2330,
+    1170,
+    2096,
+    300,
+    234,
+    1719,
+    852
+   ],
+   [
+    "pohon-4",
+    2430,
+    2570,
+    2155,
+    300,
+    275,
+    302,
+    852
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "Tepi taman ditata ulang secara organik dengan paving, kanstin beruas dan bayangan kontak. Bangunan, pohon bermasker dan landmark dipertahankan. Simpan overlay untuk penelusuran batas walk oleh Claude.",
+  "oklusiSrc": "assets/dunia/jogja-prambanan/oklusi.webp"
  }
 };

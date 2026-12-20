@@ -1,0 +1,108 @@
+{
+  "rupa": "aceh-ibu",
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "tinggi": 95,
+  "approved": false,
+  "pose": {
+    "bawa": [
+      {
+        "baris": 4,
+        "n": 1,
+        "fps": 2,
+        "arah": "down"
+      },
+      {
+        "baris": 5,
+        "n": 1,
+        "fps": 2,
+        "arah": "left"
+      },
+      {
+        "baris": 6,
+        "n": 1,
+        "fps": 2,
+        "arah": "right"
+      },
+      {
+        "baris": 7,
+        "n": 1,
+        "fps": 2,
+        "arah": "up"
+      }
+    ],
+    "jalan-bawa": [
+      {
+        "baris": 8,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      },
+      {
+        "baris": 9,
+        "n": 4,
+        "fps": 4,
+        "arah": "left"
+      },
+      {
+        "baris": 10,
+        "n": 4,
+        "fps": 4,
+        "arah": "right"
+      },
+      {
+        "baris": 11,
+        "n": 4,
+        "fps": 4,
+        "arah": "up"
+      }
+    ],
+    "makan": [
+      {
+        "baris": 12,
+        "n": 4,
+        "fps": 2,
+        "arah": "down"
+      },
+      {
+        "baris": 13,
+        "n": 4,
+        "fps": 2,
+        "arah": "up"
+      }
+    ],
+    "buang": [
+      {
+        "baris": 14,
+        "n": 3,
+        "fps": 4,
+        "arah": "up"
+      }
+    ]
+  },
+  "source": [
+    {
+      "name": "exec-7bbe0b50-f86e-4c72-abf6-5cd317a7ec80.png",
+      "sha256": "00c112598bbd6d14ca375b5f4f77605e0697df2dd4c32b68063e5d5107bd47ef"
+    },
+    {
+      "name": "exec-7bf75f0b-7b6b-45d4-a3ea-e510fee07cb2.png",
+      "sha256": "e2ef703185cb4f6eabd409f6e510b7fca6a1b8096dfed926968f17208f2f9935"
+    },
+    {
+      "name": "exec-9c6e657a-92f0-4977-ad2d-e82943874616.png",
+      "sha256": "5049497206e916d6cc1d3ac76371d8ca32dfb7b68d8d4fee9256285c860db574"
+    },
+    {
+      "name": "exec-170f06d8-8d1d-4c2a-b485-538a39f214da.png",
+      "sha256": "4edc4405dcc970703c4bdf8eb01bb3a93363624b64f067836905d8fcb42bf738"
+    }
+  ]
+}

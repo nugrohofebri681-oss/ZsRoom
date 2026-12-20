@@ -1,0 +1,97 @@
+{
+  "basis": "0aaa72c",
+  "mode": "seni=review",
+  "fixture": true,
+  "viewports": {
+    "desktop": {
+      "npcs": [
+        {
+          "id": "pengrajin",
+          "rupa": "jogja-pengrajin-perak"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-pengrajin-perak.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "npcs": [
+        {
+          "id": "pengrajin",
+          "rupa": "jogja-pengrajin-perak"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-pengrajin-perak.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "npcs": [
+        {
+          "id": "pengrajin",
+          "rupa": "jogja-pengrajin-perak"
+        },
+        {
+          "id": "wave3-art-fixture",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-0",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        },
+        {
+          "id": "amb-1",
+          "rupa": "jogja-pengrajin-perak",
+          "pose": "kerja",
+          "arah": "up"
+        }
+      ],
+      "responses": {
+        "jogja-pengrajin-perak.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "zona": "bali-kuta",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "rak-papan-selancar": 650,
+    "payung": 850,
+    "pos-penjaga-pantai": 569,
+    "toko-suvenir": 1358,
+    "kafe-pantai": 1367,
+    "toko-papan-selancar": 1365,
+    "warung": 1368,
+    "pohon-1": 1060,
+    "pohon-2": 1210
+  }
+}

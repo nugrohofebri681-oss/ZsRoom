@@ -11,8 +11,21 @@
     "payung": 704,
     "bangku": 744,
     "jukung": 940,
-    "pagar-kiri": 522
+    "pagar-kiri": 522,
+    "kios-seni-barat": 1365,
+    "kios-seni-tengah": 1378,
+    "rak-sepeda": 1370,
+    "warung-kopi": 1382,
+    "meja-kopi-barat": 1436,
+    "meja-kopi-timur": 1508,
+    "motor-1": 1716,
+    "motor-2": 1721,
+    "taksi": 1738,
+    "lentera-selatan-kiri": 1760,
+    "lentera-selatan-kanan": 1760
   },
-  "sumber": "art/submissions/sanur-s02 (Codex, issue #67), dipasang utuh di (0,0)",
-  "catatan": "Geometri zona dijiplak dari lukisan S02 (revisi kontrak #206). Sektor perluasan S03 menyusul."
+  "sumber": "S02 asli dan S03 ImageGen 1536 × 1024. Irisan S03 dari y128 digunakan sebagai perluasan 896 px.",
+  "catatan": "S02 dan alpha lapisan bunga S02 utuh. Master bawah melukis pasar seni, sepeda, kopi dan parkir. Jejak S03 diuji dengan fixture, dan usulan koordinat berada di revisi/geometri-usulan.json.",
+  "s02TopRGBSha256": "8fd9e633e17bdad9fb1d8e2f59aa0b4574477a39469ca0895b41b062feed23ef",
+  "basis": "65cab73"
 }

@@ -1,0 +1,161 @@
+{
+  "catatan": "Fixture berdasarkan jejak lukisan S03. S02 mempertahankan geometri 65cab73. Exit GWK dipindahkan hanya pada fixture browser.",
+  "world": [
+    1536,
+    1920
+  ],
+  "walkAdd": [
+    [
+      330,
+      974,
+      876,
+      272
+    ],
+    [
+      116,
+      1034,
+      1310,
+      575
+    ],
+    [
+      35,
+      1468,
+      1458,
+      366
+    ],
+    [
+      523,
+      1710,
+      490,
+      208
+    ]
+  ],
+  "propsAdd": [
+    {
+      "label": "kios-seni-barat",
+      "x": 34,
+      "y": 1326,
+      "w": 270,
+      "h": 39,
+      "tinggi": 100
+    },
+    {
+      "label": "kios-seni-tengah",
+      "x": 350,
+      "y": 1331,
+      "w": 209,
+      "h": 47,
+      "tinggi": 100
+    },
+    {
+      "label": "rak-sepeda",
+      "x": 632,
+      "y": 1327,
+      "w": 288,
+      "h": 43,
+      "tinggi": 100
+    },
+    {
+      "label": "warung-kopi",
+      "x": 1102,
+      "y": 1328,
+      "w": 379,
+      "h": 54,
+      "tinggi": 100
+    },
+    {
+      "label": "meja-kopi-barat",
+      "x": 1023,
+      "y": 1404,
+      "w": 135,
+      "h": 32,
+      "tinggi": 100
+    },
+    {
+      "label": "meja-kopi-timur",
+      "x": 1231,
+      "y": 1464,
+      "w": 159,
+      "h": 44,
+      "tinggi": 100
+    },
+    {
+      "label": "motor-1",
+      "x": 118,
+      "y": 1676,
+      "w": 65,
+      "h": 40,
+      "tinggi": 100
+    },
+    {
+      "label": "motor-2",
+      "x": 246,
+      "y": 1674,
+      "w": 62,
+      "h": 47,
+      "tinggi": 100
+    },
+    {
+      "label": "taksi",
+      "x": 1095,
+      "y": 1667,
+      "w": 135,
+      "h": 71,
+      "tinggi": 100
+    },
+    {
+      "label": "lentera-selatan-kiri",
+      "x": 471,
+      "y": 1720,
+      "w": 46,
+      "h": 40,
+      "tinggi": 100
+    },
+    {
+      "label": "lentera-selatan-kanan",
+      "x": 959,
+      "y": 1720,
+      "w": 53,
+      "h": 40,
+      "tinggi": 100
+    }
+  ],
+  "spotsAdd": [
+    {
+      "id": "pasar-seni-s03",
+      "name": "Pasar seni",
+      "verb": "Lihat",
+      "x": 245,
+      "y": 1365,
+      "w": 380,
+      "h": 45
+    },
+    {
+      "id": "sepeda-s03",
+      "name": "Sewa sepeda",
+      "verb": "Lihat",
+      "x": 644,
+      "y": 1365,
+      "w": 270,
+      "h": 45
+    },
+    {
+      "id": "kopi-s03",
+      "name": "Warung kopi",
+      "verb": "Lihat",
+      "x": 1212,
+      "y": 1388,
+      "w": 240,
+      "h": 61
+    }
+  ],
+  "exitMove": [
+    {
+      "id": "gwk",
+      "x": 578,
+      "y": 1840,
+      "w": 348,
+      "h": 55
+    }
+  ]
+}

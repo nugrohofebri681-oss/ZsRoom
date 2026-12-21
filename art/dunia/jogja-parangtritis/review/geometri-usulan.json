@@ -1,0 +1,11 @@
+{
+ "ringkasan":"Pertahankan batas aman di sisi darat bendera; ombak dan pasir basah tetap tertutup. Selaraskan tapak empat warung, gazebo dan Pos SAR. Pindahkan pendekatan POI ke sisi terbuka masing-masing fasad.",
+ "status":"usulan integrasi",
+ "unit":"u",
+ "pengukuran":{
+  "pijakanWarungBaratY":569,"pijakanWarungTimurY":545,
+  "pijakanGazeboY":1008,"pijakanPosSarY":1321,
+  "garisBendera":[[590,1480],[1532,1440],[2385,1468]],
+  "batasPublikUsulanMaksY":1410
+ }
+}

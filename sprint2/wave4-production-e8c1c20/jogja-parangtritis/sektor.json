@@ -1,0 +1,494 @@
+{
+  "ukuranDunia": [
+    3000,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.407,
+      "source": {
+        "file": "jogja-parangtritis-c0r0.png",
+        "original": "exec-03779cd8-04a3-40e8-a1db-513e21f8e811.png",
+        "sha256": "9bb89a977637675988b381662c65e2125421ee00e6c5ece678fb3a108e1637e7"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 732,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.105,
+      "source": {
+        "file": "jogja-parangtritis-c1r0.png",
+        "original": "exec-ad39b4f8-c471-4221-a027-6f9caeaad5dc.png",
+        "sha256": "587b8c488d69382f1f7a6e9404d58b07c11f44b62ae27fffad57cf70c685e29f"
+      }
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1464,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.355,
+      "source": {
+        "file": "jogja-parangtritis-c2r0.png",
+        "original": "exec-da70d5ff-30d3-4bad-a2db-8cb3edfc6157.png",
+        "sha256": "847fe9fc1cdfe0a48d6d6641f53761a72c419c8218f42f0ed46f0ded5937b0e1"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.707,
+      "source": {
+        "file": "jogja-parangtritis-c0r1.png",
+        "original": "exec-7f5cc055-fa21-4f63-beb2-c8739dd8a159.png",
+        "sha256": "59a95e6e447bb07a92871d253740747a73650cc73ba4d1bfea18894aea420a1f"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 732,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.258,
+      "source": {
+        "file": "jogja-parangtritis-c1r1.png",
+        "original": "exec-2d43b12c-45aa-48c6-ad0a-ef216eef45fe.png",
+        "sha256": "422a2d803483985f7685572cc5f0c35b1337946e4d549bb9b6e9e38b8e26b07e"
+      }
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1464,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.655,
+      "source": {
+        "file": "jogja-parangtritis-c2r1.png",
+        "original": "exec-624096e0-f520-4991-8943-1c5a46286117.png",
+        "sha256": "5ae19c10ec9bc5afd902215f4d3be56cc8449e7e634501169b83ab37f48b25e9"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.259,
+      "source": {
+        "file": "jogja-parangtritis-c0r2.png",
+        "original": "exec-fa6d4fff-6f9e-4471-82bf-58bc4cdfa506.png",
+        "sha256": "253a7767d229cf8f8491d12a133b0c2edb5690c4fc481ca43cbfd11d97d5cb2b"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 732,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.105,
+      "source": {
+        "file": "jogja-parangtritis-c1r2.png",
+        "original": "exec-ee7b70f1-2b4a-40ee-8b17-f7b390190c76.png",
+        "sha256": "361335dcef5e712a9da1e5d06f21ad372468a49134ed31828c62f547412c2607"
+      }
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1464,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.596,
+      "source": {
+        "file": "jogja-parangtritis-c2r2.png",
+        "original": "exec-7d16a927-350f-4169-ad72-f56761522c78.png",
+        "sha256": "6aa7963f2f528911a814954dc0cebca183d73250c5c262e5d9e2ea26b987fa21"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        732,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 22.02,
+      "p90RGB": 48.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 23.42,
+      "p90RGB": 51.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 19.33,
+      "p90RGB": 44.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 22.75,
+      "p90RGB": 55.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 52.15,
+      "p90RGB": 111.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 54.7,
+      "p90RGB": 120.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 28.0,
+      "p90RGB": 64.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 47.53,
+      "p90RGB": 93.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "jogja-parangtritis-shoreline.png",
+      "original": "exec-89067aa3-1c20-4496-a7c7-06212acbad42.png",
+      "sha256": "672c7edecae4ae234e0a5d4b700f7d6ca00e9bbf5f80078aaa3b5c675251f4bb",
+      "patch": {
+        "art": "jogja-parangtritis-shoreline",
+        "at": [
+          760,
+          976
+        ],
+        "mask": [
+          [
+            471,
+            171
+          ],
+          [
+            567,
+            145
+          ],
+          [
+            648,
+            151
+          ],
+          [
+            794,
+            148
+          ],
+          [
+            934,
+            165
+          ],
+          [
+            1080,
+            203
+          ],
+          [
+            1144,
+            274
+          ],
+          [
+            1179,
+            351
+          ],
+          [
+            1163,
+            438
+          ],
+          [
+            1182,
+            535
+          ],
+          [
+            1201,
+            597
+          ],
+          [
+            1239,
+            702
+          ],
+          [
+            1257,
+            785
+          ],
+          [
+            1262,
+            857
+          ],
+          [
+            1274,
+            943
+          ],
+          [
+            1287,
+            1023
+          ],
+          [
+            203,
+            1023
+          ],
+          [
+            196,
+            966
+          ],
+          [
+            193,
+            901
+          ],
+          [
+            197,
+            816
+          ],
+          [
+            179,
+            750
+          ],
+          [
+            179,
+            677
+          ],
+          [
+            167,
+            607
+          ],
+          [
+            172,
+            532
+          ],
+          [
+            194,
+            478
+          ],
+          [
+            211,
+            432
+          ],
+          [
+            240,
+            369
+          ],
+          [
+            270,
+            321
+          ],
+          [
+            316,
+            283
+          ],
+          [
+            351,
+            239
+          ],
+          [
+            404,
+            203
+          ]
+        ],
+        "edge": 11
+      }
+    },
+    {
+      "file": "jogja-parangtritis-dunes.png",
+      "original": "exec-bbd352e3-828c-47a3-b1a5-dc11f2da8cb3.png",
+      "sha256": "b389413983a7906a12803715c88d1d0ab454d8624fcadbcc57d415583f1e3c11",
+      "patch": {
+        "art": "jogja-parangtritis-dunes",
+        "at": [
+          690,
+          390
+        ],
+        "mask": [
+          [
+            478,
+            544
+          ],
+          [
+            580,
+            532
+          ],
+          [
+            683,
+            535
+          ],
+          [
+            779,
+            518
+          ],
+          [
+            875,
+            526
+          ],
+          [
+            969,
+            558
+          ],
+          [
+            1047,
+            571
+          ],
+          [
+            1101,
+            603
+          ],
+          [
+            1123,
+            671
+          ],
+          [
+            1135,
+            751
+          ],
+          [
+            1128,
+            804
+          ],
+          [
+            1094,
+            861
+          ],
+          [
+            1062,
+            899
+          ],
+          [
+            966,
+            913
+          ],
+          [
+            905,
+            912
+          ],
+          [
+            801,
+            915
+          ],
+          [
+            732,
+            900
+          ],
+          [
+            659,
+            891
+          ],
+          [
+            567,
+            915
+          ],
+          [
+            478,
+            932
+          ],
+          [
+            400,
+            942
+          ],
+          [
+            325,
+            918
+          ],
+          [
+            337,
+            854
+          ],
+          [
+            329,
+            803
+          ],
+          [
+            346,
+            756
+          ],
+          [
+            372,
+            722
+          ],
+          [
+            375,
+            645
+          ],
+          [
+            415,
+            588
+          ]
+        ],
+        "edge": 10
+      }
+    }
+  ]
+}

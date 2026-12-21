@@ -1,0 +1,513 @@
+{
+  "ukuranDunia": [
+    2400,
+    2400
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.011,
+      "source": {
+        "file": "bromo-kawah-c0r0.png",
+        "original": "exec-2c017d93-2b50-4675-ab46-fea135e84d5c.png",
+        "sha256": "6f2ff2e5e3e8f06e55cc0abcf9ad5b3d239ac737a053b207951812b72b68ad1f"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 864,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.495,
+      "source": {
+        "file": "bromo-kawah-c1r0.png",
+        "original": "exec-f1a368f7-575f-4784-a0d1-d98dea1c1569.png",
+        "sha256": "efd962c02c686f4835f081275cced6fa49326cfc20fdd8efc47d6910d3056f7c"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.963,
+      "source": {
+        "file": "bromo-kawah-c0r1.png",
+        "original": "exec-f2696e34-faf6-4750-9597-b0e0d0c399a4.png",
+        "sha256": "3d60b94d45bff49c89828dc0474f5e86bb0ecce9ff98b98b3982a637412564a1"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 864,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.26,
+      "source": {
+        "file": "bromo-kawah-c1r1.png",
+        "original": "exec-39707bd9-2fd5-4387-8677-094378d19988.png",
+        "sha256": "a9b72c30e7896855604103c02e48a1a0d7e574f270832411ea0ae68d999bfb37"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.895,
+      "source": {
+        "file": "bromo-kawah-c0r2.png",
+        "original": "exec-45dc2738-69ae-43b0-b4f1-709ad6777fa5.png",
+        "sha256": "34e1844ffc416ab9fffa37267ad43eed7877eaf1c4276eb7be2ccb4282fc788b"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 864,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.88,
+      "source": {
+        "file": "bromo-kawah-c1r2.png",
+        "original": "exec-30d987fb-0c62-47ca-8c29-478e3c3a21e0.png",
+        "sha256": "6dc6050b44361d030e63dca5e57d6970fd98abf698f43a44e7484a40a7963cd6"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        864,
+        0
+      ],
+      "overlap": 672,
+      "meanRGB": 45.52,
+      "p90RGB": 97.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        864,
+        688
+      ],
+      "overlap": 672,
+      "meanRGB": 34.74,
+      "p90RGB": 73.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        864,
+        1376
+      ],
+      "overlap": 672,
+      "meanRGB": 29.28,
+      "p90RGB": 64.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        688
+      ],
+      "overlap": 336,
+      "meanRGB": 37.44,
+      "p90RGB": 80.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        1376
+      ],
+      "overlap": 336,
+      "meanRGB": 36.31,
+      "p90RGB": 75.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "bromo-kawah-rim-continuation.png",
+      "original": "exec-ca172e76-c560-4875-84ea-a8e881b9eac4.png",
+      "sha256": "1263c73e8bc5ded752ad83c990b8db91eaeaabeb3bb820c66ba9ba08c0c6661d",
+      "patch": {
+        "art": "bromo-kawah-rim-continuation",
+        "at": [
+          1264,
+          0
+        ],
+        "mask": [
+          [
+            62,
+            0
+          ],
+          [
+            1535,
+            0
+          ],
+          [
+            1535,
+            558
+          ],
+          [
+            74,
+            563
+          ],
+          [
+            65,
+            521
+          ],
+          [
+            82,
+            482
+          ],
+          [
+            71,
+            444
+          ],
+          [
+            88,
+            385
+          ],
+          [
+            78,
+            340
+          ],
+          [
+            72,
+            286
+          ],
+          [
+            70,
+            233
+          ],
+          [
+            76,
+            194
+          ],
+          [
+            48,
+            145
+          ],
+          [
+            55,
+            91
+          ]
+        ],
+        "edge": 10
+      }
+    },
+    {
+      "file": "bromo-kawah-stair-continuity.png",
+      "original": "exec-fd48dfd0-db95-42ac-a302-f0289424e66d.png",
+      "sha256": "bb86bfb1c0f8ca68e049de374ba4b80f6db05be10ec0d17c948d29ed44c34ddb",
+      "patch": {
+        "art": "bromo-kawah-stair-continuity",
+        "at": [
+          540,
+          445
+        ],
+        "mask": [
+          [
+            15,
+            79
+          ],
+          [
+            124,
+            68
+          ],
+          [
+            222,
+            80
+          ],
+          [
+            349,
+            68
+          ],
+          [
+            486,
+            59
+          ],
+          [
+            626,
+            55
+          ],
+          [
+            743,
+            56
+          ],
+          [
+            855,
+            59
+          ],
+          [
+            979,
+            57
+          ],
+          [
+            1104,
+            54
+          ],
+          [
+            1243,
+            45
+          ],
+          [
+            1399,
+            50
+          ],
+          [
+            1535,
+            54
+          ],
+          [
+            1535,
+            1023
+          ],
+          [
+            0,
+            1023
+          ],
+          [
+            0,
+            209
+          ],
+          [
+            12,
+            170
+          ],
+          [
+            13,
+            124
+          ]
+        ],
+        "edge": 9
+      }
+    },
+    {
+      "file": "bromo-kawah-stair-landing.png",
+      "original": "exec-0dd2a697-3615-48fc-8a98-17c22b3fe298.png",
+      "sha256": "97fbbdcbed98b771e19804220a0ac38195baf4603b851928017c02c1fd96a35f",
+      "patch": {
+        "art": "bromo-kawah-stair-landing",
+        "at": [
+          520,
+          1040
+        ],
+        "mask": [
+          [
+            34,
+            28
+          ],
+          [
+            173,
+            24
+          ],
+          [
+            263,
+            36
+          ],
+          [
+            350,
+            44
+          ],
+          [
+            462,
+            38
+          ],
+          [
+            553,
+            37
+          ],
+          [
+            645,
+            40
+          ],
+          [
+            750,
+            44
+          ],
+          [
+            859,
+            39
+          ],
+          [
+            1011,
+            44
+          ],
+          [
+            1120,
+            46
+          ],
+          [
+            1250,
+            29
+          ],
+          [
+            1360,
+            33
+          ],
+          [
+            1464,
+            22
+          ],
+          [
+            1535,
+            28
+          ],
+          [
+            1535,
+            1023
+          ],
+          [
+            33,
+            1023
+          ],
+          [
+            27,
+            913
+          ],
+          [
+            46,
+            820
+          ],
+          [
+            45,
+            723
+          ],
+          [
+            37,
+            617
+          ],
+          [
+            63,
+            510
+          ],
+          [
+            41,
+            381
+          ],
+          [
+            36,
+            283
+          ],
+          [
+            49,
+            158
+          ],
+          [
+            21,
+            93
+          ]
+        ],
+        "edge": 11
+      }
+    },
+    {
+      "file": "bromo-kawah-east-slope.png",
+      "original": "exec-1daaab63-f13d-404f-8547-c4825239fc79.png",
+      "sha256": "f6fc7a36427539b1d599c358b0cfccbf7cc494deda55c76571dece82017b129b",
+      "patch": {
+        "art": "bromo-kawah-east-slope",
+        "at": [
+          864,
+          900
+        ],
+        "mask": [
+          [
+            1049,
+            248
+          ],
+          [
+            1128,
+            190
+          ],
+          [
+            1192,
+            199
+          ],
+          [
+            1296,
+            227
+          ],
+          [
+            1404,
+            242
+          ],
+          [
+            1535,
+            260
+          ],
+          [
+            1535,
+            909
+          ],
+          [
+            1344,
+            901
+          ],
+          [
+            1269,
+            896
+          ],
+          [
+            1177,
+            844
+          ],
+          [
+            1096,
+            787
+          ],
+          [
+            1030,
+            716
+          ],
+          [
+            998,
+            654
+          ],
+          [
+            1018,
+            581
+          ],
+          [
+            996,
+            502
+          ],
+          [
+            1034,
+            433
+          ],
+          [
+            1016,
+            354
+          ]
+        ],
+        "edge": 10
+      }
+    }
+  ]
+}

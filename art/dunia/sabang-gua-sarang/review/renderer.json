@@ -1,0 +1,328 @@
+{
+  "zone": "sabang-gua-sarang",
+  "basis": "e8c1c20",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 11284,
+        "spots": [
+          {
+            "id": "gua",
+            "at": {
+              "x": 1176,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1176,
+              "y": 1236,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 276,
+              "y": 1560,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1824,
+              "y": 1560,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1680,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 570,
+            "id": "laut-dan-gua",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 850,
+            "y": 1020,
+            "id": "sisi-tangga",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1280,
+            "y": 805,
+            "id": "dek",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1300,
+            "y": 1110,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 11284,
+        "spots": [
+          {
+            "id": "gua",
+            "at": {
+              "x": 1176,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1176,
+              "y": 1236,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 276,
+              "y": 1560,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1824,
+              "y": 1560,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1680,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 570,
+            "id": "laut-dan-gua",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 850,
+            "y": 1020,
+            "id": "sisi-tangga",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1280,
+            "y": 805,
+            "id": "dek",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1300,
+            "y": 1110,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 11284,
+        "spots": [
+          {
+            "id": "gua",
+            "at": {
+              "x": 1176,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1176,
+              "y": 1236,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 276,
+              "y": 1560,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1824,
+              "y": 1560,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1680,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 570,
+            "id": "laut-dan-gua",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 850,
+            "y": 1020,
+            "id": "sisi-tangga",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1280,
+            "y": 805,
+            "id": "dek",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1300,
+            "y": 1110,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

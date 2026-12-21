@@ -1,0 +1,665 @@
+{
+  "ukuranDunia": [
+    2800,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.837,
+      "source": {
+        "file": "bali-ubud-c0r0.png",
+        "original": "exec-69a8c0c2-179c-4ad1-920d-fc3d185cb5a7.png",
+        "sha256": "1cdd34f9e227a59588fb0194454e86dc87240772c628c55243f4baa5c3442e37"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.534,
+      "source": {
+        "file": "bali-ubud-c1r0.png",
+        "original": "exec-9cc7e56a-4dfc-45c1-9ae6-9b40d9ad92e1.png",
+        "sha256": "c4f2e553ffbe462aa00ef7d5f7971ff880368c01b0d885bcdbc136c36eab21c8"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.881,
+      "source": {
+        "file": "bali-ubud-c0r1.png",
+        "original": "exec-978b5557-e3ad-4e6b-ae6c-4b77766415cf.png",
+        "sha256": "0528924e2db0d89c73163802efb11cd9002812959585cf0a007c951846af7a32"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.532,
+      "source": {
+        "file": "bali-ubud-c1r1.png",
+        "original": "exec-87372f2a-1183-4b0a-aea3-82f082a5ac80.png",
+        "sha256": "b93f0677b77673612e11f542aadd526b9b706b81fd203edb59635e3fe5db9b57"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.38,
+      "source": {
+        "file": "bali-ubud-c0r2.png",
+        "original": "exec-eef6b73c-f084-4395-8871-d7fb7cd1386c.png",
+        "sha256": "845cb15758a8f519351f9cbd29ec26de81bf9fe1a3b529120d869dddbffeea20"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.249,
+      "source": {
+        "file": "bali-ubud-c1r2.png",
+        "original": "exec-23677dba-7d1a-4fd7-a25d-248afb151895.png",
+        "sha256": "12167f3ebd75691d857f808a9693bc2af79f3034dfc71f685884fdd2a958dea6"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        0
+      ],
+      "overlap": 272,
+      "meanRGB": 13.41,
+      "p90RGB": 31.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        488
+      ],
+      "overlap": 272,
+      "meanRGB": 52.79,
+      "p90RGB": 126.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        976
+      ],
+      "overlap": 272,
+      "meanRGB": 62.63,
+      "p90RGB": 142.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 47.52,
+      "p90RGB": 117.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 72.76,
+      "p90RGB": 159.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "bali-ubud-east-control.png",
+      "original": "exec-101ed879-2be8-40e0-9838-892f29630624.png",
+      "sha256": "cc299eb4f95531ee480b610c0e806f5060d743245fff4e4ae94b65cf47d88bf0",
+      "patch": "repainted road or east bank"
+    },
+    {
+      "file": "bali-ubud-south-clean.png",
+      "original": "exec-9ee0514a-78cc-41f5-9fb3-6e5545f6bbb1.png",
+      "sha256": "d5564fe443c49502fd66e59b4f0f822544bfc95cd664dd98689f6c3ca6dba40b",
+      "patch": "repainted road or east bank"
+    },
+    {
+      "file": "bali-ubud-market-floor.png",
+      "original": "exec-8126c575-2975-4df2-90fb-b9f36bcfceaf.png",
+      "sha256": "d24d42b74c8e10c9e1fb17b407e615031160c6db5dd43c9c57ef63b16e6ad417",
+      "patch": "repainted road or east bank"
+    },
+    {
+      "file": "bali-ubud-bridge-pass.png",
+      "original": "exec-fb462406-0cad-4d2e-8bf5-5be910647bee.png",
+      "sha256": "11f8f7776b127907e25f12140388d76d1f4a8074e9b858bda3147ea9d43ee924",
+      "patch": {
+        "art": "bali-ubud-bridge-pass",
+        "at": [
+          1264,
+          188
+        ],
+        "edge": 11,
+        "mask": [
+          [
+            1195,
+            449
+          ],
+          [
+            1281,
+            442
+          ],
+          [
+            1317,
+            448
+          ],
+          [
+            1336,
+            482
+          ],
+          [
+            1334,
+            512
+          ],
+          [
+            1320,
+            541
+          ],
+          [
+            1320,
+            591
+          ],
+          [
+            1305,
+            619
+          ],
+          [
+            1220,
+            642
+          ],
+          [
+            1168,
+            612
+          ],
+          [
+            1158,
+            568
+          ],
+          [
+            1175,
+            536
+          ],
+          [
+            1180,
+            498
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bali-ubud-patio-pass.png",
+      "original": "exec-5d27c12e-75d9-4a43-8240-6187e3d8fb7e.png",
+      "sha256": "1f02e9f266824af700c11edb9562f9216d4c402019daa8fa395f0d1a28596f0b",
+      "patch": {
+        "art": "bali-ubud-patio-pass",
+        "at": [
+          1264,
+          890
+        ],
+        "edge": 9,
+        "mask": [
+          [
+            920,
+            525
+          ],
+          [
+            947,
+            496
+          ],
+          [
+            1012,
+            487
+          ],
+          [
+            1077,
+            505
+          ],
+          [
+            1104,
+            543
+          ],
+          [
+            1092,
+            593
+          ],
+          [
+            1060,
+            615
+          ],
+          [
+            988,
+            615
+          ],
+          [
+            927,
+            605
+          ],
+          [
+            900,
+            581
+          ],
+          [
+            902,
+            548
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bali-ubud-parking-pass.png",
+      "original": "exec-727b514d-c4c4-4d3e-b67d-8060cc300625.png",
+      "sha256": "cda7f09e88dfc99d4b8f5c1574a1276f9db14c168bc806914581e3a618c0c120",
+      "patch": {
+        "art": "bali-ubud-parking-pass",
+        "at": [
+          620,
+          976
+        ],
+        "edge": 12,
+        "mask": [
+          [
+            305,
+            802
+          ],
+          [
+            336,
+            723
+          ],
+          [
+            377,
+            660
+          ],
+          [
+            438,
+            606
+          ],
+          [
+            501,
+            633
+          ],
+          [
+            568,
+            661
+          ],
+          [
+            646,
+            662
+          ],
+          [
+            729,
+            685
+          ],
+          [
+            823,
+            676
+          ],
+          [
+            906,
+            668
+          ],
+          [
+            978,
+            681
+          ],
+          [
+            1035,
+            730
+          ],
+          [
+            1090,
+            774
+          ],
+          [
+            1110,
+            831
+          ],
+          [
+            1038,
+            869
+          ],
+          [
+            963,
+            879
+          ],
+          [
+            890,
+            929
+          ],
+          [
+            833,
+            946
+          ],
+          [
+            756,
+            905
+          ],
+          [
+            687,
+            918
+          ],
+          [
+            608,
+            922
+          ],
+          [
+            513,
+            909
+          ],
+          [
+            443,
+            906
+          ],
+          [
+            351,
+            896
+          ],
+          [
+            309,
+            863
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bali-ubud-tree-west.png",
+      "original": "exec-fa0bb4c0-d2ff-4e2f-9616-4f9562aa792e.png",
+      "sha256": "b5f37377cfdec4c117611940246c0eefccbb6524d924342af1a74092b82dea15",
+      "patch": {
+        "art": "bali-ubud-tree-west",
+        "at": [
+          0,
+          640
+        ],
+        "mask": [
+          [
+            0,
+            138
+          ],
+          [
+            38,
+            118
+          ],
+          [
+            112,
+            107
+          ],
+          [
+            185,
+            119
+          ],
+          [
+            237,
+            161
+          ],
+          [
+            260,
+            226
+          ],
+          [
+            242,
+            281
+          ],
+          [
+            207,
+            296
+          ],
+          [
+            181,
+            314
+          ],
+          [
+            189,
+            365
+          ],
+          [
+            187,
+            424
+          ],
+          [
+            199,
+            459
+          ],
+          [
+            165,
+            477
+          ],
+          [
+            103,
+            462
+          ],
+          [
+            78,
+            409
+          ],
+          [
+            80,
+            357
+          ],
+          [
+            72,
+            307
+          ],
+          [
+            26,
+            309
+          ],
+          [
+            0,
+            285
+          ]
+        ],
+        "edge": 11
+      }
+    },
+    {
+      "file": "bali-ubud-tree-middle.png",
+      "original": "exec-c091295b-9a38-4e45-b30f-22224f30edb3.png",
+      "sha256": "43e4c153f271a6f6efbb0f56ba7125ecacc754885ddf1defc4b1863ddedf75cd",
+      "patch": {
+        "art": "bali-ubud-tree-middle",
+        "at": [
+          908,
+          775
+        ],
+        "mask": [
+          [
+            628,
+            590
+          ],
+          [
+            704,
+            560
+          ],
+          [
+            770,
+            572
+          ],
+          [
+            829,
+            604
+          ],
+          [
+            889,
+            658
+          ],
+          [
+            891,
+            709
+          ],
+          [
+            862,
+            744
+          ],
+          [
+            827,
+            782
+          ],
+          [
+            830,
+            824
+          ],
+          [
+            795,
+            850
+          ],
+          [
+            714,
+            852
+          ],
+          [
+            685,
+            827
+          ],
+          [
+            671,
+            788
+          ],
+          [
+            631,
+            753
+          ],
+          [
+            600,
+            699
+          ],
+          [
+            597,
+            643
+          ]
+        ],
+        "edge": 11
+      }
+    },
+    {
+      "file": "bali-ubud-tree-east.png",
+      "original": "exec-c02545c4-ea8b-4cc2-a8a1-e635eec4e23e.png",
+      "sha256": "64e957e6240aad11278827a5cd6df51434a41f0a5faa4dc23641b8ec583e6f0a",
+      "patch": {
+        "art": "bali-ubud-tree-east",
+        "at": [
+          1264,
+          620
+        ],
+        "mask": [
+          [
+            1190,
+            221
+          ],
+          [
+            1243,
+            202
+          ],
+          [
+            1283,
+            194
+          ],
+          [
+            1331,
+            180
+          ],
+          [
+            1402,
+            170
+          ],
+          [
+            1470,
+            195
+          ],
+          [
+            1535,
+            220
+          ],
+          [
+            1535,
+            526
+          ],
+          [
+            1438,
+            534
+          ],
+          [
+            1358,
+            531
+          ],
+          [
+            1309,
+            519
+          ],
+          [
+            1288,
+            488
+          ],
+          [
+            1295,
+            431
+          ],
+          [
+            1293,
+            380
+          ],
+          [
+            1241,
+            334
+          ],
+          [
+            1194,
+            311
+          ],
+          [
+            1161,
+            276
+          ]
+        ],
+        "edge": 11
+      }
+    }
+  ]
+}

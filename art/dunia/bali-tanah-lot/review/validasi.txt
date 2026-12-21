@@ -1,0 +1,2 @@
+bali-tanah-lot: latar 2800x2000, 19 oklusi, 0 atas
+cek OK

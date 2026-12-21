@@ -1,0 +1,373 @@
+{
+  "zone": "sabang-anoi-itam",
+  "basis": "e8c1c20",
+  "geometriUsulan": true,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 21460,
+        "spots": [
+          {
+            "id": "pasir",
+            "at": {
+              "x": 504,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "laut",
+            "at": {
+              "x": 1632,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "benteng",
+            "at": {
+              "x": 276,
+              "y": 1404,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pondok",
+            "at": {
+              "x": 2184,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rujak",
+            "at": {
+              "x": 1632,
+              "y": 1740,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "gua",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "rujak",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 850,
+            "y": 400,
+            "id": "air",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 470,
+            "y": 1130,
+            "id": "dalam-benteng",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1220,
+            "y": 885,
+            "id": "pasir-hitam",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 21460,
+        "spots": [
+          {
+            "id": "pasir",
+            "at": {
+              "x": 504,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "laut",
+            "at": {
+              "x": 1632,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "benteng",
+            "at": {
+              "x": 276,
+              "y": 1404,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pondok",
+            "at": {
+              "x": 2184,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rujak",
+            "at": {
+              "x": 1632,
+              "y": 1740,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "gua",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "rujak",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 850,
+            "y": 400,
+            "id": "air",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 470,
+            "y": 1130,
+            "id": "dalam-benteng",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1220,
+            "y": 885,
+            "id": "pasir-hitam",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 21460,
+        "spots": [
+          {
+            "id": "pasir",
+            "at": {
+              "x": 504,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "laut",
+            "at": {
+              "x": 1632,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "benteng",
+            "at": {
+              "x": 276,
+              "y": 1404,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pondok",
+            "at": {
+              "x": 2184,
+              "y": 852,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rujak",
+            "at": {
+              "x": 1632,
+              "y": 1740,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "gua",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "rujak",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 850,
+            "y": 400,
+            "id": "air",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 470,
+            "y": 1130,
+            "id": "dalam-benteng",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1220,
+            "y": 885,
+            "id": "pasir-hitam",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

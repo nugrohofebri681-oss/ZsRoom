@@ -1,0 +1,458 @@
+{
+  "ukuranDunia": [
+    2800,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.56,
+      "source": {
+        "file": "sabang-anoi-itam-c0r0.png",
+        "original": "exec-19461432-3375-46c8-9da1-f28c75940e85.png",
+        "sha256": "a74a094d7062a1659d614088b6072432ef0461bed6cec26a53a7e4e117b18e55"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.881,
+      "source": {
+        "file": "sabang-anoi-itam-c1r0.png",
+        "original": "exec-ef18e53b-0469-4df4-b481-1554f36b2ff2.png",
+        "sha256": "0247d9856dffdb2038852a01016865fd0299a84d7090ae8f45819705940e92e5"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.272,
+      "source": {
+        "file": "sabang-anoi-itam-c0r1.png",
+        "original": "exec-163428d5-7e47-4bcd-a250-211edee7274d.png",
+        "sha256": "c79098387881ea1ee049d20ca9805fd16f52c628379fc8ca05d81356f2c12a74"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.607,
+      "source": {
+        "file": "sabang-anoi-itam-c1r1.png",
+        "original": "exec-093f25e9-5228-41cd-81e5-3d12a1c3f9c7.png",
+        "sha256": "be109e7410fc3a538b29b110d081329a1895601478e0f5a11b2f7376dd00fe6d"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.873,
+      "source": {
+        "file": "sabang-anoi-itam-c0r2.png",
+        "original": "exec-a4a8b94a-bbc0-48fd-9f55-9c30727bce1d.png",
+        "sha256": "bf0d09bef9761ff114c7d421f470a294b2afb6a195e058a912e292e817f61f87"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.687,
+      "source": {
+        "file": "sabang-anoi-itam-c1r2.png",
+        "original": "exec-374d0d49-26fb-4f51-ad8d-be818b6dd38e.png",
+        "sha256": "187ac03bb5a23df88804b4598aba1fef5e1178cf1ccbe87b407a29033bcd392f"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        0
+      ],
+      "overlap": 272,
+      "meanRGB": 67.3,
+      "p90RGB": 140.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        488
+      ],
+      "overlap": 272,
+      "meanRGB": 39.51,
+      "p90RGB": 92.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        976
+      ],
+      "overlap": 272,
+      "meanRGB": 52.61,
+      "p90RGB": 111.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 48.62,
+      "p90RGB": 120.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 49.85,
+      "p90RGB": 106.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "sabang-anoi-itam-shoreline.png",
+      "original": "exec-6c8e78ec-e3a3-43c3-89b5-ce87e2927bba.png",
+      "sha256": "635a58ad0bfadbc945f94c9b1507cf64aff75c5187cfcbde776c6949e41ce34d",
+      "patch": {
+        "art": "sabang-anoi-itam-shoreline",
+        "at": [
+          690,
+          0
+        ],
+        "mask": [
+          [
+            416,
+            0
+          ],
+          [
+            1353,
+            0
+          ],
+          [
+            1349,
+            77
+          ],
+          [
+            1328,
+            162
+          ],
+          [
+            1352,
+            215
+          ],
+          [
+            1338,
+            301
+          ],
+          [
+            1356,
+            377
+          ],
+          [
+            1340,
+            445
+          ],
+          [
+            1334,
+            505
+          ],
+          [
+            1312,
+            584
+          ],
+          [
+            1337,
+            670
+          ],
+          [
+            1305,
+            715
+          ],
+          [
+            1318,
+            799
+          ],
+          [
+            1249,
+            868
+          ],
+          [
+            1220,
+            946
+          ],
+          [
+            1233,
+            1023
+          ],
+          [
+            422,
+            1023
+          ],
+          [
+            383,
+            975
+          ],
+          [
+            370,
+            888
+          ],
+          [
+            381,
+            815
+          ],
+          [
+            341,
+            770
+          ],
+          [
+            354,
+            678
+          ],
+          [
+            326,
+            612
+          ],
+          [
+            340,
+            552
+          ],
+          [
+            324,
+            485
+          ],
+          [
+            351,
+            407
+          ],
+          [
+            333,
+            359
+          ],
+          [
+            364,
+            291
+          ],
+          [
+            383,
+            210
+          ],
+          [
+            369,
+            146
+          ],
+          [
+            400,
+            66
+          ]
+        ],
+        "edge": 10
+      }
+    },
+    {
+      "file": "sabang-anoi-itam-south-land.png",
+      "original": "exec-1265c1d4-08f5-4fba-a2d7-7b05e7d8f08a.png",
+      "sha256": "df1d67ec3a7e104b4897d37b4b33bed79b3258c7399db45bf451ae0ddd53356a",
+      "patch": {
+        "art": "sabang-anoi-itam-south-land",
+        "at": [
+          25,
+          976
+        ],
+        "mask": [
+          [
+            0,
+            510
+          ],
+          [
+            144,
+            516
+          ],
+          [
+            263,
+            513
+          ],
+          [
+            376,
+            512
+          ],
+          [
+            480,
+            535
+          ],
+          [
+            588,
+            545
+          ],
+          [
+            718,
+            551
+          ],
+          [
+            821,
+            549
+          ],
+          [
+            929,
+            565
+          ],
+          [
+            1053,
+            565
+          ],
+          [
+            1166,
+            570
+          ],
+          [
+            1278,
+            590
+          ],
+          [
+            1371,
+            603
+          ],
+          [
+            1455,
+            623
+          ],
+          [
+            1535,
+            640
+          ],
+          [
+            1535,
+            1023
+          ],
+          [
+            0,
+            1023
+          ]
+        ],
+        "edge": 10
+      }
+    },
+    {
+      "file": "sabang-anoi-itam-east-water.png",
+      "original": "exec-64fe0b72-1e3d-45d5-a04c-1c6158b5fee4.png",
+      "sha256": "d2f490699a0fd056b4f1bf260fbeff930fa0c70fd325c8529efa6541202edd8d",
+      "patch": {
+        "art": "sabang-anoi-itam-east-water",
+        "at": [
+          1264,
+          0
+        ],
+        "mask": [
+          [
+            553,
+            0
+          ],
+          [
+            1535,
+            0
+          ],
+          [
+            1535,
+            528
+          ],
+          [
+            1327,
+            504
+          ],
+          [
+            1198,
+            496
+          ],
+          [
+            1036,
+            490
+          ],
+          [
+            876,
+            475
+          ],
+          [
+            787,
+            482
+          ],
+          [
+            681,
+            459
+          ],
+          [
+            598,
+            482
+          ],
+          [
+            547,
+            478
+          ],
+          [
+            524,
+            421
+          ],
+          [
+            551,
+            381
+          ],
+          [
+            514,
+            327
+          ],
+          [
+            545,
+            256
+          ],
+          [
+            525,
+            180
+          ],
+          [
+            541,
+            96
+          ]
+        ],
+        "edge": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "status": "usulan untuk review Claude",
+  "catatan": "Jejak tenda dan batu diaplikasikan hanya setelah Claude membandingkan siluet pada overlay. Exit dan jalur jeep/kuda tetap.",
+  "cekJejak": [
+    {"id": "warung-tenda-1", "baseKontrak": 1580, "perkiraanGarisKakiLukisan": 1560},
+    {"id": "warung-tenda-2", "baseKontrak": 1580, "perkiraanGarisKakiLukisan": 1565},
+    {"id": "batu", "baseKontrak": 980, "perkiraanGarisKakiLukisan": 970}
+  ]
+}

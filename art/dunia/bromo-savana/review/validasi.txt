@@ -1,0 +1,2 @@
+bromo-savana: latar 3000x2000, 6 oklusi, 0 atas
+cek OK

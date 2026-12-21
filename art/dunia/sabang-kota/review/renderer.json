@@ -1,0 +1,382 @@
+{
+  "zone": "sabang-kota",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 20450,
+        "spots": [
+          {
+            "id": "teluk",
+            "at": {
+              "x": 1524,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 924,
+              "y": 828,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1860,
+              "y": 876,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 1056,
+              "y": 1356,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sate",
+            "at": {
+              "x": 2268,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "oleh",
+            "at": {
+              "x": 2664,
+              "y": 1308,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "balohan",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 996,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 996,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 1620,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "pelabuhan",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "selatan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sate",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "kedai",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 20450,
+        "spots": [
+          {
+            "id": "teluk",
+            "at": {
+              "x": 1524,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 924,
+              "y": 828,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1860,
+              "y": 876,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 1056,
+              "y": 1356,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sate",
+            "at": {
+              "x": 2268,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "oleh",
+            "at": {
+              "x": 2664,
+              "y": 1308,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "balohan",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 996,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 996,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 1620,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "pelabuhan",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "selatan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sate",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "kedai",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 20450,
+        "spots": [
+          {
+            "id": "teluk",
+            "at": {
+              "x": 1524,
+              "y": 648,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 924,
+              "y": 828,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gazebo",
+            "at": {
+              "x": 1860,
+              "y": 876,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 1056,
+              "y": 1356,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "sate",
+            "at": {
+              "x": 2268,
+              "y": 1308,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "oleh",
+            "at": {
+              "x": 2664,
+              "y": 1308,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "balohan",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 996,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 996,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "anoi",
+            "walk": false,
+            "at": {
+              "x": 1620,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "pelabuhan",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "selatan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sate",
+            "route": true
+          },
+          {
+            "id": "nelayan",
+            "route": true
+          },
+          {
+            "id": "kedai",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

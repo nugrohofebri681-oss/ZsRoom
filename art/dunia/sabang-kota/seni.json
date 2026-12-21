@@ -1,0 +1,16 @@
+{
+  "zona": "sabang-kota",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "pagar-tepi-laut": 422,
+    "gazebo": 629,
+    "toko-kelontong": 1500,
+    "kedai-kopi": 1505,
+    "warung-sate-gurita": 1438,
+    "toko-oleh-oleh": 1429,
+    "pohon-1": 826,
+    "pohon-2": 921
+  }
+}

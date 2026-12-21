@@ -1,0 +1,13 @@
+{
+ "basis":"0aaa72c",
+ "status":"usulan penelusuran Claude",
+ "lokasi":[
+ {"id":"pagar-tepi-laut","base":422},
+ {"id":"gazebo","depan":[1585,666]},
+ {"id":"bangku","depan":[1065,631]},
+ {"id":"toko-kelontong","depan":[390,1530]},
+ {"id":"kedai-kopi","depan":[990,1538]},
+ {"id":"warung-sate-gurita","depan":[2050,1480]},
+ {"id":"toko-oleh-oleh","depan":[2550,1471]}],
+ "tetap":["lorong selatan","ojek ke Balohan","motor ke Iboih","exit riset Anoi Itam"]
+}

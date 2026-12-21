@@ -1,0 +1,493 @@
+{
+  "ukuranDunia": [
+    3000,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.867,
+      "source": {
+        "file": "bali-kuta-c0r0.png",
+        "original": "exec-184511c2-67c4-4d6a-af38-0e93347f8aab.png",
+        "sha256": "309e7c8c279524c0adbcf0fde1e27a2f6ea3147288247dd389d43faca1843521"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 732,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.91,
+      "source": {
+        "file": "bali-kuta-c1r0.png",
+        "original": "exec-5a2d9b9b-f8b1-4467-9368-aaf9c3b7b08c.png",
+        "sha256": "5edad62c9c356081efaa64ec0868ed20a490dd523d5e75f2a872fc554074825d"
+      }
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1464,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.582,
+      "source": {
+        "file": "bali-kuta-c2r0.png",
+        "original": "exec-fea522e8-68fb-44ca-ab7e-63bae98579f6.png",
+        "sha256": "f2a5ab01af8aae216dccf2e6f8e0c93825094d841cbf7394d7f850a6152b0390"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.28,
+      "source": {
+        "file": "bali-kuta-c0r1.png",
+        "original": "exec-dc3505aa-2375-4195-aaad-9ee2383f9229.png",
+        "sha256": "430d709c83464a700f47c64674edcdd9088d7ab0857b983a28566e482f3e5389"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 732,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.588,
+      "source": {
+        "file": "bali-kuta-c1r1.png",
+        "original": "exec-6abe7e0e-5e1e-4085-9045-226038cbf6c7.png",
+        "sha256": "e2c6b3bb00c243ded18b614b5ceb9c2ad87b69db624e42f3d689cd73c97b6a40"
+      }
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1464,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.619,
+      "source": {
+        "file": "bali-kuta-c2r1.png",
+        "original": "exec-f9a0a4b5-b4f8-42f7-ab2b-47cd60d46a76.png",
+        "sha256": "931e37f8e727bc5e6e9e7dc3a8aa8277dd6089f87bf25dcbc3a050ef881df4bf"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.33,
+      "source": {
+        "file": "bali-kuta-c0r2.png",
+        "original": "exec-2a0b57b7-db9c-409d-9e32-6012261028ab.png",
+        "sha256": "7b492f291949dcf49b390bd0445a82f5f897e9c62c5d0d63d69c446e9e21708f"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 732,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.353,
+      "source": {
+        "file": "bali-kuta-c1r2.png",
+        "original": "exec-aa41b49e-c031-4e58-9f4b-00ec1b80c295.png",
+        "sha256": "4760cf35e519523133ed08281f41767e8bd9be837c4383bfb3f797db41cbe4a7"
+      }
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1464,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.053,
+      "source": {
+        "file": "bali-kuta-c2r2.png",
+        "original": "exec-d927eff6-64fa-49e0-bfba-a30a83ef82c8.png",
+        "sha256": "e90c1632bfc48be655369d00c4a5f1ebd56d0c3af23b428a32f77583a383e895"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        732,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 51.17,
+      "p90RGB": 120.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 49.35,
+      "p90RGB": 114.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 47.26,
+      "p90RGB": 113.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 55.7,
+      "p90RGB": 131.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 41.34,
+      "p90RGB": 102.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 49.22,
+      "p90RGB": 125.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 45.84,
+      "p90RGB": 104.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 58.44,
+      "p90RGB": 130.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "bali-kuta-sunset-left.png",
+      "original": "exec-c7338244-457d-4d14-bd2e-773ddba5ad35.png",
+      "sha256": "cd60287ee848b737e9bb9f6785d39a857922f9c96d07192db23c9685a754ee1c",
+      "patch": {
+        "art": "bali-kuta-sunset-left",
+        "at": [
+          0,
+          0
+        ],
+        "edge": 6,
+        "mask": [
+          [
+            0,
+            0
+          ],
+          [
+            1535,
+            0
+          ],
+          [
+            1535,
+            530
+          ],
+          [
+            1493,
+            491
+          ],
+          [
+            1312,
+            511
+          ],
+          [
+            1174,
+            528
+          ],
+          [
+            1069,
+            519
+          ],
+          [
+            925,
+            536
+          ],
+          [
+            803,
+            510
+          ],
+          [
+            705,
+            523
+          ],
+          [
+            547,
+            489
+          ],
+          [
+            420,
+            508
+          ],
+          [
+            279,
+            507
+          ],
+          [
+            131,
+            526
+          ],
+          [
+            0,
+            515
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bali-kuta-sunset-right.png",
+      "original": "exec-e4b48189-61d7-4103-a6c8-c17fc3386e8b.png",
+      "sha256": "0c16f088dbd1c1ae38802f7e9464293fc665485b632714670d5762127c0c1e10",
+      "patch": {
+        "art": "bali-kuta-sunset-right",
+        "at": [
+          1464,
+          0
+        ],
+        "edge": 6,
+        "mask": [
+          [
+            0,
+            0
+          ],
+          [
+            1535,
+            0
+          ],
+          [
+            1535,
+            483
+          ],
+          [
+            1465,
+            465
+          ],
+          [
+            1341,
+            469
+          ],
+          [
+            1226,
+            420
+          ],
+          [
+            1100,
+            382
+          ],
+          [
+            1013,
+            360
+          ],
+          [
+            938,
+            333
+          ],
+          [
+            827,
+            315
+          ],
+          [
+            710,
+            383
+          ],
+          [
+            622,
+            421
+          ],
+          [
+            524,
+            418
+          ],
+          [
+            396,
+            444
+          ],
+          [
+            257,
+            450
+          ],
+          [
+            132,
+            445
+          ],
+          [
+            0,
+            477
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bali-kuta-tree-west.png",
+      "original": "exec-a6aa0590-7ef1-4f41-8538-f63bb2c1335d.png",
+      "sha256": "5a932580dd8aa202529b3b8594ccc13592b4bcbe751dd5a8489de5b95a84bb69",
+      "patch": {
+        "art": "bali-kuta-tree-west",
+        "at": [
+          0,
+          590
+        ],
+        "edge": 11,
+        "mask": [
+          [
+            0,
+            45
+          ],
+          [
+            82,
+            19
+          ],
+          [
+            194,
+            8
+          ],
+          [
+            347,
+            7
+          ],
+          [
+            464,
+            21
+          ],
+          [
+            513,
+            60
+          ],
+          [
+            503,
+            138
+          ],
+          [
+            464,
+            196
+          ],
+          [
+            418,
+            231
+          ],
+          [
+            389,
+            267
+          ],
+          [
+            322,
+            304
+          ],
+          [
+            260,
+            341
+          ],
+          [
+            221,
+            352
+          ],
+          [
+            206,
+            404
+          ],
+          [
+            196,
+            447
+          ],
+          [
+            148,
+            493
+          ],
+          [
+            106,
+            497
+          ],
+          [
+            45,
+            484
+          ],
+          [
+            26,
+            457
+          ],
+          [
+            30,
+            411
+          ],
+          [
+            41,
+            354
+          ],
+          [
+            51,
+            316
+          ],
+          [
+            0,
+            303
+          ]
+        ]
+      }
+    }
+  ]
+}

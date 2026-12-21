@@ -1,0 +1,12 @@
+{
+ "ringkasan": "Pertahankan pulau Meru dan halaman sembahyang di luar area publik. Sesuaikan tapak dua kios stroberi ke lapak dalam lukisan. Majukan titik interaksi kios ke sisi selatan.",
+ "unit": "u",
+ "status": "usulan integrasi, belum aktif di gameplay",
+ "pengukuran": {
+  "tepianDanauY": [550,640],
+  "batasHalamanSembahyangY": 852,
+  "frontageKiosStroberiY": [1369,1375],
+  "frontageBuahDanJagungY": 1370,
+  "titikInteraksiUsulanY": [1385,1420]
+ }
+}

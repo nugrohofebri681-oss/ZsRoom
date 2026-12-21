@@ -1,0 +1,13 @@
+{
+ "ringkasan":"Candi hanya dipandang dari luar pagar konservasi. Sesuaikan tapak museum, kios dan pohon dengan hasil lukisan. Pindahkan titik museum ke depan pintu yang terlihat. Jaga lorong suvenir tetap terhubung dari plaza bawah dan hindari dinding toko saat menempatkan NPC.",
+ "unit":"u",
+ "status":"usulan integrasi",
+ "pengukuran":{
+  "batasPagarY":[805,890],
+  "frontageMuseumY":1734,
+  "frontageKiosY":[1880,1876],
+  "museumUsulan":[570,1760],
+  "suvenirUsulan":[2440,1910],
+  "titikPandanganUsulan":[1500,920]
+ }
+}

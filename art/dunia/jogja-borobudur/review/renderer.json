@@ -1,0 +1,340 @@
+{
+  "zone": "jogja-borobudur",
+  "basis": "e8c1c20",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 23864,
+        "spots": [
+          {
+            "id": "candi",
+            "at": {
+              "x": 1500,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 768,
+              "y": 1764,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "suvenir",
+            "at": {
+              "x": 2340,
+              "y": 1728,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bodhi",
+            "at": {
+              "x": 1344,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 2280,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 610,
+            "id": "candi",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 780,
+            "id": "luar-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 1150,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 23864,
+        "spots": [
+          {
+            "id": "candi",
+            "at": {
+              "x": 1500,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 768,
+              "y": 1764,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "suvenir",
+            "at": {
+              "x": 2340,
+              "y": 1728,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bodhi",
+            "at": {
+              "x": 1344,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 2280,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 610,
+            "id": "candi",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 780,
+            "id": "luar-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 1150,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 23864,
+        "spots": [
+          {
+            "id": "candi",
+            "at": {
+              "x": 1500,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 768,
+              "y": 1764,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "suvenir",
+            "at": {
+              "x": 2340,
+              "y": 1728,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bodhi",
+            "at": {
+              "x": 1344,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "foto",
+            "at": {
+              "x": 2280,
+              "y": 1032,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2208,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 610,
+            "id": "candi",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 780,
+            "id": "luar-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1520,
+            "y": 1150,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

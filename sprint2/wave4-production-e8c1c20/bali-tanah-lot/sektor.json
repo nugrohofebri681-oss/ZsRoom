@@ -1,0 +1,413 @@
+{
+  "ukuranDunia": [
+    2800,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.644,
+      "source": {
+        "file": "bali-tanah-lot-c0r0.png",
+        "original": "exec-2849ef8d-a676-4d3f-8e4c-6694d60ba223.png",
+        "sha256": "0c6109f86b614a9d8ff875e5c4ed418d1d3ce9c4f0a2ba605c6ca0e110a0c6d6"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.076,
+      "source": {
+        "file": "bali-tanah-lot-c1r0.png",
+        "original": "exec-5331d641-1240-4e95-a8a9-96ae6b4c1649.png",
+        "sha256": "dcbdd3f543205defa2a1dff533e9c8fb6d42c97eb8611a7905f3a306b22ae2d5"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.545,
+      "source": {
+        "file": "bali-tanah-lot-c0r1.png",
+        "original": "exec-3553f8ed-b722-4ffe-bff8-e733b9f5a6f1.png",
+        "sha256": "325ab03ca3b59e7abbe1fc0db5a7f3bf51079e150c9044572593397e4573a5b2"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 8.155,
+      "source": {
+        "file": "bali-tanah-lot-c1r1.png",
+        "original": "exec-35d1bba5-d8d5-41f2-ad37-804f9c79d19f.png",
+        "sha256": "b239b5fdcfdd426491d156048c14b7588f56bf714c5f5bcc67f09d55195cbdf5"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 5.684,
+      "source": {
+        "file": "bali-tanah-lot-c0r2.png",
+        "original": "exec-16b6e140-8a7a-491e-9467-599f941a7105.png",
+        "sha256": "fe855b5da014e2eef364c9211d41cd0b67515c763d58a2eed9cbf870adf7858f"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.003,
+      "source": {
+        "file": "bali-tanah-lot-c1r2.png",
+        "original": "exec-ba103773-9b4a-47ef-864a-7aaeb6230da9.png",
+        "sha256": "8f5c2ec20a8a3fcb4a52ecbd0630e77e1a66dc660d4c25899882848462e0cf46"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        0
+      ],
+      "overlap": 272,
+      "meanRGB": 60.78,
+      "p90RGB": 137.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        488
+      ],
+      "overlap": 272,
+      "meanRGB": 35.71,
+      "p90RGB": 85.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        976
+      ],
+      "overlap": 272,
+      "meanRGB": 50.95,
+      "p90RGB": 102.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 51.12,
+      "p90RGB": 119.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 44.17,
+      "p90RGB": 98.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "bali-tanah-lot-stone-apron.png",
+      "original": "exec-3c4fa0f1-c97e-4498-b238-c03ecd02082a.png",
+      "sha256": "c5383f085e0c886fa95d45ef920361ab3a6eb76ee811adb67c28dd06c155dd15",
+      "patch": "painted apron and entrances"
+    },
+    {
+      "file": "bali-tanah-lot-seam-cliff.png",
+      "original": "exec-d375b373-f0e2-401a-be36-c47962264f92.png",
+      "sha256": "6d4881d752e1086895b5c18a3b912a1df1294adb84777cdc9b1e64b00b6c3c31",
+      "patch": {
+        "art": "bali-tanah-lot-seam-cliff",
+        "at": [
+          710,
+          0
+        ],
+        "mask": [
+          [
+            443,
+            0
+          ],
+          [
+            1205,
+            0
+          ],
+          [
+            1168,
+            119
+          ],
+          [
+            1151,
+            251
+          ],
+          [
+            1135,
+            385
+          ],
+          [
+            1157,
+            513
+          ],
+          [
+            1114,
+            588
+          ],
+          [
+            1086,
+            651
+          ],
+          [
+            1058,
+            665
+          ],
+          [
+            980,
+            670
+          ],
+          [
+            912,
+            666
+          ],
+          [
+            850,
+            685
+          ],
+          [
+            799,
+            673
+          ],
+          [
+            744,
+            669
+          ],
+          [
+            688,
+            683
+          ],
+          [
+            633,
+            660
+          ],
+          [
+            573,
+            655
+          ],
+          [
+            542,
+            679
+          ],
+          [
+            484,
+            678
+          ],
+          [
+            455,
+            645
+          ],
+          [
+            474,
+            585
+          ],
+          [
+            468,
+            510
+          ],
+          [
+            451,
+            478
+          ],
+          [
+            468,
+            433
+          ],
+          [
+            445,
+            396
+          ],
+          [
+            455,
+            348
+          ],
+          [
+            443,
+            280
+          ],
+          [
+            455,
+            225
+          ],
+          [
+            449,
+            165
+          ]
+        ],
+        "edge": 9
+      }
+    },
+    {
+      "file": "bali-tanah-lot-seam-entry.png",
+      "original": "exec-9da5678a-a963-42f8-adba-edbfbf392cdb.png",
+      "sha256": "fe1f16959f6a1183fadf481da5d6bdef806eed668504b1acbbf596d699a9ed2d",
+      "patch": {
+        "art": "bali-tanah-lot-seam-entry",
+        "at": [
+          650,
+          976
+        ],
+        "mask": [
+          [
+            584,
+            470
+          ],
+          [
+            616,
+            480
+          ],
+          [
+            655,
+            469
+          ],
+          [
+            703,
+            481
+          ],
+          [
+            754,
+            477
+          ],
+          [
+            790,
+            506
+          ],
+          [
+            831,
+            530
+          ],
+          [
+            854,
+            580
+          ],
+          [
+            869,
+            611
+          ],
+          [
+            936,
+            623
+          ],
+          [
+            991,
+            633
+          ],
+          [
+            1005,
+            681
+          ],
+          [
+            1010,
+            728
+          ],
+          [
+            1030,
+            777
+          ],
+          [
+            1041,
+            843
+          ],
+          [
+            1060,
+            917
+          ],
+          [
+            1089,
+            1023
+          ],
+          [
+            515,
+            1023
+          ],
+          [
+            548,
+            909
+          ],
+          [
+            549,
+            851
+          ],
+          [
+            573,
+            788
+          ],
+          [
+            554,
+            734
+          ],
+          [
+            556,
+            684
+          ],
+          [
+            573,
+            640
+          ],
+          [
+            552,
+            604
+          ],
+          [
+            570,
+            561
+          ],
+          [
+            579,
+            501
+          ]
+        ],
+        "edge": 11
+      }
+    }
+  ]
+}

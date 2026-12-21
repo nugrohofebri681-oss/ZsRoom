@@ -1,0 +1,262 @@
+{
+  "zone": "bali-tegallalang",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 11004,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1200,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 756,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 1680,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gubuk",
+            "at": {
+              "x": 1224,
+              "y": 1032,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pematang",
+            "at": {
+              "x": 996,
+              "y": 600,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 11004,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1200,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 756,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 1680,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gubuk",
+            "at": {
+              "x": 1224,
+              "y": 1032,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pematang",
+            "at": {
+              "x": 996,
+              "y": 600,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 11004,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1200,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 756,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 1680,
+              "y": 1644,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "gubuk",
+            "at": {
+              "x": 1224,
+              "y": 1032,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pematang",
+            "at": {
+              "x": 996,
+              "y": 600,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 1884,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

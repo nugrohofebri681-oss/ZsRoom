@@ -1,0 +1,13 @@
+{
+  "zona": "bali-tegallalang",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "warung-pandang": 1610,
+    "ayunan": 1530,
+    "gubuk-petani": 875,
+    "pohon-1": 1715,
+    "pohon-2": 1510
+  }
+}

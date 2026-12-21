@@ -88,4 +88,19 @@ Wave 1 diterima sebagai dasar produksi lanjutan (uji owner di Samsung A05 tanpa 
 | BK-4 | Varian subuh Penanjakan | Latar subuh sebelum sunrise untuk zona Penanjakan. |
 | BK-5 | Uji fisik formal A05 | Protokol tertulis di perangkat nyata: fps, memori, panas, waktu muat per zona. |
 
+| BK-6 | Potong ulang oklusi Borobudur `pohon-1/2` dan Bedugul `pohon-3` | Dicatat saat integrasi Wave 4. Mitigasi sementara: pangkal ranting dibuat solid. Lihat `KONTRAK_ZONA_WAVE4.md`. |
+| BK-7 | Komposisi plaza Ubud, pinggir topi & lipatan kamen petani | Catatan visual kecil Wave 3, belum dikerjakan. |
+| BK-8 | K9 dekat ambang di lingkungan CI | Pernah gagal sekali (Wave 3) lalu lulus di A/B berulang. Tidak terkait perubahan zona; dipantau. |
+| BK-9 | N9 kuantisasi frame A05 | Median diukur per frame 16,7 ms, jadi nilainya melompat 16,7 → 33,3 → 50. Pernah gagal sekali di Wave 4 tepat setelah `test-dunia`; A/B base e8c1c20 vs HEAD 4/4 lulus identik. Pertimbangkan pengukuran yang tidak terkuantisasi. |
+
 Tetap dengan gerbangnya sendiri: **K2** dan **D'Mentai** (mengikuti dependensi G2/Mixue).
+
+### Penutupan Sprint 2 (Regional Renovation)
+
+Sprint 2 ditutup secara teknis setelah Wave 4: 29 peta (28 kawasan + interior Beringharjo) punya seni HD final terpasang dalam mode review. Tiga status dilaporkan terpisah:
+
+1. **Lulus teknis:** ya, lihat laporan regresi di komentar #115.
+2. **Persetujuan visual owner:** belum diberikan. Semua seni tetap `approved:false`.
+3. **Uji ponsel fisik:** belum dilakukan untuk Wave 2–4 (BK-5).
+
+Wave 5 tidak dibuka. Sprint 3 menunggu keputusan owner.

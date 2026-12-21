@@ -41,33 +41,45 @@
   "referensi": "docs/sprint2/kontrak/bromo-kawah-zila-1u1px.png",
   "posisiReferensi": [
    1200,
-   2180
+   2270
   ]
  },
  "walk": [
   [
-   300,
-   520,
-   1800,
-   180
+   100,
+   590,
+   2200,
+   110
   ],
   [
-   1050,
-   700,
-   300,
-   720
+   1210,
+   640,
+   200,
+   300
   ],
   [
-   400,
-   1400,
-   1600,
-   520
+   1170,
+   940,
+   280,
+   450
+  ],
+  [
+   1150,
+   1390,
+   330,
+   510
   ],
   [
    100,
-   1900,
+   1890,
    2200,
-   400
+   410
+  ],
+  [
+   1000,
+   2300,
+   400,
+   100
   ]
  ],
  "lajur": [],
@@ -91,12 +103,12 @@
    "id": "pagar-bibir-kawah",
    "label": "Pagar bibir kawah",
    "jejak": [
-    300,
-    505,
-    1800,
-    20
+    0,
+    530,
+    2400,
+    55
    ],
-   "base": 525,
+   "base": 585,
    "tinggiBlockout": 40,
    "solid": true,
    "pintu": null
@@ -116,15 +128,29 @@
    "pintu": null
   },
   {
+   "id": "tambatan-kuda",
+   "label": "Tambatan kuda",
+   "jejak": [
+    840,
+    1930,
+    160,
+    30
+   ],
+   "base": 1960,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
    "id": "warung-tenda",
    "label": "Warung tenda",
    "jejak": [
-    1700,
-    1950,
-    350,
-    90
+    1651,
+    1975,
+    373,
+    54
    ],
-   "base": 2040,
+   "base": 2029,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -137,7 +163,7 @@
    "verb": "Lihat",
    "rect": [
     700,
-    530,
+    595,
     1000,
     45
    ],
@@ -148,10 +174,10 @@
    "nama": "Tangga kawah",
    "verb": "Lihat",
    "rect": [
-    1080,
-    1340,
-    240,
-    45
+    1170,
+    1880,
+    280,
+    40
    ],
    "opsional": false
   },
@@ -160,10 +186,10 @@
    "nama": "Pura Luhur Poten (dari jauh)",
    "verb": "Lihat",
    "rect": [
-    1500,
-    1420,
-    400,
-    45
+    1780,
+    650,
+    300,
+    40
    ],
    "opsional": true
   },
@@ -172,9 +198,9 @@
    "nama": "Tambatan kuda",
    "verb": "Lihat",
    "rect": [
-    300,
-    2050,
-    300,
+    780,
+    1975,
+    320,
     45
    ],
    "opsional": false
@@ -184,9 +210,9 @@
    "nama": "Warung tenda",
    "verb": "Mampir",
    "rect": [
-    1700,
-    2045,
-    350,
+    1680,
+    2035,
+    330,
     45
    ],
    "opsional": false
@@ -209,7 +235,7 @@
  "entries": {
   "bawah": {
    "x": 1200,
-   "y": 2180,
+   "y": 2270,
    "dir": "up"
   }
  },
@@ -219,12 +245,12 @@
    "nama": "Pak Sutar (kuda)",
    "rute": [
     [
-     500,
-     1750
+     300,
+     2100
     ],
     [
-     1000,
-     1750
+     700,
+     2100
     ]
    ],
    "kecepatan": 22,
@@ -261,8 +287,12 @@
     "base": 1630
    },
    {
+    "id": "tambatan-kuda",
+    "base": 1960
+   },
+   {
     "id": "warung-tenda",
-    "base": 2040
+    "base": 2029
    }
   ]
  },

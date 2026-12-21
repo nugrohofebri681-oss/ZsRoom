@@ -49,7 +49,7 @@
    100,
    150,
    2800,
-   1350
+   1260
   ]
  ],
  "lajur": [],
@@ -59,12 +59,12 @@
    "id": "warung-seafood-1",
    "label": "Warung seafood",
    "jejak": [
-    200,
-    420,
-    500,
+    160,
+    470,
+    540,
     100
    ],
-   "base": 520,
+   "base": 570,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -73,12 +73,12 @@
    "id": "warung-seafood-2",
    "label": "Warung seafood",
    "jejak": [
-    800,
-    420,
-    500,
+    780,
+    470,
+    520,
     100
    ],
-   "base": 520,
+   "base": 570,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -87,12 +87,12 @@
    "id": "warung-seafood-3",
    "label": "Warung seafood",
    "jejak": [
-    1700,
-    420,
-    500,
+    1680,
+    445,
+    530,
     100
    ],
-   "base": 520,
+   "base": 545,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -101,12 +101,12 @@
    "id": "warung-seafood-4",
    "label": "Warung seafood",
    "jejak": [
-    2300,
-    420,
-    500,
+    2290,
+    445,
+    520,
     100
    ],
-   "base": 520,
+   "base": 545,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -115,12 +115,12 @@
    "id": "gazebo",
    "label": "Gazebo",
    "jejak": [
-    2500,
-    900,
-    200,
-    110
+    2470,
+    905,
+    220,
+    103
    ],
-   "base": 1010,
+   "base": 1008,
    "tinggiBlockout": 160,
    "solid": true,
    "pintu": null
@@ -171,12 +171,12 @@
    "id": "pos-sar",
    "label": "Pos SAR",
    "jejak": [
-    2000,
-    1180,
-    220,
-    90
+    1960,
+    1170,
+    310,
+    160
    ],
-   "base": 1270,
+   "base": 1330,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -189,7 +189,7 @@
    "verb": "Lihat",
    "rect": [
     900,
-    1455,
+    1362,
     900,
     45
    ],
@@ -201,7 +201,7 @@
    "verb": "Mampir",
    "rect": [
     800,
-    520,
+    575,
     500,
     45
    ],
@@ -236,9 +236,9 @@
    "nama": "Gazebo",
    "verb": "Lihat",
    "rect": [
-    2500,
-    1015,
-    200,
+    2470,
+    1012,
+    220,
     45
    ],
    "opsional": false
@@ -288,12 +288,12 @@
    "nama": "Mas Joko (SAR)",
    "rute": [
     [
-     1600,
-     1340
+     1500,
+     1385
     ],
     [
      2700,
-     1340
+     1385
     ]
    ],
    "kecepatan": 26,
@@ -306,23 +306,23 @@
   "kandidat": [
    {
     "id": "warung-seafood-1",
-    "base": 520
+    "base": 570
    },
    {
     "id": "warung-seafood-2",
-    "base": 520
+    "base": 570
    },
    {
     "id": "warung-seafood-3",
-    "base": 520
+    "base": 545
    },
    {
     "id": "warung-seafood-4",
-    "base": 520
+    "base": 545
    },
    {
     "id": "gazebo",
-    "base": 1010
+    "base": 1008
    },
    {
     "id": "bendera-merah-1",
@@ -338,7 +338,7 @@
    },
    {
     "id": "pos-sar",
-    "base": 1270
+    "base": 1330
    }
   ]
  },

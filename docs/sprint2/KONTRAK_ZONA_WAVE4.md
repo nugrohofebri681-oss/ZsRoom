@@ -34,6 +34,34 @@ Tidak ada peta atau adegan lama yang khusus untuk ketujuh kawasan ini. Yang dipa
 
 ## Status saat ini
 
+**Integrasi final (penutupan Sprint 2).** Ketujuh master Codex (#265–#271) sudah digabung ke `claude/p1_4-adegan-oyen` dan dipasang dengan `potong_zona.py`. Semuanya `approved:false` dan berstatus `review`.
+
+Review independen:
+
+- checksum `SHA256SUMS` dan `potong_zona --cek` lolos di ketujuh zona;
+- ketajaman native, tanpa upscale: Laplacian rata-rata minimum 13,9–23,6 per sektor, energi setelah resample 2× ≤ 0,45 (setara Wave 3);
+- `geometri-usulan.json` dipakai sebagai acuan, divalidasi di atas lukisan, dan tidak diterapkan mentah-mentah.
+
+| Zona | Penyesuaian geometri |
+|---|---|
+| Tanah Lot | Tapak kios selatan, lorong di belakang kios yang tertutup oklusi bukan lantai, kios kelapa (1600,1445), kaki tangga parkir. |
+| Bedugul | Tapak kios stroberi, pasar buah dan jagung; pulau bunga solid; batas taman publik; exit Ubud di jalan yang dilukis. |
+| Gua Sarang | Pagar dek y 600–630, batas tangga publik, meja warung dan kedai, akses exit barat ke Anoi Itam (y 1620–1710). |
+| Kawah Bromo | Koridor tangga diperpanjang ke kaki tangga y≈1900; plaza, POI dan tambatan kuda diselaraskan; pagar bibir kawah tetap batas aman. |
+| Parangtritis | Tapak empat warung, gazebo dan Pos SAR; batas pasir kering y 1410 (ombak tidak bisa dimasuki). |
+| Anoi Itam | Walkable mengikuti garis pasir hitam kering (usulan Codex divalidasi); bunker kecil, lapak rujak kecil dan papan arah; exit barat di jalan atas (y 1320–1440, jalan bawah berakhir di laut) dan exit timur di jalan kerikil (y 1680–1880). |
+| Borobudur | Tapak museum, rumah jaga, dua kios; titik museum di depan pintu (x≈450, bukan x 570 usulan, yang jatuh di jendela kanan); lorong suvenir di antara kios dari plaza bawah (jalan taman di belakangnya buntu di tembok); pagar konservasi y 865, gerbang tengah maju sampai y 940. |
+
+**Cacat seni kecil yang dicatat (tidak memblokir):**
+
+- Borobudur `oklusi/pohon-1` dan `pohon-2` dipotong sebagai bentuk jamur yang ikut membawa pagar dan rumput di sekitar dua ranting rendah. Pangkal ranting dibuat solid agar tidak ada karakter yang "terpotong"; Codex sebaiknya memotong ulang oklusi itu hanya selebar daun.
+- Bedugul `oklusi/pohon-3` bergeser dan ikut membawa paving di sebelah cemara. Efeknya kecil karena berada di tepi jalan.
+- Tanah Lot `pohon-1/2` sebenarnya tiang gerbang dan lentera, bukan pohon. Fungsinya sebagai oklusi tetap benar.
+
+Uji: `test-dunia` 42/42, `test-dunia-npc` 14/14; regresi penuh dilaporkan di komentar #115.
+
+### Status blockout (sebelum seni)
+
 Semua zona adalah **blockout yang bisa dimainkan** di `?seni=review`. Datanya ada di `dunia/data/zona-wave4.js` dan `npc-wave4.js`. Blockout sudah memuat:
 
 - jalan, solid, prop, spot, exit dan entry;

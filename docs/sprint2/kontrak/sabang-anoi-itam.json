@@ -41,21 +41,57 @@
   "referensi": "docs/sprint2/kontrak/sabang-anoi-itam-zila-1u1px.png",
   "posisiReferensi": [
    220,
-   1760
+   1385
   ]
  },
  "walk": [
   [
    100,
-   520,
+   820,
    2600,
-   1030
+   778
+  ],
+  [
+   420,
+   760,
+   2280,
+   130
+  ],
+  [
+   870,
+   690,
+   1830,
+   140
+  ],
+  [
+   1230,
+   620,
+   1470,
+   130
+  ],
+  [
+   1650,
+   555,
+   1050,
+   140
   ],
   [
    0,
-   1550,
-   2800,
-   350
+   1320,
+   100,
+   130
+  ],
+  [
+   25,
+   1500,
+   575,
+   130
+  ],
+  [
+   600,
+   1540,
+   2200,
+   360
   ]
  ],
  "lajur": [],
@@ -65,12 +101,12 @@
    "id": "benteng-jepang-dilihat-dari-luar",
    "label": "Benteng Jepang (dilihat dari luar)",
    "jejak": [
-    300,
-    1050,
-    500,
-    220
+    270,
+    1040,
+    520,
+    240
    ],
-   "base": 1270,
+   "base": 1280,
    "tinggiBlockout": 160,
    "solid": true,
    "pintu": null
@@ -79,12 +115,12 @@
    "id": "meriam-tua",
    "label": "Meriam tua",
    "jejak": [
-    900,
-    1150,
-    160,
-    60
+    890,
+    1120,
+    150,
+    80
    ],
-   "base": 1210,
+   "base": 1200,
    "tinggiBlockout": 60,
    "solid": true,
    "pintu": null
@@ -93,12 +129,12 @@
    "id": "batu-karang-1",
    "label": "Batu karang",
    "jejak": [
-    1300,
-    540,
-    200,
-    60
+    1370,
+    650,
+    80,
+    35
    ],
-   "base": 600,
+   "base": 685,
    "tinggiBlockout": 70,
    "solid": true,
    "pintu": null
@@ -107,10 +143,10 @@
    "id": "batu-karang-2",
    "label": "Batu karang",
    "jejak": [
-    2500,
-    700,
-    150,
-    60
+    2510,
+    660,
+    160,
+    100
    ],
    "base": 760,
    "tinggiBlockout": 70,
@@ -121,13 +157,83 @@
    "id": "pondok-pantai",
    "label": "Pondok pantai",
    "jejak": [
-    2200,
-    620,
-    250,
-    90
+    2170,
+    640,
+    290,
+    91
    ],
-   "base": 710,
+   "base": 731,
    "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lapak-rujak-kecil",
+   "label": "Lapak rujak kecil",
+   "jejak": [
+    1190,
+    1400,
+    300,
+    80
+   ],
+   "base": 1480,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-lapak",
+   "label": "Bangku lapak",
+   "jejak": [
+    1170,
+    1430,
+    110,
+    40
+   ],
+   "base": 1470,
+   "tinggiBlockout": 35,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bunker-kecil",
+   "label": "Bunker kecil",
+   "jejak": [
+    1620,
+    1230,
+    420,
+    120
+   ],
+   "base": 1350,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-arah-1",
+   "label": "Papan arah",
+   "jejak": [
+    990,
+    1350,
+    90,
+    40
+   ],
+   "base": 1390,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-arah-2",
+   "label": "Papan arah",
+   "jejak": [
+    2400,
+    1600,
+    60,
+    40
+   ],
+   "base": 1640,
+   "tinggiBlockout": 120,
    "solid": true,
    "pintu": null
   },
@@ -135,12 +241,12 @@
    "id": "warung-rujak-kelapa",
    "label": "Warung rujak & kelapa",
    "jejak": [
-    1700,
-    1560,
-    400,
-    90
+    1620,
+    1600,
+    520,
+    98
    ],
-   "base": 1650,
+   "base": 1698,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -149,12 +255,12 @@
    "id": "pohon-1",
    "label": null,
    "jejak": [
-    1500,
-    1100,
+    1490,
+    1030,
     40,
     30
    ],
-   "base": 1130,
+   "base": 1060,
    "tinggiBlockout": 260,
    "solid": true,
    "pintu": null
@@ -180,10 +286,10 @@
    "nama": "Pasir hitam",
    "verb": "Lihat",
    "rect": [
-    500,
-    540,
-    600,
-    45
+    520,
+    790,
+    580,
+    55
    ],
    "opsional": false
   },
@@ -193,7 +299,7 @@
    "verb": "Lihat",
    "rect": [
     1650,
-    540,
+    610,
     400,
     45
    ],
@@ -205,8 +311,8 @@
    "verb": "Lihat",
    "rect": [
     300,
-    1275,
-    500,
+    1285,
+    480,
     45
    ],
    "opsional": false
@@ -217,7 +323,7 @@
    "verb": "Lihat",
    "rect": [
     2200,
-    715,
+    735,
     250,
     45
    ],
@@ -229,7 +335,7 @@
    "verb": "Mampir",
    "rect": [
     1700,
-    1655,
+    1700,
     400,
     45
    ],
@@ -242,9 +348,9 @@
    "nama": "Jalan ke Kota Sabang",
    "rect": [
     0,
-    1600,
+    1320,
     60,
-    250
+    120
    ],
    "ke": "sabang-kota",
    "jalanMasuk": false
@@ -254,9 +360,9 @@
    "nama": "Jalan ke Gua Sarang",
    "rect": [
     2740,
-    1600,
+    1680,
     60,
-    250
+    200
    ],
    "ke": "sabang-gua-sarang",
    "jalanMasuk": false
@@ -265,12 +371,12 @@
  "entries": {
   "barat": {
    "x": 220,
-   "y": 1760,
+   "y": 1385,
    "dir": "right"
   },
   "timur": {
    "x": 2580,
-   "y": 1760,
+   "y": 1780,
    "dir": "left"
   }
  },
@@ -280,12 +386,12 @@
    "nama": "Pak Usman (nelayan)",
    "rute": [
     [
-     400,
-     820
+     450,
+     900
     ],
     [
      1200,
-     820
+     900
     ]
    ],
    "kecepatan": 22,
@@ -297,12 +403,12 @@
    "nama": "Kak Nur (rujak)",
    "rute": [
     [
-     1500,
-     1780
+     1300,
+     1800
     ],
     [
      2200,
-     1780
+     1800
     ]
    ],
    "kecepatan": 20,
@@ -315,15 +421,15 @@
   "kandidat": [
    {
     "id": "benteng-jepang-dilihat-dari-luar",
-    "base": 1270
+    "base": 1280
    },
    {
     "id": "meriam-tua",
-    "base": 1210
+    "base": 1200
    },
    {
     "id": "batu-karang-1",
-    "base": 600
+    "base": 685
    },
    {
     "id": "batu-karang-2",
@@ -331,15 +437,31 @@
    },
    {
     "id": "pondok-pantai",
-    "base": 710
+    "base": 731
+   },
+   {
+    "id": "lapak-rujak-kecil",
+    "base": 1480
+   },
+   {
+    "id": "bunker-kecil",
+    "base": 1350
+   },
+   {
+    "id": "papan-arah-1",
+    "base": 1390
+   },
+   {
+    "id": "papan-arah-2",
+    "base": 1640
    },
    {
     "id": "warung-rujak-kelapa",
-    "base": 1650
+    "base": 1698
    },
    {
     "id": "pohon-1",
-    "base": 1130
+    "base": 1060
    },
    {
     "id": "pohon-2",

@@ -40,8 +40,8 @@
   "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
   "referensi": "docs/sprint2/kontrak/bali-bedugul-zila-1u1px.png",
   "posisiReferensi": [
-   220,
-   1790
+   240,
+   1640
   ]
  },
  "walk": [
@@ -53,20 +53,33 @@
   ],
   [
    0,
-   1680,
-   100,
-   220
+   1540,
+   110,
+   80
   ]
  ],
  "lajur": [
   [
    100,
-   420,
+   290,
    1100,
-   200
+   230
   ]
  ],
- "solids": [],
+ "solids": [
+  [
+   140,
+   1180,
+   550,
+   220
+  ],
+  [
+   860,
+   1180,
+   580,
+   220
+  ]
+ ],
  "props": [
   {
    "id": "meru-pura-ulun-danu-di-danau-dilihat-dari-taman",
@@ -111,15 +124,29 @@
    "pintu": null
   },
   {
+   "id": "gerbang-taman-kecil",
+   "label": "Gerbang taman kecil",
+   "jejak": [
+    1270,
+    730,
+    80,
+    150
+   ],
+   "base": 880,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
    "id": "bangku-taman",
    "label": "Bangku taman",
    "jejak": [
     880,
-    960,
-    140,
-    36
+    900,
+    170,
+    40
    ],
-   "base": 996,
+   "base": 940,
    "tinggiBlockout": 40,
    "solid": true,
    "pintu": null
@@ -128,12 +155,12 @@
    "id": "kios-stroberi-1",
    "label": "Kios stroberi",
    "jejak": [
-    400,
-    1250,
-    300,
-    90
+    320,
+    1260,
+    330,
+    110
    ],
-   "base": 1340,
+   "base": 1370,
    "tinggiBlockout": 160,
    "solid": true,
    "pintu": null
@@ -142,12 +169,12 @@
    "id": "kios-stroberi-2",
    "label": "Kios stroberi",
    "jejak": [
-    800,
-    1250,
-    300,
-    90
+    920,
+    1260,
+    320,
+    110
    ],
-   "base": 1340,
+   "base": 1370,
    "tinggiBlockout": 160,
    "solid": true,
    "pintu": null
@@ -156,12 +183,12 @@
    "id": "pasar-buah",
    "label": "Pasar buah",
    "jejak": [
-    1500,
-    1250,
-    600,
-    100
+    1470,
+    1260,
+    690,
+    110
    ],
-   "base": 1350,
+   "base": 1370,
    "tinggiBlockout": 180,
    "solid": true,
    "pintu": null
@@ -171,11 +198,11 @@
    "label": "Warung jagung bakar",
    "jejak": [
     2200,
-    1250,
-    350,
+    1270,
+    360,
     100
    ],
-   "base": 1350,
+   "base": 1370,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -265,10 +292,10 @@
    "nama": "Kios stroberi",
    "verb": "Mampir",
    "rect": [
-    400,
-    1345,
-    700,
-    45
+    320,
+    1402,
+    1100,
+    40
    ],
    "opsional": false
   },
@@ -278,8 +305,8 @@
    "verb": "Mampir",
    "rect": [
     1500,
-    1355,
-    600,
+    1375,
+    640,
     45
    ],
    "opsional": false
@@ -289,9 +316,9 @@
    "nama": "Jagung bakar",
    "verb": "Mampir",
    "rect": [
-    2200,
-    1355,
-    350,
+    2210,
+    1375,
+    340,
     45
    ],
    "opsional": false
@@ -303,9 +330,9 @@
    "nama": "Jalan ke Ubud",
    "rect": [
     0,
-    1680,
+    1540,
     60,
-    220
+    80
    ],
    "ke": "bali-ubud",
    "jalanMasuk": false
@@ -313,8 +340,8 @@
  ],
  "entries": {
   "parkir": {
-   "x": 220,
-   "y": 1790,
+   "x": 240,
+   "y": 1640,
    "dir": "right"
   }
  },
@@ -342,11 +369,11 @@
    "rute": [
     [
      400,
-     1500
+     1490
     ],
     [
      1100,
-     1500
+     1490
     ]
    ],
    "kecepatan": 22,
@@ -366,20 +393,24 @@
     "base": 860
    },
    {
+    "id": "gerbang-taman-kecil",
+    "base": 880
+   },
+   {
     "id": "kios-stroberi-1",
-    "base": 1340
+    "base": 1370
    },
    {
     "id": "kios-stroberi-2",
-    "base": 1340
+    "base": 1370
    },
    {
     "id": "pasar-buah",
-    "base": 1350
+    "base": 1370
    },
    {
     "id": "warung-jagung-bakar",
-    "base": 1350
+    "base": 1370
    },
    {
     "id": "pohon-1",

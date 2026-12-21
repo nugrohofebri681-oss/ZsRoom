@@ -170,7 +170,7 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 - Pengukuran A05 kelas 4× CPU (uji D9, GWK sambil berjalan): median 16,7 ms, p95 ≤ 33,4 ms (dua kali ukur).
 - Ulangi pengukuran ini setelah seni HD masuk. Batasnya median < 34 ms.
 
-## 4. Status per zona (gelombang 1, 2 dan 3)
+## 4. Status per zona (gelombang 1–4)
 
 | Zona | Riset | Blockout | Seni HD | Playable | QA | Owner |
 |---|---|---|---|---|---|---|
@@ -199,13 +199,15 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `sabang-kota` | ✔ | ✔ | #255 final terpasang; tepi laut & deretan toko dari lukisan | seni review | ✔ | belum |
 | `bali-tegallalang` | ✔ | ✔ | #257 final terpasang; pematang & tangga dijiplak; petani Bali (#248) pose kerja | seni review | ✔ | belum |
 | **Gelombang 4** (`KONTRAK_ZONA_WAVE4.md`, gelombang renovasi regional terakhir Sprint 2) | | | | | | |
-| `bali-tanah-lot` | ✔ | ✔ bisa dijelajah | issue produksi Codex | blockout (review) | ✔ D3/D6/D11/D13, N1–N3 | belum |
-| `bali-bedugul` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `bromo-kawah` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ D5 | belum |
-| `sabang-anoi-itam` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `jogja-parangtritis` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `sabang-gua-sarang` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `jogja-borobudur` (opsional) | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
+| `bali-tanah-lot` | ✔ | ✔ bisa dijelajah | #265 final terpasang; tapak kios & lorong selatan dari lukisan; kios kelapa; tangga parkir | seni review | ✔ D3/D6/D11/D13, N1–N3 | belum |
+| `bali-bedugul` | ✔ | ✔ | #266 final terpasang; tapak kios stroberi, pasar buah & jagung; pura dilihat dari taman publik | seni review | ✔ | belum |
+| `bromo-kawah` | ✔ | ✔ | #268 final terpasang; koridor tangga sampai kaki tangga y≈1900; plaza, POI & tambatan kuda diselaraskan | seni review | ✔ D5 | belum |
+| `sabang-anoi-itam` | ✔ | ✔ | #270 final terpasang; walkable mengikuti garis pasir hitam kering; exit barat/timur dipindah ke jalan yang dilukis | seni review | ✔ | belum |
+| `jogja-parangtritis` | ✔ | ✔ | #269 final terpasang; tapak warung, gazebo, Pos SAR; batas pasir kering y 1410 | seni review | ✔ | belum |
+| `sabang-gua-sarang` | ✔ | ✔ | #267 final terpasang; pagar dek, batas tangga publik, akses exit barat | seni review | ✔ | belum |
+| `jogja-borobudur` (opsional) | ✔ | ✔ | #271 final terpasang; tapak museum, kios, pohon; titik museum di depan pintu; lorong suvenir dari plaza; pagar konservasi y 865–940 | seni review | ✔ | belum |
+
+**Ringkasan akhir Sprint 2:** 28 kawasan eksplorasi + interior Beringharjo = 29 peta, semuanya punya seni HD final terpasang dalam mode `?seni=review`, semuanya `approved:false`. Tidak ada peta yang disetujui owner dan tidak ada yang diuji di ponsel fisik.
 
 Sejak Wave 4 tidak ada lagi exit atau tautan atlas yang menjawab "nanti" (`test-dunia` D13).
 

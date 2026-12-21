@@ -281,7 +281,7 @@
  "D3 jangkauan bali-tanah-lot": {
   "pass": true,
   "info": {
-   "cells": 16561,
+   "cells": 17665,
    "spots": 5,
    "exits": 1,
    "miss": [],
@@ -291,7 +291,7 @@
  "D3 jangkauan bali-bedugul": {
   "pass": true,
   "info": {
-   "cells": 20678,
+   "cells": 18911,
    "spots": 6,
    "exits": 1,
    "miss": [],
@@ -301,7 +301,7 @@
  "D3 jangkauan jogja-parangtritis": {
   "pass": true,
   "info": {
-   "cells": 24192,
+   "cells": 22003,
    "spots": 5,
    "exits": 1,
    "miss": [],
@@ -311,7 +311,7 @@
  "D3 jangkauan jogja-borobudur": {
   "pass": true,
   "info": {
-   "cells": 23864,
+   "cells": 19491,
    "spots": 5,
    "exits": 1,
    "miss": [],
@@ -321,7 +321,7 @@
  "D3 jangkauan sabang-anoi-itam": {
   "pass": true,
   "info": {
-   "cells": 23685,
+   "cells": 19312,
    "spots": 5,
    "exits": 2,
    "miss": [],
@@ -331,7 +331,7 @@
  "D3 jangkauan sabang-gua-sarang": {
   "pass": true,
   "info": {
-   "cells": 11284,
+   "cells": 11897,
    "spots": 4,
    "exits": 1,
    "miss": [],
@@ -341,7 +341,7 @@
  "D3 jangkauan bromo-kawah": {
   "pass": true,
   "info": {
-   "cells": 14749,
+   "cells": 10238,
    "spots": 5,
    "exits": 1,
    "miss": [],
@@ -389,7 +389,7 @@
    ],
    "kawah": [
     1200,
-    2180
+    2270
    ],
    "later": {
     "map": "bromo-kawah",
@@ -418,7 +418,7 @@
     },
     "kawah": {
      "x": 1200,
-     "y": 2180,
+     "y": 2270,
      "dir": "up"
     }
    }
@@ -674,23 +674,23 @@
   "pass": true,
   "info": {
    "bali-sanur": 33.3,
-   "jogja-keraton": 33.3,
+   "jogja-keraton": 16.8,
    "jogja-prambanan": 16.7,
-   "bromo-lautan-pasir": 16.7,
+   "bromo-lautan-pasir": 33.2,
    "bali-ubud": 16.7,
    "bali-kuta": 33.3,
    "sabang-kota": 16.7,
-   "jogja-kotagede": 33.3
+   "jogja-kotagede": 16.7
   }
  },
  "D9 performa 4x CPU dan potret ponsel": {
   "pass": true,
   "info": {
-   "medianMs": 16.7,
-   "p95Ms": 33.3,
+   "medianMs": 33.3,
+   "p95Ms": 33.4,
    "cam": {
     "cam": true,
-    "camY": 1630,
+    "camY": 1629,
     "y": 2132
    }
   }

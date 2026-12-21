@@ -3530,5 +3530,1043 @@ const ZDUNIA_SENI = {
   "sumber": "",
   "catatan": "",
   "oklusiSrc": "assets/dunia/sabang-kota/oklusi.webp"
+ },
+ "bali-tanah-lot": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-tanah-lot/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "candi-bentar-1",
+    1520,
+    1195,
+    1315,
+    90,
+    206,
+    1550,
+    728
+   ],
+   [
+    "candi-bentar-2",
+    1520,
+    1515,
+    1256,
+    90,
+    264,
+    1458,
+    728
+   ],
+   [
+    "kios-kain-1",
+    1430,
+    285,
+    1138,
+    317,
+    293,
+    0,
+    433
+   ],
+   [
+    "kios-kain-2",
+    1430,
+    612,
+    1138,
+    311,
+    293,
+    319,
+    433
+   ],
+   [
+    "kios-kain-3",
+    1430,
+    932,
+    1138,
+    304,
+    293,
+    632,
+    433
+   ],
+   [
+    "kios-kelapa-1",
+    1439,
+    1547,
+    1144,
+    325,
+    296,
+    1051,
+    0
+   ],
+   [
+    "kios-kelapa-2",
+    1439,
+    1877,
+    1144,
+    319,
+    296,
+    1378,
+    0
+   ],
+   [
+    "kios-suvenir-1",
+    1138,
+    285,
+    849,
+    317,
+    290,
+    938,
+    433
+   ],
+   [
+    "kios-suvenir-2",
+    1138,
+    612,
+    849,
+    311,
+    290,
+    1257,
+    433
+   ],
+   [
+    "kios-suvenir-3",
+    1138,
+    932,
+    849,
+    304,
+    290,
+    1570,
+    433
+   ],
+   [
+    "kios-suvenir-4",
+    1122,
+    1547,
+    845,
+    325,
+    278,
+    0,
+    728
+   ],
+   [
+    "kios-suvenir-5",
+    1122,
+    1877,
+    845,
+    319,
+    278,
+    327,
+    728
+   ],
+   [
+    "kios-suvenir-6",
+    1122,
+    2203,
+    845,
+    328,
+    278,
+    648,
+    728
+   ],
+   [
+    "kios-suvenir-7",
+    1439,
+    2203,
+    1144,
+    328,
+    296,
+    1699,
+    0
+   ],
+   [
+    "pohon-1",
+    910,
+    151,
+    559,
+    87,
+    389,
+    765,
+    0
+   ],
+   [
+    "pohon-2",
+    910,
+    2492,
+    561,
+    195,
+    372,
+    854,
+    0
+   ],
+   [
+    "pura-batu-bolong-dilihat-dari-taman",
+    517,
+    127,
+    247,
+    478,
+    278,
+    978,
+    728
+   ],
+   [
+    "pura-tanah-lot-di-batu-karang-dilihat-dari-taman",
+    520,
+    763,
+    96,
+    763,
+    431,
+    0,
+    0
+   ],
+   [
+    "warung-kopi",
+    1620,
+    2290,
+    1429,
+    340,
+    191,
+    1642,
+    728
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bali-tanah-lot/oklusi.webp"
+ },
+ "bali-bedugul": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-bedugul/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "kios-stroberi-1",
+    1369,
+    285,
+    1106,
+    371,
+    264,
+    1491,
+    674
+   ],
+   [
+    "kios-stroberi-2",
+    1375,
+    890,
+    1110,
+    355,
+    266,
+    1134,
+    674
+   ],
+   [
+    "meru-pura-ulun-danu-di-danau-dilihat-dari-taman",
+    414,
+    1050,
+    38,
+    678,
+    377,
+    1172,
+    0
+   ],
+   [
+    "pasar-buah",
+    1370,
+    1447,
+    1078,
+    725,
+    293,
+    0,
+    674
+   ],
+   [
+    "pohon-1",
+    957,
+    0,
+    286,
+    260,
+    672,
+    0,
+    0
+   ],
+   [
+    "pohon-2",
+    1039,
+    1641,
+    647,
+    115,
+    393,
+    1055,
+    0
+   ],
+   [
+    "pohon-3",
+    1072,
+    2518,
+    727,
+    108,
+    346,
+    1852,
+    0
+   ],
+   [
+    "tembok-pura-area-sembahyang",
+    852,
+    1994,
+    394,
+    791,
+    459,
+    262,
+    0
+   ],
+   [
+    "warung-jagung-bakar",
+    1370,
+    2173,
+    1084,
+    405,
+    287,
+    727,
+    674
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bali-bedugul/oklusi.webp"
+ },
+ "sabang-gua-sarang": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2600,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 552,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-gua-sarang/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 552,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "gazebo",
+    1480,
+    1850,
+    1146,
+    314,
+    335,
+    116,
+    544
+   ],
+   [
+    "pohon-1",
+    1755,
+    537,
+    1420,
+    114,
+    336,
+    0,
+    544
+   ],
+   [
+    "pohon-2",
+    1817,
+    2167,
+    1572,
+    70,
+    246,
+    949,
+    544
+   ],
+   [
+    "tebing-gua-sarang-dilihat-dari-dek",
+    541,
+    156,
+    0,
+    2444,
+    542,
+    0,
+    0
+   ],
+   [
+    "warung-kopi-tebing",
+    1425,
+    236,
+    1153,
+    515,
+    273,
+    432,
+    544
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-gua-sarang/oklusi.webp"
+ },
+ "bromo-kawah": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2400,
+   2400
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 352,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 352,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/bromo-kawah/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 352,
+    "h": 352
+   }
+  ],
+  "occ": [
+   [
+    "batu",
+    1588,
+    495,
+    1436,
+    184,
+    153,
+    376,
+    500
+   ],
+   [
+    "kawah-bromo-dilihat-dari-balik-pagar",
+    480,
+    0,
+    0,
+    2400,
+    498,
+    0,
+    0
+   ],
+   [
+    "warung-tenda",
+    2029,
+    1651,
+    1776,
+    374,
+    254,
+    0,
+    500
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bromo-kawah/oklusi.webp"
+ },
+ "jogja-parangtritis": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/jogja-parangtritis/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "bendera-merah-1",
+    1480,
+    578,
+    1319,
+    103,
+    162,
+    1013,
+    338
+   ],
+   [
+    "bendera-merah-2",
+    1440,
+    1522,
+    1240,
+    93,
+    201,
+    818,
+    338
+   ],
+   [
+    "bendera-merah-3",
+    1468,
+    2372,
+    1304,
+    98,
+    165,
+    913,
+    338
+   ],
+   [
+    "gazebo",
+    1008,
+    2461,
+    734,
+    240,
+    275,
+    576,
+    338
+   ],
+   [
+    "pos-sar",
+    1321,
+    1957,
+    986,
+    298,
+    336,
+    0,
+    0
+   ],
+   [
+    "warung-seafood-1",
+    569,
+    140,
+    255,
+    549,
+    315,
+    300,
+    0
+   ],
+   [
+    "warung-seafood-2",
+    568,
+    754,
+    254,
+    554,
+    315,
+    851,
+    0
+   ],
+   [
+    "warung-seafood-3",
+    539,
+    1650,
+    233,
+    574,
+    307,
+    0,
+    338
+   ],
+   [
+    "warung-seafood-4",
+    545,
+    2268,
+    231,
+    549,
+    315,
+    1407,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/jogja-parangtritis/oklusi.webp"
+ },
+ "sabang-anoi-itam": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-anoi-itam/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "batu-karang-1",
+    586,
+    1456,
+    537,
+    95,
+    50,
+    350,
+    374
+   ],
+   [
+    "batu-karang-2",
+    767,
+    2488,
+    655,
+    201,
+    113,
+    147,
+    374
+   ],
+   [
+    "benteng-jepang-dilihat-dari-luar",
+    1280,
+    125,
+    918,
+    666,
+    363,
+    204,
+    0
+   ],
+   [
+    "meriam-tua",
+    1195,
+    885,
+    1075,
+    145,
+    121,
+    0,
+    374
+   ],
+   [
+    "pohon-1",
+    1053,
+    1385,
+    714,
+    217,
+    340,
+    872,
+    0
+   ],
+   [
+    "pohon-2",
+    1201,
+    2525,
+    830,
+    202,
+    372,
+    0,
+    0
+   ],
+   [
+    "pondok-pantai",
+    731,
+    2112,
+    435,
+    392,
+    297,
+    1627,
+    0
+   ],
+   [
+    "warung-rujak-kelapa",
+    1698,
+    1602,
+    1360,
+    534,
+    339,
+    1091,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-anoi-itam/oklusi.webp"
+ },
+ "jogja-borobudur": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2400
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 352
+   },
+   {
+    "src": "assets/dunia/jogja-borobudur/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 952,
+    "h": 352
+   }
+  ],
+  "occ": [
+   [
+    "candi-borobudur-dilihat-dari-taman",
+    345,
+    1025,
+    28,
+    967,
+    318,
+    0,
+    539
+   ],
+   [
+    "kios-suvenir-1",
+    1880,
+    2048,
+    1472,
+    309,
+    409,
+    660,
+    0
+   ],
+   [
+    "kios-suvenir-2",
+    1876,
+    2630,
+    1478,
+    323,
+    399,
+    971,
+    0
+   ],
+   [
+    "museum-karmawibhangga",
+    1734,
+    91,
+    1198,
+    658,
+    537,
+    0,
+    0
+   ],
+   [
+    "pohon-1",
+    1055,
+    1096,
+    815,
+    155,
+    241,
+    969,
+    539
+   ],
+   [
+    "pohon-2",
+    1064,
+    1651,
+    846,
+    147,
+    219,
+    1126,
+    539
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/jogja-borobudur/oklusi.webp"
  }
 };

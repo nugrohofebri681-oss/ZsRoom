@@ -1,0 +1,13 @@
+{
+ "ringkasan": "Pertahankan larangan akses di balik pagar kawah. Tangga pada lukisan berakhir di sekitar y1900. Perpanjang koridor tangga, geser area plaza ke kaki tangga, lalu pindahkan titik interaksi tangga dan tambatan agar karakter tetap berada di permukaan pijakan.",
+ "status": "usulan integrasi",
+ "unit": "u",
+ "pengukuran": {
+   "pagarKawahY": [530,585],
+   "atasTanggaY": 650,
+   "kakiTanggaY": 1910,
+   "tapakWarung": [1651,1975,373,54],
+   "tapakBatu": [502,1505,167,83],
+   "titikTanggaUsulan":[1280,1905],"tambatanUsulan":[940,1990]
+ }
+}

@@ -1,0 +1,213 @@
+{
+  "ukuranDunia": [
+    2400,
+    1800
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.733,
+      "source": {
+        "file": "sabang-balohan-c0r0.png",
+        "original": "exec-4f3e4ecd-66b4-4ee7-8b8a-f1377438e5dd.png",
+        "sha256": "25b0ad8605b28976a6b212910666019433e8d0999ce4116a0a8573ef650e53b8"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 864,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.649,
+      "source": {
+        "file": "sabang-balohan-c1r0.png",
+        "original": "exec-06e9974e-2054-4fea-8ab2-b23c27093047.png",
+        "sha256": "7c72e06b1090422e7eaf3a81253a425676fee70d6d9385757498e2d7aa40c6e8"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 776,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.287,
+      "source": {
+        "file": "sabang-balohan-c0r1.png",
+        "original": "exec-199d228f-e982-4f23-946a-40a36909bb20.png",
+        "sha256": "6bf83102dbf07961a3754bef0fa322586821403ae2779df75fe76b95351978aa"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 864,
+      "y": 776,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.553,
+      "source": {
+        "file": "sabang-balohan-c1r1.png",
+        "original": "exec-4cbd504f-51e0-4809-9664-7f2c633cb7e2.png",
+        "sha256": "7d46373e9eb873875f6cf2c08bffa850885e3450bb21e32a8b0638e5ba78aedf",
+        "patch": "harbor matte/detail"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        864,
+        0
+      ],
+      "overlap": 672,
+      "meanRGB": 59.38,
+      "p90RGB": 144.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        864,
+        776
+      ],
+      "overlap": 672,
+      "meanRGB": 67.1,
+      "p90RGB": 145.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        776
+      ],
+      "overlap": 248,
+      "meanRGB": 75.44,
+      "p90RGB": 155.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "sabang-balohan-c1r1.png",
+      "original": "exec-4cbd504f-51e0-4809-9664-7f2c633cb7e2.png",
+      "sha256": "7d46373e9eb873875f6cf2c08bffa850885e3450bb21e32a8b0638e5ba78aedf",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-top-repair.png",
+      "original": "exec-59706362-6eba-4bf1-bbd8-6d046ad65ad0.png",
+      "sha256": "f95a5476401797cbc59306e7c18856c01031861f05a98e4429cb2f7e1eb5a55e",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-water-clean.png",
+      "original": "exec-38ad2be6-fa9f-4355-8b3b-1565ba8e916c.png",
+      "sha256": "c2fbed047b17f6c7374b76d50837a2a33be0e234d50e5a929809261392cc03f3",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-ground-repair.png",
+      "original": "exec-44ca1917-53be-4548-9d1e-3b9860a9f18c.png",
+      "sha256": "35f7468e2f476a27c81ae666001db9be8ff1eea0fdb55a179cde7327ea8504ed",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-apron-west2.png",
+      "original": "exec-5299f6c7-fd12-4498-95ce-e1d2945d84c1.png",
+      "sha256": "e5ab568235d947847414f49612997367e9c206c7e21d563acc494b2c6f55ac68",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-apron-east.png",
+      "original": "exec-5396226f-cde6-461d-9f5f-feab8cdec4e0.png",
+      "sha256": "0177d0eec2a40269369038461f6f6ac9439aede7ac3eebd4119795252f9a34a2",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-sign.png",
+      "original": "exec-32080e50-2a44-4421-844a-e9c104c59796.png",
+      "sha256": "c43770420f17f108f5fb7439852ec6aeaf13e8e61611f59fccfb7c4b794ecf85",
+      "patch": "harbor matte/detail"
+    },
+    {
+      "file": "sabang-balohan-harbor-clean-pass.png",
+      "original": "exec-e80b8c4a-183d-42b8-b69f-14833e46ac7b.png",
+      "sha256": "9270570f6f713d99f4ef65e4fd3326bcf60f9e4475f54676a824d2cbec3f38ac",
+      "patch": {
+        "art": "sabang-balohan-harbor-clean-pass",
+        "at": [
+          864,
+          0
+        ],
+        "edge": 7,
+        "mask": [
+          [
+            431,
+            0
+          ],
+          [
+            694,
+            0
+          ],
+          [
+            702,
+            43
+          ],
+          [
+            664,
+            85
+          ],
+          [
+            621,
+            114
+          ],
+          [
+            626,
+            177
+          ],
+          [
+            573,
+            242
+          ],
+          [
+            518,
+            277
+          ],
+          [
+            465,
+            244
+          ],
+          [
+            453,
+            203
+          ],
+          [
+            444,
+            137
+          ],
+          [
+            440,
+            89
+          ],
+          [
+            429,
+            51
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -33,7 +33,7 @@ TILE = 1024
 
 def zona_dunia(zona):
     """world size of a zone from dunia/data/zona-wave1/2/3.js (the contract is the data)"""
-    src = ''.join(open(os.path.join(ROOT, 'dunia/data', f), encoding='utf8').read() for f in ('zona-wave1.js', 'zona-wave2.js', 'zona-wave3.js'))
+    src = ''.join(open(os.path.join(ROOT, 'dunia/data', f), encoding='utf8').read() for f in ('zona-wave1.js', 'zona-wave2.js', 'zona-wave3.js', 'zona-wave4.js'))
     m = re.search(r"'%s':\s*\{\s*world:\s*\{\s*w:\s*(\d+),\s*h:\s*(\d+)" % re.escape(zona), src)
     if not m: sys.exit('zona tidak ada di zona-wave1/2/3.js: ' + zona)
     return int(m.group(1)), int(m.group(2))

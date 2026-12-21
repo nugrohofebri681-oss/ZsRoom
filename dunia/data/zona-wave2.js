@@ -258,8 +258,10 @@ Object.assign(ZDUNIA_ZONA, {
     exits: [
       { id: 'malioboro', name: 'Andong ke Malioboro', verb: 'Naik', x: 1450, y: 140, w: 300, h: 60, to: 'jogja-malioboro', entry: 'selatan', via: 'andong' },
       { id: 'kotagede', name: 'Becak ke Kotagede', verb: 'Pergi', x: 3100, y: 600, w: 100, h: 200, to: 'jogja-kotagede', via: 'andong' },
+      // Wave 4: the road south to Parangtritis leaves from the south edge of the Taman Sari plaza
+      { id: 'parangtritis', name: 'Jalan ke Parangtritis', verb: 'Pergi', x: 1480, y: 2870, w: 500, h: 50, to: 'jogja-parangtritis', entry: 'utara', via: 'motor' },
     ],
-    entries: { utara: { x: 1600, y: 280, dir: 'down' }, timur: { x: 3000, y: 700, dir: 'left' } },  // timur = arriving from Kotagede (wave 3)
+    entries: { utara: { x: 1600, y: 280, dir: 'down' }, timur: { x: 3000, y: 700, dir: 'left' }, selatan: { x: 1720, y: 2830, dir: 'up' } },  // timur = arriving from Kotagede (wave 3), selatan = from Parangtritis (wave 4)
     npcs: [
       { id: 'abdi', name: 'Abdi dalem', warna: '#3a4a6a', route: [[1900, 1700], [2900, 1700]], speed: 22,
         lines: ['Monggo, Mbak. Pelan-pelan nggih, ikuti jalur tamu.', 'Gamelan ini dimainkan setiap pagi untuk tamu.'] },
@@ -490,10 +492,10 @@ Object.assign(ZDUNIA_ZONA, {
     ],
     exits: [
       { id: 'cemoro', name: 'Jeep ke Cemoro Lawang', verb: 'Naik', x: 1050, y: 2260, w: 300, h: 90, to: 'bromo-cemoro-lawang', entry: 'jeep', via: 'jeep' },
-      { id: 'kawah', name: 'Jalan ke tangga kawah', verb: 'Pergi', x: 3200, y: 480, w: 300, h: 90, to: 'bromo-kawah', via: 'jalan' },
+      { id: 'kawah', name: 'Jalan ke tangga kawah', verb: 'Pergi', x: 3200, y: 480, w: 300, h: 90, to: 'bromo-kawah', entry: 'bawah', via: 'jalan' },
       { id: 'savana', name: 'Jeep ke Savana', verb: 'Pergi', x: 1450, y: 2260, w: 300, h: 90, to: 'bromo-savana', via: 'jeep' },
     ],
-    entries: { jeep: { x: 1250, y: 2120, dir: 'up' } },
+    entries: { jeep: { x: 1250, y: 2120, dir: 'up' }, kawah: { x: 3350, y: 760, dir: 'down' } },  // kawah = walking down from the crater path (wave 4)
     npcs: [
       { id: 'sopir', name: 'Pak Sopir Jeep', warna: '#5a5a4a', route: [[300, 2050], [1000, 2050]], speed: 30,
         lines: ['Jam sembilan kita lanjut ke Savana, ya, Mbak. Puas-puasin foto dulu.'] },

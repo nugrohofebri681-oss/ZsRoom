@@ -70,9 +70,9 @@ Object.assign(ZDUNIA_ZONA, {
     exits: [
       { id: 'sanur', name: 'Motor ke Sanur', verb: 'Pergi', x: 1460, y: 1950, w: 220, h: 50, to: 'bali-sanur', entry: 'timur', via: 'motor' },
       { id: 'tegallalang', name: 'Pematang ke Tegallalang', verb: 'Pergi', x: 2400, y: 200, w: 90, h: 50, to: 'bali-tegallalang', entry: 'bawah', via: 'jalan' },
-      { id: 'bedugul', name: 'Jalan ke Bedugul', verb: 'Pergi', x: 2740, y: 880, w: 60, h: 200, to: 'bali-bedugul', via: 'motor' },
+      { id: 'bedugul', name: 'Jalan ke Bedugul', verb: 'Pergi', x: 2740, y: 880, w: 60, h: 200, to: 'bali-bedugul', entry: 'parkir', via: 'motor' },
     ],
-    entries: { parkir: { x: 1300, y: 1760, dir: 'up' }, sawah: { x: 2490, y: 340, dir: 'down' } },
+    entries: { parkir: { x: 1300, y: 1760, dir: 'up' }, sawah: { x: 2490, y: 340, dir: 'down' }, timur: { x: 2650, y: 950, dir: 'left' } },  // timur = arriving from Bedugul (wave 4)
     npcs: [
       { id: 'petani', name: 'Pak Made (subak)', warna: '#6a7a4a', route: [[700, 960], [1500, 960]], speed: 24,
         lines: ['Air subak dibagi adil, Gek. Pintu pertama dulu, baru yang kedua dan ketiga.', 'Kalau urutannya salah, petak ujung kering.'] },
@@ -196,9 +196,9 @@ Object.assign(ZDUNIA_ZONA, {
     exits: [
       { id: 'sanur', name: 'Motor ke Sanur', verb: 'Pergi', x: 2940, y: 1600, w: 60, h: 160, to: 'bali-sanur', entry: 'barat', via: 'motor' },
       { id: 'gwk', name: 'Taksi ke GWK', verb: 'Pergi', x: 1300, y: 1940, w: 400, h: 60, to: 'bali-gwk', entry: 'papan', via: 'motor' },
-      { id: 'tanah-lot', name: 'Jalan ke Tanah Lot', verb: 'Pergi', x: 0, y: 1600, w: 60, h: 160, to: 'bali-tanah-lot', via: 'motor' },
+      { id: 'tanah-lot', name: 'Jalan ke Tanah Lot', verb: 'Pergi', x: 0, y: 1600, w: 60, h: 160, to: 'bali-tanah-lot', entry: 'parkir', via: 'motor' },
     ],
-    entries: { parkir: { x: 1500, y: 1880, dir: 'up' }, timur: { x: 2860, y: 1680, dir: 'left' } },
+    entries: { parkir: { x: 1500, y: 1880, dir: 'up' }, timur: { x: 2860, y: 1680, dir: 'left' }, barat: { x: 150, y: 1680, dir: 'right' } },  // barat = arriving from Tanah Lot (wave 4)
     npcs: [
       { id: 'peselancar', name: 'Bli Gede (selancar)', warna: '#4a7a8a', route: [[400, 900], [1300, 900]], speed: 30,
         lines: ['Belajar selancar mulai dari ombak kecil dulu, Gek. Jangan langsung ke tengah.'] },
@@ -501,7 +501,7 @@ Object.assign(ZDUNIA_ZONA, {
     exits: [
       { id: 'balohan', name: 'Ojek ke Pelabuhan Balohan', verb: 'Pergi', x: 2740, y: 920, w: 60, h: 160, to: 'sabang-balohan', entry: 'parkir', via: 'motor' },
       { id: 'iboih', name: 'Motor ke Iboih', verb: 'Pergi', x: 0, y: 920, w: 60, h: 160, to: 'sabang-iboih', entry: 'jalan', via: 'motor' },
-      { id: 'anoi', name: 'Jalan ke Anoi Itam', verb: 'Pergi', x: 1200, y: 1940, w: 400, h: 60, to: 'sabang-anoi-itam', via: 'motor' },
+      { id: 'anoi', name: 'Jalan ke Anoi Itam', verb: 'Pergi', x: 1200, y: 1940, w: 400, h: 60, to: 'sabang-anoi-itam', entry: 'barat', via: 'motor' },
     ],
     entries: { pelabuhan: { x: 2660, y: 1000, dir: 'left' }, barat: { x: 140, y: 1000, dir: 'right' }, selatan: { x: 1400, y: 1880, dir: 'up' } },
     npcs: [

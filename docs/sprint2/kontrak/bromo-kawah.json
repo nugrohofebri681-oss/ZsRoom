@@ -1,0 +1,275 @@
+{
+ "zona": "bromo-kawah",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 2400,
+  "h": 2400
+ },
+ "kanvasLatar": {
+  "w": 2400,
+  "h": 2400,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bromo-kawah/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bromo-kawah-zila-1u1px.png",
+  "posisiReferensi": [
+   1200,
+   2180
+  ]
+ },
+ "walk": [
+  [
+   300,
+   520,
+   1800,
+   180
+  ],
+  [
+   1050,
+   700,
+   300,
+   720
+  ],
+  [
+   400,
+   1400,
+   1600,
+   520
+  ],
+  [
+   100,
+   1900,
+   2200,
+   400
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "kawah-bromo-dilihat-dari-balik-pagar",
+   "label": "Kawah Bromo (dilihat dari balik pagar)",
+   "jejak": [
+    300,
+    80,
+    1800,
+    400
+   ],
+   "base": 480,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-bibir-kawah",
+   "label": "Pagar bibir kawah",
+   "jejak": [
+    300,
+    505,
+    1800,
+    20
+   ],
+   "base": 525,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu",
+   "label": "Batu",
+   "jejak": [
+    700,
+    1550,
+    200,
+    80
+   ],
+   "base": 1630,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-tenda",
+   "label": "Warung tenda",
+   "jejak": [
+    1700,
+    1950,
+    350,
+    90
+   ],
+   "base": 2040,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "kawah",
+   "nama": "Bibir kawah (di balik pagar)",
+   "verb": "Lihat",
+   "rect": [
+    700,
+    530,
+    1000,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "tangga",
+   "nama": "Tangga kawah",
+   "verb": "Lihat",
+   "rect": [
+    1080,
+    1340,
+    240,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "poten",
+   "nama": "Pura Luhur Poten (dari jauh)",
+   "verb": "Lihat",
+   "rect": [
+    1500,
+    1420,
+    400,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "kuda",
+   "nama": "Tambatan kuda",
+   "verb": "Lihat",
+   "rect": [
+    300,
+    2050,
+    300,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung tenda",
+   "verb": "Mampir",
+   "rect": [
+    1700,
+    2045,
+    350,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "pasir",
+   "nama": "Turun ke Lautan Pasir",
+   "rect": [
+    1000,
+    2340,
+    400,
+    60
+   ],
+   "ke": "bromo-lautan-pasir",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "bawah": {
+   "x": 1200,
+   "y": 2180,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "kuda",
+   "nama": "Pak Sutar (kuda)",
+   "rute": [
+    [
+     500,
+     1750
+    ],
+    [
+     1000,
+     1750
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warga",
+   "nama": "Bu Darmi (warung)",
+   "rute": [
+    [
+     1500,
+     2200
+    ],
+    [
+     2100,
+     2200
+    ]
+   ],
+   "kecepatan": 20,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "kawah-bromo-dilihat-dari-balik-pagar",
+    "base": 480
+   },
+   {
+    "id": "batu",
+    "base": 1630
+   },
+   {
+    "id": "warung-tenda",
+    "base": 2040
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bromo-kawah/latar.png",
+  "art/dunia/bromo-kawah/oklusi/<id>.png",
+  "art/dunia/bromo-kawah/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bromo-kawah/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

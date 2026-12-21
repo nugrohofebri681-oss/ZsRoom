@@ -34,8 +34,8 @@ Urutan ini dipilih dari dua hal: konektivitas regional, lalu aset lama yang bisa
 
 `bali-tanah-lot`, `bali-bedugul`, `jogja-parangtritis`, `jogja-borobudur` (opsional; Magelang, bukan DIY), `sabang-anoi-itam`, `sabang-gua-sarang`, `bromo-kawah`.
 
-- Exit ke zona-zona ini tetap menjawab "nanti" (contoh: Ubud `bedugul`, Kuta `tanah-lot`, Kota Sabang `anoi`).
-- `bromo-kawah` sengaja tetap riset: `test-dunia` D5 memakai exit `kawah` sebagai bukti exit ke zona riset.
+- Sudah disiapkan sebagai blockout di `KONTRAK_ZONA_WAVE4.md`. Exit Ubud `bedugul`, Kuta `tanah-lot`, Kota Sabang `anoi` dan Lautan Pasir `kawah` sekarang sampai di zona tujuan.
+- D5 tidak lagi memakai exit `kawah` sebagai bukti zona riset; jawaban "nanti" untuk tujuan tanpa data diuji lewat `ZDunia.go`.
 
 ## Status saat ini
 

@@ -24,10 +24,12 @@ const frames = (p, n = 2) => p.evaluate(n => new Promise(r => { let k = 0; const
 const settle = (p, z) => p.waitForFunction(z => currentMap === z && !document.querySelector('.zdFade'), z, { timeout: 8000 }).then(() => frames(p, 4));
 const ZONES = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih', 'bromo-penanjakan', 'bromo-cemoro-lawang',
   'bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir',
-  'bali-ubud', 'bali-tegallalang', 'bali-kuta', 'jogja-kotagede', 'jogja-merapi', 'bromo-savana', 'sabang-balohan', 'sabang-kota'];
+  'bali-ubud', 'bali-tegallalang', 'bali-kuta', 'jogja-kotagede', 'jogja-merapi', 'bromo-savana', 'sabang-balohan', 'sabang-kota',
+  'bali-tanah-lot', 'bali-bedugul', 'jogja-parangtritis', 'jogja-borobudur', 'sabang-anoi-itam', 'sabang-gua-sarang', 'bromo-kawah'];
 const TARGET = { 'bali-gwk': [16, 24], 'jogja-malioboro': [22, 32], 'jogja-beringharjo': [12, 18], 'sabang-iboih': [10, 16], 'bromo-penanjakan': [10, 16], 'bromo-cemoro-lawang': [10, 16],
   'bali-sanur': [9, 16], 'bali-uluwatu': [14, 20], 'bali-pandawa': [8, 14], 'jogja-keraton': [10, 16], 'jogja-prambanan': [10, 16], 'sabang-rubiah': [7, 13], 'sabang-km0': [6, 12], 'bromo-lautan-pasir': [7, 13],
-  'bali-ubud': [8, 14], 'bali-tegallalang': [6, 11], 'bali-kuta': [10, 16], 'jogja-kotagede': [8, 13], 'jogja-merapi': [5, 10], 'bromo-savana': [6, 11], 'sabang-balohan': [7, 12], 'sabang-kota': [8, 13] };
+  'bali-ubud': [8, 14], 'bali-tegallalang': [6, 11], 'bali-kuta': [10, 16], 'jogja-kotagede': [8, 13], 'jogja-merapi': [5, 10], 'bromo-savana': [6, 11], 'sabang-balohan': [7, 12], 'sabang-kota': [8, 13],
+  'bali-tanah-lot': [7, 13], 'bali-bedugul': [7, 13], 'jogja-parangtritis': [5, 10], 'jogja-borobudur': [6, 12], 'sabang-anoi-itam': [5, 10], 'sabang-gua-sarang': [4, 9], 'bromo-kawah': [5, 10] };
 const ROWS = { down: [220, 60, 60], left: [60, 200, 60], right: [60, 90, 230], up: [230, 210, 40], pose: [200, 60, 200] };
 
 function fixtureAtlas(rupa, bad) {

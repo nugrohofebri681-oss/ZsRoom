@@ -211,6 +211,8 @@ const ZDUNIA_ZONA = {
     exits: [
       { id: 'pasar', name: 'Pasar Beringharjo', verb: 'Masuk', x: 1300, y: 2236, w: 180, h: 50, to: 'jogja-beringharjo', entry: 'pintu', via: 'masuk' },
       { id: 'stasiun', name: 'Stasiun Tugu · atlas Jogja', verb: 'Pergi', x: 1150, y: 60, w: 300, h: 80, to: 'atlas', via: 'jalan' },
+      // Wave 4: the Borobudur side trip (Magelang) leaves from the north end of the west pavement
+      { id: 'borobudur', name: 'Bus wisata ke Borobudur', verb: 'Pergi', x: 300, y: 160, w: 300, h: 50, to: 'jogja-borobudur', entry: 'parkir' },
       { id: 'keraton', name: 'Arah Keraton', verb: 'Pergi', x: 1300, y: 4100, w: 180, h: 120, to: 'jogja-keraton', entry: 'utara', via: 'andong' },
     ],
     entries: { utara: { x: 450, y: 260, dir: 'down' }, pasar: { x: 1390, y: 2320, dir: 'down' }, selatan: { x: 1390, y: 4000, dir: 'up' } },

@@ -8,7 +8,8 @@
 // D4  travel loop with real input: room -> travel menu -> Atlas -> Bali -> GWK, walk with the keyboard (collision stops at
 //     the pond), parking exit opens the Bali atlas, "Pulang ke kamar" returns to the room
 // D5  zone links: Malioboro -> Beringharjo door -> walk out -> back on Malioboro at the market door; Cemoro Lawang
-//     jeep -> Penanjakan -> jeep back; an exit to a zone still in research answers in Zila's voice and stays
+//     jeep -> Penanjakan -> jeep back; Lautan Pasir -> crater path (wave 4); a destination without data answers in
+//     Zila's voice and stays
 // D6  every POI answers (dialogue), is remembered, the HUD steps count; reload starts in the room with progress kept
 // D7  inside a zone the travel button opens the region atlas (no crash on unknown map); the old menu never lists zones
 // D8  NPCs walk their routes and stop to talk
@@ -18,6 +19,7 @@
 // D10 no page errors / failed requests anywhere
 // D11 normal travel through every exit between two playable HD zones lands on the target entry
 // D12 the Ubud "Atur" POI plays the legacy three-gate subak puzzle and stores the shared Ubud stamp
+// D13 after Wave 4 no exit and no atlas link answers "nanti": every one reaches a playable zone
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
@@ -27,7 +29,9 @@ const WAVE1 = ['bali-gwk', 'jogja-malioboro', 'jogja-beringharjo', 'sabang-iboih
 const WAVE2 = ['bali-sanur', 'bali-uluwatu', 'bali-pandawa', 'jogja-keraton', 'jogja-prambanan', 'sabang-rubiah', 'sabang-km0', 'bromo-lautan-pasir'];
 // Wave 3 blockouts (docs/sprint2/KONTRAK_ZONA_WAVE3.md): same D3 / D6 / D11 checks
 const WAVE3 = ['bali-ubud', 'bali-tegallalang', 'bali-kuta', 'jogja-kotagede', 'jogja-merapi', 'bromo-savana', 'sabang-balohan', 'sabang-kota'];
-const WAVE = WAVE1.concat(WAVE2, WAVE3);
+// Wave 4 blockouts (docs/sprint2/KONTRAK_ZONA_WAVE4.md), the last regional wave: same D3 / D6 / D11 checks
+const WAVE4 = ['bali-tanah-lot', 'bali-bedugul', 'jogja-parangtritis', 'jogja-borobudur', 'sabang-anoi-itam', 'sabang-gua-sarang', 'bromo-kawah'];
+const WAVE = WAVE1.concat(WAVE2, WAVE3, WAVE4);
 async function ready(p, extra = '') {
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZDunia !== 'undefined' && typeof ZUI === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(700);
@@ -95,7 +99,7 @@ const PLAN = (zone, from) => {
     const exitBad = Object.entries(ZDunia.zones).flatMap(([k, z]) => (z.exits || []).filter(e => !['atlas', 'rumah'].includes(e.to) && !A.zones[e.to]).map(e => k + '->' + e.to));
     const hubs = Object.values(A.regions).every(r => A.zones[r.hub]);
     return { total: out.length, per, interior: zs.length - out.length, bad, exitBad, hubs, playable: W.map(z => ZDunia.playable(z)) }; }, WAVE);
-  ok('D2 atlas 28 kawasan, tautan valid, wave 1–3 playable (22 zona HD)', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
+  ok('D2 atlas 28 kawasan, tautan valid, wave 1–4 playable (22 zona HD + 7 blockout Wave 4)', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
 
   await p.evaluate(src => { window.PLAN_ = eval('(' + src + ')'); }, PLAN.toString());
   // D3 reachability per zone
@@ -158,11 +162,15 @@ const PLAN = (zone, from) => {
   await settle(p, 'bromo-cemoro-lawang'); const jeep = await p.evaluate(() => [P.x, P.y]);
   await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-cemoro-lawang', 'exits', 'pasir')); await frames(p, 3); await p.keyboard.press('KeyE');
   await settle(p, 'bromo-lautan-pasir'); const pasir = await p.evaluate(() => [P.x, P.y]);
-  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-lautan-pasir', 'exits', 'kawah')); await frames(p, 3); await p.keyboard.press('KeyE'); await frames(p, 3);
+  // Wave 4 made the crater path playable: the Lautan Pasir `kawah` exit now walks up to its `bawah` entry. The "nanti"
+  // answer for a destination without data (old saves, future content) stays guarded through ZDunia.go
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; }, at('bromo-lautan-pasir', 'exits', 'kawah')); await frames(p, 3); await p.keyboard.press('KeyE');
+  await settle(p, 'bromo-kawah'); const kawah = await p.evaluate(() => [P.x, P.y]);
+  await p.evaluate(() => ZDunia.go({ id: 'uji', to: 'zona-belum-ada', via: 'jalan' })); await frames(p, 3);
   const later = await p.evaluate(() => ({ map: currentMap, line: dialog ? (dialog[di] || '') + '' : '' }));
   await closeDialog(p);
-  const E = await p.evaluate(() => ({ pintu: ZDunia.zones['jogja-beringharjo'].entries.pintu, pasar: ZDunia.zones['jogja-malioboro'].entries.pasar, jeep: ZDunia.zones['bromo-cemoro-lawang'].entries.jeep, pasir: ZDunia.zones['bromo-lautan-pasir'].entries.jeep }));
-  ok('D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, zona riset menjawab', inPos[0] === E.pintu.x && inPos[1] === E.pintu.y && back[0] === E.pasar.x && back[1] === E.pasar.y && jeep[0] === E.jeep.x && jeep[1] === E.jeep.y && pasir[0] === E.pasir.x && pasir[1] === E.pasir.y && later.map === 'bromo-lautan-pasir' && /nanti/.test(later.line), { inPos, back, jeep, pasir, later, E });
+  const E = await p.evaluate(() => ({ pintu: ZDunia.zones['jogja-beringharjo'].entries.pintu, pasar: ZDunia.zones['jogja-malioboro'].entries.pasar, jeep: ZDunia.zones['bromo-cemoro-lawang'].entries.jeep, pasir: ZDunia.zones['bromo-lautan-pasir'].entries.jeep, kawah: ZDunia.zones['bromo-kawah'].entries.bawah }));
+  ok('D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, jalan ke kawah (Wave 4), tujuan tanpa data menjawab', inPos[0] === E.pintu.x && inPos[1] === E.pintu.y && back[0] === E.pasar.x && back[1] === E.pasar.y && jeep[0] === E.jeep.x && jeep[1] === E.jeep.y && pasir[0] === E.pasir.x && pasir[1] === E.pasir.y && kawah[0] === E.kawah.x && kawah[1] === E.kawah.y && later.map === 'bromo-kawah' && /nanti/.test(later.line), { inPos, back, jeep, pasir, kawah, later, E });
 
   // D6 POIs + save + reload
   const d6 = {}, scenes = {}, d6gagal = {};
@@ -221,7 +229,17 @@ const PLAN = (zone, from) => {
       if (r.at[0] === r.E[0] && r.at[1] === r.E[1] && r.free) d11.ok.push(z + '>' + e.to); else d11.bad.push(z + ':' + e.id + ' ' + JSON.stringify(r));
     }
   }
-  ok('D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas', d11.bad.length === 0 && d11.ok.length >= 19, { n: d11.ok.length, bad: d11.bad });
+  ok('D11 perjalanan normal: semua exit antar-zona sampai di entry tujuan, berdiri bebas', d11.bad.length === 0 && d11.ok.length >= 52, { n: d11.ok.length, bad: d11.bad });
+
+  // D13 Wave 4 is the last regional wave of Sprint 2: no exit in any zone and no atlas link answers "nanti" any more;
+  //     every exit goes to the atlas, home, or a zone with data that is playable in review
+  const d13 = await p.evaluate(W => {
+    const out = { exit: [], atlas: [] }, A = ZDunia.A.zones;
+    for (const z of W) for (const e of ZDunia.zones[z].exits) if (e.to !== 'atlas' && e.to !== 'rumah' && !ZDunia.playable(e.to)) out.exit.push(z + ':' + e.id + '>' + e.to);
+    for (const [id, a] of Object.entries(A)) { if (!ZDunia.playable(id)) out.atlas.push(id); (a.ke || []).forEach(k => { if (!ZDunia.playable(k)) out.atlas.push(id + '>' + k); }); }
+    return out;
+  }, WAVE);
+  ok('D13 tidak ada lagi pintu "nanti": semua exit dan tautan atlas menuju zona yang bisa dijelajah', !d13.exit.length && !d13.atlas.length, d13);
 
   // D12 Ubud "Atur" plays the real legacy three-gate subak puzzle (bali.html activity 'ubud'): legacy art, three gates that
   //     cycle Tutup / Kecil / Sedang, a wrong setting keeps the puzzle open, small-medium-small solves it and writes the

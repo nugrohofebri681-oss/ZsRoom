@@ -11,7 +11,7 @@
    "atlas": false
   }
  },
- "D2 atlas 28 kawasan, tautan valid, wave 1–3 playable (22 zona HD)": {
+ "D2 atlas 28 kawasan, tautan valid, wave 1–4 playable (22 zona HD + 7 blockout Wave 4)": {
   "pass": true,
   "info": {
    "total": 28,
@@ -26,6 +26,13 @@
    "exitBad": [],
    "hubs": true,
    "playable": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
     true,
     true,
     true,
@@ -66,7 +73,7 @@
   "info": {
    "cells": 20847,
    "spots": 7,
-   "exits": 3,
+   "exits": 4,
    "miss": [],
    "atasTidakTerjangkau": null
   }
@@ -146,7 +153,7 @@
   "info": {
    "cells": 25334,
    "spots": 10,
-   "exits": 2,
+   "exits": 3,
    "miss": [],
    "atasTidakTerjangkau": null
   }
@@ -271,6 +278,76 @@
    "atasTidakTerjangkau": null
   }
  },
+ "D3 jangkauan bali-tanah-lot": {
+  "pass": true,
+  "info": {
+   "cells": 16561,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bali-bedugul": {
+  "pass": true,
+  "info": {
+   "cells": 20678,
+   "spots": 6,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-parangtritis": {
+  "pass": true,
+  "info": {
+   "cells": 24192,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan jogja-borobudur": {
+  "pass": true,
+  "info": {
+   "cells": 23864,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-anoi-itam": {
+  "pass": true,
+  "info": {
+   "cells": 23685,
+   "spots": 5,
+   "exits": 2,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan sabang-gua-sarang": {
+  "pass": true,
+  "info": {
+   "cells": 11284,
+   "spots": 4,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
+ "D3 jangkauan bromo-kawah": {
+  "pass": true,
+  "info": {
+   "cells": 14749,
+   "spots": 5,
+   "exits": 1,
+   "miss": [],
+   "atasTidakTerjangkau": null
+  }
+ },
  "D4 kamar → atlas → GWK → jalan → parkir → pulang": {
   "pass": true,
   "info": {
@@ -290,7 +367,7 @@
    "a3": true
   }
  },
- "D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, zona riset menjawab": {
+ "D5 pintu pasar, jalan keluar, jeep pp, jeep ke Lautan Pasir, jalan ke kawah (Wave 4), tujuan tanpa data menjawab": {
   "pass": true,
   "info": {
    "inPos": [
@@ -310,9 +387,13 @@
     1250,
     2120
    ],
+   "kawah": [
+    1200,
+    2180
+   ],
    "later": {
-    "map": "bromo-lautan-pasir",
-    "line": "Ke Jalur pandang kawah nanti yaa.. jalannya lagi disiapin hehe."
+    "map": "bromo-kawah",
+    "line": "Ke zona-belum-ada nanti yaa.. jalannya lagi disiapin hehe."
    },
    "E": {
     "pintu": {
@@ -333,6 +414,11 @@
     "pasir": {
      "x": 1250,
      "y": 2120,
+     "dir": "up"
+    },
+    "kawah": {
+     "x": 1200,
+     "y": 2180,
      "dir": "up"
     }
    }
@@ -429,6 +515,34 @@
     "sabang-kota": {
      "said": "6/6",
      "steps": "5/5"
+    },
+    "bali-tanah-lot": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "bali-bedugul": {
+     "said": "6/6",
+     "steps": "5/5"
+    },
+    "jogja-parangtritis": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "jogja-borobudur": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "sabang-anoi-itam": {
+     "said": "5/5",
+     "steps": "4/4"
+    },
+    "sabang-gua-sarang": {
+     "said": "4/4",
+     "steps": "3/3"
+    },
+    "bromo-kawah": {
+     "said": "5/5",
+     "steps": "4/4"
     }
    },
    "d6gagal": {},
@@ -445,8 +559,8 @@
    },
    "after": {
     "map": "room",
-    "visited": 22,
-    "poi": 153
+    "visited": 29,
+    "poi": 188
    },
    "savedKeys": [
     "visited",
@@ -472,11 +586,18 @@
    "waiting": true
   }
  },
- "D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas": {
+ "D11 perjalanan normal: semua exit antar-zona sampai di entry tujuan, berdiri bebas": {
   "pass": true,
   "info": {
-   "n": 38,
+   "n": 52,
    "bad": []
+  }
+ },
+ "D13 tidak ada lagi pintu \"nanti\": semua exit dan tautan atlas menuju zona yang bisa dijelajah": {
+  "pass": true,
+  "info": {
+   "exit": [],
+   "atlas": []
   }
  },
  "D12 Atur di Ubud memainkan puzzle tiga pintu air legacy: urutan kecil-sedang-kecil, cap Ubud tersimpan": {
@@ -552,21 +673,21 @@
  "D9b performa 4x CPU di zona Wave 2 dan Wave 3 terberat (median < 34 ms)": {
   "pass": true,
   "info": {
-   "bali-sanur": 33.4,
+   "bali-sanur": 33.3,
    "jogja-keraton": 33.3,
-   "jogja-prambanan": 33.3,
-   "bromo-lautan-pasir": 33.3,
+   "jogja-prambanan": 16.7,
+   "bromo-lautan-pasir": 16.7,
    "bali-ubud": 16.7,
    "bali-kuta": 33.3,
-   "sabang-kota": 33.2,
+   "sabang-kota": 16.7,
    "jogja-kotagede": 33.3
   }
  },
  "D9 performa 4x CPU dan potret ponsel": {
   "pass": true,
   "info": {
-   "medianMs": 33.3,
-   "p95Ms": 50,
+   "medianMs": 16.7,
+   "p95Ms": 33.3,
    "cam": {
     "cam": true,
     "camY": 1630,

@@ -1,0 +1,351 @@
+{
+ "zona": "jogja-parangtritis",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 3000,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-parangtritis/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-parangtritis-zila-1u1px.png",
+  "posisiReferensi": [
+   1500,
+   300
+  ]
+ },
+ "walk": [
+  [
+   100,
+   150,
+   2800,
+   1350
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-seafood-1",
+   "label": "Warung seafood",
+   "jejak": [
+    200,
+    420,
+    500,
+    100
+   ],
+   "base": 520,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-seafood-2",
+   "label": "Warung seafood",
+   "jejak": [
+    800,
+    420,
+    500,
+    100
+   ],
+   "base": 520,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-seafood-3",
+   "label": "Warung seafood",
+   "jejak": [
+    1700,
+    420,
+    500,
+    100
+   ],
+   "base": 520,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-seafood-4",
+   "label": "Warung seafood",
+   "jejak": [
+    2300,
+    420,
+    500,
+    100
+   ],
+   "base": 520,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gazebo",
+   "label": "Gazebo",
+   "jejak": [
+    2500,
+    900,
+    200,
+    110
+   ],
+   "base": 1010,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bendera-merah-1",
+   "label": "Bendera merah",
+   "jejak": [
+    600,
+    1440,
+    20,
+    20
+   ],
+   "base": 1460,
+   "tinggiBlockout": 120,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "bendera-merah-2",
+   "label": "Bendera merah",
+   "jejak": [
+    1500,
+    1440,
+    20,
+    20
+   ],
+   "base": 1460,
+   "tinggiBlockout": 120,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "bendera-merah-3",
+   "label": "Bendera merah",
+   "jejak": [
+    2400,
+    1440,
+    20,
+    20
+   ],
+   "base": 1460,
+   "tinggiBlockout": 120,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "pos-sar",
+   "label": "Pos SAR",
+   "jejak": [
+    2000,
+    1180,
+    220,
+    90
+   ],
+   "base": 1270,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "ombak",
+   "nama": "Tepi ombak (jangan berenang)",
+   "verb": "Lihat",
+   "rect": [
+    900,
+    1455,
+    900,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung seafood",
+   "verb": "Mampir",
+   "rect": [
+    800,
+    520,
+    500,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "andong",
+   "nama": "Andong pantai",
+   "verb": "Lihat",
+   "rect": [
+    250,
+    1010,
+    300,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gumuk",
+   "nama": "Gumuk pasir (dari jauh)",
+   "verb": "Lihat",
+   "rect": [
+    100,
+    720,
+    400,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "gazebo",
+   "nama": "Gazebo",
+   "verb": "Lihat",
+   "rect": [
+    2500,
+    1015,
+    200,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "keraton",
+   "nama": "Jalan ke Kota Jogja",
+   "rect": [
+    1300,
+    150,
+    400,
+    50
+   ],
+   "ke": "jogja-keraton",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "utara": {
+   "x": 1500,
+   "y": 300,
+   "dir": "down"
+  }
+ },
+ "npcs": [
+  {
+   "id": "kusir",
+   "nama": "Pak Harjo (andong)",
+   "rute": [
+    [
+     300,
+     1200
+    ],
+    [
+     1200,
+     1200
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "sar",
+   "nama": "Mas Joko (SAR)",
+   "rute": [
+    [
+     1600,
+     1340
+    ],
+    [
+     2700,
+     1340
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-seafood-1",
+    "base": 520
+   },
+   {
+    "id": "warung-seafood-2",
+    "base": 520
+   },
+   {
+    "id": "warung-seafood-3",
+    "base": 520
+   },
+   {
+    "id": "warung-seafood-4",
+    "base": 520
+   },
+   {
+    "id": "gazebo",
+    "base": 1010
+   },
+   {
+    "id": "bendera-merah-1",
+    "base": 1460
+   },
+   {
+    "id": "bendera-merah-2",
+    "base": 1460
+   },
+   {
+    "id": "bendera-merah-3",
+    "base": 1460
+   },
+   {
+    "id": "pos-sar",
+    "base": 1270
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-parangtritis/latar.png",
+  "art/dunia/jogja-parangtritis/oklusi/<id>.png",
+  "art/dunia/jogja-parangtritis/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-parangtritis/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

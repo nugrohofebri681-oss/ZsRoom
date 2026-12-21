@@ -1,0 +1,15 @@
+{
+  "zona": "jogja-kotagede",
+  "basis": "0aaa72cc35029c88188a4a1ea05dac508cb69922",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "gapura-masjid-dilihat-dari-luar": 326,
+    "rumah-joglo": 885,
+    "rumah-kalang": 1207,
+    "los-pasar": 747,
+    "bengkel-perak": 1788,
+    "toko-perak": 1788,
+    "pohon": 878
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "basis":"0aaa72c",
+ "status":"usulan ukur; geometri engine belum diubah",
+ "utama":"Pertahankan lebar jalur publik dan view-only pada gapura. Jejak rute perak mengikuti celah yang dilukis di antara dua usaha.",
+ "lokasi":[
+ {"id":"gapura","depan":[558,345],"mode":"lihat dari publik"},
+ {"id":"joglo","depan":[282,915]},
+ {"id":"kalang","depan":[1900,1248]},
+ {"id":"pasar","depan":[1863,782]},
+ {"id":"perak","depan":[1167,1825]},
+ {"id":"toko-perak","depan":[1749,1826]}],
+ "gangPerakUsulan":{"x":[1450,1548],"y":[1250,1850]},
+ "tetap":["parkir andong","parkir becak","exit Keraton","exit atlas"]
+}

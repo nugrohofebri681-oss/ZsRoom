@@ -26,7 +26,7 @@ Object.assign(ZDUNIA_PERAN, {
 const ACEH = ['aceh-mahasiswi', 'aceh-pemuda', 'keluarga-ibu', 'keluarga-ayah', 'wisatawan-c', 'anak'];
 Object.assign(ZDUNIA_KERAMAIAN, {
   'bali-ubud': [
-    { titik: [[2370, 600, 'down', 'kerja'], [2000, 1000, 'left']], rupa: ['bali-petani'] },                          // a farmer tending the dyke path, one on the village road
+    { titik: [[2540, 560, 'down', 'kerja'], [2000, 1000, 'left']], rupa: ['bali-petani'] },                          // a farmer tending the dyke path above the bridge, one on the village road
     { area: [400, 880, 2000, 180], n: 3, rupa: TURIS.concat('wisatawan-pantai'), kecepatan: [40, 55] },                   // village road
     { titik: [[450, 1330, 'up'], [1150, 1330, 'up']], rupa: ['wisatawan-c', 'keluarga-ayah'] },                           // browsing the stalls
     { titik: [[2100, 1500, 'up']], rupa: ['wisatawan-a'] },                                                                 // cafe guest
@@ -43,19 +43,19 @@ Object.assign(ZDUNIA_KERAMAIAN, {
     { titik: [[1700, 1500, 'down', 'kerja']], rupa: ['bali-peselancar'] },                                                // surf shop
   ],
   'jogja-kotagede': [
-    { titik: [[1100, 1900, 'up', 'kerja'], [1600, 1900, 'up', 'kerja']], rupa: ['jogja-pengrajin-perak'] },                // silversmiths at work
-    { area: [300, 950, 1800, 150], n: 3, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [40, 55] },                       // main street
+    { titik: [[900, 1790, 'up', 'kerja'], [2060, 1790, 'up', 'kerja']], rupa: ['jogja-pengrajin-perak'] },                // silversmiths at work
+    { area: [0, 900, 1400, 150], n: 3, rupa: TURIS.concat('jogja-pelajar'), kecepatan: [40, 55] },                       // main street
     { titik: [[570, 420, 'up']], rupa: ['lansia'] },                                                                        // in the alley, looking at the gate
-    { titik: [[2000, 820, 'down', 'kerja']], rupa: ['jogja-pedagang'] },                                                   // market
+    { titik: [[2250, 800, 'left', 'kerja']], rupa: ['jogja-pedagang'] },                                                   // market
   ],
   'jogja-merapi': [
-    { area: [500, 1880, 2000, 200], n: 3, rupa: TURIS.concat('wisatawan-dingin'), kecepatan: [35, 50] },                   // base camp
+    { area: [800, 1580, 1000, 200], n: 3, rupa: TURIS.concat('wisatawan-dingin'), kecepatan: [35, 50] },                   // base camp
     { titik: [[1450, 800, 'up']], rupa: ['jogja-pelajar'] },                                                                // summit viewpoint
-    { titik: [[600, 1100, 'up']], rupa: ['keluarga-ayah'] },                                                               // at the museum path
+    { titik: [[600, 1040, 'up']], rupa: ['keluarga-ayah'] },                                                               // at the museum path
   ],
   'bromo-savana': [
     { area: [400, 500, 2200, 900], n: 4, rupa: ['wisatawan-dingin', 'wisatawan-b', 'keluarga-ibu', 'wisatawan-c', 'anak'], kecepatan: [35, 50] },  // hills
-    { titik: [[1150, 1650, 'left', 'kerja']], rupa: ['bromo-warga'] },                                                       // tent warung
+    { titik: [[1235, 1545, 'left', 'kerja']], rupa: ['bromo-warga'] },                                                       // tent warung
     { titik: [[1500, 1150, 'up']], rupa: ['lansia'] },                                                                      // picnic
   ],
   'sabang-balohan': [
@@ -67,15 +67,15 @@ Object.assign(ZDUNIA_KERAMAIAN, {
   'sabang-kota': [
     { area: [200, 560, 2400, 280], n: 3, rupa: ACEH.concat('lansia'), kecepatan: [40, 55] },                               // waterfront park
     { titik: [[650, 560, 'up'], [2100, 560, 'up']], rupa: ['wisatawan-b', 'wisatawan-a'] },                           // at the railing
-    { area: [300, 1150, 2200, 200], n: 2, rupa: ACEH, kecepatan: [40, 55] },                                              // shop pavement
+    { area: [300, 1560, 1400, 150], n: 2, rupa: ACEH, kecepatan: [40, 55] },                                              // shop pavement
   ],
 });
 
 // Vehicles (KONTRAK_KENDARAAN.md): parked next to the travel exits; reuse the six existing atlases, no new vehicle
 const KENDARAAN3 = {
-  'jogja-kotagede': [{ titik: [[250, 1110, 'right', 'parkir']], rupa: ['andong'] }, { titik: [[2150, 1110, 'left', 'parkir']], rupa: ['becak'] }],
+  'jogja-kotagede': [{ titik: [[300, 1000, 'right', 'parkir']], rupa: ['andong'] }, { titik: [[2250, 1700, 'left', 'parkir']], rupa: ['becak'] }],
   'jogja-merapi': [
-    { titik: [[1000, 2080, 'right', 'parkir'], [1900, 2080, 'left', 'parkir']], rupa: ['jeep'] },
+    { titik: [[850, 1960, 'right', 'parkir'], [2150, 1960, 'left', 'parkir']], rupa: ['jeep'] },
     { rute: [[1450, 1750], [1450, 860]], rupa: ['jeep'], kecepatan: 80, jeda: 5 },                                         // a jeep climbing the track
   ],
   'bromo-savana': [{ titik: [[1250, 1820, 'right', 'parkir']], rupa: ['jeep'] }, { titik: [[2500, 1500, 'left']], rupa: ['kuda'] }],

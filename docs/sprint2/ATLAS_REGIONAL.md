@@ -190,14 +190,14 @@ Totalnya 28 kawasan eksplorasi: Bali 9, Jogja dan sekitarnya 7, Sabang 7, Bromo 
 | `sabang-km0` | ✔ | ✔ | #227/#237 final terpasang | seni review | ✔ | belum |
 | `bromo-lautan-pasir` | ✔ | ✔ | #229 revisi terpasang (pasir dilukis ulang, ketajaman 4,6) | seni review | ✔ | belum |
 | **Gelombang 3** (`KONTRAK_ZONA_WAVE3.md`, prioritas konektivitas) | | | | | | |
-| `bali-ubud` | ✔ | ✔ bisa dijelajah | issue produksi Codex | blockout (review) | ✔ D3/D6/D11, N1–N3 | belum |
-| `bali-kuta` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `jogja-kotagede` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `bromo-savana` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `jogja-merapi` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `sabang-balohan` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `sabang-kota` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
-| `bali-tegallalang` | ✔ | ✔ | issue produksi Codex | blockout (review) | ✔ | belum |
+| `bali-ubud` | ✔ | ✔ bisa dijelajah | #251 final terpasang; jembatan & pematang dijiplak; pintu air = puzzle subak legacy (D12) | seni review | ✔ D3/D6/D9b/D11/D12, N1–N3 | belum |
+| `bali-kuta` | ✔ | ✔ | #253 final terpasang; footprint toko & rak selancar dari lukisan | seni review | ✔ | belum |
+| `jogja-kotagede` | ✔ | ✔ | #256 final terpasang; gang dijiplak tangan; pengrajin perak (#249) pose kerja | seni review | ✔ | belum |
+| `bromo-savana` | ✔ | ✔ | #250 final terpasang | seni review | ✔ | belum |
+| `jogja-merapi` | ✔ | ✔ | #254 final terpasang; jalur jeep dijiplak, lava gelap bukan lantai | seni review | ✔ | belum |
+| `sabang-balohan` | ✔ | ✔ | #252 final terpasang; dermaga & lajur perahu dari lukisan | seni review | ✔ | belum |
+| `sabang-kota` | ✔ | ✔ | #255 final terpasang; tepi laut & deretan toko dari lukisan | seni review | ✔ | belum |
+| `bali-tegallalang` | ✔ | ✔ | #257 final terpasang; pematang & tangga dijiplak; petani Bali (#248) pose kerja | seni review | ✔ | belum |
 | 7 kawasan lain (Wave 4: Tanah Lot, Bedugul, Parangtritis, Borobudur, Anoi Itam, Gua Sarang, kawah Bromo) | daftar isi dan tautan di atlas | — | — | — | — | — |
 
 Sebuah zona dihitung sebagai kawasan regional baru setelah mencapai tahap `playable` dengan seni HD. Popup saja tidak membuat sebuah zona dihitung.

@@ -46,22 +46,22 @@
  },
  "walk": [
   [
-   1000,
-   200,
-   300,
-   400
+   1020,
+   214,
+   249,
+   377
   ],
   [
-   100,
-   600,
-   2200,
-   800
+   180,
+   591,
+   2220,
+   155
   ],
   [
-   600,
-   1400,
-   1400,
-   360
+   0,
+   746,
+   2400,
+   1054
   ]
  ],
  "lajur": [
@@ -78,12 +78,12 @@
    "id": "kapal-cepat-bersandar",
    "label": "Kapal cepat (bersandar)",
    "jejak": [
-    600,
-    250,
-    380,
-    120
+    430,
+    330,
+    545,
+    100
    ],
-   "base": 370,
+   "base": 430,
    "tinggiBlockout": 160,
    "solid": true,
    "pintu": null
@@ -92,12 +92,12 @@
    "id": "loket-tiket",
    "label": "Loket tiket",
    "jejak": [
-    300,
-    880,
-    300,
-    90
+    309,
+    900,
+    282,
+    60
    ],
-   "base": 970,
+   "base": 960,
    "tinggiBlockout": 190,
    "solid": true,
    "pintu": null
@@ -106,12 +106,12 @@
    "id": "terminal-penumpang",
    "label": "Terminal penumpang",
    "jejak": [
-    1500,
-    860,
-    600,
-    140
+    1509,
+    930,
+    591,
+    65
    ],
-   "base": 1000,
+   "base": 995,
    "tinggiBlockout": 260,
    "solid": true,
    "pintu": 1800
@@ -120,12 +120,12 @@
    "id": "warung-kopi",
    "label": "Warung kopi",
    "jejak": [
-    300,
-    1200,
-    360,
-    90
+    309,
+    1225,
+    334,
+    60
    ],
-   "base": 1290,
+   "base": 1285,
    "tinggiBlockout": 190,
    "solid": true,
    "pintu": null
@@ -134,12 +134,12 @@
    "id": "bangku-tunggu",
    "label": "Bangku tunggu",
    "jejak": [
-    800,
-    1100,
-    200,
-    40
+    840,
+    1095,
+    120,
+    36
    ],
-   "base": 1140,
+   "base": 1131,
    "tinggiBlockout": 30,
    "solid": true,
    "pintu": null
@@ -151,10 +151,10 @@
    "nama": "Kapal cepat",
    "verb": "Lihat",
    "rect": [
-    1000,
+    1020,
     300,
-    40,
-    120
+    50,
+    140
    ],
    "opsional": false
   },
@@ -163,10 +163,10 @@
    "nama": "Papan selamat datang",
    "verb": "Lihat",
    "rect": [
-    1320,
-    610,
-    220,
-    50
+    1340,
+    595,
+    200,
+    45
    ],
    "opsional": false
   },
@@ -176,9 +176,9 @@
    "verb": "Lihat",
    "rect": [
     320,
-    972,
+    965,
     260,
-    50
+    45
    ],
    "opsional": false
   },
@@ -188,9 +188,9 @@
    "verb": "Lihat",
    "rect": [
     1600,
-    1002,
-    400,
-    50
+    1000,
+    420,
+    45
    ],
    "opsional": false
   },
@@ -199,10 +199,10 @@
    "nama": "Warung kopi",
    "verb": "Mampir",
    "rect": [
-    320,
-    1292,
-    320,
-    50
+    330,
+    1290,
+    300,
+    45
    ],
    "opsional": false
   },
@@ -210,10 +210,10 @@
    "id": "bangku",
    "nama": "Bangku tunggu",
    "rect": [
-    800,
-    1100,
-    200,
-    40
+    830,
+    1090,
+    140,
+    50
    ],
    "opsional": false
   }
@@ -247,9 +247,9 @@
    "id": "kapal",
    "nama": "Kapal ke Banda Aceh",
    "rect": [
-    1000,
+    1020,
     200,
-    300,
+    250,
     40
    ],
    "ke": "atlas",
@@ -326,19 +326,19 @@
   "kandidat": [
    {
     "id": "kapal-cepat-bersandar",
-    "base": 370
+    "base": 430
    },
    {
     "id": "loket-tiket",
-    "base": 970
+    "base": 960
    },
    {
     "id": "terminal-penumpang",
-    "base": 1000
+    "base": 995
    },
    {
     "id": "warung-kopi",
-    "base": 1290
+    "base": 1285
    }
   ]
  },

@@ -241,8 +241,8 @@
      "lansia"
     ],
     "perf": {
-     "median": 16.7,
-     "p95": 16.8
+     "median": 33.3,
+     "p95": 50
     }
    }
   }
@@ -252,11 +252,11 @@
   "digambar": 7,
   "salinan": 12,
   "mb": 23,
-  "frameDenganNpc": 11.5,
-  "frameTanpaNpc": 8.9,
-  "perNpc": 0.37,
-  "median": 16.7,
-  "p95": 16.7,
+  "frameDenganNpc": 22.6,
+  "frameTanpaNpc": 17,
+  "perNpc": 0.8,
+  "median": 33.3,
+  "p95": 33.4,
   "atlasBerbeda": 12
  },
  "N14 kepadatan Malioboro dengan 12 atlas nyata berbeda: 1 salinan per atlas, NPC tergambar dengan frame nyata, A05 4x CPU interval frame median < 34 ms": {
@@ -266,11 +266,11 @@
    "digambar": 7,
    "salinan": 12,
    "mb": 23,
-   "frameDenganNpc": 11.5,
-   "frameTanpaNpc": 8.9,
-   "perNpc": 0.37,
-   "median": 16.7,
-   "p95": 16.7,
+   "frameDenganNpc": 22.6,
+   "frameTanpaNpc": 17,
+   "perNpc": 0.8,
+   "median": 33.3,
+   "p95": 33.4,
    "atlasBerbeda": 12
   }
  },
@@ -280,7 +280,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -296,7 +296,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -312,7 +312,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -328,7 +328,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -344,7 +344,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -360,7 +360,7 @@
     "aset": 11,
     "salinan": 11,
     "mb": 14.9,
-    "heap": 9.5,
+    "heap": 12.1,
     "file": 11
    },
    "kamar": 0,
@@ -380,7 +380,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -396,7 +396,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -412,7 +412,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -428,7 +428,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -444,7 +444,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -460,7 +460,7 @@
      "aset": 11,
      "salinan": 11,
      "mb": 14.9,
-     "heap": 9.5,
+     "heap": 12.1,
      "file": 11
     },
     "kamar": 0,
@@ -477,8 +477,8 @@
   "pass": true,
   "info": {
    "gwk-landscape": {
-    "median": 16.7,
-    "p95": 33.3,
+    "median": 33.3,
+    "p95": 33.4,
     "npc": 20,
     "digambar": 8
    },
@@ -489,10 +489,10 @@
     "digambar": 4
    },
    "malioboro-landscape": {
-    "median": 16.7,
-    "p95": 33.3,
+    "median": 33.3,
+    "p95": 50,
     "npc": 26,
-    "digambar": 5
+    "digambar": 8
    }
   }
  },

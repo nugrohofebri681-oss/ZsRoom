@@ -46,22 +46,22 @@
  },
  "walk": [
   [
-   0,
-   520,
-   3000,
-   480
+   130,
+   350,
+   2600,
+   90
   ],
   [
    0,
-   1000,
+   440,
    3000,
-   770
+   1370
   ],
   [
-   1100,
-   1770,
-   800,
-   230
+   260,
+   1810,
+   2500,
+   190
   ]
  ],
  "lajur": [],
@@ -71,12 +71,12 @@
    "id": "rak-papan-selancar",
    "label": "Rak papan selancar",
    "jejak": [
-    600,
-    700,
-    200,
-    40
+    608,
+    619,
+    236,
+    31
    ],
-   "base": 740,
+   "base": 650,
    "tinggiBlockout": 120,
    "solid": true,
    "pintu": null
@@ -85,12 +85,12 @@
    "id": "payung",
    "label": "Payung",
    "jejak": [
-    1400,
-    760,
-    40,
+    2120,
+    815,
+    36,
     30
    ],
-   "base": 790,
+   "base": 845,
    "tinggiBlockout": 130,
    "solid": true,
    "pintu": null
@@ -99,12 +99,12 @@
    "id": "kursi-pantai",
    "label": "Kursi pantai",
    "jejak": [
-    1460,
-    790,
-    120,
-    40
+    2160,
+    830,
+    220,
+    50
    ],
-   "base": 830,
+   "base": 880,
    "tinggiBlockout": 40,
    "solid": true,
    "pintu": null
@@ -113,13 +113,41 @@
    "id": "pos-penjaga-pantai",
    "label": "Pos penjaga pantai",
    "jejak": [
-    2300,
-    620,
-    200,
-    100
+    2290,
+    525,
+    333,
+    44
    ],
-   "base": 720,
+   "base": 569,
    "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-pantai",
+   "label": "Bangku pantai",
+   "jejak": [
+    1100,
+    565,
+    100,
+    35
+   ],
+   "base": 600,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku",
+   "label": "Bangku",
+   "jejak": [
+    236,
+    360,
+    140,
+    30
+   ],
+   "base": 390,
+   "tinggiBlockout": 40,
    "solid": true,
    "pintu": null
   },
@@ -127,12 +155,12 @@
    "id": "toko-suvenir",
    "label": "Toko suvenir",
    "jejak": [
-    200,
-    1310,
-    400,
-    90
+    100,
+    1307,
+    540,
+    51
    ],
-   "base": 1400,
+   "base": 1358,
    "tinggiBlockout": 200,
    "solid": true,
    "pintu": null
@@ -141,26 +169,26 @@
    "id": "kafe-pantai",
    "label": "Kafe pantai",
    "jejak": [
-    800,
-    1310,
-    500,
-    90
+    772,
+    1313,
+    749,
+    54
    ],
-   "base": 1400,
+   "base": 1367,
    "tinggiBlockout": 210,
    "solid": true,
-   "pintu": 1050
+   "pintu": 1150
   },
   {
    "id": "toko-papan-selancar",
    "label": "Toko papan selancar",
    "jejak": [
-    1500,
-    1310,
-    400,
-    90
+    1640,
+    1316,
+    430,
+    49
    ],
-   "base": 1400,
+   "base": 1365,
    "tinggiBlockout": 200,
    "solid": true,
    "pintu": null
@@ -169,13 +197,153 @@
    "id": "warung",
    "label": "Warung",
    "jejak": [
-    2100,
-    1310,
-    400,
-    90
+    2120,
+    1314,
+    548,
+    54
    ],
-   "base": 1400,
+   "base": 1368,
    "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-1",
+   "label": "Lentera batu",
+   "jejak": [
+    397,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-2",
+   "label": "Lentera batu",
+   "jejak": [
+    947,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-3",
+   "label": "Lentera batu",
+   "jejak": [
+    1680,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-4",
+   "label": "Lentera batu",
+   "jejak": [
+    1830,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-5",
+   "label": "Lentera batu",
+   "jejak": [
+    2216,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-6",
+   "label": "Lentera batu",
+   "jejak": [
+    2679,
+    414,
+    34,
+    26
+   ],
+   "base": 440,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-7",
+   "label": "Lentera batu",
+   "jejak": [
+    390,
+    932,
+    34,
+    26
+   ],
+   "base": 958,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-8",
+   "label": "Lentera batu",
+   "jejak": [
+    1200,
+    932,
+    34,
+    26
+   ],
+   "base": 958,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-9",
+   "label": "Lentera batu",
+   "jejak": [
+    1863,
+    932,
+    34,
+    26
+   ],
+   "base": 958,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lentera-batu-10",
+   "label": "Lentera batu",
+   "jejak": [
+    2668,
+    932,
+    34,
+    26
+   ],
+   "base": 958,
+   "tinggiBlockout": 120,
    "solid": true,
    "pintu": null
   },
@@ -183,12 +351,12 @@
    "id": "pohon-1",
    "label": null,
    "jejak": [
-    100,
-    1200,
-    40,
+    72,
+    1030,
+    55,
     30
    ],
-   "base": 1230,
+   "base": 1060,
    "tinggiBlockout": 280,
    "solid": true,
    "pintu": null
@@ -197,12 +365,12 @@
    "id": "pohon-2",
    "label": null,
    "jejak": [
-    2850,
-    1200,
-    40,
+    2835,
+    1150,
+    47,
     30
    ],
-   "base": 1230,
+   "base": 1180,
    "tinggiBlockout": 280,
    "solid": true,
    "pintu": null
@@ -215,9 +383,9 @@
    "verb": "Lihat",
    "rect": [
     1000,
-    522,
-    800,
-    50
+    450,
+    650,
+    45
    ],
    "opsional": false
   },
@@ -226,10 +394,10 @@
    "nama": "Rak papan selancar",
    "verb": "Lihat",
    "rect": [
-    600,
-    742,
-    200,
-    50
+    620,
+    655,
+    210,
+    45
    ],
    "opsional": false
   },
@@ -238,10 +406,10 @@
    "nama": "Pos penjaga pantai",
    "verb": "Lihat",
    "rect": [
-    2300,
-    722,
-    200,
-    50
+    2330,
+    575,
+    150,
+    45
    ],
    "opsional": false
   },
@@ -250,10 +418,10 @@
    "nama": "Toko suvenir",
    "verb": "Lihat",
    "rect": [
-    220,
-    1402,
-    360,
-    50
+    180,
+    1365,
+    400,
+    45
    ],
    "opsional": false
   },
@@ -262,10 +430,10 @@
    "nama": "Kafe pantai",
    "verb": "Mampir",
    "rect": [
-    850,
-    1402,
-    400,
-    50
+    900,
+    1372,
+    500,
+    45
    ],
    "opsional": false
   },
@@ -274,10 +442,10 @@
    "nama": "Warung",
    "verb": "Mampir",
    "rect": [
-    2140,
-    1402,
-    320,
-    50
+    2200,
+    1372,
+    400,
+    45
    ],
    "opsional": true
   }
@@ -356,11 +524,11 @@
    "rute": [
     [
      2100,
-     860
+     700
     ],
     [
      2750,
-     860
+     700
     ]
    ],
    "kecepatan": 26,
@@ -390,39 +558,79 @@
   "kandidat": [
    {
     "id": "rak-papan-selancar",
-    "base": 740
+    "base": 650
    },
    {
     "id": "payung",
-    "base": 790
+    "base": 845
    },
    {
     "id": "pos-penjaga-pantai",
-    "base": 720
+    "base": 569
    },
    {
     "id": "toko-suvenir",
-    "base": 1400
+    "base": 1358
    },
    {
     "id": "kafe-pantai",
-    "base": 1400
+    "base": 1367
    },
    {
     "id": "toko-papan-selancar",
-    "base": 1400
+    "base": 1365
    },
    {
     "id": "warung",
-    "base": 1400
+    "base": 1368
+   },
+   {
+    "id": "lentera-batu-1",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-2",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-3",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-4",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-5",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-6",
+    "base": 440
+   },
+   {
+    "id": "lentera-batu-7",
+    "base": 958
+   },
+   {
+    "id": "lentera-batu-8",
+    "base": 958
+   },
+   {
+    "id": "lentera-batu-9",
+    "base": 958
+   },
+   {
+    "id": "lentera-batu-10",
+    "base": 958
    },
    {
     "id": "pohon-1",
-    "base": 1230
+    "base": 1060
    },
    {
     "id": "pohon-2",
-    "base": 1230
+    "base": 1180
    }
   ]
  },

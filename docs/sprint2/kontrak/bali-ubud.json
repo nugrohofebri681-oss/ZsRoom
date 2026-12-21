@@ -40,34 +40,70 @@
   "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
   "referensi": "docs/sprint2/kontrak/bali-ubud-zila-1u1px.png",
   "posisiReferensi": [
-   1400,
-   1840
+   1300,
+   1760
   ]
  },
  "walk": [
   [
    0,
-   820,
+   780,
    2800,
-   280
+   1000
   ],
   [
-   200,
-   1100,
-   2400,
-   500
-  ],
-  [
-   900,
-   1600,
-   1000,
-   360
-  ],
-  [
+   260,
+   1780,
    2300,
-   300,
-   140,
-   520
+   170
+  ],
+  [
+   1440,
+   1950,
+   260,
+   50
+  ],
+  [
+   2490,
+   640,
+   60,
+   150
+  ],
+  [
+   2500,
+   560,
+   80,
+   100
+  ],
+  [
+   2505,
+   480,
+   85,
+   100
+  ],
+  [
+   2480,
+   400,
+   100,
+   100
+  ],
+  [
+   2450,
+   330,
+   100,
+   90
+  ],
+  [
+   2420,
+   260,
+   100,
+   90
+  ],
+  [
+   2400,
+   200,
+   90,
+   80
   ]
  ],
  "lajur": [],
@@ -91,12 +127,12 @@
    "id": "pintu-air-1",
    "label": "Pintu air",
    "jejak": [
-    700,
-    770,
-    80,
-    40
+    690,
+    580,
+    90,
+    100
    ],
-   "base": 810,
+   "base": 680,
    "tinggiBlockout": 60,
    "solid": false,
    "pintu": null
@@ -105,12 +141,12 @@
    "id": "pintu-air-2",
    "label": "Pintu air",
    "jejak": [
-    1100,
-    770,
-    80,
-    40
+    1070,
+    580,
+    100,
+    100
    ],
-   "base": 810,
+   "base": 680,
    "tinggiBlockout": 60,
    "solid": false,
    "pintu": null
@@ -119,12 +155,12 @@
    "id": "pintu-air-3",
    "label": "Pintu air",
    "jejak": [
-    1500,
-    770,
-    80,
-    40
+    1510,
+    580,
+    100,
+    100
    ],
-   "base": 810,
+   "base": 680,
    "tinggiBlockout": 60,
    "solid": false,
    "pintu": null
@@ -214,6 +250,90 @@
    "pintu": null
   },
   {
+   "id": "papan-parkir",
+   "label": "Papan parkir",
+   "jejak": [
+    1030,
+    1690,
+    30,
+    20
+   ],
+   "base": 1710,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-1",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1066,
+    1770,
+    30,
+    22
+   ],
+   "base": 1792,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-2",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1128,
+    1700,
+    30,
+    22
+   ],
+   "base": 1722,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-3",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1508,
+    1700,
+    30,
+    22
+   ],
+   "base": 1722,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-4",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1590,
+    1770,
+    30,
+    22
+   ],
+   "base": 1792,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bunga-parkir",
+   "label": "Bunga parkir",
+   "jejak": [
+    1280,
+    1850,
+    180,
+    70
+   ],
+   "base": 1920,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
    "id": "pohon-1",
    "label": null,
    "jejak": [
@@ -263,9 +383,9 @@
    "verb": "Atur",
    "rect": [
     680,
-    822,
-    920,
-    50
+    782,
+    955,
+    62
    ],
    "opsional": false
   },
@@ -275,9 +395,9 @@
    "verb": "Lihat",
    "rect": [
     180,
-    822,
+    782,
     340,
-    50
+    62
    ],
    "opsional": false
   },
@@ -287,9 +407,9 @@
    "verb": "Lihat",
    "rect": [
     1800,
-    822,
+    782,
     400,
-    50
+    62
    ],
    "opsional": false
   },
@@ -334,10 +454,10 @@
    "id": "sanur",
    "nama": "Motor ke Sanur",
    "rect": [
-    1200,
-    1900,
-    400,
-    60
+    1460,
+    1950,
+    220,
+    50
    ],
    "ke": "bali-sanur",
    "jalanMasuk": false
@@ -346,10 +466,10 @@
    "id": "tegallalang",
    "nama": "Pematang ke Tegallalang",
    "rect": [
-    2300,
-    240,
-    140,
-    60
+    2400,
+    200,
+    90,
+    50
    ],
    "ke": "bali-tegallalang",
    "jalanMasuk": false
@@ -369,13 +489,13 @@
  ],
  "entries": {
   "parkir": {
-   "x": 1400,
-   "y": 1840,
+   "x": 1300,
+   "y": 1760,
    "dir": "up"
   },
   "sawah": {
-   "x": 2370,
-   "y": 380,
+   "x": 2490,
+   "y": 340,
    "dir": "down"
   }
  },
@@ -441,15 +561,15 @@
    },
    {
     "id": "pintu-air-1",
-    "base": 810
+    "base": 680
    },
    {
     "id": "pintu-air-2",
-    "base": 810
+    "base": 680
    },
    {
     "id": "pintu-air-3",
-    "base": 810
+    "base": 680
    },
    {
     "id": "lapak-seni-1",
@@ -466,6 +586,26 @@
    {
     "id": "kafe",
     "base": 1230
+   },
+   {
+    "id": "papan-parkir",
+    "base": 1710
+   },
+   {
+    "id": "tonggak-parkir-1",
+    "base": 1792
+   },
+   {
+    "id": "tonggak-parkir-2",
+    "base": 1722
+   },
+   {
+    "id": "tonggak-parkir-3",
+    "base": 1722
+   },
+   {
+    "id": "tonggak-parkir-4",
+    "base": 1792
    },
    {
     "id": "pohon-1",

@@ -46,15 +46,15 @@
  },
  "walk": [
   [
-   100,
-   400,
-   2800,
-   1400
+   40,
+   380,
+   2920,
+   1440
   ],
   [
-   1200,
-   1800,
-   600,
+   300,
+   1820,
+   2200,
    180
   ]
  ],
@@ -65,12 +65,12 @@
    "id": "warung-tenda-1",
    "label": "Warung tenda",
    "jejak": [
-    400,
+    290,
     1500,
-    300,
-    80
+    385,
+    64
    ],
-   "base": 1580,
+   "base": 1564,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -79,12 +79,12 @@
    "id": "warung-tenda-2",
    "label": "Warung tenda",
    "jejak": [
-    800,
+    804,
     1500,
-    300,
-    80
+    385,
+    64
    ],
-   "base": 1580,
+   "base": 1564,
    "tinggiBlockout": 170,
    "solid": true,
    "pintu": null
@@ -93,12 +93,12 @@
    "id": "batu",
    "label": "Batu",
    "jejak": [
-    2000,
-    900,
-    160,
-    80
+    1990,
+    905,
+    200,
+    70
    ],
-   "base": 980,
+   "base": 975,
    "tinggiBlockout": 90,
    "solid": true,
    "pintu": null
@@ -107,14 +107,28 @@
    "id": "tikar-piknik",
    "label": "Tikar piknik",
    "jejak": [
-    1400,
-    1000,
-    200,
-    100
+    1330,
+    995,
+    300,
+    75
    ],
-   "base": 1100,
+   "base": 1070,
    "tinggiBlockout": 120,
    "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "batu-besar",
+   "label": "Batu besar",
+   "jejak": [
+    2529,
+    1840,
+    300,
+    100
+   ],
+   "base": 1940,
+   "tinggiBlockout": 120,
+   "solid": true,
    "pintu": null
   },
   {
@@ -188,10 +202,10 @@
    "nama": "Warung tenda",
    "verb": "Mampir",
    "rect": [
-    420,
-    1582,
-    660,
-    50
+    300,
+    1568,
+    880,
+    45
    ],
    "opsional": false
   },
@@ -270,19 +284,23 @@
   "kandidat": [
    {
     "id": "warung-tenda-1",
-    "base": 1580
+    "base": 1564
    },
    {
     "id": "warung-tenda-2",
-    "base": 1580
+    "base": 1564
    },
    {
     "id": "batu",
-    "base": 980
+    "base": 975
    },
    {
     "id": "tikar-piknik",
-    "base": 1100
+    "base": 1070
+   },
+   {
+    "id": "batu-besar",
+    "base": 1940
    },
    {
     "id": "pohon-1",

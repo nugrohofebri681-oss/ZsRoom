@@ -13,9 +13,11 @@
 // D7  inside a zone the travel button opens the region atlas (no crash on unknown map); the old menu never lists zones
 // D8  NPCs walk their routes and stop to talk
 // D9  performance: GWK at 4x CPU throttle (A05 class), frame interval median; portrait phone 390x844 renders
-// D9b the same 4x CPU frame check in the heaviest wave-2 zones (Sanur S02+S03, Keraton, Prambanan, Lautan Pasir)
+// D9b the same 4x CPU frame check in the heaviest wave-2 zones (Sanur S02+S03, Keraton, Prambanan, Lautan Pasir) and wave-3
+//     zones with the most occluders and crowd (Ubud, Kuta, Kota Sabang, Kotagede)
 // D10 no page errors / failed requests anywhere
 // D11 normal travel through every exit between two playable HD zones lands on the target entry
+// D12 the Ubud "Atur" POI plays the legacy three-gate subak puzzle and stores the shared Ubud stamp
 const fs = require('fs'), path = require('path'), serve = require('../bedroom-v2/serve.cjs'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), OUT = path.join(ROOT, 'docs/sprint2/bukti/'); fs.mkdirSync(OUT, { recursive: true });
 const results = [], rep = {}; const ok = (name, pass, info) => { results.push(!!pass); rep[name] = { pass: !!pass, info }; console.log((pass ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); };
@@ -93,7 +95,7 @@ const PLAN = (zone, from) => {
     const exitBad = Object.entries(ZDunia.zones).flatMap(([k, z]) => (z.exits || []).filter(e => !['atlas', 'rumah'].includes(e.to) && !A.zones[e.to]).map(e => k + '->' + e.to));
     const hubs = Object.values(A.regions).every(r => A.zones[r.hub]);
     return { total: out.length, per, interior: zs.length - out.length, bad, exitBad, hubs, playable: W.map(z => ZDunia.playable(z)) }; }, WAVE);
-  ok('D2 atlas 28 kawasan, tautan valid, wave-1 + wave-2 playable', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
+  ok('D2 atlas 28 kawasan, tautan valid, wave 1–3 playable (22 zona HD)', d2.total === 28 && d2.per.bali === 9 && d2.per.jogja === 7 && d2.per.sabang === 7 && d2.per.bromo === 5 && !d2.bad.length && !d2.exitBad.length && d2.hubs && d2.playable.every(Boolean), d2);
 
   await p.evaluate(src => { window.PLAN_ = eval('(' + src + ')'); }, PLAN.toString());
   // D3 reachability per zone
@@ -171,8 +173,8 @@ const PLAN = (zone, from) => {
     for (const s of plans[z].spots) {
       await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; P.moving = false; }, s.at); await frames(p, 3);
       const tgt = await p.evaluate(() => ZLok.target && ZLok.target.id); await p.keyboard.press('KeyE'); await frames(p, 3);
-      const got = await p.evaluate(() => ({ d: !!dialog, scene: ZAdegan.isOpen ? ZAdegan.id : null }));
-      if (tgt === s.id && (got.d || got.scene)) n++; else (d6gagal[z] = d6gagal[z] || []).push(s.id + '>' + tgt); if (got.scene) { (scenes[z] = scenes[z] || []).push(s.id + ':' + got.scene); await p.evaluate(() => ZAdegan.tutup()); await frames(p, 3); }
+      const got = await p.evaluate(() => ({ d: !!dialog, scene: ZAdegan.isOpen ? ZAdegan.id : (ZUI.sheetApi.open && document.querySelector('.ubudAir') ? 'subak' : null) }));
+      if (tgt === s.id && (got.d || got.scene)) n++; else (d6gagal[z] = d6gagal[z] || []).push(s.id + '>' + tgt); if (got.scene) { (scenes[z] = scenes[z] || []).push(s.id + ':' + got.scene); await p.evaluate(() => { if (ZAdegan.isOpen) ZAdegan.tutup(); else ZUI.sheetApi.close(); }); await frames(p, 3); }
       await closeDialog(p);
     }
     await p.evaluate(([z, keep]) => keep.forEach((k, i) => Object.assign(ZDunia.npc[z][i], k)), [z, keep]);
@@ -183,7 +185,7 @@ const PLAN = (zone, from) => {
   await p.reload(); await ready(p);
   const after = await p.evaluate(() => ({ map: currentMap, visited: Object.keys(ZDunia.save.visited).length, poi: Object.keys(ZDunia.save.poi).length }));
   const allSaid = Object.entries(d6).every(([z, v]) => v.said === plans[z].spots.length + '/' + plans[z].spots.length);
-  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171', allSaid && JSON.stringify(scenes) === JSON.stringify({ 'bromo-cemoro-lawang': ['warung:bromo-teh-manis'], 'bromo-penanjakan': ['warung:bromo-teh-manis'] }) && after.map === 'room' && after.visited === WAVE.length && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, d6gagal, scenes, after, savedKeys: Object.keys(saved) });
+  ok('D6 semua titik menjawab, diingat, reload ke kamar dengan progres; warung Bromo membuka adegan teh #171, pintu air Ubud membuka puzzle subak', allSaid && JSON.stringify(scenes) === JSON.stringify({ 'bromo-cemoro-lawang': ['warung:bromo-teh-manis'], 'bromo-penanjakan': ['warung:bromo-teh-manis'], 'bali-ubud': ['pintu-air:subak'] }) && after.map === 'room' && after.visited === WAVE.length && after.poi === Object.values(plans).reduce((a, b) => a + b.spots.length, 0), { d6, d6gagal, scenes, after, savedKeys: Object.keys(saved) });
 
   // D7 travel button inside a zone
   await p.evaluate(() => ZDunia.enter('sabang-iboih')); await settle(p, 'sabang-iboih');
@@ -221,6 +223,32 @@ const PLAN = (zone, from) => {
   }
   ok('D11 perjalanan normal: semua exit antar-zona HD sampai di entry tujuan, berdiri bebas', d11.bad.length === 0 && d11.ok.length >= 19, { n: d11.ok.length, bad: d11.bad });
 
+  // D12 Ubud "Atur" plays the real legacy three-gate subak puzzle (bali.html activity 'ubud'): legacy art, three gates that
+  //     cycle Tutup / Kecil / Sedang, a wrong setting keeps the puzzle open, small-medium-small solves it and writes the
+  //     legacy Ubud stamp into the shared Bali save without touching the other stamps
+  await p.evaluate(() => localStorage.setItem('zilas-world-bali-v1', JSON.stringify({ seen: true, loc: 'sanur', marks: { sanur: true, ubud: false, uluwatu: false } })));
+  await p.evaluate(() => ZDunia.enter('bali-ubud')); await settle(p, 'bali-ubud');
+  await p.evaluate(z => ZDunia.npc[z].forEach(s => { s.x = -9999; s.y = -9999; s.wait = 1e9; }), 'bali-ubud');
+  const pa = plans['bali-ubud'].spots.find(s => s.id === 'pintu-air');
+  await p.evaluate(a => { P.x = a.x; P.y = a.y; P.dir = a.dir; P.moving = false; }, pa.at); await frames(p, 3);
+  const d12 = { target: await p.evaluate(() => ZLok.target && ZLok.target.id) };
+  await p.keyboard.press('KeyE'); await frames(p, 4);
+  const lihat = () => p.evaluate(() => ({ open: ZUI.sheetApi.open, title: document.getElementById('zuTitle').textContent, acts: [...document.querySelectorAll('#zuActs .zuAct')].map(b => b.dataset.act),
+    alir: [...document.querySelectorAll('.ubudAir [data-pintu]')].map(g => +g.dataset.alir), img: (() => { const i = document.querySelector('#zuArt img, .zuArt img, img[src*="spot-ubud-water"]'); return i ? i.getAttribute('src') : null; })() }));
+  d12.awal = await lihat();
+  await p.waitForFunction(() => { const i = document.querySelector('img[src*="spot-ubud-water"]'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => { d12.artOk = true; }).catch(() => { d12.artOk = false; });
+  const klik = async id => { await p.click('#zuActs [data-act="' + id + '"]'); await frames(p, 3); };
+  await klik('pintu-1'); await klik('pintu-1'); d12.salah = await lihat();          // gate 1 on medium: not solved
+  await klik('pintu-1'); await klik('pintu-1');                                       // around to small
+  await klik('pintu-2'); await klik('pintu-2'); d12.hampir = await lihat();           // small, medium, closed
+  await klik('pintu-3'); d12.akhir = await lihat();
+  d12.cap = await p.evaluate(() => JSON.parse(localStorage.getItem('zilas-world-bali-v1')).marks);
+  await klik('cap'); d12.tutup = await p.evaluate(() => ZUI.sheetApi.open);
+  ok('D12 Atur di Ubud memainkan puzzle tiga pintu air legacy: urutan kecil-sedang-kecil, cap Ubud tersimpan',
+    d12.target === 'pintu-air' && d12.awal.title === 'Tiga pintu air' && JSON.stringify(d12.awal.alir) === '[0,0,0]' && d12.artOk &&
+    ['pintu-1', 'pintu-2', 'pintu-3', 'kembali'].every(a => d12.awal.acts.includes(a)) && d12.salah.title === 'Tiga pintu air' && JSON.stringify(d12.salah.alir) === '[2,0,0]' &&
+    JSON.stringify(d12.hampir.alir) === '[1,2,0]' && d12.akhir.title === 'Airnya sampai ke tiga petak' && d12.cap.ubud === true && d12.cap.sanur === true && d12.cap.uluwatu === false && d12.tutup === false, d12);
+
   // D9 performance + portrait
   await p.evaluate(() => ZDunia.enter('bali-gwk')); await settle(p, 'bali-gwk'); await p.evaluate(() => { P.x = 1500; P.y = 1500; });
   const cdp = await p.ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -234,14 +262,14 @@ const PLAN = (zone, from) => {
   const cam = await ph.evaluate(() => ({ cam: ZLok.view.cam, camY: Math.round(ZLok.view.camY), y: Math.round(P.y) }));
   await ph.screenshot({ path: OUT + 'potret-malioboro.png' }); await ph.ctx.close();
   const d9b = {};
-  for (const [z, x, y] of [['bali-sanur', 760, 1100], ['jogja-keraton', 1600, 600], ['jogja-prambanan', 1750, 1300], ['bromo-lautan-pasir', 1800, 1500]]) {
+  for (const [z, x, y] of [['bali-sanur', 760, 1100], ['jogja-keraton', 1600, 600], ['jogja-prambanan', 1750, 1300], ['bromo-lautan-pasir', 1800, 1500], ['bali-ubud', 1300, 900], ['bali-kuta', 1500, 900], ['sabang-kota', 1400, 700], ['jogja-kotagede', 1300, 1050]]) {
     await p.evaluate(z => ZDunia.enter(z), z); await settle(p, z); await p.evaluate(([x, y]) => { P.x = x; P.y = y; }, [x, y]); await frames(p, 10);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.keyboard.down('ArrowDown');
     const t = await p.evaluate(() => new Promise(r => { const t = []; let last = performance.now(); const f = now => { t.push(now - last); last = now; t.length < 150 ? requestAnimationFrame(f) : r(t); }; requestAnimationFrame(f); }));
     await p.keyboard.up('ArrowDown'); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     const v = t.slice(10).sort((a, b) => a - b); d9b[z] = +v[Math.floor(v.length / 2)].toFixed(1);
   }
-  ok('D9b performa 4x CPU di zona Wave 2 terberat (median < 34 ms)', Object.values(d9b).every(m => m < 34), d9b);
+  ok('D9b performa 4x CPU di zona Wave 2 dan Wave 3 terberat (median < 34 ms)', Object.values(d9b).every(m => m < 34), d9b);
   ok('D9 performa 4x CPU dan potret ponsel', med < 34 && cam.cam && cam.camY > 1000 && cam.camY < cam.y, { medianMs: +med.toFixed(1), p95Ms: +p95.toFixed(1), cam });
 
   ok('D10 tanpa error halaman / request gagal', !errs.length, errs.slice(0, 5));

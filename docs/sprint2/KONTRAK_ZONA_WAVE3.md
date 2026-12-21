@@ -39,7 +39,17 @@ Urutan ini dipilih dari dua hal: konektivitas regional, lalu aset lama yang bisa
 
 ## Status saat ini
 
-Semua zona adalah **blockout yang bisa dimainkan** di `?seni=review`. Datanya ada di `dunia/data/zona-wave3.js` dan `npc-wave3.js`. Blockout sudah memuat:
+**Seni HD final terpasang untuk delapan zona** (PR #248–#257, semua `approved:false`, menunggu keputusan owner). Geometri dijiplak ulang dari lukisan final dan `geometri-usulan.json`:
+
+- Ubud: jembatan dan jalan pematang mengikuti lukisan (x 2400–2600). Tombol **Atur** di pintu air membuka puzzle tiga pintu air legacy (`inti/ubud-air.js`): aset `assets/bali/spot-ubud-water.webp`, urutan kecil–sedang–kecil, cap Ubud ditulis ke simpanan Bali lama `zilas-world-bali-v1` tanpa mengubah cap lain. Diuji D12.
+- Tegallalang: pematang atas, tiga tangga vertikal, jalur tengah dan jalan batu timur dijiplak tangan; semua spot terjangkau (D3).
+- Merapi: jalur jeep dan persimpangan dijiplak; ladang lava gelap bukan lantai; rumput base camp jadi lantai supaya entry jeep tidak terkurung.
+- Balohan: dermaga, loket, terminal, warung dan lajur perahu mengikuti lukisan.
+- Kotagede: gang dijiplak tangan; rumah Kalang menutup jalan timur lama, sehingga exit parkir pindah ke lorong pasar.
+- Kuta, Kota Sabang, Savana: footprint toko, kafe dan tenda mengikuti lukisan.
+- NPC: `bali-petani` dan `jogja-pengrajin-perak` terpasang dengan pose kerja.
+
+Riwayat persiapan (sebelum seni): semua zona adalah **blockout yang bisa dimainkan** di `?seni=review`. Datanya ada di `dunia/data/zona-wave3.js` dan `npc-wave3.js`. Blockout sudah memuat:
 
 - jalan, solid, prop, spot, exit dan entry;
 - NPC bernama dan keramaian;

@@ -2495,5 +2495,1040 @@ const ZDUNIA_SENI = {
   "sumber": "",
   "catatan": "Tepi taman ditata ulang secara organik dengan paving, kanstin beruas dan bayangan kontak. Bangunan, pohon bermasker dan landmark dipertahankan. Simpan overlay untuk penelusuran batas walk oleh Claude.",
   "oklusiSrc": "assets/dunia/jogja-prambanan/oklusi.webp"
+ },
+ "bali-ubud": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-ubud/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-ubud/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-ubud/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-ubud/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-ubud/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-ubud/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "kafe",
+    1230,
+    1900,
+    991,
+    520,
+    240,
+    1149,
+    0
+   ],
+   [
+    "lapak-seni-1",
+    1210,
+    260,
+    994,
+    300,
+    217,
+    1671,
+    0
+   ],
+   [
+    "lapak-seni-2",
+    1210,
+    640,
+    995,
+    300,
+    216,
+    0,
+    368
+   ],
+   [
+    "lapak-seni-3",
+    1210,
+    1020,
+    1005,
+    300,
+    206,
+    302,
+    368
+   ],
+   [
+    "pintu-air-1",
+    810,
+    699,
+    574,
+    92,
+    125,
+    710,
+    368
+   ],
+   [
+    "pintu-air-2",
+    810,
+    1086,
+    575,
+    94,
+    123,
+    804,
+    368
+   ],
+   [
+    "pintu-air-3",
+    810,
+    1510,
+    579,
+    104,
+    130,
+    604,
+    368
+   ],
+   [
+    "pohon-1",
+    1090,
+    22,
+    778,
+    202,
+    315,
+    717,
+    0
+   ],
+   [
+    "pohon-2",
+    1590,
+    1560,
+    1357,
+    226,
+    241,
+    921,
+    0
+   ],
+   [
+    "pohon-3",
+    1090,
+    2501,
+    759,
+    250,
+    357,
+    465,
+    0
+   ],
+   [
+    "pura-desa-dilihat-dari-jalan",
+    660,
+    96,
+    235,
+    463,
+    366,
+    0,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bali-ubud/oklusi.webp"
+ },
+ "bali-tegallalang": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2400,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 352,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-tegallalang/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 352,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "ayunan",
+    1530,
+    1644,
+    1175,
+    325,
+    374,
+    418,
+    0
+   ],
+   [
+    "gubuk-petani",
+    875,
+    1248,
+    637,
+    306,
+    249,
+    1391,
+    0
+   ],
+   [
+    "pohon-1",
+    1715,
+    12,
+    1184,
+    206,
+    551,
+    0,
+    0
+   ],
+   [
+    "pohon-2",
+    1510,
+    1954,
+    1119,
+    208,
+    418,
+    208,
+    0
+   ],
+   [
+    "warung-pandang",
+    1610,
+    233,
+    1271,
+    644,
+    350,
+    745,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bali-tegallalang/oklusi.webp"
+ },
+ "bali-kuta": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bali-kuta/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-kuta/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-kuta/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bali-kuta/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-kuta/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bali-kuta/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "kafe-pantai",
+    1367,
+    711,
+    1039,
+    829,
+    333,
+    989,
+    0
+   ],
+   [
+    "payung",
+    850,
+    2012,
+    676,
+    160,
+    180,
+    1755,
+    458
+   ],
+   [
+    "pohon-1",
+    1060,
+    53,
+    619,
+    353,
+    448,
+    250,
+    0
+   ],
+   [
+    "pohon-2",
+    1210,
+    2729,
+    767,
+    248,
+    456,
+    0,
+    0
+   ],
+   [
+    "pos-penjaga-pantai",
+    569,
+    2262,
+    195,
+    382,
+    378,
+    605,
+    0
+   ],
+   [
+    "rak-papan-selancar",
+    650,
+    588,
+    515,
+    279,
+    146,
+    0,
+    763
+   ],
+   [
+    "toko-papan-selancar",
+    1365,
+    1565,
+    1066,
+    529,
+    303,
+    0,
+    458
+   ],
+   [
+    "toko-suvenir",
+    1358,
+    55,
+    1065,
+    616,
+    297,
+    1137,
+    458
+   ],
+   [
+    "warung",
+    1368,
+    2093,
+    1069,
+    604,
+    301,
+    531,
+    458
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bali-kuta/oklusi.webp"
+ },
+ "jogja-kotagede": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2400,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 352,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/jogja-kotagede/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 352,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "bengkel-perak",
+    1788,
+    925,
+    1478,
+    529,
+    322,
+    0,
+    881
+   ],
+   [
+    "gapura-masjid-dilihat-dari-luar",
+    326,
+    353,
+    15,
+    469,
+    317,
+    1043,
+    881
+   ],
+   [
+    "los-pasar",
+    747,
+    1240,
+    312,
+    1160,
+    443,
+    0,
+    0
+   ],
+   [
+    "pohon",
+    878,
+    764,
+    623,
+    208,
+    263,
+    1514,
+    881
+   ],
+   [
+    "rumah-joglo",
+    885,
+    33,
+    481,
+    492,
+    414,
+    1035,
+    445
+   ],
+   [
+    "rumah-kalang",
+    1207,
+    1340,
+    790,
+    1033,
+    434,
+    0,
+    445
+   ],
+   [
+    "toko-perak",
+    1788,
+    1510,
+    1477,
+    510,
+    321,
+    531,
+    881
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/jogja-kotagede/oklusi.webp"
+ },
+ "jogja-merapi": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2200
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-0-2.webp",
+    "x": 0,
+    "y": 2048,
+    "w": 1024,
+    "h": 152
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-1-2.webp",
+    "x": 1024,
+    "y": 2048,
+    "w": 1024,
+    "h": 152
+   },
+   {
+    "src": "assets/dunia/jogja-merapi/tanah-2-2.webp",
+    "x": 2048,
+    "y": 2048,
+    "w": 952,
+    "h": 152
+   }
+  ],
+  "occ": [
+   [
+    "batu-besar",
+    1119,
+    1883,
+    950,
+    291,
+    174,
+    1475,
+    0
+   ],
+   [
+    "bunker-dilihat-dari-luar",
+    815,
+    2300,
+    677,
+    301,
+    145,
+    0,
+    319
+   ],
+   [
+    "pos-sewa-jeep",
+    1754,
+    331,
+    1499,
+    482,
+    275,
+    991,
+    0
+   ],
+   [
+    "rumah-sisa-erupsi-museum",
+    622,
+    378,
+    307,
+    449,
+    317,
+    0,
+    0
+   ],
+   [
+    "warung",
+    1770,
+    1781,
+    1481,
+    538,
+    304,
+    451,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/jogja-merapi/oklusi.webp"
+ },
+ "bromo-savana": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   3000,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/bromo-savana/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-savana/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-savana/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 952,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/bromo-savana/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bromo-savana/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/bromo-savana/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 952,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "batu",
+    980,
+    1964,
+    771,
+    259,
+    205,
+    1324,
+    0
+   ],
+   [
+    "pohon-1",
+    730,
+    203,
+    329,
+    298,
+    418,
+    0,
+    0
+   ],
+   [
+    "pohon-2",
+    730,
+    2613,
+    342,
+    198,
+    396,
+    300,
+    0
+   ],
+   [
+    "tikar-piknik",
+    1100,
+    1310,
+    966,
+    309,
+    118,
+    1585,
+    0
+   ],
+   [
+    "warung-tenda-1",
+    1580,
+    278,
+    1268,
+    411,
+    305,
+    500,
+    0
+   ],
+   [
+    "warung-tenda-2",
+    1580,
+    792,
+    1270,
+    409,
+    301,
+    913,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/bromo-savana/oklusi.webp"
+ },
+ "sabang-balohan": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2400,
+   1800
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 352,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 776
+   },
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 776
+   },
+   {
+    "src": "assets/dunia/sabang-balohan/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 352,
+    "h": 776
+   }
+  ],
+  "occ": [
+   [
+    "kapal-cepat-bersandar",
+    370,
+    435,
+    214,
+    535,
+    202,
+    904,
+    0
+   ],
+   [
+    "loket-tiket",
+    970,
+    300,
+    742,
+    300,
+    228,
+    602,
+    0
+   ],
+   [
+    "terminal-penumpang",
+    1000,
+    1500,
+    666,
+    600,
+    334,
+    0,
+    0
+   ],
+   [
+    "warung-kopi",
+    1290,
+    300,
+    1094,
+    360,
+    196,
+    1441,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-balohan/oklusi.webp"
+ },
+ "sabang-kota": {
+  "status": "review",
+  "approved": false,
+  "world": [
+   2800,
+   2000
+  ],
+  "tiles": [
+   {
+    "src": "assets/dunia/sabang-kota/tanah-0-0.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-kota/tanah-1-0.webp",
+    "x": 1024,
+    "y": 0,
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-kota/tanah-2-0.webp",
+    "x": 2048,
+    "y": 0,
+    "w": 752,
+    "h": 1024
+   },
+   {
+    "src": "assets/dunia/sabang-kota/tanah-0-1.webp",
+    "x": 0,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-kota/tanah-1-1.webp",
+    "x": 1024,
+    "y": 1024,
+    "w": 1024,
+    "h": 976
+   },
+   {
+    "src": "assets/dunia/sabang-kota/tanah-2-1.webp",
+    "x": 2048,
+    "y": 1024,
+    "w": 752,
+    "h": 976
+   }
+  ],
+  "occ": [
+   [
+    "gazebo",
+    629,
+    1350,
+    184,
+    457,
+    452,
+    0,
+    0
+   ],
+   [
+    "kedai-kopi",
+    1505,
+    679,
+    1091,
+    643,
+    420,
+    459,
+    0
+   ],
+   [
+    "pagar-tepi-laut",
+    422,
+    200,
+    283,
+    2599,
+    145,
+    0,
+    804
+   ],
+   [
+    "pohon-1",
+    826,
+    239,
+    460,
+    197,
+    375,
+    1663,
+    0
+   ],
+   [
+    "pohon-2",
+    921,
+    2434,
+    756,
+    161,
+    174,
+    493,
+    454
+   ],
+   [
+    "toko-kelontong",
+    1500,
+    108,
+    1098,
+    557,
+    406,
+    1104,
+    0
+   ],
+   [
+    "toko-oleh-oleh",
+    1429,
+    2308,
+    1092,
+    491,
+    348,
+    0,
+    454
+   ],
+   [
+    "warung-sate-gurita",
+    1438,
+    1693,
+    1094,
+    620,
+    349,
+    1862,
+    0
+   ]
+  ],
+  "atas": [],
+  "sumber": "",
+  "catatan": "",
+  "oklusiSrc": "assets/dunia/sabang-kota/oklusi.webp"
  }
 };

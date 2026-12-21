@@ -41,39 +41,129 @@
   "referensi": "docs/sprint2/kontrak/jogja-kotagede-zila-1u1px.png",
   "posisiReferensi": [
    140,
-   1040
+   980
   ]
  },
  "walk": [
   [
    0,
    900,
-   2400,
-   250
+   925,
+   155
   ],
   [
-   500,
+   550,
+   1055,
+   375,
+   120
+  ],
+  [
+   925,
+   840,
+   520,
+   580
+  ],
+  [
+   549,
+   1114,
+   111,
+   240
+  ],
+  [
+   0,
+   1330,
+   1440,
+   50
+  ],
+  [
+   1423,
+   1100,
+   120,
+   780
+  ],
+  [
+   1440,
+   1200,
+   274,
+   290
+  ],
+  [
+   806,
+   1749,
+   1594,
+   128
+  ],
+  [
+   806,
+   1877,
+   634,
+   123
+  ],
+  [
+   2229,
+   1877,
+   171,
+   123
+  ],
+  [
+   2126,
+   1269,
+   274,
+   480
+  ],
+  [
+   1997,
+   1474,
+   403,
+   275
+  ],
+  [
+   506,
+   309,
+   137,
+   591
+  ],
+  [
+   0,
+   326,
+   514,
+   170
+  ],
+  [
+   420,
+   291,
    300,
-   140,
-   600
+   52
   ],
   [
-   1700,
-   600,
-   600,
-   300
+   823,
+   20,
+   823,
+   229
   ],
   [
-   1300,
+   651,
+   240,
+   206,
+   103
+  ],
+  [
+   1646,
+   240,
+   700,
+   70
+  ],
+  [
+   1400,
+   730,
+   1000,
+   110
+  ],
+  [
+   1405,
    1150,
-   140,
-   600
-  ],
-  [
-   900,
-   1750,
-   1300,
-   200
+   995,
+   50
   ]
  ],
  "lajur": [],
@@ -83,12 +173,12 @@
    "id": "gapura-masjid-dilihat-dari-luar",
    "label": "Gapura masjid (dilihat dari luar)",
    "jejak": [
-    420,
-    200,
-    300,
-    100
+    460,
+    230,
+    260,
+    60
    ],
-   "base": 300,
+   "base": 290,
    "tinggiBlockout": 260,
    "solid": true,
    "pintu": null
@@ -97,26 +187,26 @@
    "id": "rumah-joglo",
    "label": "Rumah joglo",
    "jejak": [
-    100,
-    760,
-    360,
-    130
+    69,
+    763,
+    437,
+    120
    ],
-   "base": 890,
+   "base": 883,
    "tinggiBlockout": 230,
    "solid": true,
    "pintu": null
   },
   {
-   "id": "rumah-kalang",
-   "label": "Rumah Kalang",
+   "id": "pendopo",
+   "label": "Pendopo",
    "jejak": [
-    1600,
-    1160,
-    500,
-    100
+    643,
+    480,
+    780,
+    120
    ],
-   "base": 1260,
+   "base": 600,
    "tinggiBlockout": 240,
    "solid": true,
    "pintu": null
@@ -125,13 +215,41 @@
    "id": "los-pasar",
    "label": "Los pasar",
    "jejak": [
-    1750,
-    520,
-    500,
-    80
+    1680,
+    170,
+    670,
+    70
    ],
-   "base": 600,
+   "base": 240,
    "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pasar-kotagede",
+   "label": "Pasar Kotagede",
+   "jejak": [
+    1406,
+    566,
+    960,
+    164
+   ],
+   "base": 730,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rumah-kalang",
+   "label": "Rumah Kalang",
+   "jejak": [
+    1405,
+    1000,
+    965,
+    150
+   ],
+   "base": 1150,
+   "tinggiBlockout": 240,
    "solid": true,
    "pintu": null
   },
@@ -139,12 +257,12 @@
    "id": "bengkel-perak",
    "label": "Bengkel perak",
    "jejak": [
-    950,
-    1660,
-    300,
-    90
+    951,
+    1650,
+    470,
+    99
    ],
-   "base": 1750,
+   "base": 1749,
    "tinggiBlockout": 200,
    "solid": true,
    "pintu": null
@@ -153,12 +271,12 @@
    "id": "toko-perak",
    "label": "Toko perak",
    "jejak": [
-    1500,
-    1660,
-    300,
-    90
+    1543,
+    1650,
+    454,
+    99
    ],
-   "base": 1750,
+   "base": 1749,
    "tinggiBlockout": 200,
    "solid": true,
    "pintu": null
@@ -167,12 +285,12 @@
    "id": "pohon",
    "label": null,
    "jejak": [
-    860,
-    860,
+    830,
+    840,
     40,
     30
    ],
-   "base": 890,
+   "base": 870,
    "tinggiBlockout": 240,
    "solid": true,
    "pintu": null
@@ -184,10 +302,10 @@
    "nama": "Gapura Masjid Gedhe",
    "verb": "Lihat",
    "rect": [
-    470,
-    302,
-    200,
-    50
+    480,
+    296,
+    180,
+    45
    ],
    "opsional": false
   },
@@ -208,10 +326,10 @@
    "nama": "Rumah Kalang",
    "verb": "Lihat",
    "rect": [
-    1650,
-    1108,
-    400,
-    40
+    1750,
+    1152,
+    300,
+    45
    ],
    "opsional": false
   },
@@ -220,10 +338,10 @@
    "nama": "Pasar Kotagede",
    "verb": "Lihat",
    "rect": [
-    1780,
-    602,
-    440,
-    50
+    1600,
+    735,
+    500,
+    45
    ],
    "opsional": false
   },
@@ -232,10 +350,10 @@
    "nama": "Bengkel perak",
    "verb": "Lihat",
    "rect": [
-    960,
+    1000,
     1752,
-    280,
-    50
+    380,
+    45
    ],
    "opsional": false
   },
@@ -244,10 +362,10 @@
    "nama": "Toko perak",
    "verb": "Lihat",
    "rect": [
-    1510,
+    1560,
     1752,
-    280,
-    50
+    400,
+    45
    ],
    "opsional": false
   }
@@ -270,9 +388,9 @@
    "nama": "Parkir · atlas Jogja",
    "rect": [
     2340,
-    950,
+    730,
     60,
-    160
+    110
    ],
    "ke": "atlas",
    "jalanMasuk": false
@@ -281,7 +399,7 @@
  "entries": {
   "barat": {
    "x": 140,
-   "y": 1040,
+   "y": 980,
    "dir": "right"
   }
  },
@@ -308,12 +426,12 @@
    "nama": "Mas Bayu (pemandu)",
    "rute": [
     [
-     600,
-     1060
+     260,
+     980
     ],
     [
-     1500,
-     1060
+     1300,
+     980
     ]
    ],
    "kecepatan": 26,
@@ -343,31 +461,39 @@
   "kandidat": [
    {
     "id": "gapura-masjid-dilihat-dari-luar",
-    "base": 300
+    "base": 290
    },
    {
     "id": "rumah-joglo",
-    "base": 890
+    "base": 883
    },
    {
-    "id": "rumah-kalang",
-    "base": 1260
-   },
-   {
-    "id": "los-pasar",
+    "id": "pendopo",
     "base": 600
    },
    {
+    "id": "los-pasar",
+    "base": 240
+   },
+   {
+    "id": "pasar-kotagede",
+    "base": 730
+   },
+   {
+    "id": "rumah-kalang",
+    "base": 1150
+   },
+   {
     "id": "bengkel-perak",
-    "base": 1750
+    "base": 1749
    },
    {
     "id": "toko-perak",
-    "base": 1750
+    "base": 1749
    },
    {
     "id": "pohon",
-    "base": 890
+    "base": 870
    }
   ]
  },

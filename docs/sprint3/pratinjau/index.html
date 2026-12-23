@@ -50,6 +50,7 @@
   <div class="sub">World Visual Harmonization: Bedroom V2 vs artwork Sprint 2 vs pilot Sprint 3, satu sektor per zona.
     Semua frame diambil dari renderer game yang sebenarnya, dengan sprite Zila asli dan posisi kamera yang sama.
     Keputusan gaya ada di tangan pemilik.</div>
+  <div class="small" style="margin-top:6px">Kalau muncul halaman "External Content Notice" dari githack, ketuk <b>Open the page</b> sekali.</div>
 </header>
 <main>
   <div class="tabs" id="tabs"></div>
@@ -231,13 +232,25 @@ async function muat() {
   }
   $('tutup').remove(); lapor('Siap. Pilih zona atau versi.'); masuk(false);
 }
-function masuk(tetap) {
+// The game ignores enter() while its fade is on screen: switch one at a time, the last tap wins.
+let sibuk = false, antre = null;
+const fadeAda = () => cw.document.querySelector('.zdFade');
+const tunggu = async (f, ms) => { for (let t = 0; t < ms && !f(); t += 100) await new Promise(r => setTimeout(r, 100)); };
+async function masuk(tetap) {
   if (!cw) return;
-  const z = mainZona, di = cw.eval('currentMap') === z && tetap;
-  const pos = di ? JSON.parse(cw.eval('JSON.stringify({x:P.x,y:P.y,dir:P.dir})')) : { x: Z[z].zila[0], y: Z[z].zila[1], dir: 'down' };
-  const e = mainVersi === 's3' ? S3[z] : S2[z], teks = Z[z].nama + ' · ' + (mainVersi === 's3' ? 'Pilot Sprint 3' : 'Sprint 2');
-  cw.eval('ZDunia.pasangSeni(' + JSON.stringify(z) + ',' + e + ');ZDunia.enter(' + JSON.stringify(z) + ',' + JSON.stringify(pos) + ',' + JSON.stringify(teks) + ')');
-  lapor(Z[z].nama + ': ' + (mainVersi === 's3' ? 'pilot Sprint 3 (approved:false)' : 'artwork Sprint 2'));
+  if (sibuk) { antre = tetap; return; }
+  sibuk = true;
+  try {
+    await tunggu(() => !fadeAda(), 5000);
+    const z = mainZona, v = mainVersi, di = tetap && cw.eval('currentMap') === z;
+    const pos = di ? JSON.parse(cw.eval('JSON.stringify({x:P.x,y:P.y,dir:P.dir})')) : { x: Z[z].zila[0], y: Z[z].zila[1], dir: 'down' };
+    const e = v === 's3' ? S3[z] : S2[z], teks = Z[z].nama + ' · ' + (v === 's3' ? 'Pilot Sprint 3' : 'Sprint 2');
+    lapor('Memuat ' + teks + '…');
+    cw.eval('ZDunia.pasangSeni(' + JSON.stringify(z) + ',' + e + ');ZDunia.enter(' + JSON.stringify(z) + ',' + JSON.stringify(pos) + ',' + JSON.stringify(teks) + ')');
+    await tunggu(() => fadeAda(), 1000); await tunggu(() => !fadeAda() && cw.eval('currentMap') === z, 8000);
+    lapor(Z[z].nama + ': ' + (v === 's3' ? 'pilot Sprint 3 (approved:false)' : 'artwork Sprint 2'));
+  } finally { sibuk = false; }
+  if (antre !== null) { const t = antre; antre = null; masuk(t); }
 }
 $('muat').onclick = muat;
 $('penuh').onclick = () => { const g = $('game'); (g.requestFullscreen || g.webkitRequestFullscreen || (() => {})).call(g); };

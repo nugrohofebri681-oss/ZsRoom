@@ -144,7 +144,14 @@ Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya b
 
 Pilot hanya dipasang selama sesi halaman itu.
 
-Diuji di viewport HP (412×915): semua gambar termuat, toggle bekerja dan posisi Zila tetap (1500, 1548), Kawah memuat tile pilot, dan tidak ada error konsol.
+Pengujian di viewport HP (412×915), lokal dan lewat raw.githack:
+
+- Semua gambar termuat.
+- Toggle mempertahankan posisi Zila.
+- Ketukan cepat berurutan berakhir di pilihan terakhir. Game mengabaikan `enter` selama layar fade masih tampil, jadi halaman menunggu fade selesai.
+- Ubud dan Kawah memuat tile pilot.
+
+Catatan di luar cakupan: di raw.githack, game biasa (tanpa pratinjau) melempar `Tainted canvases may not be exported` dari `vPortraits` saat start. Gambar biner dialihkan ke raw.githubusercontent, jadi lintas origin. Error ini sudah ada sebelumnya, tidak menghalangi perpindahan zona, dan tidak berasal dari pratinjau. Dicatat di sini dan tidak diperbaiki dalam tinjauan ini.
 
 ## 6. Tidak berubah
 

@@ -29,3 +29,35 @@ Teras padi memakai rumpun berulang, dinding saluran terdiri dari blok batu berlu
 - Acuan komposisi `art/dunia/bali-ubud/sektor/c1r1.png`, diverifikasi identik piksel terhadap crop `latar.png` pada baseline.
 - SHA-256 PNG acuan aktual `35005ac74a3c66cc40607db06ac3ad32ea3db0dee1a7dbd34fd27bb8ad6d371a`. Nilai ini berbeda dari `masterLamaSha256` pada kontrak. Berkas dan kontraknya dipertahankan.
 - Keluaran generasi `exec-4337488e-ff8f-432c-be5e-20b42d03fed0.png`, SHA-256 sumber `9a63bcdc406a7451866cf2ba7ae79f4b1b6e233fe75b869b99ea02792d318f07`. Master ekspor mempertahankan seluruh piksel RGB sumber pada resolusi asli.
+
+## Putaran 2
+
+Checkpoint `1eedb927d8613f8509959aa9b87d6696807e0553` · `approved:false`.
+
+Tanah plaza menjadi cokelat terakota dengan butiran ilustratif. Bayangan kanopi besar disingkirkan dan kerikil tersisa di sekitar tepi jalur dan bangunan. Rumpun padi divariasikan. Tembok, air, jembatan, pintu air dan piksel yang dilindungi mask oklusi tetap dari R1.
+
+| Sampel | Median RGB | Titik lokal |
+|---|---|---|
+| Tanah plaza | `#A15D51` | `(760,421)` |
+| Tanah teduh | `#9C584E` | `(1242,694)` |
+| Padi | `#9A7B3D` | `(708,31)` |
+
+Keluaran lukis native `exec-2c773451-deef-4291-a102-17fe9856019b.png` dengan SHA-256 `e08bd98d374a87b37e94ca2288826fb7fa912bef5ba2bb70bb3a8e092fdf2b37`.
+Master PNG R2 `341127606a9c2d05c95b833466492ef3f21045dce5580f1f367635940cb48502`. R1 tersimpan di commit `9ed2c59001c8c447fca3c3801c763bce53efa43c`.
+Hash sumber Sprint 2 sekarang cocok dengan `masterLamaSha256` di kontrak checkpoint ini.
+
+| Indikator | R1 | R2 |
+|---|---:|---:|
+| Tekstur lantai | 27.2 | 27.2 |
+| Median mikrotekstur | 3.62 | 7.26 |
+| Porsi area jalan polos | 40% | 0% |
+
+Sampel plaza terbuka (100, 342, 1300, 125) lebih tenang, dari 18,3 ke 10,6 pada indikator tekstur lantai. Indikator seluruh sektor masih 27,2.
+
+Validator pilot, sidik geometri 29 peta, sprite lock 63 file dan pemeriksaan oklusi lulus.
+Frame dibaca dari renderer pada skala asli 1 u = 1 px dengan kamera dan titik Zila yang sama pada kedua putaran.
+
+- [Komparasi renderer R1/R2](review-r2/renderer-r1-vs-r2.jpg)
+- [Crop detail 1:1](review-r2/detail-1x.png)
+- [Frame gameplay asli R2](review-r2/renderer-r2-1x.png)
+- [Hasil validator dan provenance](review-r2/renderer.json)

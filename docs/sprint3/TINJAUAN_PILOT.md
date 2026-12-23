@@ -182,4 +182,4 @@ Penilaian visual tidak berubah, tetapi Ubud kini juga mendapat permintaan butira
 
 Revisi putaran 2 untuk Kuta, Ubud dan Kawah diminta lewat `KONTRAK_PILOT_GAYA.md` §7 dan komentar di setiap PR. Aturan butiran halus masuk ke `STANDAR_VISUAL.md` §3.2.
 
-Pertanyaan suhu warna senja Kuta (oranye ke mauve) belum dijawab, jadi revisi Kuta mempertahankan palet pilot 1. Produksi massal tetap belum dimulai.
+Keputusan pemilik berikutnya: **"Mauve diterima."** Suhu warna senja Kuta mauve-merah hangat dari pilot 1 menjadi identitas Kuta. Untuk produksi peta penuh nanti (belum dibuka), laut dan matahari terbenam Kuta menyesuaikan palet ini. Produksi massal tetap belum dimulai.

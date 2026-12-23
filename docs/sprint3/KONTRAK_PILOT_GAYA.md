@@ -59,7 +59,7 @@ art/dunia/<zona>/pilot-s3/SHA256SUMS
    - lantai walk yang tenang (indikator `teksturLantai` ≤ ~20; kamar 11–16, sektor lama 19–34);
    - palet terbatas.
 3. **Identitas lokal tetap:**
-   - **Kuta:** arsitektur Bali beratap alang-alang dan genteng, papan selancar berwarna, senja oranye.
+   - **Kuta:** arsitektur Bali beratap alang-alang dan genteng, papan selancar berwarna, senja mauve-merah hangat (keputusan pemilik setelah pilot 1; sebelumnya senja oranye).
    - **Ubud:** padi hijau, batu berlumut, pintu air kayu yang dipakai puzzle subak (posisi dan bentuk pintu harus tetap terbaca), kamboja.
    - **Kawah:** tangga beton berpegangan, pasir abu-ungu, warung tenda Tengger, fajar.
    - **Tidak dipaksa pink.**
@@ -120,7 +120,7 @@ Dasar revisi: tinjauan di `docs/sprint3/TINJAUAN_PILOT.md` dan pratinjau di `doc
   - variasikan ukuran batu, dengan beberapa batu kecil di antara heksagon besar, agar ritmenya tidak seperti stempel;
   - marka parkir tetap terbaca.
 - Bangunan, furnitur, lampu dan tanaman **dipertahankan**. Ini bagian terbaik pilot.
-- Palet tetap seperti putaran 1, karena pertanyaan suhu warna senja (oranye ke mauve) belum dijawab pemilik. Jangan menggeser palet.
+- **Palet senja mauve-merah putaran 1 diterima pemilik.** Pertahankan palet itu. Jangan kembali ke oranye.
 
 ### Ubud (#276): revisi tanah dan bayangan
 - Tanah:

@@ -104,3 +104,16 @@ Sprint 2 ditutup secara teknis setelah Wave 4: 29 peta (28 kawasan + interior Be
 3. **Uji ponsel fisik:** belum dilakukan untuk Wave 2–4 (BK-5).
 
 Wave 5 tidak dibuka. Sprint 3 menunggu keputusan owner.
+
+### Sprint 3 dibuka: World Visual Harmonization
+
+Owner menerima geometri dan gameplay Sprint 2. Gaya regional dinilai terlalu semi-realistis dibanding kamar dan Zila. Sprint 3 menyelaraskan gaya dunia dengan Bedroom V2 tanpa mengubah geometri.
+
+- Audit: `docs/sprint3/AUDIT_GAYA.md`.
+- Standar permanen: `docs/sprint3/STANDAR_VISUAL.md`.
+- Kontrak pilot (Kuta, Ubud, Kawah, satu sektor per zona): `docs/sprint3/KONTRAK_PILOT_GAYA.md`.
+- Geometri dibekukan: `docs/sprint3/GEOMETRI_BEKU.json`, dicek dengan `node tools/dunia/beku-geometri.cjs --cek`.
+
+Pengaruh ke butir backlog:
+- BK-1 (harmonisasi NPC) mengikuti STANDAR §6 dan baru dibuka sesudah pilot peta disetujui.
+- BK-6 (oklusi Borobudur/Bedugul) dan BK-7 (plaza Ubud) dikerjakan saat peta itu dilukis ulang, bukan terpisah.

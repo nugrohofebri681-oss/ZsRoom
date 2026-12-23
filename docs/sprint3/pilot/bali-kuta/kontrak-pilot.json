@@ -1,0 +1,121 @@
+{
+ "zona": "bali-kuta",
+ "sektor": "c1r2.png",
+ "status": "pilot gaya Sprint 3 - approved:false sampai owner menyetujui",
+ "rect": [
+  732,
+  976,
+  1536,
+  1024
+ ],
+ "ukuranDunia": [
+  3000,
+  2000
+ ],
+ "overlapSektorTetangga": 128,
+ "walkDiSektor": [
+  [
+   0,
+   0,
+   1536,
+   834
+  ],
+  [
+   0,
+   834,
+   1536,
+   190
+  ]
+ ],
+ "masterLama": "art/dunia/bali-kuta/sektor/c1r2.png",
+ "masterLamaSha256": "4760cf35e519523133ed08281f41767e8bd9be837c4383bfb3f797db41cbe4a7",
+ "keluaranWajib": {
+  "sektor": "art/dunia/bali-kuta/pilot-s3/sektor/c1r2.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
+  "oklusi": "art/dunia/bali-kuta/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 3000x2000 penuh, base sama)",
+  "catatan": "art/dunia/bali-kuta/pilot-s3/README.md: palet, cara melukis, apa yang disederhanakan"
+ },
+ "geometriBeku": {
+  "sha256": "7f5c966c18e188840a91ef76aa8ed6ee74d1f4d65be702d17f5068364ec8451a",
+  "sumber": "docs/sprint3/GEOMETRI_BEKU.json",
+  "cek": "node tools/dunia/beku-geometri.cjs --cek"
+ },
+ "oklusiDiSektor": [
+  {
+   "id": "kafe-pantai",
+   "base": 1367,
+   "bbox": [
+    711,
+    1039,
+    1540,
+    1372
+   ],
+   "file": "art/dunia/bali-kuta/oklusi/kafe-pantai.png"
+  },
+  {
+   "id": "toko-papan-selancar",
+   "base": 1365,
+   "bbox": [
+    1565,
+    1066,
+    2094,
+    1369
+   ],
+   "file": "art/dunia/bali-kuta/oklusi/toko-papan-selancar.png"
+  },
+  {
+   "id": "warung",
+   "base": 1368,
+   "bbox": [
+    2093,
+    1069,
+    2697,
+    1370
+   ],
+   "file": "art/dunia/bali-kuta/oklusi/warung.png"
+  }
+ ],
+ "cekOklusi": "python3 tools/dunia/oklusi_ulang.py art/dunia/bali-kuta --cek <pilot>/oklusi --wilayah 732,976,1536,1024",
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7
+  },
+  "sektorLama": {
+   "garisGelap": 0.0261,
+   "datar": 0.086,
+   "tepiKeras": 0.0625,
+   "warna95": 1891,
+   "saturasi": 0.582,
+   "kontrasL": 38.5,
+   "teksturLantai": 19.2
+  },
+  "alat": "python3 tools/dunia/audit_gaya.py --gambar <pilot> --nama pilot"
+ },
+ "kameraGameplay": {
+  "jendela": [
+   1536,
+   1024
+  ],
+  "zilaTinggi": 95,
+  "frame": "docs/sprint3/pilot/bali-kuta/komposit-zila.jpg",
+  "zilaDunia": [
+   1500,
+   1548
+  ],
+  "zilaDiFrame": [
+   768,
+   572
+  ],
+  "fokusDiFrame": [
+   420,
+   230
+  ]
+ },
+ "standar": "docs/sprint3/STANDAR_VISUAL.md",
+ "kontrakPilot": "docs/sprint3/KONTRAK_PILOT_GAYA.md"
+}

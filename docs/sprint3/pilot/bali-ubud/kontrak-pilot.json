@@ -1,0 +1,161 @@
+{
+ "zona": "bali-ubud",
+ "sektor": "c1r1.png",
+ "status": "pilot gaya Sprint 3 - approved:false sampai owner menyetujui",
+ "rect": [
+  1264,
+  488,
+  1536,
+  1024
+ ],
+ "ukuranDunia": [
+  2800,
+  2000
+ ],
+ "overlapSektorTetangga": 128,
+ "walkDiSektor": [
+  [
+   0,
+   292,
+   1536,
+   732
+  ],
+  [
+   1226,
+   152,
+   60,
+   150
+  ],
+  [
+   1236,
+   72,
+   80,
+   100
+  ],
+  [
+   1241,
+   0,
+   85,
+   92
+  ],
+  [
+   1216,
+   0,
+   100,
+   12
+  ]
+ ],
+ "masterLama": "art/dunia/bali-ubud/sektor/c1r1.png",
+ "masterLamaSha256": "b93f0677b77673612e11f542aadd526b9b706b81fd203edb59635e3fe5db9b57",
+ "keluaranWajib": {
+  "sektor": "art/dunia/bali-ubud/pilot-s3/sektor/c1r1.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
+  "oklusi": "art/dunia/bali-ubud/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 2800x2000 penuh, base sama)",
+  "catatan": "art/dunia/bali-ubud/pilot-s3/README.md: palet, cara melukis, apa yang disederhanakan"
+ },
+ "geometriBeku": {
+  "sha256": "f10b32ce82626aa74ae5a50ad56518620dae8ab710fe5dd41a1d05a8c47784b2",
+  "sumber": "docs/sprint3/GEOMETRI_BEKU.json",
+  "cek": "node tools/dunia/beku-geometri.cjs --cek"
+ },
+ "oklusiDiSektor": [
+  {
+   "id": "kafe",
+   "base": 1230,
+   "bbox": [
+    1900,
+    991,
+    2420,
+    1231
+   ],
+   "file": "art/dunia/bali-ubud/oklusi/kafe.png"
+  },
+  {
+   "id": "lapak-seni-3",
+   "base": 1210,
+   "bbox": [
+    1020,
+    1005,
+    1320,
+    1211
+   ],
+   "file": "art/dunia/bali-ubud/oklusi/lapak-seni-3.png"
+  },
+  {
+   "id": "pintu-air-3",
+   "base": 810,
+   "bbox": [
+    1510,
+    579,
+    1614,
+    709
+   ],
+   "file": "art/dunia/bali-ubud/oklusi/pintu-air-3.png"
+  },
+  {
+   "id": "pohon-2",
+   "base": 1590,
+   "bbox": [
+    1560,
+    1357,
+    1786,
+    1598
+   ],
+   "file": "art/dunia/bali-ubud/oklusi/pohon-2.png"
+  },
+  {
+   "id": "pohon-3",
+   "base": 1090,
+   "bbox": [
+    2501,
+    759,
+    2751,
+    1116
+   ],
+   "file": "art/dunia/bali-ubud/oklusi/pohon-3.png"
+  }
+ ],
+ "cekOklusi": "python3 tools/dunia/oklusi_ulang.py art/dunia/bali-ubud --cek <pilot>/oklusi --wilayah 1264,488,1536,1024",
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7
+  },
+  "sektorLama": {
+   "garisGelap": 0.0219,
+   "datar": 0.096,
+   "tepiKeras": 0.06,
+   "warna95": 3776,
+   "saturasi": 0.6,
+   "kontrasL": 38.8,
+   "teksturLantai": 33.5
+  },
+  "alat": "python3 tools/dunia/audit_gaya.py --gambar <pilot> --nama pilot"
+ },
+ "kameraGameplay": {
+  "jendela": [
+   1536,
+   1024
+  ],
+  "zilaTinggi": 95,
+  "frame": "docs/sprint3/pilot/bali-ubud/komposit-zila.jpg",
+  "zilaDunia": [
+   2550,
+   1060
+  ],
+  "zilaDiFrame": [
+   1286,
+   572
+  ],
+  "fokusDiFrame": [
+   330,
+   190
+  ]
+ },
+ "standar": "docs/sprint3/STANDAR_VISUAL.md",
+ "kontrakPilot": "docs/sprint3/KONTRAK_PILOT_GAYA.md"
+}

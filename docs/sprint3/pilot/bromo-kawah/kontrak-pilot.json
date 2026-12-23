@@ -1,0 +1,111 @@
+{
+ "zona": "bromo-kawah",
+ "sektor": "c1r2.png",
+ "status": "pilot gaya Sprint 3 - approved:false sampai owner menyetujui",
+ "rect": [
+  864,
+  1376,
+  1536,
+  1024
+ ],
+ "ukuranDunia": [
+  2400,
+  2400
+ ],
+ "overlapSektorTetangga": 128,
+ "walkDiSektor": [
+  [
+   306,
+   0,
+   280,
+   14
+  ],
+  [
+   286,
+   14,
+   330,
+   510
+  ],
+  [
+   0,
+   514,
+   1436,
+   410
+  ],
+  [
+   136,
+   924,
+   400,
+   100
+  ]
+ ],
+ "masterLama": "art/dunia/bromo-kawah/sektor/c1r2.png",
+ "masterLamaSha256": "6dc6050b44361d030e63dca5e57d6970fd98abf698f43a44e7484a40a7963cd6",
+ "keluaranWajib": {
+  "sektor": "art/dunia/bromo-kawah/pilot-s3/sektor/c1r2.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
+  "oklusi": "art/dunia/bromo-kawah/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 2400x2400 penuh, base sama)",
+  "catatan": "art/dunia/bromo-kawah/pilot-s3/README.md: palet, cara melukis, apa yang disederhanakan"
+ },
+ "geometriBeku": {
+  "sha256": "c722f203ec918ef20061667c09b6630474e952edada146d3eab6d7cfd2a8a1a9",
+  "sumber": "docs/sprint3/GEOMETRI_BEKU.json",
+  "cek": "node tools/dunia/beku-geometri.cjs --cek"
+ },
+ "oklusiDiSektor": [
+  {
+   "id": "warung-tenda",
+   "base": 2029,
+   "bbox": [
+    1651,
+    1776,
+    2025,
+    2030
+   ],
+   "file": "art/dunia/bromo-kawah/oklusi/warung-tenda.png"
+  }
+ ],
+ "cekOklusi": "python3 tools/dunia/oklusi_ulang.py art/dunia/bromo-kawah --cek <pilot>/oklusi --wilayah 864,1376,1536,1024",
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7
+  },
+  "sektorLama": {
+   "garisGelap": 0.0047,
+   "datar": 0.133,
+   "tepiKeras": 0.0181,
+   "warna95": 326,
+   "saturasi": 0.208,
+   "kontrasL": 27.6,
+   "teksturLantai": 20.1
+  },
+  "alat": "python3 tools/dunia/audit_gaya.py --gambar <pilot> --nama pilot"
+ },
+ "kameraGameplay": {
+  "jendela": [
+   1536,
+   1024
+  ],
+  "zilaTinggi": 95,
+  "frame": "docs/sprint3/pilot/bromo-kawah/komposit-zila.jpg",
+  "zilaDunia": [
+   1632,
+   1960
+  ],
+  "zilaDiFrame": [
+   768,
+   584
+  ],
+  "fokusDiFrame": [
+   720,
+   470
+  ]
+ },
+ "standar": "docs/sprint3/STANDAR_VISUAL.md",
+ "kontrakPilot": "docs/sprint3/KONTRAK_PILOT_GAYA.md"
+}

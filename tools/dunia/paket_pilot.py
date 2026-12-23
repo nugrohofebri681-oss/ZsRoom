@@ -14,7 +14,7 @@ Writes docs/sprint3/pilot/<zone>/ :
   kontrak-pilot.json     sector rect, required output, frozen geometry hash, occluders in the sector, style indicators
 The old master sector itself is NOT copied: it stays at art/dunia/<zone>/sektor/<file> (Sprint 2 version, kept).
 """
-import argparse, json, os, subprocess, sys
+import argparse, hashlib, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_gaya
@@ -122,7 +122,12 @@ def main():
         'zona': z, 'sektor': a.sektor, 'status': 'pilot gaya Sprint 3 - approved:false sampai owner menyetujui',
         'rect': [sx, sy, sw, sh], 'ukuranDunia': [W, H], 'overlapSektorTetangga': sj.get('overlapMin', 128),
         'walkDiSektor': walk_sek,
-        'masterLama': 'art/dunia/%s/sektor/%s' % (z, a.sektor), 'masterLamaSha256': sek['source']['sha256'] if 'source' in sek else None,
+        # masterLamaSha256 is the sha of the cut sector file itself (identical to the latar crop). The generation source
+        # in raw/ differs: Sprint 2 blended the seams and ran detail paint passes after generation (see sektor.json).
+        'masterLama': 'art/dunia/%s/sektor/%s' % (z, a.sektor),
+        'masterLamaSha256': hashlib.sha256(open(os.path.join(ROOT, 'art/dunia', z, 'sektor', a.sektor), 'rb').read()).hexdigest(),
+        'sumberGenerasi': {'file': 'art/dunia/%s/raw/%s' % (z, sek['source']['file']), 'sha256': sek['source']['sha256'],
+                           'catatan': 'keluaran generasi sebelum sambungan dan detail paint Sprint 2; tidak sama piksel dengan masterLama'} if 'source' in sek else None,
         'keluaranWajib': {
             'sektor': 'art/dunia/%s/pilot-s3/sektor/%s (PNG RGB %dx%d, native, tanpa upscale, tanpa filter pixelation)' % (z, a.sektor, sw, sh),
             'oklusi': 'art/dunia/%s/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas %dx%d penuh, base sama)' % (z, W, H),

@@ -40,7 +40,12 @@
   ]
  ],
  "masterLama": "art/dunia/bromo-kawah/sektor/c1r2.png",
- "masterLamaSha256": "6dc6050b44361d030e63dca5e57d6970fd98abf698f43a44e7484a40a7963cd6",
+ "masterLamaSha256": "c8b20336979e789486c0e38230af2e0eedb0c43f15174ef8965075700182114f",
+ "sumberGenerasi": {
+  "file": "art/dunia/bromo-kawah/raw/bromo-kawah-c1r2.png",
+  "sha256": "6dc6050b44361d030e63dca5e57d6970fd98abf698f43a44e7484a40a7963cd6",
+  "catatan": "keluaran generasi sebelum sambungan dan detail paint Sprint 2; tidak sama piksel dengan masterLama"
+ },
  "keluaranWajib": {
   "sektor": "art/dunia/bromo-kawah/pilot-s3/sektor/c1r2.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
   "oklusi": "art/dunia/bromo-kawah/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 2400x2400 penuh, base sama)",

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tinjauan Pilot Sprint 3 · approved:false</title>
+<style>
+  :root { --bg:#1d1520; --panel:#2a1f2e; --line:#47354d; --ink:#ffeef4; --soft:#cdb6c4; --pink:#e88fb0; --ok:#8fd19e; --warn:#f2c46b; --bad:#f08a8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:16px 16px 8px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:22px 0 8px; }
+  h3 { font-size:14px; margin:14px 0 4px; color:var(--soft); text-transform:uppercase; letter-spacing:.04em; }
+  .sub { color:var(--soft); font-size:13px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:99px; background:#4a2b3a; color:var(--pink); font-size:12px; font-weight:600; }
+  main { padding:0 12px 40px; max-width:980px; margin:0 auto; }
+  .tabs, .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--line); }
+  button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; min-height:40px; cursor:pointer; }
+  button.on { background:var(--pink); color:#2a1020; border-color:var(--pink); font-weight:700; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; margin:12px 0; }
+  .stage { position:relative; width:100%; border-radius:10px; overflow:hidden; background:#000; touch-action:pan-y; }
+  .stage img { display:block; width:100%; height:auto; }
+  .stage .top { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .stage .lbl { position:absolute; top:8px; padding:2px 8px; border-radius:6px; background:rgba(20,10,20,.75); font-size:12px; font-weight:600; pointer-events:none; }
+  .stage .l { left:8px; } .stage .r { right:8px; }
+  .stage .garis { position:absolute; top:0; bottom:0; width:2px; background:#fff; box-shadow:0 0 4px #000; pointer-events:none; }
+  .potret { max-width:420px; margin:0 auto; }
+  input[type=range] { width:100%; margin:10px 0 2px; accent-color:var(--pink); }
+  .row { display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  ul { margin:4px 0; padding-left:20px; } li { margin:3px 0; }
+  .plus li::marker { content:"+  "; color:var(--ok); } .min li::marker { content:"−  "; color:var(--bad); } .rev li::marker { content:"→  "; color:var(--warn); }
+  .verdict { border-left:4px solid var(--warn); padding:6px 10px; background:#33263a; border-radius:6px; margin:8px 0; }
+  details { margin:8px 0; } summary { cursor:pointer; color:var(--pink); font-weight:600; padding:6px 0; }
+  details img { width:100%; border-radius:8px; margin:6px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } td, th { border-bottom:1px solid var(--line); padding:5px 4px; text-align:left; vertical-align:top; }
+  .game { position:relative; width:100%; aspect-ratio:9/16; max-height:82vh; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#000; }
+  @media (orientation:landscape) { .game { aspect-ratio:16/10; } }
+  .game iframe { width:100%; height:100%; border:0; display:block; }
+  .game .tutup { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:20px; color:var(--soft); }
+  .status { font-size:13px; color:var(--soft); min-height:20px; }
+  .small { font-size:12px; color:var(--soft); }
+  a { color:var(--pink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tinjauan Pilot Sprint 3 <span class="badge">approved:false</span></h1>
+  <div class="sub">World Visual Harmonization: Bedroom V2 vs artwork Sprint 2 vs pilot Sprint 3, satu sektor per zona.
+    Semua frame diambil dari renderer game yang sebenarnya, dengan sprite Zila asli dan posisi kamera yang sama.
+    Keputusan gaya ada di tangan pemilik.</div>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+
+  <section class="card">
+    <h2 id="judul"></h2>
+    <div class="sub" id="fokus"></div>
+    <div class="row">
+      <div class="seg" id="orient">
+        <button data-o="potret" class="on">HP (potret)</button><button data-o="lanskap">Lanskap</button>
+      </div>
+      <div class="seg" id="versi">
+        <button data-v="kamar">Kamar</button><button data-v="s2">Sprint 2</button><button data-v="s3" class="on">Sprint 3</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <img id="imBawah" alt="Sprint 2">
+      <img id="imAtas" class="top" alt="Sprint 3">
+      <img id="imKamar" class="top" alt="Kamar" style="display:none">
+      <div class="garis" id="garis"></div>
+      <span class="lbl l" id="lblL">Sprint 2</span><span class="lbl r" id="lblR">Sprint 3</span>
+    </div>
+    <input type="range" id="geser" min="0" max="100" value="100" aria-label="Geser Sprint 2 ke Sprint 3">
+    <div class="small">Geser untuk membandingkan: kiri garis Sprint 2, kanan garis Sprint 3. Ketuk gambar untuk berganti langsung.
+      NPC bergerak sendiri, jadi posisinya bisa sedikit berbeda antar-frame.</div>
+
+    <h3>Detail 2× (kamar | Sprint 2 | Sprint 3)</h3>
+    <img id="imDetail" style="width:100%;border-radius:8px" alt="Detail 2x" loading="lazy">
+
+    <h3>Catatan tinjauan Claude</h3>
+    <div id="catatan"></div>
+
+    <details><summary>Bukti teknis: geometri beku, oklusi, sambungan</summary>
+      <div id="bukti"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Coba main langsung (toggle Sprint 2 ↔ Sprint 3)</h2>
+    <div class="sub">Game asli dimuat dalam mode review (<code>?seni=review</code>). Pilot hanya dipasang sementara di dalam sesi ini lewat
+      <code>ZDunia.pasangSeni</code>. Aset game, data dan geometri tidak berubah. Joystick dan tombol A bekerja seperti biasa.</div>
+    <div class="row">
+      <div class="seg" id="mainZona"></div>
+    </div>
+    <div class="row">
+      <div class="seg" id="mainVersi"><button data-v="s2">Sprint 2</button><button data-v="s3" class="on">Sprint 3</button></div>
+      <button id="penuh">Layar penuh</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="game" id="game"><div class="tutup" id="tutup"><div>Game belum dimuat (± 10 MB).<br><br><button id="muat" class="on">Muat game</button></div></div></div>
+    <div class="small">Zila masuk tepat di titik kamera pilot. Mengganti versi mempertahankan posisi Zila. Tepi sektor pilot memang bersambung dengan sektor Sprint 2,
+      dan itu wajar untuk pilot. Mode review menyimpan riwayat kunjungan di browser ini, sama seperti tautan review lainnya.</div>
+  </section>
+
+  <section class="card">
+    <h2>Yang diminta dari pemilik</h2>
+    <ul>
+      <li>Apakah arah gaya Kuta boleh dijadikan acuan, dengan tambahan butiran halus pada paving?</li>
+      <li>Ubud dan Kawah: setuju dengan arah revisi di catatan masing-masing?</li>
+      <li>Kuta: apakah pergeseran dari senja oranye ke mauve-merah muda bisa diterima sebagai identitas Kuta?</li>
+    </ul>
+    <div class="small">Belum ada produksi massal. Master Sprint 2, sprite Zila (63 file terkunci), Bedroom V2, geometri dan gameplay tidak berubah.
+      PR pilot: #276 Ubud, #277 Kuta, #278 Kawah (Draft, approved:false).</div>
+  </section>
+</main>
+<script>
+const G = 'gambar/';
+const Z = {
+  'bali-kuta': { nama: 'Kuta', pr: 277, sektor: 'c1r2', zila: [1500, 1548],
+    fokus: 'Sektor c1r2: bangunan, paving, furnitur. Kandidat referensi gaya terkuat.',
+    plus: ['Bangunan paling dekat dengan bahasa visual kamar: kontur cokelat-plum, cel shading genteng dan alang-alang, dan detail tetap kaya (lampu, botol, bunga, papan selancar). Tidak kehilangan kekayaan visual.',
+      'Palet bergeser ke merah-mauve senja yang menyatu dengan kamar: piksel oranye jenuh turun dari 62% ke 17%.',
+      'Paving lebih tenang: tekstur lantai 19,2 → 11,7 (kamar 12,7). Marka parkir tetap terbaca dan Zila menonjol.',
+      'Geometri pas: tepi bangunan, POI, exit dan base oklusi sama persis. Mask Sprint 2 tetap membungkus siluet baru.'],
+    min: ['Paving terlalu bersih. Karpet dan kayu kamar punya butiran halus (mikrotekstur 10,8), paving pilot hanya 5,0. Bidang luas mulai terasa seperti vektor.',
+      'Batu heksagon besar dan sangat seragam, sehingga ritmenya terasa seperti stempel.',
+      'Identitas senja oranye Kuta melemah. Sektor laut dan matahari terbenam di atas masih Sprint 2, jadi suhu warna akan perlu diputuskan untuk seluruh peta.'],
+    rev: ['Tambahkan butiran halus ringan di paving dan dinding, seperti bintik karpet kamar, tanpa menambah keramaian bentuk.',
+      'Variasikan ukuran batu dan selipkan beberapa batu yang lebih kecil.',
+      'Pertahankan bangunan apa adanya. Ini acuan terbaik untuk bangunan, furnitur dan lampu.'],
+    verdict: 'Arah gaya paling meyakinkan dari ketiganya, layak menjadi acuan setelah revisi kecil di paving. Belum siap produksi massal.' },
+  'bali-ubud': { nama: 'Ubud', pr: 276, sektor: 'c1r1', zila: [2550, 1060],
+    fokus: 'Sektor c1r1: pohon, sawah, air, batu. Fokus: dominasi oranye, kontras bayangan, keramaian tanah.',
+    plus: ['Tembok batu berlumut, saluran air dan jembatan kini bergaya dengan kontur jelas. Air terbaca sebagai bidang tenang.',
+      'Pintu air (puzzle subak) tetap jelas terbaca dan tepat di posisi beku.',
+      'Mask pohon-3 kini pas dengan mahkota kelapa (base 1090 tetap). Ini memperbaiki catatan audit. Empat mask lain identik dengan Sprint 2.',
+      'Mikrotekstur tetap ada (9,4, dekat kamar 10,8), jadi tidak terasa vektor.'],
+    min: ['Dominasi oranye-salmon: tanah terakota jenuh dan terang mengisi sebagian besar layar (piksel oranye jenuh 57%, Sprint 2 70%; kamar 12%). Satu warna menguasai frame potret.',
+      'Bayangan kanopi berbentuk potongan puzzle bertepi keras, besar dan berulang. Kontras terang-gelapnya sedikit turun (1,68 → 1,49), tetapi tepi kerasnya membuat bayangan ini elemen paling ramai di layar, dan pohon sumbernya tidak tampak.',
+      'Tanah ramai: lempengan batu dan kerikil tersebar di seluruh area jalan. Tekstur lantai 27,2 (target ≤ ~20).',
+      'Rumpun padi di atas identik dan berulang seperti stempel.'],
+    rev: ['Tanah menjadi cokelat-terakota yang lebih kalem dan sedikit lebih gelap, sedikit condong mauve. Oranye cukup untuk aksen genteng dan cahaya.',
+      'Bayangan pohon lebih tipis dan lebih lembut, lebih sedikit, dan hanya dekat pohon yang terlihat.',
+      'Kumpulkan lempengan batu di tepi jalur dan biarkan area jalan Zila lebih kosong.',
+      'Variasikan tinggi dan kemiringan rumpun padi.'],
+    verdict: 'Perlu revisi warna tanah dan bayangan sebelum dinilai lagi. Air, batu dan pintu air sudah ke arah yang benar.' },
+  'bromo-kawah': { nama: 'Kawah Bromo', pr: 278, sektor: 'c1r2', zila: [1632, 1960],
+    fokus: 'Sektor c1r2: tekstur tanah, tangga, cahaya luar ruangan. Fokus: terlalu polos, nuansa ungu, tekstur ilustratif halus.',
+    plus: ['Tangga, pegangan, warung tenda dan batu besar terbaca sangat jelas, dengan kontur rapi. Geometri tangga tetap di koridor jalan.',
+      'Zila paling kontras di layar.',
+      'Tanah kini tenang, dari pasir foto-lukis menjadi bidang yang terbaca.'],
+    min: ['Terlalu polos: mikrotekstur hanya 1,5 (kamar 10,8; Sprint 2 4,9). Pasir menjadi bidang rata seperti kartun datar. Inilah risiko kehilangan kekayaan visual Bedroom V2.',
+      'Nuansa ungu: sekitar 86% piksel bernada ungu-lavender. Pasir vulkanik abu-kehitaman khas Bromo melemah, dan tangga serta tenda ikut mauve.',
+      'Cahaya fajar tidak punya arah. Benda hampir tidak melempar bayangan, sehingga kesan pagi di luar ruangan hilang.'],
+    rev: ['Pasir menjadi abu-arang hangat (sedikit cokelat). Ungu hanya untuk bayangan dan langit jauh.',
+      'Tambahkan tekstur ilustratif halus: butiran pasir, riak angin, jejak di setapak, kerikil kecil. Skala halus dan tenang, bukan foto.',
+      'Cahaya fajar dari satu arah: sisi terang hangat-persik dan bayangan lembut di bawah tenda, batu dan tangga.'],
+    verdict: 'Perlu revisi tekstur dan palet. Bentuk dan keterbacaan sudah baik, tetapi permukaannya terlalu kosong dan terlalu ungu.' }
+};
+const urut = ['bali-kuta', 'bali-ubud', 'bromo-kawah'];
+let zona = 'bali-kuta', orient = 'potret', versi = 's3';
+const $ = id => document.getElementById(id);
+const html = (t, a) => '<ul class="' + t + '">' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+
+function gambar() {
+  const f = (v) => G + (v === 'kamar' ? 'kamar' : zona + '-' + v) + '-' + orient + '.jpg';
+  $('imBawah').src = f('s2'); $('imAtas').src = f('s3'); $('imKamar').src = f('kamar');
+  $('stage').classList.toggle('potret', orient === 'potret');
+  tampil();
+}
+function tampil() {
+  const k = versi === 'kamar';
+  $('imKamar').style.display = k ? 'block' : 'none';
+  $('lblL').textContent = k ? 'Bedroom V2 (acuan)' : 'Sprint 2'; $('lblR').style.display = k ? 'none' : '';
+  const v = +$('geser').value;
+  $('imAtas').style.clipPath = 'inset(0 0 0 ' + (100 - v) + '%)';
+  $('garis').style.left = (100 - v) + '%'; $('garis').style.display = k || v === 0 || v === 100 ? 'none' : '';
+  $('lblL').style.display = !k && v === 100 ? 'none' : ''; if (!k) $('lblR').style.display = v === 0 ? 'none' : '';
+}
+function pilihVersi(v) {
+  versi = v; if (v === 's2') $('geser').value = 0; if (v === 's3') $('geser').value = 100;
+  document.querySelectorAll('#versi button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); tampil();
+}
+function pilihZona(z) {
+  zona = z; const d = Z[z];
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.z === z));
+  $('judul').textContent = d.nama + ' · sektor ' + d.sektor + ' · PR #' + d.pr;
+  $('fokus').textContent = d.fokus;
+  $('imDetail').src = G + z + '-detail.jpg';
+  $('catatan').innerHTML = '<div class="verdict">' + d.verdict + '</div><h3>Yang berhasil</h3>' + html('plus', d.plus) +
+    '<h3>Masalah</h3>' + html('min', d.min) + '<h3>Usulan revisi</h3>' + html('rev', d.rev);
+  $('bukti').innerHTML = '<p class="small">Hijau = area jalan, merah = prop padat, biru = POI, ungu = exit, cyan = rute NPC. Semuanya identik dengan Sprint 2 (beku-geometri --cek lulus untuk 29 peta).</p>' +
+    '<img loading="lazy" src="' + G + z + '-geometri.jpg" alt="geometri">' +
+    '<p class="small">Garis warna = tepi mask oklusi (base beku) di atas lukisan pilot. Piksel oklusi dibangun ulang dari lukisan baru.</p>' +
+    '<img loading="lazy" src="' + G + z + '-oklusi.jpg" alt="oklusi">' +
+    '<p class="small">Kotak kuning = sektor pilot di dalam peta. Di luar kotak, piksel identik dengan master checkpoint 3cfdf06.</p>' +
+    '<img loading="lazy" src="' + G + z + '-sambungan.jpg" alt="sambungan">';
+  gambar();
+}
+urut.forEach(z => { const b = document.createElement('button'); b.textContent = Z[z].nama; b.dataset.z = z; b.onclick = () => pilihZona(z); $('tabs').append(b); });
+document.querySelectorAll('#orient button').forEach(b => b.onclick = () => { orient = b.dataset.o; document.querySelectorAll('#orient button').forEach(x => x.classList.toggle('on', x === b)); gambar(); });
+document.querySelectorAll('#versi button').forEach(b => b.onclick = () => pilihVersi(b.dataset.v));
+$('geser').oninput = () => { versi = +$('geser').value === 0 ? 's2' : 's3'; document.querySelectorAll('#versi button').forEach(b => b.classList.toggle('on', b.dataset.v === versi && (+$('geser').value === 0 || +$('geser').value === 100))); $('imKamar').style.display = 'none'; tampil(); };
+$('stage').onclick = () => pilihVersi(versi === 's3' ? 's2' : 's3');
+pilihZona('bali-kuta');
+
+// ---- playable preview: the real game in an iframe, pilot applied with ZDunia.pasangSeni (session only)
+let cw = null, mainZona = 'bali-kuta', mainVersi = 's3';
+const S2 = {}, S3 = {};
+const lapor = t => { $('status').textContent = t; };
+urut.forEach(z => { const b = document.createElement('button'); b.textContent = Z[z].nama; b.dataset.z = z; b.onclick = () => { mainZona = z; tandai(); masuk(false); }; $('mainZona').append(b); });
+function tandai() {
+  document.querySelectorAll('#mainZona button').forEach(b => b.classList.toggle('on', b.dataset.z === mainZona));
+  document.querySelectorAll('#mainVersi button').forEach(b => b.classList.toggle('on', b.dataset.v === mainVersi));
+}
+document.querySelectorAll('#mainVersi button').forEach(b => b.onclick = () => { mainVersi = b.dataset.v; tandai(); masuk(true); });
+tandai();
+async function muat() {
+  $('tutup').innerHTML = '<div>Memuat game…</div>';
+  const f = document.createElement('iframe'); f.allow = 'fullscreen; autoplay'; f.src = '../../../index.html?seni=review'; $('game').append(f);
+  await new Promise(r => f.onload = r); cw = f.contentWindow;
+  // ZDunia, ZDUNIA_SENI, P and currentMap are global lexical bindings of the game (not window properties): use eval.
+  const siap = () => { try { return cw.eval("typeof ZDunia === 'object' && ZDunia.on && typeof C === 'object'"); } catch (e) { return false; } };
+  for (let i = 0; i < 300 && !siap(); i++) await new Promise(r => setTimeout(r, 100));
+  if (!siap()) { lapor('Game belum siap. Coba muat ulang halaman.'); return; }
+  for (const z of urut) {
+    S2[z] = cw.eval('JSON.stringify(ZDUNIA_SENI[' + JSON.stringify(z) + '])');
+    S3[z] = await (await fetch('aset/' + z + '/seni-s3.json')).text();
+  }
+  $('tutup').remove(); lapor('Siap. Pilih zona atau versi.'); masuk(false);
+}
+function masuk(tetap) {
+  if (!cw) return;
+  const z = mainZona, di = cw.eval('currentMap') === z && tetap;
+  const pos = di ? JSON.parse(cw.eval('JSON.stringify({x:P.x,y:P.y,dir:P.dir})')) : { x: Z[z].zila[0], y: Z[z].zila[1], dir: 'down' };
+  const e = mainVersi === 's3' ? S3[z] : S2[z], teks = Z[z].nama + ' · ' + (mainVersi === 's3' ? 'Pilot Sprint 3' : 'Sprint 2');
+  cw.eval('ZDunia.pasangSeni(' + JSON.stringify(z) + ',' + e + ');ZDunia.enter(' + JSON.stringify(z) + ',' + JSON.stringify(pos) + ',' + JSON.stringify(teks) + ')');
+  lapor(Z[z].nama + ': ' + (mainVersi === 's3' ? 'pilot Sprint 3 (approved:false)' : 'artwork Sprint 2'));
+}
+$('muat').onclick = muat;
+$('penuh').onclick = () => { const g = $('game'); (g.requestFullscreen || g.webkitRequestFullscreen || (() => {})).call(g); };
+</script>
+</body>
+</html>

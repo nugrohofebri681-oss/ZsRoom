@@ -46,7 +46,12 @@
   ]
  ],
  "masterLama": "art/dunia/bali-ubud/sektor/c1r1.png",
- "masterLamaSha256": "b93f0677b77673612e11f542aadd526b9b706b81fd203edb59635e3fe5db9b57",
+ "masterLamaSha256": "35005ac74a3c66cc40607db06ac3ad32ea3db0dee1a7dbd34fd27bb8ad6d371a",
+ "sumberGenerasi": {
+  "file": "art/dunia/bali-ubud/raw/bali-ubud-c1r1.png",
+  "sha256": "b93f0677b77673612e11f542aadd526b9b706b81fd203edb59635e3fe5db9b57",
+  "catatan": "keluaran generasi sebelum sambungan dan detail paint Sprint 2; tidak sama piksel dengan masterLama"
+ },
  "keluaranWajib": {
   "sektor": "art/dunia/bali-ubud/pilot-s3/sektor/c1r1.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
   "oklusi": "art/dunia/bali-ubud/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 2800x2000 penuh, base sama)",

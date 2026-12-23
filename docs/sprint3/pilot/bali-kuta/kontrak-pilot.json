@@ -28,7 +28,12 @@
   ]
  ],
  "masterLama": "art/dunia/bali-kuta/sektor/c1r2.png",
- "masterLamaSha256": "4760cf35e519523133ed08281f41767e8bd9be837c4383bfb3f797db41cbe4a7",
+ "masterLamaSha256": "7697e4600bd64985407daf7b256bbab3fec3c206f98b3e33a7c1d7a3480d6d40",
+ "sumberGenerasi": {
+  "file": "art/dunia/bali-kuta/raw/bali-kuta-c1r2.png",
+  "sha256": "4760cf35e519523133ed08281f41767e8bd9be837c4383bfb3f797db41cbe4a7",
+  "catatan": "keluaran generasi sebelum sambungan dan detail paint Sprint 2; tidak sama piksel dengan masterLama"
+ },
  "keluaranWajib": {
   "sektor": "art/dunia/bali-kuta/pilot-s3/sektor/c1r2.png (PNG RGB 1536x1024, native, tanpa upscale, tanpa filter pixelation)",
   "oklusi": "art/dunia/bali-kuta/pilot-s3/oklusi/<id>.png untuk setiap oklusi di daftar ini (kanvas 3000x2000 penuh, base sama)",

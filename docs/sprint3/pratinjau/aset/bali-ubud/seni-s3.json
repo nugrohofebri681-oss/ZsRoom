@@ -1,0 +1,168 @@
+{
+"status": "review",
+"approved": false,
+"world": [
+2800,
+2000
+],
+"tiles": [
+{
+"src": "assets/dunia/bali-ubud/tanah-0-0.webp",
+"x": 0,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-ubud/tanah-1-0.webp",
+"x": 1024,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-ubud/tanah-2-0.webp",
+"x": 2048,
+"y": 0,
+"w": 752,
+"h": 1024
+},
+{
+"src": "assets/dunia/bali-ubud/tanah-0-1.webp",
+"x": 0,
+"y": 1024,
+"w": 1024,
+"h": 976
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-ubud/tanah-1-1.webp",
+"x": 1024,
+"y": 1024,
+"w": 1024,
+"h": 976
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-ubud/tanah-2-1.webp",
+"x": 2048,
+"y": 1024,
+"w": 752,
+"h": 976
+}
+],
+"occ": [
+[
+"kafe",
+1230,
+1900,
+991,
+520,
+240,
+1196,
+0
+],
+[
+"lapak-seni-1",
+1210,
+260,
+994,
+300,
+217,
+1718,
+0
+],
+[
+"lapak-seni-2",
+1210,
+640,
+995,
+300,
+216,
+0,
+368
+],
+[
+"lapak-seni-3",
+1210,
+1020,
+1005,
+300,
+206,
+302,
+368
+],
+[
+"pintu-air-1",
+810,
+699,
+574,
+92,
+125,
+710,
+368
+],
+[
+"pintu-air-2",
+810,
+1086,
+575,
+94,
+123,
+804,
+368
+],
+[
+"pintu-air-3",
+810,
+1510,
+579,
+104,
+130,
+604,
+368
+],
+[
+"pohon-1",
+1090,
+22,
+778,
+202,
+315,
+764,
+0
+],
+[
+"pohon-2",
+1590,
+1560,
+1357,
+226,
+241,
+968,
+0
+],
+[
+"pohon-3",
+1090,
+2460,
+763,
+297,
+354,
+465,
+0
+],
+[
+"pura-desa-dilihat-dari-jalan",
+660,
+96,
+235,
+463,
+366,
+0,
+0
+]
+],
+"atas": [],
+"sumber": "",
+"catatan": "",
+"oklusiSrc": "docs/sprint3/pratinjau/aset/bali-ubud/oklusi.webp"
+}

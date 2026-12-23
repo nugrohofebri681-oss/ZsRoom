@@ -1,0 +1,156 @@
+# Sprint 3 · Tinjauan independen pilot gaya
+
+Status: **approved:false**. Tinjauan Claude atas PR #277 (Kuta), #276 (Ubud) dan #278 (Kawah Bromo). Keputusan gaya ada di tangan pemilik.
+Halaman review untuk HP ada di `docs/sprint3/pratinjau/index.html`. Isinya perbandingan sebelum-sesudah dan game yang bisa dimainkan dengan toggle Sprint 2 ↔ Sprint 3.
+
+## 1. Cara meninjau
+
+- Ketiga cabang Codex digabung **lokal saja** di atas `e54f3ae` untuk ditinjau, lalu dilepas lagi. Tidak ada yang di-push dan PR tetap Draft.
+- Setiap PR hanya menambah file di `art/dunia/<zona>/pilot-s3/`, dan `SHA256SUMS` di dalamnya cocok.
+- Frame diambil dari renderer game sungguhan dengan sprite Zila asli (`tools/dunia/pratinjau-s3.cjs`). Untuk setiap zona, Bedroom V2, Sprint 2 dan Sprint 3 memakai posisi Zila dan kamera yang identik.
+  - Lanskap: back-buffer 1 u = 1 px.
+  - Potret: tangkapan layar halaman pada viewport HP 412×915, dpr 2.
+- Pilot dipasang dengan `ZDunia.pasangSeni` dari `docs/sprint3/pratinjau/aset/<zona>/seni-s3.json`. `assets/` dan `dunia/data/` tidak disentuh.
+- Angka indikator hanya membantu mata, **bukan** gerbang kelulusan. Penilaian di bawah terutama berasal dari melihat frame dan detail 2×.
+
+## 2. Gerbang teknis
+
+| | Kuta | Ubud | Kawah |
+|---|---|---|---|
+| Ukuran 1536×1024 RGB, tanpa transparansi | lulus | lulus | lulus |
+| Native, bukan hasil upscale (energi setelah resample 2× ≤ 0,75) | 0,414 | 0,501 | 0,496 |
+| Bukan filter pixelation (tetangga identik < 50%) | 1,3% | 4,1% | 9,1% |
+| `oklusi_ulang.py --cek` (id, tapak, base beku, piksel = latar baru) | lulus | lulus | lulus |
+| `beku-geometri.cjs --cek` | 29 peta utuh | 29 peta utuh | 29 peta utuh |
+| Lock Zila | 63 file utuh | 63 file utuh | 63 file utuh |
+
+### Keselarasan dengan geometri dan mask
+
+Overlay geometri beku digambar di atas lukisan baru. Pintu, tepi bangunan, anak tangga, tepi air, jembatan, pintu air, meja dan POI tetap di tempatnya pada ketiga pilot.
+
+Tepi semua mask oklusi juga digambar di atas lukisan baru (gambar `*-oklusi.jpg` di pratinjau):
+
+- **Kuta:** mask Sprint 2 `kafe-pantai`, `toko-papan-selancar` dan `warung` membungkus siluet baru dengan longgar yang sama seperti sebelumnya.
+- **Ubud:**
+  - `pohon-3` dipotong ulang oleh Codex mengikuti mahkota kelapa baru dan kini pas. Ini memperbaiki catatan di AUDIT_GAYA.
+  - Empat mask lain (`kafe`, `lapak-seni-3`, `pintu-air-3`, `pohon-2`) alpha-nya identik dengan Sprint 2.
+- **Kawah:** mask `warung-tenda` pas dengan tenda baru.
+
+## 3. Hash PNG sumber dan kesamaan piksel
+
+Codex melaporkan bahwa SHA-256 sektor acuan berbeda dari `masterLamaSha256` di kontrak. **Penyebabnya kesalahan di kontrak (alat `paket_pilot.py`), bukan perubahan master.**
+
+- `masterLamaSha256` diisi hash file **`art/dunia/<zona>/raw/<zona>-<sektor>.png`**, yaitu keluaran generasi mentah.
+  - Sprint 2 menyambung sektor dengan overlap 128 px dan menjalankan *detail paint pass* setelah generasi (tercatat di `sektor.json`). Karena itu file raw tidak sama piksel dengan sektor final.
+  - Raw dan sektor final berbeda di 63% (Kuta), 100% (Ubud) dan 65% (Kawah) piksel.
+- File yang dirujuk kontrak, `art/dunia/<zona>/sektor/<sektor>.png`, identik piksel dengan crop `latar.png` checkpoint `3cfdf06`.
+  - Hash-nya: Kuta `7697e460…`, Ubud `35005ac7…`, Kawah `c8b20336…`, persis yang diukur Codex.
+- **Perbaikan:**
+  - `paket_pilot.py` kini menulis `masterLamaSha256` dari file sektor itu sendiri.
+  - Hash raw dicatat terpisah sebagai `sumberGenerasi`.
+  - Ketiga `kontrak-pilot.json` sudah diperbarui. Gambar paket tidak berubah.
+- Sejak `3cfdf06`, tidak ada perubahan di `art/`, `assets/` maupun `dunia/`. Master Sprint 2 tetap utuh.
+
+Kesamaan piksel terhadap master checkpoint (latar dengan pilot ditempel, dibanding `art/dunia/<zona>/latar.png` di `3cfdf06`):
+
+| | di luar sektor pilot | di dalam sektor | oklusi di luar sektor |
+|---|---|---|---|
+| Kuta | identik | = PNG pilot | identik dengan master |
+| Ubud | identik | = PNG pilot | identik dengan master (alpha `pohon-3` sengaja diubah) |
+| Kawah | identik | = PNG pilot | identik dengan master |
+
+Untuk pratinjau, tile webp yang tidak menyentuh sektor pilot ternyata identik byte dengan tile runtime. Karena itu `seni-s3.json` langsung memakai tile runtime tersebut, dan hanya tile yang tersentuh pilot yang disimpan di `docs/sprint3/pratinjau/aset/`.
+
+## 4. Penilaian gaya
+
+Indikator pendukung:
+
+- Mikrotekstur = simpangan baku luma setelah dikurangi blur Gaussian 1,2 px, diukur di area jalan terbuka.
+- Rona = porsi piksel jenuh (S > 0,35, V > 0,25) per rentang hue.
+
+| | Kamar | Kuta S2 → S3 | Ubud S2 → S3 | Kawah S2 → S3 |
+|---|---|---|---|---|
+| Tekstur lantai (keramaian bentuk) | 12,7 | 19,2 → **11,7** | 33,5 → 27,2 | 20,1 → 22,9 |
+| Mikrotekstur (butiran halus) | 10,8 | 10,8 → **5,0** | 9,3 → 9,4 | 4,9 → **1,5** |
+| Piksel oranye jenuh | 12% | 62% → 17% | 70% → **57%** | 15% → 2% |
+| Piksel ungu | 10% | 1% → 1% | 0% → 0% | 0% → **86%** |
+| Kontur gelap (garisGelap) | 0,062 | 0,026 → 0,032 | 0,022 → 0,038 | 0,005 → 0,014 |
+
+Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya bentuk dan kontur.** Permukaannya juga punya butiran halus, seperti bintik karpet, serat kayu dan kilau kecil. Tanpa lapisan ini, gaya bergeser menjadi kartun datar. Kuta kehilangan separuh butiran tersebut, Kawah hampir seluruhnya.
+
+### Kuta (#277): kandidat referensi terkuat
+
+- **Berhasil:**
+  - Bangunan paling dekat dengan bahasa visual kamar: kontur cokelat-plum, cel shading genteng dan alang-alang, dengan detail tetap kaya (lampu, botol, bunga, papan selancar).
+  - Palet bergeser ke merah-mauve senja yang menyatu dengan kamar.
+  - Paving lebih tenang, marka parkir terbaca, dan Zila menonjol.
+- **Masalah:**
+  - Paving terlalu bersih (mikrotekstur 5,0 vs 10,8).
+  - Batu heksagon besar dan seragam, sehingga ritmenya seperti stempel.
+  - Identitas senja oranye Kuta melemah. Suhu warna perlu diputuskan untuk seluruh peta, karena laut dan matahari terbenam masih Sprint 2.
+- **Usulan:**
+  - Tambahkan butiran halus ringan pada paving dan dinding, serta variasi ukuran batu.
+  - Bangunan dipertahankan.
+- **Kesimpulan:** layak menjadi acuan setelah revisi kecil pada paving.
+
+### Ubud (#276): perlu revisi tanah dan bayangan
+
+- **Berhasil:**
+  - Tembok batu, air, jembatan dan pintu air bergaya dan terbaca.
+  - Mask `pohon-3` sudah benar.
+  - Mikrotekstur terjaga.
+- **Masalah:**
+  - Tanah oranye-salmon yang jenuh dan terang menguasai frame.
+  - Bayangan kanopi berbentuk puzzle bertepi keras, besar dan berulang. Kontras luma sedikit turun (p90/p10 1,68 → 1,49), tetapi tepi kerasnya membuat bayangan ini elemen paling ramai di layar, sementara pohon sumbernya tidak terlihat.
+  - Lempengan batu dan kerikil tersebar di seluruh area jalan.
+  - Rumpun padi identik dan berulang.
+- **Usulan:**
+  - Tanah menjadi cokelat-terakota yang lebih kalem, sedikit condong mauve.
+  - Bayangan pohon lebih tipis, lembut dan sedikit, dan hanya dekat pohon yang terlihat.
+  - Lempengan batu dikumpulkan di tepi jalur.
+  - Rumpun padi divariasikan.
+
+### Kawah Bromo (#278): perlu revisi tekstur dan palet
+
+- **Berhasil:**
+  - Tangga, pegangan, tenda dan batu besar terbaca sangat jelas, dengan geometri pas.
+  - Zila paling kontras.
+- **Masalah:**
+  - Terlalu polos: mikrotekstur 1,5, pasir menjadi bidang rata.
+  - 86% piksel bernada ungu-lavender, sehingga pasir vulkanik abu-kehitaman khas Bromo melemah.
+  - Cahaya fajar tanpa arah dan bayangan.
+- **Usulan:**
+  - Pasir abu-arang hangat; ungu hanya untuk bayangan dan langit jauh.
+  - Tekstur ilustratif halus: butiran pasir, riak angin, jejak di setapak, kerikil kecil.
+  - Cahaya fajar dari satu arah, dengan bayangan lembut di bawah tenda, batu dan tangga.
+
+### Kesimpulan
+
+- Arah dasar (kontur, penyederhanaan bentuk, cel shading, lantai tenang) sudah benar. Tidak ada pilot yang bergeser ke pixelation atau penurunan resolusi.
+- Ketiganya **belum siap untuk produksi massal**:
+  - Kuta perlu revisi kecil.
+  - Ubud dan Kawah perlu revisi palet, bayangan dan tekstur.
+- Usulan untuk STANDAR_VISUAL setelah pemilik memutuskan (belum diubah): tambahkan aturan "lapisan butiran halus pada permukaan luas seperti Bedroom V2". Lantai harus tenang dalam *bentuk*, tetapi tidak kosong dalam *permukaan*.
+
+## 5. Pratinjau
+
+`docs/sprint3/pratinjau/index.html`, dibuka lewat raw.githack di commit tinjauan:
+
+- tab per zona;
+- tampilan HP potret atau lanskap;
+- Kamar / Sprint 2 / Sprint 3 dengan penggeser sebelum-sesudah;
+- detail 2×, catatan tinjauan, dan bukti teknis (geometri, oklusi, sambungan);
+- game asli dalam mode review, dengan tombol zona dan toggle Sprint 2 ↔ Sprint 3 yang mempertahankan posisi Zila.
+
+Pilot hanya dipasang selama sesi halaman itu.
+
+Diuji di viewport HP (412×915): semua gambar termuat, toggle bekerja dan posisi Zila tetap (1500, 1548), Kawah memuat tile pilot, dan tidak ada error konsol.
+
+## 6. Tidak berubah
+
+- master Sprint 2;
+- sprite Zila (63 file);
+- Bedroom V2;
+- geometri 29 peta, gameplay, `assets/` dan `dunia/data/`.
+
+Tidak ada produksi massal. Ketiga PR tetap Draft dengan `approved:false`.

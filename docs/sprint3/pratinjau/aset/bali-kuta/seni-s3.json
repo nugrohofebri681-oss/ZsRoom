@@ -1,0 +1,148 @@
+{
+"status": "review",
+"approved": false,
+"world": [
+3000,
+2000
+],
+"tiles": [
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-0-0.webp",
+"x": 0,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-1-0.webp",
+"x": 1024,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-2-0.webp",
+"x": 2048,
+"y": 0,
+"w": 952,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-0-1.webp",
+"x": 0,
+"y": 1024,
+"w": 1024,
+"h": 976
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-1-1.webp",
+"x": 1024,
+"y": 1024,
+"w": 1024,
+"h": 976
+},
+{
+"src": "docs/sprint3/pratinjau/aset/bali-kuta/tanah-2-1.webp",
+"x": 2048,
+"y": 1024,
+"w": 952,
+"h": 976
+}
+],
+"occ": [
+[
+"kafe-pantai",
+1367,
+711,
+1039,
+829,
+333,
+989,
+0
+],
+[
+"payung",
+850,
+2012,
+676,
+160,
+180,
+1755,
+458
+],
+[
+"pohon-1",
+1060,
+53,
+619,
+353,
+448,
+250,
+0
+],
+[
+"pohon-2",
+1210,
+2729,
+767,
+248,
+456,
+0,
+0
+],
+[
+"pos-penjaga-pantai",
+569,
+2262,
+195,
+382,
+378,
+605,
+0
+],
+[
+"rak-papan-selancar",
+650,
+588,
+515,
+279,
+146,
+0,
+763
+],
+[
+"toko-papan-selancar",
+1365,
+1565,
+1066,
+529,
+303,
+0,
+458
+],
+[
+"toko-suvenir",
+1358,
+55,
+1065,
+616,
+297,
+1137,
+458
+],
+[
+"warung",
+1368,
+2093,
+1069,
+604,
+301,
+531,
+458
+]
+],
+"atas": [],
+"sumber": "",
+"catatan": "",
+"oklusiSrc": "docs/sprint3/pratinjau/aset/bali-kuta/oklusi.webp"
+}

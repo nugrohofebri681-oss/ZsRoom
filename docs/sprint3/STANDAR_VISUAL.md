@@ -37,6 +37,11 @@ Bedroom V2 dan sprite Zila **tidak direvisi**. Yang menyesuaikan adalah dunia.
 - **Lantai yang dipijak Zila harus tenang.** Indikator `teksturLantai`: kamar 11–16, Sprint 2 20–43. Target pilot adalah mendekati kamar, kira-kira ≤ 20. Angka ini indikator, bukan gerbang.
 - Tekstur paling kaya diletakkan pada objek dan area non-walk (tebing, hutan, latar jauh), bukan di jalur.
 - Hindari noise fotografis, grit, retak mikro, film grain dan tekstur kuas lukisan.
+- **Lapisan butiran halus wajib pada permukaan luas** (ditambahkan setelah tinjauan pilot dan keputusan pemilik "revisi ketiganya dulu"):
+  - Bedroom V2 terasa kaya karena bintik karpet, serat kayu dan kilau kecil, bukan hanya karena kontur.
+  - Lantai harus tenang dalam *bentuk* (sedikit objek dan garis di jalur), tetapi tidak kosong dalam *permukaan*.
+  - Butiran dilukis: bintik, dither atau serat beramplitudo kecil dengan warna dari palet. Butiran ini bukan noise foto dan bukan filter.
+  - Indikator `mikrotekstur` (per jendela 32 px di area jalan): kamar median ~7, dengan porsi bidang polos 0%. Bidang polos (< 3) di atas ~10% area jalan menandakan risiko kartun datar. Ini indikator, bukan gerbang.
 
 ### 3.3 Shading dan cahaya
 - Shading cel-like: warna dasar, 1–2 nada bayangan, 1 highlight tegas.

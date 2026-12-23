@@ -65,18 +65,19 @@ Untuk pratinjau, tile webp yang tidak menyentuh sektor pilot ternyata identik by
 
 Indikator pendukung:
 
-- Mikrotekstur = simpangan baku luma setelah dikurangi blur Gaussian 1,2 px, diukur di area jalan terbuka.
+- Mikrotekstur = simpangan baku luma setelah dikurangi blur Gaussian 1,2 px. Diukur per jendela 32 px di seluruh area jalan sektor (`audit_gaya.mikrotekstur`). Porsi polos = jendela dengan nilai < 3, yaitu bidang tanpa butiran.
 - Rona = porsi piksel jenuh (S > 0,35, V > 0,25) per rentang hue.
 
 | | Kamar | Kuta S2 → S3 | Ubud S2 → S3 | Kawah S2 → S3 |
 |---|---|---|---|---|
 | Tekstur lantai (keramaian bentuk) | 12,7 | 19,2 → **11,7** | 33,5 → 27,2 | 20,1 → 22,9 |
-| Mikrotekstur (butiran halus) | 10,8 | 10,8 → **5,0** | 9,3 → 9,4 | 4,9 → **1,5** |
+| Mikrotekstur, median per jendela | 7,3 | 11,9 → 6,3 | 8,4 → **3,6** | 7,8 → 5,6 |
+| Porsi area jalan yang polos | 0% | 0% → 0% | 0% → **40%** | 1% → **46%** |
 | Piksel oranye jenuh | 12% | 62% → 17% | 70% → **57%** | 15% → 2% |
 | Piksel ungu | 10% | 1% → 1% | 0% → 0% | 0% → **86%** |
 | Kontur gelap (garisGelap) | 0,062 | 0,026 → 0,032 | 0,022 → 0,038 | 0,005 → 0,014 |
 
-Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya bentuk dan kontur.** Permukaannya juga punya butiran halus, seperti bintik karpet, serat kayu dan kilau kecil. Tanpa lapisan ini, gaya bergeser menjadi kartun datar. Kuta kehilangan separuh butiran tersebut, Kawah hampir seluruhnya.
+Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya bentuk dan kontur.** Permukaannya juga punya butiran halus, seperti bintik karpet, serat kayu dan kilau kecil. Tanpa lapisan ini, gaya bergeser menjadi kartun datar. Kawah dan tanah Ubud kehilangan lapisan ini di hampir separuh area jalan. Kuta hanya sedikit lebih bersih dari kamar.
 
 ### Kuta (#277): kandidat referensi terkuat
 
@@ -85,7 +86,7 @@ Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya b
   - Palet bergeser ke merah-mauve senja yang menyatu dengan kamar.
   - Paving lebih tenang, marka parkir terbaca, dan Zila menonjol.
 - **Masalah:**
-  - Paving terlalu bersih (mikrotekstur 5,0 vs 10,8).
+  - Paving sedikit lebih bersih dari kamar (mikrotekstur 6,3 vs 7,3; tidak ada bidang polos).
   - Batu heksagon besar dan seragam, sehingga ritmenya seperti stempel.
   - Identitas senja oranye Kuta melemah. Suhu warna perlu diputuskan untuk seluruh peta, karena laut dan matahari terbenam masih Sprint 2.
 - **Usulan:**
@@ -98,8 +99,8 @@ Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya b
 - **Berhasil:**
   - Tembok batu, air, jembatan dan pintu air bergaya dan terbaca.
   - Mask `pohon-3` sudah benar.
-  - Mikrotekstur terjaga.
 - **Masalah:**
+  - Tanah polos: 40% area jalan berupa bidang tanpa butiran (lihat koreksi di bawah).
   - Tanah oranye-salmon yang jenuh dan terang menguasai frame.
   - Bayangan kanopi berbentuk puzzle bertepi keras, besar dan berulang. Kontras luma sedikit turun (p90/p10 1,68 → 1,49), tetapi tepi kerasnya membuat bayangan ini elemen paling ramai di layar, sementara pohon sumbernya tidak terlihat.
   - Lempengan batu dan kerikil tersebar di seluruh area jalan.
@@ -116,7 +117,7 @@ Temuan penting dari perbandingan detail 2×: **kekayaan Bedroom V2 bukan hanya b
   - Tangga, pegangan, tenda dan batu besar terbaca sangat jelas, dengan geometri pas.
   - Zila paling kontras.
 - **Masalah:**
-  - Terlalu polos: mikrotekstur 1,5, pasir menjadi bidang rata.
+  - Terlalu polos: 46% area jalan berupa bidang tanpa butiran, sehingga pasir menjadi bidang rata.
   - 86% piksel bernada ungu-lavender, sehingga pasir vulkanik abu-kehitaman khas Bromo melemah.
   - Cahaya fajar tanpa arah dan bayangan.
 - **Usulan:**
@@ -161,3 +162,24 @@ Catatan di luar cakupan: di raw.githack, game biasa (tanpa pratinjau) melempar `
 - geometri 29 peta, gameplay, `assets/` dan `dunia/data/`.
 
 Tidak ada produksi massal. Ketiga PR tetap Draft dengan `approved:false`.
+
+## 7. Koreksi pengukuran (setelah keputusan pemilik)
+
+Angka mikrotekstur di versi pertama tinjauan ini diukur pada persegi pilihan tangan, dan itu menyesatkan untuk Ubud. Persegi Ubud kebetulan penuh lempengan batu, sehingga muncul angka 9,4 dan klaim "mikrotekstur terjaga". Klaim itu **salah**.
+
+Pengukuran ulang dipakai sejak versi ini, di `tinjau_pilot.py` dan `hasil.json`:
+- dilakukan di seluruh area jalan;
+- per jendela 32 px;
+- dengan porsi bidang polos.
+
+Hasilnya, tanah Ubud polos di 40% area jalan, hampir sama dengan Kawah (46%). Kuta tidak punya bidang polos.
+
+Penilaian visual tidak berubah, tetapi Ubud kini juga mendapat permintaan butiran halus. Komentar di PR #276 sudah dikoreksi.
+
+## 8. Keputusan pemilik
+
+**"Revisi ketiganya dulu."**
+
+Revisi putaran 2 untuk Kuta, Ubud dan Kawah diminta lewat `KONTRAK_PILOT_GAYA.md` §7 dan komentar di setiap PR. Aturan butiran halus masuk ke `STANDAR_VISUAL.md` §3.2.
+
+Pertanyaan suhu warna senja Kuta (oranye ke mauve) belum dijawab, jadi revisi Kuta mempertahankan palet pilot 1. Produksi massal tetap belum dimulai.

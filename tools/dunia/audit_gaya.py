@@ -42,6 +42,19 @@ def tekstur_lantai(im, rects, n=400, s=64):
     return round(float(np.median(v)), 1) if v else None
 
 
+def mikrotekstur(im, rects, blur=1.2, s=32, polos=3.0):
+    """Fine surface grain (Sprint 3 pilot review). Luma minus a 1.2 px Gaussian blur; std per 32 px window inside rects.
+    Returns {'median': median window std, 'porsiPolos': share of windows below 3.0 (flat fills, the 'flat cartoon' risk)}.
+    Bedroom V2 carpet/planks: median ~7.3, porsiPolos 0. An indicator, not a gate."""
+    from PIL import ImageFilter
+    g = im.convert('L'); D = np.asarray(g).astype(float) - np.asarray(g.filter(ImageFilter.GaussianBlur(blur))).astype(float); v = []
+    for x, y, w, h in rects:
+        for yy in range(max(0, y), min(D.shape[0], y + h) - s + 1, s):
+            for xx in range(max(0, x), min(D.shape[1], x + w) - s + 1, s): v.append(D[yy:yy + s, xx:xx + s].std())
+    if not v: return None
+    v = np.array(v); return {'median': round(float(np.median(v)), 2), 'porsiPolos': round(float((v < polos).mean()), 2)}
+
+
 def metrik(im):
     a = np.asarray(im.convert('RGB')).astype(np.int16)
     L = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]

@@ -56,6 +56,9 @@ def main():
     lama_m = audit_gaya.metrik(latar.crop((sx, sy, sx + sw, sy + sh))); baru_m = audit_gaya.metrik(im)
     lama_m['teksturLantai'] = audit_gaya.tekstur_lantai(latar.crop((sx, sy, sx + sw, sy + sh)), k['walkDiSektor'])
     baru_m['teksturLantai'] = audit_gaya.tekstur_lantai(im, k['walkDiSektor'])
+    ref['mikrotekstur'] = audit_gaya.mikrotekstur(kim, audit_gaya.KAMAR_LANTAI)
+    lama_m['mikrotekstur'] = audit_gaya.mikrotekstur(latar.crop((sx, sy, sx + sw, sy + sh)), k['walkDiSektor'])
+    baru_m['mikrotekstur'] = audit_gaya.mikrotekstur(im, k['walkDiSektor'])
     for m in (ref, lama_m, baru_m):
         m['rasioGaris'] = round(m['garisGelap'] / ref['garisGelap'], 2); m['rasioDatar'] = round(m['datar'] / ref['datar'], 2)
     hasil['indikatorGaya'] = {'kamar': ref, 'sektorLama': lama_m, 'pilot': baru_m}

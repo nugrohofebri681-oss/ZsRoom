@@ -101,3 +101,49 @@ Pilot ditampilkan di game memakai `ZDunia.pasangSeni` dari salinan sementara `tm
 - Sprite Zila (63 file terkunci).
 - Harmonisasi NPC massal.
 - K2 dan D'Mentai (tetap di gerbangnya).
+
+## 7. Revisi putaran 2 (keputusan pemilik: "revisi ketiganya dulu")
+
+Dasar revisi: tinjauan di `docs/sprint3/TINJAUAN_PILOT.md` dan pratinjau di `docs/sprint3/pratinjau/`.
+
+**Cara mengirim:**
+- Commit baru di PR yang sama (#277 Kuta, #276 Ubud, #278 Kawah), menimpa `art/dunia/<zona>/pilot-s3/sektor/<file>` dan `SHA256SUMS`. Putaran 1 tetap ada di riwayat git.
+- Kirim ulang `oklusi/<id>.png` hanya bila siluet berubah. Base dan tapak tetap.
+- README menambah bagian "Putaran 2" berisi apa yang berubah, palet baru dengan titik sampel, dan hash sumber.
+- Semua aturan §4 tetap berlaku: geometri beku, native, tanpa objek baru. Tetap Draft dan `approved:false`.
+
+**Berlaku untuk ketiganya:** lapisan butiran halus pada permukaan luas, sesuai STANDAR §3.2. Bidang tetap tenang dalam bentuk, tetapi tidak polos.
+
+### Kuta (#277): revisi kecil
+- Paving:
+  - tambahkan butiran halus ringan pada permukaan batu, seperti bintik karpet kamar;
+  - variasikan ukuran batu, dengan beberapa batu kecil di antara heksagon besar, agar ritmenya tidak seperti stempel;
+  - marka parkir tetap terbaca.
+- Bangunan, furnitur, lampu dan tanaman **dipertahankan**. Ini bagian terbaik pilot.
+- Palet tetap seperti putaran 1, karena pertanyaan suhu warna senja (oranye ke mauve) belum dijawab pemilik. Jangan menggeser palet.
+
+### Ubud (#276): revisi tanah dan bayangan
+- Tanah:
+  - dari oranye-salmon terang menjadi cokelat-terakota yang lebih kalem dan sedikit lebih gelap, sedikit condong mauve;
+  - oranye cukup untuk aksen (genteng, lampu, cahaya);
+  - beri butiran halus, karena saat ini 40% area jalan polos.
+- Bayangan kanopi: lebih sedikit, lebih tipis dan bertepi lembut, dan hanya di dekat pohon yang terlihat di frame. Hapus pola puzzle besar yang berulang.
+- Lempengan batu dan kerikil: kumpulkan di tepi jalur dan dekat bangunan, sehingga area jalan Zila lebih kosong. Target `teksturLantai` ≤ ~20.
+- Padi: variasikan tinggi, kemiringan dan warna rumpun.
+- **Dipertahankan:** tembok batu berlumut, air, jembatan, pintu air (puzzle subak, tetap jelas), kafe, dan mask `pohon-3` (sesuaikan bila siluet berubah).
+
+### Kawah Bromo (#278): revisi tekstur, palet dan cahaya
+- Pasir:
+  - abu-arang hangat (sedikit cokelat), tidak ungu-lavender;
+  - ungu cukup untuk bayangan dan latar jauh.
+- Tekstur ilustratif halus:
+  - butiran pasir vulkanik, riak angin yang tenang, jejak kaki dan kuda di setapak, kerikil kecil;
+  - skala halus, bukan foto, dan jalur tetap terbaca;
+  - saat ini 46% area jalan polos.
+- Cahaya fajar dari satu arah: sisi terang hangat-persik pada tangga, tenda dan batu, dengan bayangan lembut di bawah tenda, batu, tiang dan anak tangga.
+- **Dipertahankan:** bentuk dan posisi tangga, pegangan, tenda, batu besar dan tiang tambatan, serta keterbacaan Zila.
+
+### Tinjauan putaran 2
+- Claude menjalankan ulang `tinjau_pilot.py`. Hasilnya kini mencakup `mikrotekstur` (median dan porsi polos).
+- Pemeriksaan geometri dan oklusi tetap sama.
+- Halaman pratinjau diperbarui dengan putaran 2 untuk dinilai pemilik.

@@ -106,11 +106,11 @@
   </section>
 
   <section class="card">
-    <h2>Yang diminta dari pemilik</h2>
+    <h2>Keputusan pemilik: revisi ketiganya dulu</h2>
+    <div class="sub">Revisi putaran 2 diminta ke Codex untuk Kuta, Ubud dan Kawah. Halaman ini menampilkan pilot putaran 1.</div>
+    <h3>Pertanyaan yang masih terbuka</h3>
     <ul>
-      <li>Apakah arah gaya Kuta boleh dijadikan acuan, dengan tambahan butiran halus pada paving?</li>
-      <li>Ubud dan Kawah: setuju dengan arah revisi di catatan masing-masing?</li>
-      <li>Kuta: apakah pergeseran dari senja oranye ke mauve-merah muda bisa diterima sebagai identitas Kuta?</li>
+                  <li>Kuta: apakah pergeseran dari senja oranye ke mauve-merah muda bisa diterima sebagai identitas Kuta?</li>
     </ul>
     <div class="small">Belum ada produksi massal. Master Sprint 2, sprite Zila (63 file terkunci), Bedroom V2, geometri dan gameplay tidak berubah.
       PR pilot: #276 Ubud, #277 Kuta, #278 Kawah (Draft, approved:false).</div>
@@ -125,7 +125,7 @@ const Z = {
       'Palet bergeser ke merah-mauve senja yang menyatu dengan kamar: piksel oranye jenuh turun dari 62% ke 17%.',
       'Paving lebih tenang: tekstur lantai 19,2 → 11,7 (kamar 12,7). Marka parkir tetap terbaca dan Zila menonjol.',
       'Geometri pas: tepi bangunan, POI, exit dan base oklusi sama persis. Mask Sprint 2 tetap membungkus siluet baru.'],
-    min: ['Paving terlalu bersih. Karpet dan kayu kamar punya butiran halus (mikrotekstur 10,8), paving pilot hanya 5,0. Bidang luas mulai terasa seperti vektor.',
+    min: ['Paving sedikit lebih bersih dari karpet dan kayu kamar (mikrotekstur 6,3 vs 7,3, tanpa bidang polos). Pada bidang luas mulai terasa agak vektor.',
       'Batu heksagon besar dan sangat seragam, sehingga ritmenya terasa seperti stempel.',
       'Identitas senja oranye Kuta melemah. Sektor laut dan matahari terbenam di atas masih Sprint 2, jadi suhu warna akan perlu diputuskan untuk seluruh peta.'],
     rev: ['Tambahkan butiran halus ringan di paving dan dinding, seperti bintik karpet kamar, tanpa menambah keramaian bentuk.',
@@ -137,12 +137,12 @@ const Z = {
     plus: ['Tembok batu berlumut, saluran air dan jembatan kini bergaya dengan kontur jelas. Air terbaca sebagai bidang tenang.',
       'Pintu air (puzzle subak) tetap jelas terbaca dan tepat di posisi beku.',
       'Mask pohon-3 kini pas dengan mahkota kelapa (base 1090 tetap). Ini memperbaiki catatan audit. Empat mask lain identik dengan Sprint 2.',
-      'Mikrotekstur tetap ada (9,4, dekat kamar 10,8), jadi tidak terasa vektor.'],
-    min: ['Dominasi oranye-salmon: tanah terakota jenuh dan terang mengisi sebagian besar layar (piksel oranye jenuh 57%, Sprint 2 70%; kamar 12%). Satu warna menguasai frame potret.',
+      ],
+    min: ['Tanah polos: 40% area jalan berupa bidang tanpa butiran halus (koreksi: angka awal 9,4 diukur di area penuh batu dan menyesatkan).', 'Dominasi oranye-salmon: tanah terakota jenuh dan terang mengisi sebagian besar layar (piksel oranye jenuh 57%, Sprint 2 70%; kamar 12%). Satu warna menguasai frame potret.',
       'Bayangan kanopi berbentuk potongan puzzle bertepi keras, besar dan berulang. Kontras terang-gelapnya sedikit turun (1,68 → 1,49), tetapi tepi kerasnya membuat bayangan ini elemen paling ramai di layar, dan pohon sumbernya tidak tampak.',
       'Tanah ramai: lempengan batu dan kerikil tersebar di seluruh area jalan. Tekstur lantai 27,2 (target ≤ ~20).',
       'Rumpun padi di atas identik dan berulang seperti stempel.'],
-    rev: ['Tanah menjadi cokelat-terakota yang lebih kalem dan sedikit lebih gelap, sedikit condong mauve. Oranye cukup untuk aksen genteng dan cahaya.',
+    rev: ['Tambahkan butiran halus yang tenang pada tanah, seperti bintik karpet kamar.', 'Tanah menjadi cokelat-terakota yang lebih kalem dan sedikit lebih gelap, sedikit condong mauve. Oranye cukup untuk aksen genteng dan cahaya.',
       'Bayangan pohon lebih tipis dan lebih lembut, lebih sedikit, dan hanya dekat pohon yang terlihat.',
       'Kumpulkan lempengan batu di tepi jalur dan biarkan area jalan Zila lebih kosong.',
       'Variasikan tinggi dan kemiringan rumpun padi.'],
@@ -152,7 +152,7 @@ const Z = {
     plus: ['Tangga, pegangan, warung tenda dan batu besar terbaca sangat jelas, dengan kontur rapi. Geometri tangga tetap di koridor jalan.',
       'Zila paling kontras di layar.',
       'Tanah kini tenang, dari pasir foto-lukis menjadi bidang yang terbaca.'],
-    min: ['Terlalu polos: mikrotekstur hanya 1,5 (kamar 10,8; Sprint 2 4,9). Pasir menjadi bidang rata seperti kartun datar. Inilah risiko kehilangan kekayaan visual Bedroom V2.',
+    min: ['Terlalu polos: 46% area jalan berupa bidang tanpa butiran halus (kamar 0%). Pasir menjadi bidang rata seperti kartun datar. Inilah risiko kehilangan kekayaan visual Bedroom V2.',
       'Nuansa ungu: sekitar 86% piksel bernada ungu-lavender. Pasir vulkanik abu-kehitaman khas Bromo melemah, dan tangga serta tenda ikut mauve.',
       'Cahaya fajar tidak punya arah. Benda hampir tidak melempar bayangan, sehingga kesan pagi di luar ruangan hilang.'],
     rev: ['Pasir menjadi abu-arang hangat (sedikit cokelat). Ungu hanya untuk bayangan dan langit jauh.',

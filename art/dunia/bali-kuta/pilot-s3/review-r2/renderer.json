@@ -1,0 +1,154 @@
+{
+  "checkpoint": "1eedb927d8613f8509959aa9b87d6696807e0553",
+  "commitR1": "5501b1671aef273695bc24a0bbf4616c59b79cfd",
+  "approved": false,
+  "geometri": "geometri beku utuh: 29 peta",
+  "spriteLock": "Zila lock intact: 63 files, default mode v2 (f06bdc2)",
+  "cekOklusi": "oklusi dicek: 3, salah: 0",
+  "masterR1Sha256": "7f969d222a1836cd4c6057b521ad92aec1a8da34e0c92a031de7ea3ed3560bb9",
+  "masterR2Sha256": "a580ff7b67b651e0c5c742afa59a0f100d202fc29e5198aa489cdd5172f8f9da",
+  "sumberR2": {
+    "nama": "exec-91976f32-fc30-4de5-b5cb-c97ac88a40e6.png",
+    "sha256": "0685cb48e77aca270d05ffa74fe98aaf4ee79e1e127aedf19fff195920576bc9"
+  },
+  "frame": {
+    "ukuran": [
+      1536,
+      1024
+    ],
+    "jendela": [
+      1536,
+      1024
+    ],
+    "zilaTinggi": 95,
+    "frame": "docs/sprint3/pilot/bali-kuta/komposit-zila.jpg",
+    "zilaDunia": [
+      1500,
+      1548
+    ],
+    "zilaDiFrame": [
+      768,
+      572
+    ],
+    "fokusDiFrame": [
+      420,
+      230
+    ]
+  },
+  "r1": {
+    "zona": "bali-kuta",
+    "sektor": "c1r2.png",
+    "laplacian": 21.38,
+    "energiSetelahResample2x": 0.414,
+    "tetanggaIdentik": 0.013,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0261,
+        "datar": 0.086,
+        "tepiKeras": 0.0625,
+        "warna95": 1891,
+        "saturasi": 0.582,
+        "kontrasL": 38.5,
+        "teksturLantai": 19.2,
+        "mikrotekstur": {
+          "median": 11.87,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.42,
+        "rasioDatar": 0.35
+      },
+      "pilot": {
+        "garisGelap": 0.0319,
+        "datar": 0.17,
+        "tepiKeras": 0.0417,
+        "warna95": 1192,
+        "saturasi": 0.526,
+        "kontrasL": 33.9,
+        "teksturLantai": 11.7,
+        "mikrotekstur": {
+          "median": 6.34,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.52,
+        "rasioDatar": 0.69
+      }
+    },
+    "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  },
+  "r2": {
+    "zona": "bali-kuta",
+    "sektor": "c1r2.png",
+    "laplacian": 21.29,
+    "energiSetelahResample2x": 0.423,
+    "tetanggaIdentik": 0.013,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0261,
+        "datar": 0.086,
+        "tepiKeras": 0.0625,
+        "warna95": 1891,
+        "saturasi": 0.582,
+        "kontrasL": 38.5,
+        "teksturLantai": 19.2,
+        "mikrotekstur": {
+          "median": 11.87,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.42,
+        "rasioDatar": 0.35
+      },
+      "pilot": {
+        "garisGelap": 0.0321,
+        "datar": 0.168,
+        "tepiKeras": 0.0414,
+        "warna95": 1231,
+        "saturasi": 0.532,
+        "kontrasL": 33.4,
+        "teksturLantai": 12.2,
+        "mikrotekstur": {
+          "median": 6.24,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.52,
+        "rasioDatar": 0.69
+      }
+    },
+    "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  }
+}

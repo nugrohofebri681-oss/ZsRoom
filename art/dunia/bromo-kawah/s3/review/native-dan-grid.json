@@ -1,0 +1,85 @@
+{
+  "zona": "bromo-kawah",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "energi2x": 0.404,
+      "tetanggaIdentik": 0.009
+    },
+    {
+      "file": "c1r0.png",
+      "energi2x": 0.407,
+      "tetanggaIdentik": 0.009
+    },
+    {
+      "file": "c0r1.png",
+      "energi2x": 0.411,
+      "tetanggaIdentik": 0.011
+    },
+    {
+      "file": "c1r1.png",
+      "energi2x": 0.419,
+      "tetanggaIdentik": 0.012
+    },
+    {
+      "file": "c0r2.png",
+      "energi2x": 0.397,
+      "tetanggaIdentik": 0.014
+    },
+    {
+      "file": "c1r2.png",
+      "energi2x": 0.402,
+      "tetanggaIdentik": 0.016
+    }
+  ],
+  "mask": [
+    {
+      "id": "batu",
+      "base": 1588,
+      "bbox": [
+        491,
+        1473,
+        876,
+        1602
+      ]
+    },
+    {
+      "id": "kawah-bromo-dilihat-dari-balik-pagar",
+      "base": 480,
+      "bbox": [
+        0,
+        0,
+        2400,
+        498
+      ]
+    },
+    {
+      "id": "warung-tenda",
+      "base": 2029,
+      "bbox": [
+        1651,
+        1776,
+        2025,
+        2030
+      ]
+    }
+  ],
+  "indikator": {
+    "sprint2": {
+      "mikrotekstur": {
+        "median": 8.49,
+        "porsiPolos": 0.01
+      },
+      "teksturLantai": 33.0
+    },
+    "sprint3": {
+      "mikrotekstur": {
+        "median": 8.1,
+        "porsiPolos": 0.02
+      },
+      "teksturLantai": 37.6
+    }
+  }
+}

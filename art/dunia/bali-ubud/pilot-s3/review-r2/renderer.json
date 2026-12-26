@@ -1,0 +1,160 @@
+{
+  "checkpoint": "1eedb927d8613f8509959aa9b87d6696807e0553",
+  "commitR1": "9ed2c59001c8c447fca3c3801c763bce53efa43c",
+  "approved": false,
+  "geometri": "geometri beku utuh: 29 peta",
+  "spriteLock": "Zila lock intact: 63 files, default mode v2 (f06bdc2)",
+  "cekOklusi": "oklusi dicek: 5, salah: 0",
+  "masterR1Sha256": "63f501f00f36611482abeff09dbccf76fc6c44bf00af57a695e8bfd07fb87143",
+  "masterR2Sha256": "341127606a9c2d05c95b833466492ef3f21045dce5580f1f367635940cb48502",
+  "sumberR2": {
+    "nama": "exec-2c773451-deef-4291-a102-17fe9856019b.png",
+    "sha256": "e08bd98d374a87b37e94ca2288826fb7fa912bef5ba2bb70bb3a8e092fdf2b37"
+  },
+  "frame": {
+    "ukuran": [
+      1536,
+      1024
+    ],
+    "jendela": [
+      1536,
+      1024
+    ],
+    "zilaTinggi": 95,
+    "frame": "docs/sprint3/pilot/bali-ubud/komposit-zila.jpg",
+    "zilaDunia": [
+      2550,
+      1060
+    ],
+    "zilaDiFrame": [
+      1286,
+      572
+    ],
+    "fokusDiFrame": [
+      330,
+      190
+    ]
+  },
+  "r1": {
+    "zona": "bali-ubud",
+    "sektor": "c1r1.png",
+    "laplacian": 20.46,
+    "energiSetelahResample2x": 0.501,
+    "tetanggaIdentik": 0.041,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0219,
+        "datar": 0.096,
+        "tepiKeras": 0.06,
+        "warna95": 3776,
+        "saturasi": 0.6,
+        "kontrasL": 38.8,
+        "teksturLantai": 33.5,
+        "mikrotekstur": {
+          "median": 8.4,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.35,
+        "rasioDatar": 0.39
+      },
+      "pilot": {
+        "garisGelap": 0.0376,
+        "datar": 0.28,
+        "tepiKeras": 0.0551,
+        "warna95": 1557,
+        "saturasi": 0.561,
+        "kontrasL": 37.6,
+        "teksturLantai": 27.2,
+        "mikrotekstur": {
+          "median": 3.62,
+          "porsiPolos": 0.4
+        },
+        "rasioGaris": 0.61,
+        "rasioDatar": 1.14
+      }
+    },
+    "cekOklusi": [
+      "oklusi dicek: 5, salah: 0"
+    ],
+    "oklusi": "dari pilot Codex",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  },
+  "r2": {
+    "zona": "bali-ubud",
+    "sektor": "c1r1.png",
+    "laplacian": 25.49,
+    "energiSetelahResample2x": 0.469,
+    "tetanggaIdentik": 0.012,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0219,
+        "datar": 0.096,
+        "tepiKeras": 0.06,
+        "warna95": 3776,
+        "saturasi": 0.6,
+        "kontrasL": 38.8,
+        "teksturLantai": 33.5,
+        "mikrotekstur": {
+          "median": 8.4,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.35,
+        "rasioDatar": 0.39
+      },
+      "pilot": {
+        "garisGelap": 0.038,
+        "datar": 0.137,
+        "tepiKeras": 0.0522,
+        "warna95": 1496,
+        "saturasi": 0.497,
+        "kontrasL": 32.4,
+        "teksturLantai": 27.2,
+        "mikrotekstur": {
+          "median": 7.26,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 0.62,
+        "rasioDatar": 0.56
+      }
+    },
+    "cekOklusi": [
+      "oklusi dicek: 5, salah: 0"
+    ],
+    "oklusi": "dari pilot Codex",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "zona": "bali-ubud",
+ "sektor": "c1r1.png",
+ "laplacian": 25.49,
+ "energiSetelahResample2x": 0.469,
+ "tetanggaIdentik": 0.012,
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7,
+   "mikrotekstur": {
+    "median": 7.31,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 1.0,
+   "rasioDatar": 1.0
+  },
+  "sektorLama": {
+   "garisGelap": 0.0219,
+   "datar": 0.096,
+   "tepiKeras": 0.06,
+   "warna95": 3776,
+   "saturasi": 0.6,
+   "kontrasL": 38.8,
+   "teksturLantai": 33.5,
+   "mikrotekstur": {
+    "median": 8.4,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 0.35,
+   "rasioDatar": 0.39
+  },
+  "pilot": {
+   "garisGelap": 0.038,
+   "datar": 0.137,
+   "tepiKeras": 0.0522,
+   "warna95": 1496,
+   "saturasi": 0.497,
+   "kontrasL": 32.4,
+   "teksturLantai": 27.2,
+   "mikrotekstur": {
+    "median": 7.26,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 0.62,
+   "rasioDatar": 0.56
+  }
+ },
+ "cekOklusi": [
+  "oklusi dicek: 5, salah: 0"
+ ],
+ "oklusi": "dari pilot Codex",
+ "cekHalo": {
+  "Sprint 2": "bersih",
+  "putaran lama": [
+   "kafe: halo, 11 dari 54 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)",
+   "lapak-seni-3: halo, 8 dari 36 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)",
+   "pohon-2: halo, 8 dari 28 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)"
+  ]
+ },
+ "salah": [
+  "kafe: halo, 11 dari 54 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)",
+  "lapak-seni-3: halo, 8 dari 36 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)",
+  "pohon-2: halo, 8 dari 28 blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)"
+ ],
+ "lulusGerbangTeknis": false,
+ "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+}

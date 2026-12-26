@@ -16,6 +16,12 @@ frozen (docs/sprint3/GEOMETRI_BEKU.json). When a map is repainted only the pixel
   with --seni: every base y identical to the frozen one (Sprint 2 seni.json);
   mask area 0.6x-1.6x of the old one and its bbox overlapping the old bbox by >= 50% (same object, same place);
   with --latar-baru: opaque pixels equal the new latar (pixels are copied, not repainted separately).
+  with --latar-baru and --pembanding <old full latar>: no stale ground around the object (halo). Along the mask edge,
+    per 24 px block, the 6 px band just inside the mask is compared with the ground just outside it. A block is stale
+    when the band is >= 50% unchanged from the old art and its median colour matches the OLD outside ground (less than
+    half the distance) but not the NEW one (> 40). >= 15% stale blocks = the ground inside the mask margin was copied
+    from the old art (Ubud pilot R2: R1 terracotta patches around the cafe). A tight mask (band = the object's own
+    edge) is not flagged.
 With --wilayah x,y,w,h only occluders that touch that rectangle are rebuilt/checked (a pilot sector).
 """
 import argparse, json, os, sys
@@ -31,7 +37,7 @@ def bbox(alpha):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('dir'); ap.add_argument('--latar-baru'); ap.add_argument('--keluar'); ap.add_argument('--cek'); ap.add_argument('--seni')
-    ap.add_argument('--wilayah')
+    ap.add_argument('--wilayah'); ap.add_argument('--pembanding')
     a = ap.parse_args()
     base = json.load(open(os.path.join(a.dir, 'seni.json')))['oklusi']
     w0 = None
@@ -44,6 +50,7 @@ def main():
         if w0 and (b is None or b[2] <= w0[0] or b[0] >= w0[2] or b[3] <= w0[1] or b[1] >= w0[3]): continue
         lama[k] = (al, b)
     baru_latar = np.asarray(Image.open(a.latar_baru).convert('RGB')) if a.latar_baru else None
+    pemb = np.asarray(Image.open(a.pembanding).convert('RGB')) if a.pembanding and a.latar_baru else None
     if baru_latar is not None and baru_latar.shape[:2] != next(iter(lama.values()))[0].shape[:2] if lama else False:
         sys.exit('latar baru tidak seukuran kanvas oklusi lama')
     if a.keluar:
@@ -75,6 +82,24 @@ def main():
             m = im[..., 3] > 200
             if m.any() and np.abs(im[..., :3][m].astype(int) - baru_latar[m].astype(int)).mean() > 3:
                 salah.append('%s: piksel tidak sama dengan latar baru' % k)
+            if pemb is not None:
+                from PIL import ImageFilter
+                mm = Image.fromarray(((im[..., 3] > 0) * 255).astype(np.uint8)); cin = im[..., 3] > 0
+                luar = (np.asarray(mm.filter(ImageFilter.MaxFilter(13))) > 0) & ~cin
+                dalam = cin & ~(np.asarray(mm.filter(ImageFilter.MinFilter(13))) > 0)
+                if luar.any() and dalam.any():
+                    # per 24 px block along the edge: does the band inside the mask look like the OLD ground outside?
+                    n = halo = 0; B = 24; ys, xs = np.nonzero(dalam)
+                    for by, bx in {(y // B, x // B) for y, x in zip(ys, xs)}:
+                        sl = (slice(by * B, by * B + B), slice(bx * B, bx * B + B)); di, lu = dalam[sl], luar[sl]
+                        if di.sum() < 20 or lu.sum() < 20: continue
+                        md = np.median(baru_latar[sl][di].astype(float), 0); n += 1
+                        db = np.abs(md - np.median(baru_latar[sl][lu].astype(float), 0)).sum()
+                        dl = np.abs(md - np.median(pemb[sl][lu].astype(float), 0)).sum()
+                        tetap = (np.abs(baru_latar[sl][di].astype(int) - pemb[sl][di].astype(int)).max(1) == 0).mean()
+                        if tetap >= 0.5 and db > 40 and dl < 0.5 * db: halo += 1
+                    if n and halo / n >= 0.15:
+                        salah.append('%s: halo, %d dari %d blok tepi mask berisi tanah lama (tanah di dalam mask tidak ikut dilukis ulang)' % (k, halo, n))
     if a.seni:
         bb = json.load(open(a.seni)).get('oklusi', {})
         for k in sorted(lama):

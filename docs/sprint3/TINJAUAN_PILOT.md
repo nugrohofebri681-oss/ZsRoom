@@ -183,3 +183,63 @@ Penilaian visual tidak berubah, tetapi Ubud kini juga mendapat permintaan butira
 Revisi putaran 2 untuk Kuta, Ubud dan Kawah diminta lewat `KONTRAK_PILOT_GAYA.md` §7 dan komentar di setiap PR. Aturan butiran halus masuk ke `STANDAR_VISUAL.md` §3.2.
 
 Keputusan pemilik berikutnya: **"Mauve diterima."** Suhu warna senja Kuta mauve-merah hangat dari pilot 1 menjadi identitas Kuta. Untuk produksi peta penuh nanti (belum dibuka), laut dan matahari terbenam Kuta menyesuaikan palet ini. Produksi massal tetap belum dimulai.
+
+## 9. Tinjauan putaran 2 (R2)
+
+PR: #277 Kuta `93c6bbe`, #276 Ubud `3fa3aeb`, #278 Kawah `b6a64da`.
+
+- Setiap PR hanya menambah atau mengubah file di `art/dunia/<zona>/pilot-s3/`, dan `SHA256SUMS` cocok.
+- Ketiga cabang diambil lokal untuk ditinjau dan tidak digabung. R1 tetap tersedia di riwayat cabang Codex.
+- Pratinjau diperbarui: Bedroom V2, Sprint 2, R1 dan R2 dengan kamera identik (potret HP dan lanskap), detail 2× R1/R2, serta game dengan toggle Sprint 2 · R1 · R2.
+
+### Gerbang teknis R2
+
+| | Kuta | Ubud | Kawah |
+|---|---|---|---|
+| Ukuran, RGB, native (energi 2×) | 0,423 | 0,469 | 0,400 |
+| Bukan pixelation (tetangga identik) | 1,3% | 1,2% | 1,6% |
+| `oklusi_ulang --cek` (id, tapak, base, piksel = latar baru) | lulus | lulus | lulus |
+| **Halo** (baru: `--pembanding`, terhadap Sprint 2 dan R1) | bersih | **gagal: `kafe`, `lapak-seni-3`, `pohon-2`** | bersih |
+| `beku-geometri --cek` / lock Zila | 29 peta utuh / 63 file | sama | sama |
+| Di luar sektor = master `3cfdf06` | identik | identik | identik |
+
+Piksel di bawah mask oklusi:
+
+- **Kuta:** identik dengan R1 di ketiga mask. R2 hanya mengubah paving, mulai baris sekitar 465, dan sambungannya jatuh tepat di garis trotoar.
+- **Ubud:** identik dengan R1 di kelima mask.
+- **Kawah:** dilukis ulang penuh. Mask Sprint 2 `warung-tenda` tetap pas.
+
+Hash master R2 cocok dengan README Codex. `masterLamaSha256` di kontrak kini juga cocok dengan hash sumber Sprint 2 yang diukur Codex.
+
+### Cacat Ubud R2: halo
+
+Codex menyalin utuh piksel di dalam mask oklusi dari R1, termasuk tanah oranye R1 di sela antara tepi mask dan objek. Akibatnya muncul petak oranye bersudut di sekitar atap kafe, semak kamboja (`pohon-2`) dan `lapak-seni-3` (bukti: `pratinjau/gambar/bali-ubud-halo-r2.jpg`).
+
+- Gerbang lama tidak menangkap cacat ini, karena piksel oklusi memang sama dengan latar baru. Cacat ini ditemukan secara visual.
+- Untuk mencegah terulang, ditambahkan pemeriksaan halo di `oklusi_ulang.py --pembanding`, dan dipasang di `tinjau_pilot.py` (`--putaran-lama` untuk putaran sebelumnya).
+- Cara kerjanya: tepi bagian dalam mask dibandingkan per blok 24 px dengan tanah tepat di luar mask, pada seni baru dan lama.
+- Diuji pada keenam lukisan (R1 dan R2 × 3 zona):
+  - hanya ketiga mask Ubud itu yang ditandai;
+  - Kuta, Kawah dan kelapa `pohon-3` (mask ketat) bersih.
+
+### Penilaian visual R2
+
+- **Kuta:** paving kini berbutir mineral halus dengan selingan batu kecil. Tetap tenang (tekstur lantai 12,2), tanpa bidang polos. Bangunan tidak berubah dari R1. **Siap menjadi acuan.**
+- **Ubud:**
+  - Tanah cokelat-terakota kalem dan berbutir (bidang polos 40% → 0%).
+  - Bayangan puzzle hilang, dan kerikil berkumpul di tepi. Frame tenang, dan Zila menonjol.
+  - Plaza menjadi sangat seragam. Variasi permukaan tanah ditangani di peta penuh, sesuai catatan pemilik.
+  - **Acuan gaya kuat. Pikselnya belum boleh dipakai apa adanya** karena halo.
+- **Kawah:**
+  - Pasir abu-arang hangat (ungu hilang) dengan riak angin, butiran, jejak kaki dan tapak kuda (bidang polos 46% → 3%).
+  - Cahaya fajar dari kiri atas.
+  - Tekstur lantai naik ke 26,1 karena riak dan jejak, tetapi secara visual tetap tenang dan jalur terbaca.
+  - **Siap menjadi acuan.**
+
+Tidak ada pilot yang bergeser ke kartun datar atau pixelation. Kekayaan permukaan Bedroom V2 (butiran halus) kini ada di ketiganya.
+
+### Kesimpulan R2
+
+R2 layak menjadi standar harmonisasi dunia, **menunggu konfirmasi pemilik**. Kontrak produksi batch 1 (Kuta, Ubud, Kawah) disiapkan di `KONTRAK_PRODUKSI_BATCH1.md`, dan roadmap 29 peta beserta NPC dan kendaraan ada di `ROADMAP_HARMONISASI.md`.
+
+Keduanya **belum dibuka**: produksi artwork peta penuh baru dimulai setelah pemilik mengonfirmasi gaya R2. Ketiga PR tetap Draft dengan `approved:false`.

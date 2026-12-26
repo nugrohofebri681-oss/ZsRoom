@@ -7,7 +7,8 @@ Reads docs/sprint3/pilot/<zone>/kontrak-pilot.json. Expects <pilot>/sektor/<file
 Gate checks (failures listed, exit 1):
   size equal to the sector; no transparency; native detail (energy kept after a 2x down/up resample <= 0.75; an
   upscaled image keeps nearly all of it); no pixelation filter (share of pixels equal to their right neighbour < 0.5:
-  a nearest-neighbour block filter makes most neighbours identical); occluders: tools/dunia/oklusi_ulang.py --cek.
+  a nearest-neighbour block filter makes most neighbours identical); occluders: tools/dunia/oklusi_ulang.py --cek, including
+  the halo check (stale Sprint 2 ground, or with --putaran-lama the previous round's, inside a mask margin).
 Indicators (not a gate, the owner decides): audit_gaya numbers of the pilot next to the room and the old sector.
 In the game: the pilot is pasted into a copy of latar.png, occluders inside the sector are taken from the pilot (or
 rebuilt from the new pixels with the Sprint 2 masks), potong_zona writes into tmp-uji-pilot-<zone>/ (never assets/),
@@ -33,6 +34,7 @@ def lap(g):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('zona'); ap.add_argument('--pilot'); ap.add_argument('--simpan', action='store_true')
+    ap.add_argument('--putaran-lama', help='sector PNG of the previous pilot round: also check for its stale ground (halo) in the masks')
     a = ap.parse_args(); z = a.zona
     k = json.load(open(os.path.join(ROOT, 'docs/sprint3/pilot', z, 'kontrak-pilot.json')))
     art = os.path.join(ROOT, 'art/dunia', z); pilot = a.pilot or os.path.join(art, 'pilot-s3')
@@ -86,6 +88,16 @@ def main():
     for i in disektor:
         if not os.path.exists(os.path.join(kart, 'oklusi', i + '.png')): shutil.copy(os.path.join(tmp_ok, i + '.png'), os.path.join(kart, 'oklusi'))
     hasil.setdefault('oklusi', 'dibangun ulang dari piksel baru dengan mask Sprint 2')
+    # halo: ground inside a mask margin left over from the old art (Sprint 2, or the previous pilot round)
+    pemb = [('Sprint 2', os.path.join(art, 'latar.png'))]
+    if a.putaran_lama:
+        pl = latar.copy(); pl.paste(Image.open(a.putaran_lama).convert('RGB'), (sx, sy)); pl.save(os.path.join(kerja, 'latar-putaran-lama.png'))
+        pemb.append(('putaran lama', os.path.join(kerja, 'latar-putaran-lama.png')))
+    hasil['cekHalo'] = {}
+    for nm, f in pemb:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/dunia/oklusi_ulang.py'), art, '--cek', os.path.join(kart, 'oklusi'), '--wilayah', wil,
+                            '--latar-baru', os.path.join(kart, 'latar.png'), '--pembanding', f], capture_output=True, text=True)
+        h = [l.replace('SALAH ', '', 1) for l in r.stdout.splitlines() if 'halo' in l]; hasil['cekHalo'][nm] = h or 'bersih'; salah.extend(h)
     rel = os.path.relpath(kerja, ROOT)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/dunia/potong_zona.py'), kart, '--keluar', rel + '/assets',
                     '--data', rel + '/seni-zona.js', '--url', rel + '/assets/' + z], cwd=ROOT, check=True, capture_output=True)

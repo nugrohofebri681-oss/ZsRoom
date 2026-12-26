@@ -1,0 +1,154 @@
+{
+  "checkpoint": "1eedb927d8613f8509959aa9b87d6696807e0553",
+  "commitR1": "43a9597de83ca191f347776bed46af6ee7cc66ce",
+  "approved": false,
+  "geometri": "geometri beku utuh: 29 peta",
+  "spriteLock": "Zila lock intact: 63 files, default mode v2 (f06bdc2)",
+  "cekOklusi": "oklusi dicek: 1, salah: 0",
+  "masterR1Sha256": "f91243bb8f9e54e7d74edbc8cb76e5ebccb3dd2ae7bca8667838873032d1a7a9",
+  "masterR2Sha256": "042478899bbb488e2ffeb0ea995444ba1fca5842477192d99ea0f7cb4dcc1239",
+  "sumberR2": {
+    "nama": "exec-152663d9-f1d7-46c2-8ce5-f90c752a1b5f.png",
+    "sha256": "2b178960b218d067e0e282d4803e620cca3bec8e8cba815dd2ff0782b5e349ed"
+  },
+  "frame": {
+    "ukuran": [
+      1536,
+      1024
+    ],
+    "jendela": [
+      1536,
+      1024
+    ],
+    "zilaTinggi": 95,
+    "frame": "docs/sprint3/pilot/bromo-kawah/komposit-zila.jpg",
+    "zilaDunia": [
+      1632,
+      1960
+    ],
+    "zilaDiFrame": [
+      768,
+      584
+    ],
+    "fokusDiFrame": [
+      720,
+      470
+    ]
+  },
+  "r1": {
+    "zona": "bromo-kawah",
+    "sektor": "c1r2.png",
+    "laplacian": 9.49,
+    "energiSetelahResample2x": 0.496,
+    "tetanggaIdentik": 0.091,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0047,
+        "datar": 0.133,
+        "tepiKeras": 0.0181,
+        "warna95": 326,
+        "saturasi": 0.208,
+        "kontrasL": 27.6,
+        "teksturLantai": 20.1,
+        "mikrotekstur": {
+          "median": 7.82,
+          "porsiPolos": 0.01
+        },
+        "rasioGaris": 0.08,
+        "rasioDatar": 0.54
+      },
+      "pilot": {
+        "garisGelap": 0.0141,
+        "datar": 0.458,
+        "tepiKeras": 0.0184,
+        "warna95": 263,
+        "saturasi": 0.292,
+        "kontrasL": 27.9,
+        "teksturLantai": 22.9,
+        "mikrotekstur": {
+          "median": 5.6,
+          "porsiPolos": 0.46
+        },
+        "rasioGaris": 0.23,
+        "rasioDatar": 1.87
+      }
+    },
+    "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  },
+  "r2": {
+    "zona": "bromo-kawah",
+    "sektor": "c1r2.png",
+    "laplacian": 16.28,
+    "energiSetelahResample2x": 0.4,
+    "tetanggaIdentik": 0.016,
+    "indikatorGaya": {
+      "kamar": {
+        "garisGelap": 0.0617,
+        "datar": 0.245,
+        "tepiKeras": 0.0455,
+        "warna95": 1477,
+        "saturasi": 0.538,
+        "kontrasL": 45.4,
+        "teksturLantai": 12.7,
+        "mikrotekstur": {
+          "median": 7.31,
+          "porsiPolos": 0.0
+        },
+        "rasioGaris": 1.0,
+        "rasioDatar": 1.0
+      },
+      "sektorLama": {
+        "garisGelap": 0.0047,
+        "datar": 0.133,
+        "tepiKeras": 0.0181,
+        "warna95": 326,
+        "saturasi": 0.208,
+        "kontrasL": 27.6,
+        "teksturLantai": 20.1,
+        "mikrotekstur": {
+          "median": 7.82,
+          "porsiPolos": 0.01
+        },
+        "rasioGaris": 0.08,
+        "rasioDatar": 0.54
+      },
+      "pilot": {
+        "garisGelap": 0.0141,
+        "datar": 0.153,
+        "tepiKeras": 0.0225,
+        "warna95": 250,
+        "saturasi": 0.321,
+        "kontrasL": 30.3,
+        "teksturLantai": 26.1,
+        "mikrotekstur": {
+          "median": 7.29,
+          "porsiPolos": 0.03
+        },
+        "rasioGaris": 0.23,
+        "rasioDatar": 0.62
+      }
+    },
+    "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+    "salah": [],
+    "lulusGerbangTeknis": true,
+    "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+  }
+}

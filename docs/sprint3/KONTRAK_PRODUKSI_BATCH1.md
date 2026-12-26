@@ -1,6 +1,6 @@
 # Sprint 3 · Kontrak produksi peta penuh · Batch 1: Kuta, Ubud, Kawah Bromo
 
-Status: **disiapkan, BELUM DIBUKA.** Produksi artwork peta penuh baru boleh dimulai setelah pemilik mengonfirmasi gaya pilot R2. Sampai saat itu kontrak ini hanya rancangan. Semua keluaran nanti lewat Draft PR dengan `approved:false`, dan tidak digabung ke main.
+Status: **DIBUKA.** Pemilik mengonfirmasi gaya pilot R2, dan issue produksi untuk Codex sudah dibuat (lihat §8). Semua keluaran lewat Draft PR dengan `approved:false`, dan tidak digabung ke main. Konfirmasi gaya bukan persetujuan aset runtime: setiap zona tetap dinilai pemilik sebelum integrasi.
 
 Acuan:
 - `STANDAR_VISUAL.md` (standar permanen);
@@ -177,3 +177,13 @@ art/dunia/<zona>/s3/review/               opsional: frame renderer, contact shee
 - Wave 5 dan zona baru.
 - Perubahan geometri atau gameplay.
 - Revisi Bedroom V2.
+
+## 8. Pembukaan
+
+- Pemilik: **"konfirmasi"** (gaya R2).
+- Issue produksi: ditautkan di handoff #275.
+- Sektor acuan R2 diambil dari cabang Codex:
+  - `git show 93c6bbe:art/dunia/bali-kuta/pilot-s3/sektor/c1r2.png`;
+  - `3fa3aeb:art/dunia/bali-ubud/pilot-s3/sektor/c1r1.png`;
+  - `b6a64da:art/dunia/bromo-kawah/pilot-s3/sektor/c1r2.png`.
+- PR pilot #276–#278 tetap Draft sebagai arsip acuan dan tidak digabung.

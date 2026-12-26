@@ -1,6 +1,6 @@
 # Sprint 3 · Roadmap harmonisasi dunia: 29 peta, lalu NPC dan kendaraan
 
-Status: **rencana, belum dibuka.** Setiap batch dibuka hanya setelah keputusan pemilik atas batch sebelumnya. Batch 1 dibuka setelah pemilik mengonfirmasi gaya pilot R2. Semua artwork lewat Draft PR dengan `approved:false`, dan tidak ada merge ke main.
+Status: **batch 1 dibuka** (pemilik mengonfirmasi gaya R2). Batch 2–5, fase N dan fase K belum dibuka. Setiap batch dibuka hanya setelah keputusan pemilik atas batch sebelumnya. Batch 1 dibuka setelah pemilik mengonfirmasi gaya pilot R2. Semua artwork lewat Draft PR dengan `approved:false`, dan tidak ada merge ke main.
 
 ## Prinsip yang berlaku untuk semua fase
 

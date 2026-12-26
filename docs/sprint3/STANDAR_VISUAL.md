@@ -1,6 +1,6 @@
 # Standar visual permanen ZsRoom — dunia, NPC, kendaraan (Sprint 3)
 
-Status: **kontrak gaya**. Berlaku untuk peta, NPC dan kendaraan. Produksi massal **belum dimulai**: standar ini diuji dulu lewat tiga pilot (`KONTRAK_PILOT_GAYA.md`). Setelah owner menilai pilot, standar ini bisa direvisi lebih dulu sebelum dipakai untuk batch.
+Status: **kontrak gaya, dikonfirmasi pemilik lewat pilot R2.** Berlaku untuk peta, NPC dan kendaraan. Batch 1 peta penuh dibuka (`KONTRAK_PRODUKSI_BATCH1.md`); batch berikutnya mengikuti `ROADMAP_HARMONISASI.md`.
 
 Workflow Q (`docs/WORKFLOW_SENI.md`) dan Policy R tetap berlaku. Semua seni baru masuk lewat **Draft PR, `approved:false`**. Hanya owner yang mengubah `approved`.
 
@@ -10,6 +10,7 @@ Workflow Q (`docs/WORKFLOW_SENI.md`) dan Policy R tetap berlaku. Semua seni baru
 |---|---|---|
 | 1 (golden) | Artwork kamar Bedroom V2: `assets/kamar/latar-kamar.webp`, `latar-kamar-bersih.webp`, dan frame gameplay `docs/sprint3/pilot/referensi-kamar-1u1px.jpg` | Kontur, bentuk, tekstur, shading, palet, kesatuan dengan karakter |
 | 1 (golden) | 63 file sprite Zila yang terkunci (`docs/bedroom-v2/ZILA_LOCK.json`), misalnya `assets/bersama/zila-jalan-down-1.webp` | Proporsi chibi, kontur, cara memberi cel shading pada kain dan rambut |
+| 1 (contoh dunia) | Pilot R2 yang dikonfirmasi pemilik: Kuta `c1r2` (#277, `93c6bbe`), Ubud `c1r1` (#276, `3fa3aeb`), Kawah `c1r2` (#278, `b6a64da`) | Bahasa gaya kamar yang diterapkan di luar ruangan: bangunan dan paving, tanah, air dan padi, pasir vulkanik dan cahaya. Ubud R2: gayanya, bukan halo di sekitar oklusinya. |
 | 2 | Master Sprint 2 di `art/dunia/<zona>/` | **Hanya** komposisi, landmark, identitas destinasi, suasana lokal dan posisi objek. **Bukan** acuan gaya. |
 | 3 | Geometri beku `docs/sprint3/GEOMETRI_BEKU.json` dan kontrak zona `docs/sprint2/kontrak/<zona>.json` | Tapak, base oklusi, walk, POI, exit. Tidak boleh berubah. |
 

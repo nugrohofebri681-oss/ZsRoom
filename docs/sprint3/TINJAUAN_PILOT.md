@@ -242,4 +242,8 @@ Tidak ada pilot yang bergeser ke kartun datar atau pixelation. Kekayaan permukaa
 
 R2 layak menjadi standar harmonisasi dunia, **menunggu konfirmasi pemilik**. Kontrak produksi batch 1 (Kuta, Ubud, Kawah) disiapkan di `KONTRAK_PRODUKSI_BATCH1.md`, dan roadmap 29 peta beserta NPC dan kendaraan ada di `ROADMAP_HARMONISASI.md`.
 
-Keduanya **belum dibuka**: produksi artwork peta penuh baru dimulai setelah pemilik mengonfirmasi gaya R2. Ketiga PR tetap Draft dengan `approved:false`.
+Ketiga PR tetap Draft dengan `approved:false`.
+
+## 10. Keputusan pemilik: gaya R2 dikonfirmasi
+
+Pemilik melihat pratinjau, lalu menjawab **"konfirmasi"**. Gaya R2 menjadi standar harmonisasi dunia, dan batch 1 (Kuta, Ubud, Kawah peta penuh) dibuka. Halo Ubud dan variasi tanah ditangani di peta penuh. Ini bukan persetujuan aset runtime: setiap zona tetap dinilai pemilik sebelum integrasi.

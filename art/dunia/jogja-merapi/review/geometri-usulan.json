@@ -1,0 +1,11 @@
+{
+ "basis":"0aaa72c",
+ "status":"usulan ukur artistik, perlu penelusuran Claude",
+ "jejak":[
+ {"id":"rumah-sisa-erupsi-museum","rect":[400,563,411,59],"depan":[600,652]},
+ {"id":"bunker-dilihat-dari-luar","rect":[2330,761,250,54],"depan":[2480,833]},
+ {"id":"batu-besar","rect":[1916,1074,231,45]},
+ {"id":"pos-sewa-jeep","rect":[367,1694,418,60],"depan":[526,1808]},
+ {"id":"warung","rect":[1819,1717,475,53],"depan":[2077,1812]}],
+ "cek":["akses bunker melalui jalur publik", "jalur jeep tetap terbuka pada celah bumi yang dipahat di tengah", "tidak ada rute baru ke kawah", "peta geometri runtime belum diubah"]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "device": "desktop",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ketawa",
+        "seen": [
+          "ketawa-00.webp",
+          "ketawa-01.webp",
+          "ketawa-02.webp",
+          "ketawa-03.webp",
+          "ketawa-04.webp",
+          "ketawa-05.webp",
+          "ketawa-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      },
+      {
+        "clip": "kaget",
+        "seen": [
+          "kaget-00.webp",
+          "kaget-01.webp",
+          "kaget-02.webp",
+          "kaget-03.webp",
+          "kaget-04.webp",
+          "kaget-05.webp",
+          "idle-ngantuk-00.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-ngantuk-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ketawa",
+        "seen": [
+          "ketawa-00.webp",
+          "ketawa-01.webp",
+          "ketawa-02.webp",
+          "ketawa-03.webp",
+          "ketawa-04.webp",
+          "ketawa-05.webp",
+          "ketawa-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      },
+      {
+        "clip": "kaget",
+        "seen": [
+          "kaget-00.webp",
+          "kaget-01.webp",
+          "kaget-02.webp",
+          "kaget-03.webp",
+          "kaget-04.webp",
+          "kaget-05.webp",
+          "idle-ngantuk-00.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-ngantuk-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 16,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ketawa",
+        "seen": [
+          "ketawa-00.webp",
+          "ketawa-01.webp",
+          "ketawa-02.webp",
+          "ketawa-03.webp",
+          "ketawa-04.webp",
+          "ketawa-05.webp",
+          "ketawa-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      },
+      {
+        "clip": "kaget",
+        "seen": [
+          "kaget-00.webp",
+          "kaget-01.webp",
+          "kaget-02.webp",
+          "kaget-03.webp",
+          "kaget-04.webp",
+          "kaget-05.webp",
+          "idle-ngantuk-00.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-ngantuk-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

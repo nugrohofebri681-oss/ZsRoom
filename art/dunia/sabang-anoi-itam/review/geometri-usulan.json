@@ -1,0 +1,107 @@
+{
+  "ringkasan": "Ganti tepi walkable lurus dengan batas yang mengikuti garis pasir hitam kering dan arah pantai. Periksa titik melihat pasir/laut serta tapak pohon, pertahankan benteng hanya dari luar. Sisi selatan telah dilukis sebagai daratan dengan lintasan kerikil.",
+  "status": "usulan integrasi",
+  "unit": "u",
+  "pengukuran": {
+    "garisPasirKeringSampel": [
+      [
+        100,
+        820
+      ],
+      [
+        600,
+        760
+      ],
+      [
+        1000,
+        660
+      ],
+      [
+        1450,
+        600
+      ],
+      [
+        1940,
+        548
+      ],
+      [
+        2640,
+        548
+      ]
+    ],
+    "titikLihatPasirUsulan": [
+      760,
+      826
+    ],
+    "titikLihatLautUsulan": [
+      1750,
+      650
+    ],
+    "tapakBenteng": [
+      133,
+      1040,
+      653,
+      238
+    ],
+    "frontagePondokY": 731,
+    "frontageWarungY": 1698
+  },
+  "walkReplace": [
+    [
+      100,
+      820,
+      2600,
+      778
+    ],
+    [
+      0,
+      1540,
+      2800,
+      360
+    ],
+    [
+      420,
+      760,
+      2280,
+      130
+    ],
+    [
+      870,
+      690,
+      1830,
+      140
+    ],
+    [
+      1230,
+      620,
+      1470,
+      130
+    ],
+    [
+      1650,
+      555,
+      1050,
+      140
+    ]
+  ],
+  "spotsMove": [
+    {
+      "id": "pasir",
+      "rect": [
+        520,
+        790,
+        580,
+        55
+      ]
+    },
+    {
+      "id": "laut",
+      "rect": [
+        1650,
+        610,
+        400,
+        45
+      ]
+    }
+  ]
+}

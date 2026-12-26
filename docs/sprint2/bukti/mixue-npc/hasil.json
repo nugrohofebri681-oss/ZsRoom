@@ -1,0 +1,177 @@
+{
+ "data": {
+  "total": 11,
+  "staff": 3,
+  "customers": 8,
+  "seats": [
+   [
+    264,
+    618
+   ],
+   [
+    967,
+    665
+   ],
+   [
+    967,
+    562
+   ]
+  ],
+  "onZilaSeat": 0,
+  "bad": []
+ },
+ "sim": {
+  "mengalah": 56108,
+  "visited": {
+   "antre": 6415,
+   "pesan": 1440,
+   "kursi-tunggu": 9277,
+   "ambil": 12191,
+   "kursi-meja": 13898,
+   "sampah": 2328,
+   "luar": 35695,
+   "hilang": 2756
+  },
+  "fifo": true,
+  "seatDouble": 0,
+  "slotDouble": 0,
+  "stopsNearZila": [],
+  "cycles": 10,
+  "takeAway": 3,
+  "waitedForZila": [
+   "fadil menunggu, jarak 119",
+   "pelanggan-4 menunggu, jarak 119",
+   "pelanggan-5 menunggu, jarak 119"
+  ],
+  "passedThrough": 0,
+  "queueOrder": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0,
+   1,
+   2,
+   5,
+   6,
+   0,
+   5,
+   2,
+   6,
+   1
+  ]
+ },
+ "nyata": {
+  "desktop": {
+   "frames": 14,
+   "walking": 333,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7
+  },
+  "a05-portrait": {
+   "frames": 9,
+   "walking": 237,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7
+  },
+  "a05-landscape": {
+   "frames": 13,
+   "walking": 333,
+   "rupa": 7,
+   "tanpaSeni": [],
+   "standIn": [],
+   "salinan": 7,
+   "js": {
+    "frameDenganNpc": 9.8,
+    "frameTanpaNpc": 3.7,
+    "tampak": 11,
+    "perNpc": 0.55
+   },
+   "perf": {
+    "median": 16.7,
+    "p95": 33.3
+   }
+  }
+ },
+ "pose": {
+  "staf": {
+   "kasir": 1668,
+   "peracik": 1066,
+   "kebersihan": 605
+  },
+  "makan": 3561,
+  "makanSalah": [],
+  "bawa": 3474,
+  "buang": 152,
+  "duduk": {
+   "0": 842,
+   "1": 1272,
+   "2": 1447
+  },
+  "makanSalahN": 0
+ },
+ "gabungan": {
+  "behind": {
+   "order": [
+    "zila",
+    "produk",
+    "occ:kursi-belakang-t1",
+    "npc:rara",
+    "occ:meja-t1"
+   ],
+   "occ": {
+    "kursi-belakang-t1": {
+     "same": 212,
+     "diff": 0
+    },
+    "meja-t1": {
+     "same": 1660,
+     "diff": 0
+    },
+    "kursi-depan-t1": {
+     "same": 371,
+     "diff": 0
+    }
+   },
+   "renderMs": [
+    0.1,
+    0.2
+   ]
+  },
+  "front": {
+   "order": [
+    "npc:rara",
+    "occ:meja-t1",
+    "zila",
+    "produk"
+   ],
+   "occ": {
+    "kursi-belakang-t1": {
+     "same": 212,
+     "diff": 0
+    },
+    "meja-t1": {
+     "same": 1585,
+     "diff": 75
+    },
+    "kursi-depan-t1": {
+     "same": 284,
+     "diff": 87
+    }
+   },
+   "renderMs": [
+    0.1,
+    0.2
+   ]
+  },
+  "carried": 2,
+  "frame": "12:1"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "zona": "bali-kuta",
+ "sektor": "c1r2.png",
+ "laplacian": 21.29,
+ "energiSetelahResample2x": 0.423,
+ "tetanggaIdentik": 0.013,
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7,
+   "mikrotekstur": {
+    "median": 7.31,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 1.0,
+   "rasioDatar": 1.0
+  },
+  "sektorLama": {
+   "garisGelap": 0.0261,
+   "datar": 0.086,
+   "tepiKeras": 0.0625,
+   "warna95": 1891,
+   "saturasi": 0.582,
+   "kontrasL": 38.5,
+   "teksturLantai": 19.2,
+   "mikrotekstur": {
+    "median": 11.87,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 0.42,
+   "rasioDatar": 0.35
+  },
+  "pilot": {
+   "garisGelap": 0.0321,
+   "datar": 0.168,
+   "tepiKeras": 0.0414,
+   "warna95": 1231,
+   "saturasi": 0.532,
+   "kontrasL": 33.4,
+   "teksturLantai": 12.2,
+   "mikrotekstur": {
+    "median": 6.24,
+    "porsiPolos": 0.0
+   },
+   "rasioGaris": 0.52,
+   "rasioDatar": 0.69
+  }
+ },
+ "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+ "cekHalo": {
+  "Sprint 2": "bersih",
+  "putaran lama": "bersih"
+ },
+ "salah": [],
+ "lulusGerbangTeknis": true,
+ "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+}

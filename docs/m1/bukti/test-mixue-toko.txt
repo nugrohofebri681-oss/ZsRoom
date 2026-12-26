@@ -1,0 +1,30 @@
+PASS art: 40 products with art, 6 L variants, 138 files, every file loads at its table size with paint in its bbox  {"products":40,"withArt":40,"items":46,"files":138,"wrong":[],"blank":[],"ms":159,"f
+PASS M/L: the L cup is taller than M in the hand and on the table (6 milk teas)  [{"id":"brown-sugar-pearl","heldM":30,"heldL":34,"tableM":29,"tableL":33},{"id":"pearl-milk-tea","heldM":30,"heldL":34,
+PASS every product and size is drawn in Zila's hand (held art) and on the table (table art) with its own file  {"held":46,"table":46,"wrong":[]}
+PASS catalog UI: all 40 cards show their catalog art, the L size shows the L art in the detail  {"cards":40,"stub":[],"heroM":"assets/mixue-hd/produk/pearl-milk-tea.webp","heroL":"assets/mixue-hd/prod
+PASS art page: no JavaScript errors / failed loads  []
+PASS hand sync, 8 outfits: walking 4 directions + diagonals, stop, idle, turn, run — the grip is exactly on the hand of the drawn cel every frame  {"original":{"f":369,"bad":{"off":0,"predict":0,"or
+PASS no lag: products drawn behind Zila (left / up) use the cel the renderer then draws (prediction = drawn cel, all frames)  [0,0,0,0,0,0,0,0]
+PASS never switches hand: right hand on the same side of her body per direction; moves only with the drawn arm swing (cel change), no jitter within a cel (≤ √2 u, whole-unit rounding)  {"original"
+PASS tray of 3: walks, sits down (slides to the seat, products onto the table), "Bawa lagi" picks them up, stands up, walks on — tray stays on the hand every frame  {"sitT":{"id":"meja2","verb":"Dud
+PASS interacting while carrying (dialog open / closed): the product stays on the hand  {"f":15,"bad":{"off":0,"predict":0,"order":0,"side":0,"jump":0,"missing":0}}
+PASS hand-sync page: no JavaScript errors  []
+PASS cone: licked (tool jilat) in 4 steps, level goes down each lick, finished cone leaves nothing on the table  {"tool":"jilat","levels":[0.75,0.5,0.25,0],"put":{"table":[0.5],"sheet":true,"hand":fal
+PASS sundae: spoon (tool sendok) in 5 steps, the empty cup stays on the table as packaging  {"tool":"sendok","levels":[0.8,0.6,0.4,0.2,0],"put":{"table":[0.6],"sheet":true,"hand":false},"after":{"tabl
+PASS tall and shake drinks: straw (tool sedotan) in 5 sips, empty cup stays on the table  {"mt":{"tool":"sedotan","levels":[0.8,0.6,0.4,0.2,0],"put":{"table":[0.6],"sheet":true,"hand":false},"after":{
+PASS put on the table mid-way keeps the level, picking it up resumes at the same level  [[0.5,{"table":[0.5],"sheet":true,"hand":false},0.5],[0.6,{"table":[0.6],"sheet":true,"hand":false},0.6],[0.6,{"
+PASS fill level is visible on the world art (full ≠ half ≠ empty)  {"d1":24662,"d2":33758}
+PASS consumption page: no JavaScript errors  []
+PASS desktop: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin  {"carry":{"stage":"carry","tray":["strawberry-sundae:M","red-bean-mt:
+PASS desktop: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px  {"sheet":{"fit":true,"minBtn":40,"r":[438,337,660,350]},"eat":{"fit":true,"minBtn":44,"r":
+PASS desktop: no JavaScript errors  []
+PASS a05-portrait: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin  {"carry":{"stage":"carry","tray":["strawberry-sundae:M","red-bea
+PASS a05-portrait: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px  {"sheet":{"fit":true,"minBtn":40,"r":[0,290,360,510]},"eat":{"fit":true,"minBtn":44,"
+PASS a05-portrait: no JavaScript errors  []
+PASS a05-landscape: 2 products (one L) ordered, paid, picked up, sat, drank / ate with the real buttons, table cleaned, cups in the bin  {"carry":{"stage":"carry","tray":["strawberry-sundae:M","red-be
+PASS a05-landscape: table sheet and eat panel fit the screen; eat panel buttons ≥ 44 px, sheet buttons ≥ 40 px  {"sheet":{"fit":true,"minBtn":40,"r":[40,70,720,220]},"eat":{"fit":true,"minBtn":44,
+PASS a05-landscape: no JavaScript errors  []
+PASS performance while carrying 6 products (tray) and walking: desktop ≥ 55 fps, A05 (CPU ×4) ≥ 30 fps, carrying costs ≤ 10 % vs the same walk empty-handed  {"desktop":{"baseFps":60.1,"fps":60.
+PASS world art for an order loads fast (12 small files, < 1.5 s even at CPU ×4) and small (< 40 KB)  {"desktop":[7,16138],"a05-portrait-cpu4":[56,16138],"a05-landscape-cpu4":[45,16138]}
+PASS gameplay recording: order → pay → pickup → walk to the table → sit → eat cone / drink L milk tea (put down, pick up) → clean → bin → door  {"mp4":"docs/lhokseumawe/p1_3/video/mixu
+29/29 passed

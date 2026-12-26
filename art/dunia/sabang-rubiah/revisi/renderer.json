@@ -1,0 +1,346 @@
+{
+  "zone": "sabang-rubiah",
+  "basis": "65cab73",
+  "fixtureSanur": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 12968,
+        "spots": [
+          {
+            "id": "dermaga",
+            "at": {
+              "x": 1968,
+              "y": 564,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "snorkel",
+            "at": {
+              "x": 1176,
+              "y": 708,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "kaca",
+            "at": {
+              "x": 1920,
+              "y": 588,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "alat",
+            "at": {
+              "x": 1272,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 816,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bale",
+            "at": {
+              "x": 2076,
+              "y": 1164,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 2412,
+              "y": 768,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "reruntuhan",
+            "at": {
+              "x": 1476,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1968,
+              "y": 432,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "perahu",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kak-nur",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 12968,
+        "spots": [
+          {
+            "id": "dermaga",
+            "at": {
+              "x": 1968,
+              "y": 564,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "snorkel",
+            "at": {
+              "x": 1176,
+              "y": 708,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "kaca",
+            "at": {
+              "x": 1920,
+              "y": 588,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "alat",
+            "at": {
+              "x": 1272,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 816,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bale",
+            "at": {
+              "x": 2076,
+              "y": 1164,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 2412,
+              "y": 768,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "reruntuhan",
+            "at": {
+              "x": 1476,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1968,
+              "y": 432,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "perahu",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kak-nur",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 12968,
+        "spots": [
+          {
+            "id": "dermaga",
+            "at": {
+              "x": 1968,
+              "y": 564,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "snorkel",
+            "at": {
+              "x": 1176,
+              "y": 708,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "kaca",
+            "at": {
+              "x": 1920,
+              "y": 588,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "alat",
+            "at": {
+              "x": 1272,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 816,
+              "y": 1140,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bale",
+            "at": {
+              "x": 2076,
+              "y": 1164,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ayunan",
+            "at": {
+              "x": 2412,
+              "y": 768,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "reruntuhan",
+            "at": {
+              "x": 1476,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1968,
+              "y": 432,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "perahu",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kak-nur",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        1460,
+        915,
+        1980,
+        1265
+      ],
+      "sebelum": 3.894,
+      "sesudah": 4.133
+    },
+    {
+      "rect": [
+        1480,
+        1240,
+        2000,
+        1590
+      ],
+      "sebelum": 5.567,
+      "sesudah": 6.418
+    },
+    {
+      "rect": [
+        1850,
+        1275,
+        2370,
+        1625
+      ],
+      "sebelum": 4.952,
+      "sesudah": 5.839
+    },
+    {
+      "rect": [
+        940,
+        1650,
+        1460,
+        2000
+      ],
+      "sebelum": 7.329,
+      "sesudah": 7.845
+    },
+    {
+      "rect": [
+        2140,
+        1605,
+        2660,
+        1955
+      ],
+      "sebelum": 6.876,
+      "sesudah": 7.199
+    }
+  ],
+  "sektor": [],
+  "sumber": {
+    "rub-right": {
+      "file": "exec-a0fc2eb1-6d13-4868-9548-9ae8297e01ae.png",
+      "sha256": "21d4579c69da3edc847ca19aae9fd8b7abd0cfbd7a4325fdbda645849ac97574"
+    },
+    "rub-heliconia": {
+      "file": "exec-75ab7948-ed43-425a-9f79-ea85487d2d80.png",
+      "sha256": "35d3bcfb5e179bef3bcde135fe42bf1a2f7ad04dab49b7479ca6149ccc282421"
+    },
+    "rub-left": {
+      "file": "exec-4629103f-d64f-4b87-818d-afb829f47619.png",
+      "sha256": "20ecbb078a15b6f788ffa69010d7fe1fc99da9e4cc59b582986ddcd9f102929b"
+    }
+  }
+}

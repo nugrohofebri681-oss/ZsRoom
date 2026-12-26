@@ -1,0 +1,403 @@
+{
+ "zona": "sabang-gua-sarang",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 2600,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2600,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-gua-sarang/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-gua-sarang-zila-1u1px.png",
+  "posisiReferensi": [
+   230,
+   1665
+  ]
+ },
+ "walk": [
+  [
+   660,
+   640,
+   1900,
+   270
+  ],
+  [
+   420,
+   750,
+   240,
+   80
+  ],
+  [
+   1185,
+   900,
+   225,
+   420
+  ],
+  [
+   500,
+   1300,
+   2000,
+   600
+  ],
+  [
+   300,
+   1300,
+   200,
+   410
+  ],
+  [
+   0,
+   1620,
+   300,
+   90
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "tebing-gua-sarang-dilihat-dari-dek",
+   "label": "Tebing & Gua Sarang (dilihat dari dek)",
+   "jejak": [
+    200,
+    200,
+    2200,
+    350
+   ],
+   "base": 550,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-dek",
+   "label": "Pagar dek",
+   "jejak": [
+    660,
+    600,
+    1900,
+    30
+   ],
+   "base": 630,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-tebing-1",
+   "label": "Pagar tebing",
+   "jejak": [
+    100,
+    1290,
+    1050,
+    20
+   ],
+   "base": 1310,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-tebing-2",
+   "label": "Pagar tebing",
+   "jejak": [
+    1450,
+    1290,
+    1050,
+    20
+   ],
+   "base": 1310,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-kopi-tebing",
+   "label": "Warung kopi tebing",
+   "jejak": [
+    300,
+    1320,
+    450,
+    100
+   ],
+   "base": 1420,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gazebo",
+   "label": "Gazebo",
+   "jejak": [
+    1900,
+    1350,
+    250,
+    120
+   ],
+   "base": 1470,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-warung",
+   "label": "Meja warung",
+   "jejak": [
+    760,
+    1355,
+    80,
+    45
+   ],
+   "base": 1400,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kedai-kecil",
+   "label": "Kedai kecil",
+   "jejak": [
+    1340,
+    1450,
+    200,
+    90
+   ],
+   "base": 1540,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-kedai",
+   "label": "Meja kedai",
+   "jejak": [
+    1560,
+    1440,
+    200,
+    55
+   ],
+   "base": 1495,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-bunga-tinggi",
+   "label": "Pot bunga tinggi",
+   "jejak": [
+    2160,
+    1560,
+    70,
+    270
+   ],
+   "base": 1830,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    600,
+    1750,
+    40,
+    30
+   ],
+   "base": 1780,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2200,
+    1800,
+    40,
+    30
+   ],
+   "base": 1830,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "gua",
+   "nama": "Gua Sarang (dari dek)",
+   "verb": "Lihat",
+   "rect": [
+    900,
+    645,
+    800,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "tangga",
+   "nama": "Tangga ke dek",
+   "verb": "Lihat",
+   "rect": [
+    1180,
+    1100,
+    240,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "warung",
+   "nama": "Warung kopi tebing",
+   "verb": "Mampir",
+   "rect": [
+    300,
+    1425,
+    450,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gazebo",
+   "nama": "Gazebo tebing",
+   "verb": "Lihat",
+   "rect": [
+    1900,
+    1475,
+    250,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "anoi",
+   "nama": "Jalan ke Anoi Itam",
+   "rect": [
+    0,
+    1620,
+    60,
+    90
+   ],
+   "ke": "sabang-anoi-itam",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "barat": {
+   "x": 230,
+   "y": 1665,
+   "dir": "right"
+  }
+ },
+ "npcs": [
+  {
+   "id": "penjaga",
+   "nama": "Bang Rizal (penjaga dek)",
+   "rute": [
+    [
+     800,
+     860
+    ],
+    [
+     1600,
+     860
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warung",
+   "nama": "Kak Ainun (warung)",
+   "rute": [
+    [
+     420,
+     1580
+    ],
+    [
+     1000,
+     1580
+    ]
+   ],
+   "kecepatan": 20,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "tebing-gua-sarang-dilihat-dari-dek",
+    "base": 550
+   },
+   {
+    "id": "warung-kopi-tebing",
+    "base": 1420
+   },
+   {
+    "id": "gazebo",
+    "base": 1470
+   },
+   {
+    "id": "kedai-kecil",
+    "base": 1540
+   },
+   {
+    "id": "pot-bunga-tinggi",
+    "base": 1830
+   },
+   {
+    "id": "pohon-1",
+    "base": 1780
+   },
+   {
+    "id": "pohon-2",
+    "base": 1830
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-gua-sarang/latar.png",
+  "art/dunia/sabang-gua-sarang/oklusi/<id>.png",
+  "art/dunia/sabang-gua-sarang/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-gua-sarang/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

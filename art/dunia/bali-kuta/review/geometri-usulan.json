@@ -1,0 +1,17 @@
+{
+ "basis":"0aaa72c",
+ "status":"usulan; hanya artwork di branch ini",
+ "prop":[
+ {"id":"rak-papan-selancar","jejak":[608,619,236,31],"note":"Pindahkan POI rak tepat di selatan garis kaki."},
+ {"id":"pos-penjaga-pantai","jejak":[2290,525,333,44],"note":"Pindahkan POI ke kaki tangga yang dilukis; tetap pada sisi pasir."},
+ {"id":"payung","jejak":[2070,816,39,34]},
+ {"id":"kursi-pantai","jejak":[2127,800,242,75]},
+ {"id":"toko-suvenir","jejak":[100,1307,540,51]},
+ {"id":"kafe-pantai","jejak":[772,1313,749,54]},
+ {"id":"toko-papan-selancar","jejak":[1640,1316,430,49]},
+ {"id":"warung","jejak":[2120,1314,548,54]},
+ {"id":"pohon-1","jejak":[72,1030,55,30]},
+ {"id":"pohon-2","jejak":[2835,1180,47,30]}
+ ],
+ "tetap":["exit","kendaraan jukung runtime","jalan utama selatan"]
+}

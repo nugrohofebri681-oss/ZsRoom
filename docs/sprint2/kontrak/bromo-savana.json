@@ -1,0 +1,321 @@
+{
+ "zona": "bromo-savana",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 3000,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bromo-savana/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bromo-savana-zila-1u1px.png",
+  "posisiReferensi": [
+   1500,
+   1880
+  ]
+ },
+ "walk": [
+  [
+   40,
+   380,
+   2920,
+   1440
+  ],
+  [
+   300,
+   1820,
+   2200,
+   180
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "warung-tenda-1",
+   "label": "Warung tenda",
+   "jejak": [
+    290,
+    1500,
+    385,
+    64
+   ],
+   "base": 1564,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-tenda-2",
+   "label": "Warung tenda",
+   "jejak": [
+    804,
+    1500,
+    385,
+    64
+   ],
+   "base": 1564,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu",
+   "label": "Batu",
+   "jejak": [
+    1990,
+    905,
+    200,
+    70
+   ],
+   "base": 975,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tikar-piknik",
+   "label": "Tikar piknik",
+   "jejak": [
+    1330,
+    995,
+    300,
+    75
+   ],
+   "base": 1070,
+   "tinggiBlockout": 120,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "batu-besar",
+   "label": "Batu besar",
+   "jejak": [
+    2529,
+    1840,
+    300,
+    100
+   ],
+   "base": 1940,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    300,
+    700,
+    40,
+    30
+   ],
+   "base": 730,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2700,
+    700,
+    40,
+    30
+   ],
+   "base": 730,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "bukit",
+   "nama": "Bukit hijau",
+   "verb": "Lihat",
+   "rect": [
+    1200,
+    420,
+    600,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto",
+   "nama": "Titik foto savana",
+   "verb": "Foto",
+   "rect": [
+    900,
+    700,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "piknik",
+   "nama": "Tikar piknik",
+   "verb": "Lihat",
+   "rect": [
+    1400,
+    1000,
+    200,
+    100
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung tenda",
+   "verb": "Mampir",
+   "rect": [
+    300,
+    1568,
+    880,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "ilalang",
+   "nama": "Ilalang & bunga liar",
+   "verb": "Lihat",
+   "rect": [
+    2300,
+    600,
+    300,
+    50
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "pasir",
+   "nama": "Jeep ke Lautan Pasir",
+   "rect": [
+    1300,
+    1940,
+    400,
+    40
+   ],
+   "ke": "bromo-lautan-pasir",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "jeep": {
+   "x": 1500,
+   "y": 1880,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "kuda",
+   "nama": "Pak Tengger (kuda)",
+   "rute": [
+    [
+     2200,
+     1400
+    ],
+    [
+     2700,
+     1400
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "warga",
+   "nama": "Bu Sumi (warung)",
+   "rute": [
+    [
+     300,
+     1700
+    ],
+    [
+     1100,
+     1700
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "warung-tenda-1",
+    "base": 1564
+   },
+   {
+    "id": "warung-tenda-2",
+    "base": 1564
+   },
+   {
+    "id": "batu",
+    "base": 975
+   },
+   {
+    "id": "tikar-piknik",
+    "base": 1070
+   },
+   {
+    "id": "batu-besar",
+    "base": 1940
+   },
+   {
+    "id": "pohon-1",
+    "base": 730
+   },
+   {
+    "id": "pohon-2",
+    "base": 730
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bromo-savana/latar.png",
+  "art/dunia/bromo-savana/oklusi/<id>.png",
+  "art/dunia/bromo-savana/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bromo-savana/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

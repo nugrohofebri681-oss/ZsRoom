@@ -1,0 +1,46 @@
+{
+ "zona": "bromo-kawah",
+ "sektor": "c1r2.png",
+ "laplacian": 9.49,
+ "energiSetelahResample2x": 0.496,
+ "tetanggaIdentik": 0.091,
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7,
+   "rasioGaris": 1.0,
+   "rasioDatar": 1.0
+  },
+  "sektorLama": {
+   "garisGelap": 0.0047,
+   "datar": 0.133,
+   "tepiKeras": 0.0181,
+   "warna95": 326,
+   "saturasi": 0.208,
+   "kontrasL": 27.6,
+   "teksturLantai": 20.1,
+   "rasioGaris": 0.08,
+   "rasioDatar": 0.54
+  },
+  "pilot": {
+   "garisGelap": 0.0141,
+   "datar": 0.458,
+   "tepiKeras": 0.0184,
+   "warna95": 263,
+   "saturasi": 0.292,
+   "kontrasL": 27.9,
+   "teksturLantai": 22.9,
+   "rasioGaris": 0.23,
+   "rasioDatar": 1.87
+  }
+ },
+ "oklusi": "dibangun ulang dari piksel baru dengan mask Sprint 2",
+ "salah": [],
+ "lulusGerbangTeknis": true,
+ "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+}

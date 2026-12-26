@@ -1,0 +1,739 @@
+{
+ "zona": "sabang-kota",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-kota/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-kota-zila-1u1px.png",
+  "posisiReferensi": [
+   2660,
+   1000
+  ]
+ },
+ "walk": [
+  [
+   0,
+   430,
+   2800,
+   640
+  ],
+  [
+   1280,
+   1070,
+   580,
+   430
+  ],
+  [
+   0,
+   1490,
+   2800,
+   510
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "pagar-tepi-laut",
+   "label": "Pagar tepi laut",
+   "jejak": [
+    0,
+    380,
+    2800,
+    45
+   ],
+   "base": 425,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-taman",
+   "label": "Bangku taman",
+   "jejak": [
+    1020,
+    570,
+    140,
+    50
+   ],
+   "base": 620,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gazebo",
+   "label": "Gazebo",
+   "jejak": [
+    1490,
+    470,
+    280,
+    100
+   ],
+   "base": 570,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-bunga-gazebo",
+   "label": "Bedeng bunga gazebo",
+   "jejak": [
+    1210,
+    450,
+    270,
+    70
+   ],
+   "base": 520,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "payung",
+   "label": "Payung",
+   "jejak": [
+    1295,
+    520,
+    30,
+    20
+   ],
+   "base": 540,
+   "tinggiBlockout": 130,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-palem",
+   "label": "Bedeng palem",
+   "jejak": [
+    0,
+    780,
+    200,
+    100
+   ],
+   "base": 880,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tiang-lampu-bunga",
+   "label": "Tiang lampu & bunga",
+   "jejak": [
+    2380,
+    720,
+    160,
+    60
+   ],
+   "base": 780,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-payung",
+   "label": "Meja payung",
+   "jejak": [
+    2160,
+    910,
+    240,
+    70
+   ],
+   "base": 980,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-kafe",
+   "label": "Meja kafe",
+   "jejak": [
+    970,
+    960,
+    210,
+    60
+   ],
+   "base": 1020,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-bunga-1",
+   "label": "Pot bunga",
+   "jejak": [
+    1240,
+    880,
+    120,
+    70
+   ],
+   "base": 950,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-bunga-2",
+   "label": "Pot bunga",
+   "jejak": [
+    1560,
+    1040,
+    60,
+    50
+   ],
+   "base": 1090,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-kelontong",
+   "label": "Toko kelontong",
+   "jejak": [
+    120,
+    1400,
+    570,
+    90
+   ],
+   "base": 1490,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kedai-kopi",
+   "label": "Kedai kopi",
+   "jejak": [
+    740,
+    1400,
+    540,
+    90
+   ],
+   "base": 1490,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-sate-gurita",
+   "label": "Warung sate gurita",
+   "jejak": [
+    1860,
+    1390,
+    450,
+    100
+   ],
+   "base": 1490,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "toko-oleh-oleh",
+   "label": "Toko oleh-oleh",
+   "jejak": [
+    2320,
+    1390,
+    470,
+    100
+   ],
+   "base": 1490,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-bunga-3",
+   "label": "Pot bunga",
+   "jejak": [
+    1280,
+    1380,
+    120,
+    100
+   ],
+   "base": 1480,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bugenvil",
+   "label": "Bugenvil",
+   "jejak": [
+    1700,
+    1390,
+    160,
+    100
+   ],
+   "base": 1490,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pondok",
+   "label": "Pondok",
+   "jejak": [
+    0,
+    1330,
+    110,
+    170
+   ],
+   "base": 1500,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-1",
+   "label": "Bangku",
+   "jejak": [
+    320,
+    1755,
+    180,
+    55
+   ],
+   "base": 1810,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-pohon",
+   "label": "Bedeng pohon",
+   "jejak": [
+    0,
+    1700,
+    260,
+    170
+   ],
+   "base": 1870,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-bunga-4",
+   "label": "Pot bunga",
+   "jejak": [
+    870,
+    1680,
+    130,
+    140
+   ],
+   "base": 1820,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-2",
+   "label": "Bangku",
+   "jejak": [
+    1756,
+    1525,
+    154,
+    65
+   ],
+   "base": 1590,
+   "tinggiBlockout": 30,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-lampu-1",
+   "label": "Bedeng lampu",
+   "jejak": [
+    2500,
+    1560,
+    300,
+    140
+   ],
+   "base": 1700,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-lampu-2",
+   "label": "Bedeng lampu",
+   "jejak": [
+    2300,
+    1700,
+    300,
+    140
+   ],
+   "base": 1840,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bedeng-lampu-3",
+   "label": "Bedeng lampu",
+   "jejak": [
+    2150,
+    1840,
+    250,
+    160
+   ],
+   "base": 2000,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    290,
+    800,
+    40,
+    30
+   ],
+   "base": 830,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2490,
+    850,
+    40,
+    30
+   ],
+   "base": 880,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    1510,
+    960,
+    40,
+    30
+   ],
+   "base": 990,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "teluk",
+   "nama": "Teluk Sabang",
+   "verb": "Lihat",
+   "rect": [
+    500,
+    430,
+    600,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Bangku taman",
+   "rect": [
+    1010,
+    600,
+    160,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gazebo",
+   "nama": "Gazebo",
+   "verb": "Lihat",
+   "rect": [
+    1500,
+    580,
+    260,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "kopi",
+   "nama": "Kedai kopi",
+   "verb": "Mampir",
+   "rect": [
+    760,
+    1492,
+    480,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "sate",
+   "nama": "Sate gurita",
+   "verb": "Mampir",
+   "rect": [
+    1880,
+    1492,
+    420,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "oleh",
+   "nama": "Toko oleh-oleh",
+   "verb": "Lihat",
+   "rect": [
+    2340,
+    1492,
+    440,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "balohan",
+   "nama": "Ojek ke Pelabuhan Balohan",
+   "rect": [
+    2740,
+    920,
+    60,
+    160
+   ],
+   "ke": "sabang-balohan",
+   "jalanMasuk": false
+  },
+  {
+   "id": "iboih",
+   "nama": "Motor ke Iboih",
+   "rect": [
+    0,
+    920,
+    60,
+    160
+   ],
+   "ke": "sabang-iboih",
+   "jalanMasuk": false
+  },
+  {
+   "id": "anoi",
+   "nama": "Jalan ke Anoi Itam",
+   "rect": [
+    1200,
+    1940,
+    400,
+    60
+   ],
+   "ke": "sabang-anoi-itam",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "pelabuhan": {
+   "x": 2660,
+   "y": 1000,
+   "dir": "left"
+  },
+  "barat": {
+   "x": 140,
+   "y": 1000,
+   "dir": "right"
+  },
+  "selatan": {
+   "x": 1400,
+   "y": 1880,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "sate",
+   "nama": "Bang Udin (sate gurita)",
+   "rute": [
+    [
+     1980,
+     1580
+    ],
+    [
+     2250,
+     1580
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "nelayan",
+   "nama": "Pak Usman (nelayan)",
+   "rute": [
+    [
+     200,
+     640
+    ],
+    [
+     600,
+     640
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kedai",
+   "nama": "Bang Fadil (kedai kopi)",
+   "rute": [
+    [
+     720,
+     1580
+    ],
+    [
+     1200,
+     1580
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pagar-tepi-laut",
+    "base": 425
+   },
+   {
+    "id": "gazebo",
+    "base": 570
+   },
+   {
+    "id": "payung",
+    "base": 540
+   },
+   {
+    "id": "tiang-lampu-bunga",
+    "base": 780
+   },
+   {
+    "id": "meja-payung",
+    "base": 980
+   },
+   {
+    "id": "meja-kafe",
+    "base": 1020
+   },
+   {
+    "id": "toko-kelontong",
+    "base": 1490
+   },
+   {
+    "id": "kedai-kopi",
+    "base": 1490
+   },
+   {
+    "id": "warung-sate-gurita",
+    "base": 1490
+   },
+   {
+    "id": "toko-oleh-oleh",
+    "base": 1490
+   },
+   {
+    "id": "pot-bunga-3",
+    "base": 1480
+   },
+   {
+    "id": "bugenvil",
+    "base": 1490
+   },
+   {
+    "id": "pondok",
+    "base": 1500
+   },
+   {
+    "id": "bedeng-pohon",
+    "base": 1870
+   },
+   {
+    "id": "pot-bunga-4",
+    "base": 1820
+   },
+   {
+    "id": "bedeng-lampu-1",
+    "base": 1700
+   },
+   {
+    "id": "bedeng-lampu-2",
+    "base": 1840
+   },
+   {
+    "id": "bedeng-lampu-3",
+    "base": 2000
+   },
+   {
+    "id": "pohon-1",
+    "base": 830
+   },
+   {
+    "id": "pohon-2",
+    "base": 880
+   },
+   {
+    "id": "pohon-3",
+    "base": 990
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-kota/latar.png",
+  "art/dunia/sabang-kota/oklusi/<id>.png",
+  "art/dunia/sabang-kota/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-kota/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

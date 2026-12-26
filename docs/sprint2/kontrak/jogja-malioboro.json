@@ -1,0 +1,459 @@
+{
+ "zona": "jogja-malioboro",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave1.js",
+ "dunia": {
+  "w": 1800,
+  "h": 4300
+ },
+ "kanvasLatar": {
+  "w": 1800,
+  "h": 4300,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-malioboro/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-malioboro-zila-1u1px.png",
+  "posisiReferensi": [
+   500,
+   260
+  ]
+ },
+ "walk": [
+  [
+   300,
+   60,
+   1200,
+   140
+  ],
+  [
+   300,
+   160,
+   400,
+   3800
+  ],
+  [
+   1100,
+   160,
+   400,
+   3800
+  ],
+  [
+   690,
+   1200,
+   420,
+   120
+  ],
+  [
+   690,
+   3000,
+   420,
+   120
+  ],
+  [
+   300,
+   3900,
+   1200,
+   340
+  ]
+ ],
+ "solids": [],
+ "props": [
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    330,
+    500,
+    30,
+    24
+   ],
+   "base": 524,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    330,
+    1700,
+    30,
+    24
+   ],
+   "base": 1724,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    1440,
+    900,
+    30,
+    24
+   ],
+   "base": 924,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-4",
+   "label": null,
+   "jejak": [
+    1440,
+    3600,
+    30,
+    24
+   ],
+   "base": 3624,
+   "tinggiBlockout": 230,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "angkringan",
+   "label": "Angkringan",
+   "jejak": [
+    330,
+    2560,
+    200,
+    70
+   ],
+   "base": 2630,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "andong",
+   "label": "Andong",
+   "jejak": [
+    590,
+    1420,
+    110,
+    60
+   ],
+   "base": 1480,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "becak",
+   "label": "Becak",
+   "jejak": [
+    1100,
+    1720,
+    90,
+    50
+   ],
+   "base": 1770,
+   "tinggiBlockout": 95,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "monumen-serangan-umum-1-maret",
+   "label": "Monumen Serangan Umum 1 Maret",
+   "jejak": [
+    820,
+    4080,
+    160,
+    70
+   ],
+   "base": 4150,
+   "tinggiBlockout": 280,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kursi-trotoar-1",
+   "label": "Kursi trotoar",
+   "jejak": [
+    1360,
+    1300,
+    110,
+    30
+   ],
+   "base": 1330,
+   "tinggiBlockout": 28,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kursi-trotoar-2",
+   "label": "Kursi trotoar",
+   "jejak": [
+    330,
+    3350,
+    110,
+    30
+   ],
+   "base": 3380,
+   "tinggiBlockout": 28,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "tugu",
+   "nama": "Papan Jalan Malioboro",
+   "verb": "Foto",
+   "rect": [
+    560,
+    70,
+    200,
+    80
+   ],
+   "opsional": false
+  },
+  {
+   "id": "teras",
+   "nama": "Teras Malioboro",
+   "verb": "Lihat",
+   "rect": [
+    300,
+    820,
+    60,
+    260
+   ],
+   "opsional": false
+  },
+  {
+   "id": "andong",
+   "nama": "Andong",
+   "verb": "Lihat",
+   "rect": [
+    600,
+    1360,
+    100,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "angkringan",
+   "nama": "Angkringan",
+   "verb": "Mampir",
+   "rect": [
+    330,
+    2630,
+    200,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "vredeburg",
+   "nama": "Benteng Vredeburg",
+   "verb": "Lihat",
+   "rect": [
+    1440,
+    2850,
+    60,
+    300
+   ],
+   "opsional": false
+  },
+  {
+   "id": "titiknol",
+   "nama": "Titik Nol Kilometer",
+   "verb": "Lihat",
+   "rect": [
+    760,
+    3960,
+    280,
+    100
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bangku",
+   "nama": "Kursi trotoar",
+   "verb": "Duduk",
+   "rect": [
+    1340,
+    1250,
+    150,
+    50
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "pasar",
+   "nama": "Pasar Beringharjo",
+   "rect": [
+    1440,
+    2180,
+    60,
+    140
+   ],
+   "ke": "jogja-beringharjo",
+   "jalanMasuk": false
+  },
+  {
+   "id": "stasiun",
+   "nama": "Stasiun Tugu · atlas Jogja",
+   "rect": [
+    1150,
+    60,
+    300,
+    80
+   ],
+   "ke": "atlas",
+   "jalanMasuk": false
+  },
+  {
+   "id": "keraton",
+   "nama": "Arah Keraton",
+   "rect": [
+    1300,
+    4100,
+    180,
+    120
+   ],
+   "ke": "jogja-keraton",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "utara": {
+   "x": 500,
+   "y": 260,
+   "dir": "down"
+  },
+  "pasar": {
+   "x": 1400,
+   "y": 2250,
+   "dir": "left"
+  }
+ },
+ "npcs": [
+  {
+   "id": "kusir",
+   "nama": "Pak Kusir",
+   "rute": [
+    [
+     640,
+     1380
+    ],
+    [
+     640,
+     1380
+    ]
+   ],
+   "kecepatan": 1,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pejalan",
+   "nama": "Pejalan kaki",
+   "rute": [
+    [
+     1250,
+     300
+    ],
+    [
+     1250,
+     3800
+    ]
+   ],
+   "kecepatan": 55,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pelajar",
+   "nama": "Pelajar",
+   "rute": [
+    [
+     450,
+     3800
+    ],
+    [
+     450,
+     1400
+    ]
+   ],
+   "kecepatan": 50,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pohon-1",
+    "base": 524
+   },
+   {
+    "id": "pohon-2",
+    "base": 1724
+   },
+   {
+    "id": "pohon-3",
+    "base": 924
+   },
+   {
+    "id": "pohon-4",
+    "base": 3624
+   },
+   {
+    "id": "angkringan",
+    "base": 2630
+   },
+   {
+    "id": "andong",
+    "base": 1480
+   },
+   {
+    "id": "becak",
+    "base": 1770
+   },
+   {
+    "id": "monumen-serangan-umum-1-maret",
+    "base": 4150
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-malioboro/latar.png",
+  "art/dunia/jogja-malioboro/oklusi/<id>.png",
+  "art/dunia/jogja-malioboro/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-malioboro/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

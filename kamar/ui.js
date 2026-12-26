@@ -5,11 +5,12 @@
  *   activity ZUI.sheet({...})  — 2-4 verbs, one illustrated preview, live state
  *   moment   ZUI.moment({...}) — a high-value card, closes on any tap
  *
- * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL. It is empty on
- * purpose: no canonical portrait art exists yet, so ZUI.portrait() draws a
- * monogram crest with the expression as a label. When Codex delivers approved
- * portraits, add their URLs here; nothing else has to change. Cropping the
- * full-body walk sprite is no longer used for the profile picture.
+ * Portraits: ZUI.PORTRAITS maps who -> expression -> image URL (fixed overrides).
+ * Zila's 15 Policy R portraits (Codex PR #132; lossless masters assets/potret/zila-<key>.webp, runtime
+ * copies 256 px assets/potret/ui/ from tools/inti/build_potret.py; status review, approved:false) come from POTRET below: shown in ?seni=review,
+ * and to players once the owner approves them; Pink original only (the portrait
+ * wears it). Otherwise ZUI.portrait() draws the monogram crest with the
+ * expression as a label. Never a crop of the walk sprite or of a scene.
  *
  * Loaded after kamar/dialog.js and before room.js. Uses vBegin / vEnd from the
  * base game so movement, the A button and other overlays stay locked while a
@@ -18,11 +19,45 @@
 const ZUI = (() => {
   'use strict';
   const shell = document.getElementById('shell') || document.body;
-  const EXPR = { netral: 'netral', senang: 'senang', malu: 'malu', fokus: 'fokus', capek: 'capek', sedih: 'sedih', kaget: 'kaget' };
+  // expression keys: docs/character/ZILA_PERSONALITY_BIBLE.md §4 (Policy R); a key without its portrait shows 'netral' art
+  const EXPR = { netral: 'netral', senang: 'senang', malu: 'malu', fokus: 'fokus', capek: 'capek', sedih: 'sedih', kaget: 'kaget',
+    antusias: 'antusias', girang: 'girang', iseng: 'iseng', jahil: 'jahil', ketawa: 'ketawa', penasaran: 'penasaran', kesal: 'kesal', puas: 'puas', ngantuk: 'ngantuk' };
   const PEOPLE = { zila: { name: 'ZILA', mono: 'Z' }, febri: { name: 'FEBRI', mono: 'F' } };
   // who -> expression -> url (approved art only). Example once delivered:
   //   zila: { netral: 'assets/potret/zila-netral.webp', senang: 'assets/potret/zila-senang.webp' }
   const PORTRAITS = { zila: {}, febri: {} };
+  // Policy R portraits per outfit. 'original' (Pink, #132) is built in; other outfits come from assets/potret/ui/manifest.json
+  // (K2: Codex adds "<outfit>": { dir, keys, status, approved }). An outfit without its own portraits shows none: the
+  // Pink face is never borrowed for another outfit. Owner gate per outfit: players need status lolos + approved:true.
+  const POTRET = { status: 'review', approved: false, outfit: 'original', dir: 'assets/potret/ui/zila-',
+    keys: ['netral', 'senang', 'antusias', 'girang', 'iseng', 'jahil', 'ketawa', 'penasaran', 'kaget', 'malu', 'kesal', 'puas', 'fokus', 'capek', 'ngantuk'] };
+  POTRET.outfits = { original: { dir: POTRET.dir, keys: POTRET.keys, get status() { return POTRET.status; }, get approved() { return POTRET.approved; } } };
+  // an outfit delivered with the 8 core faces first (AUDIT_K2_OUTFIT.md): the other keys use the nearest core face of the SAME outfit
+  const INTI = { antusias: 'senang', puas: 'senang', girang: 'ketawa', jahil: 'iseng', penasaran: 'netral', fokus: 'netral', capek: 'ngantuk', sedih: 'malu' };
+  fetch('assets/potret/ui/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+    for (const [o, v] of Object.entries((m && m.outfits) || {})) if (o !== 'original' && v && v.dir && Array.isArray(v.keys)) POTRET.outfits[o] = v;
+  }).catch(() => {});
+  // the face that fits a spoken line (RPG dialog / barks): a small keyword table, not an emotion engine. The first rule
+  // that matches wins; no match keeps the caller's default (mood, scene). Bible §5 vocabulary.
+  const EXPR_DARI = [
+    [/\b(ha){2,}|PRANK/i, 'ketawa'], [/EH\?!|\bEH\b|kaget/, 'kaget'], [/zzz|bobo|ngantuk|nguap/i, 'ngantuk'],
+    [/capek|pegel|lelah|mumang/i, 'capek'], [/\b(malu|ihh)\b|jangan diliatin/i, 'malu'],
+    [/isss+ (gemes|lucu)|lucu ka?li+|gemes/i, 'girang'], [/\bisss+\b|manyun|ngambek/i, 'kesal'],
+    [/[A-Z]{4,}/, 'antusias'], [/^wa+w\b|yeh+h|yeay/i, 'antusias'], [/hehe/i, 'iseng'],
+    [/^emm+|\?\s*$|apa (ya+|itu)|penasaran/i, 'penasaran'], [/enak|wangi|cakep|beres|seger|kenyang|suka\b/i, 'puas'],
+  ];
+  // explicit first: a line tagged in kamar/dialog.js (ZILA_EKSPRESI) shows that face; the keyword rules above are
+  // only the fallback for untagged lines, so a sentence never picks a face by accident when it has its own
+  function exprDari(text, def = 'netral') { const t = String(text || ''); if (typeof ZILA_EKSPRESI === 'object' && ZILA_EKSPRESI[t]) return ZILA_EKSPRESI[t]; for (const [re, e] of EXPR_DARI) if (re.test(t)) return e; return def; }
+  function potret(who, expr) {
+    const own = PORTRAITS[who] || {}; if (own[expr] || own.netral) return own[expr] || own.netral;
+    if (who !== 'zila') return null;
+    const seni = typeof ZSeni === 'object' ? ZSeni : null;
+    const o = POTRET.outfits[seni ? seni.outfit() : 'original'];
+    if (!o || !((o.status === 'lolos' && o.approved === true) || (seni && seni.mode !== 'pemain' && (o.status === 'review' || o.status === 'lolos')))) return null;
+    const k = o.keys.includes(expr) ? expr : o.keys.includes(INTI[expr]) ? INTI[expr] : 'netral';
+    return o.dir + k + '.webp';
+  }
 
   // ------------------------------------------------------------ icons
   // Simple line icons in one stroke weight, so every action reads the same.
@@ -55,11 +90,10 @@ const ZUI = (() => {
   }
   function setPortrait(el, { who = el.dataset.who || 'zila', expr = 'netral', size, label = true }) {
     expr = EXPR[expr] || 'netral';
-    const key = who + '|' + expr + '|' + label;
+    const url = potret(who, expr), key = who + '|' + expr + '|' + label + '|' + (url || '');
     if (size !== undefined) el.className = 'zuPortrait' + (size ? ' ' + size : '');
     if (el.dataset.key === key) return el;
     el.dataset.key = key; el.dataset.who = who; el.dataset.expr = expr;
-    const url = (PORTRAITS[who] || {})[expr] || (PORTRAITS[who] || {}).netral;
     const p = PEOPLE[who] || PEOPLE.zila;
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', p.name[0] + p.name.slice(1).toLowerCase() + ', ' + expr);
@@ -199,5 +233,5 @@ const ZUI = (() => {
     return c;
   }
 
-  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, EXPR, get sheetApi() { return api; } };
+  return { portrait, setPortrait, sheet, moment, icon, crop, PORTRAITS, POTRET, potret, exprDari, EXPR, get sheetApi() { return api; } };
 })();

@@ -1,0 +1,367 @@
+{
+  "zone": "bali-ubud",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 15668,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1404,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1344,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 1848,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2304,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1056,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 15668,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1404,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1344,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 1848,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2304,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1056,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 15668,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1404,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 960,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1344,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1404,
+              "y": 1848,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2304,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1056,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

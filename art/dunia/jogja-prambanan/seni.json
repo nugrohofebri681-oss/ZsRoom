@@ -1,0 +1,21 @@
+{
+  "zona": "jogja-prambanan",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "candi-utama": 1097,
+    "pagar-taman-rusa": 2200,
+    "panggung-ramayana": 1950,
+    "kios-suvenir-1": 2700,
+    "kios-suvenir-2": 2700,
+    "loket-1": 2610,
+    "loket-2": 2610,
+    "gapura": 2580,
+    "pohon-1": 1730,
+    "pohon-2": 1630,
+    "pohon-3": 2330,
+    "pohon-4": 2430
+  },
+  "basis": "65cab73",
+  "catatan": "Tepi taman ditata ulang secara organik dengan paving, kanstin beruas dan bayangan kontak. Bangunan, pohon bermasker dan landmark dipertahankan. Simpan overlay untuk penelusuran batas walk oleh Claude."
+}

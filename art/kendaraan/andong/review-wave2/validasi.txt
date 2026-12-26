@@ -1,0 +1,4 @@
+PNG decode dan integritas: 3/3.
+Master RGBA lossless: 1415 × 984.
+Margin alpha 16 px; inti alpha 255; sumber asli dipertahankan.
+Komposit 1:1 dan potret ditinjau sebagai komposisi statis.

@@ -1,0 +1,173 @@
+{
+  "metrik": "Rata-rata residual luminans setelah downsample \u00bd dan upsample Lanczos pada crop yang sama",
+  "crops": [
+    {
+      "rect": [
+        1180,
+        765,
+        1700,
+        1115
+      ],
+      "sebelum": 1.576,
+      "sesudah": 4.612
+    },
+    {
+      "rect": [
+        1180,
+        1295,
+        1700,
+        1645
+      ],
+      "sebelum": 1.655,
+      "sesudah": 3.505
+    },
+    {
+      "rect": [
+        2340,
+        1585,
+        2860,
+        1935
+      ],
+      "sebelum": 1.647,
+      "sesudah": 4.952
+    },
+    {
+      "rect": [
+        1640,
+        1935,
+        2160,
+        2285
+      ],
+      "sebelum": 2.061,
+      "sesudah": 5.196
+    },
+    {
+      "rect": [
+        670,
+        1505,
+        1190,
+        1855
+      ],
+      "sebelum": 2.588,
+      "sesudah": 3.481
+    }
+  ],
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.283
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1032,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.934
+    },
+    {
+      "file": "c2r0.png",
+      "x": 2064,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.998
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.458
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1032,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.798
+    },
+    {
+      "file": "c2r1.png",
+      "x": 2064,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.178
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.77
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1032,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.119
+    },
+    {
+      "file": "c2r2.png",
+      "x": 2064,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 4.143
+    }
+  ],
+  "sumber": {
+    "ash00": {
+      "file": "exec-700c6206-8762-403a-b9f3-4961af714d19.png",
+      "sha256": "a92f36ddbd06661346c220778b51bda2f55ab085c2762d811b640d297c18c5ac"
+    },
+    "ash01": {
+      "file": "exec-5e5e20d2-cf42-4d67-a3e2-9f16c782051c.png",
+      "sha256": "a615c05ad2e677ac2ef6ae78eb8e6271ea5944b8182ca7c91185933183386523"
+    },
+    "ash02": {
+      "file": "exec-c74ec70e-3eb5-469e-9bfb-1ffa74f5e3f2.png",
+      "sha256": "8472f7a45276db854eb99c24edab26501ca20dd1486a3a3dd44391221f7f39ce"
+    },
+    "ash10": {
+      "file": "exec-83720be2-39c3-4b15-b519-b91c44b04f6a.png",
+      "sha256": "62bce1a2ccbcaf46130568664dfda18619f6997e6695b9d0965e87724cde9349"
+    },
+    "ash11": {
+      "file": "exec-b6750353-a132-4fdc-bb79-bd0234127a1d.png",
+      "sha256": "154daacaaa98ddafbbdc7c2d036a71b69d60ca8b8dacbd5313282f2d5daed7eb"
+    },
+    "ash12": {
+      "file": "exec-aeb48d66-3c8e-4a0f-a532-05d81dff2d3c.png",
+      "sha256": "8a3f22a319f1da3b3fb061f7b81ddc9ff26868aa1937dc2570d4b05f9a1cd52c"
+    }
+  }
+}

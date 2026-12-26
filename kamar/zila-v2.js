@@ -100,10 +100,11 @@ const ZV2 = (() => {
     g.save(); g.globalAlpha = .2; g.fillStyle = '#211523'; g.beginPath(); g.ellipse(x, y - 1, w, 5, 0, 0, 7); g.fill(); g.restore();
   }
   // occluders cut from the clean room art (no new art)
+  const ANGKAT_MEJA = 36;
   const SEATS = {
     desk: {
       at: { x: 418, y: 680 }, dir: 'up', from: { x: 430, y: 748 }, stand: { x: 432, y: 752, dir: 'up' },
-      clip: 702,
+      clip: 702, angkat: ANGKAT_MEJA,                     // angkat: hip above the floor point for the seated pose (ZDuduk)
       occ: [[372, 646], [384, 636], [460, 636], [472, 646], [474, 700], [466, 712], [380, 712], [370, 700]],
     },
     bed: {
@@ -147,7 +148,10 @@ const ZV2 = (() => {
       const x = seat.from.x + (seat.at.x - seat.from.x) * ease, y = seat.from.y + (seat.at.y - seat.from.y) * ease;
       g.save(); if (fade) g.globalAlpha = Math.min(1, k * 2.5);
       if (ease < .5) shadow(g, x, y);
-      blit(g, outfit(), seat.dir, 0, x, y, ease > .5 ? seat.clip : undefined); g.restore();
+      // seated: the Codex seated pose (ZDuduk, P-D) where it exists for her outfit; else the standing sprite cut at the seat
+      if (!(ease > .5 && seat.angkat != null && typeof ZDuduk === 'object' && ZDuduk.gambar(g, seat.dir, x, y - seat.angkat)))
+        blit(g, outfit(), seat.dir, 0, x, y, ease > .5 ? seat.clip : undefined);
+      g.restore();
       if (ease > .5 && !st.noOcc) occluder(seat, g);
     }
     if (st.standing && k >= 1) finishStand();
@@ -159,6 +163,8 @@ const ZV2 = (() => {
     tick();
     if ((P.pose === 'sit' || P.pose === 'lie') && st.seat) return drawSeated(X);
     if (P.pose !== 'stand') return false;
+    // a map seated her on a chair (ZDuduk.duduk, e.g. Mixue tables): the seated pose, hip above her floor point
+    if (typeof ZDuduk === 'object' && ZDuduk.di() && !P.moving && ZDuduk.gambar(X, ZDuduk.aktif.dir, Math.round(P.x), Math.round(P.y - ZDuduk.aktif.angkat))) return true;
     if (typeof ZCHAR === 'object' && ZCHAR.mode === 'lemari') return false;   // candidate B: the old wardrobe chain (zila-mode.js)
     if (typeof V === 'object' && V.gesture && performance.now() < V.gesture.until && outfit() === 'original') return false; // pink-only gesture art
     shadow(X, P.x, P.y);

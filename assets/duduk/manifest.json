@@ -1,0 +1,115 @@
+{
+ "status": "review",
+ "approved": false,
+ "sumber": "Codex PR #124 (P-D), art/submissions/p1_4/pd-seat",
+ "pixelsPerWorldUnit": 2.5894736842105264,
+ "catatan": "Pose duduk dunia. Pemain melihatnya hanya bila status lolos + approved true (pemilik); ?seni=review menampilkannya.",
+ "outfits": {
+  "original": {
+   "dir": "assets/duduk/original/",
+   "directions": {
+    "up": {
+     "file": "up.webp",
+     "hip": [
+      128,
+      169
+     ],
+     "hands": [
+      [
+       87,
+       166
+      ],
+      [
+       169,
+       166
+      ]
+     ],
+     "tableOcclusionY": 170,
+     "bbox": [
+      68,
+      24,
+      187,
+      201
+     ]
+    },
+    "down": {
+     "file": "down.webp",
+     "hip": [
+      128,
+      181
+     ],
+     "hands": [
+      [
+       111,
+       156
+      ],
+      [
+       145,
+       156
+      ]
+     ],
+     "tableOcclusionY": 189,
+     "bbox": [
+      62,
+      24,
+      194,
+      244
+     ]
+    }
+   }
+  },
+  "blue": {
+   "dir": "assets/duduk/blue/",
+   "directions": {
+    "up": {
+     "file": "up.webp",
+     "hip": [
+      128,
+      169
+     ],
+     "hands": [
+      [
+       87,
+       166
+      ],
+      [
+       169,
+       166
+      ]
+     ],
+     "tableOcclusionY": 170,
+     "bbox": [
+      68,
+      24,
+      187,
+      201
+     ]
+    },
+    "down": {
+     "file": "down.webp",
+     "hip": [
+      128,
+      181
+     ],
+     "hands": [
+      [
+       112,
+       176
+      ],
+      [
+       144,
+       176
+      ]
+     ],
+     "tableOcclusionY": 189,
+     "bbox": [
+      62,
+      24,
+      194,
+      244
+     ]
+    }
+   }
+  }
+ }
+}

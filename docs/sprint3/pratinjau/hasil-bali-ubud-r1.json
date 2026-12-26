@@ -1,0 +1,49 @@
+{
+ "zona": "bali-ubud",
+ "sektor": "c1r1.png",
+ "laplacian": 20.46,
+ "energiSetelahResample2x": 0.501,
+ "tetanggaIdentik": 0.041,
+ "indikatorGaya": {
+  "kamar": {
+   "garisGelap": 0.0617,
+   "datar": 0.245,
+   "tepiKeras": 0.0455,
+   "warna95": 1477,
+   "saturasi": 0.538,
+   "kontrasL": 45.4,
+   "teksturLantai": 12.7,
+   "rasioGaris": 1.0,
+   "rasioDatar": 1.0
+  },
+  "sektorLama": {
+   "garisGelap": 0.0219,
+   "datar": 0.096,
+   "tepiKeras": 0.06,
+   "warna95": 3776,
+   "saturasi": 0.6,
+   "kontrasL": 38.8,
+   "teksturLantai": 33.5,
+   "rasioGaris": 0.35,
+   "rasioDatar": 0.39
+  },
+  "pilot": {
+   "garisGelap": 0.0376,
+   "datar": 0.28,
+   "tepiKeras": 0.0551,
+   "warna95": 1557,
+   "saturasi": 0.561,
+   "kontrasL": 37.6,
+   "teksturLantai": 27.2,
+   "rasioGaris": 0.61,
+   "rasioDatar": 1.14
+  }
+ },
+ "cekOklusi": [
+  "oklusi dicek: 5, salah: 0"
+ ],
+ "oklusi": "dari pilot Codex",
+ "salah": [],
+ "lulusGerbangTeknis": true,
+ "catatan": "Indikator gaya bukan gerbang; keputusan gaya milik owner. approved:false."
+}

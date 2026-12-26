@@ -1,0 +1,435 @@
+{
+ "zona": "bali-bedugul",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-bedugul/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-bedugul-zila-1u1px.png",
+  "posisiReferensi": [
+   240,
+   1640
+  ]
+ },
+ "walk": [
+  [
+   100,
+   640,
+   2600,
+   1300
+  ],
+  [
+   0,
+   1540,
+   110,
+   80
+  ]
+ ],
+ "lajur": [
+  [
+   100,
+   290,
+   1100,
+   230
+  ]
+ ],
+ "solids": [
+  [
+   140,
+   1180,
+   550,
+   220
+  ],
+  [
+   860,
+   1180,
+   580,
+   220
+  ]
+ ],
+ "props": [
+  {
+   "id": "meru-pura-ulun-danu-di-danau-dilihat-dari-taman",
+   "label": "Meru Pura Ulun Danu di danau (dilihat dari taman)",
+   "jejak": [
+    1250,
+    180,
+    500,
+    320
+   ],
+   "base": 500,
+   "tinggiBlockout": 340,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tembok-pura-area-sembahyang",
+   "label": "Tembok pura (area sembahyang)",
+   "jejak": [
+    2000,
+    600,
+    700,
+    260
+   ],
+   "base": 860,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-danau",
+   "label": "Pagar danau",
+   "jejak": [
+    100,
+    630,
+    1900,
+    20
+   ],
+   "base": 650,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gerbang-taman-kecil",
+   "label": "Gerbang taman kecil",
+   "jejak": [
+    1270,
+    730,
+    80,
+    150
+   ],
+   "base": 880,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-taman",
+   "label": "Bangku taman",
+   "jejak": [
+    880,
+    900,
+    170,
+    40
+   ],
+   "base": 940,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-stroberi-1",
+   "label": "Kios stroberi",
+   "jejak": [
+    320,
+    1260,
+    330,
+    110
+   ],
+   "base": 1370,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-stroberi-2",
+   "label": "Kios stroberi",
+   "jejak": [
+    920,
+    1260,
+    320,
+    110
+   ],
+   "base": 1370,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pasar-buah",
+   "label": "Pasar buah",
+   "jejak": [
+    1470,
+    1260,
+    690,
+    110
+   ],
+   "base": 1370,
+   "tinggiBlockout": 180,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-jagung-bakar",
+   "label": "Warung jagung bakar",
+   "jejak": [
+    2200,
+    1270,
+    360,
+    100
+   ],
+   "base": 1370,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    300,
+    1000,
+    40,
+    30
+   ],
+   "base": 1030,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    1700,
+    1000,
+    40,
+    30
+   ],
+   "base": 1030,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    2600,
+    1100,
+    40,
+    30
+   ],
+   "base": 1130,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "danau",
+   "nama": "Tepi Danau Beratan",
+   "verb": "Lihat",
+   "rect": [
+    400,
+    660,
+    700,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "meru",
+   "nama": "Pura Ulun Danu Beratan",
+   "verb": "Lihat",
+   "rect": [
+    1250,
+    660,
+    500,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "gerbang",
+   "nama": "Gerbang pura (dari luar)",
+   "verb": "Lihat",
+   "rect": [
+    2050,
+    870,
+    600,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "stroberi",
+   "nama": "Kios stroberi",
+   "verb": "Mampir",
+   "rect": [
+    320,
+    1402,
+    1100,
+    40
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pasar",
+   "nama": "Pasar buah Candikuning",
+   "verb": "Mampir",
+   "rect": [
+    1500,
+    1375,
+    640,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "jagung",
+   "nama": "Jagung bakar",
+   "verb": "Mampir",
+   "rect": [
+    2210,
+    1375,
+    340,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "ubud",
+   "nama": "Jalan ke Ubud",
+   "rect": [
+    0,
+    1540,
+    60,
+    80
+   ],
+   "ke": "bali-ubud",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 240,
+   "y": 1640,
+   "dir": "right"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pemandu",
+   "nama": "Bli Made (pemandu)",
+   "rute": [
+    [
+     400,
+     1080
+    ],
+    [
+     1800,
+     1080
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pedagang",
+   "nama": "Mbok Nyoman (stroberi)",
+   "rute": [
+    [
+     400,
+     1490
+    ],
+    [
+     1100,
+     1490
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "meru-pura-ulun-danu-di-danau-dilihat-dari-taman",
+    "base": 500
+   },
+   {
+    "id": "tembok-pura-area-sembahyang",
+    "base": 860
+   },
+   {
+    "id": "gerbang-taman-kecil",
+    "base": 880
+   },
+   {
+    "id": "kios-stroberi-1",
+    "base": 1370
+   },
+   {
+    "id": "kios-stroberi-2",
+    "base": 1370
+   },
+   {
+    "id": "pasar-buah",
+    "base": 1370
+   },
+   {
+    "id": "warung-jagung-bakar",
+    "base": 1370
+   },
+   {
+    "id": "pohon-1",
+    "base": 1030
+   },
+   {
+    "id": "pohon-2",
+    "base": 1030
+   },
+   {
+    "id": "pohon-3",
+    "base": 1130
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-bedugul/latar.png",
+  "art/dunia/bali-bedugul/oklusi/<id>.png",
+  "art/dunia/bali-bedugul/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-bedugul/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

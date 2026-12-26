@@ -1,0 +1,352 @@
+{
+  "zone": "bali-tanah-lot",
+  "basis": "e8c1c20",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 16561,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu-bolong",
+            "at": {
+              "x": 588,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1224,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kelapa",
+            "at": {
+              "x": 1524,
+              "y": 1392,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2556,
+              "y": 1740,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1300,
+            "y": 410,
+            "id": "pura-di-laut",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 370,
+            "y": 475,
+            "id": "batu-bolong",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1360,
+            "y": 600,
+            "id": "karang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1400,
+            "y": 840,
+            "id": "taman",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 16561,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu-bolong",
+            "at": {
+              "x": 588,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1224,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kelapa",
+            "at": {
+              "x": 1524,
+              "y": 1392,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2556,
+              "y": 1740,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1300,
+            "y": 410,
+            "id": "pura-di-laut",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 370,
+            "y": 475,
+            "id": "batu-bolong",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1360,
+            "y": 600,
+            "id": "karang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1400,
+            "y": 840,
+            "id": "taman",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-1-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 16561,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu-bolong",
+            "at": {
+              "x": 588,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1224,
+              "y": 1284,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kelapa",
+            "at": {
+              "x": 1524,
+              "y": 1392,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 2556,
+              "y": 1740,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kuta",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1764,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1300,
+            "y": 410,
+            "id": "pura-di-laut",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 370,
+            "y": 475,
+            "id": "batu-bolong",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1360,
+            "y": 600,
+            "id": "karang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1400,
+            "y": 840,
+            "id": "taman",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

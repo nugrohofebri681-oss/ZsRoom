@@ -1,0 +1,52 @@
+{
+  "approved": false,
+  "status": "review-art",
+  "id": "andong",
+  "basis": "98277846bd5769f6ea35c1ec428e9401243c4aa8",
+  "source": {
+    "file": "exec-833a3520-f3a7-48c2-b2ab-e15aa64cec8c.png",
+    "ukuran": [
+      1536,
+      1024
+    ],
+    "alphaBox": [
+      91,
+      42,
+      1474,
+      994
+    ],
+    "alat": "ImageGen bawaan"
+  },
+  "master": {
+    "file": "master.png",
+    "ukuran": [
+      1415,
+      984
+    ],
+    "alphaBox": [
+      16,
+      16,
+      1399,
+      968
+    ],
+    "tepiTransparanPx": 16,
+    "isolatedPixelsRemoved": 1112
+  },
+  "preview": {
+    "zona": "jogja-malioboro",
+    "lebarSementaraU": 318,
+    "titikKompositSementaraU": [
+      850,
+      2860
+    ]
+  },
+  "runtime": {
+    "status": "menunggu kontrak",
+    "dibutuhkan": [
+      "ukuran sel atlas",
+      "pivot, tinggi dan lebar dalam u",
+      "posisi pengemudi atau penumpang",
+      "parameter frame dan rute"
+    ]
+  }
+}

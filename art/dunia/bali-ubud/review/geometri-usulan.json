@@ -1,0 +1,118 @@
+{
+  "base": "0aaa72c",
+  "zone": "bali-ubud",
+  "basis": "Proposal untuk pencocokan oleh Claude, data runtime tidak diubah.",
+  "walkReplace": [
+    [
+      0,
+      792,
+      2800,
+      308
+    ],
+    [
+      200,
+      1100,
+      2400,
+      500
+    ],
+    [
+      900,
+      1600,
+      1000,
+      360
+    ],
+    [
+      2490,
+      730,
+      88,
+      125
+    ],
+    [
+      2482,
+      650,
+      84,
+      111
+    ],
+    [
+      2494,
+      590,
+      91,
+      90
+    ],
+    [
+      2524,
+      532,
+      94,
+      88
+    ],
+    [
+      2520,
+      474,
+      117,
+      91
+    ],
+    [
+      2475,
+      411,
+      126,
+      102
+    ],
+    [
+      2422,
+      351,
+      132,
+      97
+    ],
+    [
+      2365,
+      285,
+      124,
+      99
+    ]
+  ],
+  "entries": {
+    "sawah": {
+      "x": 2428,
+      "y": 354,
+      "dir": "down"
+    }
+  },
+  "spotsMove": [
+    {
+      "id": "pintu-air",
+      "x": 680,
+      "y": 782,
+      "w": 955,
+      "h": 62
+    },
+    {
+      "id": "pura",
+      "x": 180,
+      "y": 782,
+      "w": 340,
+      "h": 62
+    }
+  ],
+  "ujiJembatan": {
+    "start": [
+      2519,
+      853
+    ],
+    "targetY": 738
+  },
+  "ukur": [
+    {
+      "objek": "pintu-air-1/2/3",
+      "x": [
+        742,
+        1138,
+        1555
+      ],
+      "basisYBerbedaDariRencana": true
+    },
+    {
+      "objek": "pematang",
+      "nota": "Periksa visual seluruh lereng utara. Fixture menguji ruas jembatan dengan keyboard."
+    }
+  ]
+}

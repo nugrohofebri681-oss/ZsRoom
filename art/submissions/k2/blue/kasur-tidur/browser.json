@@ -1,0 +1,101 @@
+[
+  {
+    "device": "desktop",
+    "logs": [
+      [
+        "tidur-00.webp",
+        "tidur-01.webp",
+        "tidur-02.webp",
+        "tidur-03.webp",
+        "idle-tidur-00.webp",
+        "idle-tidur-01.webp"
+      ],
+      [
+        "bangun-00.webp",
+        "bangun-01.webp",
+        "bangun-02.webp",
+        "bangun-03.webp",
+        "bangun-04.webp",
+        "bangun-04b.webp",
+        "bangun-05.webp",
+        "bangun-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 315,
+      "y": 159.5,
+      "width": 650,
+      "height": 481
+    },
+    "role": "blue",
+    "newRuntimeFrames": 16,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  },
+  {
+    "device": "android-portrait",
+    "logs": [
+      [
+        "tidur-00.webp",
+        "tidur-01.webp",
+        "tidur-02.webp",
+        "tidur-03.webp",
+        "idle-tidur-00.webp",
+        "idle-tidur-01.webp"
+      ],
+      [
+        "bangun-00.webp",
+        "bangun-01.webp",
+        "bangun-02.webp",
+        "bangun-03.webp",
+        "bangun-04.webp",
+        "bangun-04b.webp",
+        "bangun-05.webp",
+        "bangun-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 18,
+      "y": 181.5,
+      "width": 324,
+      "height": 437
+    },
+    "role": "blue",
+    "newRuntimeFrames": 16,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  },
+  {
+    "device": "android-landscape",
+    "logs": [
+      [
+        "tidur-00.webp",
+        "tidur-01.webp",
+        "tidur-02.webp",
+        "tidur-03.webp",
+        "idle-tidur-00.webp",
+        "idle-tidur-01.webp"
+      ],
+      [
+        "bangun-00.webp",
+        "bangun-01.webp",
+        "bangun-02.webp",
+        "bangun-03.webp",
+        "bangun-04.webp",
+        "bangun-04b.webp",
+        "bangun-05.webp",
+        "bangun-06.webp"
+      ]
+    ],
+    "fit": {
+      "x": 40,
+      "y": 17.078125,
+      "width": 720,
+      "height": 325.84375
+    },
+    "role": "blue",
+    "newRuntimeFrames": 16,
+    "noPinkBorrow": true,
+    "defaultGate": true
+  }
+]

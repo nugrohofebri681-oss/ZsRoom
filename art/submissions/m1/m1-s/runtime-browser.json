@@ -1,0 +1,179 @@
+[
+  {
+    "device": "desktop",
+    "actualMixueTable": [
+      {
+        "id": "brown-sugar-pearl",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/brown-sugar-pearl/table/sebagian.png"
+      },
+      {
+        "id": "brown-sugar-pearl",
+        "size": "L",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/brown-sugar-pearl@L/table/hampir.png"
+      },
+      {
+        "id": "mocha-shake",
+        "size": "M",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/mocha-shake/table/hampir.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/sebagian.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/kosong.png"
+      }
+    ],
+    "actualInventory": [
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl/catalog/sebagian.png"
+      },
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl@L/catalog/hampir.png"
+      },
+      {
+        "name": "mocha-shake",
+        "path": "assets/item/konsumsi/mocha-shake/catalog/hampir.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/sebagian.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/kosong.png"
+      }
+    ],
+    "loadStatus200": 27,
+    "registry": "PR #149 builder output served only in test"
+  },
+  {
+    "device": "android-portrait",
+    "actualMixueTable": [
+      {
+        "id": "brown-sugar-pearl",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/brown-sugar-pearl/table/sebagian.png"
+      },
+      {
+        "id": "brown-sugar-pearl",
+        "size": "L",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/brown-sugar-pearl@L/table/hampir.png"
+      },
+      {
+        "id": "mocha-shake",
+        "size": "M",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/mocha-shake/table/hampir.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/sebagian.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/kosong.png"
+      }
+    ],
+    "actualInventory": [
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl/catalog/sebagian.png"
+      },
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl@L/catalog/hampir.png"
+      },
+      {
+        "name": "mocha-shake",
+        "path": "assets/item/konsumsi/mocha-shake/catalog/hampir.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/sebagian.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/kosong.png"
+      }
+    ],
+    "loadStatus200": 27,
+    "registry": "PR #149 builder output served only in test"
+  },
+  {
+    "device": "android-landscape",
+    "actualMixueTable": [
+      {
+        "id": "brown-sugar-pearl",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/brown-sugar-pearl/table/sebagian.png"
+      },
+      {
+        "id": "brown-sugar-pearl",
+        "size": "L",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/brown-sugar-pearl@L/table/hampir.png"
+      },
+      {
+        "id": "mocha-shake",
+        "size": "M",
+        "level": 0.2,
+        "file": "assets/item/konsumsi/mocha-shake/table/hampir.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0.7,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/sebagian.png"
+      },
+      {
+        "id": "strawberry-sundae",
+        "size": "M",
+        "level": 0,
+        "file": "assets/item/konsumsi/strawberry-sundae/table/kosong.png"
+      }
+    ],
+    "actualInventory": [
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl/catalog/sebagian.png"
+      },
+      {
+        "name": "brown-sugar-pearl",
+        "path": "assets/item/konsumsi/brown-sugar-pearl@L/catalog/hampir.png"
+      },
+      {
+        "name": "mocha-shake",
+        "path": "assets/item/konsumsi/mocha-shake/catalog/hampir.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/sebagian.png"
+      },
+      {
+        "name": "strawberry-sundae",
+        "path": "assets/item/konsumsi/strawberry-sundae/catalog/kosong.png"
+      }
+    ],
+    "loadStatus200": 27,
+    "registry": "PR #149 builder output served only in test"
+  }
+]

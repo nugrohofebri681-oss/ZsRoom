@@ -1,0 +1,504 @@
+{
+ "zona": "sabang-km0",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 2600,
+  "h": 2200
+ },
+ "kanvasLatar": {
+  "w": 2600,
+  "h": 2200,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-km0/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-km0-zila-1u1px.png",
+  "posisiReferensi": [
+   1700,
+   1980
+  ]
+ },
+ "walk": [
+  [
+   180,
+   540,
+   2100,
+   540
+  ],
+  [
+   340,
+   1360,
+   1600,
+   540
+  ],
+  [
+   980,
+   1900,
+   1500,
+   300
+  ],
+  [
+   680,
+   1080,
+   1400,
+   140
+  ],
+  [
+   2280,
+   840,
+   320,
+   520
+  ],
+  [
+   1940,
+   1740,
+   520,
+   160
+  ],
+  [
+   0,
+   640,
+   180,
+   400
+  ],
+  [
+   20,
+   1520,
+   320,
+   220
+  ],
+  [
+   260,
+   1080,
+   240,
+   280
+  ],
+  [
+   1940,
+   1240,
+   160,
+   340
+  ],
+  [
+   1220,
+   1220,
+   340,
+   140
+  ],
+  [
+   2280,
+   540,
+   280,
+   140
+  ],
+  [
+   220,
+   2040,
+   180,
+   160
+  ],
+  [
+   2180,
+   1080,
+   100,
+   280
+  ],
+  [
+   1640,
+   1220,
+   140,
+   140
+  ],
+  [
+   340,
+   1900,
+   320,
+   60
+  ],
+  [
+   220,
+   1380,
+   120,
+   140
+  ],
+  [
+   2040,
+   1680,
+   280,
+   60
+  ],
+  [
+   2500,
+   680,
+   100,
+   160
+  ],
+  [
+   2480,
+   2000,
+   100,
+   160
+  ],
+  [
+   820,
+   1220,
+   100,
+   140
+  ]
+ ],
+ "lajur": [],
+ "solids": [
+  [
+   1150,
+   640,
+   300,
+   220
+  ]
+ ],
+ "props": [
+  {
+   "id": "tugu-kilometer-nol",
+   "label": "Tugu Kilometer Nol",
+   "jejak": [
+    1150,
+    640,
+    300,
+    220
+   ],
+   "base": 860,
+   "tinggiBlockout": 640,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-pandang",
+   "label": "Pagar pandang",
+   "jejak": [
+    500,
+    495,
+    1700,
+    20
+   ],
+   "base": 515,
+   "tinggiBlockout": 70,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-1",
+   "label": "Kios suvenir",
+   "jejak": [
+    500,
+    1300,
+    340,
+    90
+   ],
+   "base": 1390,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-2",
+   "label": "Kios suvenir",
+   "jejak": [
+    900,
+    1300,
+    340,
+    90
+   ],
+   "base": 1390,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kantor-info-sertifikat",
+   "label": "Kantor info & sertifikat",
+   "jejak": [
+    1500,
+    1290,
+    420,
+    100
+   ],
+   "base": 1390,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": 1710
+  },
+  {
+   "id": "warung-kopi",
+   "label": "Warung kopi",
+   "jejak": [
+    2230,
+    800,
+    260,
+    90
+   ],
+   "base": 890,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja",
+   "label": "Meja",
+   "jejak": [
+    2300,
+    1020,
+    90,
+    50
+   ],
+   "base": 1070,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    560,
+    1250,
+    40,
+    30
+   ],
+   "base": 1280,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2100,
+    1250,
+    40,
+    30
+   ],
+   "base": 1280,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    1950,
+    1700,
+    40,
+    30
+   ],
+   "base": 1730,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "tugu",
+   "nama": "Tugu Kilometer Nol",
+   "verb": "Lihat",
+   "rect": [
+    1150,
+    862,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "foto",
+   "nama": "Titik foto tugu",
+   "verb": "Foto",
+   "rect": [
+    1050,
+    1050,
+    500,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "senja",
+   "nama": "Pagar senja",
+   "verb": "Lihat",
+   "rect": [
+    700,
+    512,
+    700,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "sertifikat",
+   "nama": "Kantor info & sertifikat",
+   "verb": "Lihat",
+   "rect": [
+    1560,
+    1392,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kios",
+   "nama": "Kios suvenir",
+   "verb": "Lihat",
+   "rect": [
+    520,
+    1392,
+    700,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kopi",
+   "nama": "Warung kopi",
+   "verb": "Mampir",
+   "rect": [
+    2240,
+    892,
+    240,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "iboih",
+   "nama": "Motor ke Iboih",
+   "rect": [
+    1900,
+    2080,
+    400,
+    80
+   ],
+   "ke": "sabang-iboih",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1700,
+   "y": 1980,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "petugas",
+   "nama": "Petugas info",
+   "rute": [
+    [
+     1550,
+     1480
+    ],
+    [
+     1850,
+     1480
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "fotografer",
+   "nama": "Bang Fikri (foto)",
+   "rute": [
+    [
+     800,
+     1150
+    ],
+    [
+     1700,
+     1150
+    ]
+   ],
+   "kecepatan": 28,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "tugu-kilometer-nol",
+    "base": 860
+   },
+   {
+    "id": "pagar-pandang",
+    "base": 515
+   },
+   {
+    "id": "kios-suvenir-1",
+    "base": 1390
+   },
+   {
+    "id": "kios-suvenir-2",
+    "base": 1390
+   },
+   {
+    "id": "kantor-info-sertifikat",
+    "base": 1390
+   },
+   {
+    "id": "warung-kopi",
+    "base": 890
+   },
+   {
+    "id": "pohon-1",
+    "base": 1280
+   },
+   {
+    "id": "pohon-2",
+    "base": 1280
+   },
+   {
+    "id": "pohon-3",
+    "base": 1730
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-km0/latar.png",
+  "art/dunia/sabang-km0/oklusi/<id>.png",
+  "art/dunia/sabang-km0/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-km0/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

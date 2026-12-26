@@ -1,0 +1,376 @@
+{
+  "zone": "bali-bedugul",
+  "basis": "e8c1c20",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 20678,
+        "spots": [
+          {
+            "id": "danau",
+            "at": {
+              "x": 324,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "meru",
+            "at": {
+              "x": 1176,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gerbang",
+            "at": {
+              "x": 2028,
+              "y": 1008,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "stroberi",
+            "at": {
+              "x": 324,
+              "y": 1428,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1476,
+              "y": 1488,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jagung",
+            "at": {
+              "x": 2124,
+              "y": 1440,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1788,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 455,
+            "id": "pulau-meru",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 2340,
+            "y": 750,
+            "id": "halaman-sembahyang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 560,
+            "y": 550,
+            "id": "danau",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1080,
+            "y": 830,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 20678,
+        "spots": [
+          {
+            "id": "danau",
+            "at": {
+              "x": 324,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "meru",
+            "at": {
+              "x": 1176,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gerbang",
+            "at": {
+              "x": 2028,
+              "y": 1008,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "stroberi",
+            "at": {
+              "x": 324,
+              "y": 1428,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1476,
+              "y": 1488,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jagung",
+            "at": {
+              "x": 2124,
+              "y": 1440,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1788,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 455,
+            "id": "pulau-meru",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 2340,
+            "y": 750,
+            "id": "halaman-sembahyang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 560,
+            "y": 550,
+            "id": "danau",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1080,
+            "y": 830,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 20678,
+        "spots": [
+          {
+            "id": "danau",
+            "at": {
+              "x": 324,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "meru",
+            "at": {
+              "x": 1176,
+              "y": 744,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gerbang",
+            "at": {
+              "x": 2028,
+              "y": 1008,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "stroberi",
+            "at": {
+              "x": 324,
+              "y": 1428,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1476,
+              "y": 1488,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "jagung",
+            "at": {
+              "x": 2124,
+              "y": 1440,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "ubud",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1788,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1510,
+            "y": 455,
+            "id": "pulau-meru",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 2340,
+            "y": 750,
+            "id": "halaman-sembahyang",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 560,
+            "y": 550,
+            "id": "danau",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1080,
+            "y": 830,
+            "id": "taman-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

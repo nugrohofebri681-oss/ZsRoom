@@ -33,6 +33,9 @@ async function open(browser, srv, { vp, mobile = false, dsf = 1, qs = '', video 
   await p.goto(srv.url + 'index.html' + (qs ? qs + '&' : '?') + 'seni=sementara'); await p.evaluate(() => localStorage.clear()); await p.reload();
   await p.waitForFunction(() => typeof chooseTravel === 'function' && typeof ZLok === 'object', null, { timeout: 30000 });
   await p.waitForTimeout(1800);
+  // the living store's NPCs (#183) are not drawn here: this suite measures the painted occluders against Zila's own
+  // pixels, and a customer sitting in front of her would read as cover. NPC occlusion: tools/lokasi/test-mixue-npc.cjs M6
+  await p.evaluate(() => { ZNpc.gambar = () => {}; });
   return p;
 }
 async function enterMixue(p) {
@@ -172,7 +175,7 @@ function analyse(log, onlyLayers) {
   await enterMixue(p);
   const load = await p.evaluate(() => { const d = ZLok.defs.mixue, a = ZMixue.occR2[0].sprite.img;
     return { bg: d.img.src.replace(/^.*\/assets\//, ''), size: [d.img.naturalWidth, d.img.naturalHeight], world: [W, H], canvas: [C.width, C.height], atlas: [a.naturalWidth, a.naturalHeight],
-      occ: d.occ.length, sprites: d.occ.filter(o => o.sprite && !o.rects).length, area: d.area, walk: d.walk, solids: d.solids.length, spots: d.spots.map(s => s.id), at: [P.x, P.y, P.dir] }; });
+      occ: d.occ.length, sprites: d.occ.filter(o => o.sprite && !o.rects).length, area: d.area, walk: d.walk, solids: d.solids.length, spots: d.spots.filter(s => !/^npc-/.test(s.id)).map(s => s.id), npcSpots: d.spots.filter(s => /^npc-/.test(s.id)).map(s => s.id), at: [P.x, P.y, P.dir] }; });
   ok('R2 art at its original size (1536×1024 = world, 1 px = 1 u, no rescale)', load.bg === 'mixue-hd/latar-a2-r2.webp' && load.size.join() === '1536,1024' && load.world.join() === '1536,1024', load);
   ok('26 per-pixel occluders from the atlas, no box occluders', load.occ === 26 && load.sprites === 26 && load.atlas.join() === MAN.atlasSize.join(), { occ: load.occ, sprites: load.sprites, atlas: load.atlas });
   ok('A2 camera area 126..1412 × 40..950, A2 walk + 23 solids, six playable spots + the bin (P1.3, only with empties in hand)', load.area.l === 126 && load.area.t === 40 && load.area.r === 1412 && load.area.b === 950 && load.solids === 23 && load.spots.join() === 'kasir,ambil,meja2,meja4,snowking,pintu,sampah', load);

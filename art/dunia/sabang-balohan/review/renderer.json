@@ -1,0 +1,365 @@
+{
+  "zone": "sabang-balohan",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 15291,
+        "spots": [
+          {
+            "id": "kapal",
+            "at": {
+              "x": 1116,
+              "y": 456,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "papan",
+            "at": {
+              "x": 1296,
+              "y": 552,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 648,
+              "y": 972,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "terminal",
+            "at": {
+              "x": 1524,
+              "y": 1020,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 708,
+              "y": 1296,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1020,
+              "y": 1044,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 900,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 1692,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kapal",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 324,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "ojek",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-1-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 15291,
+        "spots": [
+          {
+            "id": "kapal",
+            "at": {
+              "x": 1116,
+              "y": 456,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "papan",
+            "at": {
+              "x": 1296,
+              "y": 552,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 648,
+              "y": 972,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "terminal",
+            "at": {
+              "x": 1524,
+              "y": 1020,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 708,
+              "y": 1296,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1020,
+              "y": 1044,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 900,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 1692,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kapal",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 324,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "ojek",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 15291,
+        "spots": [
+          {
+            "id": "kapal",
+            "at": {
+              "x": 1116,
+              "y": 456,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "papan",
+            "at": {
+              "x": 1296,
+              "y": 552,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 648,
+              "y": 972,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "terminal",
+            "at": {
+              "x": 1524,
+              "y": 1020,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kopi",
+            "at": {
+              "x": 708,
+              "y": 1296,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "bangku",
+            "at": {
+              "x": 1020,
+              "y": 1044,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "kota",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 900,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "iboih",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 1692,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "kapal",
+            "walk": false,
+            "at": {
+              "x": 1152,
+              "y": 324,
+              "dir": "up"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "dermaga",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "ojek",
+            "route": true
+          },
+          {
+            "id": "warung",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

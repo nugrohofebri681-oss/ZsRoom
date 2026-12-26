@@ -1,0 +1,109 @@
+{
+"status": "review",
+"approved": false,
+"world": [
+2400,
+2400
+],
+"tiles": [
+{
+"src": "assets/dunia/bromo-kawah/tanah-0-0.webp",
+"x": 0,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "assets/dunia/bromo-kawah/tanah-1-0.webp",
+"x": 1024,
+"y": 0,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "assets/dunia/bromo-kawah/tanah-2-0.webp",
+"x": 2048,
+"y": 0,
+"w": 352,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-0-1.webp",
+"x": 0,
+"y": 1024,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-1-1.webp",
+"x": 1024,
+"y": 1024,
+"w": 1024,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-2-1.webp",
+"x": 2048,
+"y": 1024,
+"w": 352,
+"h": 1024
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-0-2.webp",
+"x": 0,
+"y": 2048,
+"w": 1024,
+"h": 352
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-1-2.webp",
+"x": 1024,
+"y": 2048,
+"w": 1024,
+"h": 352
+},
+{
+"src": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/tanah-2-2.webp",
+"x": 2048,
+"y": 2048,
+"w": 352,
+"h": 352
+}
+],
+"occ": [
+[
+"batu",
+1588,
+495,
+1436,
+184,
+153,
+376,
+500
+],
+[
+"kawah-bromo-dilihat-dari-balik-pagar",
+480,
+0,
+0,
+2400,
+498,
+0,
+0
+],
+[
+"warung-tenda",
+2029,
+1651,
+1776,
+374,
+254,
+0,
+500
+]
+],
+"atas": [],
+"sumber": "",
+"catatan": "",
+"oklusiSrc": "docs/sprint3/pratinjau/aset-r2/bromo-kawah/oklusi.webp"
+}

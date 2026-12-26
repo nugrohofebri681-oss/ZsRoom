@@ -1,0 +1,4 @@
+cermin-ngaca
+  sheet art/submissions/k2/blue/cermin-ngaca/review-cermin-ngaca-original.jpg
+  sheet art/submissions/k2/blue/cermin-ngaca/review-cermin-ngaca-blue.jpg
+1 scene(s), 0 hard failure(s), 0 note(s) for the visual review

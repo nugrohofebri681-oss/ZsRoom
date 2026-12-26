@@ -1,0 +1,65 @@
+[
+  {
+    "device": "desktop",
+    "view": "fixture ZAdegan di map resmi",
+    "rect": {
+      "x": 315,
+      "y": 160.5,
+      "width": 650,
+      "height": 479
+    },
+    "playback": [
+      "gigit-00.webp",
+      "gigit-01.webp",
+      "gigit-02.webp",
+      "gigit-03.webp",
+      "gigit-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": 644.5
+  },
+  {
+    "device": "a05-portrait",
+    "view": "fixture ZAdegan di map resmi",
+    "rect": {
+      "x": 18,
+      "y": 182.5,
+      "width": 324,
+      "height": 435
+    },
+    "playback": [
+      "gigit-00.webp",
+      "gigit-01.webp",
+      "gigit-02.webp",
+      "gigit-03.webp",
+      "gigit-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": 644.4000000059605
+  },
+  {
+    "device": "a05-landscape",
+    "view": "fixture ZAdegan di map resmi",
+    "rect": {
+      "x": 40,
+      "y": 27.5,
+      "width": 720,
+      "height": 305
+    },
+    "playback": [
+      "gigit-00.webp",
+      "gigit-01.webp",
+      "gigit-02.webp",
+      "gigit-03.webp",
+      "gigit-04.webp"
+    ],
+    "assetsHTTP200": 7,
+    "gate": true,
+    "cancel": true,
+    "stateCue": 652.9000000059605
+  }
+]

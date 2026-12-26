@@ -1,0 +1,22 @@
+{
+  "zona": "bali-pandawa",
+  "approved": false,
+  "status": "review",
+  "oklusi": {
+    "patung-pandawa-ceruk-1": 1510,
+    "patung-pandawa-ceruk-2": 1810,
+    "patung-pandawa-ceruk-3": 2110,
+    "patung-pandawa-ceruk-4": 2410,
+    "warung-tenda-1": 1060,
+    "warung-tenda-2": 1060,
+    "payung-kursi-1": 780,
+    "payung-kursi-2": 820,
+    "rak-kayak": 720,
+    "jemuran-rumput-laut": 1060,
+    "pagar-pandang-barat": 2620,
+    "pagar-pandang-timur": 2620,
+    "mobil": 2890
+  },
+  "basis": "65cab73",
+  "catatan": "Pengecatan lokal pasir dari sumber Pandawa native, footprint rak 180 u dipertahankan, approved:false."
+}

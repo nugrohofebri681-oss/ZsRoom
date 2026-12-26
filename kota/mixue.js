@@ -48,7 +48,7 @@ const ZMixue = (() => {
     const grid = document.createElement('div'); grid.className = 'zuGrid';
     ZLok.sheet({
       kicker: 'MIXUE · KASIR', title: 'Mau pesan apa?', who: 'zila', expr: 'senang',
-      line: 'Mmm... pilih yang mana yaa? Nanti nomor antriannya dipanggil.',
+      line: 'Emmm.. mau yang mana yaa? Semua keliatan enak kaliii 😭',
       art: menuArt(), tag: 'menu hari ini',
       actions: Object.keys(ITEMS).map(id => ({
         label: ITEMS[id].name, sub: ITEMS[id].short + (st.ate && mixueConsumed.has(id) ? ' · udah dicoba' : ''), icon: id === 'twin' ? 'sparkle' : 'heart',
@@ -95,21 +95,22 @@ const ZMixue = (() => {
     ]);
   }
   function pickUp() {
-    if (st.stage === 'ordered') { say(['Masih dibikin... sabar yaa Zila hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
+    if (st.stage === 'ordered') { say(['Masih dibikin.. sabar, Zila. Sabarrr. Hehe.', '(Nomor ' + ticket() + ' belum dipanggil.)']); return; }
     st.stage = 'carry';
     if (SHOP) {
       for (const it of st.pending) { it.src = { map: 'mixue', ticket: ticket(), t: Date.now() }; hold(it); }   // now hers: into the global inventory
       st.pending = [];
       const drinks = st.tray.filter(t => FORMS[t.product.form].act === 'drink').length;
-      say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yeay, dingin bangett 🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
+      say(['Staf Mixue: ' + ticket() + ', ' + orderName() + '. Selamat menikmati, Kak!', drinks === st.tray.length ? 'Yehhh, dingin kaliii 🧋' : 'Es krimmm! Langsung gigit ahh 🍦', '(Cari meja kosong buat duduk.)']);
       return;
     }
     mixueSelected = st.item;
-    say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Yeayy, es krimnya dingin bangett 🍦', '(Cari meja kosong buat duduk.)']);
+    say(['Staf Mixue: ' + ticket() + ', ' + ITEMS[st.item].name + '. Selamat menikmati, Kak!', st.item === 'twin' ? 'Yeay, boba-nya banyak 😭🧋' : 'Es krimmm! Langsung gigit ahh 🍦', '(Cari meja kosong buat duduk.)']);
   }
   // ---------------------------------------------------------------- table: sit, eat / drink, put back, clean (P1.3)
   // Sitting: Zila walks the last step to the seat (input waits), the products go on the table and the table sheet
-  // opens. The seated pose sprites come with issue #99; until then she stands at the seat facing the table.
+  // opens. Seated pose: ZDuduk (Codex P-D, #124/#99) where it exists for her outfit; else she stands at the seat.
+  const ANGKAT_KURSI = 30;                                      // hip above the floor point at the chair, world units
   function slideTo(x, y, dir, after) {
     const d = Math.hypot(x - P.x, y - P.y);
     st.slide = { fx: P.x, fy: P.y, tx: x, ty: y, dir, after, t0: performance.now(), ms: Math.max(140, Math.min(700, d * 7)) };
@@ -128,6 +129,9 @@ const ZMixue = (() => {
     const [sx, sy, dir] = spot.seat;
     slideTo(sx, sy, dir, () => {
       st.seat = spot.id; st.stage = 'seated';
+      // seated pose (P-D) where it exists: her floor point moves onto the chair (just above the front chair's base
+      // line), so the chair back covers her like the Codex placement; without the pose she stands at the seat as before
+      if (typeof ZDuduk === 'object' && ZDuduk.siap(dir)) { if (spot.kursi) { st.kursiDari = P.y; P.y = spot.kursi; } ZDuduk.duduk({ dir, angkat: ANGKAT_KURSI }); }
       const n = st.tray.length ? T.meja.put(spot.id, st.tray) : 0;        // the rest stays carried
       tableSheet(st.tray.length ? 'Mejanya penuh, sisanya dipegang dulu.' : n ? 'Taruh di meja dulu, terus dinikmati satu-satu ♡' : 'Duduk lagi ah.');
     });
@@ -183,20 +187,22 @@ const ZMixue = (() => {
   function standUp() {
     if (!st.seat) return;
     const id = st.seat; st.seat = null; st.stage = st.tray.length ? 'carry' : 'none';
+    if (typeof ZDuduk === 'object') ZDuduk.berdiri();
+    if (st.kursiDari != null) { P.y = st.kursiDari; st.kursiDari = null; }   // off the chair back to the seat point
     slideTo(P.x, Math.min(P.y + 22, 886), 'down', () => {
-      if (st.tray.length && st.tray.every(isEmpty)) say(['Buang ke tempat sampah dulu ah.', '(Tempat sampahnya di sebelah meja ambil.)']);
+      if (st.tray.length && st.tray.every(isEmpty)) say(['Buang dulu ahh, biar ga diomelin.', '(Tempat sampahnya di sebelah meja ambil.)']);
       else if (T.meja.full(id).length && !st.tray.length) say(['(Pesanannya masih di meja. Duduk lagi kalau mau lanjut.)']);
     });
   }
   function throwAway() {
     const emp = st.tray.filter(isEmpty); emp.forEach(it => ZTas.hapus(it)); st.thrown += emp.length; ZSuara.main('keluar');
     st.stage = st.tray.length ? 'carry' : 'none';
-    say(['(' + emp.length + ' kemasan kosong dibuang.)', T.meja.empties('meja2').length + T.meja.empties('meja4').length ? 'Masih ada yang di meja lain.' : 'Bersih deh ✓']);
+    say(['(' + emp.length + ' kemasan kosong dibuang.)', T.meja.empties('meja2').length + T.meja.empties('meja4').length ? 'Eh, masih ada yang di meja lain.' : 'Bersih! Rajin kan aku ✓']);
   }
   function eat() {
     if (SHOP) return;
     const id = st.item; st.stage = 'eating';
-    if (!mixueFirstEatDone) { say(['pap dulu dongg'], () => startMixueSelfie(id)); return; }
+    if (!mixueFirstEatDone) { say(['Eh eh, foto dulu! Pap dulu dongg.'], () => startMixueSelfie(id)); return; }
     startMixueEating(id);
   }
 
@@ -205,12 +211,12 @@ const ZMixue = (() => {
   const isTable = { verb: (spot) => st.stage === 'carry' || onTable(spot) ? 'Duduk' : 'Lihat', act: (spot) => {
     if (SHOP && spot && spot.seat && (st.stage === 'carry' || (onTable(spot) && (st.stage === 'none' || st.stage === 'ordered' || st.stage === 'ready')))) sit(spot);
     else if (st.stage === 'carry') eat();
-    else if (st.stage === 'ordered' || st.stage === 'ready') say(['Pesanannya belum diambil...', 'Ambil dulu di meja ambil sebelah kanan.']);
-    else say(['Mejanya kosong dan bersih.', 'Pesan dulu di kasir, baru duduk di sini hehe.']);
+    else if (st.stage === 'ordered' || st.stage === 'ready') say(['Lho, pesanannya belum diambil.', 'Ambil dulu di meja ambil sebelah kanan.']);
+    else say(['Mejanya kosong. Bersih kali, tumben.', 'Pesan dulu, baru duduk. Masa duduk doang hehe.']);
   } };
   const spotsP1 = [
     { id: 'kasir', name: 'Kasir Mixue', verb: () => st.stage === 'none' ? 'Pesan' : 'Bicara', x: 560, y: 395, w: 180, h: 85, act: () => {
-      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Mmm... pilih yang mana yaa...'], SHOP ? openShop : openMenu);
+      if (st.stage === 'none') say([KASIR + ': Selamat datang di Mixue! Mau pesan apa hari ini? ♡', 'Emmm.. mau yang mana yaa..'], SHOP ? openShop : openMenu);
       else if (st.stage === 'ordered') say([KASIR + ': ' + ticket() + ' lagi dibuat yaa, Kak. Sebentar lagi!']);
       else if (st.stage === 'ready') say([KASIR + ': ' + ticket() + ' udah siap, ambil di sebelah kanan yaa ♡']);
       else say([KASIR + ': Selamat menikmati, Kak! Mejanya bebas pilih.']);
@@ -227,11 +233,11 @@ const ZMixue = (() => {
     { id: 'snowking', name: 'Snow King', verb: 'Foto', x: 1155, y: 770, w: 62, h: 88, act: () => { st.photo = true; say(
       ['Lucu kali si Snow King 😭', 'Foto dulu ga si hahaha.', '(Cekrek! Foto Snow King masuk galeri HP Zila.)']); } },
     { id: 'pintu', name: 'Pintu keluar', verb: 'Keluar', x: 660, y: 920, w: 175, h: 60, act: () => {
-      if (st.stage === 'ordered' || st.stage === 'ready') say(['Eh, pesanannya belum diambil!', 'Ambil dulu ah, sayang kalau ditinggal.']);
-      else if (st.stage === 'carry' && SHOP && st.tray.every(isEmpty)) say(['Eh, kemasannya buang dulu ke tempat sampah.']);
-      else if (st.stage === 'carry') say(['Dibawa pulang aja deh, masuk tas dulu.', '(' + st.tray.length + ' barang masuk tas. Bisa dinikmati di mana aja.)'], takeHome);
-      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.full(m).length)) say(['Masih ada pesanan di meja!', 'Sayang kalau ditinggal, habisin dulu.']);
-      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.empties(m).length)) say(['Mejanya belum dibersihin...', 'Beresin dulu ah, biar enak buat yang lain.']);
+      if (st.stage === 'ordered' || st.stage === 'ready') say(['EH, pesananku belum diambil!', 'Ambil dulu ahh, sayang kali kalau ditinggal.']);
+      else if (st.stage === 'carry' && SHOP && st.tray.every(isEmpty)) say(['Eh, kemasannya buang dulu. Jangan jorok, Zila.']);
+      else if (st.stage === 'carry') say(['Dibawa pulang aja deh. Masuk tas!', '(' + st.tray.length + ' barang masuk tas. Bisa dinikmati di mana aja.)'], takeHome);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.full(m).length)) say(['Isss, masih ada pesanan di meja!', 'Sayang kali, habisin dulu.']);
+      else if (SHOP && ['meja2', 'meja4'].some(m => T.meja.empties(m).length)) say(['Mejanya belum dibersihin..', 'Beresin dulu ahh, biar enak buat yang lain.']);
       else openTravelMenu();
     } },
   ];
@@ -241,8 +247,8 @@ const ZMixue = (() => {
   const spotsR2 = [
     at(byId('kasir'), 570, 330, 140, 56),
     at(byId('ambil'), 805, 346, 130, 54),
-    Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'] }, isTable),
-    Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'] }, isTable),
+    Object.assign({ id: 'meja2', name: 'Meja kiri depan', x: 330, y: 735, w: 110, h: 64, seat: [385, 862, 'up'], kursi: 836 }, isTable),
+    Object.assign({ id: 'meja4', name: 'Meja kanan depan', x: 1095, y: 750, w: 110, h: 64, seat: [1150, 876, 'up'], kursi: 851 }, isTable),
     at(byId('snowking'), 1290, 535, 60, 100),
     at(byId('pintu'), 690, 870, 156, 70),
     // P1.3: the bin next to the pickup counter (occluder 'tempat-sampah', solid [976,360,30,30]); only with empties in hand
@@ -292,6 +298,18 @@ const ZMixue = (() => {
   if (occAtlas) occAtlas.src = 'assets/mixue-hd/oklusi-a2-r2.webp';
   const occR2 = OCC_R2.map(([n, base, x, y, w, h, sx, sy, id]) => ({ n, id, base, sprite: { img: occAtlas, sx, sy, w, h, x, y } }));
 
+  // ---------------------------------------------------------------- Living Store (#183): staff + customers on the shared
+  // NPC system (kota/npc.js ZNpc.siklus, data kota/data/mixue-npc.js). Interior, catalog, payment, inventory, eating and
+  // Zila's queue ticket are untouched; the NPCs are y-sorted actors next to her and the painted occluders.
+  const HIDUP = R2 && typeof ZNpc === 'object' && typeof ZMIXUE_NPC === 'object' ? ZNpc.siklus(ZMIXUE_NPC, 0x4d1c5e) : null;
+  const hidupActors = () => HIDUP ? HIDUP.npcs.filter((n, i) => !HIDUP.st[i].sembunyi).map(n => { const i = HIDUP.npcs.indexOf(n); return { y: HIDUP.st[i].y, x: HIDUP.st[i].x, draw: () => ZNpc.gambar(X, n, HIDUP.st[i]) }; }) : [];
+  const hidupIdx = id => HIDUP ? HIDUP.npcs.findIndex(n => n.id === id) : -1;
+  // talk spots only for named customers sitting at the customer tables T1 / T3, far from Zila's own spots
+  const hidupSpots = () => !HIDUP ? [] : HIDUP.npcs.map((n, i) => n.lines ? { id: 'npc-' + n.id, name: n.name, verb: 'Sapa',
+    get x() { return HIDUP.st[i].x - 30; }, get y() { return HIDUP.st[i].y - 70; }, w: 60, h: 70,
+    when: () => { const s = HIDUP.st[i]; return !s.sembunyi && s.fase === 'diam' && (n.id === 'rara' || (s.kursiId && s.kursiId[0] === 'meja')) && (ZNpc.seni(n.rupa) || ZNpc.tinjau()); },
+    act: () => { ZNpc.sapa(n, HIDUP.st[i]); say(n.lines.map(l => l.includes(':') ? l : n.name + ': ' + l)); } } : null).filter(Boolean);
+
   // products in Zila's hand (ZToko.Bawa: held art on the measured grip of her right hand) and on the tables (ZToko.Meja)
   // (the paid order waits on the counter until the pickup: nothing in her hands while it is made / called)
   // P1.4: carry the order out of the shop (cross-map PoC): the carried items go into the bag, then the travel menu
@@ -324,7 +342,7 @@ const ZMixue = (() => {
       { base: 856, rects: [[1148, 768, 66, 88]] },
     ],
     spots: spotsP1, nav: mixueInteractables,
-    actors: () => SHOP ? shopActors() : st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
+    actors: () => SHOP ? shopActors().concat(hidupActors()) : st.stage === 'carry' && pics[st.item].complete ? [{ y: P.y + 0.5, draw: () => {
       const s = 34, dx = P.dir === 'left' ? -26 : P.dir === 'right' ? 26 : 20;
       if (P.dir === 'up') return;                       // held in front of her, hidden by her back
       X.drawImage(pics[st.item], P.x + dx - s / 2, P.y - 50, s, s);
@@ -341,6 +359,7 @@ const ZMixue = (() => {
     busy: () => !!st.slide,                                    // sitting down / standing up: input waits
     tick(dt, now) {
       slideTick(now);
+      if (HIDUP) HIDUP.tick(Math.min(dt, 0.1));
       if (st.stage === 'ordered' && now >= st.readyAt) {
         st.stage = 'ready';
         ZLok.bark('Nomor ' + ticket() + ', ' + orderName() + ' sudah siap! ♡', KASIR, 3600);
@@ -365,15 +384,18 @@ const ZMixue = (() => {
     steps: () => [
       ['Pesan di kasir', st.ticket > 0], ['Ambil pesanan', st.ate > 0 || st.stage === 'carry' || st.stage === 'eating'],
       ['Makan / minum di meja', st.ate > 0]].concat(SHOP ? [['Bersihkan meja & buang kemasan', st.thrown > 0]] : [], R2 ? [] : [['Ngobrol sama pengunjung', !!(st.talked.rara || st.talked.fadil)]], [['Foto Snow King', st.photo]]),
-    enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; },
+    enter() { const c = document.getElementById('mixueCarry'); if (c) c.style.display = 'none'; if (HIDUP) ZNpc.muat(HIDUP.npcs); },
     leave() {
       if (SHOP) {                       // P1.4: nothing is dropped on leaving: carried / in-use items go into the bag,
         if (T.makan.isOpen) T.makan.close();       // what stands on a table stays there (ZTempat, global inventory)
         const out = ZTas.list(i => i.at.w === 'tangan' || i.at.w === 'pakai' || i.at.w === 'lepas'); if (out.length) ZTas.simpan(out);
         st.hand = null; st.seat = null; st.slide = null; st.pending = [];
+        if (typeof ZDuduk === 'object') ZDuduk.berdiri();
+        st.kursiDari = null;
       }
       if (st.stage !== 'eating' || SHOP) { st.stage = 'none'; st.item = null; }
       mixueSelected = null;
+      if (HIDUP) ZNpc.lepas();
     },
   });
 
@@ -386,8 +408,10 @@ const ZMixue = (() => {
       [905, 560, 124, 68], [947, 634, 40, 34], [947, 530, 40, 28], [1095, 750, 110, 64], [1130, 820, 40, 34], [1130, 720, 40, 28],
       [1290, 585, 60, 50], [170, 372, 50, 40], [1316, 850, 50, 40], [172, 846, 50, 40], [1200, 400, 50, 40], [662, 540, 30, 14]]
       .map(([x, y, w, h]) => ({ x, y, w, h })),
-    occ: occR2, spots: spotsR2,
+    occ: occR2, spots: spotsR2.concat(hidupSpots()),
   });
+  // the cashier NPC turns to Zila when she talks to the till
+  if (HIDUP) { const k = spotsR2.find(o => o.id === 'kasir'), act = k.act; k.act = (...a) => { const i = hidupIdx('kasir'); if (i >= 0) ZNpc.sapa(HIDUP.npcs[i], HIDUP.st[i]); return act(...a); }; }
 
-  return { held: SHOP ? held : null, state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP, toko: T, sit: SHOP ? sit : null, tableSheet: SHOP ? tableSheet : null };
+  return { hidup: HIDUP, held: SHOP ? held : null, state: st, def, ticket, layout: R2 ? 'r2' : 'p1', npcPoints, occR2, shop: SHOP, toko: T, sit: SHOP ? sit : null, tableSheet: SHOP ? tableSheet : null };
 })();

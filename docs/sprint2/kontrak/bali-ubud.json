@@ -1,0 +1,630 @@
+{
+ "zona": "bali-ubud",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave3.js",
+ "gelombang": 3,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-ubud/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-ubud-zila-1u1px.png",
+  "posisiReferensi": [
+   1300,
+   1760
+  ]
+ },
+ "walk": [
+  [
+   0,
+   780,
+   2800,
+   1000
+  ],
+  [
+   260,
+   1780,
+   2300,
+   170
+  ],
+  [
+   1440,
+   1950,
+   260,
+   50
+  ],
+  [
+   2490,
+   640,
+   60,
+   150
+  ],
+  [
+   2500,
+   560,
+   80,
+   100
+  ],
+  [
+   2505,
+   480,
+   85,
+   100
+  ],
+  [
+   2480,
+   400,
+   100,
+   100
+  ],
+  [
+   2450,
+   330,
+   100,
+   90
+  ],
+  [
+   2420,
+   260,
+   100,
+   90
+  ],
+  [
+   2400,
+   200,
+   90,
+   80
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "pura-desa-dilihat-dari-jalan",
+   "label": "Pura desa (dilihat dari jalan)",
+   "jejak": [
+    160,
+    520,
+    380,
+    140
+   ],
+   "base": 660,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pintu-air-1",
+   "label": "Pintu air",
+   "jejak": [
+    690,
+    580,
+    90,
+    100
+   ],
+   "base": 680,
+   "tinggiBlockout": 60,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "pintu-air-2",
+   "label": "Pintu air",
+   "jejak": [
+    1070,
+    580,
+    100,
+    100
+   ],
+   "base": 680,
+   "tinggiBlockout": 60,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "pintu-air-3",
+   "label": "Pintu air",
+   "jejak": [
+    1510,
+    580,
+    100,
+    100
+   ],
+   "base": 680,
+   "tinggiBlockout": 60,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "lapak-seni-1",
+   "label": "Lapak seni",
+   "jejak": [
+    260,
+    1140,
+    300,
+    70
+   ],
+   "base": 1210,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lapak-seni-2",
+   "label": "Lapak seni",
+   "jejak": [
+    640,
+    1140,
+    300,
+    70
+   ],
+   "base": 1210,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lapak-seni-3",
+   "label": "Lapak seni",
+   "jejak": [
+    1020,
+    1140,
+    300,
+    70
+   ],
+   "base": 1210,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kafe",
+   "label": "Kafe",
+   "jejak": [
+    1900,
+    1140,
+    520,
+    90
+   ],
+   "base": 1230,
+   "tinggiBlockout": 210,
+   "solid": true,
+   "pintu": 2160
+  },
+  {
+   "id": "meja-kafe-1",
+   "label": "Meja kafe",
+   "jejak": [
+    2000,
+    1420,
+    90,
+    50
+   ],
+   "base": 1470,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meja-kafe-2",
+   "label": "Meja kafe",
+   "jejak": [
+    2250,
+    1420,
+    90,
+    50
+   ],
+   "base": 1470,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-parkir",
+   "label": "Papan parkir",
+   "jejak": [
+    1030,
+    1690,
+    30,
+    20
+   ],
+   "base": 1710,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-1",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1066,
+    1770,
+    30,
+    22
+   ],
+   "base": 1792,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-2",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1128,
+    1700,
+    30,
+    22
+   ],
+   "base": 1722,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-3",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1508,
+    1700,
+    30,
+    22
+   ],
+   "base": 1722,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "tonggak-parkir-4",
+   "label": "Tonggak parkir",
+   "jejak": [
+    1590,
+    1770,
+    30,
+    22
+   ],
+   "base": 1792,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bunga-parkir",
+   "label": "Bunga parkir",
+   "jejak": [
+    1280,
+    1850,
+    180,
+    70
+   ],
+   "base": 1920,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    120,
+    1060,
+    40,
+    30
+   ],
+   "base": 1090,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    1650,
+    1560,
+    40,
+    30
+   ],
+   "base": 1590,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    2650,
+    1060,
+    40,
+    30
+   ],
+   "base": 1090,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pintu-air",
+   "nama": "Tiga pintu air",
+   "verb": "Atur",
+   "rect": [
+    680,
+    782,
+    955,
+    62
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pura",
+   "nama": "Pura desa",
+   "verb": "Lihat",
+   "rect": [
+    180,
+    782,
+    340,
+    62
+   ],
+   "opsional": false
+  },
+  {
+   "id": "sawah",
+   "nama": "Pandang sawah",
+   "verb": "Lihat",
+   "rect": [
+    1800,
+    782,
+    400,
+    62
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pasar-seni",
+   "nama": "Pasar seni Ubud",
+   "verb": "Lihat",
+   "rect": [
+    260,
+    1212,
+    1060,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kafe",
+   "nama": "Kafe",
+   "verb": "Mampir",
+   "rect": [
+    1960,
+    1232,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "meja",
+   "nama": "Meja kafe",
+   "rect": [
+    2250,
+    1420,
+    90,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "sanur",
+   "nama": "Motor ke Sanur",
+   "rect": [
+    1460,
+    1950,
+    220,
+    50
+   ],
+   "ke": "bali-sanur",
+   "jalanMasuk": false
+  },
+  {
+   "id": "tegallalang",
+   "nama": "Pematang ke Tegallalang",
+   "rect": [
+    2400,
+    200,
+    90,
+    50
+   ],
+   "ke": "bali-tegallalang",
+   "jalanMasuk": false
+  },
+  {
+   "id": "bedugul",
+   "nama": "Jalan ke Bedugul",
+   "rect": [
+    2740,
+    880,
+    60,
+    200
+   ],
+   "ke": "bali-bedugul",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1300,
+   "y": 1760,
+   "dir": "up"
+  },
+  "sawah": {
+   "x": 2490,
+   "y": 340,
+   "dir": "down"
+  }
+ },
+ "npcs": [
+  {
+   "id": "petani",
+   "nama": "Pak Made (subak)",
+   "rute": [
+    [
+     700,
+     960
+    ],
+    [
+     1500,
+     960
+    ]
+   ],
+   "kecepatan": 24,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pelukis",
+   "nama": "Bu Ketut (lapak seni)",
+   "rute": [
+    [
+     300,
+     1350
+    ],
+    [
+     1000,
+     1350
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kafe",
+   "nama": "Bli Komang (kafe)",
+   "rute": [
+    [
+     1950,
+     1340
+    ],
+    [
+     2450,
+     1340
+    ]
+   ],
+   "kecepatan": 28,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pura-desa-dilihat-dari-jalan",
+    "base": 660
+   },
+   {
+    "id": "pintu-air-1",
+    "base": 680
+   },
+   {
+    "id": "pintu-air-2",
+    "base": 680
+   },
+   {
+    "id": "pintu-air-3",
+    "base": 680
+   },
+   {
+    "id": "lapak-seni-1",
+    "base": 1210
+   },
+   {
+    "id": "lapak-seni-2",
+    "base": 1210
+   },
+   {
+    "id": "lapak-seni-3",
+    "base": 1210
+   },
+   {
+    "id": "kafe",
+    "base": 1230
+   },
+   {
+    "id": "papan-parkir",
+    "base": 1710
+   },
+   {
+    "id": "tonggak-parkir-1",
+    "base": 1792
+   },
+   {
+    "id": "tonggak-parkir-2",
+    "base": 1722
+   },
+   {
+    "id": "tonggak-parkir-3",
+    "base": 1722
+   },
+   {
+    "id": "tonggak-parkir-4",
+    "base": 1792
+   },
+   {
+    "id": "pohon-1",
+    "base": 1090
+   },
+   {
+    "id": "pohon-2",
+    "base": 1590
+   },
+   {
+    "id": "pohon-3",
+    "base": 1090
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-ubud/latar.png",
+  "art/dunia/bali-ubud/oklusi/<id>.png",
+  "art/dunia/bali-ubud/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-ubud/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

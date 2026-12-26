@@ -1,0 +1,358 @@
+{
+  "zone": "bromo-kawah",
+  "basis": "e8c1c20",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 14749,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1200,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1476,
+              "y": 1548,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 624,
+              "y": 2184,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1680,
+              "y": 2184,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 420,
+            "id": "di-balik-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 210,
+            "y": 570,
+            "id": "tepi-dinding-kawah",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1200,
+            "y": 610,
+            "id": "jalur-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1200,
+            "y": 1130,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 14749,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1200,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1476,
+              "y": 1548,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 624,
+              "y": 2184,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1680,
+              "y": 2184,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 420,
+            "id": "di-balik-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 210,
+            "y": 570,
+            "id": "tepi-dinding-kawah",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1200,
+            "y": 610,
+            "id": "jalur-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1200,
+            "y": 1130,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 14749,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1200,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 1476,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1476,
+              "y": 1548,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 624,
+              "y": 2184,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1680,
+              "y": 2184,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ],
+        "safety": [
+          {
+            "x": 1200,
+            "y": 420,
+            "id": "di-balik-pagar",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 210,
+            "y": 570,
+            "id": "tepi-dinding-kawah",
+            "expectedBlocked": true,
+            "blocked": true
+          },
+          {
+            "x": 1200,
+            "y": 610,
+            "id": "jalur-publik",
+            "expectedBlocked": false,
+            "blocked": false
+          },
+          {
+            "x": 1200,
+            "y": 1130,
+            "id": "tangga",
+            "expectedBlocked": false,
+            "blocked": false
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

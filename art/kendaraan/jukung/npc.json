@@ -1,0 +1,30 @@
+{
+  "rupa": "jukung",
+  "tinggi": 70,
+  "frame": [
+    896,
+    320
+  ],
+  "pivotKaki": [
+    448,
+    296
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "langkahU": 10,
+  "status": "review",
+  "approved": false,
+  "measure": {
+    "lebarU": 300.1,
+    "tinggiU": 69.9
+  },
+  "pose": {
+    "parkir": [
+      {
+        "baris": 4,
+        "n": 2,
+        "fps": 2,
+        "arah": "left"
+      }
+    ]
+  }
+}

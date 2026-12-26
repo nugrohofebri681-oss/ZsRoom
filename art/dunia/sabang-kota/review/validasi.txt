@@ -1,0 +1,2 @@
+sabang-kota: latar 2800x2000, 8 oklusi, 0 atas
+cek OK

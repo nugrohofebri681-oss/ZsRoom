@@ -1,0 +1,436 @@
+{
+  "zone": "jogja-keraton",
+  "basis": "65cab73",
+  "fixtureSanur": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 30831,
+        "spots": [
+          {
+            "id": "beringin",
+            "at": {
+              "x": 1596,
+              "y": 564,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "andong",
+            "at": {
+              "x": 2532,
+              "y": 348,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pagelaran",
+            "at": {
+              "x": 1872,
+              "y": 1164,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 2604,
+              "y": 1164,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gamelan",
+            "at": {
+              "x": 2136,
+              "y": 1584,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "batik",
+            "at": {
+              "x": 444,
+              "y": 1212,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gapura",
+            "at": {
+              "x": 1068,
+              "y": 2100,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kolam",
+            "at": {
+              "x": 1128,
+              "y": 2520,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "menara",
+            "at": {
+              "x": 2028,
+              "y": 2172,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gumuling",
+            "at": {
+              "x": 2232,
+              "y": 2772,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1596,
+              "y": 276,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kotagede",
+            "walk": false,
+            "at": {
+              "x": 3024,
+              "y": 600,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "utara",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "abdi",
+            "route": true
+          },
+          {
+            "id": "pembatik",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-3-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 30831,
+        "spots": [
+          {
+            "id": "beringin",
+            "at": {
+              "x": 1596,
+              "y": 564,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "andong",
+            "at": {
+              "x": 2532,
+              "y": 348,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pagelaran",
+            "at": {
+              "x": 1872,
+              "y": 1164,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 2604,
+              "y": 1164,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gamelan",
+            "at": {
+              "x": 2136,
+              "y": 1584,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "batik",
+            "at": {
+              "x": 444,
+              "y": 1212,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gapura",
+            "at": {
+              "x": 1068,
+              "y": 2100,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kolam",
+            "at": {
+              "x": 1128,
+              "y": 2520,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "menara",
+            "at": {
+              "x": 2028,
+              "y": 2172,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gumuling",
+            "at": {
+              "x": 2232,
+              "y": 2772,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1596,
+              "y": 276,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kotagede",
+            "walk": false,
+            "at": {
+              "x": 3024,
+              "y": 600,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "utara",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "abdi",
+            "route": true
+          },
+          {
+            "id": "pembatik",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 30831,
+        "spots": [
+          {
+            "id": "beringin",
+            "at": {
+              "x": 1596,
+              "y": 564,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "andong",
+            "at": {
+              "x": 2532,
+              "y": 348,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pagelaran",
+            "at": {
+              "x": 1872,
+              "y": 1164,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "loket",
+            "at": {
+              "x": 2604,
+              "y": 1164,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gamelan",
+            "at": {
+              "x": 2136,
+              "y": 1584,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "batik",
+            "at": {
+              "x": 444,
+              "y": 1212,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gapura",
+            "at": {
+              "x": 1068,
+              "y": 2100,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kolam",
+            "at": {
+              "x": 1128,
+              "y": 2520,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "menara",
+            "at": {
+              "x": 2028,
+              "y": 2172,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "gumuling",
+            "at": {
+              "x": 2232,
+              "y": 2772,
+              "dir": "down"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 1596,
+              "y": 276,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kotagede",
+            "walk": false,
+            "at": {
+              "x": 3024,
+              "y": 600,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "utara",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "abdi",
+            "route": true
+          },
+          {
+            "id": "pembatik",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-3-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-2.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

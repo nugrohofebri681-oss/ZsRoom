@@ -1,0 +1,4 @@
+meja-rapikan
+  sheet art/submissions/p1_4/k1-meja-rapikan/review-meja-rapikan-original.jpg
+NOTE meja-rapikan/original/rapikan: head top jumps 24 px between frame 1 and 2
+1 scene(s), 0 hard failure(s), 1 note(s) for the visual review

@@ -1,0 +1,513 @@
+{
+  "sumber": "Codex revisi PR #160 dan Lemon Americano dari #162",
+  "status": "review",
+  "approved": false,
+  "revisi": [
+    "choco-cookies-smoothie",
+    "creamy-mango-boba",
+    "creamy-taro-boba",
+    "coffee-smoothie",
+    "lemon-americano"
+  ],
+  "products": {
+    "choco-cookies-smoothie": {
+      "catalog": {
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            129,
+            52,
+            383,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            129,
+            52,
+            383,
+            470
+          ]
+        }
+      },
+      "held": {
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        }
+      },
+      "table": {
+        "hampir": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/choco-cookies-smoothie/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "creamy-mango-boba": {
+      "catalog": {
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            60,
+            376,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            60,
+            376,
+            470
+          ]
+        }
+      },
+      "held": {
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            41,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            22,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-mango-boba/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            22,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "creamy-taro-boba": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            128,
+            52,
+            384,
+            470
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/catalog/hampir.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            128,
+            52,
+            384,
+            470
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            128,
+            52,
+            384,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/held/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        },
+        "hampir": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/table/hampir.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        },
+        "kosong": {
+          "file": "assets/item/konsumsi/creamy-taro-boba/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "coffee-smoothie": {
+      "catalog": {
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-smoothie/catalog/kosong.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            130,
+            52,
+            382,
+            470
+          ]
+        }
+      },
+      "held": {
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-smoothie/held/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            22,
+            17,
+            42,
+            50
+          ]
+        }
+      },
+      "table": {
+        "kosong": {
+          "file": "assets/item/konsumsi/coffee-smoothie/table/kosong.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            22,
+            22,
+            41,
+            53
+          ]
+        }
+      }
+    },
+    "lemon-americano": {
+      "catalog": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-americano/catalog/sebagian.png",
+          "canvas": [
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            470
+          ],
+          "bbox": [
+            135,
+            52,
+            376,
+            470
+          ]
+        }
+      },
+      "held": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-americano/held/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            40
+          ],
+          "bbox": [
+            23,
+            18,
+            41,
+            50
+          ]
+        }
+      },
+      "table": {
+        "sebagian": {
+          "file": "assets/item/konsumsi/lemon-americano/table/sebagian.png",
+          "canvas": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            53
+          ],
+          "bbox": [
+            23,
+            23,
+            40,
+            53
+          ]
+        }
+      }
+    }
+  }
+}

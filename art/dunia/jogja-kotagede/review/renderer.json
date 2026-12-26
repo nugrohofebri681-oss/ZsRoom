@@ -1,0 +1,325 @@
+{
+  "zone": "jogja-kotagede",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 8276,
+        "spots": [
+          {
+            "id": "gapura",
+            "at": {
+              "x": 504,
+              "y": 444,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "joglo",
+            "at": {
+              "x": 144,
+              "y": 1032,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kalang",
+            "at": {
+              "x": 1632,
+              "y": 1056,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1764,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "perak",
+            "at": {
+              "x": 1308,
+              "y": 1752,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "toko-perak",
+            "at": {
+              "x": 1440,
+              "y": 1752,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "keraton",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1044,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "parkir",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 1044,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pengrajin",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kipo",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 8276,
+        "spots": [
+          {
+            "id": "gapura",
+            "at": {
+              "x": 504,
+              "y": 444,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "joglo",
+            "at": {
+              "x": 144,
+              "y": 1032,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kalang",
+            "at": {
+              "x": 1632,
+              "y": 1056,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1764,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "perak",
+            "at": {
+              "x": 1308,
+              "y": 1752,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "toko-perak",
+            "at": {
+              "x": 1440,
+              "y": 1752,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "keraton",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1044,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "parkir",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 1044,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pengrajin",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kipo",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 8276,
+        "spots": [
+          {
+            "id": "gapura",
+            "at": {
+              "x": 504,
+              "y": 444,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "joglo",
+            "at": {
+              "x": 144,
+              "y": 1032,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kalang",
+            "at": {
+              "x": 1632,
+              "y": 1056,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "pasar",
+            "at": {
+              "x": 1764,
+              "y": 744,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "perak",
+            "at": {
+              "x": 1308,
+              "y": 1752,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "toko-perak",
+            "at": {
+              "x": 1440,
+              "y": 1752,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "keraton",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1044,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "parkir",
+            "walk": false,
+            "at": {
+              "x": 2268,
+              "y": 1044,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pengrajin",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "kipo",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-0.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

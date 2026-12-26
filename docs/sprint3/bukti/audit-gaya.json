@@ -1,0 +1,302 @@
+{
+ "kamar (golden reference)": {
+  "garisGelap": 0.0617,
+  "datar": 0.245,
+  "tepiKeras": 0.0455,
+  "warna95": 1477,
+  "saturasi": 0.538,
+  "kontrasL": 45.4,
+  "rasioGaris": 1.0,
+  "rasioDatar": 1.0
+ },
+ "bali-bedugul": {
+  "garisGelap": 0.0129,
+  "datar": 0.114,
+  "tepiKeras": 0.038,
+  "warna95": 1369,
+  "saturasi": 0.227,
+  "kontrasL": 37.7,
+  "rasioGaris": 0.21,
+  "rasioDatar": 0.47
+ },
+ "bali-gwk": {
+  "garisGelap": 0.0199,
+  "datar": 0.14,
+  "tepiKeras": 0.0469,
+  "warna95": 2760,
+  "saturasi": 0.573,
+  "kontrasL": 56.6,
+  "rasioGaris": 0.32,
+  "rasioDatar": 0.57
+ },
+ "bali-kuta": {
+  "garisGelap": 0.0173,
+  "datar": 0.113,
+  "tepiKeras": 0.0464,
+  "warna95": 4043,
+  "saturasi": 0.567,
+  "kontrasL": 39.7,
+  "rasioGaris": 0.28,
+  "rasioDatar": 0.46
+ },
+ "bali-pandawa": {
+  "garisGelap": 0.0017,
+  "datar": 0.115,
+  "tepiKeras": 0.0295,
+  "warna95": 1079,
+  "saturasi": 0.403,
+  "kontrasL": 39.6,
+  "rasioGaris": 0.03,
+  "rasioDatar": 0.47
+ },
+ "bali-sanur": {
+  "garisGelap": 0.0314,
+  "datar": 0.11,
+  "tepiKeras": 0.0648,
+  "warna95": 5269,
+  "saturasi": 0.568,
+  "kontrasL": 44.5,
+  "rasioGaris": 0.51,
+  "rasioDatar": 0.45
+ },
+ "bali-tanah-lot": {
+  "garisGelap": 0.0203,
+  "datar": 0.126,
+  "tepiKeras": 0.0481,
+  "warna95": 3824,
+  "saturasi": 0.51,
+  "kontrasL": 45.0,
+  "rasioGaris": 0.33,
+  "rasioDatar": 0.51
+ },
+ "bali-tegallalang": {
+  "garisGelap": 0.0889,
+  "datar": 0.077,
+  "tepiKeras": 0.1397,
+  "warna95": 6164,
+  "saturasi": 0.635,
+  "kontrasL": 60.3,
+  "rasioGaris": 1.44,
+  "rasioDatar": 0.31
+ },
+ "bali-ubud": {
+  "garisGelap": 0.0237,
+  "datar": 0.108,
+  "tepiKeras": 0.0602,
+  "warna95": 4570,
+  "saturasi": 0.571,
+  "kontrasL": 41.8,
+  "rasioGaris": 0.38,
+  "rasioDatar": 0.44
+ },
+ "bali-uluwatu": {
+  "garisGelap": 0.0276,
+  "datar": 0.114,
+  "tepiKeras": 0.048,
+  "warna95": 3156,
+  "saturasi": 0.66,
+  "kontrasL": 45.9,
+  "rasioGaris": 0.45,
+  "rasioDatar": 0.47
+ },
+ "bromo-cemoro-lawang": {
+  "garisGelap": 0.0056,
+  "datar": 0.13,
+  "tepiKeras": 0.0158,
+  "warna95": 2511,
+  "saturasi": 0.361,
+  "kontrasL": 40.5,
+  "rasioGaris": 0.09,
+  "rasioDatar": 0.53
+ },
+ "bromo-kawah": {
+  "garisGelap": 0.0064,
+  "datar": 0.107,
+  "tepiKeras": 0.0246,
+  "warna95": 957,
+  "saturasi": 0.233,
+  "kontrasL": 31.7,
+  "rasioGaris": 0.1,
+  "rasioDatar": 0.44
+ },
+ "bromo-lautan-pasir": {
+  "garisGelap": 0.0009,
+  "datar": 0.15,
+  "tepiKeras": 0.0046,
+  "warna95": 565,
+  "saturasi": 0.235,
+  "kontrasL": 20.7,
+  "rasioGaris": 0.01,
+  "rasioDatar": 0.61
+ },
+ "bromo-penanjakan": {
+  "garisGelap": 0.0038,
+  "datar": 0.144,
+  "tepiKeras": 0.0168,
+  "warna95": 1961,
+  "saturasi": 0.502,
+  "kontrasL": 37.8,
+  "rasioGaris": 0.06,
+  "rasioDatar": 0.59
+ },
+ "bromo-savana": {
+  "garisGelap": 0.001,
+  "datar": 0.219,
+  "tepiKeras": 0.0084,
+  "warna95": 1129,
+  "saturasi": 0.613,
+  "kontrasL": 23.5,
+  "rasioGaris": 0.02,
+  "rasioDatar": 0.89
+ },
+ "jogja-beringharjo": {
+  "garisGelap": 0.0057,
+  "datar": 0.315,
+  "tepiKeras": 0.0223,
+  "warna95": 950,
+  "saturasi": 0.672,
+  "kontrasL": 41.9,
+  "rasioGaris": 0.09,
+  "rasioDatar": 1.29
+ },
+ "jogja-borobudur": {
+  "garisGelap": 0.009,
+  "datar": 0.144,
+  "tepiKeras": 0.0325,
+  "warna95": 2547,
+  "saturasi": 0.425,
+  "kontrasL": 42.3,
+  "rasioGaris": 0.15,
+  "rasioDatar": 0.59
+ },
+ "jogja-keraton": {
+  "garisGelap": 0.0022,
+  "datar": 0.163,
+  "tepiKeras": 0.01,
+  "warna95": 928,
+  "saturasi": 0.555,
+  "kontrasL": 36.0,
+  "rasioGaris": 0.04,
+  "rasioDatar": 0.67
+ },
+ "jogja-kotagede": {
+  "garisGelap": 0.0184,
+  "datar": 0.094,
+  "tepiKeras": 0.0515,
+  "warna95": 1642,
+  "saturasi": 0.584,
+  "kontrasL": 42.4,
+  "rasioGaris": 0.3,
+  "rasioDatar": 0.38
+ },
+ "jogja-malioboro": {
+  "garisGelap": 0.0099,
+  "datar": 0.162,
+  "tepiKeras": 0.034,
+  "warna95": 1444,
+  "saturasi": 0.457,
+  "kontrasL": 44.2,
+  "rasioGaris": 0.16,
+  "rasioDatar": 0.66
+ },
+ "jogja-merapi": {
+  "garisGelap": 0.0096,
+  "datar": 0.098,
+  "tepiKeras": 0.0348,
+  "warna95": 1494,
+  "saturasi": 0.374,
+  "kontrasL": 35.5,
+  "rasioGaris": 0.16,
+  "rasioDatar": 0.4
+ },
+ "jogja-parangtritis": {
+  "garisGelap": 0.0068,
+  "datar": 0.141,
+  "tepiKeras": 0.0261,
+  "warna95": 970,
+  "saturasi": 0.331,
+  "kontrasL": 36.9,
+  "rasioGaris": 0.11,
+  "rasioDatar": 0.58
+ },
+ "jogja-prambanan": {
+  "garisGelap": 0.0025,
+  "datar": 0.165,
+  "tepiKeras": 0.0102,
+  "warna95": 524,
+  "saturasi": 0.537,
+  "kontrasL": 36.1,
+  "rasioGaris": 0.04,
+  "rasioDatar": 0.67
+ },
+ "sabang-anoi-itam": {
+  "garisGelap": 0.0133,
+  "datar": 0.121,
+  "tepiKeras": 0.0569,
+  "warna95": 3158,
+  "saturasi": 0.454,
+  "kontrasL": 45.6,
+  "rasioGaris": 0.22,
+  "rasioDatar": 0.49
+ },
+ "sabang-balohan": {
+  "garisGelap": 0.01,
+  "datar": 0.161,
+  "tepiKeras": 0.0504,
+  "warna95": 2519,
+  "saturasi": 0.526,
+  "kontrasL": 49.0,
+  "rasioGaris": 0.16,
+  "rasioDatar": 0.66
+ },
+ "sabang-gua-sarang": {
+  "garisGelap": 0.0165,
+  "datar": 0.119,
+  "tepiKeras": 0.0516,
+  "warna95": 3354,
+  "saturasi": 0.465,
+  "kontrasL": 52.1,
+  "rasioGaris": 0.27,
+  "rasioDatar": 0.49
+ },
+ "sabang-iboih": {
+  "garisGelap": 0.0183,
+  "datar": 0.13,
+  "tepiKeras": 0.0512,
+  "warna95": 4943,
+  "saturasi": 0.697,
+  "kontrasL": 50.4,
+  "rasioGaris": 0.3,
+  "rasioDatar": 0.53
+ },
+ "sabang-km0": {
+  "garisGelap": 0.0149,
+  "datar": 0.105,
+  "tepiKeras": 0.0489,
+  "warna95": 3002,
+  "saturasi": 0.603,
+  "kontrasL": 49.2,
+  "rasioGaris": 0.24,
+  "rasioDatar": 0.43
+ },
+ "sabang-kota": {
+  "garisGelap": 0.0321,
+  "datar": 0.096,
+  "tepiKeras": 0.0675,
+  "warna95": 5491,
+  "saturasi": 0.639,
+  "kontrasL": 43.8,
+  "rasioGaris": 0.52,
+  "rasioDatar": 0.39
+ },
+ "sabang-rubiah": {
+  "garisGelap": 0.0118,
+  "datar": 0.155,
+  "tepiKeras": 0.04,
+  "warna95": 3385,
+  "saturasi": 0.7,
+  "kontrasL": 50.6,
+  "rasioGaris": 0.19,
+  "rasioDatar": 0.63
+ }
+}

@@ -1,0 +1,987 @@
+{
+ "zona": "jogja-prambanan",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 3400,
+  "h": 3000
+ },
+ "kanvasLatar": {
+  "w": 3400,
+  "h": 3000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-prambanan/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-prambanan-zila-1u1px.png",
+  "posisiReferensi": [
+   1700,
+   2780
+  ]
+ },
+ "walk": [
+  [
+   500,
+   220,
+   2360,
+   1120
+  ],
+  [
+   1660,
+   1560,
+   400,
+   1380
+  ],
+  [
+   100,
+   1780,
+   340,
+   560
+  ],
+  [
+   560,
+   1340,
+   1300,
+   140
+  ],
+  [
+   340,
+   2820,
+   1320,
+   100
+  ],
+  [
+   2180,
+   1340,
+   700,
+   160
+  ],
+  [
+   640,
+   1480,
+   60,
+   1200
+  ],
+  [
+   2060,
+   2040,
+   80,
+   900
+  ],
+  [
+   2780,
+   1500,
+   200,
+   280
+  ],
+  [
+   460,
+   2520,
+   180,
+   300
+  ],
+  [
+   440,
+   2020,
+   200,
+   220
+  ],
+  [
+   1160,
+   1480,
+   700,
+   60
+  ],
+  [
+   2140,
+   2880,
+   980,
+   40
+  ],
+  [
+   800,
+   2520,
+   220,
+   140
+  ],
+  [
+   2880,
+   1880,
+   60,
+   380
+  ],
+  [
+   1580,
+   180,
+   480,
+   40
+  ],
+  [
+   1600,
+   2020,
+   60,
+   320
+  ],
+  [
+   2860,
+   800,
+   40,
+   440
+  ],
+  [
+   2840,
+   2820,
+   280,
+   60
+  ],
+  [
+   580,
+   1480,
+   60,
+   260
+  ],
+  [
+   2420,
+   1500,
+   360,
+   40
+  ],
+  [
+   700,
+   1480,
+   60,
+   240
+  ],
+  [
+   400,
+   2920,
+   360,
+   40
+  ],
+  [
+   2140,
+   2820,
+   220,
+   60
+  ],
+  [
+   500,
+   180,
+   320,
+   40
+  ],
+  [
+   380,
+   2660,
+   80,
+   160
+  ],
+  [
+   2700,
+   2920,
+   320,
+   40
+  ],
+  [
+   2520,
+   180,
+   300,
+   40
+  ],
+  [
+   460,
+   220,
+   40,
+   300
+  ],
+  [
+   700,
+   2020,
+   20,
+   600
+  ],
+  [
+   140,
+   1740,
+   280,
+   40
+  ],
+  [
+   2140,
+   2140,
+   40,
+   280
+  ],
+  [
+   200,
+   2340,
+   180,
+   60
+  ],
+  [
+   960,
+   2780,
+   260,
+   40
+  ],
+  [
+   2860,
+   240,
+   40,
+   200
+  ],
+  [
+   1520,
+   1540,
+   400,
+   20
+  ],
+  [
+   2680,
+   1540,
+   100,
+   80
+  ],
+  [
+   2980,
+   1580,
+   40,
+   200
+  ],
+  [
+   2940,
+   2140,
+   80,
+   100
+  ],
+  [
+   720,
+   2500,
+   80,
+   100
+  ],
+  [
+   1780,
+   2940,
+   340,
+   20
+  ],
+  [
+   2900,
+   1780,
+   80,
+   80
+  ],
+  [
+   440,
+   1860,
+   40,
+   160
+  ],
+  [
+   80,
+   2020,
+   20,
+   280
+  ],
+  [
+   640,
+   2680,
+   40,
+   140
+  ],
+  [
+   480,
+   2960,
+   140,
+   40
+  ],
+  [
+   1860,
+   1340,
+   80,
+   60
+  ],
+  [
+   2820,
+   2120,
+   60,
+   80
+  ],
+  [
+   1640,
+   2340,
+   20,
+   240
+  ],
+  [
+   320,
+   2740,
+   60,
+   80
+  ],
+  [
+   1600,
+   2740,
+   60,
+   80
+  ],
+  [
+   2140,
+   2740,
+   60,
+   80
+  ],
+  [
+   2060,
+   200,
+   220,
+   20
+  ],
+  [
+   2060,
+   1940,
+   40,
+   100
+  ],
+  [
+   600,
+   2240,
+   40,
+   100
+  ],
+  [
+   2360,
+   2860,
+   200,
+   20
+  ],
+  [
+   1400,
+   200,
+   180,
+   20
+  ],
+  [
+   480,
+   1140,
+   20,
+   180
+  ],
+  [
+   2120,
+   1340,
+   60,
+   60
+  ],
+  [
+   2880,
+   1440,
+   60,
+   60
+  ],
+  [
+   820,
+   2500,
+   180,
+   20
+  ],
+  [
+   2900,
+   2800,
+   180,
+   20
+  ],
+  [
+   520,
+   1340,
+   40,
+   80
+  ],
+  [
+   2740,
+   1620,
+   40,
+   80
+  ],
+  [
+   620,
+   1860,
+   20,
+   160
+  ],
+  [
+   1640,
+   1860,
+   20,
+   160
+  ],
+  [
+   440,
+   2240,
+   40,
+   80
+  ],
+  [
+   480,
+   2500,
+   160,
+   20
+  ],
+  [
+   1420,
+   2480,
+   40,
+   80
+  ],
+  [
+   760,
+   2920,
+   160,
+   20
+  ],
+  [
+   820,
+   200,
+   140,
+   20
+  ],
+  [
+   2380,
+   200,
+   140,
+   20
+  ],
+  [
+   480,
+   520,
+   20,
+   140
+  ],
+  [
+   2900,
+   940,
+   20,
+   140
+  ],
+  [
+   1020,
+   2760,
+   140,
+   20
+  ],
+  [
+   1520,
+   2920,
+   140,
+   20
+  ],
+  [
+   2140,
+   2920,
+   140,
+   20
+  ],
+  [
+   1960,
+   140,
+   60,
+   40
+  ],
+  [
+   2860,
+   440,
+   20,
+   120
+  ],
+  [
+   760,
+   1480,
+   60,
+   40
+  ],
+  [
+   1960,
+   1540,
+   120,
+   20
+  ],
+  [
+   2560,
+   1540,
+   120,
+   20
+  ],
+  [
+   1600,
+   1560,
+   60,
+   40
+  ],
+  [
+   2060,
+   1560,
+   60,
+   40
+  ],
+  [
+   560,
+   1600,
+   20,
+   120
+  ],
+  [
+   3020,
+   1620,
+   20,
+   120
+  ],
+  [
+   80,
+   1800,
+   20,
+   120
+  ],
+  [
+   2200,
+   2780,
+   60,
+   40
+  ],
+  [
+   1660,
+   1520,
+   400,
+   60
+  ]
+ ],
+ "lajur": [],
+ "solids": [
+  [
+   800,
+   350,
+   1800,
+   750
+  ]
+ ],
+ "props": [
+  {
+   "id": "kios-suvenir-1",
+   "label": "Kios suvenir",
+   "jejak": [
+    400,
+    2620,
+    300,
+    80
+   ],
+   "base": 2700,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-2",
+   "label": "Kios suvenir",
+   "jejak": [
+    760,
+    2620,
+    300,
+    80
+   ],
+   "base": 2700,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "loket-1",
+   "label": "Loket",
+   "jejak": [
+    1380,
+    2560,
+    120,
+    50
+   ],
+   "base": 2610,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "gapura",
+   "label": "Gapura",
+   "jejak": [
+    1520,
+    2560,
+    360,
+    20
+   ],
+   "base": 2580,
+   "tinggiBlockout": 240,
+   "solid": false,
+   "pintu": null
+  },
+  {
+   "id": "loket-2",
+   "label": "Loket",
+   "jejak": [
+    1900,
+    2560,
+    120,
+    50
+   ],
+   "base": 2610,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-taman-rusa",
+   "label": "Pagar taman rusa",
+   "jejak": [
+    2400,
+    1800,
+    500,
+    400
+   ],
+   "base": 2200,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "panggung-ramayana",
+   "label": "Panggung Ramayana",
+   "jejak": [
+    150,
+    1750,
+    400,
+    200
+   ],
+   "base": 1950,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    900,
+    1700,
+    40,
+    30
+   ],
+   "base": 1730,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2000,
+    1600,
+    40,
+    30
+   ],
+   "base": 1630,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-3",
+   "label": null,
+   "jejak": [
+    1300,
+    2300,
+    40,
+    30
+   ],
+   "base": 2330,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-4",
+   "label": null,
+   "jejak": [
+    2700,
+    2400,
+    40,
+    30
+   ],
+   "base": 2430,
+   "tinggiBlockout": 240,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "loket",
+   "nama": "Gerbang & loket",
+   "verb": "Lihat",
+   "rect": [
+    1550,
+    2612,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kios",
+   "nama": "Kios suvenir",
+   "verb": "Lihat",
+   "rect": [
+    420,
+    2702,
+    620,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "candi",
+   "nama": "Gerbang halaman dalam",
+   "verb": "Lihat",
+   "rect": [
+    1500,
+    1110,
+    400,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "relief",
+   "nama": "Relief di pagar candi",
+   "verb": "Lihat",
+   "rect": [
+    2620,
+    700,
+    250,
+    80
+   ],
+   "opsional": true
+  },
+  {
+   "id": "sewu",
+   "nama": "Pandangan ke Candi Sewu",
+   "verb": "Lihat",
+   "rect": [
+    2620,
+    220,
+    250,
+    80
+   ],
+   "opsional": true
+  },
+  {
+   "id": "rusa",
+   "nama": "Taman rusa",
+   "verb": "Lihat",
+   "rect": [
+    2905,
+    1880,
+    60,
+    300
+   ],
+   "opsional": false
+  },
+  {
+   "id": "ramayana",
+   "nama": "Panggung Ramayana",
+   "verb": "Nonton",
+   "rect": [
+    200,
+    1952,
+    300,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "taman",
+   "nama": "Bangku taman",
+   "verb": "Lihat",
+   "rect": [
+    1500,
+    1500,
+    300,
+    50
+   ],
+   "opsional": true
+  }
+ ],
+ "exits": [
+  {
+   "id": "malioboro",
+   "nama": "Bus ke Malioboro",
+   "rect": [
+    2600,
+    2860,
+    400,
+    80
+   ],
+   "ke": "jogja-malioboro",
+   "jalanMasuk": false
+  },
+  {
+   "id": "merapi",
+   "nama": "Jeep ke Merapi",
+   "rect": [
+    2100,
+    2860,
+    400,
+    80
+   ],
+   "ke": "jogja-merapi",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "kedatangan": {
+   "x": 1700,
+   "y": 2780,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pemandu",
+   "nama": "Mas Bayu (pemandu)",
+   "rute": [
+    [
+     700,
+     1250
+    ],
+    [
+     2700,
+     1250
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "petugas",
+   "nama": "Petugas taman",
+   "rute": [
+    [
+     800,
+     2850
+    ],
+    [
+     1500,
+     2850
+    ]
+   ],
+   "kecepatan": 28,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "penari",
+   "nama": "Penari Ramayana",
+   "rute": [
+    [
+     250,
+     2050
+    ],
+    [
+     500,
+     2050
+    ]
+   ],
+   "kecepatan": 20,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "kios-suvenir-1",
+    "base": 2700
+   },
+   {
+    "id": "kios-suvenir-2",
+    "base": 2700
+   },
+   {
+    "id": "loket-1",
+    "base": 2610
+   },
+   {
+    "id": "gapura",
+    "base": 2580
+   },
+   {
+    "id": "loket-2",
+    "base": 2610
+   },
+   {
+    "id": "pagar-taman-rusa",
+    "base": 2200
+   },
+   {
+    "id": "panggung-ramayana",
+    "base": 1950
+   },
+   {
+    "id": "pohon-1",
+    "base": 1730
+   },
+   {
+    "id": "pohon-2",
+    "base": 1630
+   },
+   {
+    "id": "pohon-3",
+    "base": 2330
+   },
+   {
+    "id": "pohon-4",
+    "base": 2430
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-prambanan/latar.png",
+  "art/dunia/jogja-prambanan/oklusi/<id>.png",
+  "art/dunia/jogja-prambanan/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-prambanan/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

@@ -1,0 +1,18 @@
+kasur-tidur
+  sheet art/submissions/k2/blue/kasur-tidur/review-kasur-tidur-original.jpg
+  sheet art/submissions/k2/blue/kasur-tidur/review-kasur-tidur-blue.jpg
+NOTE kasur-tidur/original/tidur: head top jumps 50 px between frame 0 and 1
+NOTE kasur-tidur/original/tidur: head top jumps 26 px between frame 1 and 2
+NOTE kasur-tidur/original/tidur: head top jumps 20 px between frame 3 and 4
+NOTE kasur-tidur/original/bangun: head top jumps 29 px between frame 1 and 2
+NOTE kasur-tidur/original/bangun: head top jumps 24 px between frame 2 and 3
+NOTE kasur-tidur/original/bangun: head top jumps 32 px between frame 3 and 4
+NOTE kasur-tidur/original/bangun: head top jumps 17 px between frame 5 and 6
+NOTE kasur-tidur/blue/tidur: head top jumps 49 px between frame 0 and 1
+NOTE kasur-tidur/blue/tidur: head top jumps 29 px between frame 1 and 2
+NOTE kasur-tidur/blue/tidur: head top jumps 21 px between frame 3 and 4
+NOTE kasur-tidur/blue/bangun: head top jumps 28 px between frame 1 and 2
+NOTE kasur-tidur/blue/bangun: head top jumps 22 px between frame 2 and 3
+NOTE kasur-tidur/blue/bangun: head top jumps 26 px between frame 3 and 4
+NOTE kasur-tidur/blue/bangun: head top jumps 17 px between frame 5 and 6
+1 scene(s), 0 hard failure(s), 14 note(s) for the visual review

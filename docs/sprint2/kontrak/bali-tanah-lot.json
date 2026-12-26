@@ -1,0 +1,581 @@
+{
+ "zona": "bali-tanah-lot",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bali-tanah-lot/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bali-tanah-lot-zila-1u1px.png",
+  "posisiReferensi": [
+   2560,
+   1760
+  ]
+ },
+ "walk": [
+  [
+   100,
+   700,
+   2600,
+   360
+  ],
+  [
+   40,
+   1000,
+   260,
+   520
+  ],
+  [
+   2500,
+   1000,
+   260,
+   520
+  ],
+  [
+   1250,
+   1000,
+   290,
+   520
+  ],
+  [
+   300,
+   1140,
+   2200,
+   60
+  ],
+  [
+   300,
+   1440,
+   2200,
+   80
+  ],
+  [
+   100,
+   1520,
+   2700,
+   420
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "pura-tanah-lot-di-batu-karang-dilihat-dari-taman",
+   "label": "Pura Tanah Lot di batu karang (dilihat dari taman)",
+   "jejak": [
+    1050,
+    140,
+    520,
+    320
+   ],
+   "base": 460,
+   "tinggiBlockout": 320,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pura-batu-bolong-dilihat-dari-taman",
+   "label": "Pura Batu Bolong (dilihat dari taman)",
+   "jejak": [
+    250,
+    380,
+    300,
+    170
+   ],
+   "base": 550,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-tebing",
+   "label": "Pagar tebing",
+   "jejak": [
+    100,
+    690,
+    2600,
+    20
+   ],
+   "base": 710,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-1",
+   "label": "Kios suvenir",
+   "jejak": [
+    320,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-2",
+   "label": "Kios suvenir",
+   "jejak": [
+    640,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-3",
+   "label": "Kios suvenir",
+   "jejak": [
+    960,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-4",
+   "label": "Kios suvenir",
+   "jejak": [
+    1580,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-5",
+   "label": "Kios suvenir",
+   "jejak": [
+    1900,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-6",
+   "label": "Kios suvenir",
+   "jejak": [
+    2220,
+    1060,
+    280,
+    90
+   ],
+   "base": 1150,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-kain-1",
+   "label": "Kios kain",
+   "jejak": [
+    320,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-kain-2",
+   "label": "Kios kain",
+   "jejak": [
+    640,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-kain-3",
+   "label": "Kios kain",
+   "jejak": [
+    960,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-kelapa-1",
+   "label": "Kios kelapa",
+   "jejak": [
+    1580,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-kelapa-2",
+   "label": "Kios kelapa",
+   "jejak": [
+    1900,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-7",
+   "label": "Kios suvenir",
+   "jejak": [
+    2220,
+    1350,
+    280,
+    90
+   ],
+   "base": 1440,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "candi-bentar-1",
+   "label": "Candi bentar",
+   "jejak": [
+    1200,
+    1470,
+    80,
+    50
+   ],
+   "base": 1520,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "candi-bentar-2",
+   "label": "Candi bentar",
+   "jejak": [
+    1520,
+    1470,
+    80,
+    50
+   ],
+   "base": 1520,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-kopi",
+   "label": "Warung kopi",
+   "jejak": [
+    2300,
+    1540,
+    320,
+    80
+   ],
+   "base": 1620,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    200,
+    880,
+    40,
+    30
+   ],
+   "base": 910,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2600,
+    880,
+    40,
+    30
+   ],
+   "base": 910,
+   "tinggiBlockout": 220,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pandang",
+   "nama": "Titik pandang Pura Tanah Lot",
+   "verb": "Lihat",
+   "rect": [
+    1050,
+    710,
+    520,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "batu-bolong",
+   "nama": "Pura Batu Bolong",
+   "verb": "Lihat",
+   "rect": [
+    250,
+    710,
+    320,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "pasar",
+   "nama": "Pasar suvenir",
+   "verb": "Mampir",
+   "rect": [
+    640,
+    1145,
+    560,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kelapa",
+   "nama": "Es kelapa muda",
+   "verb": "Mampir",
+   "rect": [
+    1600,
+    1445,
+    560,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kopi",
+   "nama": "Warung kopi Bali",
+   "verb": "Mampir",
+   "rect": [
+    2300,
+    1622,
+    320,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "kuta",
+   "nama": "Jalan ke Kuta",
+   "rect": [
+    2740,
+    1600,
+    60,
+    200
+   ],
+   "ke": "bali-kuta",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 2560,
+   "y": 1760,
+   "dir": "left"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pemandu",
+   "nama": "Bli Wayan (pemandu)",
+   "rute": [
+    [
+     700,
+     900
+    ],
+    [
+     2300,
+     900
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pedagang",
+   "nama": "Mbok Ketut (kain)",
+   "rute": [
+    [
+     400,
+     1485
+    ],
+    [
+     1100,
+     1485
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "pura-tanah-lot-di-batu-karang-dilihat-dari-taman",
+    "base": 460
+   },
+   {
+    "id": "pura-batu-bolong-dilihat-dari-taman",
+    "base": 550
+   },
+   {
+    "id": "kios-suvenir-1",
+    "base": 1150
+   },
+   {
+    "id": "kios-suvenir-2",
+    "base": 1150
+   },
+   {
+    "id": "kios-suvenir-3",
+    "base": 1150
+   },
+   {
+    "id": "kios-suvenir-4",
+    "base": 1150
+   },
+   {
+    "id": "kios-suvenir-5",
+    "base": 1150
+   },
+   {
+    "id": "kios-suvenir-6",
+    "base": 1150
+   },
+   {
+    "id": "kios-kain-1",
+    "base": 1440
+   },
+   {
+    "id": "kios-kain-2",
+    "base": 1440
+   },
+   {
+    "id": "kios-kain-3",
+    "base": 1440
+   },
+   {
+    "id": "kios-kelapa-1",
+    "base": 1440
+   },
+   {
+    "id": "kios-kelapa-2",
+    "base": 1440
+   },
+   {
+    "id": "kios-suvenir-7",
+    "base": 1440
+   },
+   {
+    "id": "candi-bentar-1",
+    "base": 1520
+   },
+   {
+    "id": "candi-bentar-2",
+    "base": 1520
+   },
+   {
+    "id": "warung-kopi",
+    "base": 1620
+   },
+   {
+    "id": "pohon-1",
+    "base": 910
+   },
+   {
+    "id": "pohon-2",
+    "base": 910
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bali-tanah-lot/latar.png",
+  "art/dunia/bali-tanah-lot/oklusi/<id>.png",
+  "art/dunia/bali-tanah-lot/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bali-tanah-lot/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

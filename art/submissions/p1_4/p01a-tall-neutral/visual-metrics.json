@@ -1,0 +1,458 @@
+{
+  "frameCount": 22,
+  "master": [
+    1440,
+    1080
+  ],
+  "runtime": [
+    960,
+    720
+  ],
+  "cueMs": 1300,
+  "registeredCupMasterSize": [
+    176,
+    316
+  ],
+  "frames": [
+    {
+      "frame": "idle-00.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 159,
+      "newStrawTipMaster": [
+        766.4,
+        725
+      ],
+      "containerBoundsMaster": [
+        651,
+        724,
+        827,
+        1040
+      ]
+    },
+    {
+      "frame": "idle-01.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 159,
+      "newStrawTipMaster": [
+        766.4,
+        725
+      ],
+      "containerBoundsMaster": [
+        651,
+        724,
+        827,
+        1040
+      ]
+    },
+    {
+      "frame": "minum-00.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 159,
+      "newStrawTipMaster": [
+        766.4,
+        725
+      ],
+      "containerBoundsMaster": [
+        651,
+        724,
+        827,
+        1040
+      ]
+    },
+    {
+      "frame": "minum-01.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 359,
+      "newStrawTipMaster": [
+        760.4,
+        711
+      ],
+      "containerBoundsMaster": [
+        645,
+        710,
+        821,
+        1026
+      ]
+    },
+    {
+      "frame": "minum-02.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 643,
+      "newStrawTipMaster": [
+        764.4,
+        680
+      ],
+      "containerBoundsMaster": [
+        649,
+        679,
+        825,
+        995
+      ]
+    },
+    {
+      "frame": "minum-03.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 167,
+      "newStrawTipMaster": [
+        779.4,
+        671
+      ],
+      "containerBoundsMaster": [
+        664,
+        670,
+        840,
+        986
+      ]
+    },
+    {
+      "frame": "minum-04.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 211,
+      "newStrawTipMaster": [
+        791.4,
+        639
+      ],
+      "containerBoundsMaster": [
+        676,
+        638,
+        852,
+        954
+      ]
+    },
+    {
+      "frame": "minum-05.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-06.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 679,
+      "newStrawTipMaster": [
+        791.4,
+        599
+      ],
+      "containerBoundsMaster": [
+        676,
+        598,
+        852,
+        914
+      ]
+    },
+    {
+      "frame": "minum-07.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 679,
+      "newStrawTipMaster": [
+        791.4,
+        599
+      ],
+      "containerBoundsMaster": [
+        676,
+        598,
+        852,
+        914
+      ]
+    },
+    {
+      "frame": "minum-08.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-09.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-10.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-11.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-12.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 679,
+      "newStrawTipMaster": [
+        791.4,
+        599
+      ],
+      "containerBoundsMaster": [
+        676,
+        598,
+        852,
+        914
+      ]
+    },
+    {
+      "frame": "minum-13.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 679,
+      "newStrawTipMaster": [
+        791.4,
+        599
+      ],
+      "containerBoundsMaster": [
+        676,
+        598,
+        852,
+        914
+      ]
+    },
+    {
+      "frame": "minum-14.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 645,
+      "newStrawTipMaster": [
+        791.4,
+        595
+      ],
+      "containerBoundsMaster": [
+        676,
+        594,
+        852,
+        910
+      ]
+    },
+    {
+      "frame": "minum-15.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 211,
+      "newStrawTipMaster": [
+        791.4,
+        639
+      ],
+      "containerBoundsMaster": [
+        676,
+        638,
+        852,
+        954
+      ]
+    },
+    {
+      "frame": "minum-16.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 427,
+      "newStrawTipMaster": [
+        778.4,
+        662
+      ],
+      "containerBoundsMaster": [
+        663,
+        661,
+        839,
+        977
+      ]
+    },
+    {
+      "frame": "minum-17.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 107,
+      "newStrawTipMaster": [
+        753.4,
+        725
+      ],
+      "containerBoundsMaster": [
+        638,
+        724,
+        814,
+        1040
+      ]
+    },
+    {
+      "frame": "minum-18.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 280,
+      "newStrawTipMaster": [
+        757.4,
+        739
+      ],
+      "containerBoundsMaster": [
+        642,
+        738,
+        818,
+        1054
+      ]
+    },
+    {
+      "frame": "minum-19.webp",
+      "masterAlphaBounds": [
+        262,
+        90,
+        1178,
+        1080
+      ],
+      "gripOverlapPx": 159,
+      "newStrawTipMaster": [
+        766.4,
+        725
+      ],
+      "containerBoundsMaster": [
+        651,
+        724,
+        827,
+        1040
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "zone": "jogja-prambanan",
+  "basis": "65cab73",
+  "fixtureSanur": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 36754,
+        "spots": [
+          {
+            "id": "loket",
+            "at": {
+              "x": 1704,
+              "y": 2748,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1116,
+              "y": 2784,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "candi",
+            "at": {
+              "x": 1704,
+              "y": 1248,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "relief",
+            "at": {
+              "x": 2616,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sewu",
+            "at": {
+              "x": 2616,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rusa",
+            "at": {
+              "x": 2376,
+              "y": 2292,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ramayana",
+            "at": {
+              "x": 576,
+              "y": 2040,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1704,
+              "y": 1644,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 2580,
+              "y": 2808,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "merapi",
+            "walk": false,
+            "at": {
+              "x": 2076,
+              "y": 2808,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "kedatangan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "penari",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-3-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 36754,
+        "spots": [
+          {
+            "id": "loket",
+            "at": {
+              "x": 1704,
+              "y": 2748,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1116,
+              "y": 2784,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "candi",
+            "at": {
+              "x": 1704,
+              "y": 1248,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "relief",
+            "at": {
+              "x": 2616,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sewu",
+            "at": {
+              "x": 2616,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rusa",
+            "at": {
+              "x": 2376,
+              "y": 2292,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ramayana",
+            "at": {
+              "x": 576,
+              "y": 2040,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1704,
+              "y": 1644,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 2580,
+              "y": 2808,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "merapi",
+            "walk": false,
+            "at": {
+              "x": 2076,
+              "y": 2808,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "kedatangan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "penari",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 36754,
+        "spots": [
+          {
+            "id": "loket",
+            "at": {
+              "x": 1704,
+              "y": 2748,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kios",
+            "at": {
+              "x": 1116,
+              "y": 2784,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "candi",
+            "at": {
+              "x": 1704,
+              "y": 1248,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "relief",
+            "at": {
+              "x": 2616,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sewu",
+            "at": {
+              "x": 2616,
+              "y": 384,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "rusa",
+            "at": {
+              "x": 2376,
+              "y": 2292,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "ramayana",
+            "at": {
+              "x": 576,
+              "y": 2040,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "taman",
+            "at": {
+              "x": 1704,
+              "y": 1644,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "malioboro",
+            "walk": false,
+            "at": {
+              "x": 2580,
+              "y": 2808,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "merapi",
+            "walk": false,
+            "at": {
+              "x": 2076,
+              "y": 2808,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "kedatangan",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "pemandu",
+            "route": true
+          },
+          {
+            "id": "petugas",
+            "route": true
+          },
+          {
+            "id": "penari",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-2.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-3-1.webp": 200,
+        "tanah-3-0.webp": 200,
+        "tanah-3-2.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "group": "W2-N5",
+  "zone": "jogja-prambanan",
+  "viewports": {
+    "desktop": {
+      "actors": [
+        [
+          "jogja-penari",
+          null,
+          [
+            [
+              250,
+              2050
+            ],
+            [
+              500,
+              2050
+            ]
+          ]
+        ],
+        [
+          "jogja-penari",
+          "kerja",
+          [
+            [
+              300,
+              2050
+            ]
+          ]
+        ]
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "actors": [
+        [
+          "jogja-penari",
+          null,
+          [
+            [
+              250,
+              2050
+            ],
+            [
+              500,
+              2050
+            ]
+          ]
+        ],
+        [
+          "jogja-penari",
+          "kerja",
+          [
+            [
+              300,
+              2050
+            ]
+          ]
+        ]
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "actors": [
+        [
+          "jogja-penari",
+          null,
+          [
+            [
+              250,
+              2050
+            ],
+            [
+              500,
+              2050
+            ]
+          ]
+        ],
+        [
+          "jogja-penari",
+          "kerja",
+          [
+            [
+              300,
+              2050
+            ]
+          ]
+        ]
+      ],
+      "responses": {
+        "jogja-penari.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

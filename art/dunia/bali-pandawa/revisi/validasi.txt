@@ -1,0 +1,4 @@
+bali-pandawa: latar 2800x3000, 13 oklusi, 0 atas
+cek OK
+Zila lock intact: 63 files, default mode v2 (f06bdc2)
+Oklusi cocok dengan RGB master; approved:false; 3 viewport tanpa error.

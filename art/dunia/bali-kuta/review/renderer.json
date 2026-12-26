@@ -1,0 +1,367 @@
+{
+  "zone": "bali-kuta",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 25414,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1380,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 876,
+              "y": 828,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2280,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1272,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2064,
+              "y": 1488,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1764,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 25414,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1380,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 876,
+              "y": 828,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2280,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1272,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2064,
+              "y": 1488,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1764,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "tanah-0-0.webp": 200,
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 25414,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1380,
+              "y": 660,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 876,
+              "y": 828,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2280,
+              "y": 864,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1272,
+              "y": 1536,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2064,
+              "y": 1488,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1764,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1764,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

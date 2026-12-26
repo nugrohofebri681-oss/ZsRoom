@@ -1,0 +1,139 @@
+{
+  "ukuranDunia": [
+    3400,
+    3000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.45
+    },
+    {
+      "file": "c1r0.png",
+      "x": 932,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 5.169
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1864,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.492
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.615
+    },
+    {
+      "file": "c1r1.png",
+      "x": 932,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 5.168
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1864,
+      "y": 658,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.77
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.291
+    },
+    {
+      "file": "c1r2.png",
+      "x": 932,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.233
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1864,
+      "y": 1317,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.769
+    },
+    {
+      "file": "c0r3.png",
+      "x": 0,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.362
+    },
+    {
+      "file": "c1r3.png",
+      "x": 932,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.416
+    },
+    {
+      "file": "c2r3.png",
+      "x": 1864,
+      "y": 1976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detail": 3.446
+    }
+  ],
+  "sumber": {
+    "grass": {
+      "file": "exec-8987ff6a-cc6f-4459-a2cb-3e6034260f6c.png",
+      "sha256": "d8bdd72c32b3a714375ef36219b1364978667613a25217246f405b93c44f3fee"
+    },
+    "paving": {
+      "file": "exec-dfe0cea1-5141-46f9-9795-688d5e97b7c9.png",
+      "sha256": "d4d17c2f206b2ca252b2094ce4eea06236b0171e864a18bc014b08ffc9bf1817"
+    }
+  }
+}

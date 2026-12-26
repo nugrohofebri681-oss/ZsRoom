@@ -1,0 +1,2 @@
+andong: OK  sel [768, 448] pivot [384, 432] 2.5894736842105264 px/u, langkah 25 u/frame, pose ['parkir']
+Zila lock intact: 63 files, default mode v2 (f06bdc2)

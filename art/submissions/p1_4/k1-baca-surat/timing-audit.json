@@ -1,0 +1,319 @@
+{
+  "clips": {
+    "idle": {
+      "ms": [
+        1640,
+        130
+      ],
+      "ulang": true
+    },
+    "idle@dibuka": {
+      "ms": 900,
+      "ulang": true
+    },
+    "buka": {
+      "ms": [
+        240,
+        280,
+        300,
+        330,
+        420,
+        730
+      ],
+      "kunci": 4,
+      "ubah": 1170
+    },
+    "baca": {
+      "ms": [
+        310,
+        360,
+        360,
+        420,
+        390,
+        360,
+        450
+      ],
+      "kunci": 3,
+      "ubah": 1300
+    }
+  },
+  "frames": {
+    "idle-00.webp": {
+      "cropInGridCell": [
+        28,
+        7,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        46,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:0"
+    },
+    "idle-01.webp": {
+      "cropInGridCell": [
+        28,
+        7,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        46,
+        780,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:1"
+    },
+    "idle-dibuka-00.webp": {
+      "cropInGridCell": [
+        28,
+        10,
+        295,
+        298
+      ],
+      "renderBounds": [
+        178,
+        50,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:8"
+    },
+    "buka-00.webp": {
+      "cropInGridCell": [
+        28,
+        7,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        46,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:2"
+    },
+    "buka-01.webp": {
+      "cropInGridCell": [
+        29,
+        8,
+        296,
+        297
+      ],
+      "renderBounds": [
+        178,
+        48,
+        781,
+        702
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:3"
+    },
+    "buka-02.webp": {
+      "cropInGridCell": [
+        28,
+        8,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        48,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:4"
+    },
+    "buka-03.webp": {
+      "cropInGridCell": [
+        28,
+        8,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        48,
+        781,
+        702
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:5"
+    },
+    "buka-04.webp": {
+      "cropInGridCell": [
+        28,
+        8,
+        295,
+        297
+      ],
+      "renderBounds": [
+        178,
+        48,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:6"
+    },
+    "baca-00.webp": {
+      "cropInGridCell": [
+        28,
+        10,
+        295,
+        298
+      ],
+      "renderBounds": [
+        178,
+        50,
+        780,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:9"
+    },
+    "baca-01.webp": {
+      "cropInGridCell": [
+        28,
+        10,
+        295,
+        298
+      ],
+      "renderBounds": [
+        178,
+        50,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:10"
+    },
+    "baca-02.webp": {
+      "cropInGridCell": [
+        29,
+        10,
+        296,
+        298
+      ],
+      "renderBounds": [
+        178,
+        50,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:11"
+    },
+    "baca-03.webp": {
+      "cropInGridCell": [
+        28,
+        13,
+        295,
+        299
+      ],
+      "renderBounds": [
+        178,
+        54,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:12"
+    },
+    "baca-04.webp": {
+      "cropInGridCell": [
+        28,
+        11,
+        295,
+        299
+      ],
+      "renderBounds": [
+        178,
+        50,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:13"
+    },
+    "baca-05.webp": {
+      "cropInGridCell": [
+        28,
+        12,
+        295,
+        299
+      ],
+      "renderBounds": [
+        178,
+        53,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:14"
+    },
+    "baca-06.webp": {
+      "cropInGridCell": [
+        29,
+        12,
+        296,
+        299
+      ],
+      "renderBounds": [
+        178,
+        53,
+        781,
+        701
+      ],
+      "scale": 2.25862,
+      "sheet": "imagegen.png",
+      "sheetCell": "A:15"
+    }
+  },
+  "polish": {
+    "archived": {
+      "buka-05.webp": {
+        "cropInGridCell": [
+          29,
+          9,
+          296,
+          297
+        ],
+        "renderBounds": [
+          178,
+          50,
+          781,
+          700
+        ],
+        "scale": 2.25862,
+        "sheet": "imagegen.png",
+        "sheetCell": "A:7"
+      }
+    },
+    "originalArtworkPreserved": true
+  }
+}

@@ -59,7 +59,7 @@
   function freshDay(prev) {
     const day = today();
     return { day, mood: prev ? Math.round(prev.mood * 0.5 + 35) : 70, energy: prev ? Math.max(prev.energy, 75) : 80,
-      goals: pickGoals(day), done: {}, lamp: prev ? prev.lamp : true, celebrated: false };
+      goals: pickGoals(day), done: {}, lamp: prev ? prev.lamp : true, celebrated: false, sapa: false };
   }
   let S;
   try { S = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { S = null; }
@@ -283,6 +283,7 @@
     const t = $('zrToast'); t.innerHTML = html; t.classList.add('on');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
   }
+  let puasKe = 0;
   function event(id) {
     const eff = EFFECT[id];
     const now = performance.now();
@@ -296,6 +297,9 @@
       const n = S.goals.filter(x => S.done[x]).length;
       toast('♡ <b>' + GOALS[g][0] + '</b> · ' + n + '/3');
       if (n === 3 && !S.celebrated) { S.celebrated = true; S.mood = clamp(S.mood + 10, 0, 100); setTimeout(celebrate, 900); }
+      else if (n < 3) setTimeout(() => {                // after the activity's own line, if the room is quiet
+        if (currentMap === 'room' && !dialog && !vBusy() && !panelOpen() && !(say && say.until > performance.now())) sayLine(T().puas[puasKe++ % T().puas.length], 2600);
+      }, 3000);
     }
   }
 
@@ -328,8 +332,8 @@
     const want = line ? 'd:' + di + ':' + line : (say && now < say.until && !vBusy()) ? 's:' + say.text : '';
     if (want !== dialogShown) {
       dialogShown = want;
-      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: moodExpr(), size: 'xs', label: false }) });
-      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || moodExpr(), size: 'xs', label: false }) });
+      if (line) ZDialog.say({ speaker: 'Zila', text: line, face: ZUI.portrait({ expr: ZUI.exprDari(line, moodExpr()), size: 'xs', label: false }) });
+      else if (want) ZDialog.bark({ speaker: 'Zila', text: say.text, ms: say.until - now, face: ZUI.portrait({ expr: say.expr || ZUI.exprDari(say.text, moodExpr()), size: 'xs', label: false }) });
       else if (ZDialog.open) ZDialog.hide();
       deckIdle(true);
     }
@@ -482,7 +486,7 @@
   // ------------------------------------------------- room interactions
   // id -> handler. Small = bubble, important = activity sheet, special = moment.
   const MINE = {
-    window() { sayLine(pick(T().window[partOfDay()]), 2700, 'senang'); event('window'); },
+    window() { sayLine(pick(T().window[partOfDay()]), 2700); event('window'); },      // face: the line's own (ZILA_EKSPRESI)
     nightstand() {
       S.lamp = !S.lamp; dirty = true; cueShown = '';
       sayLine(S.lamp ? T().lampOn : T().lampOff, 2300);
@@ -499,7 +503,7 @@
         kicker: 'Rak buku', title: 'Mau baca apa?', expr: 'netral', line: T().bookPrompt,
         art: ZUI.crop(cleanBg, 205, 430, 150, 270, 300), tag: 'RAK · KOMIK & NOVEL',
         actions: [
-          { label: 'Baca komik', sub: B.comicSub, icon: 'journal', primary: true, fn: () => { closeAll(); sayLine(pick(T().book), 2700, 'senang'); event('book'); } },
+          { label: 'Baca komik', sub: B.comicSub, icon: 'journal', primary: true, fn: () => { closeAll(); sayLine(pick(T().book), 2700); event('book'); } },
           { label: 'Tulis jurnal', sub: B.journalSub, icon: 'pen', fn: () => { closeAll(); setTimeout(() => ZDesk.journal(), 30); } },
           { label: 'Rapihin rak', sub: B.tidySub, icon: 'sparkle', fn: () => { closeAll(); sayLine(T().tidy); } },
           { label: 'Nanti aja', icon: 'close', ghost: true, fn: closeAll },
@@ -560,6 +564,11 @@
       if (S.energy < 20 && !lowWarned && !dialog) { lowWarned = true; sayLine(T().tired, 3200); }
     }
     if (S.energy > 30) lowWarned = false;
+    // K1 "kamar hidup": the first quiet moment in the room on a new day, she says how the day starts for her
+    // (sleepy in the morning, surprised it is already noon...). Once per day; never over a conversation or popup.
+    if (S.sapa === false && !dialog && !vBusy() && !panelOpen() && !P.moving && performance.now() > 2500) {
+      S.sapa = true; dirty = true; sayLine(pick(T().bangun[partOfDay()]), 3400);
+    }
   };
 
   const cleanBg = new Image();

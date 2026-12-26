@@ -6,7 +6,7 @@
 const ZMixueToko = (() => {
   'use strict';
   if (typeof ZToko !== 'object' || typeof MIXUE_KATALOG !== 'object' || typeof MIXUE_ASET !== 'object') return null;
-  const aset = ZToko.Aset(MIXUE_ASET);
+  const aset = ZToko.Aset(MIXUE_ASET, { kondisi: typeof ZKONDISI === 'object' ? ZKONDISI.products : null, cupKosong: 'gelas-netral-opak' });
   const shop = ZToko.Katalog({ data: MIXUE_KATALOG, aset, id: 'mxShop', kicker: 'MIXUE · KASIR', ticketPrefix: 'A-', maxItems: 6 });
   const bawa = ZToko.Bawa({ aset });
   // table tops of the R2 painting (where products stand) and the base line of each table's occluder
@@ -26,6 +26,8 @@ const ZMixueToko = (() => {
           if (role === 'meja') return aset.draw(g, id, i.size, 'table', x, y, { level });
           const m = aset.meta(id, i.size, 'catalog'), im = aset.img(id, i.size, 'catalog'); if (!m || !im) return false;
           if (p.form === 'cone' && level <= 0.001) return true;
+          const kk = aset.kondisiImg(id, 'catalog', level, i.size);  // Codex stage art (P-E / M1) where it exists, per size
+          if (kk) { g.drawImage(kk.im, x, y, size, size); return true; }
           g.drawImage(aset.levelCanvas(m, im, p.form, level), x, y, size, size); return true;
         },
         bbox(i) { const m = aset.meta(id, i.size, 'catalog'); return m ? m.bbox.map(v => v / m.w) : null; },

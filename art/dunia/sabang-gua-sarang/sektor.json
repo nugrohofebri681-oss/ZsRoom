@@ -1,0 +1,502 @@
+{
+  "ukuranDunia": [
+    2600,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.408,
+      "source": {
+        "file": "sabang-gua-sarang-c0r0.png",
+        "original": "exec-ddcdcff3-48ff-403d-82ff-9709f25dc5f8.png",
+        "sha256": "745186ca80a72d70aa723a5c0cffd478c6e0454973c54278c28f0ff1bda8e4d1"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1064,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.184,
+      "source": {
+        "file": "sabang-gua-sarang-c1r0.png",
+        "original": "exec-9f503ae7-5b09-4217-8d59-e07310ed88b5.png",
+        "sha256": "19b0d464201505789dd917ccf9891a2dd19689031c8c2e15b31f63250336e490"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.082,
+      "source": {
+        "file": "sabang-gua-sarang-c0r1.png",
+        "original": "exec-ff31b024-63ed-4dfd-9b3e-91c7a3732572.png",
+        "sha256": "9bb58aa4adfdd124e8cb22b142fe4d434e84346d951acff5c924c0e8ec8b5fef"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1064,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.731,
+      "source": {
+        "file": "sabang-gua-sarang-c1r1.png",
+        "original": "exec-15c2caef-ed24-4fe8-9c88-6ef6a7a27c66.png",
+        "sha256": "763fa6371dae8ee8014ad3cf0e863641854630d206e012a850ce24168045d841"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 7.109,
+      "source": {
+        "file": "sabang-gua-sarang-c0r2.png",
+        "original": "exec-230204a8-3c89-41d8-8d68-6d97adf35cee.png",
+        "sha256": "285088fe7de5c37ce42de03f02bedc2423d212b766c45c2724358c729b0da1b8"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1064,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 6.534,
+      "source": {
+        "file": "sabang-gua-sarang-c1r2.png",
+        "original": "exec-c12738cd-276d-4ec6-b1f2-0228cafc7223.png",
+        "sha256": "fcb505bdb253f50c5989dcdbcf60c30a8377f91e2682c7ec39354e0c21062488"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        1064,
+        0
+      ],
+      "overlap": 472,
+      "meanRGB": 65.62,
+      "p90RGB": 141.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1064,
+        488
+      ],
+      "overlap": 472,
+      "meanRGB": 45.97,
+      "p90RGB": 98.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1064,
+        976
+      ],
+      "overlap": 472,
+      "meanRGB": 51.16,
+      "p90RGB": 108.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 52.55,
+      "p90RGB": 120.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 55.5,
+      "p90RGB": 128.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "sabang-gua-sarang-public-deck.png",
+      "original": "exec-9f86d9e8-ddca-4230-b7a6-84814308898c.png",
+      "sha256": "abe77dce3678b64e7f9ff19ff198b1eb48415579cd5dd7f3e9022bf1cba52381",
+      "patch": {
+        "art": "sabang-gua-sarang-public-deck",
+        "at": [
+          460,
+          415
+        ],
+        "mask": [
+          [
+            499,
+            35
+          ],
+          [
+            669,
+            27
+          ],
+          [
+            937,
+            31
+          ],
+          [
+            1103,
+            54
+          ],
+          [
+            1162,
+            121
+          ],
+          [
+            1237,
+            168
+          ],
+          [
+            1352,
+            154
+          ],
+          [
+            1460,
+            165
+          ],
+          [
+            1535,
+            181
+          ],
+          [
+            1535,
+            891
+          ],
+          [
+            1437,
+            887
+          ],
+          [
+            1290,
+            895
+          ],
+          [
+            1190,
+            878
+          ],
+          [
+            1109,
+            878
+          ],
+          [
+            1016,
+            893
+          ],
+          [
+            943,
+            918
+          ],
+          [
+            901,
+            946
+          ],
+          [
+            702,
+            946
+          ],
+          [
+            638,
+            927
+          ],
+          [
+            544,
+            890
+          ],
+          [
+            368,
+            882
+          ],
+          [
+            213,
+            861
+          ],
+          [
+            23,
+            843
+          ],
+          [
+            0,
+            731
+          ],
+          [
+            109,
+            619
+          ],
+          [
+            169,
+            512
+          ],
+          [
+            181,
+            462
+          ],
+          [
+            201,
+            363
+          ],
+          [
+            124,
+            286
+          ],
+          [
+            107,
+            234
+          ],
+          [
+            150,
+            174
+          ],
+          [
+            341,
+            114
+          ],
+          [
+            480,
+            91
+          ]
+        ],
+        "edge": 9
+      }
+    },
+    {
+      "file": "sabang-gua-sarang-deck-east.png",
+      "original": "exec-c16a6f1f-0ff9-4bbb-a194-61969f8b949d.png",
+      "sha256": "208417eac983492164f550f935365e8403e284e9ac52d8ad1129dd456ba6e4d7",
+      "patch": {
+        "art": "sabang-gua-sarang-deck-east",
+        "at": [
+          1064,
+          415
+        ],
+        "mask": [
+          [
+            527,
+            83
+          ],
+          [
+            692,
+            77
+          ],
+          [
+            814,
+            77
+          ],
+          [
+            960,
+            68
+          ],
+          [
+            1160,
+            59
+          ],
+          [
+            1291,
+            64
+          ],
+          [
+            1421,
+            47
+          ],
+          [
+            1535,
+            18
+          ],
+          [
+            1535,
+            1023
+          ],
+          [
+            1324,
+            1023
+          ],
+          [
+            1231,
+            1007
+          ],
+          [
+            1112,
+            1010
+          ],
+          [
+            997,
+            1007
+          ],
+          [
+            911,
+            1014
+          ],
+          [
+            796,
+            1015
+          ],
+          [
+            699,
+            1007
+          ],
+          [
+            625,
+            965
+          ],
+          [
+            542,
+            947
+          ],
+          [
+            500,
+            902
+          ],
+          [
+            522,
+            826
+          ],
+          [
+            515,
+            730
+          ],
+          [
+            514,
+            636
+          ],
+          [
+            507,
+            546
+          ],
+          [
+            521,
+            465
+          ],
+          [
+            506,
+            373
+          ],
+          [
+            501,
+            288
+          ],
+          [
+            534,
+            216
+          ],
+          [
+            523,
+            155
+          ]
+        ],
+        "edge": 9
+      }
+    },
+    {
+      "file": "sabang-gua-sarang-west-path.png",
+      "original": "exec-a296aa90-3f1a-459c-8ba6-5ebe84073b4c.png",
+      "sha256": "d62d4474e82bd45ee2340c4fd588acddafd59d8f89a8e105c360b4f58bf63499",
+      "patch": {
+        "art": "sabang-gua-sarang-west-path",
+        "at": [
+          0,
+          976
+        ],
+        "mask": [
+          [
+            0,
+            545
+          ],
+          [
+            159,
+            485
+          ],
+          [
+            286,
+            520
+          ],
+          [
+            437,
+            535
+          ],
+          [
+            546,
+            573
+          ],
+          [
+            554,
+            612
+          ],
+          [
+            526,
+            650
+          ],
+          [
+            531,
+            694
+          ],
+          [
+            523,
+            751
+          ],
+          [
+            530,
+            801
+          ],
+          [
+            582,
+            857
+          ],
+          [
+            577,
+            912
+          ],
+          [
+            531,
+            957
+          ],
+          [
+            500,
+            1023
+          ],
+          [
+            0,
+            1023
+          ]
+        ],
+        "edge": 8
+      }
+    }
+  ]
+}

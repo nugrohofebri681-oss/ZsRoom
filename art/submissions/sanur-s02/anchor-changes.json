@@ -1,0 +1,260 @@
+{
+  "status": "Artwork proposal for Claude, with gameplay geometry unchanged by this submission.",
+  "props": {
+    "lampu-kanan": {
+      "pocXYWHFoot": null,
+      "artXYWHFoot": [
+        1184,
+        423,
+        52,
+        122,
+        545
+      ]
+    },
+    "taman": {
+      "pocXYWHFoot": [
+        1248,
+        404,
+        298,
+        120,
+        524
+      ],
+      "artXYWHFoot": [
+        1248,
+        428,
+        288,
+        132,
+        560
+      ]
+    },
+    "pagar-kiri": {
+      "pocXYWHFoot": null,
+      "artXYWHFoot": [
+        238,
+        477,
+        146,
+        45,
+        522
+      ]
+    },
+    "alas-layangan": {
+      "pocXYWHFoot": null,
+      "artXYWHFoot": [
+        722,
+        634,
+        92,
+        55,
+        689
+      ]
+    },
+    "semak-kiri": {
+      "pocXYWHFoot": null,
+      "artXYWHFoot": [
+        0,
+        884,
+        330,
+        140,
+        1024
+      ]
+    },
+    "semak-kanan": {
+      "pocXYWHFoot": null,
+      "artXYWHFoot": [
+        1206,
+        884,
+        330,
+        140,
+        1024
+      ]
+    }
+  },
+  "reviewNotes": {
+    "taman": "Shift base onto dry sand. POC frame extended 10 pixels beyond board. Review existing garden collider against 288 px frame and new base.",
+    "lampu-kanan": "Optional new collision test at the foot only. The lamp flanks the garden with floor contact at y545.",
+    "pagar-kiri": "Review whether a small shoreline collider is needed. Keep routes to left and right open.",
+    "alas-layangan": "Ground decal only. The existing kite hotspot stays (768,700).",
+    "semak-kiri": "Foreground export follows the lower-left POC solid. Review both legacy shrub solids under art.",
+    "semak-kanan": "Visual top starts at y884. Existing solids already start at y896 on the right."
+  },
+  "pocNorthWalkBoundary": [
+    [
+      0,
+      452
+    ],
+    [
+      64,
+      455
+    ],
+    [
+      128,
+      461
+    ],
+    [
+      192,
+      454
+    ],
+    [
+      256,
+      460
+    ],
+    [
+      320,
+      466
+    ],
+    [
+      384,
+      467
+    ],
+    [
+      448,
+      464
+    ],
+    [
+      512,
+      455
+    ],
+    [
+      576,
+      462
+    ],
+    [
+      640,
+      459
+    ],
+    [
+      704,
+      457
+    ],
+    [
+      768,
+      446
+    ],
+    [
+      832,
+      444
+    ],
+    [
+      896,
+      447
+    ],
+    [
+      960,
+      442
+    ],
+    [
+      1024,
+      439
+    ],
+    [
+      1088,
+      428
+    ],
+    [
+      1152,
+      436
+    ],
+    [
+      1216,
+      436
+    ],
+    [
+      1280,
+      436
+    ],
+    [
+      1344,
+      431
+    ],
+    [
+      1408,
+      431
+    ],
+    [
+      1472,
+      444
+    ],
+    [
+      1536,
+      444
+    ]
+  ],
+  "proposedDrySandReviewBoundary": [
+    [
+      0,
+      558
+    ],
+    [
+      128,
+      522
+    ],
+    [
+      256,
+      482
+    ],
+    [
+      512,
+      508
+    ],
+    [
+      768,
+      535
+    ],
+    [
+      1024,
+      553
+    ],
+    [
+      1280,
+      557
+    ],
+    [
+      1536,
+      565
+    ]
+  ],
+  "hotspotsRetained": [
+    {
+      "id": "kite",
+      "x": 768,
+      "y": 700,
+      "label": "Terbangkan layangan"
+    },
+    {
+      "id": "warung",
+      "x": 190,
+      "y": 640,
+      "label": "Warung layangan"
+    },
+    {
+      "id": "aside",
+      "x": 1150,
+      "y": 790,
+      "label": "Sebentar berdua"
+    },
+    {
+      "id": "boat",
+      "x": 1190,
+      "y": 960,
+      "label": "Lihat jukung"
+    },
+    {
+      "id": "ubud",
+      "x": 1460,
+      "y": 600,
+      "label": "Ubud \u2192"
+    },
+    {
+      "id": "uluwatu",
+      "x": 70,
+      "y": 700,
+      "label": "\u2190 Uluwatu"
+    }
+  ],
+  "unchangedShoreBoat": [
+    1040,
+    808,
+    312,
+    132,
+    940
+  ]
+}

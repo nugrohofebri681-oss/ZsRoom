@@ -1,0 +1,1 @@
+49 PNG files: validated alpha, canvas margins, and fixed registered anchors

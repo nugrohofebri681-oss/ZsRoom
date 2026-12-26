@@ -1,0 +1,62 @@
+[
+  {
+    "name": "desktop",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 1500,
+    "before": 0,
+    "after": 1,
+    "at": 1598,
+    "heartAt": 1598,
+    "seen": [
+      "oles-00.webp",
+      "oles-01.webp",
+      "oles-02.webp",
+      "oles-03.webp",
+      "oles-04.webp",
+      "oles-05.webp",
+      "oles-06.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-portrait",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 1500,
+    "before": 0,
+    "after": 1,
+    "at": 1520,
+    "heartAt": 1520,
+    "seen": [
+      "oles-00.webp",
+      "oles-01.webp",
+      "oles-02.webp",
+      "oles-03.webp",
+      "oles-04.webp",
+      "oles-05.webp",
+      "oles-06.webp"
+    ],
+    "errors": []
+  },
+  {
+    "name": "android-landscape",
+    "assetHttp200": 9,
+    "renderer": "ZAdegan Oyen shell",
+    "cueMs": 1500,
+    "before": 0,
+    "after": 1,
+    "at": 1509,
+    "heartAt": 1509,
+    "seen": [
+      "oles-00.webp",
+      "oles-01.webp",
+      "oles-02.webp",
+      "oles-03.webp",
+      "oles-04.webp",
+      "oles-05.webp",
+      "oles-06.webp"
+    ],
+    "errors": []
+  }
+]

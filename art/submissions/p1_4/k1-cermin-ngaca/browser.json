@@ -1,0 +1,92 @@
+[
+  {
+    "device": "desktop",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ngaca",
+        "seen": [
+          "ngaca-00.webp",
+          "ngaca-01.webp",
+          "ngaca-02.webp",
+          "ngaca-03.webp",
+          "ngaca-04.webp",
+          "ngaca-05.webp",
+          "ngaca-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      315,
+      181.5,
+      965,
+      618.5
+    ]
+  },
+  {
+    "device": "android-portrait",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ngaca",
+        "seen": [
+          "ngaca-00.webp",
+          "ngaca-01.webp",
+          "ngaca-02.webp",
+          "ngaca-03.webp",
+          "ngaca-04.webp",
+          "ngaca-05.webp",
+          "ngaca-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      18,
+      203.5,
+      342,
+      596.5
+    ]
+  },
+  {
+    "device": "android-landscape",
+    "assets": 9,
+    "actualShell": "ZAdegan #lBubble",
+    "fixture": true,
+    "log": [
+      {
+        "clip": "ngaca",
+        "seen": [
+          "ngaca-00.webp",
+          "ngaca-01.webp",
+          "ngaca-02.webp",
+          "ngaca-03.webp",
+          "ngaca-04.webp",
+          "ngaca-05.webp",
+          "ngaca-06.webp"
+        ],
+        "cue": null,
+        "observedCue": null,
+        "ending": "idle-00.webp"
+      }
+    ],
+    "fallback": null,
+    "bounds": [
+      40,
+      39.078125,
+      760,
+      320.921875
+    ]
+  }
+]

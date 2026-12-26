@@ -1,0 +1,13 @@
+{
+ "basis":"0aaa72c",
+ "status":"usulan penelusuran Claude",
+ "loopAtas":{"rentangX":[460,1930],"pusatRailsY":[426,897],"sumbuTanggaX":[510,1148,1883]},
+ "jalanPusatKeTerasSelatan":[[1120,1740],[1062,1660],[1107,1550],[1180,1450],[1285,1347],[1325,1245],[1283,1160],[1140,1093],[1088,1027],[1120,928]],
+ "lokasi":[
+ {"id":"pandang","depan":[1650,1690]},
+ {"id":"warung","depan":[550,1645]},
+ {"id":"ayunan","depan":[1815,1576]},
+ {"id":"gubuk","depan":[1408,900]},
+ {"id":"pematang","depan":[568,447]}],
+ "tetap":["exit balik ke Ubud","teras basah di luar collision berjalan","ayunan hanya dilihat"]
+}

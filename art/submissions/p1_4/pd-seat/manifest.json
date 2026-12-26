@@ -1,0 +1,69 @@
+{
+  "status": "review",
+  "approved": false,
+  "outfit": "original",
+  "canvas": [
+    256,
+    272
+  ],
+  "pixelsPerWorldUnit": 2.5894736842105264,
+  "standReferenceWorldHeight": 95,
+  "coordinates": "sprite pixels from top-left. Hip points and occlusion line are proposals for #99.",
+  "directions": {
+    "up": {
+      "hip": [
+        128,
+        169
+      ],
+      "hands": [
+        [
+          87,
+          166
+        ],
+        [
+          169,
+          166
+        ]
+      ],
+      "tableOcclusionY": 170,
+      "hiddenHands": true,
+      "file": "up.png",
+      "bbox": [
+        68,
+        24,
+        187,
+        201
+      ],
+      "placedHeightWorld": 68.35,
+      "handEvidence": "estimated under hair / forward of torso"
+    },
+    "down": {
+      "hip": [
+        128,
+        181
+      ],
+      "hands": [
+        [
+          111,
+          156
+        ],
+        [
+          145,
+          156
+        ]
+      ],
+      "tableOcclusionY": 189,
+      "hiddenHands": false,
+      "file": "down.png",
+      "bbox": [
+        62,
+        24,
+        194,
+        244
+      ],
+      "placedHeightWorld": 84.96,
+      "handEvidence": "painted in lap, registration candidate"
+    }
+  },
+  "preview": "Static composites only"
+}

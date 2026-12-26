@@ -1,0 +1,458 @@
+{
+ "zona": "jogja-borobudur",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 3000,
+  "h": 2400
+ },
+ "kanvasLatar": {
+  "w": 3000,
+  "h": 2400,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/jogja-borobudur/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/jogja-borobudur-zila-1u1px.png",
+  "posisiReferensi": [
+   1500,
+   2100
+  ]
+ },
+ "walk": [
+  [
+   100,
+   820,
+   2800,
+   370
+  ],
+  [
+   740,
+   1190,
+   2160,
+   230
+  ],
+  [
+   100,
+   1190,
+   30,
+   230
+  ],
+  [
+   100,
+   1420,
+   1965,
+   480
+  ],
+  [
+   2065,
+   1695,
+   835,
+   205
+  ],
+  [
+   100,
+   1900,
+   2800,
+   420
+  ]
+ ],
+ "lajur": [],
+ "solids": [
+  [
+   100,
+   865,
+   340,
+   190
+  ],
+  [
+   2700,
+   865,
+   200,
+   200
+  ],
+  [
+   1100,
+   940,
+   160,
+   118
+  ],
+  [
+   1650,
+   940,
+   155,
+   128
+  ],
+  [
+   1230,
+   1075,
+   80,
+   75
+  ],
+  [
+   820,
+   910,
+   190,
+   90
+  ],
+  [
+   860,
+   1300,
+   300,
+   110
+  ],
+  [
+   2660,
+   1100,
+   240,
+   120
+  ],
+  [
+   1885,
+   1330,
+   200,
+   90
+  ],
+  [
+   2065,
+   1330,
+   835,
+   365
+  ],
+  [
+   100,
+   1960,
+   120,
+   360
+  ]
+ ],
+ "props": [
+  {
+   "id": "candi-borobudur-dilihat-dari-taman",
+   "label": "Candi Borobudur (dilihat dari taman)",
+   "jejak": [
+    900,
+    100,
+    1200,
+    680
+   ],
+   "base": 780,
+   "tinggiBlockout": 400,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-taman",
+   "label": "Pagar taman",
+   "jejak": [
+    100,
+    805,
+    2800,
+    60
+   ],
+   "base": 865,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pagar-taman-gerbang-tengah",
+   "label": "Pagar taman (gerbang tengah)",
+   "jejak": [
+    1180,
+    805,
+    660,
+    135
+   ],
+   "base": 940,
+   "tinggiBlockout": 40,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "museum-karmawibhangga",
+   "label": "Museum Karmawibhangga",
+   "jejak": [
+    130,
+    1420,
+    610,
+    314
+   ],
+   "base": 1734,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "rumah-jaga-kecil",
+   "label": "Rumah jaga kecil",
+   "jejak": [
+    1885,
+    1450,
+    180,
+    370
+   ],
+   "base": 1820,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pot-tanaman",
+   "label": "Pot tanaman",
+   "jejak": [
+    2325,
+    1790,
+    45,
+    40
+   ],
+   "base": 1830,
+   "tinggiBlockout": 50,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-1",
+   "label": "Kios suvenir",
+   "jejak": [
+    2075,
+    1695,
+    255,
+    185
+   ],
+   "base": 1880,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "kios-suvenir-2",
+   "label": "Kios suvenir",
+   "jejak": [
+    2655,
+    1695,
+    245,
+    181
+   ],
+   "base": 1876,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    180,
+    1030,
+    60,
+    30
+   ],
+   "base": 1060,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2820,
+    1035,
+    60,
+    30
+   ],
+   "base": 1065,
+   "tinggiBlockout": 300,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "candi",
+   "nama": "Pandang Candi Borobudur",
+   "verb": "Lihat",
+   "rect": [
+    1200,
+    942,
+    600,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "museum",
+   "nama": "Museum Karmawibhangga",
+   "verb": "Lihat",
+   "rect": [
+    320,
+    1740,
+    260,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "suvenir",
+   "nama": "Lorong suvenir",
+   "verb": "Mampir",
+   "rect": [
+    2350,
+    1840,
+    280,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bodhi",
+   "nama": "Pohon bodhi",
+   "verb": "Lihat",
+   "rect": [
+    110,
+    1080,
+    260,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "foto",
+   "nama": "Titik foto taman",
+   "verb": "Foto",
+   "rect": [
+    2300,
+    900,
+    400,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "malioboro",
+   "nama": "Pulang ke Malioboro",
+   "rect": [
+    1300,
+    2260,
+    400,
+    60
+   ],
+   "ke": "jogja-malioboro",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "parkir": {
+   "x": 1500,
+   "y": 2100,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "pemandu",
+   "nama": "Mas Arif (pemandu)",
+   "rute": [
+    [
+     800,
+     1240
+    ],
+    [
+     2300,
+     1240
+    ]
+   ],
+   "kecepatan": 26,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "pedagang",
+   "nama": "Bu Narti (suvenir)",
+   "rute": [
+    [
+     2390,
+     1740
+    ],
+    [
+     2600,
+     1740
+    ]
+   ],
+   "kecepatan": 20,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "candi-borobudur-dilihat-dari-taman",
+    "base": 780
+   },
+   {
+    "id": "museum-karmawibhangga",
+    "base": 1734
+   },
+   {
+    "id": "rumah-jaga-kecil",
+    "base": 1820
+   },
+   {
+    "id": "pot-tanaman",
+    "base": 1830
+   },
+   {
+    "id": "kios-suvenir-1",
+    "base": 1880
+   },
+   {
+    "id": "kios-suvenir-2",
+    "base": 1876
+   },
+   {
+    "id": "pohon-1",
+    "base": 1060
+   },
+   {
+    "id": "pohon-2",
+    "base": 1065
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/jogja-borobudur/latar.png",
+  "art/dunia/jogja-borobudur/oklusi/<id>.png",
+  "art/dunia/jogja-borobudur/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/jogja-borobudur/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

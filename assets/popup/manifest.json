@@ -1,5 +1,1736 @@
 {
- "note": "Close-up popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §3). Empty until the first delivery: every scene plays its stand-in. approved stays false until the owner reviews.",
- "approved": false,
- "scenes": {}
+  "note": "Popup art from Codex (docs/p1_4/CODEX_KONTRAK_P1_4.md §0: whole frames per clip, played by inti/adegan.js in the Oyen popup). Scenes stay 'review' until Claude's visual review; approved stays false until the owner reviews.",
+  "approved": false,
+  "scenes": {
+    "bromo-teh-manis": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 170,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex Sprint 2 B1 / Teh manis di kedai Bu Rini, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            190,
+            170,
+            340,
+            300,
+            360
+          ],
+          "kunci": 2,
+          "ubah": 700
+        }
+      },
+      "outfits": {
+        "bromo-maroon": {
+          "dir": "assets/popup/bromo-teh-manis/bromo-maroon/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp"
+            ]
+          }
+        }
+      }
+    },
+    "minum-sedotan-gelas": {
+      "status": "review",
+      "issue": 116,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "Master P01A R1/R2, gelas tall netral opak ImageGen yang diregistrasi pada ilustrasi; cel kedip khusus idle. Codex PR #121 (commit 2b438f4), diintegrasikan sebagai scene P-A1 issue #116. Arsip: R1 PR #113, R2 PR #114, salinan runtime R2 lama di art/arsip/p1_4/p01a-r2-tall-l/ (tidak dimuat game).",
+      "produk": "Satu gelas netral opak untuk SEMUA minuman sedotan (form tall dan shake, ukuran M dan L). Nama, ukuran, jumlah dan sisa dari inventory (engine), bukan dari gambar.",
+      "klip": {
+        "idle": {
+          "ms": [
+            2350,
+            105
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            88,
+            87,
+            88,
+            87,
+            88,
+            87,
+            123,
+            123,
+            123,
+            123,
+            123,
+            123,
+            124,
+            123,
+            98,
+            98,
+            99,
+            98,
+            98,
+            99
+          ]
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/minum-sedotan-gelas/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp",
+              "minum-05.webp",
+              "minum-06.webp",
+              "minum-07.webp",
+              "minum-08.webp",
+              "minum-09.webp",
+              "minum-10.webp",
+              "minum-11.webp",
+              "minum-12.webp",
+              "minum-13.webp",
+              "minum-14.webp",
+              "minum-15.webp",
+              "minum-16.webp",
+              "minum-17.webp",
+              "minum-18.webp",
+              "minum-19.webp"
+            ]
+          }
+        }
+      }
+    },
+    "makan-sendok-sundae": {
+      "status": "review",
+      "issue": 116,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pa3-sundae",
+      "klip": {
+        "idle": {
+          "ms": 700,
+          "ulang": true
+        },
+        "idle@penuh": {
+          "ms": [
+            2200,
+            120
+          ],
+          "ulang": true
+        },
+        "idle@sebagian": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@hampir": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@habis": {
+          "ms": 900,
+          "ulang": true
+        },
+        "suap@penuh": {
+          "ms": [
+            170,
+            210,
+            210,
+            210,
+            290,
+            185,
+            175,
+            250
+          ],
+          "kunci": 4
+        },
+        "suap@sebagian": {
+          "ms": [
+            170,
+            210,
+            210,
+            210,
+            290,
+            185,
+            175,
+            250
+          ],
+          "kunci": 4
+        },
+        "suap@hampir": {
+          "ms": [
+            170,
+            210,
+            210,
+            210,
+            290,
+            185,
+            175,
+            250
+          ],
+          "kunci": 4
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/makan-sendok-sundae/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp"
+            ],
+            "idle@penuh": [
+              "idle-00.webp",
+              "idle-penuh-01.webp"
+            ],
+            "idle@sebagian": [
+              "idle-sebagian-00.webp",
+              "idle-sebagian-00.webp"
+            ],
+            "idle@hampir": [
+              "idle-hampir-00.webp",
+              "idle-hampir-00.webp"
+            ],
+            "idle@habis": [
+              "idle-habis-00.webp",
+              "idle-habis-00.webp"
+            ],
+            "suap@penuh": [
+              "suap-penuh-00.webp",
+              "suap-penuh-01.webp",
+              "suap-penuh-02.webp",
+              "suap-penuh-03.webp",
+              "suap-penuh-04.webp",
+              "suap-penuh-05.webp",
+              "suap-penuh-06.webp",
+              "idle-sebagian-00.webp"
+            ],
+            "suap@sebagian": [
+              "suap-sebagian-00.webp",
+              "suap-sebagian-01.webp",
+              "suap-sebagian-02.webp",
+              "suap-sebagian-03.webp",
+              "suap-sebagian-04.webp",
+              "suap-penuh-05.webp",
+              "suap-penuh-06.webp",
+              "suap-sebagian-07.webp"
+            ],
+            "suap@hampir": [
+              "suap-hampir-00.webp",
+              "suap-hampir-01.webp",
+              "suap-hampir-02.webp",
+              "suap-hampir-03.webp",
+              "suap-hampir-04.webp",
+              "suap-hampir-05.webp",
+              "suap-hampir-06.webp",
+              "idle-habis-00.webp"
+            ]
+          }
+        }
+      }
+    },
+    "kucing-camilan": {
+      "status": "review",
+      "issue": 118,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pc1-oyen",
+      "klip": {
+        "idle": {
+          "ms": [
+            1700,
+            130
+          ],
+          "ulang": true
+        },
+        "kasih": {
+          "ms": [
+            230,
+            245,
+            300,
+            300,
+            380,
+            375,
+            570
+          ],
+          "kunci": 3,
+          "ubah": 920
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/kucing-camilan/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "kasih": [
+              "kasih-00.webp",
+              "kasih-01.webp",
+              "kasih-02.webp",
+              "kasih-03.webp",
+              "kasih-04.webp",
+              "kasih-05.webp",
+              "kasih-06.webp"
+            ]
+          }
+        }
+      }
+    },
+    "makeup-lipstik": {
+      "status": "review",
+      "issue": 117,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pb-lipstik",
+      "klip": {
+        "idle": {
+          "ms": [
+            1700,
+            130
+          ],
+          "ulang": true
+        },
+        "oles": {
+          "ms": [
+            220,
+            230,
+            290,
+            380,
+            375,
+            325,
+            480
+          ],
+          "kunci": 5,
+          "ubah": 1500
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/makeup-lipstik/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "oles": [
+              "oles-00.webp",
+              "oles-01.webp",
+              "oles-02.webp",
+              "oles-03.webp",
+              "oles-04.webp",
+              "oles-05.webp",
+              "oles-06.webp"
+            ]
+          }
+        }
+      }
+    },
+    "buka-kado": {
+      "status": "review",
+      "issue": 118,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pc2-kado",
+      "klip": {
+        "idle": {
+          "ms": 900,
+          "ulang": true
+        },
+        "buka": {
+          "ms": [
+            270,
+            270,
+            300,
+            330,
+            330,
+            420,
+            300,
+            380
+          ],
+          "kunci": 5,
+          "ubah": 1500
+        },
+        "idle@dibuka": {
+          "ms": 900,
+          "ulang": true
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/buka-kado/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp"
+            ],
+            "buka": [
+              "buka-00.webp",
+              "buka-01.webp",
+              "buka-02.webp",
+              "buka-03.webp",
+              "buka-04.webp",
+              "buka-05.webp",
+              "buka-06.webp",
+              "buka-07.webp"
+            ],
+            "idle@dibuka": [
+              "buka-07.webp"
+            ]
+          }
+        }
+      },
+      "catatan": "idle@dibuka memakai ulang frame akhir buka-07 (scene config, tanpa art baru)"
+    },
+    "bunga-cium": {
+      "status": "review",
+      "issue": 118,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/pc3-buket",
+      "klip": {
+        "idle": {
+          "ms": [
+            1700,
+            130
+          ],
+          "ulang": true
+        },
+        "cium": {
+          "ms": [
+            240,
+            290,
+            400,
+            430,
+            300,
+            340
+          ],
+          "kunci": 2,
+          "ubah": 650
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/bunga-cium/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "cium": [
+              "cium-00.webp",
+              "cium-01.webp",
+              "cium-02.webp",
+              "cium-03.webp",
+              "cium-04.webp",
+              "cium-05.webp"
+            ]
+          }
+        }
+      }
+    },
+    "makan-cone": {
+      "status": "review",
+      "issue": 116,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen dan master P01B. Policy R: cel gigitan penuh/sebagian, ngilu dan gigit terakhir. Review art ada di art/submissions/p1_4/pa2-cone.",
+      "klip": {
+        "idle": {
+          "ms": 700,
+          "ulang": true
+        },
+        "idle@penuh": {
+          "ms": [
+            2200,
+            120
+          ],
+          "ulang": true
+        },
+        "idle@sebagian": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@hampir": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@habis": {
+          "ms": 900,
+          "ulang": true
+        },
+        "gigit@penuh": {
+          "ms": [
+            180,
+            220,
+            230,
+            235,
+            320,
+            175,
+            150,
+            290
+          ],
+          "kunci": 4
+        },
+        "gigit@sebagian": {
+          "ms": [
+            180,
+            220,
+            230,
+            235,
+            320,
+            175,
+            150,
+            290
+          ],
+          "kunci": 4
+        },
+        "gigit@hampir": {
+          "ms": [
+            180,
+            220,
+            230,
+            235,
+            320,
+            175,
+            150,
+            290
+          ],
+          "kunci": 4
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/makan-cone/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp"
+            ],
+            "idle@penuh": [
+              "idle-00.webp",
+              "idle-penuh-01.webp"
+            ],
+            "idle@sebagian": [
+              "idle-sebagian-00.webp",
+              "idle-sebagian-00.webp"
+            ],
+            "idle@hampir": [
+              "idle-hampir-00.webp",
+              "idle-hampir-00.webp"
+            ],
+            "idle@habis": [
+              "idle-habis-00.webp",
+              "idle-habis-00.webp"
+            ],
+            "gigit@penuh": [
+              "gigit-penuh-00.webp",
+              "gigit-penuh-01.webp",
+              "gigit-penuh-02.webp",
+              "gigit-penuh-03.webp",
+              "gigit-penuh-04.webp",
+              "gigit-penuh-05.webp",
+              "gigit-penuh-06.webp",
+              "idle-sebagian-00.webp"
+            ],
+            "gigit@sebagian": [
+              "gigit-sebagian-00.webp",
+              "gigit-sebagian-01.webp",
+              "gigit-sebagian-02.webp",
+              "gigit-sebagian-03.webp",
+              "gigit-sebagian-04.webp",
+              "gigit-sebagian-05.webp",
+              "gigit-sebagian-06.webp",
+              "gigit-sebagian-07.webp"
+            ],
+            "gigit@hampir": [
+              "gigit-hampir-00.webp",
+              "gigit-hampir-01.webp",
+              "gigit-hampir-02.webp",
+              "gigit-hampir-03.webp",
+              "gigit-hampir-04.webp",
+              "gigit-hampir-05.webp",
+              "gigit-hampir-06.webp",
+              "idle-habis-00.webp"
+            ]
+          }
+        }
+      }
+    },
+    "oyen-elus": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-oyen-elus",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "elus": {
+          "ms": [
+            190,
+            260,
+            330,
+            330,
+            250,
+            390,
+            400
+          ],
+          "kunci": 2
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/oyen-elus/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "elus": [
+              "elus-00.webp",
+              "elus-01.webp",
+              "elus-02.webp",
+              "elus-03.webp",
+              "elus-04.webp",
+              "elus-05.webp",
+              "elus-06.webp"
+            ]
+          }
+        },
+        "blue": {
+          "dir": "assets/popup/oyen-elus/blue/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "elus": [
+              "elus-00.webp",
+              "elus-01.webp",
+              "elus-02.webp",
+              "elus-03.webp",
+              "elus-04.webp",
+              "elus-05.webp",
+              "elus-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "oyen-main": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-oyen-main",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "main": {
+          "ms": [
+            210,
+            270,
+            260,
+            320,
+            310,
+            390,
+            360
+          ],
+          "kunci": 3
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/oyen-main/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "main": [
+              "main-00.webp",
+              "main-01.webp",
+              "main-02.webp",
+              "main-03.webp",
+              "main-04.webp",
+              "main-05.webp",
+              "main-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "kasur-tidur": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-kasur-tidur",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@tidur": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "tidur": {
+          "ms": [
+            240,
+            310,
+            510,
+            570,
+            450,
+            520
+          ],
+          "kunci": 4,
+          "ubah": 1900
+        },
+        "bangun": {
+          "ms": [
+            280,
+            310,
+            320,
+            370,
+            285,
+            190,
+            245,
+            390
+          ],
+          "kunci": 4,
+          "ubah": 1920
+        },
+        "idle@bangun": {
+          "ms": [
+            1640
+          ],
+          "ulang": true,
+          "catatan": "Claude: memakai ulang frame terakhir bangun (bangun-06), agar idle setelah bangun tidak kembali ke bawah selimut"
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/kasur-tidur/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@tidur": [
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "tidur": [
+              "tidur-00.webp",
+              "tidur-01.webp",
+              "tidur-02.webp",
+              "tidur-03.webp",
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "bangun": [
+              "bangun-00.webp",
+              "bangun-01.webp",
+              "bangun-02.webp",
+              "bangun-03.webp",
+              "bangun-04.webp",
+              "bangun-04b.webp",
+              "bangun-05.webp",
+              "bangun-06.webp"
+            ],
+            "idle@bangun": [
+              "bangun-06.webp"
+            ]
+          }
+        },
+        "blue": {
+          "dir": "assets/popup/kasur-tidur/blue/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@tidur": [
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "tidur": [
+              "tidur-00.webp",
+              "tidur-01.webp",
+              "tidur-02.webp",
+              "tidur-03.webp",
+              "idle-tidur-00.webp",
+              "idle-tidur-01.webp"
+            ],
+            "bangun": [
+              "bangun-00.webp",
+              "bangun-01.webp",
+              "bangun-02.webp",
+              "bangun-03.webp",
+              "bangun-04.webp",
+              "bangun-04b.webp",
+              "bangun-05.webp",
+              "bangun-06.webp"
+            ],
+            "idle@bangun": [
+              "bangun-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "meja-belajar": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-meja-belajar",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@selesai": {
+          "ms": 900,
+          "ulang": true
+        },
+        "belajar": {
+          "ms": [
+            230,
+            240,
+            290,
+            320,
+            420,
+            330,
+            290
+          ],
+          "kunci": 4
+        },
+        "beres": {
+          "ms": [
+            210,
+            250,
+            290,
+            340,
+            320,
+            370,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 760
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/meja-belajar/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@selesai": [
+              "idle-selesai-00.webp",
+              "idle-selesai-00.webp"
+            ],
+            "belajar": [
+              "belajar-00.webp",
+              "belajar-01.webp",
+              "belajar-02.webp",
+              "belajar-03.webp",
+              "belajar-04.webp",
+              "belajar-05.webp",
+              "belajar-06.webp"
+            ],
+            "beres": [
+              "beres-00.webp",
+              "beres-01.webp",
+              "beres-02.webp",
+              "beres-03.webp",
+              "beres-04.webp",
+              "beres-05.webp",
+              "idle-selesai-00.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "meja-rapikan": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-meja-rapikan",
+      "klip": {
+        "idle": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@berantakan": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@rapi": {
+          "ms": 900,
+          "ulang": true
+        },
+        "rapikan": {
+          "ms": [
+            220,
+            250,
+            290,
+            300,
+            300,
+            310,
+            370,
+            460
+          ],
+          "kunci": 5,
+          "ubah": 1480
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/meja-rapikan/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp"
+            ],
+            "idle@berantakan": [
+              "idle-00.webp",
+              "idle-00.webp"
+            ],
+            "idle@rapi": [
+              "idle-rapi-00.webp",
+              "idle-rapi-00.webp"
+            ],
+            "rapikan": [
+              "rapikan-00.webp",
+              "rapikan-01.webp",
+              "rapikan-02.webp",
+              "rapikan-03.webp",
+              "rapikan-04.webp",
+              "rapikan-05.webp",
+              "rapikan-06.webp",
+              "idle-rapi-00.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "baca-surat": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-baca-surat",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@dibuka": {
+          "ms": 900,
+          "ulang": true
+        },
+        "buka": {
+          "ms": [
+            240,
+            280,
+            300,
+            330,
+            420,
+            730
+          ],
+          "kunci": 4,
+          "ubah": 1170
+        },
+        "baca": {
+          "ms": [
+            310,
+            360,
+            360,
+            420,
+            390,
+            360,
+            450
+          ],
+          "kunci": 3,
+          "ubah": 1300
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/baca-surat/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@dibuka": [
+              "idle-dibuka-00.webp",
+              "idle-dibuka-00.webp"
+            ],
+            "buka": [
+              "buka-00.webp",
+              "buka-01.webp",
+              "buka-02.webp",
+              "buka-03.webp",
+              "buka-04.webp",
+              "idle-dibuka-00.webp"
+            ],
+            "baca": [
+              "baca-00.webp",
+              "baca-01.webp",
+              "baca-02.webp",
+              "baca-03.webp",
+              "baca-04.webp",
+              "baca-05.webp",
+              "baca-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "cermin-ngaca": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-cermin-ngaca",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "ngaca": {
+          "ms": [
+            230,
+            230,
+            300,
+            360,
+            360,
+            430,
+            400
+          ],
+          "kunci": 4
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/cermin-ngaca/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "ngaca": [
+              "ngaca-00.webp",
+              "ngaca-01.webp",
+              "ngaca-02.webp",
+              "ngaca-03.webp",
+              "ngaca-04.webp",
+              "ngaca-05.webp",
+              "ngaca-06.webp"
+            ]
+          }
+        },
+        "blue": {
+          "dir": "assets/popup/cermin-ngaca/blue/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "ngaca": [
+              "ngaca-00.webp",
+              "ngaca-01.webp",
+              "ngaca-02.webp",
+              "ngaca-03.webp",
+              "ngaca-04.webp",
+              "ngaca-05.webp",
+              "ngaca-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "rias-skincare": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-rias-skincare",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@pelembap": {
+          "ms": 900,
+          "ulang": true
+        },
+        "idle@bedak": {
+          "ms": 900,
+          "ulang": true
+        },
+        "oles-krim": {
+          "ms": [
+            240,
+            280,
+            360,
+            390,
+            370,
+            450
+          ],
+          "kunci": 2,
+          "ubah": 520
+        },
+        "bedak": {
+          "ms": [
+            230,
+            280,
+            350,
+            410,
+            400,
+            420
+          ],
+          "kunci": 3,
+          "ubah": 860
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/rias-skincare/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@pelembap": [
+              "idle-pelembap-00.webp",
+              "idle-pelembap-00.webp"
+            ],
+            "idle@bedak": [
+              "idle-bedak-00.webp",
+              "idle-bedak-00.webp"
+            ],
+            "oles-krim": [
+              "oles-krim-00.webp",
+              "oles-krim-01.webp",
+              "oles-krim-02.webp",
+              "oles-krim-03.webp",
+              "oles-krim-04.webp",
+              "idle-pelembap-00.webp"
+            ],
+            "bedak": [
+              "bedak-00.webp",
+              "bedak-01.webp",
+              "bedak-02.webp",
+              "bedak-03.webp",
+              "bedak-04.webp",
+              "idle-bedak-00.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "kasur-hp": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-kasur-hp",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@ngantuk": {
+          "ms": 900,
+          "ulang": true
+        },
+        "ketawa": {
+          "ms": [
+            220,
+            250,
+            300,
+            330,
+            350,
+            370,
+            400
+          ],
+          "kunci": 4
+        },
+        "kaget": {
+          "ms": [
+            220,
+            250,
+            330,
+            350,
+            350,
+            410,
+            450
+          ],
+          "kunci": 2
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/kasur-hp/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@ngantuk": [
+              "idle-ngantuk-00.webp",
+              "idle-ngantuk-00.webp"
+            ],
+            "ketawa": [
+              "ketawa-00.webp",
+              "ketawa-01.webp",
+              "ketawa-02.webp",
+              "ketawa-03.webp",
+              "ketawa-04.webp",
+              "ketawa-05.webp",
+              "ketawa-06.webp"
+            ],
+            "kaget": [
+              "kaget-00.webp",
+              "kaget-01.webp",
+              "kaget-02.webp",
+              "kaget-03.webp",
+              "kaget-04.webp",
+              "kaget-05.webp",
+              "idle-ngantuk-00.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "jurnal-tulis": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-jurnal-tulis",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "idle@selesai": {
+          "ms": 900,
+          "ulang": true
+        },
+        "tulis": {
+          "ms": [
+            230,
+            280,
+            380,
+            400,
+            350,
+            360,
+            450
+          ],
+          "kunci": 4,
+          "ubah": 1450
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/jurnal-tulis/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "idle@selesai": [
+              "idle-selesai-00.webp",
+              "idle-selesai-00.webp"
+            ],
+            "tulis": [
+              "tulis-00.webp",
+              "tulis-01.webp",
+              "tulis-02.webp",
+              "tulis-03.webp",
+              "tulis-04.webp",
+              "tulis-05.webp",
+              "idle-selesai-00.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "meja-ketik": {
+      "status": "review",
+      "issue": 110,
+      "item": "dalam-frame",
+      "kanvas": [
+        960,
+        720
+      ],
+      "sumber": "ImageGen, frame aktivitas utuh; sumber, master, dan audit tersedia di art/submissions/p1_4/k1-meja-ketik",
+      "klip": {
+        "idle": {
+          "ms": [
+            1640,
+            130
+          ],
+          "ulang": true
+        },
+        "ketik": {
+          "ms": [
+            210,
+            230,
+            360,
+            380,
+            260,
+            340,
+            420
+          ],
+          "kunci": 3
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/meja-ketik/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "ketik": [
+              "ketik-00.webp",
+              "ketik-01.webp",
+              "ketik-02.webp",
+              "ketik-03.webp",
+              "ketik-04.webp",
+              "ketik-05.webp",
+              "ketik-06.webp"
+            ]
+          }
+        }
+      },
+      "approved": false
+    },
+    "sabang-kelapa": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 Sabang, ImageGen; master, hasil uji dan checksum di art/submissions/t1/sabang-kelapa.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            180,
+            120,
+            245,
+            255,
+            260,
+            390
+          ],
+          "kunci": 2,
+          "ubah": 800
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-kelapa/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp",
+              "minum-05.webp"
+            ]
+          }
+        }
+      }
+    },
+    "sabang-jeruk": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Es jeruk dan camilan, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            180,
+            120,
+            245,
+            255,
+            260,
+            390
+          ],
+          "kunci": 2,
+          "ubah": 800
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-jeruk/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp",
+              "minum-05.webp"
+            ]
+          }
+        }
+      }
+    },
+    "sabang-teh": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Teh hangat, santai dulu, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "minum": {
+          "ms": [
+            175,
+            125,
+            420,
+            300,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 720
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-teh/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "minum": [
+              "minum-00.webp",
+              "minum-01.webp",
+              "minum-02.webp",
+              "minum-03.webp",
+              "minum-04.webp"
+            ]
+          }
+        }
+      }
+    },
+    "sabang-makan": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Sate dan teh hangat, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "makan": {
+          "ms": [
+            170,
+            150,
+            300,
+            230,
+            240,
+            370
+          ],
+          "kunci": 2,
+          "ubah": 620
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-makan/casual/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "makan": [
+              "makan-00.webp",
+              "makan-01.webp",
+              "makan-02.webp",
+              "makan-03.webp",
+              "makan-04.webp",
+              "makan-05.webp"
+            ]
+          }
+        }
+      }
+    },
+    "jogja-bakpia": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Bakpia di Jogja, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1600,
+            140
+          ],
+          "ulang": true
+        },
+        "gigit": {
+          "ms": [
+            185,
+            160,
+            290,
+            280,
+            430
+          ],
+          "kunci": 2,
+          "ubah": 635
+        }
+      },
+      "outfits": {
+        "original": {
+          "dir": "assets/popup/jogja-bakpia/original/",
+          "frames": {
+            "idle": [
+              "idle-00.webp",
+              "idle-01.webp"
+            ],
+            "gigit": [
+              "gigit-00.webp",
+              "gigit-01.webp",
+              "gigit-02.webp",
+              "gigit-03.webp",
+              "gigit-04.webp"
+            ]
+          }
+        }
+      }
+    },
+    "sabang-main-air": {
+      "status": "review",
+      "approved": false,
+      "item": "dalam-frame",
+      "issue": 112,
+      "kanvas": [
+        960,
+        960
+      ],
+      "sumber": "Codex T1 / Main air di Sabang, ImageGen dengan referensi lokasi dan karakter asli.",
+      "klip": {
+        "idle": {
+          "ms": [
+            1800
+          ],
+          "ulang": true
+        },
+        "main": {
+          "ms": [
+            175,
+            170,
+            200,
+            255,
+            215,
+            395
+          ],
+          "kunci": 3
+        }
+      },
+      "outfits": {
+        "casual": {
+          "dir": "assets/popup/sabang-main-air/casual/",
+          "frames": {
+            "idle": [
+              "main-00.webp"
+            ],
+            "main": [
+              "main-00.webp",
+              "main-01.webp",
+              "main-02.webp",
+              "main-03.webp",
+              "main-04.webp",
+              "main-05.webp"
+            ]
+          }
+        }
+      }
+    }
+  }
 }

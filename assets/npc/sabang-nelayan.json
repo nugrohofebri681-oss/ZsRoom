@@ -1,0 +1,63 @@
+{
+ "rupa": "sabang-nelayan",
+ "src": "assets/npc/sabang-nelayan.webp",
+ "tinggi": 100,
+ "frame": [
+  256,
+  320
+ ],
+ "pivot": [
+  128,
+  304
+ ],
+ "pxPerUnit": 2.5894736842105264,
+ "langkah": 10,
+ "idle": {
+  "down": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "left": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "right": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "up": [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ]
+ },
+ "walk": {},
+ "pose": {},
+ "fpsPose": {},
+ "paket": null,
+ "status": "review",
+ "approved": false
+}

@@ -1,0 +1,43 @@
+{
+  "rupa": "bali-petani",
+  "tinggi": 98,
+  "frame": [
+    256,
+    320
+  ],
+  "pivotKaki": [
+    128,
+    304
+  ],
+  "pixelPerUnit": 2.5894736842105264,
+  "pose": {
+    "kerja": [
+      {
+        "baris": 4,
+        "n": 4,
+        "fps": 4,
+        "arah": "down"
+      }
+    ]
+  },
+  "approved": false,
+  "status": "review",
+  "sumber": {
+    "master": {
+      "file": "master.png",
+      "sha256": "4720063b6e950309baa88beec5ad7db4f6332788c0a13fb052311bab0d14c7f8"
+    },
+    "walk-dl": {
+      "file": "walk-dl.png",
+      "sha256": "7a663c371aa981b68e80c5aa48285cec2f8458f2d10d56bdc540fb4bcf374a02"
+    },
+    "walk-ru": {
+      "file": "walk-ru.png",
+      "sha256": "4804e38595c92b408163a4bcc8c680a6f0cc21c8124e265a1a106653a8c0be75"
+    },
+    "work": {
+      "file": "work.png",
+      "sha256": "4889f67c5afd9bd9322e7d8cde345be8a425cf21ac7a0dfc6bcdadf5fa2b9295"
+    }
+  }
+}

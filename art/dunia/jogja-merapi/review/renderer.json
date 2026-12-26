@@ -1,0 +1,295 @@
+{
+  "zone": "jogja-merapi",
+  "basis": "0aaa72c",
+  "geometriUsulan": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 13019,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 696,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bunker",
+            "at": {
+              "x": 2352,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu",
+            "at": {
+              "x": 1932,
+              "y": 1224,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "jeep",
+            "at": {
+              "x": 804,
+              "y": 1944,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1896,
+              "y": 1944,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "prambanan",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2088,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200
+      },
+      "errors": []
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 13019,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 696,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bunker",
+            "at": {
+              "x": 2352,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu",
+            "at": {
+              "x": 1932,
+              "y": 1224,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "jeep",
+            "at": {
+              "x": 804,
+              "y": 1944,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1896,
+              "y": 1944,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "prambanan",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2088,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-1-1.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-2-2.webp": 200
+      },
+      "errors": []
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 13019,
+        "spots": [
+          {
+            "id": "pandang",
+            "at": {
+              "x": 1500,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "museum",
+            "at": {
+              "x": 696,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bunker",
+            "at": {
+              "x": 2352,
+              "y": 840,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "batu",
+            "at": {
+              "x": 1932,
+              "y": 1224,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "jeep",
+            "at": {
+              "x": 804,
+              "y": 1944,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1896,
+              "y": 1944,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "prambanan",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 2088,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "jeep",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "sopir",
+            "route": true
+          },
+          {
+            "id": "pemandu",
+            "route": true
+          }
+        ]
+      },
+      "hits": {
+        "oklusi.webp": 200,
+        "tanah-1-0.webp": 200,
+        "tanah-2-0.webp": 200,
+        "tanah-0-0.webp": 200,
+        "tanah-0-1.webp": 200,
+        "tanah-0-2.webp": 200,
+        "tanah-2-2.webp": 200,
+        "tanah-1-2.webp": 200,
+        "tanah-2-1.webp": 200,
+        "tanah-1-1.webp": 200
+      },
+      "errors": []
+    }
+  }
+}

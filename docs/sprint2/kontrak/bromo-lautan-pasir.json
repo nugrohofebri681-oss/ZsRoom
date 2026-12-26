@@ -1,0 +1,388 @@
+{
+ "zona": "bromo-lautan-pasir",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave2.js",
+ "gelombang": 2,
+ "dunia": {
+  "w": 3600,
+  "h": 2400
+ },
+ "kanvasLatar": {
+  "w": 3600,
+  "h": 2400,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/bromo-lautan-pasir/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/bromo-lautan-pasir-zila-1u1px.png",
+  "posisiReferensi": [
+   1250,
+   2120
+  ]
+ },
+ "walk": [
+  [
+   100,
+   650,
+   3400,
+   1710
+  ],
+  [
+   3200,
+   480,
+   300,
+   200
+  ]
+ ],
+ "lajur": [],
+ "solids": [
+  [
+   2500,
+   300,
+   700,
+   350
+  ],
+  [
+   700,
+   1100,
+   200,
+   120
+  ],
+  [
+   2900,
+   1500,
+   260,
+   140
+  ]
+ ],
+ "props": [
+  {
+   "id": "tembok-pura",
+   "label": "Tembok pura",
+   "jejak": [
+    2500,
+    600,
+    700,
+    50
+   ],
+   "base": 650,
+   "tinggiBlockout": 200,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-tenda-1",
+   "label": "Warung tenda",
+   "jejak": [
+    200,
+    1820,
+    320,
+    80
+   ],
+   "base": 1900,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-tenda-2",
+   "label": "Warung tenda",
+   "jejak": [
+    600,
+    1820,
+    320,
+    80
+   ],
+   "base": 1900,
+   "tinggiBlockout": 190,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-1",
+   "label": "Jeep",
+   "jejak": [
+    250,
+    2150,
+    330,
+    70
+   ],
+   "base": 2220,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "jeep-2",
+   "label": "Jeep",
+   "jejak": [
+    700,
+    2200,
+    330,
+    70
+   ],
+   "base": 2270,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu-1",
+   "label": "Batu",
+   "jejak": [
+    700,
+    1100,
+    200,
+    120
+   ],
+   "base": 1220,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu-2",
+   "label": "Batu",
+   "jejak": [
+    2900,
+    1500,
+    260,
+    140
+   ],
+   "base": 1640,
+   "tinggiBlockout": 100,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "jeep",
+   "nama": "Pemberhentian jeep",
+   "verb": "Lihat",
+   "rect": [
+    250,
+    2100,
+    330,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "warung",
+   "nama": "Warung tenda",
+   "verb": "Mampir",
+   "rect": [
+    220,
+    1902,
+    680,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "kuda",
+   "nama": "Sewa kuda",
+   "verb": "Lihat",
+   "rect": [
+    1100,
+    1700,
+    260,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "berbisik",
+   "nama": "Pasir Berbisik",
+   "verb": "Dengar",
+   "rect": [
+    1700,
+    1200,
+    500,
+    60
+   ],
+   "opsional": false
+  },
+  {
+   "id": "hati",
+   "nama": "Hati di pasir",
+   "verb": "Gambar",
+   "rect": [
+    2050,
+    1550,
+    300,
+    80
+   ],
+   "opsional": false
+  },
+  {
+   "id": "poten",
+   "nama": "Pura Luhur Poten",
+   "verb": "Lihat",
+   "rect": [
+    2600,
+    660,
+    500,
+    50
+   ],
+   "opsional": false
+  },
+  {
+   "id": "bromo",
+   "nama": "Pandangan Bromo",
+   "verb": "Lihat",
+   "rect": [
+    1500,
+    660,
+    600,
+    50
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "cemoro",
+   "nama": "Jeep ke Cemoro Lawang",
+   "rect": [
+    1050,
+    2260,
+    300,
+    90
+   ],
+   "ke": "bromo-cemoro-lawang",
+   "jalanMasuk": false
+  },
+  {
+   "id": "kawah",
+   "nama": "Jalan ke tangga kawah",
+   "rect": [
+    3200,
+    480,
+    300,
+    90
+   ],
+   "ke": "bromo-kawah",
+   "jalanMasuk": false
+  },
+  {
+   "id": "savana",
+   "nama": "Jeep ke Savana",
+   "rect": [
+    1450,
+    2260,
+    300,
+    90
+   ],
+   "ke": "bromo-savana",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "jeep": {
+   "x": 1250,
+   "y": 2120,
+   "dir": "up"
+  }
+ },
+ "npcs": [
+  {
+   "id": "sopir",
+   "nama": "Pak Sopir Jeep",
+   "rute": [
+    [
+     300,
+     2050
+    ],
+    [
+     1000,
+     2050
+    ]
+   ],
+   "kecepatan": 30,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "kuda",
+   "nama": "Pak Sutrisno (kuda)",
+   "rute": [
+    [
+     1150,
+     1650
+    ],
+    [
+     1700,
+     1650
+    ]
+   ],
+   "kecepatan": 25,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "tembok-pura",
+    "base": 650
+   },
+   {
+    "id": "warung-tenda-1",
+    "base": 1900
+   },
+   {
+    "id": "warung-tenda-2",
+    "base": 1900
+   },
+   {
+    "id": "jeep-1",
+    "base": 2220
+   },
+   {
+    "id": "jeep-2",
+    "base": 2270
+   },
+   {
+    "id": "batu-1",
+    "base": 1220
+   },
+   {
+    "id": "batu-2",
+    "base": 1640
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/bromo-lautan-pasir/latar.png",
+  "art/dunia/bromo-lautan-pasir/oklusi/<id>.png",
+  "art/dunia/bromo-lautan-pasir/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/bromo-lautan-pasir/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "device": "desktop",
+    "rect": {
+      "x": 315,
+      "y": 160.5,
+      "width": 650,
+      "height": 479
+    },
+    "renderer": "ZAdegan di Bromo; outfit bridge dan aksi memakai fixture lokal",
+    "frameHTTP200": 7,
+    "clip": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "cueCount": 3,
+    "existingCoffeeFallback": true,
+    "otherOutfitBlocked": true
+  },
+  {
+    "device": "a05-portrait",
+    "rect": {
+      "x": 18,
+      "y": 178.5,
+      "width": 324,
+      "height": 443
+    },
+    "renderer": "ZAdegan di Bromo; outfit bridge dan aksi memakai fixture lokal",
+    "frameHTTP200": 7,
+    "clip": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "cueCount": 3,
+    "existingCoffeeFallback": true,
+    "otherOutfitBlocked": true
+  },
+  {
+    "device": "a05-landscape",
+    "rect": {
+      "x": 40,
+      "y": 27.5,
+      "width": 720,
+      "height": 305
+    },
+    "renderer": "ZAdegan di Bromo; outfit bridge dan aksi memakai fixture lokal",
+    "frameHTTP200": 7,
+    "clip": [
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp",
+      "minum-00.webp",
+      "minum-01.webp",
+      "minum-02.webp",
+      "minum-03.webp",
+      "minum-04.webp"
+    ],
+    "cueCount": 3,
+    "existingCoffeeFallback": true,
+    "otherOutfitBlocked": true
+  }
+]

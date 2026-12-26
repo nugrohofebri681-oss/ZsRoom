@@ -1,0 +1,522 @@
+{
+ "catatan": "Geometri Sprint 2 dibekukan untuk Sprint 3 (harmonisasi visual). Dibuat oleh tools/dunia/beku-geometri.cjs dari data game hidup. Seni boleh berubah; sidik geometri tidak.",
+ "basis": "3cfdf06960ca3a31e849a797f9a05f9e5197c88d",
+ "jumlahPeta": 29,
+ "peta": {
+  "bali-bedugul": {
+   "sha256": "864927455d35611fed9084fc4e556057478c6a1e3423d4013aa9423125dac513",
+   "props": 12,
+   "spots": 6,
+   "exits": 1,
+   "oklusi": 9,
+   "oklusiBase": {
+    "kios-stroberi-1": 1369,
+    "kios-stroberi-2": 1375,
+    "meru-pura-ulun-danu-di-danau-dilihat-dari-taman": 414,
+    "pasar-buah": 1370,
+    "pohon-1": 957,
+    "pohon-2": 1039,
+    "pohon-3": 1072,
+    "tembok-pura-area-sembahyang": 852,
+    "warung-jagung-bakar": 1370
+   }
+  },
+  "bali-gwk": {
+   "sha256": "2d41f8a544745b430b62c65be043f5cc77073a8a6c76930593fc0bbe6e6ba973",
+   "props": 14,
+   "spots": 15,
+   "exits": 4,
+   "oklusi": 17,
+   "oklusiBase": {
+    "gerbang-loket-1": 2794,
+    "gerbang-loket-2": 2794,
+    "kain-ukiran": 2767,
+    "kedai-kopi-es-kelapa": 2340,
+    "kios-timur": 2770,
+    "monumen-garuda-wisnu-kencana": 814,
+    "pagar-lotus-barat": 1410,
+    "pagar-lotus-timur": 1410,
+    "panggung-amfiteater": 1442,
+    "panggung-tari": 2414,
+    "papan-kuta": 3005,
+    "papan-pandawa": 3037,
+    "papan-uluwatu": 3037,
+    "patung-garuda": 1186,
+    "pohon-1": 2773,
+    "pohon-2": 2778,
+    "toko-suvenir": 2329
+   }
+  },
+  "bali-kuta": {
+   "sha256": "7f5c966c18e188840a91ef76aa8ed6ee74d1f4d65be702d17f5068364ec8451a",
+   "props": 22,
+   "spots": 6,
+   "exits": 3,
+   "oklusi": 9,
+   "oklusiBase": {
+    "kafe-pantai": 1367,
+    "payung": 850,
+    "pohon-1": 1060,
+    "pohon-2": 1210,
+    "pos-penjaga-pantai": 569,
+    "rak-papan-selancar": 650,
+    "toko-papan-selancar": 1365,
+    "toko-suvenir": 1358,
+    "warung": 1368
+   }
+  },
+  "bali-pandawa": {
+   "sha256": "d8cfd6fdb58cb326ea637cdc139c3cd9b1c5af77f811315590974256588f2a49",
+   "props": 12,
+   "spots": 8,
+   "exits": 2,
+   "oklusi": 13,
+   "oklusiBase": {
+    "jemuran-rumput-laut": 1060,
+    "mobil": 2890,
+    "pagar-pandang-barat": 2620,
+    "pagar-pandang-timur": 2620,
+    "patung-pandawa-ceruk-1": 1510,
+    "patung-pandawa-ceruk-2": 1810,
+    "patung-pandawa-ceruk-3": 2110,
+    "patung-pandawa-ceruk-4": 2410,
+    "payung-kursi-1": 780,
+    "payung-kursi-2": 820,
+    "rak-kayak": 720,
+    "warung-tenda-1": 1060,
+    "warung-tenda-2": 1060
+   }
+  },
+  "bali-sanur": {
+   "sha256": "b61cd81c82a5c945ec1a2cbbdbaad10ab47cedd9ef1059c72a1f08b61ae40a0e",
+   "props": 21,
+   "spots": 9,
+   "exits": 3,
+   "oklusi": 20,
+   "oklusiBase": {
+    "bangku": 744,
+    "jukung": 940,
+    "kios-seni-barat": 1365,
+    "kios-seni-tengah": 1378,
+    "lampu-kanan": 545,
+    "lampu-kiri": 524,
+    "lampu-tengah": 560,
+    "lentera-selatan-kanan": 1760,
+    "lentera-selatan-kiri": 1760,
+    "meja-kopi-barat": 1436,
+    "meja-kopi-timur": 1508,
+    "motor-1": 1716,
+    "motor-2": 1721,
+    "pagar-kiri": 522,
+    "payung": 704,
+    "rak-sepeda": 1370,
+    "taksi": 1738,
+    "taman": 560,
+    "warung-kopi": 1382,
+    "warung": 600
+   }
+  },
+  "bali-tanah-lot": {
+   "sha256": "1fff7c74954efec67071b29d1744ea72cae6f04f7c11458bf5e35c31c7f9f04c",
+   "props": 20,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 19,
+   "oklusiBase": {
+    "candi-bentar-1": 1520,
+    "candi-bentar-2": 1520,
+    "kios-kain-1": 1430,
+    "kios-kain-2": 1430,
+    "kios-kain-3": 1430,
+    "kios-kelapa-1": 1439,
+    "kios-kelapa-2": 1439,
+    "kios-suvenir-1": 1138,
+    "kios-suvenir-2": 1138,
+    "kios-suvenir-3": 1138,
+    "kios-suvenir-4": 1122,
+    "kios-suvenir-5": 1122,
+    "kios-suvenir-6": 1122,
+    "kios-suvenir-7": 1439,
+    "pohon-1": 910,
+    "pohon-2": 910,
+    "pura-batu-bolong-dilihat-dari-taman": 517,
+    "pura-tanah-lot-di-batu-karang-dilihat-dari-taman": 520,
+    "warung-kopi": 1620
+   }
+  },
+  "bali-tegallalang": {
+   "sha256": "f398b4fcf382c7412f18dab49cbcfd443d29b636739cf138463b1ac0ca03d08d",
+   "props": 6,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 5,
+   "oklusiBase": {
+    "ayunan": 1530,
+    "gubuk-petani": 875,
+    "pohon-1": 1715,
+    "pohon-2": 1510,
+    "warung-pandang": 1610
+   }
+  },
+  "bali-ubud": {
+   "sha256": "f10b32ce82626aa74ae5a50ad56518620dae8ab710fe5dd41a1d05a8c47784b2",
+   "props": 19,
+   "spots": 6,
+   "exits": 3,
+   "oklusi": 11,
+   "oklusiBase": {
+    "kafe": 1230,
+    "lapak-seni-1": 1210,
+    "lapak-seni-2": 1210,
+    "lapak-seni-3": 1210,
+    "pintu-air-1": 810,
+    "pintu-air-2": 810,
+    "pintu-air-3": 810,
+    "pohon-1": 1090,
+    "pohon-2": 1590,
+    "pohon-3": 1090,
+    "pura-desa-dilihat-dari-jalan": 660
+   }
+  },
+  "bali-uluwatu": {
+   "sha256": "e216f379aea57a9e30d6b066b97757d8f6dee4b17da1f9f30ce177a8d2f511fe",
+   "props": 9,
+   "spots": 7,
+   "exits": 2,
+   "oklusi": 10,
+   "oklusiBase": {
+    "gapura-kanan": 1900,
+    "gapura-kiri": 1900,
+    "jeep-mobil": 2450,
+    "loket-sarung": 1930,
+    "pagar-tebing-a": 710,
+    "pagar-tebing-b": 710,
+    "papan-awas-kera": 1330,
+    "pohon-1": 1330,
+    "pohon-2": 1630,
+    "pohon-3": 1150
+   }
+  },
+  "bromo-cemoro-lawang": {
+   "sha256": "10b261468fc4e830dff06bba0d6b99592765e6b675f3ebd180c60611ae0387cf",
+   "props": 8,
+   "spots": 5,
+   "exits": 3,
+   "oklusi": 6,
+   "oklusiBase": {
+    "homestay-1": 920,
+    "homestay-2": 920,
+    "jeep-1": 1504,
+    "jeep-2": 1668,
+    "toko-jaket-syal": 924,
+    "warung-teh": 924
+   }
+  },
+  "bromo-kawah": {
+   "sha256": "c722f203ec918ef20061667c09b6630474e952edada146d3eab6d7cfd2a8a1a9",
+   "props": 5,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 3,
+   "oklusiBase": {
+    "batu": 1588,
+    "kawah-bromo-dilihat-dari-balik-pagar": 480,
+    "warung-tenda": 2029
+   }
+  },
+  "bromo-lautan-pasir": {
+   "sha256": "a0eadbbc25b39594b1e487c1c5bde8b82e0fc151b8a400c5c90b28446ded346c",
+   "props": 7,
+   "spots": 7,
+   "exits": 3,
+   "oklusi": 5,
+   "oklusiBase": {
+    "batu-1": 1220,
+    "batu-2": 1640,
+    "tembok-pura": 650,
+    "warung-tenda-1": 1900,
+    "warung-tenda-2": 1900
+   }
+  },
+  "bromo-penanjakan": {
+   "sha256": "1172c1510a383c51ed9a1bc8cd21c9cca16184ab438882cc1f6309025d8fc54f",
+   "props": 14,
+   "spots": 6,
+   "exits": 1,
+   "oklusi": 6,
+   "oklusiBase": {
+    "jeep-1": 2103,
+    "jeep-2": 2103,
+    "pagar-dek": 487,
+    "papan-informasi": 713,
+    "teropong": 700,
+    "warung-bu-rini": 1273
+   }
+  },
+  "bromo-savana": {
+   "sha256": "c388d72628c06fea3719aa0bcfe1944431f0553dc5322c9c7f875da3d5bb581b",
+   "props": 7,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 6,
+   "oklusiBase": {
+    "batu": 980,
+    "pohon-1": 730,
+    "pohon-2": 730,
+    "tikar-piknik": 1100,
+    "warung-tenda-1": 1580,
+    "warung-tenda-2": 1580
+   }
+  },
+  "jogja-beringharjo": {
+   "sha256": "3756568114a7bc79efb48259723a37ec814072a59ceb04d2d0dc4bc5aa9b9f46",
+   "props": 6,
+   "spots": 4,
+   "exits": 1,
+   "oklusi": 8,
+   "oklusiBase": {
+    "bakpia": 868,
+    "batik-cap": 628,
+    "batik-tulis": 402,
+    "jajanan-pasar": 628,
+    "jamu": 402,
+    "kain-kaos": 868,
+    "tiang-kanan": 673,
+    "tiang-kiri": 671
+   }
+  },
+  "jogja-borobudur": {
+   "sha256": "8022598b203cac48d0f904921342124e5741ff9610ae17ce9e33a3f0b26276ae",
+   "props": 10,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 6,
+   "oklusiBase": {
+    "candi-borobudur-dilihat-dari-taman": 345,
+    "kios-suvenir-1": 1880,
+    "kios-suvenir-2": 1876,
+    "museum-karmawibhangga": 1734,
+    "pohon-1": 1055,
+    "pohon-2": 1064
+   }
+  },
+  "jogja-keraton": {
+   "sha256": "52687dcc07457d92376643a10822868d074f3ce485837bcfab296e3434ba633e",
+   "props": 9,
+   "spots": 10,
+   "exits": 3,
+   "oklusi": 11,
+   "oklusiBase": {
+    "bengkel-batik-1": 1340,
+    "bengkel-batik-2": 1790,
+    "beringin-barat": 610,
+    "beringin-timur": 610,
+    "gapura-agung-1": 2080,
+    "gapura-agung-2": 2080,
+    "loket-keraton": 1220,
+    "menara-taman-sari": 2220,
+    "pagelaran": 1150,
+    "pangkalan-andong": 310,
+    "pendopo-gamelan": 1550
+   }
+  },
+  "jogja-kotagede": {
+   "sha256": "66438d997ed19b77b3cb147705db238efc35c13b4a046d7c1496271184169db6",
+   "props": 9,
+   "spots": 6,
+   "exits": 2,
+   "oklusi": 7,
+   "oklusiBase": {
+    "bengkel-perak": 1788,
+    "gapura-masjid-dilihat-dari-luar": 326,
+    "los-pasar": 747,
+    "pohon": 878,
+    "rumah-joglo": 885,
+    "rumah-kalang": 1207,
+    "toko-perak": 1788
+   }
+  },
+  "jogja-malioboro": {
+   "sha256": "9ed32de18f9f7b8086dd714eec404ee16c02da0f0a166034ef258e0f097cb848",
+   "props": 13,
+   "spots": 7,
+   "exits": 4,
+   "oklusi": 7,
+   "oklusiBase": {
+    "angkringan": 2834,
+    "fasad-pasar": 2233,
+    "lampu-1": 606,
+    "lampu-2": 717,
+    "lampu-3": 1422,
+    "lampu-4": 1896,
+    "monumen-serangan-umum-1-maret": 4129
+   }
+  },
+  "jogja-merapi": {
+   "sha256": "6b3a0045fce5f1b6d00c0669c8f799eef7d1fd93b804dc993f7c11382bf1d6cc",
+   "props": 6,
+   "spots": 6,
+   "exits": 1,
+   "oklusi": 5,
+   "oklusiBase": {
+    "batu-besar": 1119,
+    "bunker-dilihat-dari-luar": 815,
+    "pos-sewa-jeep": 1754,
+    "rumah-sisa-erupsi-museum": 622,
+    "warung": 1770
+   }
+  },
+  "jogja-parangtritis": {
+   "sha256": "8aec0db38a29ab98a12641f5eb9fb15a75af46fd7919cdc368fb285d947f5ae4",
+   "props": 9,
+   "spots": 5,
+   "exits": 1,
+   "oklusi": 9,
+   "oklusiBase": {
+    "bendera-merah-1": 1480,
+    "bendera-merah-2": 1440,
+    "bendera-merah-3": 1468,
+    "gazebo": 1008,
+    "pos-sar": 1321,
+    "warung-seafood-1": 569,
+    "warung-seafood-2": 568,
+    "warung-seafood-3": 539,
+    "warung-seafood-4": 545
+   }
+  },
+  "jogja-prambanan": {
+   "sha256": "641957780ec55482f8ceb2011699803c9b36432c4cd65be53c60c6269aaff437",
+   "props": 11,
+   "spots": 8,
+   "exits": 2,
+   "oklusi": 12,
+   "oklusiBase": {
+    "candi-utama": 1097,
+    "gapura": 2580,
+    "kios-suvenir-1": 2700,
+    "kios-suvenir-2": 2700,
+    "loket-1": 2610,
+    "loket-2": 2610,
+    "pagar-taman-rusa": 2200,
+    "panggung-ramayana": 1950,
+    "pohon-1": 1730,
+    "pohon-2": 1630,
+    "pohon-3": 2330,
+    "pohon-4": 2430
+   }
+  },
+  "sabang-anoi-itam": {
+   "sha256": "8930640e313e1fcd7f4883cae4a229b26f9241ed97bd77554bf0d3e6f25ee52e",
+   "props": 13,
+   "spots": 5,
+   "exits": 2,
+   "oklusi": 8,
+   "oklusiBase": {
+    "batu-karang-1": 586,
+    "batu-karang-2": 767,
+    "benteng-jepang-dilihat-dari-luar": 1280,
+    "meriam-tua": 1195,
+    "pohon-1": 1053,
+    "pohon-2": 1201,
+    "pondok-pantai": 731,
+    "warung-rujak-kelapa": 1698
+   }
+  },
+  "sabang-balohan": {
+   "sha256": "b3de9ab1f902f77e26a91d2e00cd0f519c8a8d0b28af5ad2318656f27f98a5c7",
+   "props": 5,
+   "spots": 6,
+   "exits": 3,
+   "oklusi": 4,
+   "oklusiBase": {
+    "kapal-cepat-bersandar": 370,
+    "loket-tiket": 970,
+    "terminal-penumpang": 1000,
+    "warung-kopi": 1290
+   }
+  },
+  "sabang-gua-sarang": {
+   "sha256": "2f2fe6c016162ec1bfc366d6fd7c552a86e51108ff1aa1c142771b3a1f0f85b5",
+   "props": 12,
+   "spots": 4,
+   "exits": 1,
+   "oklusi": 5,
+   "oklusiBase": {
+    "gazebo": 1480,
+    "pohon-1": 1755,
+    "pohon-2": 1817,
+    "tebing-gua-sarang-dilihat-dari-dek": 541,
+    "warung-kopi-tebing": 1425
+   }
+  },
+  "sabang-iboih": {
+   "sha256": "759b04ef49aa101ad6ffb31f0f14989317d3f24a344ce54c14d25a5f4e5a05cd",
+   "props": 11,
+   "spots": 7,
+   "exits": 3,
+   "oklusi": 6,
+   "oklusiBase": {
+    "ayunan": 689,
+    "homestay-1": 1667,
+    "homestay-2": 1662,
+    "kedai-kak-nur": 849,
+    "kedai-rujak": 849,
+    "sewa-snorkel": 845
+   }
+  },
+  "sabang-km0": {
+   "sha256": "cb933677e84b5ee27807a1ee9c6a9c62fe5557ca33d697c5792709d6f45054ad",
+   "props": 10,
+   "spots": 6,
+   "exits": 1,
+   "oklusi": 10,
+   "oklusiBase": {
+    "kantor-info-sertifikat": 1390,
+    "kios-suvenir-1": 1390,
+    "kios-suvenir-2": 1390,
+    "meja": 1070,
+    "pagar-pandang": 515,
+    "pohon-1": 1280,
+    "pohon-2": 1280,
+    "pohon-3": 1730,
+    "tugu-kilometer-nol": 860,
+    "warung-kopi": 890
+   }
+  },
+  "sabang-kota": {
+   "sha256": "67a51d4feb28482c1e6b298133f236612552de6e2030509ae207e913ee2aecd0",
+   "props": 28,
+   "spots": 6,
+   "exits": 3,
+   "oklusi": 8,
+   "oklusiBase": {
+    "gazebo": 629,
+    "kedai-kopi": 1505,
+    "pagar-tepi-laut": 422,
+    "pohon-1": 826,
+    "pohon-2": 921,
+    "toko-kelontong": 1500,
+    "toko-oleh-oleh": 1429,
+    "warung-sate-gurita": 1438
+   }
+  },
+  "sabang-rubiah": {
+   "sha256": "99c431936563fc9760a9ce5557e22caae5d7261cb6e4c29a837b68e4a280aa05",
+   "props": 8,
+   "spots": 8,
+   "exits": 1,
+   "oklusi": 9,
+   "oklusiBase": {
+    "ayunan": 820,
+    "bale-pantai": 1160,
+    "dermaga-papan": 720,
+    "pohon-1": 930,
+    "pohon-2": 1180,
+    "pohon-3": 1230,
+    "reruntuhan": 1750,
+    "sewa-alat-snorkel": 1140,
+    "warung": 1140
+   }
+  }
+ }
+}

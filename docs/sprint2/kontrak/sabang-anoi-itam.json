@@ -1,0 +1,478 @@
+{
+ "zona": "sabang-anoi-itam",
+ "versi": 2,
+ "status": "kontrak produksi · seni approved:false sampai owner menyetujui",
+ "sumberData": "dunia/data/zona-wave4.js",
+ "gelombang": 4,
+ "dunia": {
+  "w": 2800,
+  "h": 2000
+ },
+ "kanvasLatar": {
+  "w": 2800,
+  "h": 2000,
+  "satuan": "1 u = 1 px",
+  "file": "art/dunia/sabang-anoi-itam/latar.png"
+ },
+ "kamera": {
+  "jendelaLandscapeDesktop": [
+   1536,
+   1024
+  ],
+  "tinggiPandangPotret": 870,
+  "catatan": "sama dengan Bedroom V2; kamera mengikuti Zila, berhenti di tepi dunia",
+  "kTerukur": {
+   "desktop 1280×800": 0.7813,
+   "A05 landscape 915×412": 0.4023,
+   "A05 potret 412×915": 0.7572
+  }
+ },
+ "zila": {
+  "tinggi": 95,
+  "kakiKotak": {
+   "kiri": -15,
+   "kanan": 15,
+   "atas": -14,
+   "bawah": 3
+  },
+  "jalan": 110,
+  "lari": 165,
+  "probeInteraksi": "52 u di depan dada (y-18), kotak ±25",
+  "referensi": "docs/sprint2/kontrak/sabang-anoi-itam-zila-1u1px.png",
+  "posisiReferensi": [
+   220,
+   1385
+  ]
+ },
+ "walk": [
+  [
+   100,
+   820,
+   2600,
+   778
+  ],
+  [
+   420,
+   760,
+   2280,
+   130
+  ],
+  [
+   870,
+   690,
+   1830,
+   140
+  ],
+  [
+   1230,
+   620,
+   1470,
+   130
+  ],
+  [
+   1650,
+   555,
+   1050,
+   140
+  ],
+  [
+   0,
+   1320,
+   100,
+   130
+  ],
+  [
+   25,
+   1500,
+   575,
+   130
+  ],
+  [
+   600,
+   1540,
+   2200,
+   360
+  ]
+ ],
+ "lajur": [],
+ "solids": [],
+ "props": [
+  {
+   "id": "benteng-jepang-dilihat-dari-luar",
+   "label": "Benteng Jepang (dilihat dari luar)",
+   "jejak": [
+    270,
+    1040,
+    520,
+    240
+   ],
+   "base": 1280,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "meriam-tua",
+   "label": "Meriam tua",
+   "jejak": [
+    890,
+    1120,
+    150,
+    80
+   ],
+   "base": 1200,
+   "tinggiBlockout": 60,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu-karang-1",
+   "label": "Batu karang",
+   "jejak": [
+    1370,
+    650,
+    80,
+    35
+   ],
+   "base": 685,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "batu-karang-2",
+   "label": "Batu karang",
+   "jejak": [
+    2510,
+    660,
+    160,
+    100
+   ],
+   "base": 760,
+   "tinggiBlockout": 70,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pondok-pantai",
+   "label": "Pondok pantai",
+   "jejak": [
+    2170,
+    640,
+    290,
+    91
+   ],
+   "base": 731,
+   "tinggiBlockout": 160,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "lapak-rujak-kecil",
+   "label": "Lapak rujak kecil",
+   "jejak": [
+    1190,
+    1400,
+    300,
+    80
+   ],
+   "base": 1480,
+   "tinggiBlockout": 150,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bangku-lapak",
+   "label": "Bangku lapak",
+   "jejak": [
+    1170,
+    1430,
+    110,
+    40
+   ],
+   "base": 1470,
+   "tinggiBlockout": 35,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "bunker-kecil",
+   "label": "Bunker kecil",
+   "jejak": [
+    1620,
+    1230,
+    420,
+    120
+   ],
+   "base": 1350,
+   "tinggiBlockout": 90,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-arah-1",
+   "label": "Papan arah",
+   "jejak": [
+    990,
+    1350,
+    90,
+    40
+   ],
+   "base": 1390,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "papan-arah-2",
+   "label": "Papan arah",
+   "jejak": [
+    2400,
+    1600,
+    60,
+    40
+   ],
+   "base": 1640,
+   "tinggiBlockout": 120,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "warung-rujak-kelapa",
+   "label": "Warung rujak & kelapa",
+   "jejak": [
+    1620,
+    1600,
+    520,
+    98
+   ],
+   "base": 1698,
+   "tinggiBlockout": 170,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-1",
+   "label": null,
+   "jejak": [
+    1490,
+    1030,
+    40,
+    30
+   ],
+   "base": 1060,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  },
+  {
+   "id": "pohon-2",
+   "label": null,
+   "jejak": [
+    2600,
+    1200,
+    40,
+    30
+   ],
+   "base": 1230,
+   "tinggiBlockout": 260,
+   "solid": true,
+   "pintu": null
+  }
+ ],
+ "spots": [
+  {
+   "id": "pasir",
+   "nama": "Pasir hitam",
+   "verb": "Lihat",
+   "rect": [
+    520,
+    790,
+    580,
+    55
+   ],
+   "opsional": false
+  },
+  {
+   "id": "laut",
+   "nama": "Laut biru jernih",
+   "verb": "Lihat",
+   "rect": [
+    1650,
+    610,
+    400,
+    45
+   ],
+   "opsional": true
+  },
+  {
+   "id": "benteng",
+   "nama": "Benteng Jepang",
+   "verb": "Lihat",
+   "rect": [
+    300,
+    1285,
+    480,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "pondok",
+   "nama": "Pondok pantai",
+   "verb": "Lihat",
+   "rect": [
+    2200,
+    735,
+    250,
+    45
+   ],
+   "opsional": false
+  },
+  {
+   "id": "rujak",
+   "nama": "Warung rujak & kelapa",
+   "verb": "Mampir",
+   "rect": [
+    1700,
+    1700,
+    400,
+    45
+   ],
+   "opsional": false
+  }
+ ],
+ "exits": [
+  {
+   "id": "kota",
+   "nama": "Jalan ke Kota Sabang",
+   "rect": [
+    0,
+    1320,
+    60,
+    120
+   ],
+   "ke": "sabang-kota",
+   "jalanMasuk": false
+  },
+  {
+   "id": "gua",
+   "nama": "Jalan ke Gua Sarang",
+   "rect": [
+    2740,
+    1680,
+    60,
+    200
+   ],
+   "ke": "sabang-gua-sarang",
+   "jalanMasuk": false
+  }
+ ],
+ "entries": {
+  "barat": {
+   "x": 220,
+   "y": 1385,
+   "dir": "right"
+  },
+  "timur": {
+   "x": 2580,
+   "y": 1780,
+   "dir": "left"
+  }
+ },
+ "npcs": [
+  {
+   "id": "nelayan",
+   "nama": "Pak Usman (nelayan)",
+   "rute": [
+    [
+     450,
+     900
+    ],
+    [
+     1200,
+     900
+    ]
+   ],
+   "kecepatan": 22,
+   "jeda": 1,
+   "solid": false
+  },
+  {
+   "id": "rujak",
+   "nama": "Kak Nur (rujak)",
+   "rute": [
+    [
+     1300,
+     1800
+    ],
+    [
+     2200,
+     1800
+    ]
+   ],
+   "kecepatan": 20,
+   "jeda": 1,
+   "solid": false
+  }
+ ],
+ "oklusi": {
+  "aturan": "setiap prop yang bisa dilewati Zila di belakangnya dipotong dari latar.png yang sama ke oklusi/<id>.png (kanvas penuh, piksel identik); base = garis kaki prop (y bawah jejak); tools/dunia/potong_zona.py --cek menolak piksel yang dilukis ulang",
+  "kandidat": [
+   {
+    "id": "benteng-jepang-dilihat-dari-luar",
+    "base": 1280
+   },
+   {
+    "id": "meriam-tua",
+    "base": 1200
+   },
+   {
+    "id": "batu-karang-1",
+    "base": 685
+   },
+   {
+    "id": "batu-karang-2",
+    "base": 760
+   },
+   {
+    "id": "pondok-pantai",
+    "base": 731
+   },
+   {
+    "id": "lapak-rujak-kecil",
+    "base": 1480
+   },
+   {
+    "id": "bunker-kecil",
+    "base": 1350
+   },
+   {
+    "id": "papan-arah-1",
+    "base": 1390
+   },
+   {
+    "id": "papan-arah-2",
+    "base": 1640
+   },
+   {
+    "id": "warung-rujak-kelapa",
+    "base": 1698
+   },
+   {
+    "id": "pohon-1",
+    "base": 1060
+   },
+   {
+    "id": "pohon-2",
+    "base": 1230
+   }
+  ]
+ },
+ "fileYangDiharapkan": [
+  "art/dunia/sabang-anoi-itam/latar.png",
+  "art/dunia/sabang-anoi-itam/oklusi/<id>.png",
+  "art/dunia/sabang-anoi-itam/atas/<id>.png (opsional: kanopi/kabel/dahan di atas kepala)",
+  "art/dunia/sabang-anoi-itam/seni.json  {zona, oklusi:{id: base}}"
+ ]
+}

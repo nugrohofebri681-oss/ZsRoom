@@ -1,0 +1,434 @@
+{
+  "ukuranDunia": [
+    3000,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.641,
+      "source": {
+        "file": "bromo-savana-c0r0.png",
+        "original": "exec-3cdfcb88-a4d9-4008-bb71-dbd1d5e43e7f.png",
+        "sha256": "88295dfd0182f2af366b0ff15936823d71a7c81d49bf218d38b25d910c799d91"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 732,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.58,
+      "source": {
+        "file": "bromo-savana-c1r0.png",
+        "original": "exec-28b8daed-2cb5-439b-b128-5d4940f66194.png",
+        "sha256": "9d2062e70182c0749b54233b900a9366f021b2bcdaea4567ee37095d66d13c10"
+      }
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1464,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.908,
+      "source": {
+        "file": "bromo-savana-c2r0.png",
+        "original": "exec-d604b682-3ba3-49a3-a789-3f49ca926a41.png",
+        "sha256": "9a7737e9064115d4fd170c1fc6da52f4a027549a0721d651b1c988e6e29fc68c"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.398,
+      "source": {
+        "file": "bromo-savana-c0r1.png",
+        "original": "exec-404bac77-7050-4f63-abba-7a1143c1c9af.png",
+        "sha256": "f73aef13e28ae56c06413a84e4089c77044d5d1418740b33360d09431363064c"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 732,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.001,
+      "source": {
+        "file": "bromo-savana-c1r1.png",
+        "original": "exec-fc8197f4-998c-4f56-8fab-5d5d6df692c0.png",
+        "sha256": "5d0145ee82a6f9a563494a6821c4a49f6652fdf3e76a37410f50471b27045a9f"
+      }
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1464,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.842,
+      "source": {
+        "file": "bromo-savana-c2r1.png",
+        "original": "exec-d15763b8-7933-4b5c-93a4-e5f7ed59a342.png",
+        "sha256": "131c5a231fe6f3a6d494ab1b8dba5aad8a1386299fc67447766f18ad10aac125"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 4.298,
+      "source": {
+        "file": "bromo-savana-c0r2.png",
+        "original": "exec-f6ccfb1e-52ca-43d3-af58-0b692ff89001.png",
+        "sha256": "d370d2ba651c8f2e3506cb31cdfb3b5b29a4f5c8e9419af0a914df05714520eb"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 732,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 3.206,
+      "source": {
+        "file": "bromo-savana-c1r2.png",
+        "original": "exec-79c4e1cd-95a0-4e71-aaf2-a17e4a92647b.png",
+        "sha256": "c8b83c4feba57a7338d62520766c47f89f0b89ff0bc46d4cce653ce1120f30c5"
+      }
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1464,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "detailLuma": 2.571,
+      "source": {
+        "file": "bromo-savana-c2r2.png",
+        "original": "exec-d91bd7b3-e318-4ebf-a55f-7cb29fafc1c9.png",
+        "sha256": "b1fabeebb6e36146b8ee694872fc36f216af9f25573b7c8cc6a9e348dc1cb863"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        732,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 22.73,
+      "p90RGB": 57.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        0
+      ],
+      "overlap": 804,
+      "meanRGB": 22.64,
+      "p90RGB": 53.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 35.52,
+      "p90RGB": 79.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        488
+      ],
+      "overlap": 804,
+      "meanRGB": 34.64,
+      "p90RGB": 80.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 34.92,
+      "p90RGB": 76.0
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        976
+      ],
+      "overlap": 804,
+      "meanRGB": 23.42,
+      "p90RGB": 56.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "meanRGB": 26.48,
+      "p90RGB": 60.0
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "meanRGB": 26.23,
+      "p90RGB": 62.0
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "file": "bromo-savana-tree-west.png",
+      "original": "exec-49457b69-c1b8-42b1-a9d1-8f8f061c0bb8.png",
+      "sha256": "8161fea3ab52e12842096f28a44adfc399109fc353406839bc4eb3cd937a7659",
+      "patch": {
+        "art": "bromo-savana-tree-west",
+        "at": [
+          0,
+          125
+        ],
+        "edge": 8,
+        "mask": [
+          [
+            230,
+            324
+          ],
+          [
+            281,
+            251
+          ],
+          [
+            324,
+            196
+          ],
+          [
+            407,
+            184
+          ],
+          [
+            493,
+            199
+          ],
+          [
+            535,
+            273
+          ],
+          [
+            500,
+            341
+          ],
+          [
+            433,
+            365
+          ],
+          [
+            394,
+            447
+          ],
+          [
+            361,
+            509
+          ],
+          [
+            378,
+            554
+          ],
+          [
+            449,
+            590
+          ],
+          [
+            471,
+            633
+          ],
+          [
+            417,
+            662
+          ],
+          [
+            324,
+            668
+          ],
+          [
+            222,
+            637
+          ],
+          [
+            205,
+            590
+          ],
+          [
+            239,
+            526
+          ],
+          [
+            249,
+            470
+          ],
+          [
+            214,
+            430
+          ],
+          [
+            180,
+            385
+          ]
+        ]
+      }
+    },
+    {
+      "file": "bromo-savana-tree-east.png",
+      "original": "exec-e9f4f137-9fac-4e59-8b34-41c2d6ab2138.png",
+      "sha256": "4c63b75c8c851c6cb8a513b5db8f65680701df4e2c21e4aab014328cc6c33bd9",
+      "patch": {
+        "art": "bromo-savana-tree-east",
+        "at": [
+          1464,
+          148
+        ],
+        "edge": 7,
+        "mask": [
+          [
+            1182,
+            183
+          ],
+          [
+            1244,
+            175
+          ],
+          [
+            1310,
+            166
+          ],
+          [
+            1395,
+            193
+          ],
+          [
+            1402,
+            262
+          ],
+          [
+            1389,
+            306
+          ],
+          [
+            1361,
+            386
+          ],
+          [
+            1296,
+            436
+          ],
+          [
+            1267,
+            486
+          ],
+          [
+            1291,
+            536
+          ],
+          [
+            1389,
+            542
+          ],
+          [
+            1391,
+            591
+          ],
+          [
+            1322,
+            611
+          ],
+          [
+            1233,
+            614
+          ],
+          [
+            1174,
+            598
+          ],
+          [
+            1152,
+            564
+          ],
+          [
+            1179,
+            528
+          ],
+          [
+            1188,
+            501
+          ],
+          [
+            1183,
+            458
+          ],
+          [
+            1168,
+            422
+          ],
+          [
+            1134,
+            380
+          ],
+          [
+            1134,
+            327
+          ],
+          [
+            1140,
+            251
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "q": 95,
+  "alphaIdentical": true,
+  "samples": [
+    {
+      "frame": "idle-00.webp",
+      "width": 960,
+      "psnrDb": 42.91
+    },
+    {
+      "frame": "idle-00.webp",
+      "width": 640,
+      "psnrDb": 43.56
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 960,
+      "psnrDb": 42.88
+    },
+    {
+      "frame": "idle-01.webp",
+      "width": 640,
+      "psnrDb": 43.54
+    },
+    {
+      "frame": "minum-00.webp",
+      "width": 960,
+      "psnrDb": 43.04
+    },
+    {
+      "frame": "minum-00.webp",
+      "width": 640,
+      "psnrDb": 43.69
+    },
+    {
+      "frame": "minum-01.webp",
+      "width": 960,
+      "psnrDb": 42.91
+    },
+    {
+      "frame": "minum-01.webp",
+      "width": 640,
+      "psnrDb": 43.56
+    },
+    {
+      "frame": "minum-02.webp",
+      "width": 960,
+      "psnrDb": 42.92
+    },
+    {
+      "frame": "minum-02.webp",
+      "width": 640,
+      "psnrDb": 43.56
+    },
+    {
+      "frame": "minum-03.webp",
+      "width": 960,
+      "psnrDb": 42.73
+    },
+    {
+      "frame": "minum-03.webp",
+      "width": 640,
+      "psnrDb": 43.37
+    },
+    {
+      "frame": "minum-04.webp",
+      "width": 960,
+      "psnrDb": 42.86
+    },
+    {
+      "frame": "minum-04.webp",
+      "width": 640,
+      "psnrDb": 43.5
+    }
+  ],
+  "runtimeBytes": 1529036
+}

@@ -1,0 +1,7 @@
+{
+  "ringkasan": "Kedua pura tetap hanya menjadi pemandangan dari taman. Pertahankan batas tebing. Cocokkan ulang tapak kios terhadap frontage yang dilukis, periksa lorong tengah dan geser titik kelapa ke depan konter bila terhalang. Pijakan di sisi parkir perlu ditelusuri pada pijakan tangga yang dilukis.",
+  "status": "usulan untuk integrator, belum diterapkan pada runtime",
+  "unit": "u",
+  "pengukuran": {"perimeterPagarTebingY": 690, "frontageKiosUtaraY": [1115,1138], "frontageKiosSelatanY": [1420,1440], "celahLorongTengahX":[1240,1540],"titikKelapaUsulan":[1890,1460],"pijakanParkirY":[1580,1680]},
+  "areaTertutup": ["Pura Tanah Lot", "Pura Batu Bolong", "lereng tebing dan laut"]
+}

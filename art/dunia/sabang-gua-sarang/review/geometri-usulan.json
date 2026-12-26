@@ -1,0 +1,6 @@
+{
+ "ringkasan":"Selaraskan pagar dek dengan garis papan berhenti. Tahan batas publik di anak tangga tengah, tebing dan gua tidak dapat dimasuki. Sesuaikan pintu keluar barat terhadap jalur puncak; garis masuk pada blockout memerlukan pemeriksaan karena tutupan vegetasi tepi.",
+ "unit":"u",
+ "status":"usulan untuk integrasi",
+ "pengukuran":{"tanggaTengahX":[1150,1430],"warungFrontageY":1425,"gazeboFrontageY":1480,"pohonPertamaBaseY":1755,"pohonKeduaBaseY":1817}
+}

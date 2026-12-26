@@ -1,0 +1,67 @@
+{
+  "q": 95,
+  "alphaIdentical": true,
+  "samples": [
+    {
+      "frame": "main-00.webp",
+      "width": 960,
+      "psnrDb": 37.49
+    },
+    {
+      "frame": "main-00.webp",
+      "width": 640,
+      "psnrDb": 38.41
+    },
+    {
+      "frame": "main-01.webp",
+      "width": 960,
+      "psnrDb": 37.71
+    },
+    {
+      "frame": "main-01.webp",
+      "width": 640,
+      "psnrDb": 38.62
+    },
+    {
+      "frame": "main-02.webp",
+      "width": 960,
+      "psnrDb": 37.71
+    },
+    {
+      "frame": "main-02.webp",
+      "width": 640,
+      "psnrDb": 38.64
+    },
+    {
+      "frame": "main-03.webp",
+      "width": 960,
+      "psnrDb": 37.8
+    },
+    {
+      "frame": "main-03.webp",
+      "width": 640,
+      "psnrDb": 38.8
+    },
+    {
+      "frame": "main-04.webp",
+      "width": 960,
+      "psnrDb": 37.58
+    },
+    {
+      "frame": "main-04.webp",
+      "width": 640,
+      "psnrDb": 38.53
+    },
+    {
+      "frame": "main-05.webp",
+      "width": 960,
+      "psnrDb": 37.49
+    },
+    {
+      "frame": "main-05.webp",
+      "width": 640,
+      "psnrDb": 38.42
+    }
+  ],
+  "runtimeBytes": 2295682
+}

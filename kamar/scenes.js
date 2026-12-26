@@ -159,8 +159,10 @@
           restedAt = performance.now(); ZR.event('rest'); ZR.holdExpr('senang', 5000);
           api.line(BS.rested, 'senang'); api.state('tucked', true); btn.classList.add('done'); const s = btn.querySelector('small'); if (s) s.textContent = 'energi +12';
         } },
-        { id: 'scroll', label: 'Main HP', sub: BS.scrollSub, icon: 'phone', fn: () => toSleepMenu(() => sleepPick('scroll')) },
+        // K1 (inti/kamar-k1.js): with their reviewed scenes, phone and sleep play in the Oyen-style popup
+        { id: 'scroll', label: 'Main HP', sub: BS.scrollSub, icon: 'phone', fn: () => { if (k1('main-hp')) { ZScene.close(); ZKamarK1.hp(); return; } toSleepMenu(() => sleepPick('scroll')); } },
         { id: 'sleep', label: 'Tidur', sub: BS.sleepSub, icon: 'moon', fn: api => {
+          if (k1('tidur')) { ZScene.close(); ZKamarK1.tidur(); return; }
           if (ZR.state().lamp) { api.line(B.needDark, 'capek'); const l = api.hot('lamp'); l && (l.classList.remove('seen'), l.classList.remove('tapped'), void l.offsetWidth, l.classList.add('tapped')); return; }
           api.state('tucked', true); api.line(B.sleeping, 'capek');
           [[30, 40], [36, 30], [42, 22]].forEach(([x, y], i) => setTimeout(() => api.pop(x, y, 'z', 'z'), i * 380));
@@ -170,6 +172,7 @@
       ],
     });
   }
+  const k1 = key => !!(window.ZKamarK1 && ZKamarK1.siap(key));
   function lampState(api, on) { api.state('lamp', on); api.state('dark', !on); }
 
   // ----------------------------------------------------------------- tea table

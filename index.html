@@ -528,7 +528,7 @@ linear-gradient(155deg,#38203f,#5b3155 55%,#26182f)}
 .zbrand{font-weight:900;letter-spacing:1px;font-size:13px;color:#ffd7e6;text-shadow:2px 2px #512f48}
 .zclose{border:3px solid #0d0911;background:#70435f;color:#fff;box-shadow:inset 0 0 0 2px #c78ba7,3px 3px 0 #0d0911;padding:7px 12px;font:bold 11px monospace;border-radius:0}
 .zicons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:34px 28px 60px;height:calc(100% - 48px);align-content:start}
-.zapp{min-height:128px;border:4px solid #110c16;background:#24152dbd;color:white;border-radius:0;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:bold 11px monospace;text-align:center;box-shadow:inset 0 0 0 2px #6e4563,5px 5px 0 #100a14}
+.zapp[hidden]{display:none!important}.zapp{min-height:128px;border:4px solid #110c16;background:#24152dbd;color:white;border-radius:0;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:bold 11px monospace;text-align:center;box-shadow:inset 0 0 0 2px #6e4563,5px 5px 0 #100a14}
 .zapp:active{transform:translate(3px,3px);box-shadow:inset 0 0 0 2px #a66d8e,2px 2px 0 #100a14;background:#53304d}
 .zico{width:50px;height:50px;display:grid;place-items:center;font-size:30px;background:#d79ab3;border:3px solid #100b16;box-shadow:inset -5px -5px 0 #9c6683,inset 5px 5px 0 #f4c7d8}
 .zsub{font-size:9px;color:#c8aabd;font-weight:400;line-height:1.3}
@@ -554,6 +554,7 @@ linear-gradient(155deg,#38203f,#5b3155 55%,#26182f)}
   <div class="zbar"><div class="zbrand">♡ ZILA-PC</div><button class="zclose" onclick="closeLaptop()">CLOSE ✕</button></div>
   <div class="zicons">
    
+   <button class="zapp" id="zSuratTahunBaru" hidden onclick="openZApp('SURAT TAHUN BARU')"><span class="zico">🎆</span>Surat Tahun Baru<span class="zsub">to my favorite person ♡</span></button>
    <button class="zapp" onclick="openZApp('SAYANG OS')"><span class="zico">💗</span>SAYANG OS<span class="zsub">games · buka kalau · memories</span></button>
    <button class="zapp" onclick="openZApp('FOR YOU, ON THE HEAVY DAYS')"><span class="zico">💌</span>LETTERS<span class="zsub">for the heavy days</span></button>
    <button class="zapp" onclick="openZApp('SPECIAL DELIVERY')"><span class="zico">📦</span>SPECIAL DELIVERY<span class="zsub">a tiny surprise</span></button>
@@ -574,9 +575,11 @@ linear-gradient(155deg,#38203f,#5b3155 55%,#26182f)}
  <div id="ztoast"></div>
 </div>
 <script>
-const ZILA_APPS = {"DEAR ZILA": "surat/dear-zila.html", "SAYANG OS": "surat/sayang-os.html", "FOR YOU, ON THE HEAVY DAYS": "surat/for-you-on-the-heavy-days.html", "SPECIAL DELIVERY": "surat/special-delivery.html", "AKU ADA DI SINI": "surat/aku-ada-di-sini.html", "A RANDOM NOTE FOR YOU": "surat/a-random-note-for-you.html", "DENGAN PACE KAMU SENDIRI": "surat/dengan-pace-kamu-sendiri.html", "SEPAGI INI AKU SAYANG KAMU": "surat/sepagi-ini-aku-sayang-kamu.html", "KANGEN DARI FEBRI": "surat/kangen-dari-febri.html", "GOOD MORNING SAYANG": "surat/good-morning-sayang.html"};
+const ZILA_APPS = {"DEAR ZILA": "surat/dear-zila.html", "SAYANG OS": "surat/sayang-os.html", "FOR YOU, ON THE HEAVY DAYS": "surat/for-you-on-the-heavy-days.html", "SPECIAL DELIVERY": "surat/special-delivery.html", "AKU ADA DI SINI": "surat/aku-ada-di-sini.html", "A RANDOM NOTE FOR YOU": "surat/a-random-note-for-you.html", "DENGAN PACE KAMU SENDIRI": "surat/dengan-pace-kamu-sendiri.html", "SEPAGI INI AKU SAYANG KAMU": "surat/sepagi-ini-aku-sayang-kamu.html", "KANGEN DARI FEBRI": "surat/kangen-dari-febri.html", "GOOD MORNING SAYANG": "surat/good-morning-sayang.html", "SURAT TAHUN BARU": "surat/tahun-baru-2027.html"};
+// surat tahun baru muncul sendiri mulai 1 Januari 2027 jam 00.00 WIB
+function zNewYear(){const b=document.getElementById('zSuratTahunBaru');if(b)b.hidden=Date.now()<Date.UTC(2026,11,31,17)}zNewYear();setInterval(zNewYear,5000);
 function b64html(s){const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
-function openLaptop(){document.getElementById('zilaLaptop').classList.add('on');}
+function openLaptop(){zNewYear();document.getElementById('zilaLaptop').classList.add('on');}
 function closeLaptop(){closeZApp();document.getElementById('zilaLaptop').classList.remove('on');standFromPose('desk');}
 function openZApp(name){const f=document.getElementById('zframe');f.removeAttribute('srcdoc');f.src=ZILA_APPS[name];document.getElementById('zviewer').classList.add('on')}
 function closeZApp(){document.getElementById('zviewer').classList.remove('on');const f=document.getElementById('zframe');f.src='about:blank';f.removeAttribute('srcdoc')}

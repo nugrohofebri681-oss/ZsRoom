@@ -16,7 +16,7 @@ Jangan menghapus repository atau pengaturan Pages.
 
 ZILA'S WORLD — PAKET FINAL LENGKAP
 Kamar / Mixue / D'mentai / Jogja / Sabang / Bromo / Bali
-Termasuk 10 surat/aplikasi komputer dan 17 ilustrasi spot liburan.
+Termasuk 11 surat/aplikasi komputer dan 17 ilustrasi spot liburan.
 
 PAKET INI MANDIRI. TIDAK PERLU ZIP LAMA.
 Ekstrak ZIP. File index.html langsung ada di hasil ekstrak, bukan di dalam
@@ -30,7 +30,7 @@ SUSUNAN FINAL
 - cek-file.html      : pemeriksa kelengkapan unggahan
 - sw.js, manifest.webmanifest, icon-192.png, icon-512.png, .nojekyll
 - assets/            : gambar/video, dikelompokkan per bagian
-- surat/             : 10 HALAMAN HTML yang dibuka lewat komputer
+- surat/             : 11 HALAMAN HTML yang dibuka lewat komputer
 - 00-MULAI-DI-SINI.txt: panduan ini; boleh ikut diunggah
 
 ISI ASSETS (jumlah di luar .gitkeep)

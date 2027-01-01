@@ -1,6 +1,6 @@
 # Sprint 3 · Roadmap harmonisasi dunia: 29 peta, lalu NPC dan kendaraan
 
-Status: **batch 1 dibuka** (pemilik mengonfirmasi gaya R2). Batch 2–5, fase N dan fase K belum dibuka. Setiap batch dibuka hanya setelah keputusan pemilik atas batch sebelumnya. Batch 1 dibuka setelah pemilik mengonfirmasi gaya pilot R2. Semua artwork lewat Draft PR dengan `approved:false`, dan tidak ada merge ke main.
+Status: **batch 1 dalam tinjauan** (PR #282 Kawah, #283 Ubud, #284 Kuta; `TINJAUAN_BATCH1.md`). **Kontrak batch 2 disiapkan** (`KONTRAK_PRODUKSI_BATCH2.md`) dan belum dibuka, menunggu konfirmasi pemilik. Batch 3–5, fase N dan fase K belum dibuka. Setiap batch dibuka hanya setelah keputusan pemilik atas batch sebelumnya. Batch 1 dibuka setelah pemilik mengonfirmasi gaya pilot R2. Semua artwork lewat Draft PR dengan `approved:false`, dan tidak ada merge ke main.
 
 ## Prinsip yang berlaku untuk semua fase
 
@@ -19,7 +19,7 @@ Status: **batch 1 dibuka** (pemilik mengonfirmasi gaya R2). Batch 2–5, fase N 
 | Batch | Region | Peta | Jumlah | Catatan |
 |---|---|---|---|---|
 | **1** | Bali + Bromo (pilot) | Kuta, Ubud, Kawah Bromo | 3 | `KONTRAK_PRODUKSI_BATCH1.md`. Mengubah sektor pilot R2 menjadi peta penuh. |
-| **2** | Bali | Sanur, Tanah Lot, Uluwatu, Pandawa, Tegallalang, Bedugul, GWK* | 7 | Bali selesai (9/9). Bedugul membawa BK-6 (oklusi `pohon-3`). Uluwatu dan Tanah Lot: pura hanya dari jalur publik. |
+| **2** | Bali | Sanur, Tanah Lot, Uluwatu, Pandawa, Tegallalang, Bedugul, GWK* | 7 | `KONTRAK_PRODUKSI_BATCH2.md` (belum dibuka). Bali selesai (9/9). Bedugul membawa BK-6 (oklusi `pohon-3`). Uluwatu dan Tanah Lot: pura hanya dari jalur publik. |
 | **3** | Bromo | Lautan Pasir, Savana, Cemoro Lawang*, Penanjakan* | 4 | Bromo selesai (5/5). Pasir dan cahaya fajar mengikuti Kawah R2. |
 | **4** | Jogja | Borobudur, Prambanan, Keraton, Kotagede, Merapi, Parangtritis, Malioboro*, Beringharjo* | 8 | Borobudur membawa BK-6 (`pohon-1/2`). Candi dan keraton hanya dari area publik. Malioboro 1800×4300 adalah peta terpanjang. |
 | **5** | Sabang | KM0, Kota, Anoi Itam, Balohan, Gua Sarang, Rubiah, Iboih* | 7 | Sabang selesai (7/7). Identitas pantai dan laut Aceh. |

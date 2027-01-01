@@ -1,0 +1,115 @@
+{
+ "zona": "bali-kuta",
+ "sektor": [
+  {
+   "file": "c0r0.png",
+   "x": 0,
+   "y": 0,
+   "energi2x": 0.408,
+   "tetanggaIdentik": 0.014,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r0.png",
+   "x": 732,
+   "y": 0,
+   "energi2x": 0.421,
+   "tetanggaIdentik": 0.016,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c2r0.png",
+   "x": 1464,
+   "y": 0,
+   "energi2x": 0.411,
+   "tetanggaIdentik": 0.014,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c0r1.png",
+   "x": 0,
+   "y": 488,
+   "energi2x": 0.407,
+   "tetanggaIdentik": 0.007,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r1.png",
+   "x": 732,
+   "y": 488,
+   "energi2x": 0.423,
+   "tetanggaIdentik": 0.008,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c2r1.png",
+   "x": 1464,
+   "y": 488,
+   "energi2x": 0.404,
+   "tetanggaIdentik": 0.007,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c0r2.png",
+   "x": 0,
+   "y": 976,
+   "energi2x": 0.409,
+   "tetanggaIdentik": 0.01,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r2.png",
+   "x": 732,
+   "y": 976,
+   "energi2x": 0.419,
+   "tetanggaIdentik": 0.012,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c2r2.png",
+   "x": 1464,
+   "y": 976,
+   "energi2x": 0.403,
+   "tetanggaIdentik": 0.01,
+   "samaDenganLatar": 1.0
+  }
+ ],
+ "cekOklusi": [
+  "oklusi dicek: 9, salah: 0"
+ ],
+ "potongZona": "cek OK",
+ "geometriBeku": "geometri beku utuh: 29 peta",
+ "lockZila": "Zila lock intact: 63 files, default mode v2 (f06bdc2)",
+ "tepiPaintPass": [
+  {
+   "garis": "x=2266",
+   "dari": 52,
+   "sampai": 313,
+   "poligon": 0,
+   "art": "bali-kuta-coast-continuity",
+   "lompatan": 17.0,
+   "sekitar": 2.8,
+   "terlihat": true
+  }
+ ],
+ "walk": 3,
+ "indikatorGaya": {
+  "sprint2": {
+   "mikrotekstur": {
+    "median": 11.29,
+    "porsiPolos": 0.0
+   },
+   "teksturLantai": 19.8
+  },
+  "s3": {
+   "mikrotekstur": {
+    "median": 7.61,
+    "porsiPolos": 0.0
+   },
+   "teksturLantai": 19.9
+  }
+ },
+ "salah": [],
+ "lulusGerbangTeknis": true,
+ "catatan": "Tepi paint pass dan indikator gaya bukan gerbang; dinilai mata. approved:false."
+}

@@ -1,0 +1,439 @@
+{
+ "zona": "bali-ubud",
+ "titik": [
+  {
+   "id": "masuk-parkir",
+   "x": 1300,
+   "y": 1760,
+   "dir": "up"
+  },
+  {
+   "id": "masuk-sawah",
+   "x": 2490,
+   "y": 340,
+   "dir": "down"
+  },
+  {
+   "id": "masuk-timur",
+   "x": 2650,
+   "y": 950,
+   "dir": "left"
+  },
+  {
+   "id": "poi-pintu-air",
+   "x": 1344,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "id": "poi-pura",
+   "x": 540,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "id": "poi-sawah",
+   "x": 1776,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "id": "poi-pasar-seni",
+   "x": 1296,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "id": "poi-kafe",
+   "x": 1956,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "id": "poi-meja",
+   "x": 2232,
+   "y": 1560,
+   "dir": "up"
+  },
+  {
+   "id": "keluar-sanur",
+   "x": 1476,
+   "y": 1896,
+   "dir": "down"
+  },
+  {
+   "id": "keluar-tegallalang",
+   "x": 2508,
+   "y": 336,
+   "dir": "up"
+  },
+  {
+   "id": "keluar-bedugul",
+   "x": 2664,
+   "y": 1116,
+   "dir": "right"
+  }
+ ],
+ "hasil": [
+  {
+   "versi": "s2",
+   "zila": [
+    1300,
+    1760
+   ],
+   "kamera": [
+    532,
+    976
+   ],
+   "id": "masuk-parkir",
+   "x": 1300,
+   "y": 1760,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1300,
+    1760
+   ],
+   "kamera": [
+    532,
+    976
+   ],
+   "id": "masuk-parkir",
+   "x": 1300,
+   "y": 1760,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    2490,
+    340
+   ],
+   "kamera": [
+    1264,
+    0
+   ],
+   "id": "masuk-sawah",
+   "x": 2490,
+   "y": 340,
+   "dir": "down"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    2490,
+    340
+   ],
+   "kamera": [
+    1264,
+    0
+   ],
+   "id": "masuk-sawah",
+   "x": 2490,
+   "y": 340,
+   "dir": "down"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    2650,
+    950
+   ],
+   "kamera": [
+    1264,
+    378
+   ],
+   "id": "masuk-timur",
+   "x": 2650,
+   "y": 950,
+   "dir": "left"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    2650,
+    950
+   ],
+   "kamera": [
+    1264,
+    378
+   ],
+   "id": "masuk-timur",
+   "x": 2650,
+   "y": 950,
+   "dir": "left"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    1344,
+    936
+   ],
+   "kamera": [
+    576,
+    364
+   ],
+   "id": "poi-pintu-air",
+   "x": 1344,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1344,
+    936
+   ],
+   "kamera": [
+    576,
+    364
+   ],
+   "id": "poi-pintu-air",
+   "x": 1344,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    540,
+    936
+   ],
+   "kamera": [
+    0,
+    364
+   ],
+   "id": "poi-pura",
+   "x": 540,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    540,
+    936
+   ],
+   "kamera": [
+    0,
+    364
+   ],
+   "id": "poi-pura",
+   "x": 540,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    1776,
+    936
+   ],
+   "kamera": [
+    1008,
+    364
+   ],
+   "id": "poi-sawah",
+   "x": 1776,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1776,
+    936
+   ],
+   "kamera": [
+    1008,
+    364
+   ],
+   "id": "poi-sawah",
+   "x": 1776,
+   "y": 936,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    1296,
+    1356
+   ],
+   "kamera": [
+    528,
+    784
+   ],
+   "id": "poi-pasar-seni",
+   "x": 1296,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1296,
+    1356
+   ],
+   "kamera": [
+    528,
+    784
+   ],
+   "id": "poi-pasar-seni",
+   "x": 1296,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    1956,
+    1356
+   ],
+   "kamera": [
+    1188,
+    784
+   ],
+   "id": "poi-kafe",
+   "x": 1956,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1956,
+    1356
+   ],
+   "kamera": [
+    1188,
+    784
+   ],
+   "id": "poi-kafe",
+   "x": 1956,
+   "y": 1356,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    2232,
+    1560
+   ],
+   "kamera": [
+    1264,
+    976
+   ],
+   "id": "poi-meja",
+   "x": 2232,
+   "y": 1560,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    2232,
+    1560
+   ],
+   "kamera": [
+    1264,
+    976
+   ],
+   "id": "poi-meja",
+   "x": 2232,
+   "y": 1560,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    1476,
+    1896
+   ],
+   "kamera": [
+    708,
+    976
+   ],
+   "id": "keluar-sanur",
+   "x": 1476,
+   "y": 1896,
+   "dir": "down"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    1476,
+    1896
+   ],
+   "kamera": [
+    708,
+    976
+   ],
+   "id": "keluar-sanur",
+   "x": 1476,
+   "y": 1896,
+   "dir": "down"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    2508,
+    336
+   ],
+   "kamera": [
+    1264,
+    0
+   ],
+   "id": "keluar-tegallalang",
+   "x": 2508,
+   "y": 336,
+   "dir": "up"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    2508,
+    336
+   ],
+   "kamera": [
+    1264,
+    0
+   ],
+   "id": "keluar-tegallalang",
+   "x": 2508,
+   "y": 336,
+   "dir": "up"
+  },
+  {
+   "versi": "s2",
+   "zila": [
+    2664,
+    1116
+   ],
+   "kamera": [
+    1264,
+    544
+   ],
+   "id": "keluar-bedugul",
+   "x": 2664,
+   "y": 1116,
+   "dir": "right"
+  },
+  {
+   "versi": "s3",
+   "zila": [
+    2664,
+    1116
+   ],
+   "kamera": [
+    1264,
+    544
+   ],
+   "id": "keluar-bedugul",
+   "x": 2664,
+   "y": 1116,
+   "dir": "right"
+  }
+ ]
+}

@@ -156,7 +156,7 @@ art/dunia/<zona>/s3/review/               opsional: frame renderer, contact shee
    - `oklusi_ulang.py --cek` dengan `--seni`, `--latar-baru` dan `--pembanding` (halo);
    - `beku-geometri.cjs --cek`;
    - lock Zila.
-   - Alat tinjau peta penuh (`tinjau_peta.py`, perluasan `tinjau_pilot.py` ke semua sektor) disiapkan Claude **setelah pemilik mengonfirmasi R2**, sebelum PR pertama ditinjau.
+   - Alat tinjau peta penuh: `tools/dunia/tinjau_peta.py` (gerbang teknis) dan `tools/dunia/tinjau-peta.cjs` (frame renderer). Hasil batch 1: `TINJAUAN_BATCH1.md`.
 2. **Claude, tinjauan di game** lewat salinan sementara (`ZDunia.pasangSeni`), tanpa menyentuh `assets/`:
    - frame renderer dengan kamera identik Sprint 2 vs S3 di setiap entry, POI dan exit;
    - potret HP dan lanskap;

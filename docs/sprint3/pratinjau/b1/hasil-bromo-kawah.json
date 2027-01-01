@@ -1,0 +1,80 @@
+{
+ "zona": "bromo-kawah",
+ "sektor": [
+  {
+   "file": "c0r0.png",
+   "x": 0,
+   "y": 0,
+   "energi2x": 0.404,
+   "tetanggaIdentik": 0.009,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r0.png",
+   "x": 864,
+   "y": 0,
+   "energi2x": 0.407,
+   "tetanggaIdentik": 0.009,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c0r1.png",
+   "x": 0,
+   "y": 688,
+   "energi2x": 0.411,
+   "tetanggaIdentik": 0.011,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r1.png",
+   "x": 864,
+   "y": 688,
+   "energi2x": 0.419,
+   "tetanggaIdentik": 0.012,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c0r2.png",
+   "x": 0,
+   "y": 1376,
+   "energi2x": 0.397,
+   "tetanggaIdentik": 0.014,
+   "samaDenganLatar": 1.0
+  },
+  {
+   "file": "c1r2.png",
+   "x": 864,
+   "y": 1376,
+   "energi2x": 0.402,
+   "tetanggaIdentik": 0.016,
+   "samaDenganLatar": 1.0
+  }
+ ],
+ "cekOklusi": [
+  "oklusi dicek: 3, salah: 0"
+ ],
+ "potongZona": "cek OK",
+ "geometriBeku": "geometri beku utuh: 29 peta",
+ "lockZila": "Zila lock intact: 63 files, default mode v2 (f06bdc2)",
+ "tepiPaintPass": "tidak ada tepi tanpa transisi",
+ "walk": 6,
+ "indikatorGaya": {
+  "sprint2": {
+   "mikrotekstur": {
+    "median": 8.49,
+    "porsiPolos": 0.01
+   },
+   "teksturLantai": 33.0
+  },
+  "s3": {
+   "mikrotekstur": {
+    "median": 8.1,
+    "porsiPolos": 0.02
+   },
+   "teksturLantai": 37.6
+  }
+ },
+ "salah": [],
+ "lulusGerbangTeknis": true,
+ "catatan": "Tepi paint pass dan indikator gaya bukan gerbang; dinilai mata. approved:false."
+}

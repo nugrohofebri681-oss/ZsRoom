@@ -1,0 +1,392 @@
+{
+  "ukuranDunia": [
+    2400,
+    2400
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-abc986fd-cfee-4b47-81d8-d07a2a45c89a.png",
+        "sha256": "1fdb4b66242ab1ca121d46e6d3aec38931215419a5cc2900d3b5d7cf466726c6",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 864,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-f4a660c3-5980-4643-8207-a7b66e9f275a.png",
+        "sha256": "54de6f713a6b14585a406413f095e5fe5d26065dc55671f5ecd45458c769417c",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-5820b3cd-63f6-47c1-94da-a7b130f55f7d.png",
+        "sha256": "7fbfcc45f0c93bd635e4b27e14b58c7226b7a7c9d0d3df473b89f225e43731ab",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 864,
+      "y": 688,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-7e341371-1802-4996-9ce3-2e94a64589d6.png",
+        "sha256": "caed56783522ef6843f52bd990b1b563c2b1b56a163830883f7b01921a27a81e",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-c41f0c56-65cb-4ba3-bd3c-7fe071160d2a.png",
+        "sha256": "fc9ba1199ef0d0d9c2614e4ccbed71e6378528e125901c12aa6a36993dc5667f",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 864,
+      "y": 1376,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "bromo-kawah-r2.png",
+        "sha256": "042478899bbb488e2ffeb0ea995444ba1fca5842477192d99ea0f7cb4dcc1239",
+        "asal": "Pilot R2"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        864,
+        0
+      ],
+      "overlap": 672,
+      "selisihSumberRataRGB": 16.87,
+      "selisihJalurRataRGB": 7.15,
+      "jalurRingkas": [
+        439,
+        460,
+        451,
+        409,
+        345,
+        335,
+        340,
+        330
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        864,
+        688
+      ],
+      "overlap": 672,
+      "selisihSumberRataRGB": 14.17,
+      "selisihJalurRataRGB": 6.23,
+      "jalurRingkas": [
+        285,
+        262,
+        239,
+        212,
+        184,
+        147,
+        177,
+        235
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        864,
+        1376
+      ],
+      "overlap": 672,
+      "selisihSumberRataRGB": 13.8,
+      "selisihJalurRataRGB": 8.28,
+      "jalurRingkas": [
+        177,
+        176,
+        86,
+        63,
+        75,
+        115,
+        167,
+        163
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        688
+      ],
+      "overlap": 336,
+      "selisihSumberRataRGB": 15.41,
+      "selisihJalurRataRGB": 7.01,
+      "jalurRingkas": [
+        236,
+        209,
+        151,
+        96,
+        153,
+        248,
+        229,
+        189,
+        184,
+        206,
+        162,
+        162,
+        188,
+        223,
+        205,
+        156,
+        168,
+        104,
+        115
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        1376
+      ],
+      "overlap": 336,
+      "selisihSumberRataRGB": 17.75,
+      "selisihJalurRataRGB": 7.64,
+      "jalurRingkas": [
+        61,
+        77,
+        22,
+        29,
+        60,
+        40,
+        48,
+        75,
+        119,
+        65,
+        67,
+        66,
+        78,
+        143,
+        178,
+        226,
+        239,
+        241,
+        281
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "art": "bromo-kawah-crater-continuity",
+      "at": [
+        520,
+        0
+      ],
+      "transisi": 11,
+      "polygon": [
+        [
+          537,
+          0
+        ],
+        [
+          1168,
+          0
+        ],
+        [
+          1149,
+          70
+        ],
+        [
+          1136,
+          116
+        ],
+        [
+          1118,
+          162
+        ],
+        [
+          1099,
+          198
+        ],
+        [
+          1090,
+          247
+        ],
+        [
+          1054,
+          288
+        ],
+        [
+          1016,
+          325
+        ],
+        [
+          992,
+          366
+        ],
+        [
+          954,
+          405
+        ],
+        [
+          904,
+          434
+        ],
+        [
+          835,
+          447
+        ],
+        [
+          749,
+          451
+        ],
+        [
+          680,
+          426
+        ],
+        [
+          630,
+          390
+        ],
+        [
+          594,
+          353
+        ],
+        [
+          541,
+          320
+        ],
+        [
+          526,
+          278
+        ],
+        [
+          509,
+          227
+        ],
+        [
+          523,
+          188
+        ],
+        [
+          531,
+          138
+        ],
+        [
+          520,
+          91
+        ]
+      ],
+      "sha256": "38466fbe54e3973388149f60e7d3315661c986a137e3a448128e9b9e5d4fe459",
+      "sumber": "exec-946ab247-fa94-4084-881b-f2199da80d2c.png"
+    },
+    {
+      "art": "bromo-kawah-ash-continuity",
+      "at": [
+        0,
+        1376
+      ],
+      "transisi": 11,
+      "polygon": [
+        [
+          0,
+          893
+        ],
+        [
+          133,
+          886
+        ],
+        [
+          242,
+          877
+        ],
+        [
+          349,
+          880
+        ],
+        [
+          438,
+          869
+        ],
+        [
+          534,
+          873
+        ],
+        [
+          605,
+          880
+        ],
+        [
+          667,
+          902
+        ],
+        [
+          728,
+          922
+        ],
+        [
+          768,
+          953
+        ],
+        [
+          792,
+          985
+        ],
+        [
+          797,
+          1023
+        ],
+        [
+          0,
+          1023
+        ]
+      ],
+      "sha256": "4c95f6ac07a48684c2810d6aa26ba63172884fa3044698227693734211cd96a1",
+      "sumber": "exec-9de45f4d-aca0-47cd-b8b0-49f0adfd6ce0.png"
+    }
+  ]
+}

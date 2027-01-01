@@ -1,0 +1,137 @@
+/* ZScene — Level C interaction popup (kamar/zscene.js). Warm-cream card like the other room
+   panels (tokens from kamar/cream.css), illustrated stage, tappable hotspots. */
+#zsScene{position:absolute;inset:0;z-index:16460;display:none;align-items:center;justify-content:center;padding:12px;
+  background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%);font-family:var(--zu-sans);
+  --zu-bg1:#fbf1e4;--zu-bg2:#f1dfc8;--zu-edge:#2a1720;--zu-line:#c99a7e;--zu-line2:#d9b8a0;--zu-ink:#3a2229;--zu-soft:#5f3d44;--zu-dim:#8a6a64;
+  --zu-rose:#c4557a;--zu-rose2:#a9436a;--zu-rose3:#8f3558;--zu-gold:#a8721a;--zu-paper:#fffaf3;--zu-paper-ink:#3a2229;
+  --zc-btn1:#fffaf3;--zc-btn2:#f3e2cd;--zc-btnh1:#fff;--zc-btnh2:#f8e6d2;--zc-hair:#2a172022;color:var(--zu-ink)}
+#zsScene.on{display:flex}
+.zsCard{position:relative;display:flex;flex-direction:column;gap:10px;width:min(100%,720px);max-height:100%;padding:12px 14px 14px;border-radius:14px;
+  background:linear-gradient(180deg,var(--zu-bg1),var(--zu-bg2));border:3px solid var(--zu-edge);
+  box-shadow:0 0 0 2px var(--zu-line) inset,0 8px 0 #00000030,0 24px 50px #000a;animation:zuRise .22s cubic-bezier(.2,.9,.3,1)}
+.zsHead{display:flex;align-items:center;gap:10px}
+.zsHead .txt{flex:1;min-width:0}
+.zsHead .zuTitle{color:var(--zu-ink)}
+.zsClose{background:#2a172012;color:var(--zu-ink)}
+.zsBody{display:flex;flex-direction:column;gap:10px;min-height:0}
+.zsSide{display:flex;flex-direction:column;gap:10px;min-width:0}
+.zsStageWrap{min-height:0;display:flex;justify-content:center}
+.zsStage{--ratio:1.6;position:relative;width:min(100%,calc((100dvh - 250px) * var(--ratio)));aspect-ratio:var(--ratio);border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 2px var(--zu-edge),0 0 0 4px var(--zu-line2);background:#2a1720;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.zsArt,.zsLayers,.zsHots,.zsFx{position:absolute;inset:0}
+.zsArt canvas,.zsArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.zsLayers{pointer-events:none}
+.zsLayer{position:absolute;inset:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1)}
+.zsTag{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:9px;background:#fffaf3e6;color:var(--zu-rose3);font:700 10px/1.4 var(--zu-mono);letter-spacing:.06em}
+.zsTag:empty{display:none}
+/* hotspots: invisible areas with a soft pulsing dot so touch players can find them */
+.zsHot{position:absolute;appearance:none;border:0;padding:0;background:transparent;cursor:pointer;border-radius:10px;min-width:36px;min-height:36px}
+.zsHot i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff8;box-shadow:0 0 0 2px #c4557acc,0 0 10px #fff9;animation:zsPulse 1.8s ease-in-out infinite}
+.zsHot span{position:absolute;left:50%;top:calc(50% + 12px);transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:9px;background:#2a1720d9;color:#fff;
+  font:700 11px/1.4 var(--zu-sans);opacity:0;transition:opacity .15s;pointer-events:none}
+.zsHot:hover span,.zsHot:focus-visible span{opacity:1}
+.zsHot:hover,.zsHot:focus-visible{box-shadow:inset 0 0 0 2px #fff6,0 0 0 2px #c4557a88;outline:none}
+.zsHot.tapped i{animation:zsTap .35s ease-out}
+.zsHot.seen i{background:#fff4;box-shadow:0 0 0 2px #c4557a66;animation:none}
+@keyframes zsPulse{50%{transform:scale(1.25);opacity:.7}}
+@keyframes zsTap{50%{transform:scale(1.8)}}
+.zsPop{position:absolute;transform:translate(-50%,-50%);font:900 26px/1 var(--zu-sans);color:#ff7aa8;text-shadow:0 2px 0 #2a1720,0 0 8px #fff;pointer-events:none;animation:zsFloat 1.05s ease-out forwards}
+.zsPop.star{color:#ffe08a}.zsPop.drop{color:#8fc8ff}.zsPop.z{color:#d9d4ff;font-size:22px}
+@keyframes zsFloat{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-190%) scale(.9)}}
+.zsLine{margin:0;min-height:2.9em;padding:8px 12px;border-radius:9px;background:var(--zu-paper);box-shadow:0 0 0 1px var(--zu-line);font:600 15px/1.45 var(--zu-sans);color:var(--zu-paper-ink)}
+.zsLine.in{animation:zsLine .25s ease-out}
+@keyframes zsLine{from{opacity:.2;transform:translateY(4px)}}
+.zsActs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.zsActs .zuAct b{display:block}
+/* scene states (set through api.state) */
+#zsScene .wiggle{animation:zsWiggle .5s ease-in-out}
+@keyframes zsWiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.zsLayer.night{background:radial-gradient(ellipse at 88% 18%,#0000 0,#0000 0) ,#0b0c2ad0;mix-blend-mode:multiply;opacity:0}
+#zsScene.s-dark .zsLayer.night{opacity:1}
+.zsLayer.glow{background:radial-gradient(circle at var(--gx,85%) var(--gy,22%),#ffd08a88,#ffd08a00 38%);mix-blend-mode:screen;opacity:0}
+#zsScene.s-lamp .zsLayer.glow{opacity:1}
+.zsLayer.curtain{opacity:1}
+.zsLayer.curtain:before,.zsLayer.curtain:after{content:"";position:absolute;top:10%;bottom:12%;width:30%;background:repeating-linear-gradient(90deg,#c85a80 0 10px,#b44a70 10px 20px);
+  box-shadow:inset 0 -8px 0 #8f3558,0 4px 10px #0006;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.zsLayer.curtain:before{left:20%;transform:translateX(-110%)}
+.zsLayer.curtain:after{right:22%;transform:translateX(110%)}
+#zsScene.s-closed .zsLayer.curtain:before{transform:none}
+#zsScene.s-closed .zsLayer.curtain:after{transform:none}
+.zsLayer.blanket{background:linear-gradient(180deg,#0000 47%,#e48aa8cc 47%,#c86a8cdd);opacity:0;transform:translateY(6%)}
+#zsScene.s-tucked .zsLayer.blanket{opacity:1;transform:none}
+.zsLayer.neon{background:radial-gradient(ellipse at 52% 87%,#ff9cc8aa,#ff9cc800 30%);mix-blend-mode:screen}
+#zsScene.s-neonoff .zsLayer.neon{opacity:0}
+#zsScene:not(.art).s-neonoff .zsArt{filter:saturate(.85) brightness(.92)}
+.zsLayer.candle{background:radial-gradient(circle at 74% 30%,#ffcf7a99,#ffcf7a00 30%);mix-blend-mode:screen;animation:zsFlicker 1.6s ease-in-out infinite}
+#zsScene.s-candleoff .zsLayer.candle{opacity:0}
+@keyframes zsFlicker{50%{opacity:.75}}
+/* reading view replaces the stage content with a book spread */
+.zsBook{position:absolute;inset:4% 3%;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:6px;background:#efe0c8;box-shadow:0 10px 24px #0008,inset 0 0 0 2px #2a172040}
+.zsBook:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#0000,#2a172033,#0000)}
+.zsPage{position:relative;padding:8% 9%;display:flex;flex-direction:column;gap:8px;font:600 14px/1.5 var(--zu-sans);color:#3a2229;overflow:hidden}
+.zsPage h5{margin:0;font:800 12px var(--zu-mono);letter-spacing:.1em;color:var(--zu-rose3);text-transform:uppercase}
+.zsPanel{flex:1;min-height:0;border:2px solid #3a2229;border-radius:4px;background:repeating-linear-gradient(135deg,#fff6ea 0 8px,#f6e8d4 8px 16px);
+  display:flex;align-items:flex-end;padding:6px 8px;font:700 12px/1.35 var(--zu-sans)}
+.zsPanel em{font-style:normal;background:#fffaf3;border:1.5px solid #3a2229;border-radius:10px;padding:2px 7px}
+.zsPage .pn{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:700 10px var(--zu-mono);color:#8a6a64}
+.zsBook.turn{animation:zsTurn .35s ease-in-out}
+@keyframes zsTurn{50%{transform:perspective(900px) rotateY(-8deg) scale(.98)}}
+.zsMug{position:absolute;left:34%;top:30%;width:26%;aspect-ratio:1;border-radius:8% 8% 30% 30%;background:linear-gradient(90deg,#fdf3ea,#f1dccb);
+  border:3px solid #3a2229;box-shadow:0 10px 0 -4px #2a172055}
+.zsMug:after{content:"";position:absolute;right:-26%;top:22%;width:26%;height:40%;border:3px solid #3a2229;border-left:0;border-radius:0 40% 40% 0}
+.zsMug i{position:absolute;left:6%;right:6%;bottom:8%;height:var(--fill,0%);border-radius:0 0 30% 30%;background:linear-gradient(#c98a4a,#a8682f);transition:height .8s ease}
+.zsMug b{position:absolute;left:50%;top:-38%;width:40%;height:40%;margin-left:-20%;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%);opacity:var(--steam,0);animation:zsSteam 2s ease-in-out infinite}
+@keyframes zsSteam{50%{transform:translateY(-14%) scale(1.15)}}
+.zsMugTag{position:absolute;left:34%;top:72%;width:34%;text-align:center;font:700 9px/1.3 var(--zu-mono);color:#fff;background:#2a1720b3;border-radius:6px;padding:2px}
+@media (orientation:portrait) and (max-width:700px){
+  #zsScene{align-items:flex-end;padding:0}
+  .zsCard{width:100%;border-radius:16px 16px 0 0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .zsStage{width:min(100%,calc((100dvh - 330px) * var(--ratio)))}
+  .zsActs{grid-template-columns:1fr 1fr}
+}
+@media (max-height:460px){
+  .zsCard{gap:6px;padding:8px 10px;width:min(100%,900px)}
+  .zsHead .zuTitle{font-size:15px}
+  .zsBody{flex-direction:row;align-items:flex-start}
+  .zsStageWrap{flex:0 0 auto}
+  .zsStage{width:min(56vw,calc((100dvh - 96px) * var(--ratio)))}
+  .zsSide{flex:1;gap:6px}
+  .zsLine{font-size:13px;min-height:0;padding:6px 10px}
+  .zsActs{grid-template-columns:1fr 1fr;gap:6px}
+  .zsActs .zuAct{min-height:44px;padding:6px 10px}
+  .zsActs .zuAct small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.zsHot i,.zsLayer.candle,.zsMug b{animation:none}.zsCard{animation:none}}
+.zsActs .zuAct{min-width:0}.zsActs .zuAct span{min-width:0}
+/* delivered Codex layers: hidden until their scene state is on (manifest "state") */
+.zsArt .zsL{opacity:0;transition:opacity .45s ease}
+.zsArt .zsL[data-state=""]{opacity:1}
+#zsScene.s-closed .zsL[data-state=closed],#zsScene.s-dark .zsL[data-state=dark],#zsScene.s-lamp .zsL[data-state=lamp],
+#zsScene.s-tucked .zsL[data-state=tucked],#zsScene.s-neonoff .zsL[data-state=neonoff],#zsScene.s-candleoff .zsL[data-state=candleoff],
+#zsScene.s-poured .zsL[data-state=poured]{opacity:1}
+.zsFx,.zsTag{pointer-events:none}
+/* delivered Codex art drives every state with painted layers: no temp CSS art, no panel filter */
+#zsScene.art .zsLayer.curtain,#zsScene.art .zsLayer.neon,#zsScene.art .zsLayer.candle,#zsScene.art .zsMug,#zsScene.art .zsMugTag{display:none}
+#zsScene.art .zsArt{filter:none}
+/* illustrated comic: each page image (3:4, two panels) with its captions on a paper strip below */
+.zsBook.img{inset:3% 2.5%}
+.zsPage.art{padding:4% 4% 7%;gap:5px}
+.zsPage.art img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;border-radius:3px}
+.zsPage .cap{margin:0;display:grid;gap:2px;font:700 12px/1.3 var(--zu-sans);color:#3a2229}
+.zsPage .cap span:before{content:"▲ ";color:var(--zu-rose3);font-size:.8em}
+.zsPage .cap span+span:before{content:"▼ "}
+.zsPage .orn{display:block;width:58%;margin:0 auto 4px;height:auto}
+@media (max-height:460px),(max-width:420px){.zsPage .cap{font-size:10.5px}.zsPage.art{padding:3% 3% 6%}}
+/* phone portrait reads one page at a time; wide screens put the text beside a bigger book */
+.zsBook.single{grid-template-columns:1fr}.zsBook.single:before{display:none}
+@media (min-width:900px) and (min-height:461px){
+  #zsScene.reading .zsCard{width:min(100%,1060px)}
+  #zsScene.reading .zsBody{flex-direction:row;align-items:center}
+  #zsScene.reading .zsStageWrap{flex:1 1 auto}
+  #zsScene.reading .zsStage{width:min(100%,calc((100dvh - 130px) * var(--ratio)))}
+  #zsScene.reading .zsSide{flex:0 0 250px}
+  #zsScene.reading .zsActs{grid-template-columns:1fr}
+}
+.zsBook.side .zsPage.art{flex-direction:row;align-items:center;padding:4%}
+.zsBook.side .zsPage.art img{height:100%;width:auto;max-width:62%;flex:0 0 auto}
+.zsBook.side .cap{flex:1;font-size:12px;align-self:center}

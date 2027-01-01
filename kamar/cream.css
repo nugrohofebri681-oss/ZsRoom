@@ -1,0 +1,59 @@
+/* Warm-cream modal theme for the bedroom (docs/bedroom-v2/UI_RULES.md).
+   Centered interaction popups (activity sheet, moments, wardrobe/mirror/makeup, sleep menu,
+   photo album) take the paper / wood / rose palette of the original bedroom art instead of the
+   old plum night panels. Done by re-pointing the ZUI tokens inside those containers, plus the
+   few colours that were hard-coded for a dark panel. The laptop (ZILA-PC) keeps its own screen
+   look on purpose: it is a computer display inside the world, not a room popup.
+   Loaded after ui.css / lemari.css / makeup.css / album.css. Remove this file to roll back. */
+body.zr-room #zuSheet, body.zr-room #zuMoment, body.zr-room #lBubble, body.zr-room #sleepMenu, body.zr-room #zaAlbum{
+  --zu-bg1:#fbf1e4; --zu-bg2:#f1dfc8; --zu-well:#ead3b9; --zu-edge:#2a1720;
+  --zu-line:#c99a7e; --zu-line2:#d9b8a0; --zu-ink:#3a2229; --zu-soft:#5f3d44; --zu-dim:#8a6a64;
+  --zu-rose:#c4557a; --zu-rose2:#a9436a; --zu-rose3:#8f3558; --zu-gold:#a8721a; --zu-sky:#3f6fb8; --zu-mint:#2f8a5c;
+  --zu-paper:#fffaf3; --zu-paper-ink:#3a2229; --zu-paper-acc:#b44f7f;
+  --zc-btn1:#fffaf3; --zc-btn2:#f3e2cd; --zc-btnh1:#ffffff; --zc-btnh2:#f8e6d2; --zc-hair:#2a172022;
+}
+/* backdrop: dim the room, warm not violet */
+body.zr-room #zuSheet, body.zr-room #lBubble, body.zr-room #zaAlbum{background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%)}
+body.zr-room #sleepMenu:before{background:radial-gradient(ellipse at 50% 60%,#4a2a1c55,#140b0ccc 75%)}
+
+/* cards */
+body.zr-room .zuCard, body.zr-room #lBubble .lBox, body.zr-room #sleepMenu .sleepBox, body.zr-room .zaCard{
+  color:var(--zu-ink);border:3px solid var(--zu-edge);
+  box-shadow:0 0 0 2px var(--zu-line) inset,0 8px 0 #00000030,0 24px 50px #000a}
+body.zr-room .zuCard:before{background:linear-gradient(90deg,transparent,var(--zu-rose),transparent)}
+body.zr-room .zuTitle, body.zr-room .zaPlace h4, body.zr-room #lBubble .lTop{color:var(--zu-ink)}
+body.zr-room #sleepMenu .sleepBox{color:var(--zu-ink)}
+body.zr-room #sleepMenu .sleepQ, body.zr-room #sleepMenu .callTitle{color:var(--zu-rose3)}
+body.zr-room #sleepMenu .sleepLoadText, body.zr-room #sleepMenu .callSub, body.zr-room #sleepMenu .callBack{color:var(--zu-dim)}
+
+/* close / back: always visible, round, dark ink on paper */
+body.zr-room .zuClose, body.zr-room #lBubble #lClose{background:#2a172012;color:var(--zu-ink)}
+body.zr-room .zuClose:hover, body.zr-room #lBubble #lClose:hover{background:#2a172024;color:var(--zu-ink)}
+
+/* buttons */
+body.zr-room #lBubble .lBox button, body.zr-room #sleepMenu .sleepChoice, body.zr-room #sleepMenu .callBtn{
+  color:var(--zu-ink);border:1px solid var(--zc-hair);background:linear-gradient(180deg,var(--zc-btn1),var(--zc-btn2));
+  box-shadow:0 0 0 1px var(--zu-line),0 3px 0 #2a172040}
+body.zr-room #lBubble .lBox button:hover, body.zr-room #lBubble .lBox button.selected,
+body.zr-room #sleepMenu .sleepChoice:hover, body.zr-room #sleepMenu .callBtn:hover{background:linear-gradient(180deg,var(--zc-btnh1),var(--zc-btnh2))}
+body.zr-room #lBubble #lChoices{background:linear-gradient(180deg,#f1dfc800,#f1dfc8 30%)}
+body.zr-room #lBubble #lChoices button:first-child{background:linear-gradient(180deg,#e07fa4,#c4557a);color:#fff;border-color:#2a1720}
+body.zr-room #lClothes button.wearing, body.zr-room #mTools button.selected{box-shadow:inset 0 0 0 2px var(--zu-rose),0 3px 0 #2a172040}
+body.zr-room #lBubble #lSpeech{box-shadow:0 0 0 1px var(--zu-line)}
+body.zr-room .zuAct.ghost{border-color:var(--zc-hair)}
+body.zr-room .zuChip[aria-pressed="true"]{color:#fff;border-color:var(--zu-edge)}
+body.zr-room .zuProg{background:#e4cdb2;box-shadow:inset 0 0 0 1px var(--zc-hair)}
+body.zr-room .zuPager i{background:#2a172030}
+body.zr-room .zuArt .tag{background:#fffaf3e6;color:var(--zu-rose3)}
+body.zr-room .zaCount, body.zr-room .zaTile.lock i{background:#2a17200f}
+body.zr-room .zaWarn{background:#f6d6dd;color:#6b2238}
+body.zr-room .zaHead{border-bottom-color:#2a172022}
+body.zr-room #sleepMenu .sleepLoadBar{background:#ead3b9;border-color:var(--zu-edge)}
+/* activity buttons and chips */
+body.zr-room .zuAct{color:var(--zu-ink);border-color:var(--zc-hair);background:linear-gradient(180deg,var(--zc-btn1),var(--zc-btn2));box-shadow:0 0 0 1px var(--zu-line),0 3px 0 #2a172040}
+body.zr-room .zuAct:hover{background:linear-gradient(180deg,var(--zc-btnh1),var(--zc-btnh2))}
+body.zr-room .zuAct:active{box-shadow:0 0 0 1px var(--zu-line),0 1px 0 #2a172040}
+body.zr-room .zuAct.primary{background:linear-gradient(180deg,#e07fa4,#c4557a);color:#fff;border-color:var(--zu-edge)}
+body.zr-room .zuAct.primary .zuI, body.zr-room .zuAct.primary small{color:#fff}
+body.zr-room .zuAct.ghost{background:transparent;box-shadow:none}
+body.zr-room .zuChip{background:var(--zc-btn1);color:var(--zu-soft)}

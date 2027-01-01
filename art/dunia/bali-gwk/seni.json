@@ -1,0 +1,24 @@
+{
+ "zona": "bali-gwk",
+ "oklusi": {
+  "gerbang-loket-1": 2794,
+  "gerbang-loket-2": 2794,
+  "kain-ukiran": 2767,
+  "kedai-kopi-es-kelapa": 2340,
+  "kios-timur": 2770,
+  "monumen-garuda-wisnu-kencana": 814,
+  "pagar-lotus-barat": 1410,
+  "pagar-lotus-timur": 1410,
+  "panggung-amfiteater": 1442,
+  "panggung-tari": 2414,
+  "papan-kuta": 3005,
+  "papan-pandawa": 3037,
+  "papan-uluwatu": 3037,
+  "patung-garuda": 1186,
+  "pohon-1": 2773,
+  "pohon-2": 2778,
+  "toko-suvenir": 2329
+ },
+ "sumber": "Rekonstruksi dari runtime assets/dunia/bali-gwk (tile webp q92 + oklusi.webp) untuk Sprint 3 Batch 2",
+ "catatan": "latar.png = acuan KOMPOSISI (lossy asal), bukan master; jangan dipotong kembali ke assets/. Base oklusi = data runtime / GEOMETRI_BEKU."
+}

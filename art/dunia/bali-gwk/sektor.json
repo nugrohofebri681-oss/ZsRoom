@@ -1,0 +1,74 @@
+{
+ "ukuranDunia": [
+  3400,
+  3200
+ ],
+ "overlapMin": 298,
+ "ukuranSektor": [
+  1536,
+  1024
+ ],
+ "sektor": [
+  {
+   "file": "c0r0.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "file": "c1r0.png",
+   "x": 932,
+   "y": 0
+  },
+  {
+   "file": "c2r0.png",
+   "x": 1864,
+   "y": 0
+  },
+  {
+   "file": "c0r1.png",
+   "x": 0,
+   "y": 725
+  },
+  {
+   "file": "c1r1.png",
+   "x": 932,
+   "y": 725
+  },
+  {
+   "file": "c2r1.png",
+   "x": 1864,
+   "y": 725
+  },
+  {
+   "file": "c0r2.png",
+   "x": 0,
+   "y": 1451
+  },
+  {
+   "file": "c1r2.png",
+   "x": 932,
+   "y": 1451
+  },
+  {
+   "file": "c2r2.png",
+   "x": 1864,
+   "y": 1451
+  },
+  {
+   "file": "c0r3.png",
+   "x": 0,
+   "y": 2176
+  },
+  {
+   "file": "c1r3.png",
+   "x": 932,
+   "y": 2176
+  },
+  {
+   "file": "c2r3.png",
+   "x": 1864,
+   "y": 2176
+  }
+ ],
+ "catatan": "Sprint 3 persiapan Batch 2: grid untuk lukis ulang native. Sprint 2 GWK tidak punya sektor lossless; tidak ada sektor/ di sini."
+}

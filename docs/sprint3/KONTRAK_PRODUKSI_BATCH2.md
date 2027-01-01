@@ -1,6 +1,6 @@
 # Sprint 3 · Kontrak produksi peta penuh · Batch 2: Bali (7 peta)
 
-Status: **disiapkan, BELUM DIBUKA.** Produksi dimulai hanya setelah pemilik mengonfirmasi pembukaan Batch 2. Semua keluaran lewat Draft PR dengan `approved:false`, dan tidak digabung ke main.
+Status: **DIBUKA.** Pemilik: "Setujui dan buka Batch 2". Issue produksi ditautkan di handoff #275. Data GWK (§3) sudah disiapkan di `art/dunia/bali-gwk/`, sehingga ketujuh peta bisa dikerjakan paralel. Semua keluaran lewat Draft PR dengan `approved:false`, dan tidak digabung ke main.
 
 Kontrak ini melanjutkan `KONTRAK_PRODUKSI_BATCH1.md`: keluaran §3, aturan §4 dan tinjauan §6 di sana berlaku penuh. Di bawah ini hanya yang baru atau khusus Batch 2.
 
@@ -22,7 +22,7 @@ Acuan:
 | Bedugul (`bali-bedugul`) | 2800×2000 | 6 (2×3) | 9 | Membawa BK-6 (`pohon-3`) |
 | GWK · Ungasan (`bali-gwk`) | 3400×3200 | disiapkan Claude (§3) | 17 | Peta Wave 1, tanpa master lossless |
 
-Setelah Batch 2, Bali lengkap (9/9) dalam gaya baru. Enam peta pertama bisa dikerjakan paralel, satu PR per zona. GWK menyusul setelah persiapannya (§3).
+Setelah Batch 2, Bali lengkap (9/9) dalam gaya baru. Ketujuh peta bisa dikerjakan paralel, satu PR per zona.
 
 ## 2. Aturan baru dari Batch 1
 
@@ -36,7 +36,7 @@ Setelah Batch 2, Bali lengkap (9/9) dalam gaya baru. Enam peta pertama bisa dike
 
 ## 3. GWK: persiapan data oleh Claude, sebelum Codex melukis
 
-GWK hanya punya tile runtime webp (`assets/dunia/bali-gwk/`, 16 tile dan `oklusi.webp`). Saat Batch 2 dibuka, Claude menyiapkan `art/dunia/bali-gwk/`:
+GWK hanya punya tile runtime webp (`assets/dunia/bali-gwk/`, 16 tile dan `oklusi.webp`). **Sudah disiapkan** Claude di `art/dunia/bali-gwk/` (lihat README di sana):
 - `latar.png`: tile digabung lossless dari webp runtime. Ini **acuan komposisi**, bukan master, dan tidak dipakai sebagai piksel akhir.
 - `sektor.json`: grid 1536×1024 dengan overlap ≥ 128 px (3×4 sektor).
 - `oklusi/<id>.png`: mask 17 oklusi yang diekstrak dari atlas `oklusi.webp` dan data `occ`, dengan base dari `GEOMETRI_BEKU.json`.

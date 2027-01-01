@@ -89,3 +89,11 @@ Pratinjau HP: `docs/sprint3/pratinjau/index.html`. Arsip pilot ada di `pilot.htm
 - **Ubud** dan **Kawah**: siap dinilai pemilik untuk integrasi. Integrasi dikerjakan Claude lewat Draft PR terpisah, dengan regresi penuh berurutan, setelah pemilik menyetujui.
 - **Kuta**: satu perbaikan lokal (laut x 2266), lalu dinilai ulang. Tidak perlu mengulang tahap pilot atau melukis ulang bagian lain.
 - **Batch 2**: kontrak disiapkan di `KONTRAK_PRODUKSI_BATCH2.md` dan menunggu konfirmasi pemilik.
+
+## 6. Keputusan pemilik
+
+Pemilik: **"Setujui dan buka Batch 2"**.
+
+- **Ubud** dan **Kawah Bromo** disetujui untuk integrasi ke game. Integrasi dikerjakan Claude lewat Draft PR terpisah dengan regresi penuh berurutan. `approved` di data runtime tetap `false` sampai pemilik mengubahnya sendiri.
+- **Kuta** menunggu perbaikan garis laut, lalu dinilai ulang.
+- **Batch 2** dibuka.

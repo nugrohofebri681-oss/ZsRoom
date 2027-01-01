@@ -52,5 +52,12 @@ Lock Zila: 63 file utuh. Geometri beku: 29 peta utuh. Hasil baseline dan integra
    - **Diperbaiki** dengan aturan yang sama, di audit posisi dan pelacak per-frame: hanya kendaraan, dan hanya di dalam lajur. NPC pejalan kaki tetap wajib di lantai.
    - Setelah perbaikan: 4/4 lolos dua kali berturut-turut, semua audit `bad` kosong.
 2. **`og-room-smoke`: "room lines free of omaygaddd / 😭" (3 viewport).**
-   - `ZILA_LINES` di `kamar/dialog.js` memuat "😭" sejak commit Policy R `02bfa5c` (2026-12-13), dan tidak berubah sejak itu.
-   - Ini keputusan isi dialog dan di luar lingkup integrasi art, jadi **tidak diubah**. Pemilik perlu memutuskan: menyesuaikan dialog atau menyesuaikan cek ini dengan Personality Bible.
+   - Cek lama melarang 😭 sama sekali, padahal `ZILA_PERSONALITY_BIBLE.md` §5 (Policy R, commit `02bfa5c`) mengizinkannya.
+   - Keputusan pemilik: **"Sesuaikan cek tesnya"**. Dialog tidak diubah.
+   - Cek baru mengikuti Bible:
+     - larangan "omaygaddd" dan "im so pretty" tetap berlaku;
+     - emoji hanya dari set 😭 🙄 🤏🏻 🤍 ✨;
+     - paling banyak satu emoji per baris;
+     - baris beremoji paling banyak 10 % (Bible: "tidak di setiap baris").
+   - Sekarang 4 dari 615 baris beremoji, dan semuanya sesuai aturan. Tes lolos di 3 viewport.
+   - Uji negatif: "Omaygaddd", emoji di luar set, dua emoji dalam satu baris, dan emoji di setiap baris semuanya ditolak.

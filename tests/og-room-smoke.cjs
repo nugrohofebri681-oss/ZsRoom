@@ -192,9 +192,17 @@ function serve() {
     check(await p.evaluate(() => !Object.keys(M.done).length), 'second tap clears the look');
     await p.evaluate(() => vEnd());
 
-    // --- voice: no theatrical defaults left in the room data
-    const loud = await p.evaluate(() => (JSON.stringify(ZILA_LINES).match(/omay|😭|im so pretty/gi) || []).length);
-    check(loud === 0, 'room lines free of "omaygaddd" / "😭" defaults');
+    // --- voice (docs/character/ZILA_PERSONALITY_BIBLE.md §5): no theatrical defaults ("omaygaddd", "im so pretty");
+    // emoji only from the Bible's set 😭 🙄 🤏🏻 🤍 ✨, at most one per line and not on every line (≤ 10 % of the lines)
+    const voice = await p.evaluate(() => {
+      const lines = []; (function walk(o) { if (typeof o === 'string') lines.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(walk); })(ZILA_LINES);
+      const OK = ['😭', '🙄', '🤏', '🤍', '✨'], em = lines.map(l => l.match(/\p{Extended_Pictographic}/gu) || []);
+      return { n: lines.length, loud: lines.filter(l => /omay|im so pretty/i.test(l)), foreign: [...new Set(em.flat().filter(e => !OK.includes(e)))],
+        many: lines.filter((l, i) => em[i].length > 1), withEmoji: em.filter(e => e.length).length };
+    });
+    check(voice.loud.length === 0, 'room lines free of "omaygaddd" / "im so pretty" defaults');
+    check(!voice.foreign.length && !voice.many.length && voice.withEmoji <= voice.n * 0.1,
+      `room emoji follow the Personality Bible (${voice.withEmoji}/${voice.n} lines, set ok: ${!voice.foreign.length}, ≤1 per line: ${!voice.many.length})`);
 
     check(errors.length === 0, 'no console errors / HTTP ≥ 400' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
     await p.close();

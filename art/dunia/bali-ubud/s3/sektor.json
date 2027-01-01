@@ -1,0 +1,454 @@
+{
+  "ukuranDunia": [
+    2800,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-e167549b-f627-4c0b-b538-be01e1ba5505.png",
+        "sha256": "64d31bbdb7f39bdb6142004133baca045e020aecef929e9c998fcbd4cc941a5c",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 1264,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-20c4c39f-1bc0-49dc-a58f-f281bc25be15.png",
+        "sha256": "8d95534f2149217c86d1b2859056355c371d8a629b9b457abb863f07f651abbe",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-a34fb379-907e-4037-91df-8ed9d68ba1b5.png",
+        "sha256": "eb3437e47cc9b6a69ec17a06a9c4d2f9855eef77f27be6b605ee34b9f6497955",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 1264,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-77dbad38-3e33-464e-bedd-4da70e6299c0.png",
+        "sha256": "49ff6e41e4a0b0942fc96b864791a61974bda446bdd21dd9871b739d737fd8e7",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-6438bde4-a55d-424b-a630-e7d2a36390a9.png",
+        "sha256": "154dfa5bdd45121630da8c7d59f83eaa9296b5da0b22aeadf681a42c4c27ba4b",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 1264,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-06f01566-fdce-4581-b3a0-331249f140ab.png",
+        "sha256": "9f9ab677ac02fe381ad6fbb84ade16d28aeff52ac6bb8094e7021295733b3ae2",
+        "asal": "ImageGen native"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        0
+      ],
+      "overlap": 272,
+      "selisihSumberRataRGB": 20.85,
+      "selisihJalurRataRGB": 12.69,
+      "jalurRingkas": [
+        89,
+        116,
+        158,
+        150,
+        136,
+        119,
+        134,
+        124
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        488
+      ],
+      "overlap": 272,
+      "selisihSumberRataRGB": 16.95,
+      "selisihJalurRataRGB": 10.3,
+      "jalurRingkas": [
+        43,
+        106,
+        75,
+        117,
+        116,
+        60,
+        121,
+        110
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        1264,
+        976
+      ],
+      "overlap": 272,
+      "selisihSumberRataRGB": 16.78,
+      "selisihJalurRataRGB": 9.98,
+      "jalurRingkas": [
+        74,
+        98,
+        120,
+        94,
+        181,
+        168,
+        142,
+        211
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "selisihSumberRataRGB": 22.5,
+      "selisihJalurRataRGB": 8.45,
+      "jalurRingkas": [
+        274,
+        271,
+        303,
+        307,
+        314,
+        303,
+        323,
+        312,
+        329,
+        315,
+        289,
+        331,
+        343,
+        366,
+        386,
+        329,
+        360,
+        386,
+        355,
+        352,
+        260,
+        237
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "selisihSumberRataRGB": 14.05,
+      "selisihJalurRataRGB": 5.94,
+      "jalurRingkas": [
+        265,
+        231,
+        238,
+        246,
+        263,
+        244,
+        250,
+        259,
+        244,
+        242,
+        285,
+        268,
+        267,
+        249,
+        267,
+        273,
+        299,
+        273,
+        270,
+        271,
+        290,
+        263
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "art": "bali-ubud-canal-continuity",
+      "at": [
+        580,
+        210
+      ],
+      "transisi": 8,
+      "polygon": [
+        [
+          600,
+          382
+        ],
+        [
+          652,
+          376
+        ],
+        [
+          731,
+          380
+        ],
+        [
+          790,
+          374
+        ],
+        [
+          847,
+          377
+        ],
+        [
+          889,
+          393
+        ],
+        [
+          902,
+          423
+        ],
+        [
+          905,
+          461
+        ],
+        [
+          897,
+          510
+        ],
+        [
+          866,
+          555
+        ],
+        [
+          824,
+          581
+        ],
+        [
+          774,
+          572
+        ],
+        [
+          710,
+          586
+        ],
+        [
+          661,
+          583
+        ],
+        [
+          602,
+          577
+        ],
+        [
+          578,
+          550
+        ],
+        [
+          576,
+          519
+        ],
+        [
+          579,
+          472
+        ],
+        [
+          578,
+          430
+        ]
+      ],
+      "sha256": "67b514d2e709d07144b2d170aca6a04173156f04d7fbb20d71307b3b2c4e27b5",
+      "sumber": "exec-c59e1b6e-8da2-4265-92dc-16d3f6c93e04.png"
+    },
+    {
+      "art": "bali-ubud-plaza-continuity",
+      "at": [
+        640,
+        976
+      ],
+      "transisi": 14,
+      "polygon": [
+        [
+          409,
+          270
+        ],
+        [
+          491,
+          263
+        ],
+        [
+          581,
+          267
+        ],
+        [
+          661,
+          278
+        ],
+        [
+          745,
+          315
+        ],
+        [
+          816,
+          353
+        ],
+        [
+          860,
+          391
+        ],
+        [
+          880,
+          439
+        ],
+        [
+          892,
+          497
+        ],
+        [
+          871,
+          550
+        ],
+        [
+          870,
+          610
+        ],
+        [
+          876,
+          667
+        ],
+        [
+          867,
+          716
+        ],
+        [
+          864,
+          758
+        ],
+        [
+          892,
+          787
+        ],
+        [
+          848,
+          818
+        ],
+        [
+          787,
+          822
+        ],
+        [
+          726,
+          818
+        ],
+        [
+          657,
+          812
+        ],
+        [
+          602,
+          810
+        ],
+        [
+          544,
+          786
+        ],
+        [
+          502,
+          752
+        ],
+        [
+          500,
+          697
+        ],
+        [
+          482,
+          652
+        ],
+        [
+          454,
+          611
+        ],
+        [
+          419,
+          567
+        ],
+        [
+          401,
+          516
+        ],
+        [
+          375,
+          467
+        ],
+        [
+          382,
+          415
+        ],
+        [
+          375,
+          351
+        ],
+        [
+          387,
+          307
+        ]
+      ],
+      "sha256": "f2939db503c0c81bd927faea139c50151d7c8ef9315ab563bca5ac3a354fafdb",
+      "sumber": "exec-e0f30d79-c585-458a-a5a9-c2653d63b163.png"
+    }
+  ]
+}

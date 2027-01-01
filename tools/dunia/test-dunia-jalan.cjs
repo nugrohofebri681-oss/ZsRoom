@@ -106,7 +106,10 @@ const NPC_AUDIT = () => {
   const z = currentMap, defs = ZDunia.zones[z]._npcs || [], st = ZDunia.npc[z] || [], kursi = ZDunia.zones[z].kursi || [], out = [];
   defs.forEach((n, i) => {
     const s = st[i], foot = [Math.round(s.x), Math.round(s.y)];
-    if (blocked(s.x, s.y)) out.push({ id: n.id + '/' + n.rupa, foot, why: 'tidak di lantai' });
+    // a vehicle (ZDUNIA_RUPA[rupa].kendaraan, KONTRAK_KENDARAAN.md, Wave 4) may also be on the zone's lajur (road, water),
+    // the same rule as test-dunia-npc.cjs; everyone else must stand on walkable floor
+    const kend = (ZDUNIA_RUPA[n.rupa] || {}).kendaraan, lajur = (ZDunia.zones[z].lajur || []).some(r => s.x >= r[0] && s.x <= r[0] + r[2] && s.y >= r[1] && s.y <= r[1] + r[3]);
+    if (blocked(s.x, s.y) && !(kend && lajur)) out.push({ id: n.id + '/' + n.rupa, foot, why: kend ? 'kendaraan di luar lantai dan lajur' : 'tidak di lantai' });
     if (n.pose === 'duduk' && !kursi.some(([x, y]) => Math.hypot(x - s.x, y - s.y) <= 6)) out.push({ id: n.id + '/' + n.rupa, foot, why: 'duduk tanpa kursi' });
   });
   // plus every NPC that stood on a solid at ANY frame since the zone opened (walkers between their route points)
@@ -129,7 +132,7 @@ const NPC_AUDIT = () => {
   const tur = async (p, zone, langkah) => {
     await p.evaluate(z => ZDunia.enter(z), zone); await settle(p, zone);
     // track every NPC's highest and lowest y from the moment the zone opens (used for the level checks)
-    await p.evaluate(z => { const L = window.__lacak = {}; const f = () => { if (currentMap !== z) return; (ZDunia.zones[z]._npcs || []).forEach((n, i) => { const s = ZDunia.npc[z][i], o = L[n.id] = L[n.id] || { lo: 1e9, hi: -1e9 }; o.lo = Math.min(o.lo, Math.round(s.y)); o.hi = Math.max(o.hi, Math.round(s.y)); if (blocked(s.x, s.y)) { const b = L.__bad = L.__bad || {}; b[n.id] = b[n.id] || [Math.round(s.x), Math.round(s.y)]; } }); requestAnimationFrame(f); }; f(); }, zone);
+    await p.evaluate(z => { const L = window.__lacak = {}; const f = () => { if (currentMap !== z) return; (ZDunia.zones[z]._npcs || []).forEach((n, i) => { const s = ZDunia.npc[z][i], o = L[n.id] = L[n.id] || { lo: 1e9, hi: -1e9 }; o.lo = Math.min(o.lo, Math.round(s.y)); o.hi = Math.max(o.hi, Math.round(s.y)); if (blocked(s.x, s.y) && !((ZDUNIA_RUPA[n.rupa] || {}).kendaraan && (ZDunia.zones[z].lajur || []).some(r => s.x >= r[0] && s.x <= r[0] + r[2] && s.y >= r[1] && s.y <= r[1] + r[3]))) { const b = L.__bad = L.__bad || {}; b[n.id] = b[n.id] || [Math.round(s.x), Math.round(s.y)]; } }); requestAnimationFrame(f); }; f(); }, zone);
     const log = [], said = [];
     for (const [kind, id, mode] of langkah) {
       const r = await kunjungi(p, zone, kind, id, mode); log.push(r);

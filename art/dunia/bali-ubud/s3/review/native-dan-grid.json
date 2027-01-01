@@ -1,0 +1,165 @@
+{
+  "zona": "bali-ubud",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "energi2x": 0.451,
+      "tetanggaIdentik": 0.006
+    },
+    {
+      "file": "c1r0.png",
+      "energi2x": 0.44,
+      "tetanggaIdentik": 0.008
+    },
+    {
+      "file": "c0r1.png",
+      "energi2x": 0.438,
+      "tetanggaIdentik": 0.009
+    },
+    {
+      "file": "c1r1.png",
+      "energi2x": 0.425,
+      "tetanggaIdentik": 0.009
+    },
+    {
+      "file": "c0r2.png",
+      "energi2x": 0.434,
+      "tetanggaIdentik": 0.011
+    },
+    {
+      "file": "c1r2.png",
+      "energi2x": 0.421,
+      "tetanggaIdentik": 0.011
+    }
+  ],
+  "mask": [
+    {
+      "id": "kafe",
+      "base": 1230,
+      "bbox": [
+        1900,
+        991,
+        2420,
+        1231
+      ]
+    },
+    {
+      "id": "lapak-seni-1",
+      "base": 1210,
+      "bbox": [
+        260,
+        994,
+        560,
+        1211
+      ]
+    },
+    {
+      "id": "lapak-seni-2",
+      "base": 1210,
+      "bbox": [
+        640,
+        995,
+        940,
+        1211
+      ]
+    },
+    {
+      "id": "lapak-seni-3",
+      "base": 1210,
+      "bbox": [
+        1020,
+        1005,
+        1320,
+        1211
+      ]
+    },
+    {
+      "id": "pintu-air-1",
+      "base": 810,
+      "bbox": [
+        699,
+        574,
+        791,
+        699
+      ]
+    },
+    {
+      "id": "pintu-air-2",
+      "base": 810,
+      "bbox": [
+        1086,
+        575,
+        1180,
+        698
+      ]
+    },
+    {
+      "id": "pintu-air-3",
+      "base": 810,
+      "bbox": [
+        1510,
+        579,
+        1614,
+        709
+      ]
+    },
+    {
+      "id": "pohon-1",
+      "base": 1090,
+      "bbox": [
+        22,
+        778,
+        224,
+        1093
+      ]
+    },
+    {
+      "id": "pohon-2",
+      "base": 1590,
+      "bbox": [
+        1551,
+        1352,
+        1768,
+        1588
+      ]
+    },
+    {
+      "id": "pohon-3",
+      "base": 1090,
+      "bbox": [
+        2469,
+        762,
+        2748,
+        1123
+      ]
+    },
+    {
+      "id": "pura-desa-dilihat-dari-jalan",
+      "base": 660,
+      "bbox": [
+        96,
+        235,
+        559,
+        601
+      ]
+    }
+  ],
+  "indikator": {
+    "sprint2": {
+      "mikrotekstur": {
+        "median": 8.1,
+        "porsiPolos": 0.0
+      },
+      "teksturLantai": 37.2
+    },
+    "sprint3": {
+      "mikrotekstur": {
+        "median": 5.61,
+        "porsiPolos": 0.0
+      },
+      "teksturLantai": 37.7
+    }
+  }
+}

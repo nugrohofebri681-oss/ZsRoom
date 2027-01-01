@@ -1,0 +1,568 @@
+{
+  "zona": "bromo-kawah",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 10238,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1212,
+              "y": 732,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 2004,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1704,
+              "y": 696,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1116,
+              "y": 2112,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1656,
+              "y": 2172,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-bawah",
+          "round": "s2",
+          "file": "desktop-s2-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              432,
+              1376
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s2",
+          "file": "desktop-s2-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              443.9994297319661,
+              160.05778716077168
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-tangga",
+          "round": "s2",
+          "file": "desktop-s2-poi-tangga.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2004,
+            "cam": [
+              432.0003119410507,
+              1375.9683899735273
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-poten",
+          "round": "s2",
+          "file": "desktop-s2-poi-poten.jpg",
+          "state": {
+            "x": 1704,
+            "y": 696,
+            "cam": [
+              863.9903422984631,
+              124.0279894381274
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kuda",
+          "round": "s2",
+          "file": "desktop-s2-poi-kuda.jpg",
+          "state": {
+            "x": 1116,
+            "y": 2112,
+            "cam": [
+              348.01341347084275,
+              1375.967454138373
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-warung",
+          "round": "s2",
+          "file": "desktop-s2-poi-warung.jpg",
+          "state": {
+            "x": 1656,
+            "y": 2172,
+            "cam": [
+              863.9865865314197,
+              1375.9999999855838
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-pasir",
+          "round": "s2",
+          "file": "desktop-s2-keluar-pasir.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2292,
+            "cam": [
+              432.0112298805364,
+              1375.9999999999993
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-bawah",
+          "round": "s3",
+          "file": "desktop-s3-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              432.0000000001802,
+              1375.9999999999993
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s3",
+          "file": "desktop-s3-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              443.999336897635,
+              160.06719437299034
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-tangga",
+          "round": "s3",
+          "file": "desktop-s3-poi-tangga.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2004,
+            "cam": [
+              432.0003119410811,
+              1375.968389970446
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-poten",
+          "round": "s3",
+          "file": "desktop-s3-poi-poten.jpg",
+          "state": {
+            "x": 1704,
+            "y": 696,
+            "cam": [
+              863.9887701144728,
+              124.0325458602479
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kuda",
+          "round": "s3",
+          "file": "desktop-s3-poi-kuda.jpg",
+          "state": {
+            "x": 1116,
+            "y": 2112,
+            "cam": [
+              348.0134134702439,
+              1375.9674541401087
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-warung",
+          "round": "s3",
+          "file": "desktop-s3-poi-warung.jpg",
+          "state": {
+            "x": 1656,
+            "y": 2172,
+            "cam": [
+              863.9865865314197,
+              1375.9999999855838
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-pasir",
+          "round": "s3",
+          "file": "desktop-s3-keluar-pasir.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2292,
+            "cam": [
+              432.0112298805364,
+              1375.9999999999993
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 10238,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1212,
+              "y": 732,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 2004,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1704,
+              "y": 696,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1116,
+              "y": 2112,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1656,
+              "y": 2172,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-bawah",
+          "round": "s2",
+          "file": "a05-potret-s2-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              927.9586367193986,
+              1530
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s2",
+          "file": "a05-potret-s2-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              939.9582149491606,
+              237.04544574313323
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "masuk-bawah",
+          "round": "s3",
+          "file": "a05-potret-s3-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              927.9586498577279,
+              1529.998584345015
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s3",
+          "file": "a05-potret-s3-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              939.9582739969973,
+              237.03908333875157
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        }
+      ]
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 10238,
+        "spots": [
+          {
+            "id": "kawah",
+            "at": {
+              "x": 1212,
+              "y": 732,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "tangga",
+            "at": {
+              "x": 1200,
+              "y": 2004,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "poten",
+            "at": {
+              "x": 1704,
+              "y": 696,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "kuda",
+            "at": {
+              "x": 1116,
+              "y": 2112,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 1656,
+              "y": 2172,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "pasir",
+            "walk": false,
+            "at": {
+              "x": 1200,
+              "y": 2292,
+              "dir": "down"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "bawah",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "kuda",
+            "route": true
+          },
+          {
+            "id": "warga",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-bawah",
+          "round": "s2",
+          "file": "a05-lanskap-s2-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              432,
+              1376
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s2",
+          "file": "a05-lanskap-s2-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              443.99950956949084,
+              160.04969695826364
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-bawah",
+          "round": "s3",
+          "file": "a05-lanskap-s3-masuk-bawah.jpg",
+          "state": {
+            "x": 1200,
+            "y": 2270,
+            "cam": [
+              432.00001313830376,
+              1375.9986686518862
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kawah",
+          "round": "s3",
+          "file": "a05-lanskap-s3-poi-kawah.jpg",
+          "state": {
+            "x": 1212,
+            "y": 732,
+            "cam": [
+              443.99968805873635,
+              160.0316100480492
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    }
+  }
+}

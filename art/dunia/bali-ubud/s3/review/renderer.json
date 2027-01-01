@@ -1,0 +1,808 @@
+{
+  "zona": "bali-ubud",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 21371,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1344,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1296,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1476,
+              "y": 1896,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2508,
+              "y": 336,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1116,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "desktop-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              532,
+              976
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-sawah",
+          "round": "s2",
+          "file": "desktop-s2-masuk-sawah.jpg",
+          "state": {
+            "x": 2490,
+            "y": 340,
+            "cam": [
+              1263.9809715826552,
+              0.02537122312639741
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s2",
+          "file": "desktop-s2-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              576.017884626462,
+              363.99053778985063
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pura",
+          "round": "s2",
+          "file": "desktop-s2-poi-pura.jpg",
+          "state": {
+            "x": 540,
+            "y": 936,
+            "cam": [
+              0.014973186720521569,
+              363.99999999690016
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-sawah",
+          "round": "s2",
+          "file": "desktop-s2-poi-sawah.jpg",
+          "state": {
+            "x": 1776,
+            "y": 936,
+            "cam": [
+              1007.9737969383978,
+              363.99999999999983
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pasar-seni",
+          "round": "s2",
+          "file": "desktop-s2-poi-pasar-seni.jpg",
+          "state": {
+            "x": 1296,
+            "y": 1356,
+            "cam": [
+              528.0124776407363,
+              783.9890820556219
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kafe",
+          "round": "s2",
+          "file": "desktop-s2-poi-kafe.jpg",
+          "state": {
+            "x": 1956,
+            "y": 1356,
+            "cam": [
+              1187.9828432337783,
+              783.9999999969241
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-meja",
+          "round": "s2",
+          "file": "desktop-s2-poi-meja.jpg",
+          "state": {
+            "x": 2232,
+            "y": 1560,
+            "cam": [
+              1263.9980243643702,
+              975.9950089397129
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-sanur",
+          "round": "s2",
+          "file": "desktop-s2-keluar-sanur.jpg",
+          "state": {
+            "x": 1476,
+            "y": 1896,
+            "cam": [
+              708.0144532781916,
+              975.9999999985938
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-tegallalang",
+          "round": "s2",
+          "file": "desktop-s2-keluar-tegallalang.jpg",
+          "state": {
+            "x": 2508,
+            "y": 336,
+            "cam": [
+              1263.9855467267573,
+              0.02537122312639687
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-bedugul",
+          "round": "s2",
+          "file": "desktop-s2-keluar-bedugul.jpg",
+          "state": {
+            "x": 2664,
+            "y": 1116,
+            "cam": [
+              1263.999999995928,
+              543.9878384569149
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "desktop-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              532.0008014383943,
+              975.9995270189388
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-sawah",
+          "round": "s3",
+          "file": "desktop-s3-masuk-sawah.jpg",
+          "state": {
+            "x": 2490,
+            "y": 340,
+            "cam": [
+              1263.9809715830102,
+              0.025371222916892824
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s3",
+          "file": "desktop-s3-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              576.0178846254471,
+              363.9905377912037
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pura",
+          "round": "s3",
+          "file": "desktop-s3-poi-pura.jpg",
+          "state": {
+            "x": 540,
+            "y": 936,
+            "cam": [
+              0.01497318878338527,
+              363.99999999580876
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-sawah",
+          "round": "s3",
+          "file": "desktop-s3-poi-sawah.jpg",
+          "state": {
+            "x": 1776,
+            "y": 936,
+            "cam": [
+              1007.9737969401247,
+              363.99999999999983
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pasar-seni",
+          "round": "s3",
+          "file": "desktop-s3-poi-pasar-seni.jpg",
+          "state": {
+            "x": 1296,
+            "y": 1356,
+            "cam": [
+              528.0124776421336,
+              783.9890820556219
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kafe",
+          "round": "s3",
+          "file": "desktop-s3-poi-kafe.jpg",
+          "state": {
+            "x": 1956,
+            "y": 1356,
+            "cam": [
+              1187.9828432350162,
+              783.999999995841
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-meja",
+          "round": "s3",
+          "file": "desktop-s3-poi-meja.jpg",
+          "state": {
+            "x": 2232,
+            "y": 1560,
+            "cam": [
+              1263.9980243643702,
+              975.9950089397129
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-sanur",
+          "round": "s3",
+          "file": "desktop-s3-keluar-sanur.jpg",
+          "state": {
+            "x": 1476,
+            "y": 1896,
+            "cam": [
+              708.0144532779956,
+              975.9999999980987
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-tegallalang",
+          "round": "s3",
+          "file": "desktop-s3-keluar-tegallalang.jpg",
+          "state": {
+            "x": 2508,
+            "y": 336,
+            "cam": [
+              1263.9855467276536,
+              0.025371223126396572
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-bedugul",
+          "round": "s3",
+          "file": "desktop-s3-keluar-bedugul.jpg",
+          "state": {
+            "x": 2664,
+            "y": 1116,
+            "cam": [
+              1263.999999995928,
+              543.9858586696678
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 21371,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1344,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1296,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1476,
+              "y": 1896,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2508,
+              "y": 336,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1116,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "a05-potret-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              1027.9586367193986,
+              1130
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s2",
+          "file": "a05-potret-s2-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              1071.9574929347496,
+              441.01791062780126
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "a05-potret-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              1027.9586781489327,
+              1129.9993512511603
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s3",
+          "file": "a05-potret-s3-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              1071.9574929347596,
+              441.0179106276441
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        }
+      ]
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 21371,
+        "spots": [
+          {
+            "id": "pintu-air",
+            "at": {
+              "x": 1344,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pura",
+            "at": {
+              "x": 540,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "sawah",
+            "at": {
+              "x": 1776,
+              "y": 936,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "pasar-seni",
+            "at": {
+              "x": 1296,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1956,
+              "y": 1356,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "meja",
+            "at": {
+              "x": 2232,
+              "y": 1560,
+              "dir": "up"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 1476,
+              "y": 1896,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tegallalang",
+            "walk": false,
+            "at": {
+              "x": 2508,
+              "y": 336,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "bedugul",
+            "walk": false,
+            "at": {
+              "x": 2664,
+              "y": 1116,
+              "dir": "right"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "sawah",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "petani",
+            "route": true
+          },
+          {
+            "id": "pelukis",
+            "route": true
+          },
+          {
+            "id": "kafe",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "a05-lanskap-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              532,
+              976
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s2",
+          "file": "a05-lanskap-s2-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              575.9984535091277,
+              364.0215102821327
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "a05-lanskap-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1300,
+            "y": 1760,
+            "cam": [
+              532.0000481737804,
+              975.9993299465086
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-pintu-air",
+          "round": "s3",
+          "file": "a05-lanskap-s3-poi-pintu-air.jpg",
+          "state": {
+            "x": 1344,
+            "y": 936,
+            "cam": [
+              575.9988562153644,
+              364.01590900447655
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    }
+  }
+}

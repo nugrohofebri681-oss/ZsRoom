@@ -1,0 +1,563 @@
+{
+  "ukuranDunia": [
+    3000,
+    2000
+  ],
+  "overlapMin": 128,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "x": 0,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-2905dfb8-621b-4647-8eb4-bbf6fe3edc80.png",
+        "sha256": "04f0678403b9ad3a27b2c7789de9f67c3d11874f6c7b8ed8d772ea78f8d2ee0f",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r0.png",
+      "x": 732,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-452aa1a5-cff5-4d28-82ad-11ef75f421e9.png",
+        "sha256": "5a6153607f90cec2936aca33a1329d5c37f57971fbb52150b97090af406940b1",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c2r0.png",
+      "x": 1464,
+      "y": 0,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-199ee348-5f13-4322-8f2d-9ae6417ca3c0.png",
+        "sha256": "9e509e4b6afd66aab6b513bb0b8f2e106192fc3b105423a017f8097a3ae420a1",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r1.png",
+      "x": 0,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-281951e4-826f-4848-b63f-8f5f59c2fdc6.png",
+        "sha256": "0235f6b35f0bcfce7244b6d98302361350578edb37b70508482a184b1f952696",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r1.png",
+      "x": 732,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-d89f1326-6f8f-41df-ad3d-878c9a881368.png",
+        "sha256": "3b4cf2d80f40e17408d863b4c822969de5053d951c95a1e324fc318e23c31b2a",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c2r1.png",
+      "x": 1464,
+      "y": 488,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-32487e21-2dd5-4918-8d78-3268d0ec63ea.png",
+        "sha256": "63e79d54fafb21917fd05a7f0d34acb30f0cf767e78fee61b855693ab8df335f",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c0r2.png",
+      "x": 0,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-810c364b-ea1c-47ad-9ef8-6db9d4e1ee61.png",
+        "sha256": "f002fb44f90da0d105f171d2a26578a1cc80f455dc8de500dc2c211335209b67",
+        "asal": "ImageGen native"
+      }
+    },
+    {
+      "file": "c1r2.png",
+      "x": 732,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "bali-kuta-r2.png",
+        "sha256": "a580ff7b67b651e0c5c742afa59a0f100d202fc29e5198aa489cdd5172f8f9da",
+        "asal": "Pilot R2"
+      }
+    },
+    {
+      "file": "c2r2.png",
+      "x": 1464,
+      "y": 976,
+      "ukuran": [
+        1536,
+        1024
+      ],
+      "source": {
+        "original": "exec-1a5b42f6-9476-4d15-8ae0-47d0c799a644.png",
+        "sha256": "84300ab49a588415b3f9f2bf95d51ebf2b17fa6e79c15a444a1ef9d3f866f03c",
+        "asal": "ImageGen native"
+      }
+    }
+  ],
+  "sambunganSumber": [
+    {
+      "axis": "x",
+      "at": [
+        732,
+        0
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 16.78,
+      "selisihJalurRataRGB": 11.21,
+      "jalurRingkas": [
+        417,
+        381,
+        387,
+        408,
+        388,
+        421,
+        433,
+        449
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        0
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 18.9,
+      "selisihJalurRataRGB": 12.4,
+      "jalurRingkas": [
+        324,
+        308,
+        342,
+        355,
+        390,
+        386,
+        398,
+        382
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        488
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 17.62,
+      "selisihJalurRataRGB": 10.83,
+      "jalurRingkas": [
+        438,
+        429,
+        433,
+        518,
+        491,
+        420,
+        400,
+        393
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        488
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 17.37,
+      "selisihJalurRataRGB": 10.78,
+      "jalurRingkas": [
+        358,
+        373,
+        402,
+        461,
+        525,
+        621,
+        620,
+        580
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        732,
+        976
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 17.41,
+      "selisihJalurRataRGB": 11.8,
+      "jalurRingkas": [
+        175,
+        55,
+        90,
+        107,
+        120,
+        139,
+        82,
+        70
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "x",
+      "at": [
+        1464,
+        976
+      ],
+      "overlap": 804,
+      "selisihSumberRataRGB": 16.67,
+      "selisihJalurRataRGB": 10.6,
+      "jalurRingkas": [
+        735,
+        704,
+        617,
+        621,
+        637,
+        671,
+        720,
+        758
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        488
+      ],
+      "overlap": 536,
+      "selisihSumberRataRGB": 16.5,
+      "selisihJalurRataRGB": 7.94,
+      "jalurRingkas": [
+        180,
+        149,
+        109,
+        156,
+        232,
+        258,
+        272,
+        262,
+        265,
+        291,
+        291,
+        260,
+        256,
+        267,
+        267,
+        233,
+        186,
+        211,
+        235,
+        270,
+        275,
+        247,
+        255,
+        221
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    },
+    {
+      "axis": "y",
+      "at": [
+        0,
+        976
+      ],
+      "overlap": 536,
+      "selisihSumberRataRGB": 19.18,
+      "selisihJalurRataRGB": 9.83,
+      "jalurRingkas": [
+        118,
+        98,
+        72,
+        72,
+        64,
+        92,
+        112,
+        36,
+        30,
+        74,
+        67,
+        65,
+        110,
+        96,
+        65,
+        74,
+        104,
+        89,
+        69,
+        64,
+        57,
+        42,
+        53,
+        61
+      ],
+      "metode": "Jalur adaptif di overlap native; transisi 14 px"
+    }
+  ],
+  "detailPaintPass": [
+    {
+      "art": "bali-kuta-coast-continuity",
+      "at": [
+        730,
+        0
+      ],
+      "transisi": 13,
+      "polygon": [
+        [
+          907,
+          48
+        ],
+        [
+          1040,
+          36
+        ],
+        [
+          1170,
+          34
+        ],
+        [
+          1306,
+          38
+        ],
+        [
+          1413,
+          45
+        ],
+        [
+          1535,
+          52
+        ],
+        [
+          1535,
+          313
+        ],
+        [
+          1426,
+          326
+        ],
+        [
+          1337,
+          323
+        ],
+        [
+          1254,
+          338
+        ],
+        [
+          1156,
+          335
+        ],
+        [
+          1034,
+          309
+        ],
+        [
+          953,
+          292
+        ],
+        [
+          910,
+          265
+        ],
+        [
+          894,
+          205
+        ],
+        [
+          894,
+          141
+        ]
+      ],
+      "sha256": "96d19151af3bb23c58adb7497de51039d0d8abbcaacc3d4580d0cc62e2b65cd3",
+      "sumber": "exec-7cffd1d4-662f-4ab7-bb4c-1bb80aa2eb4e.png"
+    },
+    {
+      "art": "bali-kuta-coast-continuity",
+      "at": [
+        730,
+        0
+      ],
+      "transisi": 11,
+      "polygon": [
+        [
+          286,
+          532
+        ],
+        [
+          377,
+          491
+        ],
+        [
+          505,
+          476
+        ],
+        [
+          628,
+          471
+        ],
+        [
+          765,
+          477
+        ],
+        [
+          910,
+          489
+        ],
+        [
+          1042,
+          479
+        ],
+        [
+          1163,
+          475
+        ],
+        [
+          1248,
+          522
+        ],
+        [
+          1303,
+          573
+        ],
+        [
+          1317,
+          634
+        ],
+        [
+          1332,
+          704
+        ],
+        [
+          1318,
+          763
+        ],
+        [
+          1295,
+          811
+        ],
+        [
+          1257,
+          829
+        ],
+        [
+          1230,
+          863
+        ],
+        [
+          1192,
+          914
+        ],
+        [
+          1141,
+          927
+        ],
+        [
+          1082,
+          915
+        ],
+        [
+          1017,
+          924
+        ],
+        [
+          953,
+          930
+        ],
+        [
+          846,
+          928
+        ],
+        [
+          748,
+          933
+        ],
+        [
+          649,
+          920
+        ],
+        [
+          567,
+          927
+        ],
+        [
+          483,
+          929
+        ],
+        [
+          389,
+          922
+        ],
+        [
+          302,
+          915
+        ],
+        [
+          245,
+          899
+        ],
+        [
+          218,
+          846
+        ],
+        [
+          203,
+          784
+        ],
+        [
+          212,
+          719
+        ],
+        [
+          228,
+          654
+        ],
+        [
+          255,
+          592
+        ]
+      ],
+      "sha256": "96d19151af3bb23c58adb7497de51039d0d8abbcaacc3d4580d0cc62e2b65cd3",
+      "sumber": "exec-7cffd1d4-662f-4ab7-bb4c-1bb80aa2eb4e.png"
+    }
+  ]
+}

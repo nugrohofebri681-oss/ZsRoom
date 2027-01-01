@@ -1,0 +1,808 @@
+{
+  "zona": "bali-kuta",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "viewports": {
+    "desktop": {
+      "reach": {
+        "cells": 31405,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1536,
+              "y": 588,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 852,
+              "y": 792,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2256,
+              "y": 660,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1500,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1476,
+              "y": 1452,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2124,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1800,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1800,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "desktop-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              732,
+              976
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-timur",
+          "round": "s2",
+          "file": "desktop-s2-masuk-timur.jpg",
+          "state": {
+            "x": 2860,
+            "y": 1680,
+            "cam": [
+              1463.9809715826552,
+              976
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s2",
+          "file": "desktop-s2-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              768.0180925851124,
+              16.0249553014358
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-selancar",
+          "round": "s2",
+          "file": "desktop-s2-poi-selancar.jpg",
+          "state": {
+            "x": 852,
+            "y": 792,
+            "cam": [
+              84.01778065916507,
+              219.99469700795117
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-penjaga",
+          "round": "s2",
+          "file": "desktop-s2-poi-penjaga.jpg",
+          "state": {
+            "x": 2256,
+            "y": 660,
+            "cam": [
+              1463.9641267620623,
+              88.0034313515985
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-toko",
+          "round": "s2",
+          "file": "desktop-s2-poi-toko.jpg",
+          "state": {
+            "x": 600,
+            "y": 1500,
+            "cam": [
+              0.038056818799725965,
+              927.9781641127635
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kafe",
+          "round": "s2",
+          "file": "desktop-s2-poi-kafe.jpg",
+          "state": {
+            "x": 1476,
+            "y": 1452,
+            "cam": [
+              707.9815954796882,
+              880.0012477567539
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-warung",
+          "round": "s2",
+          "file": "desktop-s2-poi-warung.jpg",
+          "state": {
+            "x": 2124,
+            "y": 1452,
+            "cam": [
+              1355.9831551655016,
+              880.0000000004088
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-sanur",
+          "round": "s2",
+          "file": "desktop-s2-keluar-sanur.jpg",
+          "state": {
+            "x": 2868,
+            "y": 1800,
+            "cam": [
+              1463.99719252307,
+              975.9975044698564
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-gwk",
+          "round": "s2",
+          "file": "desktop-s2-keluar-gwk.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1884,
+            "cam": [
+              732.0190284161013,
+              975.9999999988946
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-tanah-lot",
+          "round": "s2",
+          "file": "desktop-s2-keluar-tanah-lot.jpg",
+          "state": {
+            "x": 132,
+            "y": 1800,
+            "cam": [
+              0.019028424593343432,
+              975.9999999999997
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "desktop-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              731.9990680954485,
+              975.9999999999997
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-timur",
+          "round": "s3",
+          "file": "desktop-s3-masuk-timur.jpg",
+          "state": {
+            "x": 2860,
+            "y": 1680,
+            "cam": [
+              1463.9809715822425,
+              975.9999999999997
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s3",
+          "file": "desktop-s3-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              768.0180925862924,
+              16.0249553014358
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-selancar",
+          "round": "s3",
+          "file": "desktop-s3-poi-selancar.jpg",
+          "state": {
+            "x": 852,
+            "y": 792,
+            "cam": [
+              84.01778066028702,
+              219.9946970094987
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-penjaga",
+          "round": "s3",
+          "file": "desktop-s3-poi-penjaga.jpg",
+          "state": {
+            "x": 2256,
+            "y": 660,
+            "cam": [
+              1463.9641267620623,
+              88.0034313515985
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-toko",
+          "round": "s3",
+          "file": "desktop-s3-poi-toko.jpg",
+          "state": {
+            "x": 600,
+            "y": 1500,
+            "cam": [
+              0.03805682102430777,
+              927.9781641125509
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-kafe",
+          "round": "s3",
+          "file": "desktop-s3-poi-kafe.jpg",
+          "state": {
+            "x": 1476,
+            "y": 1452,
+            "cam": [
+              707.9815954820482,
+              880.0012477553996
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-warung",
+          "round": "s3",
+          "file": "desktop-s3-poi-warung.jpg",
+          "state": {
+            "x": 2124,
+            "y": 1452,
+            "cam": [
+              1355.98315516452,
+              880.0000000004753
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-sanur",
+          "round": "s3",
+          "file": "desktop-s3-keluar-sanur.jpg",
+          "state": {
+            "x": 2868,
+            "y": 1800,
+            "cam": [
+              1463.9971925221719,
+              975.9975044698564
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-gwk",
+          "round": "s3",
+          "file": "desktop-s3-keluar-gwk.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1884,
+            "cam": [
+              732.0190284162752,
+              975.9999999990494
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "keluar-tanah-lot",
+          "round": "s3",
+          "file": "desktop-s3-keluar-tanah-lot.jpg",
+          "state": {
+            "x": 132,
+            "y": 1800,
+            "cam": [
+              0.0190284245933435,
+              975.9999999999997
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    },
+    "a05-potret": {
+      "reach": {
+        "cells": 31405,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1536,
+              "y": 588,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 852,
+              "y": 792,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2256,
+              "y": 660,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1500,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1476,
+              "y": 1452,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2124,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1800,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1800,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "a05-potret-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              1227.9586367193986,
+              1130
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s2",
+          "file": "a05-potret-s2-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              1263.957371408685,
+              93.03644797805812
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "a05-potret-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              1227.958676134378,
+              1129.9988646296215
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s3",
+          "file": "a05-potret-s3-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              1263.9573714087,
+              93.03644797762564
+            ],
+            "w": 824,
+            "h": 1318
+          }
+        }
+      ]
+    },
+    "a05-lanskap": {
+      "reach": {
+        "cells": 31405,
+        "spots": [
+          {
+            "id": "senja",
+            "at": {
+              "x": 1536,
+              "y": 588,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "selancar",
+            "at": {
+              "x": 852,
+              "y": 792,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "penjaga",
+            "at": {
+              "x": 2256,
+              "y": 660,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "toko",
+            "at": {
+              "x": 600,
+              "y": 1500,
+              "dir": "up"
+            }
+          },
+          {
+            "id": "kafe",
+            "at": {
+              "x": 1476,
+              "y": 1452,
+              "dir": "left"
+            }
+          },
+          {
+            "id": "warung",
+            "at": {
+              "x": 2124,
+              "y": 1452,
+              "dir": "right"
+            }
+          }
+        ],
+        "exits": [
+          {
+            "id": "sanur",
+            "walk": false,
+            "at": {
+              "x": 2868,
+              "y": 1800,
+              "dir": "right"
+            }
+          },
+          {
+            "id": "gwk",
+            "walk": false,
+            "at": {
+              "x": 1500,
+              "y": 1884,
+              "dir": "down"
+            }
+          },
+          {
+            "id": "tanah-lot",
+            "walk": false,
+            "at": {
+              "x": 132,
+              "y": 1800,
+              "dir": "left"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "parkir",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "timur",
+            "free": true,
+            "reach": true
+          },
+          {
+            "id": "barat",
+            "free": true,
+            "reach": true
+          }
+        ],
+        "npc": [
+          {
+            "id": "peselancar",
+            "route": true
+          },
+          {
+            "id": "penjaga",
+            "route": true
+          },
+          {
+            "id": "pedagang",
+            "route": true
+          }
+        ]
+      },
+      "frame": [
+        {
+          "id": "masuk-parkir",
+          "round": "s2",
+          "file": "a05-lanskap-s2-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              732,
+              976
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s2",
+          "file": "a05-lanskap-s2-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              767.9990641761962,
+              16.0249553014358
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "masuk-parkir",
+          "round": "s3",
+          "file": "a05-lanskap-s3-masuk-parkir.jpg",
+          "state": {
+            "x": 1500,
+            "y": 1880,
+            "cam": [
+              732.0000394149241,
+              975.9989489353571
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        },
+        {
+          "id": "poi-senja",
+          "round": "s3",
+          "file": "a05-lanskap-s3-poi-senja.jpg",
+          "state": {
+            "x": 1536,
+            "y": 588,
+            "cam": [
+              767.9990641762091,
+              16.02495530109147
+            ],
+            "w": 1536,
+            "h": 1024
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "zona": "bali-kuta",
+  "checkpoint": "b0ba8e4f5e9447fe730071f852e23b789a3f9528",
+  "approved": false,
+  "sektor": [
+    {
+      "file": "c0r0.png",
+      "energi2x": 0.408,
+      "tetanggaIdentik": 0.014
+    },
+    {
+      "file": "c1r0.png",
+      "energi2x": 0.421,
+      "tetanggaIdentik": 0.016
+    },
+    {
+      "file": "c2r0.png",
+      "energi2x": 0.411,
+      "tetanggaIdentik": 0.014
+    },
+    {
+      "file": "c0r1.png",
+      "energi2x": 0.407,
+      "tetanggaIdentik": 0.007
+    },
+    {
+      "file": "c1r1.png",
+      "energi2x": 0.423,
+      "tetanggaIdentik": 0.008
+    },
+    {
+      "file": "c2r1.png",
+      "energi2x": 0.404,
+      "tetanggaIdentik": 0.007
+    },
+    {
+      "file": "c0r2.png",
+      "energi2x": 0.409,
+      "tetanggaIdentik": 0.01
+    },
+    {
+      "file": "c1r2.png",
+      "energi2x": 0.419,
+      "tetanggaIdentik": 0.012
+    },
+    {
+      "file": "c2r2.png",
+      "energi2x": 0.403,
+      "tetanggaIdentik": 0.01
+    }
+  ],
+  "mask": [
+    {
+      "id": "kafe-pantai",
+      "base": 1367,
+      "bbox": [
+        711,
+        1039,
+        1540,
+        1372
+      ]
+    },
+    {
+      "id": "payung",
+      "base": 850,
+      "bbox": [
+        2068,
+        683,
+        2211,
+        868
+      ]
+    },
+    {
+      "id": "pohon-1",
+      "base": 1060,
+      "bbox": [
+        53,
+        656,
+        361,
+        1067
+      ]
+    },
+    {
+      "id": "pohon-2",
+      "base": 1210,
+      "bbox": [
+        2762,
+        757,
+        2948,
+        1223
+      ]
+    },
+    {
+      "id": "pos-penjaga-pantai",
+      "base": 569,
+      "bbox": [
+        2242,
+        123,
+        2608,
+        581
+      ]
+    },
+    {
+      "id": "rak-papan-selancar",
+      "base": 650,
+      "bbox": [
+        597,
+        533,
+        915,
+        673
+      ]
+    },
+    {
+      "id": "toko-papan-selancar",
+      "base": 1365,
+      "bbox": [
+        1565,
+        1066,
+        2094,
+        1369
+      ]
+    },
+    {
+      "id": "toko-suvenir",
+      "base": 1358,
+      "bbox": [
+        55,
+        1065,
+        671,
+        1362
+      ]
+    },
+    {
+      "id": "warung",
+      "base": 1368,
+      "bbox": [
+        2093,
+        1069,
+        2697,
+        1370
+      ]
+    }
+  ],
+  "indikator": {
+    "sprint2": {
+      "mikrotekstur": {
+        "median": 11.29,
+        "porsiPolos": 0.0
+      },
+      "teksturLantai": 19.8
+    },
+    "sprint3": {
+      "mikrotekstur": {
+        "median": 7.61,
+        "porsiPolos": 0.0
+      },
+      "teksturLantai": 19.9
+    }
+  }
+}
